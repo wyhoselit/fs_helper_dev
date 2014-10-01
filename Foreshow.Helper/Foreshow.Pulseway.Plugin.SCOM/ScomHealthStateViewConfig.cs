@@ -1,9 +1,9 @@
-﻿using System.Collections.Generic;
-using Foreshow.Helper;
+﻿using Foreshow.Helper;
 using Foreshow.Helper.Model.SCOM;
 using Foreshow.Helper.SCOM.SDK;
 using MM.Monitor.Client;
 using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 using Version = MM.Monitor.Client.Version;
 
@@ -12,6 +12,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
     public partial class ScomHealthStateViewConfig : Form
     {
         private IDataStore dataStore;
+
         private static readonly List<string> MpClassList = new List<string>
         {
             SCOMMPClass.MicrosoftWindowsComputer,
@@ -20,29 +21,44 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             SCOMMPClass.SystemDatabase
         };
 
-
         public ScomHealthStateViewConfig(IDataStore dataStore, Version version)
         {
             this.dataStore = dataStore;
-            
+
             InitializeComponent();
             this.Text.Add("v{0}.{1}.{2}".FormatString(version.Major, version.Minor, version.Revision));
+            GetDataStoreData();
+        }
+
+        private void GetDataStoreData()
+        {
             string scomServer = dataStore.GetValueForKey("scomServer");
             input_scomServer.Text = scomServer.IsNotNull() ? scomServer : "localhost";
 
             string windowsAuth = dataStore.GetValueForKey("windowsAuth");
 
-            string scomDomain = dataStore.GetValueForKey("scomDomain");
+            if (windowsAuth == true.ToString())
+            {
+                ckb_WindowsAuth.Checked = true;
+            }
+            else
+            {
+                ckb_WindowsAuth.Checked = false;
 
-            string scomUsername = dataStore.GetValueForKey("scomUsername");
+                string scomDomain = dataStore.GetValueForKey("scomDomain");
+                input_scomDomain.Text = scomDomain;
+                string scomUsername = dataStore.GetValueForKey("scomUsername");
+                input_scomUsername.Text = scomUsername;
+                var scomPassword = dataStore.GetValueForKey("scomPassword");
+                input_scomPassword.Text = scomPassword;
+            }
         }
 
         private void ckb_WindowsAuth_CheckedChanged(object sender, EventArgs e)
         {
-                input_scomDomain.ReadOnly = ckb_WindowsAuth.Checked;
-                input_scomUsername.ReadOnly = ckb_WindowsAuth.Checked;
-                input_scomPassword.ReadOnly = ckb_WindowsAuth.Checked;
-           
+            input_scomDomain.ReadOnly = ckb_WindowsAuth.Checked;
+            input_scomUsername.ReadOnly = ckb_WindowsAuth.Checked;
+            input_scomPassword.ReadOnly = ckb_WindowsAuth.Checked;
         }
 
         private void btn_Save_Click(object sender, EventArgs e)
@@ -61,7 +77,6 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             //http://msdn.microsoft.com/en-us/library/system.windows.forms.checkedlistbox.checkeditems(v=vs.110).aspx
             //foreach (var indexChecked in input_healthStateList.CheckedItems)
             var healthStateJson = input_healthStateList.CheckedItems.ToJson();
-            
         }
 
         private void btn_scomTestConnection_Click(object sender, EventArgs e)
@@ -104,9 +119,9 @@ namespace Foreshow.Pulseway.Plugin.SCOM
 
         private void MonitoringHelperTest()
         {
-            var healthStateJson = input_healthStateList.CheckedItems.ToJson();
-            
-            Message("Health Select",healthStateJson);
+            //var healthStateJson = input_healthStateList.CheckedItems.ToJson();
+
+            //Message("Health Select", healthStateJson);
 
             Running(true);
             SCOMManagementServer scomManagementServer = GetScomServerSetting();

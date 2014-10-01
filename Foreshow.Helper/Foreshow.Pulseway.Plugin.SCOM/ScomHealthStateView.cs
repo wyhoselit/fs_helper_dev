@@ -1,10 +1,11 @@
-﻿using System.Windows.Forms;
-using Foreshow.Helper;
+﻿using Foreshow.Helper;
 using Foreshow.Helper.Model.SCOM;
 using Foreshow.Helper.SCOM.SDK;
+using Foreshow.Pulseway.Plugin.SCOM.Helper;
 using MM.Monitor.Client;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Windows.Forms;
 using DateTime = System.DateTime;
 using Version = MM.Monitor.Client.Version;
 
@@ -14,7 +15,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
     {
         private const int Major = 1;
         private const int Minor = 1;
-        private const int Revision = 2014102502;
+        private const int Revision = 2014102507;
 
         private static readonly List<string> MpClassList = new List<string>
         {
@@ -23,7 +24,6 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             SCOMMPClass.MicrosoftSQLServerDBEngine,
             SCOMMPClass.SystemDatabase
         };
-
 
         private SCOMManagementServer _scomManagementServer = new SCOMManagementServer();
 
@@ -35,7 +35,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             string scomPassword = base.GetValueForKey("scomPassword");
 
             string windowsAuth = base.GetValueForKey("windowsAuth");
-            
+
             _scomManagementServer.Server = scomServer;
 
             if (windowsAuth != true.ToString())
@@ -44,11 +44,11 @@ namespace Foreshow.Pulseway.Plugin.SCOM
                 _scomManagementServer.Username = scomUsername;
                 _scomManagementServer.SecurePassword = scomPassword.ToSecure();
             }
-            
         }
+
         public override Groups GetAdditionalComputerDetails()
         {
-             GetScomServerSetting();
+            GetScomServerSetting();
             var startTime = DateTime.Now;
             MonitoringHelper _monitoringHelper = new MonitoringHelper(
             _scomManagementServer
@@ -100,42 +100,34 @@ namespace Foreshow.Pulseway.Plugin.SCOM
                             healthGroup.Count
                         )
                     );
-                string message;
-                var style = new SimpleItemStyle();
-                switch (healthGroup.SCOMHealthState)
-                {
-                    case SCOMHealthState.Error:
-                        style = SimpleItemStyle.ERROR;
-                        break;
 
-                    case SCOMHealthState.Warning:
-                        style = SimpleItemStyle.WARNING;
-                        break;
+                var style = healthGroup.SCOMHealthState.ToSimpleItemStyle();
 
-                    default:
-                        style = SimpleItemStyle.INFORMATION;
-                        break;
-                }
                 foreach (var monitorItem in healthStateList.HealthStateViewsTop(healthGroup.SCOMHealthState))
                 {
                     string title = "{0}".FormatString(
                         monitorItem.DisplayNameShortFormat
                         );
-                    message = "";
-                    //message = message.Add(
-                    //    "{0} Since: {1}".FormatString(
-                    //        monitorItem.IsAvailable ? "[Available]" : "[Not Available]"
-                    //        , (monitorItem.StateLastModified.IsNotNull())
-                    //            ? monitorItem.StateLastModified.Value.ToLocalTime().ToRelativeDateString(false)
-                    //            : "NA"
-                    //        )
-                    //    );
-                    message = message.Add("{0} State Since: {1}".FormatString(
-                            monitorItem.SCOMHealthState
-                            , monitorItem.StateLastModified.Value.ToLocalTime().ToRelativeDateString(false)
-                            )
+                    string message = "";
+                    if (!monitorItem.IsAvailable)
+                    {
+                        message = message.Add(
+                            "[Not Monitoring] Since: {0}".FormatString(
+                                monitorItem.AvailabilityLastModified.IsNotNull() && monitorItem.AvailabilityLastModified.Value.IsNotNull()
+                                    ? monitorItem.AvailabilityLastModified.Value.ToLocalTime().ToRelativeDateString(false)
+                                    : "NA"
+                                )
+                            );
+                    }
+                    else
+                    {
+                        message = message.Add("{0} State Since: {1}".FormatString(
+                                            monitorItem.SCOMHealthState
+                                            , monitorItem.StateLastModified.Value.ToLocalTime().ToRelativeDateString(false)
+                                            )
+                                    );
+                    }
 
-                );
 
                     if (monitorItem.InMaintenanceMode)
                     {
@@ -168,12 +160,11 @@ namespace Foreshow.Pulseway.Plugin.SCOM
 
             // Add Page For Detail list
 
-
-
             foreach (var simpleItem in ToSimpleItems(healthStateList))
             {
                 healthStateGroup.Items.Add(simpleItem);
             }
+
             #region PageDetailList
 
             //PageId Start From 1;
@@ -188,6 +179,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             healthStateGroup.Items.Add(classPageItem);
 
             #endregion PageDetailList
+
             SimpleItem timeSpan = new SimpleItem("", "Total Span: {0}".FormatString(
                 startTime.ToRelativeDateString(false)
                 ));
@@ -196,32 +188,19 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             return healthStateGroup;
         }
 
-        private List<SimpleItem> ToSimpleItems(HealthStateList healthStateList)
+        private IEnumerable<SimpleItem> ToSimpleItems(HealthStateList healthStateList)
         {
-            List<SimpleItem> healthGroupSimpleItem = new List<SimpleItem>();
+            var healthGroupSimpleItem = new List<SimpleItem>();
             foreach (var healthGroup in healthStateList.HealthStateGroups)
             {
                 //Reset Data
                 List<HealthStateView> topHealthList = new List<HealthStateView>();
                 string message = string.Empty;
-                SimpleItemStyle style;
-                switch (healthGroup.SCOMHealthState)
+                SimpleItemStyle style = healthGroup.SCOMHealthState.ToSimpleItemStyle();
+                if (healthGroup.SCOMHealthState == SCOMHealthState.Error)
                 {
-                    case SCOMHealthState.Error:
-                        style = SimpleItemStyle.ERROR;
-                        topHealthList = healthStateList.HealthStateViewsTop(healthGroup.SCOMHealthState, 3);
-                        break;
-
-                    case SCOMHealthState.Warning:
-                        style = SimpleItemStyle.WARNING;
-                        //topHealthList = healthStateList.HealthStateViewsTop(healthGroup.SCOMHealthState, 2);
-                        break;
-
-                    default:
-                        style = SimpleItemStyle.INFORMATION;
-                        break;
+                    topHealthList = healthStateList.HealthStateViewsTop(healthGroup.SCOMHealthState, 3);
                 }
-
                 foreach (var health in topHealthList)
                 {
                     Debug.Assert(health.StateLastModified != null, "health.StateLastModified != null");
@@ -279,7 +258,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
 
         public override Form GetConfigurationForm()
         {
-            return new ScomHealthStateViewConfig(this,this.GetPluginVersion());
+            return new ScomHealthStateViewConfig(this, this.GetPluginVersion());
         }
 
         public override string GetPluginName()
