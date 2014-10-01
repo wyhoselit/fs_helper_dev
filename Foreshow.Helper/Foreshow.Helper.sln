@@ -15,6 +15,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCOM.SDK.Samples", "SCOM.SD
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Pulseway.Plugin.SCOM", "Foreshow.Pulseway.Plugin.SCOM\Foreshow.Pulseway.Plugin.SCOM.csproj", "{7DF8EF09-FA80-4BD2-A0F5-0381FA0FA6D6}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test.LogNlog", "Test.LogNlog\Test.LogNlog.csproj", "{CE750476-241A-4258-8298-4847E4C7648B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Test.Loglog4net", "Test.Loglog4net\Test.Loglog4net.csproj", "{A27FBC11-D74C-4D62-89DB-7CE181F528EA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper.SCOM.Sample", "Foreshow.Helper.SCOM.Sample\Foreshow.Helper.SCOM.Sample.csproj", "{DAC01D72-5427-4D95-AE3D-37BBDD6B0A8D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -45,6 +51,18 @@ Global
 		{7DF8EF09-FA80-4BD2-A0F5-0381FA0FA6D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{7DF8EF09-FA80-4BD2-A0F5-0381FA0FA6D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7DF8EF09-FA80-4BD2-A0F5-0381FA0FA6D6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CE750476-241A-4258-8298-4847E4C7648B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CE750476-241A-4258-8298-4847E4C7648B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CE750476-241A-4258-8298-4847E4C7648B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CE750476-241A-4258-8298-4847E4C7648B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A27FBC11-D74C-4D62-89DB-7CE181F528EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A27FBC11-D74C-4D62-89DB-7CE181F528EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A27FBC11-D74C-4D62-89DB-7CE181F528EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A27FBC11-D74C-4D62-89DB-7CE181F528EA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DAC01D72-5427-4D95-AE3D-37BBDD6B0A8D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAC01D72-5427-4D95-AE3D-37BBDD6B0A8D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAC01D72-5427-4D95-AE3D-37BBDD6B0A8D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAC01D72-5427-4D95-AE3D-37BBDD6B0A8D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
