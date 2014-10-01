@@ -8,6 +8,7 @@ namespace Foreshow.Helper.Model
     public class OperationStatus
     {
         private IList<string> _trace = new List<string>();
+        private IList<string> _message = new List<string>();
 
         public bool Status { get; set; }
 
@@ -15,6 +16,18 @@ namespace Foreshow.Helper.Model
 
         public string Message { get; set; }
 
+        public IList<string> Messages {
+            get { return _message; }
+            set{
+                if (value != null)
+                {
+                    _message.Add(String.Format("{0}: {1}"
+                                    , DateTime.Now.ToString("MM/dd HH:mm:ss")
+                                    , value.ToString()
+                                    ));
+                }
+            }
+        }
         public IList<string> Traces
         {
             get { return _trace; }
@@ -37,7 +50,10 @@ namespace Foreshow.Helper.Model
             Debug.Print(this.ExceptionMessage);
             Debug.Print(this.ExceptionInnerMessage);
             Debug.Print(this.ExceptionInnerStackTrace);
-
+            foreach (var message in this.Messages)
+            {
+                Debug.Print(message);
+            }
             foreach (var trace in this.Traces)
             {
                 Debug.Print(trace);
