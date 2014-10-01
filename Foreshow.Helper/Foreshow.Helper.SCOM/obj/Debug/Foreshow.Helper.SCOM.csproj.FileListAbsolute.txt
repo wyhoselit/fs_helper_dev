@@ -10,3 +10,8 @@ D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Fores
 D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\obj\Debug\Foreshow.Helper.SCOM.csprojResolveAssemblyReference.cache
 D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\obj\Debug\Foreshow.Helper.SCOM.dll
 D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\obj\Debug\Foreshow.Helper.SCOM.pdb
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Foreshow.Helper.SCOM.dll.config
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\EntityFramework.dll
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\EntityFramework.SqlServer.dll
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\EntityFramework.xml
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\EntityFramework.SqlServer.xml
