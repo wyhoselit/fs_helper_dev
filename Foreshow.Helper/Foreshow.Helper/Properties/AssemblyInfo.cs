@@ -10,7 +10,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Foreshow")]
 [assembly: AssemblyProduct("Foreshow.Helper.Properties")]
-[assembly: AssemblyCopyright("@2014")]
+[assembly: AssemblyCopyright("Copyright ©  2014")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -29,5 +29,5 @@ using System.Runtime.InteropServices;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("1.2014.915.1")]
-[assembly: AssemblyFileVersion("1.2014.915.1")]
+[assembly: AssemblyVersion("1.20149.15.1")]
+[assembly: AssemblyFileVersion("1.20149.15.1")]
