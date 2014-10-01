@@ -9,8 +9,11 @@ namespace Foreshow.Helper.SCOM.SDK
     public class SCOMHelper : ISCOMHelper
     {
         private readonly ManagementGroup _managementGroup;
-        private OperationStatus _scomHelperStatus;
+        private OperationStatus _scomHelperStatus = new OperationStatus{Status = true};
 
+        public OperationStatus ManagementGroupStatus {
+            get { return _scomHelperStatus; }
+        } 
         public SCOMHelper(SCOMManagementServer managementServer)
         {
             try
@@ -25,7 +28,7 @@ namespace Foreshow.Helper.SCOM.SDK
                     {
                         Domain = managementServer.Domain,
                         UserName = managementServer.Username,
-                        Password = managementServer.Password
+                        Password = managementServer.SecurePassword.IsNotNull() ? managementServer.SecurePassword : managementServer.Password.ToSecure()
                     };
                     _managementGroup = new ManagementGroup(mgConnectionSetting);
                 }
@@ -38,12 +41,36 @@ namespace Foreshow.Helper.SCOM.SDK
 
         public SCOMHelper(ManagementGroupConnectionSettings managementGroupConnection)
         {
-            _managementGroup = new ManagementGroup(managementGroupConnection);
+            try
+            {
+                _managementGroup = new ManagementGroup(managementGroupConnection);
+            }
+            catch (Exception ex)
+            {
+                _scomHelperStatus = OperationStatus.CreateFromException("Initialize Management Group Error", ex);
+            }
         }
-
         public SCOMHelper(string managementServer)
         {
-            _managementGroup = new ManagementGroup(managementServer);
+            try
+            {
+                _managementGroup = new ManagementGroup(managementServer);
+            }
+            catch (Exception ex)
+            {
+                _scomHelperStatus = OperationStatus.CreateFromException("Initialize Management Group Error", ex);
+            }
+        }
+
+        public SCOMHelper(ManagementGroup managementGroup)
+        {
+            if (managementGroup.IsNull())
+            {
+                _scomHelperStatus.Status = false;
+                _scomHelperStatus.Message = "ManagementGroup is null";
+            }
+
+            _managementGroup = managementGroup;
         }
 
         public ManagementGroup GetManagementGroup()

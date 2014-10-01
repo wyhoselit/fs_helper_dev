@@ -6,6 +6,11 @@ namespace Foreshow.Helper.SCOM.Helper
 {
     public static class SCOMExtensions
     {
+        /// <summary>
+        /// MonitoringObject To the health state view.
+        /// </summary>
+        /// <param name="value">MonitoringObject.</param>
+        /// <returns>HealthStateView</returns>
         public static HealthStateView ToHealthStateView(this MonitoringObject value)
         {
             var healthStateView = new HealthStateView()
@@ -28,6 +33,11 @@ namespace Foreshow.Helper.SCOM.Helper
             return healthStateView;
         }
 
+        /// <summary>
+        /// HealthState To the state of the scom health.
+        /// </summary>
+        /// <param name="value">HealthState.</param>
+        /// <returns>SCOMHealthState</returns>
         public static SCOMHealthState ToSCOMHealthState(this HealthState value)
         {
             switch (value)
@@ -47,6 +57,11 @@ namespace Foreshow.Helper.SCOM.Helper
             }
         }
 
+        /// <summary>
+        /// SCOM Healthstate To the state of the health.
+        /// </summary>
+        /// <param name="value">SCOMHealthState.</param>
+        /// <returns>HealthState</returns>
         public static HealthState ToHealthState(this SCOMHealthState value)
         {
             switch (value)

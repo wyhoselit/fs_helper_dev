@@ -1,38 +1,55 @@
-﻿using Foreshow.Helper.Model.SCOM;
+﻿using Foreshow.Helper.Model;
+using Foreshow.Helper.Model.SCOM;
+using Foreshow.Helper.SCOM.Helper;
 using Microsoft.EnterpriseManagement;
 using Microsoft.EnterpriseManagement.Common;
 using Microsoft.EnterpriseManagement.Configuration;
 using Microsoft.EnterpriseManagement.Monitoring;
 using System.Collections.Generic;
-using Foreshow.Helper.SCOM.Helper;
 
 namespace Foreshow.Helper.SCOM.SDK
 {
     public class MonitoringHelper : IMonitoringHelper
     {
         private readonly ManagementGroup _managementGroup;
+        private OperationStatus _monitoringHelperStatus = new OperationStatus {Status = true};
 
         public MonitoringHelper(SCOMManagementServer managementServer)
         {
-            _managementGroup = new SCOMHelper(managementServer).GetManagementGroup();
+            var scomHelper = new SCOMHelper(managementServer);
+            _monitoringHelperStatus = scomHelper.ManagementGroupStatus;
+            _managementGroup = scomHelper.GetManagementGroup();
         }
 
         public MonitoringHelper(ManagementGroupConnectionSettings managementGroupConnection)
         {
-            _managementGroup = new SCOMHelper(managementGroupConnection).GetManagementGroup();
+            var scomHelper = new SCOMHelper(managementGroupConnection);
+            _monitoringHelperStatus = scomHelper.ManagementGroupStatus;
+            _managementGroup = scomHelper.GetManagementGroup();
         }
 
         public MonitoringHelper(string managementServer)
         {
-            _managementGroup =
-                                                    new SCOMHelper(managementServer).GetManagementGroup();
+            var scomHelper = new SCOMHelper(managementServer);
+            _monitoringHelperStatus = scomHelper.ManagementGroupStatus;
+            _managementGroup =  scomHelper.GetManagementGroup();
         }
 
         public MonitoringHelper(ManagementGroup managementGroup)
         {
+            if (managementGroup.IsNull())
+            {
+                _monitoringHelperStatus.Status = false;
+                _monitoringHelperStatus.Message = "ManagementGroup is null";
+            }
             _managementGroup = managementGroup;
         }
 
+        /// <summary>
+        /// Gets all classes.
+        /// </summary>
+        /// <param name="search">can input like sql query % _ .</param>
+        /// <returns>IList of ManagementPackClass</returns>
         public IList<ManagementPackClass> GetAllClasses(string search = "")
         {
             IList<ManagementPackClass> mpClasses = new List<ManagementPackClass>();
@@ -61,10 +78,14 @@ namespace Foreshow.Helper.SCOM.SDK
             return mpClasses;
         }
 
+        /// <summary>
+        /// Direct Gets the health state list.
+        /// </summary>
+        /// <param name="searchClass">can input like sql query % _ .</param>
+        /// <returns>HealthStateList</returns>
         public HealthStateList GetHealthStateList(string searchClass = "")
         {
-
-            HealthStateList healthStateList = new HealthStateList(searchClass);
+            var healthStateList = new HealthStateList(searchClass);
 
             var monitoringObjects = GetMonitoringObjects(searchClass);
 
@@ -75,19 +96,23 @@ namespace Foreshow.Helper.SCOM.SDK
 
             return healthStateList;
         }
-  
 
+        /// <summary>
+        /// Gets the monitoring objects.
+        /// </summary>
+        /// <param name="searchClass">can input like sql query % _ .</param>
+        /// <returns>List of MonitoringObject</returns>
         public List<MonitoringObject> GetMonitoringObjects(string searchClass = "")
         {
             ////http://msdn.microsoft.com/en-us/library/hh327670.aspx
-            List<MonitoringObject> monitoringObjects = new List<MonitoringObject>();
+            var monitoringObjects = new List<MonitoringObject>();
             //SystemMonitoringClass
-              
+
             var mpClasses = GetAllClasses(searchClass);
 
             foreach (var mpClass in mpClasses)
             {
-                EnterpriseManagementObjectCriteria criteria = new EnterpriseManagementObjectCriteria(""//string.Format("HealthState='{0}'", (int)HealthState.Error)
+                var criteria = new EnterpriseManagementObjectCriteria(""//string.Format("HealthState='{0}'", (int)HealthState.Error)
                                                                                                                 , mpClass);
                 IObjectReader<MonitoringObject> moReader = _managementGroup.EntityObjects.GetObjectReader<MonitoringObject>(criteria, ObjectQueryOptions.Default);
                 monitoringObjects.AddRange(moReader);
@@ -112,6 +137,11 @@ namespace Foreshow.Helper.SCOM.SDK
             }
 
             return partialMonitoringObjects;
+        }
+
+        public OperationStatus ManagementGroupStatus
+        {
+            get { return _monitoringHelperStatus; }
         }
     }
 }
