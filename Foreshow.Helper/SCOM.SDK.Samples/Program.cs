@@ -10,27 +10,49 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+
 namespace SCOM.SDK.Samples
 {
     internal class Program
     {
         private static void Main(string[] args)
         {
+
             //http://msdn.microsoft.com/en-us/library/hh327670.aspx
             SCOMManagementServer mmServer = new SCOMManagementServer
                                                                                                         {
                                                                                                             Server = "10.2.1.15"
                                                                                                         };
-            ManagementGroup mg = new SCOMHelper(mmServer).GetManagementGroup();
+            var mpClassList = new List<string>();
+            mpClassList.Add("Microsoft.Windows.Computer");
+            mpClassList.Add("Microsoft.SQLServer.DBEngine");
+            mpClassList.Add("Microsoft.Windows.InternetInformationServices.WebSite");
 
+            ManagementGroup mg = new SCOMHelper(mmServer).GetManagementGroup();
+            
             var monitoringHelper = new MonitoringHelper(mg);
+            mg.TraceLog("complete new monitoringHelper");
             //Microsoft.Windows.InternetInformationServices.2008.WebSite:FSHV02.foreshow.hsinchu;W3SVC/1
+            
+
+
+            foreach (var mpClass in mpClassList)
+            {
+                mpClass.PrintConsole(mpClassList.IndexOf(mpClass).ToString());
+
+                var healthStateList = monitoringHelper.GetHealthStateList(mpClass);
+                PrintHealthStateList(healthStateList);
+            }
+
+            foreach (var mClass in monitoringHelper.GetAllClasses().OrderBy(o=> o.Name) )
+            {
+                Console.WriteLine("{0}".FormatString(mClass.Name));
+            }
 
             var sqlDBEngines = monitoringHelper.GetMonitoringObjects("Microsoft.Windows.InternetInformationServices.WebSite");
 
             PrintMonitoringObject(sqlDBEngines);
 
-      
             var mpClasses = new MonitoringHelper(mg).GetAllClasses("SQLServer.DBEngine");
             foreach (var mpClass in mpClasses)
             {
@@ -41,7 +63,6 @@ namespace SCOM.SDK.Samples
             }
             Console.ReadLine();
 
-
             ManagementPackClass computerMonitoringClass = mg.EntityTypes.GetClass(SystemMonitoringClass.WindowsComputer);
             EnterpriseManagementObjectCriteria criteria = new EnterpriseManagementObjectCriteria(""//string.Format("HealthState='{0}'", (int)HealthState.Error)
                                                                                                                             , computerMonitoringClass);
@@ -49,22 +70,7 @@ namespace SCOM.SDK.Samples
 
             IObjectReader<MonitoringObject> moReader = mg.EntityObjects.GetObjectReader<MonitoringObject>(criteria, ObjectQueryOptions.Default);
             monitoringObjects.AddRange(moReader);
-            
-            List<HealthStateGroup> healthGroups = monitoringObjects
-                                                                                .GroupBy(m => m.HealthState)
-                                                                                .Select(hg => new HealthStateGroup
-                                                                                {
-                                                                                    intHealthState = (int)hg.First().HealthState,
-                                                                                    HealthState = hg.First().HealthState.ToString(),
-                                                                                    Count = hg.Count()
-                                                                                }
-                                                                                ).ToList();
-            foreach (var hg in healthGroups)
-            {
-                Console.WriteLine("{0} : {1}", hg.HealthState, hg.Count.ToString());
-            }
 
-            Console.ReadLine();
             PrintMonitoringObject(monitoringObjects);
 
             // http://msdn.microsoft.com/en-us/library/hh327706.aspx
@@ -93,26 +99,34 @@ namespace SCOM.SDK.Samples
             Console.ReadLine();
         }
 
+        private static void PrintHealthStateList(HealthStateList healthlist)
+        {
+            foreach (var healthGroup in healthlist.HealthStateGroups)
+            {
+                healthGroup.PrintConsole(healthGroup.SCOMHealthState.ToString("g"));
+                            foreach(var healthStateView in healthlist.HealthStateViewsTop(healthGroup.SCOMHealthState,5))
+                            {
+                                healthStateView.PrintConsole(healthStateView.DisplayNameShortFormat);
+                            }
+
+            }
+
+        }
+
         private static void PrintMonitoringObject(List<MonitoringObject> monitoringObjects)
         {
-            
-
             foreach (MonitoringObject monitoringObject in monitoringObjects
                                                                                                                 .OrderByDescending(o => o.HealthState)
                                                                                                                 .ThenByDescending(o => o.StateLastModified)
                                                                                                                 )
             {
                 HealthStateView healthView = monitoringObject.ToHealthStateView();
-
-                Console.WriteLine("{0}".FormatString(
-                        healthView.DisplayNameShortFormat
-                    ));
-
+                healthView.PrintConsole("Health StateView");
                 Console.WriteLine("Object name:  {0} ({1}) \nPath:{3}  \nFull:{2}"
-                    , (monitoringObject.Path.IsNotNull() ? monitoringObject.Path + ":": "" ) + monitoringObject.DisplayName
+                    , (monitoringObject.Path.IsNotNull() ? monitoringObject.Path + ":" : "") + monitoringObject.DisplayName
                             , monitoringObject.HealthState
-                            ,monitoringObject.FullName
-                            ,monitoringObject.Path);
+                            , monitoringObject.FullName
+                            , monitoringObject.Path);
                 Console.WriteLine("In {0} State since: {1} \n {2}"
                     , monitoringObject.HealthState
                     , monitoringObject.StateLastModified.Value.ToLocalTime()

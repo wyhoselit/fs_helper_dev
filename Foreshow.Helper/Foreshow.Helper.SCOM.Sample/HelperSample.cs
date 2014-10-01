@@ -32,10 +32,12 @@ namespace Foreshow.Helper.SCOM.Sample
             "Main".Log().Info("Set Monitoring Helper@ {0}".FormatString(startTime.ToRelativeDateString(false)));
 
             "Main".Log().Info("Set MP Class List@ {0}".FormatString(startTime.ToRelativeDateString(false)));
-            var mpClassList = new List<string>();
-            mpClassList.Add(SCOMMPClass.SystemWebSite);
-            mpClassList.Add(SCOMMPClass.SystemDatabase);
-            mpClassList.Add(SCOMMPClass.MicrosoftSystemCenterHealthService);
+            var mpClassList = new List<string>()            {
+                SCOMMPClass.MicrosoftWindowsComputer,
+                SCOMMPClass.MicrosoftSQLServerDBEngine,
+                SCOMMPClass.SystemWebSite,
+                SCOMMPClass.SystemDatabase
+            };
 
             foreach (var mpClass in mpClassList)
             {
