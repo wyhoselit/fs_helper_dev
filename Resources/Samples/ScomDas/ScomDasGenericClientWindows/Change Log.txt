@@ -1,0 +1,54 @@
+﻿
+v. 42.0724.0205.314
+
+	Redefine Return Value for the "Icon" field
+			
+			Gray: none ==> 0 (icon number was changed from "none" to "0")
+			Critical: 0 ==> 1 (icon number was changed from "0" to "1")
+			Warning: 1 ==> 2 (icon number was changed from "1" to "2")
+			Success/Health: 2 ==> 3 (icon number was changed from "2" to "3")
+			Maintenance: 3 ==> 4 (icon number was changed from "3" to "4")
+			Not Monitor: 4 ==> 5 (icon number was changed from "4" to "5")
+
+     newstateList = stateList.OrderBy(x => x.Icon).ToList();
+
+
+v. 42.0724.1231.113
+
+	1. Add five(5) Available Attributes:
+		
+			StateCritical - returns the total number of monitoried client which is in Critical State
+			StateWarning - returns the total number of monitoried client which is in Warning State
+			StateGray - returns the total number of monitoried client which is in a unknown situation
+			StateNotMonitor - returns the total number of monitoried client which has not been monitoried
+			StateMaintenance - returns the total number of monitoried client which is in Maintenance Mode
+	
+	2. Remove one(1) Available Attribute : StateUnHealth
+
+	3. The Changes for Attribute: StateView
+		
+		a) Redefine Return Value for the "Icon" field
+			
+			Critical: 0
+			Warning: 1
+			Success/Health: 2
+			Maintenance: 3
+			Not Monitor: 4
+
+		b) change the definition of "Maintenance Mode" field from "Not in Maintenance Mode" to "In Maintenance Mode":
+			return values: Yes/No
+
+v. 42.0724.1231.213
+
+	1. added one(1) new field: AgentIsUnavailable into StateView
+
+	2. bug fixed: StateView OrderByDescending(x => x.HealthState).ThenByDescending(x => x.IsAvailable) 
+
+
+v. 42.0724.0106.114
+
+	Bug fixed: Icon Num didn't display (value) properly when it's in not monitor/gray state
+
+
+v. 42.0724.0108.314
+	Bug fixed: the Central value of TopN (|C ) got root/null error 

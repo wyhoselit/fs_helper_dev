@@ -1,0 +1,20 @@
+﻿<Window x:Class="ForeshowKeyGen.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ForeshowKeyGen v0.1" Height="451" Width="525" Background="#FF638D8D" WindowStyle="ToolWindow" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Label Content="Management Group Name:" Height="28" HorizontalAlignment="Left" Margin="12,12,0,0" Name="label1" VerticalAlignment="Top" FontSize="14" />
+        <Label Content="Valid period:" Height="28" HorizontalAlignment="Left" Margin="109,46,0,0" Name="label2" VerticalAlignment="Top" FontSize="14" />
+        <RadioButton Content="Trial" Height="16" HorizontalAlignment="Left" Margin="204,51,0,0" Name="radioBtnTrial" VerticalAlignment="Top" Width="45" GroupName="KeyType" IsChecked="True" FontSize="14" />
+        <RadioButton Content="Permanent" Height="16" HorizontalAlignment="Right" Margin="0,51,40,0" Name="radioBtnPermanent" VerticalAlignment="Top" GroupName="KeyType" FontSize="14" />
+        <RadioButton Content="14" GroupName="TrialDays" Height="16" HorizontalAlignment="Left" IsChecked="True" Margin="273,51,0,0" Name="radioBtn14" VerticalAlignment="Top" Width="45" FontSize="14" />
+        <RadioButton Content="28" GroupName="TrialDays" Height="16" HorizontalAlignment="Left" IsChecked="False" Margin="313,51,0,0" Name="radioBtn28" VerticalAlignment="Top" Width="45" FontSize="14" />
+        <TextBox Height="23" Margin="0,15,12,0" Name="txtBoxMgName" VerticalAlignment="Top" FontSize="14" HorizontalAlignment="Right" Width="287" />
+        <Label Content="Key:" FontSize="14" Height="28" HorizontalAlignment="Left" Margin="12,198,0,0" Name="label3" VerticalAlignment="Top" />
+        <TextBox FontSize="14" Height="143" HorizontalAlignment="Right" Margin="0,226,12,0" Name="txtBoxKey" VerticalAlignment="Top" Width="479" TextWrapping="Wrap" />
+        <Button Content="Generate" Height="29" HorizontalAlignment="Right" Margin="0,375,14,0" Name="BtnGenerate" VerticalAlignment="Top" Width="89" Click="BtnGenerate_Click" />
+        <Label Content="Countersign:" FontSize="14" Height="28" HorizontalAlignment="Left" Margin="12,80,0,0" Name="label4" VerticalAlignment="Top" />
+        <TextBox FontSize="14" Height="86" HorizontalAlignment="Right" Margin="0,106,14,0" Name="txtBoxCountersign" TextWrapping="Wrap" VerticalAlignment="Top" Width="479" />
+        <Button Content="Restore" Height="29" HorizontalAlignment="Left" Margin="13,375,0,0" Name="btnRestore" VerticalAlignment="Top" Width="89" Click="btnRestore_Click" />
+    </Grid>
+</Window>

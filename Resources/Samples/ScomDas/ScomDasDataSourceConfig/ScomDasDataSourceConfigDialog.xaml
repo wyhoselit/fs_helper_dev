@@ -1,0 +1,80 @@
+﻿<Window xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:aur="clr-namespace:Aurora.Resources;assembly=AuroraResources"
+        Width="416" 
+        Height="544" 
+        Title="Foreshow Connector vnn.nnnn.nnnn.nnn for SCOM"
+        x:Class="ScomDasDataSourceConfig.ScomDasDataSourceConfigDialog"
+        WindowStyle="SingleBorderWindow"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize" Topmost="True">
+    <Window.Content>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition MinHeight="10" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="193*" />
+                <ColumnDefinition Width="201*" />
+            </Grid.ColumnDefinitions>
+            <GroupBox x:Name="GroupBox1" Margin="5,5,5,360" Header="{x:Static aur:AuroraResourceStringManager.DATA_SOURCES}" DockPanel.Dock="Top" Grid.ColumnSpan="2">
+                <GroupBox.Content>
+                    <ListBox x:Name="_systemDataSourceListBox" MinHeight="50" />
+                </GroupBox.Content>
+            </GroupBox>
+            <DockPanel Height="23.2766666666667" Margin="17,0,14,332" VerticalAlignment="Bottom" Grid.ColumnSpan="2">
+                <Label x:Name="Label1" MinWidth="100" Content="{x:Static aur:AuroraResourceStringManager.NAME}" Padding="0,2,0,0" />
+                <TextBox x:Name="_txtboxDataSourceName" />
+            </DockPanel>
+            <DockPanel Height="23.2766666666666" Margin="16,0,13,304" VerticalAlignment="Bottom" Grid.ColumnSpan="2">
+                <Label x:Name="Label3" MinWidth="100" Content="Server Name" ToolTip="The Management Server of System Center Operations Manager" Padding="0,2,0,0" />
+                <TextBox x:Name="_txtboxComputer" />
+            </DockPanel>
+            <DockPanel Height="23.2766666666666" Margin="16,0,13,276" VerticalAlignment="Bottom" Grid.ColumnSpan="2">
+                <Label x:Name="Label4" MinWidth="100" Content="User Name" Padding="0,2,0,0" />
+                <TextBox x:Name="_txtboxUser" />
+            </DockPanel>
+            <DockPanel Height="23.2766666666666" Margin="16,0,13,247" VerticalAlignment="Bottom" Grid.ColumnSpan="2">
+                <Label x:Name="Label5" MinWidth="100" Content="Password" Padding="0,2,0,0" />
+                <PasswordBox 
+                    Name="_txtboxPwd" />
+            </DockPanel>
+            <DockPanel Height="23.2766666666666" Margin="16,0,13,218" VerticalAlignment="Bottom" Grid.ColumnSpan="2">
+                <Label x:Name="Label6" MinWidth="100" Content="Domain" Padding="0,2,0,0" />
+                <TextBox x:Name="_txtboxDomain" />
+            </DockPanel>
+            <DockPanel Height="23.2766666666666" Margin="16,0,13,188" VerticalAlignment="Bottom" Grid.ColumnSpan="2">
+                <Label x:Name="Label2" MinWidth="100" Content="{x:Static aur:AuroraResourceStringManager.UPDATE_RATE_MS}" Height="Auto" VerticalAlignment="Center" VerticalContentAlignment="Center" Padding="0,1,0,0" />
+                <TextBox x:Name="_txtboxDataSourceUpdateRate" />
+            </DockPanel>
+
+            <DockPanel Height="28" Margin="0,0,13,124" VerticalAlignment="Bottom" LastChildFill="False" HorizontalAlignment="Right" Grid.ColumnSpan="2" Width="365">
+                <Button x:Name="_cancelButton" MinWidth="65" IsEnabled="False" Content="{x:Static aur:AuroraResourceStringManager.CANCEL}" DockPanel.Dock="Right" />
+                <Button x:Name="_deleteButton" MinWidth="65" IsEnabled="False" Content="{x:Static aur:AuroraResourceStringManager.DELETE}" DockPanel.Dock="Right" />
+                <Button x:Name="_applyButton" MinWidth="65" IsEnabled="False" Content="{x:Static aur:AuroraResourceStringManager.APPLY}" DockPanel.Dock="Right" />
+                <Button x:Name="_addButton" MinWidth="65" Content="{x:Static aur:AuroraResourceStringManager.ADD}" DockPanel.Dock="Right" />
+                <Button Content="TEST" MinWidth="65" Name="_testButton" MaxHeight="28" MaxWidth="65" DockPanel.Dock="Left" HorizontalContentAlignment="Center" HorizontalAlignment="Left" IsEnabled="False" />
+            </DockPanel>
+            <DockPanel Height="37" HorizontalAlignment="Right" Name="dockPanel1" VerticalAlignment="Bottom" Width="367" Grid.ColumnSpan="2" Margin="0,0,13,89" MaxHeight="28">
+                <Button x:Name="btnClose" Width="96" Height="37" HorizontalAlignment="Right" VerticalAlignment="Stretch" FontFamily="Arial" FontSize="12" Content="{x:Static aur:AuroraResourceStringManager.CLOSE}" IsCancel="True" Grid.Column="1" DockPanel.Dock="Right" MaxHeight="28" />
+
+
+            </DockPanel>
+            <GroupBox DockPanel.Dock="Bottom" Grid.ColumnSpan="2" Margin="5,0,5,5" Name="groupBox2" Header="License Key:" VerticalAlignment="Bottom">
+                <TextBox Height="47" Name="_txtboxKey" Width="Auto" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" AllowDrop="False" VerticalAlignment="Stretch" />
+            </GroupBox>
+            <DockPanel Grid.ColumnSpan="2" Height="23.2766666666666" Margin="16,0,13,159" VerticalAlignment="Bottom">
+                <Label Height="Auto" MinWidth="100" Name="label7" Content="Retrieve N Alerts:" ToolTip="The values can be numbers in the range of 0–N. Enter 0 for unlimited." Padding="0,3,0,0" />
+                <TextBox Name="_txtboxNAlerts" Height="24" Width="40" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,0,0,-0.8" />
+                <Label Content="N States:" Height="23.2" MinWidth="80" Name="label8" ToolTip="The values can be numbers in the range of 0–N. Enter 0 for unlimited." Padding="5,2,0,0" Margin="0,0,0,0.2" Width="40" HorizontalAlignment="Left" VerticalAlignment="Center" />
+                <TextBox Height="24" x:Name="_txtboxNStates" Width="40" VerticalAlignment="Center" HorizontalAlignment="Left" />
+                <Label Content="Top N Perfs:" Height="Auto" MinWidth="80" x:Name="label9" ToolTip="The values can be numbers in the range of 0–N. Enter 0 for unlimited." Width="70" Padding="5,2,0,0" />
+                <TextBox Height="24" x:Name="_txtboxTopN" Width="40" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="0,-0.4" />
+            </DockPanel>
+        </Grid>
+    </Window.Content>
+</Window>
+
+    
+    

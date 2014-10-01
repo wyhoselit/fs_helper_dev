@@ -1,0 +1,115 @@
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.pdb
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\AuroraCommon.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\AuroraDesigner.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\AuroraInterfaces.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\AuroraResources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\AuroraTools.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\GenericBinding.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\PanelLibrary.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.pdb
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\de\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\fr\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\it\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\ko\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\pl\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\pt\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\bin\Debug\ru\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\obj\Debug\ResolveAssemblyReference.cache
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.baml
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.g.cs
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig_MarkupCompile.cache
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.g.resources
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.pdb
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.pdb
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraCommon.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraDesigner.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraInterfaces.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraResources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraTools.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\GenericBinding.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\PanelLibrary.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.pdb
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\de\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\fr\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\it\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ko\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\pl\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\pt\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ru\AuroraResources.resources.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ResolveAssemblyReference.cache
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.baml
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.g.cs
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig_MarkupCompile.cache
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.g.resources
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.pdb
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.dll
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.pdb
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.dll
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.pdb
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.csprojResolveAssemblyReference.cache
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.baml
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.g.cs
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig_MarkupCompile.cache
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.g.resources
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.dll
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.pdb
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.dll
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.pdb
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.csprojResolveAssemblyReference.cache
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.baml
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.g.cs
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig_MarkupCompile.cache
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.g.resources
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.dll
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.pdb
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.dll
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.pdb
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.dll
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.pdb
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.dll
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.pdb
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.csprojResolveAssemblyReference.cache
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.baml
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.g.cs
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig_MarkupCompile.cache
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.g.resources
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.dll
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.pdb
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasDataSourceConfig.pdb
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AlarmingLibrary.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraCommon.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraDesigner.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraInterfaces.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraResources.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\AuroraTools.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\GenericBinding.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\PanelLibrary.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ScomDasGenericClient.pdb
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\de\AuroraResources.resources.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\fr\AuroraResources.resources.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\it\AuroraResources.resources.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ko\AuroraResources.resources.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\pl\AuroraResources.resources.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\pt\AuroraResources.resources.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\ru\AuroraResources.resources.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\bin\Debug\zh-CHS\AuroraResources.resources.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.csprojResolveAssemblyReference.cache
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.baml
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.g.cs
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig_MarkupCompile.cache
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.g.resources
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.pdb
+E:\Documents\All New Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.csprojResolveAssemblyReference.cache
+E:\Documents\All New Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.baml
+E:\Documents\All New Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfigDialog.g.cs
+E:\Documents\All New Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig_MarkupCompile.cache
+E:\Documents\All New Projects\ScomDas Project - Current\ScomDasDataSourceConfig\obj\Debug\ScomDasDataSourceConfig.g.resources

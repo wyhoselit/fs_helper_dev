@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5A4613CB-BABA-41FC-B0CB-6E9E7BD57498}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ScomDasDataSourceConfig</RootNamespace>
+    <AssemblyName>ScomDasDataSourceConfig</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>sgkey.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AlarmingLibrary">
+      <HintPath>C:\Program Files (x86)\Mobiform Software\Status Vision Designer\AlarmingLibrary.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="AuroraCommon">
+      <HintPath>C:\Program Files (x86)\Mobiform Software\Status Vision Designer\AuroraCommon.dll</HintPath>
+    </Reference>
+    <Reference Include="AuroraDesigner">
+      <HintPath>C:\Program Files (x86)\Mobiform Software\Status Vision Designer\AuroraDesigner.dll</HintPath>
+    </Reference>
+    <Reference Include="AuroraInterfaces">
+      <HintPath>C:\Program Files (x86)\Mobiform Software\Status Vision Designer\AuroraInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="AuroraResources">
+      <HintPath>C:\Program Files (x86)\Mobiform Software\Status Vision Designer\AuroraResources.dll</HintPath>
+    </Reference>
+    <Reference Include="AuroraTools">
+      <HintPath>C:\Program Files (x86)\Mobiform Software\Status Vision Designer\AuroraTools.dll</HintPath>
+    </Reference>
+    <Reference Include="GenericBinding">
+      <HintPath>C:\Program Files (x86)\Mobiform Software\Status Vision Designer\GenericBinding.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.EnterpriseManagement.OperationsManager, Version=7.0.5000.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Program Files\System Center Operations Manager 2007\SDK Binaries\Microsoft.EnterpriseManagement.OperationsManager.dll</HintPath>
+    </Reference>
+    <Reference Include="PanelLibrary">
+      <HintPath>C:\Program Files (x86)\Mobiform Software\Status Vision Designer\PanelLibrary.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Xaml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="UIAutomationProvider" />
+    <Reference Include="UIAutomationTypes" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ScomDasDataSourceConfigDialog.xaml.cs">
+      <DependentUpon>ScomDasDataSourceConfigDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="ScomDasDataSourceConfig.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ScomDasDataSourceConfiguration.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="ScomDasDataSourceConfigDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ScomDasGenericClientWindows\ScomDasGenericClient.csproj">
+      <Project>{a20ac7fc-6da3-4bcc-b0f4-b9633459ae4a}</Project>
+      <Name>ScomDasGenericClient</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="sgkey.snk" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

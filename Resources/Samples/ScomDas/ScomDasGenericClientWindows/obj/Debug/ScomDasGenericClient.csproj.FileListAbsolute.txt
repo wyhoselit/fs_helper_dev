@@ -1,0 +1,32 @@
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.pdb
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasGenericClientWindows\bin\Debug\GenericBinding.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasGenericClientWindows\obj\Debug\ResolveAssemblyReference.cache
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.pdb
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.pdb
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\GenericBinding.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ResolveAssemblyReference.cache
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.dll
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.pdb
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.dll
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.pdb
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.dll
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.pdb
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.dll
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.pdb
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.dll
+C:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.pdb
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.dll
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.pdb
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.dll
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.pdb
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.csprojResolveAssemblyReference.cache
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\ScomDasGenericClient.pdb
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasGenericClientWindows\bin\Debug\GenericBinding.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.dll
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.pdb
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.csprojResolveAssemblyReference.cache
+E:\Documents\All New Projects\ScomDas Project - Current\ScomDasGenericClientWindows\obj\Debug\ScomDasGenericClient.csprojResolveAssemblyReference.cache

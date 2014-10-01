@@ -1,0 +1,74 @@
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.exe
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.pdb
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ResolveAssemblyReference.cache
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.baml
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.g.cs
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\App.g.cs
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen_MarkupCompile.cache
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.g.resources
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.Properties.Resources.resources
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\GenerateResource.read.1.tlog
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\GenerateResource.write.1.tlog
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.exe
+C:\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.pdb
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.exe
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.pdb
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.exe
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.pdb
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.csprojResolveAssemblyReference.cache
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.baml
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.g.cs
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\App.g.cs
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen_MarkupCompile.cache
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.g.resources
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.Properties.Resources.resources
+D:\Frank data\Copy for WIn7 to Win8\Users\frankchou\Documents\Visual Studio 2010\Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.csproj.GenerateResource.Cache
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.exe
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.pdb
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.exe
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.pdb
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.csprojResolveAssemblyReference.cache
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.baml
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.g.cs
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\App.g.cs
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen_MarkupCompile.cache
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.g.resources
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.Properties.Resources.resources
+C:\Users\S230u\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.csproj.GenerateResource.Cache
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.exe
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.pdb
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.exe
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.pdb
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.csprojResolveAssemblyReference.cache
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.baml
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.g.cs
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\App.g.cs
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen_MarkupCompile.cache
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.g.resources
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.Properties.Resources.resources
+D:\Copy\Documents\Projects\2013 SCOM Connector\For SCOM 2007 SDK\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.csproj.GenerateResource.Cache
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.exe
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.pdb
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.exe
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.pdb
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.baml
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.g.cs
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\App.g.cs
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen_MarkupCompile.cache
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.g.resources
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.Properties.Resources.resources
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.csproj.GenerateResource.Cache
+E:\Share\For SCOM 2007 SDK - Copy\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.csprojResolveAssemblyReference.cache
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.exe
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.pdb
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.exe
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\bin\Debug\ForeshowKeyGen.pdb
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.baml
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\MainWindow.g.cs
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\App.g.cs
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen_MarkupCompile.cache
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.g.resources
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.Properties.Resources.resources
+E:\Documents\All New Projects\ScomDas Project - Current\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.csproj.GenerateResource.Cache
+D:\Projects\foreshow-helper\Resources\Samples\ScomDas\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.exe
+D:\Projects\foreshow-helper\Resources\Samples\ScomDas\ForeshowKeyGen\ForeshowKeyGen\obj\x86\Debug\ForeshowKeyGen.pdb
