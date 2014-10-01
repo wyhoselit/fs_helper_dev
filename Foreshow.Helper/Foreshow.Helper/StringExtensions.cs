@@ -1,18 +1,37 @@
 ﻿using Foreshow.Helper.Model;
 using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Security;
+using System.Text;
 using System.Text.RegularExpressions;
 
 namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        public static string Add(this string str, params object[] args)
+        {
+            StringBuilder sb = new StringBuilder();
+            sb.Append(str);
+
+            foreach (var add in args)
+            {
+                sb.Append(add.ToString());
+            }
+            return sb.ToString();
+        }
+
         public static string Repeat(this string str, int multiplier)
         {
             return String.Concat(Enumerable.Repeat(str, multiplier));
+        }
+
+        public static List<string> JsonToList(this string str)
+        {
+            return JsonConvert.DeserializeObject<List<string>>(str);
         }
 
         public static string ToJson(this Object obj)

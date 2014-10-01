@@ -9,15 +9,19 @@ namespace Foreshow.Helper.SCOM.SDK
     public class SCOMHelper : ISCOMHelper
     {
         private readonly ManagementGroup _managementGroup;
-        private OperationStatus _scomHelperStatus = new OperationStatus{Status = true};
+        private OperationStatus _scomHelperStatus = new OperationStatus { Status = true };
 
-        public OperationStatus ManagementGroupStatus {
+        public OperationStatus ManagementGroupStatus
+        {
             get { return _scomHelperStatus; }
-        } 
+        }
+
         public SCOMHelper(SCOMManagementServer managementServer)
         {
             try
             {
+                _scomHelperStatus.Stopwatch.Reset();
+                _scomHelperStatus.Stopwatch.Start();
                 if (managementServer.Username.IsNull() || String.IsNullOrEmpty(managementServer.Username))
                 {
                     _managementGroup = new ManagementGroup(managementServer.Server);
@@ -32,9 +36,22 @@ namespace Foreshow.Helper.SCOM.SDK
                     };
                     _managementGroup = new ManagementGroup(mgConnectionSetting);
                 }
+                _scomHelperStatus.Stopwatch.Stop();
+            }
+            catch (ServerDisconnectedException sde)
+            {
+                _scomHelperStatus.Stopwatch.Stop();
+                _scomHelperStatus = OperationStatus.CreateFromException("Connection Failed.", sde);
+                // Call custom method to prompt the user for credentials if needed.
+            }
+            catch (ServiceNotRunningException snr)
+            {
+                _scomHelperStatus.Stopwatch.Stop();
+                _scomHelperStatus = OperationStatus.CreateFromException("Management SDK Service not Running.", snr);
             }
             catch (Exception ex)
             {
+                _scomHelperStatus.Stopwatch.Stop();
                 _scomHelperStatus = OperationStatus.CreateFromException("Initialize Management Group Error", ex);
             }
         }
@@ -43,21 +60,52 @@ namespace Foreshow.Helper.SCOM.SDK
         {
             try
             {
+                _scomHelperStatus.Stopwatch.Reset();
+                _scomHelperStatus.Stopwatch.Start();
                 _managementGroup = new ManagementGroup(managementGroupConnection);
+                _scomHelperStatus.Stopwatch.Stop();
+            }
+            catch (ServerDisconnectedException sde)
+            {
+                _scomHelperStatus.Stopwatch.Stop();
+                _scomHelperStatus = OperationStatus.CreateFromException("Connection Failed.", sde);
+                // Call custom method to prompt the user for credentials if needed.
+            }
+            catch (ServiceNotRunningException snr)
+            {
+                _scomHelperStatus.Stopwatch.Stop();
+                _scomHelperStatus = OperationStatus.CreateFromException("Management SDK Service not Running.", snr);
             }
             catch (Exception ex)
             {
+                _scomHelperStatus.Stopwatch.Stop();
                 _scomHelperStatus = OperationStatus.CreateFromException("Initialize Management Group Error", ex);
             }
         }
+
         public SCOMHelper(string managementServer)
         {
             try
             {
+                _scomHelperStatus.Stopwatch.Reset();
+                _scomHelperStatus.Stopwatch.Start();
                 _managementGroup = new ManagementGroup(managementServer);
+                _scomHelperStatus.Stopwatch.Stop();
+            }
+            catch (ServerDisconnectedException sde)
+            {
+                _scomHelperStatus.Stopwatch.Stop();
+                _scomHelperStatus = OperationStatus.CreateFromException("Connection Failed.", sde);
+                // Call custom method to prompt the user for credentials if needed.
+            }
+            catch (ServiceNotRunningException snr)
+            {
+                _scomHelperStatus.Stopwatch.Stop();
+                _scomHelperStatus = OperationStatus.CreateFromException("Management SDK Service not Running.", snr);
             }
             catch (Exception ex)
             {
+                _scomHelperStatus.Stopwatch.Stop();
                 _scomHelperStatus = OperationStatus.CreateFromException("Initialize Management Group Error", ex);
             }
         }
@@ -69,8 +117,10 @@ namespace Foreshow.Helper.SCOM.SDK
                 _scomHelperStatus.Status = false;
                 _scomHelperStatus.Message = "ManagementGroup is null";
             }
-
+            _scomHelperStatus.Stopwatch.Reset();
+            _scomHelperStatus.Stopwatch.Start();
             _managementGroup = managementGroup;
+            _scomHelperStatus.Stopwatch.Stop();
         }
 
         public ManagementGroup GetManagementGroup()
@@ -81,15 +131,18 @@ namespace Foreshow.Helper.SCOM.SDK
         public OperationStatus GetManagementGroupname()
         {
             var optStatus = new OperationStatus() { Status = true };
+            optStatus.Stopwatch.Start();
             try
             {
                 optStatus.OperationID = _managementGroup.Name;
+                optStatus.Stopwatch.Stop();
                 return optStatus;
             }
             catch (ServerDisconnectedException sde)
             {
-                return OperationStatus.CreateFromException("Connection Failed.", sde);
+                optStatus = OperationStatus.CreateFromException("Connection Failed.", sde);
 
+                return optStatus;
                 // Call custom method to prompt the user for credentials if needed.
             }
             catch (ServiceNotRunningException snr)
@@ -98,6 +151,8 @@ namespace Foreshow.Helper.SCOM.SDK
             }
             catch (Exception ex)
             {
+                optStatus.Stopwatch.Stop();
+                _scomHelperStatus.Stopwatch = optStatus.Stopwatch;
                 if (_managementGroup.IsNull()) return _scomHelperStatus;
                 return OperationStatus.CreateFromException("Connect to Management Server Failed.", ex);
             }

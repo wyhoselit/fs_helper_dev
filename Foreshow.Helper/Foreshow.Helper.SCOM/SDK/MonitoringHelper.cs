@@ -1,4 +1,5 @@
-﻿using Foreshow.Helper.Model;
+﻿using System.Threading.Tasks;
+using Foreshow.Helper.Model;
 using Foreshow.Helper.Model.SCOM;
 using Foreshow.Helper.SCOM.Helper;
 using Microsoft.EnterpriseManagement;
@@ -45,6 +46,10 @@ namespace Foreshow.Helper.SCOM.SDK
             _managementGroup = managementGroup;
         }
 
+        public MonitoringHelper(SCOMManagementServer managemntServer, int timeout)
+        {
+            //http://stackoverflow.com/questions/4238345/asynchronously-wait-for-taskt-to-complete-with-timeout
+        }
         /// <summary>
         /// Gets all classes.
         /// </summary>

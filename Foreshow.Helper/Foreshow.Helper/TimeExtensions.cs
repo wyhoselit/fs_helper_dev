@@ -6,6 +6,19 @@ namespace Foreshow.Helper
 {
     public static class TimeExtensions
     {
+        //http://msdn.microsoft.com/en-us/library/system.diagnostics.stopwatch.elapsed(v=vs.110).aspx
+
+        public static string ToElapsedTime(this TimeSpan timeSpan)
+        {
+            return "{0:00} D:{1:00}:{2:00}:{3:00}.{4:00}".FormatString(
+                timeSpan.Days,
+                timeSpan.Hours,
+                timeSpan.Minutes,
+                timeSpan.Seconds,
+                timeSpan.Milliseconds /10
+                );
+        }
+
 
         //http://stackoverflow.com/questions/11/how-do-i-calculate-relative-time?page=1&tab=votes#tab-top
         /// <summary>

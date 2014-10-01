@@ -1,9 +1,7 @@
-﻿using System.Globalization;
-using Foreshow.Helper.Model.SCOM;
+﻿using Foreshow.Helper.Model.SCOM;
 using Foreshow.Helper.SCOM.SDK;
-using System;
 using System.Collections.Generic;
-using Microsoft.EnterpriseManagement.Configuration;
+using System.Diagnostics;
 
 namespace Foreshow.Helper.SCOM.Sample
 {
@@ -16,15 +14,19 @@ namespace Foreshow.Helper.SCOM.Sample
             SCOMMPClass.SystemWebSite,
             SCOMMPClass.SystemDatabase
         };
+
+        private static Stopwatch runningTime = new Stopwatch();
+        private static Stopwatch functionTime = new Stopwatch();
+
         private static void Main(string[] args)
         {
             LoggingExtensions.Logging.Log.InitializeWith<LoggingExtensions.log4net.Log4NetLog>();
             var bar = "=".Repeat(100);
 
-            DateTime startTime = DateTime.Now;
-            "Starting @ {0}".FormatString(startTime.ToString()).Log().Info(() => "{0}\n".FormatString(bar));
+            runningTime.Start();
+            "Starting @ {0}".FormatString(runningTime.ToString()).Log().Info(() => "{0}\n".FormatString(bar));
             // Setting SCOM Manager Server connection Infomation
-
+            functionTime.Start();
             SCOMManagementServer scomServer = new SCOMManagementServer
                                                                                                                         {
                                                                                                                             Server = "10.2.1.15",
@@ -32,42 +34,46 @@ namespace Foreshow.Helper.SCOM.Sample
                                                                                                                             Username = "slowhand_huang",
                                                                                                                             SecurePassword = "zj6vu.4".ToSecure()
                                                                                                                         };
-            scomServer.Log().Info(() => "Connection to {0} @ {1}".FormatString(
+            functionTime.Stop();
+            scomServer.Log().Info(() => "Connection to {0} @ {1} ms".FormatString(
                                                         scomServer.ToJson()
-                                                        , startTime.ToRelativeDateString(false)
+                                                        , functionTime.ElapsedMilliseconds
                                                         ));
 
-
             // Get Monitoring Helper
-            "Main".Log().Info("Get Monitoring Helper @ {0}".FormatString(startTime.ToRelativeDateString(false)));
+            functionTime.Reset();
+            functionTime.Start();
             MonitoringHelper monitoringHelper = new MonitoringHelper(scomServer);
-
+            functionTime.Stop();
+            "Main".Log().Info("Get Monitoring Helper @ {0} ms".FormatString(functionTime.ElapsedMilliseconds));
 
             if (!monitoringHelper.ManagementGroupStatus.Status)
             {
-                "Main".Log().Error("Connections Error: {0}\n Exception: {1}".FormatString(
+                runningTime.Stop();
+                "Main".Log().Error("Connections Error: {0}\n Exception: {1}\n {2} ms".FormatString(
                     monitoringHelper.ManagementGroupStatus.Message
-                    ,monitoringHelper.ManagementGroupStatus.ExceptionMessage
+                    , monitoringHelper.ManagementGroupStatus.ExceptionMessage
+                    , runningTime.ElapsedMilliseconds
                     ));
 
                 return;
             }
 
-            "Main".Log().Info("Set Monitoring Helper@ {0}".FormatString(startTime.ToRelativeDateString(false)));
-
-            "Main".Log().Info("Set MP Class List@ {0}".FormatString(startTime.ToRelativeDateString(false)));
-
             foreach (var mpClass in MpClassList)
             {
-                mpClass.Log().Info("Index {0} @ {1}".FormatString(
-                    MpClassList.IndexOf(mpClass),
-                    startTime.ToRelativeDateString(false)));
-                var startGetSCOM = DateTime.Now;
+                functionTime.Reset();
+                functionTime.Start();
+
+                mpClass.Log().Info("Index {0} ".FormatString(
+                    MpClassList.IndexOf(mpClass)
+                    ));
 
                 var healthStateList = monitoringHelper.GetHealthStateList(mpClass);
-                "Get HealthState".Log().Info("{0} @ {1}".FormatString(
+                functionTime.Stop();
+                "Get HealthState".Log().Info("{0} @ {1}ms".FormatString(
                     healthStateList.Name,
-                    startGetSCOM.ToRelativeDateString(false)));
+                    functionTime.ElapsedMilliseconds
+                    ));
                 PrintHealthStateList(healthStateList);
             }
             /*
@@ -79,8 +85,8 @@ namespace Foreshow.Helper.SCOM.Sample
                             );
             }
             */
-
-            "@Total Running {0}".FormatString(startTime.ToRelativeDateString(false)).Log().Info(() => "\n{0}".FormatString(bar));
+            runningTime.Stop();
+            "@Total Running {0}".FormatString(runningTime.Elapsed.ToElapsedTime()).Log().Info(() => "\n{0}".FormatString(bar));
         }
 
         private static void PrintHealthStateList(HealthStateList healthStateList)
@@ -96,8 +102,31 @@ namespace Foreshow.Helper.SCOM.Sample
 
                 foreach (var healthStateView in healthStateList.HealthStateViewsTop(healthGroup.SCOMHealthState, 5))
                 {
-                    var view = healthStateView;
-                    healthStateView.DisplayNameShortFormat.Log().Info(() => view.ToJson());
+                    var monitorItem = healthStateView;
+                    var message = "{0}".FormatString(
+                                 "{0} State Since: {1}".FormatString(
+                                     monitorItem.SCOMHealthState
+                                     , monitorItem.StateLastModified.Value.ToLocalTime().ToRelativeDateString(false)
+                                 )
+                                 );
+                    message = message.Add(
+                        "\n{0} Since: {1}".FormatString(
+                                monitorItem.IsAvailable ? "[Available]" : "[Not Available]"
+                                , (monitorItem.StateLastModified.IsNotNull()) ?
+                                    monitorItem.StateLastModified.Value.ToLocalTime().ToRelativeDateString(false)
+                                    : "NA"
+                                )
+                        );
+                    if (monitorItem.InMaintenanceMode)
+                    {
+                        message = message.Add(
+                              "\n[Maintenance] @ {0}".FormatString(
+                                  monitorItem.MaintenanceModeLastModified.Value.ToLocalTime().ToRelativeDateString(false)
+                                  )
+                              );
+                    }
+                    "Message".Log().Info(() => message);
+                    healthStateView.DisplayNameShortFormat.Log().Info(() => monitorItem.ToJson());
                 }
             }
         }

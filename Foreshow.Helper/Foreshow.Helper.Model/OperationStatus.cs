@@ -8,26 +8,48 @@ namespace Foreshow.Helper.Model
     public class OperationStatus
     {
         private IList<string> _trace = new List<string>();
-        private IList<string> _message = new List<string>();
+        private IList<string> _messages = new List<string>();
+        private string _message = string.Empty;
+        private Stopwatch _stopWatch = new Stopwatch();
 
         public bool Status { get; set; }
 
         public int RecordsAffected { get; set; }
 
-        public string Message { get; set; }
+        public string Message
+        {
+            get
+            {
+                if (this.Stopwatch.ElapsedMilliseconds > 0)
+                    return String.Format("{0} @ Runtime: {1}s", _message, Stopwatch.ElapsedMilliseconds / 1000);
+                else return _message;
+            }
+            set { _message += ((_message.Length > 0) ? ";" : "") + value; }
+        }
 
-        public IList<string> Messages {
-            get { return _message; }
-            set{
+        public Stopwatch Stopwatch
+        {
+            //http://stackoverflow.com/questions/243351/environment-tickcount-vs-datetime-now
+            //http://stackoverflow.com/questions/28637/is-datetime-now-the-best-way-to-measure-a-functions-performance
+            get { return _stopWatch; }
+            set { _stopWatch = value; }
+        }
+
+        public IList<string> Messages
+        {
+            get { return _messages; }
+            set
+            {
                 if (value != null)
                 {
-                    _message.Add(String.Format("{0}: {1}"
+                    _messages.Add(String.Format("{0}: {1}"
                                     , DateTime.Now.ToString("MM/dd HH:mm:ss")
                                     , value.ToString()
                                     ));
                 }
             }
         }
+
         public IList<string> Traces
         {
             get { return _trace; }
