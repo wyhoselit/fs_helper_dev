@@ -1,9 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Foreshow.Helper.Model
 {
@@ -26,7 +23,7 @@ namespace Foreshow.Helper.Model
                 if (value != null)
                 {
                     _trace.Add(String.Format("{0}: {1}"
-                                    ,DateTime.Now.ToString("MM/dd HH:mm:ss")
+                                    , DateTime.Now.ToString("MM/dd HH:mm:ss")
                                     , value.ToString()
                                     ));
                 }
@@ -76,5 +73,4 @@ namespace Foreshow.Helper.Model
             return opStatus;
         }
     }
-
 }

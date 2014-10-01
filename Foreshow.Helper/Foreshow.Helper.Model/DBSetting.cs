@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Foreshow.Helper.Model
+﻿namespace Foreshow.Helper.Model
 {
     public class DBSetting
     {
