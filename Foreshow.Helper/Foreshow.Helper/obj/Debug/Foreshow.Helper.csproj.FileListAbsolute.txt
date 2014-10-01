@@ -1,0 +1,8 @@
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper\bin\Debug\Foreshow.Helper.dll.config
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper\bin\Debug\Foreshow.Helper.dll
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper\bin\Debug\Foreshow.Helper.pdb
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper\bin\Debug\Foreshow.Helper.Model.dll
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper\bin\Debug\Foreshow.Helper.Model.pdb
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper\obj\Debug\Foreshow.Helper.csprojResolveAssemblyReference.cache
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper\obj\Debug\Foreshow.Helper.dll
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper\obj\Debug\Foreshow.Helper.pdb

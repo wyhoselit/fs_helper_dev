@@ -39,9 +39,10 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="DBSetting.cs" />
+    <Compile Include="DB\DBSetting.cs" />
     <Compile Include="OperationStatus.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SCOM\ManagementServer.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
