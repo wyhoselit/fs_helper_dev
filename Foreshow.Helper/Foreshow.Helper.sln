@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper.SCOM", "For
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SCOM.SDK.Samples", "SCOM.SDK.Samples\SCOM.SDK.Samples.csproj", "{1A03D9FD-29B7-4919-88F8-19E19231E8FC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Pulseway.Plugin.SCOM", "Foreshow.Pulseway.Plugin.SCOM\Foreshow.Pulseway.Plugin.SCOM.csproj", "{7DF8EF09-FA80-4BD2-A0F5-0381FA0FA6D6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -39,6 +41,10 @@ Global
 		{1A03D9FD-29B7-4919-88F8-19E19231E8FC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1A03D9FD-29B7-4919-88F8-19E19231E8FC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1A03D9FD-29B7-4919-88F8-19E19231E8FC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DF8EF09-FA80-4BD2-A0F5-0381FA0FA6D6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DF8EF09-FA80-4BD2-A0F5-0381FA0FA6D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DF8EF09-FA80-4BD2-A0F5-0381FA0FA6D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DF8EF09-FA80-4BD2-A0F5-0381FA0FA6D6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
