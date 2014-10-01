@@ -15,3 +15,5 @@ D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Entit
 D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\EntityFramework.SqlServer.dll
 D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\EntityFramework.xml
 D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\EntityFramework.SqlServer.xml
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Repos\FsScomDB.mdf
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Repos\FsScomDB_log.ldf

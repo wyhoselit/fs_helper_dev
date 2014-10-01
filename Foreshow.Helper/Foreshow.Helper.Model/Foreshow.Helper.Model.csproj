@@ -43,13 +43,16 @@
     <Compile Include="OperationStatus.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCOM\AlertView.cs" />
+    <Compile Include="SCOM\HealthState.cs" />
     <Compile Include="SCOM\HealthStateView.cs" />
     <Compile Include="SCOM\ManagementServer.cs" />
+    <Compile Include="SCOM\MonitoringObject.cs" />
     <Compile Include="SCOM\PerformanceView.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.XML" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
