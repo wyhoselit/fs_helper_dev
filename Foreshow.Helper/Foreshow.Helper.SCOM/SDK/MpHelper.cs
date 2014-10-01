@@ -1,7 +1,6 @@
 ﻿using Foreshow.Helper.Model;
 using Foreshow.Helper.Model.SCOM;
 using Microsoft.EnterpriseManagement;
-using Microsoft.EnterpriseManagement.Common;
 using Microsoft.EnterpriseManagement.Configuration;
 using System;
 using System.Collections.Generic;
@@ -9,74 +8,32 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using System.Text;
 
 namespace Foreshow.Helper.SCOM.SDK
 {
     public class MpHelper : IMPHelper
     {
         private readonly ManagementGroup _managementGroup;
-        private OperationStatus _mpHelperStatus;
 
-        public MpHelper(ManagementServer managementServer)
+        public MpHelper(SCOMManagementServer managementServer)
         {
-            try
-            {
-                if (managementServer.Username.IsNull() || String.IsNullOrEmpty(managementServer.Username))
-                {
-                    _managementGroup = new ManagementGroup(managementServer.Server);
-                }
-                else
-                {
-                    var mgConnectionSetting = new ManagementGroupConnectionSettings(managementServer.Server)
-                    {
-                        Domain = managementServer.Domain,
-                        UserName = managementServer.Username,
-                        Password = managementServer.Password
-                    };
-                    _managementGroup = new ManagementGroup(mgConnectionSetting);
-                }
-            }
-            catch (Exception ex)
-            {
-                _mpHelperStatus = OperationStatus.CreateFromException("Initialize Management Group Error", ex);
-            }
+            _managementGroup = new SCOMHelper(managementServer).GetManagementGroup();
         }
 
         public MpHelper(ManagementGroupConnectionSettings managementGroupConnection)
         {
-            _managementGroup = new ManagementGroup(managementGroupConnection);
+            _managementGroup = new SCOMHelper(managementGroupConnection).GetManagementGroup();
         }
 
         public MpHelper(string managementServer)
         {
             _managementGroup =
-                new ManagementGroup(managementServer);
+                 new SCOMHelper(managementServer).GetManagementGroup();
         }
 
-        public OperationStatus GetManagementGroupname()
+        public MpHelper(ManagementGroup managementGroup)
         {
-            var optStatus = new OperationStatus() { Status = true };
-            try
-            {
-                optStatus.OperationID = _managementGroup.Name;
-                return optStatus;
-            }
-            catch (ServerDisconnectedException sde)
-            {
-                return OperationStatus.CreateFromException("Connection Failed.", sde);
-
-                // Call custom method to prompt the user for credentials if needed.
-            }
-            catch (ServiceNotRunningException snr)
-            {
-                return OperationStatus.CreateFromException("Management SDK Service not Running.", snr);
-            }
-            catch (Exception ex)
-            {
-                if (_managementGroup.IsNull()) return _mpHelperStatus;
-                return OperationStatus.CreateFromException("Connect to Management Server Failed.", ex);
-            }
+            _managementGroup = managementGroup;
         }
 
         public OperationStatus ImportMPFolder(string mpFolder)
@@ -161,7 +118,6 @@ namespace Foreshow.Helper.SCOM.SDK
             }
             catch (Exception ex)
             {
-                if (_managementGroup.IsNull()) return _mpHelperStatus;
                 return OperationStatus.CreateFromException("Import MP File path Fail.", ex);
             }
         }
@@ -241,10 +197,8 @@ namespace Foreshow.Helper.SCOM.SDK
             }
             catch (Exception ex)
             {
-                if (_managementGroup.IsNull()) return _mpHelperStatus;
                 return OperationStatus.CreateFromException("Remove Management Pack Error", ex);
             }
         }
     }
-
 }

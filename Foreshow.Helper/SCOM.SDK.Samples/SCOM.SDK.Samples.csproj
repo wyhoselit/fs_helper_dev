@@ -9,8 +9,9 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>SCOM.SDK.Samples</RootNamespace>
     <AssemblyName>SCOM.SDK.Samples</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -55,6 +56,20 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
+      <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
+      <Name>Foreshow.Helper.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Foreshow.Helper.SCOM\Foreshow.Helper.SCOM.csproj">
+      <Project>{42601684-f1a9-4926-b50d-ec0bae46df7f}</Project>
+      <Name>Foreshow.Helper.SCOM</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Foreshow.Helper\Foreshow.Helper.csproj">
+      <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
+      <Name>Foreshow.Helper</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

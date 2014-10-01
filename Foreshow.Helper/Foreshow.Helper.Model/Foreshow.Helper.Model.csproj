@@ -43,10 +43,11 @@
     <Compile Include="OperationStatus.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCOM\AlertView.cs" />
-    <Compile Include="SCOM\HealthState.cs" />
+    <Compile Include="SCOM\HealthStateGroup.cs" />
+    <Compile Include="SCOM\SCOMHealthState.cs" />
     <Compile Include="SCOM\HealthStateView.cs" />
-    <Compile Include="SCOM\ManagementServer.cs" />
-    <Compile Include="SCOM\MonitoringObject.cs" />
+    <Compile Include="SCOM\SCOMManagementServer.cs" />
+    <Compile Include="SCOM\SCOMMonitoringObject.cs" />
     <Compile Include="SCOM\PerformanceView.cs" />
   </ItemGroup>
   <ItemGroup>
