@@ -73,11 +73,14 @@
   <ItemGroup>
     <Compile Include="FSSCOMDB.cs" />
     <Compile Include="HealthStateRepository.cs" />
+    <Compile Include="Helper\SCOMExtensions.cs" />
     <Compile Include="IHealthStateRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RepositoryBase.cs" />
+    <Compile Include="SDK\IMonitoringHelper.cs" />
     <Compile Include="SDK\IMPHelper.cs" />
     <Compile Include="SDK\ISCOMHelper.cs" />
+    <Compile Include="SDK\MonitoringHelper.cs" />
     <Compile Include="SDK\MpHelper.cs" />
     <Compile Include="SDK\SCOMHelper.cs" />
   </ItemGroup>
