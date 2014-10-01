@@ -113,6 +113,11 @@ namespace Foreshow.Helper
             return regex.IsMatch(value);
         }
 
+        public static string RegReplace(this string value, string pattern, string replacement)
+        {
+            var regex = new Regex(pattern);
+            return regex.Replace(value,replacement);
+        }
         public static long ToInt16(this string value)
         {
             Int16 result = 0;

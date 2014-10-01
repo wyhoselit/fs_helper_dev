@@ -10,18 +10,19 @@ namespace Foreshow.Helper.SCOM.Helper
         {
             var healthStateView = new HealthStateView()
             {
-                AvailabilityLastModified = value.AvailabilityLastModified.Value.ToLocalTime(),
+                Id = value.Id,
                 DisplayName = value.DisplayName,
                 FullName = value.FullName,
-                HealthState = value.HealthState.ToSCOMHealthState(),
-                Id = value.Id,
-                InMaintenanceMode = value.InMaintenanceMode,
-                IsAvailable = value.IsAvailable,
-                IsManaged = value.IsManaged,
-                MaintenanceModeLastModified = value.MaintenanceModeLastModified.Value.ToLocalTime(),
                 Name = value.Name,
                 Path = value.Path,
-                StateLastModified = value.StateLastModified.Value.ToLocalTime()
+
+                IsAvailable = value.IsAvailable,
+                AvailabilityLastModified = value.AvailabilityLastModified,
+                HealthState = value.HealthState.ToSCOMHealthState(),
+                StateLastModified = value.StateLastModified,
+                InMaintenanceMode = value.InMaintenanceMode,
+                MaintenanceModeLastModified = value.MaintenanceModeLastModified,
+                IsManaged = value.IsManaged,
             };
 
             return healthStateView;

@@ -1,5 +1,6 @@
 ﻿using Foreshow.Helper;
 using Foreshow.Helper.Model.SCOM;
+using Foreshow.Helper.SCOM.Helper;
 using Foreshow.Helper.SCOM.SDK;
 using Microsoft.EnterpriseManagement;
 using Microsoft.EnterpriseManagement.Common;
@@ -22,6 +23,25 @@ namespace SCOM.SDK.Samples
                                                                                                         };
             ManagementGroup mg = new SCOMHelper(mmServer).GetManagementGroup();
 
+            var monitoringHelper = new MonitoringHelper(mg);
+            //Microsoft.Windows.InternetInformationServices.2008.WebSite:FSHV02.foreshow.hsinchu;W3SVC/1
+
+            var sqlDBEngines = monitoringHelper.GetMonitoringObjects("Microsoft.Windows.InternetInformationServices.WebSite");
+
+            PrintMonitoringObject(sqlDBEngines);
+
+      
+            var mpClasses = new MonitoringHelper(mg).GetAllClasses("SQLServer.DBEngine");
+            foreach (var mpClass in mpClasses)
+            {
+                Console.WriteLine("{0} {1}"
+                    , mpClass.DisplayName
+                    , mpClass.Name
+                    );
+            }
+            Console.ReadLine();
+
+
             ManagementPackClass computerMonitoringClass = mg.EntityTypes.GetClass(SystemMonitoringClass.WindowsComputer);
             EnterpriseManagementObjectCriteria criteria = new EnterpriseManagementObjectCriteria(""//string.Format("HealthState='{0}'", (int)HealthState.Error)
                                                                                                                             , computerMonitoringClass);
@@ -29,7 +49,7 @@ namespace SCOM.SDK.Samples
 
             IObjectReader<MonitoringObject> moReader = mg.EntityObjects.GetObjectReader<MonitoringObject>(criteria, ObjectQueryOptions.Default);
             monitoringObjects.AddRange(moReader);
-
+            
             List<HealthStateGroup> healthGroups = monitoringObjects
                                                                                 .GroupBy(m => m.HealthState)
                                                                                 .Select(hg => new HealthStateGroup
@@ -45,21 +65,7 @@ namespace SCOM.SDK.Samples
             }
 
             Console.ReadLine();
-            foreach (MonitoringObject monitoringObject in monitoringObjects
-                                                                                                                            .OrderByDescending(o => o.HealthState)
-                                                                                                                            .ThenByDescending(o => o.StateLastModified)
-                                                                                                                            )
-            {
-                Console.WriteLine("Object name:  {0} ({1})"
-                            , monitoringObject.DisplayName
-                            , monitoringObject.HealthState);
-                Console.WriteLine("In {0} State since: {1} \n {2}"
-                    , monitoringObject.HealthState
-                    , monitoringObject.StateLastModified.Value.ToLocalTime()
-                    ,monitoringObject.StateLastModified.Value.ToLocalTime().ToRelativeDateString(true)
-                    );
-            }
-            Console.ReadLine();
+            PrintMonitoringObject(monitoringObjects);
 
             // http://msdn.microsoft.com/en-us/library/hh327706.aspx
             IObjectReader<PartialMonitoringObject> pmoReader = mg.EntityObjects.GetObjectReader<PartialMonitoringObject>(computerMonitoringClass, ObjectQueryOptions.Default);
@@ -83,6 +89,35 @@ namespace SCOM.SDK.Samples
                                 alert.Name
                                 , alert.Description);
                 }
+            }
+            Console.ReadLine();
+        }
+
+        private static void PrintMonitoringObject(List<MonitoringObject> monitoringObjects)
+        {
+            
+
+            foreach (MonitoringObject monitoringObject in monitoringObjects
+                                                                                                                .OrderByDescending(o => o.HealthState)
+                                                                                                                .ThenByDescending(o => o.StateLastModified)
+                                                                                                                )
+            {
+                HealthStateView healthView = monitoringObject.ToHealthStateView();
+
+                Console.WriteLine("{0}".FormatString(
+                        healthView.DisplayNameShortFormat
+                    ));
+
+                Console.WriteLine("Object name:  {0} ({1}) \nPath:{3}  \nFull:{2}"
+                    , (monitoringObject.Path.IsNotNull() ? monitoringObject.Path + ":": "" ) + monitoringObject.DisplayName
+                            , monitoringObject.HealthState
+                            ,monitoringObject.FullName
+                            ,monitoringObject.Path);
+                Console.WriteLine("In {0} State since: {1} \n {2}"
+                    , monitoringObject.HealthState
+                    , monitoringObject.StateLastModified.Value.ToLocalTime()
+                    , monitoringObject.StateLastModified.Value.ToLocalTime().ToRelativeDateString(true)
+                    );
             }
             Console.ReadLine();
         }

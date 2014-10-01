@@ -4,6 +4,7 @@ namespace Foreshow.Helper.Model.SCOM
 {
     public class HealthStateView : SCOMMonitoringObject
     {
+
         #region Assembly Microsoft.EnterpriseManagement.Core.dll, v7.0.5000.0
 
         // Microsoft.EnterpriseManagement.Core.dll

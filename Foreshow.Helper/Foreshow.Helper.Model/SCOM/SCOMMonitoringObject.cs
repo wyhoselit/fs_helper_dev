@@ -1,5 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
+using System.Text;
+using System.Text.RegularExpressions;
 
 namespace Foreshow.Helper.Model.SCOM
 {
@@ -9,18 +11,42 @@ namespace Foreshow.Helper.Model.SCOM
         //http://msdn.microsoft.com/en-us/library/microsoft.enterprisemanagement.common.monitoringbasewithid_members.aspx
 
         [Key]
-        public Guid Id { get; set; } //MonitoringBaseWithId.Id
+        public virtual Guid Id { get; set; } //MonitoringBaseWithId.Id
 
         //http://msdn.microsoft.com/en-us/library/microsoft.enterprisemanagement.common.monitoringbasewithid.id.aspx
         //BaseManagedEntityId
 
-        public string DisplayName { get; set; }
+        public virtual string DisplayName { get; set; }
 
-        public string FullName { get; set; }
+        public virtual string FullName { get; set; }
 
-        public string Name { get; set; }
+        public virtual string Name { get; set; }
 
-        public string Path { get; set; }
+        public virtual string Path { get; set; }
+
+        public string DisplayNameLongFormat
+        {
+            get
+            {
+                StringBuilder sb = new StringBuilder();
+
+                sb.Append(  (this.Path != string.Empty) ? this.Path + ";" : "" );
+                sb.Append(  (this.DisplayName != string.Empty) ? this.DisplayName : "");
+                return sb.ToString();
+            }
+        }
+
+        public string DisplayNameShortFormat
+        {
+            get
+            {
+                StringBuilder sb = new StringBuilder();
+                var replaceDomain = new Regex(@"(.*?)\..*");
+                sb.Append( (this.Path != string.Empty) ? replaceDomain.Replace(this.Path, @"$1") + ";" : "" );
+                sb.Append(  (this.DisplayName != string.Empty) ? replaceDomain.Replace(this.DisplayName, @"$1") : "") ;
+                return sb.ToString();
+            }
+        }
 
         //http://msdn.microsoft.com/en-us/library/hh327681.aspx
         //  The following are valid property names that you can use in the criteria expression, whether for a regular or partial monitoring object:
