@@ -17,7 +17,7 @@ namespace Foreshow.Helper.Model.SCOM
 
         public DateTime? AvailabilityLastModified { get; set; }
 
-        public SCOMHealthState HealthState { get; set; }
+        public SCOMHealthState SCOMHealthState { get; set; }
 
         public DateTime? StateLastModified { get; set; }
 

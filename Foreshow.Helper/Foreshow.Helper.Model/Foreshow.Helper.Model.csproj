@@ -44,6 +44,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCOM\AlertView.cs" />
     <Compile Include="SCOM\HealthStateGroup.cs" />
+    <Compile Include="SCOM\HealthStateList.cs" />
     <Compile Include="SCOM\SCOMHealthState.cs" />
     <Compile Include="SCOM\HealthStateView.cs" />
     <Compile Include="SCOM\SCOMManagementServer.cs" />
@@ -53,6 +54,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
     <Reference Include="System.XML" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
