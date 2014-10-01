@@ -10,6 +10,8 @@ namespace Foreshow.Helper.Model.SCOM
 
         public string Username { get; set; }
 
-        public SecureString Password { get; set; }
+        public string Password { get; set; }
+
+        public SecureString SecurePassword { get; set; }
     }
 }

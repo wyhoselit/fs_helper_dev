@@ -6,7 +6,6 @@ using System.Linq;
 using System.Security;
 using System.Text.RegularExpressions;
 
-
 namespace Foreshow.Helper
 {
     public static class StringExtensions
@@ -15,6 +14,7 @@ namespace Foreshow.Helper
         {
             return String.Concat(Enumerable.Repeat(str, multiplier));
         }
+
         public static string ToJson(this Object obj)
         {
             try
@@ -29,7 +29,6 @@ namespace Foreshow.Helper
                     , optStatus.ToJson()
                     );
             }
-            
         }
 
         public static string Random(this string str, int number)
