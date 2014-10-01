@@ -1,4 +1,7 @@
-﻿using System;
+﻿using Foreshow.Helper.Model.SCOM;
+using Foreshow.Helper.SCOM.SDK;
+using System;
+using System.Collections.Generic;
 
 namespace Foreshow.Helper.SCOM.Sample
 {
@@ -7,11 +10,72 @@ namespace Foreshow.Helper.SCOM.Sample
         private static void Main(string[] args)
         {
             LoggingExtensions.Logging.Log.InitializeWith<LoggingExtensions.log4net.Log4NetLog>();
+            var bar = "=".Repeat(100);
 
             DateTime startTime = DateTime.Now;
-            "Start".Log().Info(() => "Starting..");
+            "Starting @ {0}".FormatString(startTime.ToString()).Log().Info(() => "{0}\n".FormatString(bar));
+            // Setting SCOM Manager Server connection Infomation
 
-            "End".Log().Info(() => "@ {0}");
+            SCOMManagementServer scomServer = new SCOMManagementServer
+                                                                                                                        {
+                                                                                                                            Server = "10.2.1.15"
+                                                                                                                        };
+            scomServer.Log().Info(() => "Connection to {0} @ {1}".FormatString(
+                                                        scomServer.ToJson()
+                                                        , startTime.ToRelativeDateString(false)
+                                                        ));
+
+            // Get Monitoring Helper
+            "Main".Log().Info("Get Monitoring Helper @ {0}".FormatString(startTime.ToRelativeDateString(false)));
+            MonitoringHelper monitoringHelper = new MonitoringHelper(scomServer);
+
+            "Main".Log().Info("Set Monitoring Helper@ {0}".FormatString(startTime.ToRelativeDateString(false)));
+
+            "Main".Log().Info("Set MP Class List@ {0}".FormatString(startTime.ToRelativeDateString(false)));
+            var mpClassList = new List<string>();
+            mpClassList.Add(SCOMMPClass.SystemWebSite);
+            mpClassList.Add(SCOMMPClass.SystemDatabase);
+            mpClassList.Add(SCOMMPClass.MicrosoftSystemCenterHealthService);
+
+            foreach (var mpClass in mpClassList)
+            {
+                mpClass.Log().Info("Index {0} @ {1}".FormatString(mpClassList.IndexOf(mpClass).ToString(), startTime.ToRelativeDateString(false)));
+                var startGetSCOM = DateTime.Now;
+
+                var healthStateList = monitoringHelper.GetHealthStateList(mpClass);
+                "Get HealthState".Log().Info("{0} @ {1}".FormatString(
+                    healthStateList.Name,
+                    startGetSCOM.ToRelativeDateString(false)));
+                PrintHealthStateList(healthStateList);
+            }
+            /*
+            foreach (var mpClass in monitoringHelper.GetAllClasses() )
+            {
+                "All Class: ".Log().Debug(()=> "#{0}#".FormatString(
+                            mpClass.Name
+                            )
+                            );
+            }
+            */
+
+            "@Total Running {0}".FormatString(startTime.ToRelativeDateString(false)).Log().Info(() => "\n{0}".FormatString(bar));
+        }
+
+        private static void PrintHealthStateList(HealthStateList healthStateList)
+        {
+            "Print".Log().Info(() => "{0} Total: {1}".FormatString(healthStateList.Name, healthStateList.Total));
+            foreach (var healthGroup in healthStateList.HealthStateGroups)
+            {
+                "HealthGroup".Log().Info(() => "{0} Detail: {1}".FormatString(
+                    healthGroup.SCOMHealthState.ToString("g"),
+                    healthGroup.ToJson())
+                    );
+
+                foreach (var healthStateView in healthStateList.HealthStateViewsTop(healthGroup.SCOMHealthState, 5))
+                {
+                    healthStateView.DisplayNameShortFormat.Log().Info(() => healthStateView.ToJson());
+                }
+            }
         }
     }
 }
