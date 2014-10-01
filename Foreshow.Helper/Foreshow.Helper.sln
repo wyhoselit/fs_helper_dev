@@ -3,7 +3,25 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 2013
 VisualStudioVersion = 12.0.30723.0
 MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Reports.Helper", "..\Resources\Samples\Foreshow.Reports.Helper\Foreshow.Reports.Helper.csproj", "{4D278C27-FFAC-44FF-A891-1FD345F4C88C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper", "Foreshow.Helper\Foreshow.Helper.csproj", "{61A9AC6C-6464-4435-A98F-983E5D4D53DD}"
+EndProject
 Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4D278C27-FFAC-44FF-A891-1FD345F4C88C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D278C27-FFAC-44FF-A891-1FD345F4C88C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D278C27-FFAC-44FF-A891-1FD345F4C88C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D278C27-FFAC-44FF-A891-1FD345F4C88C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{61A9AC6C-6464-4435-A98F-983E5D4D53DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{61A9AC6C-6464-4435-A98F-983E5D4D53DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{61A9AC6C-6464-4435-A98F-983E5D4D53DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{61A9AC6C-6464-4435-A98F-983E5D4D53DD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
