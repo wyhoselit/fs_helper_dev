@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Reports.Helper", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper", "Foreshow.Helper\Foreshow.Helper.csproj", "{61A9AC6C-6464-4435-A98F-983E5D4D53DD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper.Model", "Foreshow.Helper.Model\Foreshow.Helper.Model.csproj", "{2B380B53-4B87-47F6-B071-9EC18875102F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{61A9AC6C-6464-4435-A98F-983E5D4D53DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{61A9AC6C-6464-4435-A98F-983E5D4D53DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{61A9AC6C-6464-4435-A98F-983E5D4D53DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B380B53-4B87-47F6-B071-9EC18875102F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B380B53-4B87-47F6-B071-9EC18875102F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B380B53-4B87-47F6-B071-9EC18875102F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B380B53-4B87-47F6-B071-9EC18875102F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
