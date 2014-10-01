@@ -1,15 +1,17 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Foreshow.Helper.SCOM.Sample
 {
-    class HelperSample
+    internal class HelperSample
     {
-        static void Main(string[] args)
+        private static void Main(string[] args)
         {
+            LoggingExtensions.Logging.Log.InitializeWith<LoggingExtensions.log4net.Log4NetLog>();
+
+            DateTime startTime = DateTime.Now;
+            "Start".Log().Info(() => "Starting..");
+
+            "End".Log().Info(() => "@ {0}");
         }
     }
 }
