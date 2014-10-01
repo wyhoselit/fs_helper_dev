@@ -1,4 +1,5 @@
-﻿using Microsoft.EnterpriseManagement.Configuration;
+﻿using Foreshow.Helper.Model.SCOM;
+using Microsoft.EnterpriseManagement.Configuration;
 using Microsoft.EnterpriseManagement.Monitoring;
 using System.Collections.Generic;
 
@@ -9,6 +10,9 @@ namespace Foreshow.Helper.SCOM.SDK
         IList<ManagementPackClass> GetAllClasses(string search = "");
 
         List<MonitoringObject> GetMonitoringObjects(string searchClass = "");
+
+        HealthStateList GetHealthStateList(string searchClass = "");
+
         List<PartialMonitoringObject> GetPartialMonitoringObjects(string searchClass = "");
     }
 }

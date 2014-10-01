@@ -10,7 +10,5 @@ namespace Foreshow.Helper.SCOM.SDK
         ManagementGroup GetManagementGroup();
 
         OperationStatus ConnectionStatus();
-
-
     }
 }

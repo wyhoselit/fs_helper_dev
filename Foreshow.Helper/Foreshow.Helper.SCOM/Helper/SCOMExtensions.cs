@@ -18,7 +18,7 @@ namespace Foreshow.Helper.SCOM.Helper
 
                 IsAvailable = value.IsAvailable,
                 AvailabilityLastModified = value.AvailabilityLastModified,
-                HealthState = value.HealthState.ToSCOMHealthState(),
+                SCOMHealthState = value.HealthState.ToSCOMHealthState(),
                 StateLastModified = value.StateLastModified,
                 InMaintenanceMode = value.InMaintenanceMode,
                 MaintenanceModeLastModified = value.MaintenanceModeLastModified,

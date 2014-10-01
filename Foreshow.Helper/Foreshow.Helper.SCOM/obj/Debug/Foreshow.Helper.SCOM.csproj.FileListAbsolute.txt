@@ -17,3 +17,9 @@ D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Entit
 D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\EntityFramework.SqlServer.xml
 D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Repos\FsScomDB.mdf
 D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Repos\FsScomDB_log.ldf
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Newtonsoft.Json.dll
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\Newtonsoft.Json.xml
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\this.Log.dll
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\this.Log-NLog.dll
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\NLog.dll
+D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Debug\NLog.xml

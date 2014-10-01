@@ -4,6 +4,7 @@ using Microsoft.EnterpriseManagement.Common;
 using Microsoft.EnterpriseManagement.Configuration;
 using Microsoft.EnterpriseManagement.Monitoring;
 using System.Collections.Generic;
+using Foreshow.Helper.SCOM.Helper;
 
 namespace Foreshow.Helper.SCOM.SDK
 {
@@ -59,6 +60,22 @@ namespace Foreshow.Helper.SCOM.SDK
 
             return mpClasses;
         }
+
+        public HealthStateList GetHealthStateList(string searchClass = "")
+        {
+
+            HealthStateList healthStateList = new HealthStateList();
+
+            var monitoringObjects = GetMonitoringObjects(searchClass);
+
+            foreach (var monitoringObject in monitoringObjects)
+            {
+                healthStateList.HealthStateViews.Add(monitoringObject.ToHealthStateView());
+            }
+
+            return healthStateList;
+        }
+
 
         public List<MonitoringObject> GetMonitoringObjects(string searchClass = "")
         {
