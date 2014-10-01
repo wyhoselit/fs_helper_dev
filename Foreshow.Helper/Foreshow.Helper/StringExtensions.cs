@@ -11,7 +11,11 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
-        public static string Json(this Object obj)
+        public static string Repeat(this string str, int multiplier)
+        {
+            return String.Concat(Enumerable.Repeat(str, multiplier));
+        }
+        public static string ToJson(this Object obj)
         {
             try
             {
@@ -22,7 +26,7 @@ namespace Foreshow.Helper
                 OperationStatus optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
                 return "Obj Type: {0}\nError: {1}\n".FormatString(
                         obj.GetType().Name.ToString()
-                    , optStatus.Json()
+                    , optStatus.ToJson()
                     );
             }
             

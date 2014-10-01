@@ -10,7 +10,7 @@ namespace Foreshow.Helper
             Console.WriteLine(String.Format("\n{0} \nObject: {1}\nJson Value: {2}\n\n"
                                             , message
                                             , obj.GetType().Name.ToString()
-                                            , obj.Json()));
+                                            , obj.ToJson()));
         }
 
         public static void TraceLog(this Object obj, string message)
