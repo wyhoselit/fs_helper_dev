@@ -37,7 +37,7 @@ namespace Foreshow.Helper.SCOM.SDK
         {
             IList<ManagementPackClass> mpClasses = new List<ManagementPackClass>();
 
-            if (search.IsNotNull())
+            if (search.IsNotNull() && search != "")
             {
                 //http://blogs.msdn.com/b/scplat/
                 //http://blogs.msdn.com/b/scplat/archive/2011/02/14/using-sdk-criteria-for-querying-types.aspx
@@ -45,7 +45,7 @@ namespace Foreshow.Helper.SCOM.SDK
 
                 //EnterpriseManagementObjectGenericPropertyName.DisplayName
                 ManagementPackClassCriteria criteria = new ManagementPackClassCriteria(
-                                                                                    "{1} LIKE '%{0}%'  OR {2} LIKE '%{0}%' ".FormatString(
+                                                                                    "{1} LIKE '{0}'  OR {2} LIKE '{0}' ".FormatString(
                                                                                         search
                                                                                         , EnterpriseManagementObjectGenericPropertyName.DisplayName
                                                                                         , EnterpriseManagementObjectGenericPropertyName.Name
@@ -64,7 +64,7 @@ namespace Foreshow.Helper.SCOM.SDK
         public HealthStateList GetHealthStateList(string searchClass = "")
         {
 
-            HealthStateList healthStateList = new HealthStateList();
+            HealthStateList healthStateList = new HealthStateList(searchClass);
 
             var monitoringObjects = GetMonitoringObjects(searchClass);
 
@@ -75,13 +75,14 @@ namespace Foreshow.Helper.SCOM.SDK
 
             return healthStateList;
         }
-
+  
 
         public List<MonitoringObject> GetMonitoringObjects(string searchClass = "")
         {
             ////http://msdn.microsoft.com/en-us/library/hh327670.aspx
             List<MonitoringObject> monitoringObjects = new List<MonitoringObject>();
-
+            //SystemMonitoringClass
+              
             var mpClasses = GetAllClasses(searchClass);
 
             foreach (var mpClass in mpClasses)
