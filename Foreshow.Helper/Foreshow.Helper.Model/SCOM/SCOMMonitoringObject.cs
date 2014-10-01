@@ -31,9 +31,9 @@ namespace Foreshow.Helper.Model.SCOM
                 StringBuilder sb = new StringBuilder();
 
                 sb.Append((this.Path != null && this.Path != string.Empty) ? this.Path + ";" : "");
-                sb.Append((this.DisplayName !=  null &&this.DisplayName != string.Empty) ? this.DisplayName : "");
+                sb.Append((this.DisplayName != null && this.DisplayName != string.Empty && this.DisplayName != this.Path) ? this.DisplayName : "");
                 sb.Append((this.Name != null && this.Name != string.Empty && this.Name != this.DisplayName) ? "[" + this.Name + "]" : "");
-                
+
                 return sb.ToString();
             }
         }
@@ -44,8 +44,8 @@ namespace Foreshow.Helper.Model.SCOM
             {
                 StringBuilder sb = new StringBuilder();
                 var replaceDomain = new Regex(@"(.*?)\..*");
-                sb.Append( (this.Path != null && this.Path != string.Empty) ? replaceDomain.Replace(this.Path, @"$1") + ";" : "" );
-                sb.Append((this.DisplayName !=  null && this.DisplayName != string.Empty) ? replaceDomain.Replace(this.DisplayName, @"$1") : "");
+                sb.Append((this.Path != null && this.Path != string.Empty) ? replaceDomain.Replace(this.Path, @"$1") + ";" : "");
+                sb.Append((this.DisplayName != null && this.DisplayName != string.Empty && this.DisplayName != this.Path) ? replaceDomain.Replace(this.DisplayName, @"$1") : "");
                 return sb.ToString();
             }
         }

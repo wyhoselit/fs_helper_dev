@@ -50,6 +50,7 @@
     <Compile Include="SCOM\SCOMManagementServer.cs" />
     <Compile Include="SCOM\SCOMMonitoringObject.cs" />
     <Compile Include="SCOM\PerformanceView.cs" />
+    <Compile Include="SCOM\SCOMMPClass.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="System" />

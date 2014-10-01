@@ -6,17 +6,30 @@ namespace Foreshow.Helper.Model.SCOM
     public class HealthStateList
     {
         private List<HealthStateView> _healthStateViews;
+        private string _name;
 
-        public HealthStateList(List<HealthStateView> healthStateViews)
+        public HealthStateList(string name, List<HealthStateView> healthStateViews)
         {
+            _name = name;
             _healthStateViews = healthStateViews;
         }
 
-        public HealthStateList()
+        public HealthStateList(string name)
         {
+            _name = name;
             _healthStateViews = new List<HealthStateView>();
         }
-
+        
+        public string Name
+        {
+            get { return _name; }
+            set { _name = value; }
+        }
+        
+        public int Total
+        {
+            get { return _healthStateViews.Count;  }
+        }
         public List<HealthStateView> HealthStateViews
         {
             get { return _healthStateViews; }
@@ -50,6 +63,7 @@ namespace Foreshow.Helper.Model.SCOM
 
             return count;
         }
+
 
         public List<HealthStateGroup> HealthStateGroups
         {
