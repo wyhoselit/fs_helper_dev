@@ -1,16 +1,33 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using Foreshow.Helper.Model;
+using Newtonsoft.Json;
+using System;
 using System.Globalization;
 using System.Linq;
 using System.Security;
-using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
+
 
 namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        public static string Json(this Object obj)
+        {
+            try
+            {
+                return JsonConvert.SerializeObject(obj);
+            }
+            catch (Exception ex)
+            {
+                OperationStatus optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
+                return "Obj Type: {0}\nError: {1}\n".FormatString(
+                        obj.GetType().Name.ToString()
+                    , optStatus.Json()
+                    );
+            }
+            
+        }
+
         public static string Random(this string str, int number)
         {
             var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -116,8 +133,9 @@ namespace Foreshow.Helper
         public static string RegReplace(this string value, string pattern, string replacement)
         {
             var regex = new Regex(pattern);
-            return regex.Replace(value,replacement);
+            return regex.Replace(value, replacement);
         }
+
         public static long ToInt16(this string value)
         {
             Int16 result = 0;
@@ -173,5 +191,4 @@ namespace Foreshow.Helper
             return mime;
         }
     }
-
 }
