@@ -1,10 +1,32 @@
 ﻿using Foreshow.Helper.Model.SCOM;
 using Microsoft.EnterpriseManagement.Configuration;
+using Microsoft.EnterpriseManagement.Monitoring;
 
 namespace Foreshow.Helper.SCOM.Helper
 {
     public static class SCOMExtensions
     {
+        public static HealthStateView ToHealthStateView(this MonitoringObject value)
+        {
+            var healthStateView = new HealthStateView()
+            {
+                AvailabilityLastModified = value.AvailabilityLastModified.Value.ToLocalTime(),
+                DisplayName = value.DisplayName,
+                FullName = value.FullName,
+                HealthState = value.HealthState.ToSCOMHealthState(),
+                Id = value.Id,
+                InMaintenanceMode = value.InMaintenanceMode,
+                IsAvailable = value.IsAvailable,
+                IsManaged = value.IsManaged,
+                MaintenanceModeLastModified = value.MaintenanceModeLastModified.Value.ToLocalTime(),
+                Name = value.Name,
+                Path = value.Path,
+                StateLastModified = value.StateLastModified.Value.ToLocalTime()
+            };
+
+            return healthStateView;
+        }
+
         public static SCOMHealthState ToSCOMHealthState(this HealthState value)
         {
             switch (value)

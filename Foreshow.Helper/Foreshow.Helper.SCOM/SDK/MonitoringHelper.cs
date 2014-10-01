@@ -1,5 +1,4 @@
-﻿using Foreshow.Helper;
-using Foreshow.Helper.Model.SCOM;
+﻿using Foreshow.Helper.Model.SCOM;
 using Microsoft.EnterpriseManagement;
 using Microsoft.EnterpriseManagement.Common;
 using Microsoft.EnterpriseManagement.Configuration;
@@ -35,9 +34,9 @@ namespace Foreshow.Helper.SCOM.SDK
 
         public IList<ManagementPackClass> GetAllClasses(string search = "")
         {
-            IList<ManagementPackClass>  mpClasses = new List<ManagementPackClass>();
-            
-            if(search.IsNotNull())
+            IList<ManagementPackClass> mpClasses = new List<ManagementPackClass>();
+
+            if (search.IsNotNull())
             {
                 //http://blogs.msdn.com/b/scplat/
                 //http://blogs.msdn.com/b/scplat/archive/2011/02/14/using-sdk-criteria-for-querying-types.aspx
@@ -48,11 +47,10 @@ namespace Foreshow.Helper.SCOM.SDK
                                                                                     "{1} LIKE '%{0}%'  OR {2} LIKE '%{0}%' ".FormatString(
                                                                                         search
                                                                                         , EnterpriseManagementObjectGenericPropertyName.DisplayName
-                                                                                        ,EnterpriseManagementObjectGenericPropertyName.Name
+                                                                                        , EnterpriseManagementObjectGenericPropertyName.Name
                                                                                     )
                                                                                     );
                 mpClasses = _managementGroup.EntityTypes.GetClasses(criteria);
-
             }
             else
             {
