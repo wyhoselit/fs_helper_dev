@@ -1,0 +1,9 @@
+D:\Projects\foreshow-helper\Foreshow.Helper\Test\AppSampleTest\bin\Debug\AppSampleTest.exe.config
+D:\Projects\foreshow-helper\Foreshow.Helper\Test\AppSampleTest\bin\Debug\AppSampleTest.exe
+D:\Projects\foreshow-helper\Foreshow.Helper\Test\AppSampleTest\bin\Debug\AppSampleTest.pdb
+D:\Projects\foreshow-helper\Foreshow.Helper\Test\AppSampleTest\obj\Debug\AppSampleTest.csprojResolveAssemblyReference.cache
+D:\Projects\foreshow-helper\Foreshow.Helper\Test\AppSampleTest\obj\Debug\AppSampleTest.Properties.Resources.resources
+D:\Projects\foreshow-helper\Foreshow.Helper\Test\AppSampleTest\obj\Debug\AppSampleTest.csproj.GenerateResource.Cache
+D:\Projects\foreshow-helper\Foreshow.Helper\Test\AppSampleTest\obj\Debug\AppSampleTest.exe
+D:\Projects\foreshow-helper\Foreshow.Helper\Test\AppSampleTest\obj\Debug\AppSampleTest.pdb
+D:\Projects\foreshow-helper\Foreshow.Helper\Test\AppSampleTest\obj\Debug\AppSampleTest.FormSample.resources
