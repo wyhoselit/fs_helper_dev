@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using Foreshow.Helper;
 
 namespace AppSampleTest
 {
@@ -77,11 +78,24 @@ namespace AppSampleTest
 
             //http://www.dotnetperls.com/checkedlistbox
             var checkedListCheckedItems = checkedListBox_Sample.Items;
+            var mpClassList = new List<string>()
+            {
+            "Item1",
+            "Item 3",
+            };
+
 
             foreach (var mpClass in MpClassList)
             {
+                var isChecked = true;
+
+                if (mpClassList.Count > 0)
+                {
+                    isChecked = mpClassList.Any(f => f.Contains(mpClass)) ? true : false;
+                }
+
        //         listViewItems.Add(mpClass);
-                checkedListCheckedItems.Add(mpClass);
+                checkedListCheckedItems.Add(mpClass,isChecked);
             }
 
         }

@@ -44,7 +44,7 @@
             this.input_scomServer = new System.Windows.Forms.TextBox();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.btn_Save = new System.Windows.Forms.Button();
-            this.input_healthStateList = new System.Windows.Forms.CheckedListBox();
+            this.input_mpClassList = new System.Windows.Forms.CheckedListBox();
             this.healthStateSelectGroupbox = new System.Windows.Forms.GroupBox();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.Settings.SuspendLayout();
@@ -74,7 +74,7 @@
             this.btn_scomTestConnection.Location = new System.Drawing.Point(126, 199);
             this.btn_scomTestConnection.Name = "btn_scomTestConnection";
             this.btn_scomTestConnection.Size = new System.Drawing.Size(579, 29);
-            this.btn_scomTestConnection.TabIndex = 2;
+            this.btn_scomTestConnection.TabIndex = 5;
             this.btn_scomTestConnection.Text = "Test Connection";
             this.btn_scomTestConnection.UseVisualStyleBackColor = true;
             this.btn_scomTestConnection.Click += new System.EventHandler(this.btn_scomTestConnection_Click);
@@ -131,7 +131,7 @@
             this.input_scomPassword.PasswordChar = '*';
             this.input_scomPassword.ReadOnly = true;
             this.input_scomPassword.Size = new System.Drawing.Size(579, 20);
-            this.input_scomPassword.TabIndex = 3;
+            this.input_scomPassword.TabIndex = 4;
             this.input_scomPassword.UseSystemPasswordChar = true;
             // 
             // input_scomUsername
@@ -141,7 +141,7 @@
             this.input_scomUsername.Name = "input_scomUsername";
             this.input_scomUsername.ReadOnly = true;
             this.input_scomUsername.Size = new System.Drawing.Size(579, 20);
-            this.input_scomUsername.TabIndex = 2;
+            this.input_scomUsername.TabIndex = 3;
             // 
             // input_scomDomain
             // 
@@ -150,7 +150,7 @@
             this.input_scomDomain.Name = "input_scomDomain";
             this.input_scomDomain.ReadOnly = true;
             this.input_scomDomain.Size = new System.Drawing.Size(579, 20);
-            this.input_scomDomain.TabIndex = 1;
+            this.input_scomDomain.TabIndex = 2;
             // 
             // ckb_WindowsAuth
             // 
@@ -160,7 +160,7 @@
             this.ckb_WindowsAuth.Location = new System.Drawing.Point(111, 20);
             this.ckb_WindowsAuth.Name = "ckb_WindowsAuth";
             this.ckb_WindowsAuth.Size = new System.Drawing.Size(163, 17);
-            this.ckb_WindowsAuth.TabIndex = 0;
+            this.ckb_WindowsAuth.TabIndex = 1;
             this.ckb_WindowsAuth.Text = "Use Windows Authentication";
             this.ckb_WindowsAuth.UseVisualStyleBackColor = true;
             this.ckb_WindowsAuth.CheckedChanged += new System.EventHandler(this.ckb_WindowsAuth_CheckedChanged);
@@ -201,28 +201,28 @@
             this.btn_Save.Location = new System.Drawing.Point(3, 549);
             this.btn_Save.Name = "btn_Save";
             this.btn_Save.Size = new System.Drawing.Size(728, 34);
-            this.btn_Save.TabIndex = 1;
+            this.btn_Save.TabIndex = 7;
             this.btn_Save.Text = "Save Setting";
             this.btn_Save.UseVisualStyleBackColor = true;
             this.btn_Save.Click += new System.EventHandler(this.btn_Save_Click);
             // 
-            // input_healthStateList
+            // input_mpClassList
             // 
-            this.input_healthStateList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.input_mpClassList.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.input_healthStateList.FormattingEnabled = true;
-            this.input_healthStateList.Location = new System.Drawing.Point(12, 19);
-            this.input_healthStateList.Name = "input_healthStateList";
-            this.input_healthStateList.Size = new System.Drawing.Size(699, 274);
-            this.input_healthStateList.TabIndex = 3;
+            this.input_mpClassList.FormattingEnabled = true;
+            this.input_mpClassList.Location = new System.Drawing.Point(12, 19);
+            this.input_mpClassList.Name = "input_mpClassList";
+            this.input_mpClassList.Size = new System.Drawing.Size(699, 274);
+            this.input_mpClassList.TabIndex = 6;
             // 
             // healthStateSelectGroupbox
             // 
             this.healthStateSelectGroupbox.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.healthStateSelectGroupbox.Controls.Add(this.input_healthStateList);
+            this.healthStateSelectGroupbox.Controls.Add(this.input_mpClassList);
             this.healthStateSelectGroupbox.Location = new System.Drawing.Point(3, 242);
             this.healthStateSelectGroupbox.Name = "healthStateSelectGroupbox";
             this.healthStateSelectGroupbox.Size = new System.Drawing.Size(728, 297);
@@ -289,7 +289,7 @@
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button btn_scomTestConnection;
         private System.Windows.Forms.Button btn_Save;
-        private System.Windows.Forms.CheckedListBox input_healthStateList;
+        private System.Windows.Forms.CheckedListBox input_mpClassList;
         private System.Windows.Forms.GroupBox healthStateSelectGroupbox;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
     }

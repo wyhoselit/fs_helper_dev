@@ -17,7 +17,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
         private const int Minor = 1;
         private const int Revision = 2014102507;
 
-        private static readonly List<string> MpClassList = new List<string>
+        private static List<string> _mpClassList = new List<string>
         {
             SCOMMPClass.MicrosoftWindowsComputer,
             SCOMMPClass.SystemWebSite,
@@ -44,6 +44,11 @@ namespace Foreshow.Pulseway.Plugin.SCOM
                 _scomManagementServer.Username = scomUsername;
                 _scomManagementServer.SecurePassword = scomPassword.ToSecure();
             }
+            string mpClassList = base.GetValueForKey("mpClassList");
+            if (mpClassList.IsNotNull())
+            {
+                _mpClassList = mpClassList.JsonToList();
+            }
         }
 
         public override Groups GetAdditionalComputerDetails()
@@ -59,7 +64,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
 
             if (_monitoringHelper.ManagementGroupStatus.Status)
             {
-                foreach (var mpClass in MpClassList)
+                foreach (var mpClass in _mpClassList)
                 {
                     var healthStateViewGroup = HealthStateViewGroup(mpClass, startTime, _monitoringHelper);
                     healthStateContainer.Add(healthStateViewGroup);
@@ -89,7 +94,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             }
 
             int classId = pageId - 1;
-            var healthStateList = _monitoringHelper.GetHealthStateList(MpClassList[classId]);
+            var healthStateList = _monitoringHelper.GetHealthStateList(_mpClassList[classId]);
 
             foreach (var healthGroup in healthStateList.HealthStateGroups)
             {
@@ -127,7 +132,6 @@ namespace Foreshow.Pulseway.Plugin.SCOM
                                             )
                                     );
                     }
-
 
                     if (monitorItem.InMaintenanceMode)
                     {
@@ -168,7 +172,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             #region PageDetailList
 
             //PageId Start From 1;
-            int pageId = MpClassList.IndexOf(className) + 1;
+            int pageId = _mpClassList.IndexOf(className) + 1;
             var classPageItem = new PageItem(
                 pageId,
                 "{0} Detail \n(Total: {1})".FormatString(

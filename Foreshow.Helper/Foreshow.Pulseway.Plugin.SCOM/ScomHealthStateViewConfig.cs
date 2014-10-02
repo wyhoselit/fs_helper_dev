@@ -4,6 +4,7 @@ using Foreshow.Helper.SCOM.SDK;
 using MM.Monitor.Client;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 using Version = MM.Monitor.Client.Version;
 
@@ -18,14 +19,23 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             SCOMMPClass.MicrosoftWindowsComputer,
             SCOMMPClass.SystemWebSite,
             SCOMMPClass.MicrosoftSQLServerDBEngine,
-            SCOMMPClass.SystemDatabase
+            SCOMMPClass.SystemDatabase,
+            SCOMMPClass.MicrosoftSystemCenterAgent,
+            SCOMMPClass.MicrosoftSystemCenterHealthService,
+            SCOMMPClass.MicrosoftUnixComputer,
+            SCOMMPClass.MicrosoftWindowsHyperVVirtualMachine,
+            SCOMMPClass.MicrosoftWindowsServerADSite,
+            SCOMMPClass.MicrosoftWindowsServerDNSDNSDomain
         };
+
+        private string _userMpClassLIst = String.Empty;
 
         public ScomHealthStateViewConfig(IDataStore dataStore, Version version)
         {
             this.dataStore = dataStore;
 
             InitializeComponent();
+
             this.Text.Add("v{0}.{1}.{2}".FormatString(version.Major, version.Minor, version.Revision));
             GetDataStoreData();
         }
@@ -52,6 +62,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
                 var scomPassword = dataStore.GetValueForKey("scomPassword");
                 input_scomPassword.Text = scomPassword;
             }
+            _userMpClassLIst = dataStore.GetValueForKey("mpClassList");
         }
 
         private void ckb_WindowsAuth_CheckedChanged(object sender, EventArgs e)
@@ -76,7 +87,8 @@ namespace Foreshow.Pulseway.Plugin.SCOM
             dataStore.SetValueForKey("scomPassword", input_scomPassword.Text);
             //http://msdn.microsoft.com/en-us/library/system.windows.forms.checkedlistbox.checkeditems(v=vs.110).aspx
             //foreach (var indexChecked in input_healthStateList.CheckedItems)
-            var healthStateJson = input_healthStateList.CheckedItems.ToJson();
+            var mpClassList = input_mpClassList.CheckedItems.ToJson();
+            dataStore.SetValueForKey("mpClassList", mpClassList);
         }
 
         private void btn_scomTestConnection_Click(object sender, EventArgs e)
@@ -164,11 +176,21 @@ namespace Foreshow.Pulseway.Plugin.SCOM
 
         private void ScomHealthStateViewConfig_Load(object sender, EventArgs e)
         {
-            var classItem = input_healthStateList.Items;
+            //Form Init
+            input_mpClassList.CheckOnClick = true;
+            var classItem = input_mpClassList.Items;
             //http://www.dotnetperls.com/checkedlistbox
+            var userMpClassList = _userMpClassLIst.JsonToList();
+
             foreach (var mpClass in MpClassList)
             {
-                classItem.Add(mpClass);
+                var isChecked = true;
+
+                if (userMpClassList.Count > 0)
+                {
+                    isChecked = userMpClassList.Any(f => f.Contains(mpClass)) ? true : false;
+                }
+                classItem.Add(mpClass, isChecked);
             }
         }
     }
