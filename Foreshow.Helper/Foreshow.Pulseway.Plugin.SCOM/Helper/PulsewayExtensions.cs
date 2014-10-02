@@ -15,7 +15,6 @@ namespace Foreshow.Pulseway.Plugin.SCOM.Helper
             switch (scomHealthState)
             {
                     case SCOMHealthState.Error:
-                    return SimpleItemStyle.ERROR;
                     case SCOMHealthState.Warning:
                     return SimpleItemStyle.WARNING;
                 default:
