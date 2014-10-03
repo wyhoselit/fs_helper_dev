@@ -15,7 +15,7 @@ namespace Foreshow.Pulseway.Plugin.SCOM
     {
         private const int Major = 1;
         private const int Minor = 1;
-        private const int Revision = 2014102507;
+        private const int Revision = 2014102510;
 
         private static List<string> _mpClassList = new List<string>
         {

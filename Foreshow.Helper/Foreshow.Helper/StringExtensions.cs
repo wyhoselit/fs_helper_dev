@@ -31,6 +31,10 @@ namespace Foreshow.Helper
 
         public static List<string> JsonToList(this string str)
         {
+            if (str.IsNull())
+            {
+                return new List<string>();
+            }
             return JsonConvert.DeserializeObject<List<string>>(str);
         }
 
@@ -38,6 +42,7 @@ namespace Foreshow.Helper
         {
             try
             {
+                if (obj.IsNull()) return String.Empty;
                 return JsonConvert.SerializeObject(obj);
             }
             catch (Exception ex)

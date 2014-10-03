@@ -229,7 +229,6 @@
             this.healthStateSelectGroupbox.TabIndex = 4;
             this.healthStateSelectGroupbox.TabStop = false;
             this.healthStateSelectGroupbox.Text = "Health State to Display";
-            this.healthStateSelectGroupbox.Visible = false;
             // 
             // tableLayoutPanel1
             // 
