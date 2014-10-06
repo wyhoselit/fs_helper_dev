@@ -34,8 +34,8 @@ namespace Foreshow.Pulseway.Plugin.SCOM
 
             simpleItemDemo.Items.Add(new SimpleItem("This is Simple Item With url  Click me: http://www.foreshow.com.tw ", "This is SubTitle  http://www.foreshow.com.tw "));
             simpleItemDemo.Items.Add(new SimpleItem("http://www.foreshow.com.tw ", "http://www.foreshow.com.tw "));
-            simpleItemDemo.Items.Add(new SimpleItem("Very".Repeat(100) + " long Title"));
-            simpleItemDemo.Items.Add(new SimpleItem("Long SubTitle","Very".Repeat(100) + " long SubTitle"));
+            simpleItemDemo.Items.Add(new SimpleItem("Very ".Repeat(100) + "long \n".Repeat(100)+"Title"));
+            simpleItemDemo.Items.Add(new SimpleItem("Long SubTitle","Very ".Repeat(100) + "long \n".Repeat(100)+"SubTitle"));
 
             groups.Add(simpleItemDemo);
 
