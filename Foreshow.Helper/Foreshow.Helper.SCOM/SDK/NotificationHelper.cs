@@ -78,6 +78,10 @@ namespace Foreshow.Helper.SCOM.SDK
 
             //summary = summary.Add("Name:  {0}\n".FormatString(notificationSubscription.DisplayName));
 
+            summary = summary.Add("Current Status: {0}\n".FormatString(
+                (notificationSubscription.Enabled) ? "Enabled" : "Disabled"
+                ));
+
             if (!notificationSubscription.Description.IsEmpty())
             {
                 summary = summary.Add("Description\n{0}".FormatString(notificationSubscription.Description));
@@ -97,7 +101,7 @@ namespace Foreshow.Helper.SCOM.SDK
                 (current, recipient) => current.Add("  {0}\n".FormatString(recipient.Name)));
             summary = notificationSubscription.BccRecipients.Aggregate(summary,
                 (current, recipient) => current.Add("  {0}\n".FormatString(recipient.Name)));
-
+            
             summary = summary.Add("Channels\n");
             summary = notificationSubscription.Actions.Aggregate(summary, (current, action) => current.Add("  {0}({1})\n".FormatString(action.DisplayName, action.Description)));
             return summary;
@@ -117,6 +121,13 @@ namespace Foreshow.Helper.SCOM.SDK
             {
                 return OperationStatus.CreateFromException("Switch Notification Subscrition Error.", ex);
             }
+        }
+
+        public OperationStatus SwitchNotificationSubscription(string subscriptionName)
+        {
+            return SwitchNotificationSubscription(
+                GetNotificationSubscription(subscriptionName)
+                );
         }
 
         public OperationStatus ManagementGroupStatus

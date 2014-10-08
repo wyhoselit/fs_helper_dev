@@ -54,3 +54,4 @@ D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\ob
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Debug\Foreshow.Pulseway.Plugin.SCOM.csproj.GenerateResource.Cache
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Debug\Foreshow.Pulseway.Plugin.SCOM.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Debug\Foreshow.Pulseway.Plugin.SCOM.pdb
+D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Debug\Foreshow.Pulseway.Plugin.SCOM.ScomNotificationViewConfig.resources

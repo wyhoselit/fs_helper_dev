@@ -40,8 +40,9 @@
     <Reference Include="Microsoft.EnterpriseManagement.Runtime">
       <HintPath>..\Foreshow.Helper.SCOM\Reference\Microsoft.EnterpriseManagement.Runtime.dll</HintPath>
     </Reference>
-    <Reference Include="PCMonitorClient">
-      <HintPath>References\PCMonitorClient.dll</HintPath>
+    <Reference Include="PCMonitorClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=b091260bcabfd8b0, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Pulseway\Tutorials\Windows\Reference\PCMonitorClient.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
@@ -60,12 +61,19 @@
     <Compile Include="PulsewayFuncDemo.cs" />
     <Compile Include="SCOMHealth.cs" />
     <Compile Include="ScomHealthStateView.cs" />
+    <Compile Include="ScomNotificationViewConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ScomNotificationViewConfig.Designer.cs">
+      <DependentUpon>ScomNotificationViewConfig.cs</DependentUpon>
+    </Compile>
     <Compile Include="ScomHealthStateViewConfig.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ScomHealthStateViewConfig.Designer.cs">
       <DependentUpon>ScomHealthStateViewConfig.cs</DependentUpon>
     </Compile>
+    <Compile Include="SCOMNotificationView.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
@@ -85,6 +93,9 @@
     <None Include="app.config" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="ScomNotificationViewConfig.resx">
+      <DependentUpon>ScomNotificationViewConfig.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="ScomHealthStateViewConfig.resx">
       <DependentUpon>ScomHealthStateViewConfig.cs</DependentUpon>
     </EmbeddedResource>

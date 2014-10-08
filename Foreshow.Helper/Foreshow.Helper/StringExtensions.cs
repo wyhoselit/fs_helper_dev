@@ -68,9 +68,13 @@ namespace Foreshow.Helper
 
         public static SecureString ToSecure(this string current)
         {
-            var secure = new SecureString();
-            foreach (var c in current.ToCharArray()) secure.AppendChar(c);
-            return secure;
+            if (current.IsNotNull())
+            {
+                var secure = new SecureString();
+                foreach (var c in current.ToCharArray()) secure.AppendChar(c);
+                return secure;
+            }
+            return null;
         }
 
         // This is the extension method.
