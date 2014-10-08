@@ -2,6 +2,7 @@
 using Foreshow.Helper.SCOM.SDK;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Microsoft.EnterpriseManagement.Administration;
 
 namespace Foreshow.Helper.SCOM.Sample
 {
@@ -39,6 +40,41 @@ namespace Foreshow.Helper.SCOM.Sample
                                                         scomServer.ToJson()
                                                         , functionTime.ElapsedMilliseconds
                                                         ));
+            functionTime.Reset();
+            functionTime.Start();
+            NotificationHelper notificationHelper = new NotificationHelper(scomServer);
+
+            var notificationList = notificationHelper.GetAllNotificationSubscription();
+            functionTime.Stop();
+            //notificationList.Log().Info(()=> "This is notification List @ {0}ms \n {1} "
+            //                                            .FormatString(
+            //                                            functionTime.ElapsedMilliseconds,
+            //                                            notificationList.ToJson()
+            //                                            )
+            //    );
+            foreach (var notificationSubscription in notificationList)
+            {
+                var summary = notificationHelper.NotificationSubscriptionSummary(notificationSubscription);
+                "Print".Log().Info("Summary: {0} \n{1}".FormatString(
+                    notificationSubscription.DisplayName,
+                        summary
+                    ));
+
+                var swNotification = notificationHelper.SwitchNotificationSubscription(notificationSubscription);
+
+                NotificationSubscription subscription = notificationSubscription;
+                notificationSubscription.Log().Info(() => "{0}: \nRaw:{1}".FormatString(
+                    subscription.DisplayName,
+                        subscription.ToJson()
+                    ));
+                var thisNotificationSubscription =
+                                       notificationHelper.GetNotificationSubscription(notificationSubscription.Name);
+                swNotification.Log().Info(() => "Notification Switch: {0} status{1}\n {1}".FormatString(
+                    thisNotificationSubscription.Name,
+                    thisNotificationSubscription.Enabled,
+                       thisNotificationSubscription.ToJson()
+                    ));
+            }
 
             // Get Monitoring Helper
             functionTime.Reset();
