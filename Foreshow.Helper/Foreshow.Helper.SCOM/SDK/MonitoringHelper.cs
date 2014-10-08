@@ -1,5 +1,4 @@
-﻿using System.Threading.Tasks;
-using Foreshow.Helper.Model;
+﻿using Foreshow.Helper.Model;
 using Foreshow.Helper.Model.SCOM;
 using Foreshow.Helper.SCOM.Helper;
 using Microsoft.EnterpriseManagement;
@@ -13,7 +12,7 @@ namespace Foreshow.Helper.SCOM.SDK
     public class MonitoringHelper : IMonitoringHelper
     {
         private readonly ManagementGroup _managementGroup;
-        private OperationStatus _monitoringHelperStatus = new OperationStatus {Status = true};
+        private OperationStatus _monitoringHelperStatus = new OperationStatus { Status = true };
 
         public MonitoringHelper(SCOMManagementServer managementServer)
         {
@@ -33,7 +32,7 @@ namespace Foreshow.Helper.SCOM.SDK
         {
             var scomHelper = new SCOMHelper(managementServer);
             _monitoringHelperStatus = scomHelper.ManagementGroupStatus;
-            _managementGroup =  scomHelper.GetManagementGroup();
+            _managementGroup = scomHelper.GetManagementGroup();
         }
 
         public MonitoringHelper(ManagementGroup managementGroup)
@@ -46,10 +45,11 @@ namespace Foreshow.Helper.SCOM.SDK
             _managementGroup = managementGroup;
         }
 
-        public MonitoringHelper(SCOMManagementServer managemntServer, int timeout)
+        public MonitoringHelper(SCOMManagementServer managementServer, int timeout)
         {
             //http://stackoverflow.com/questions/4238345/asynchronously-wait-for-taskt-to-complete-with-timeout
         }
+
         /// <summary>
         /// Gets all classes.
         /// </summary>
@@ -120,9 +120,10 @@ namespace Foreshow.Helper.SCOM.SDK
                 var criteria = new EnterpriseManagementObjectCriteria(""//string.Format("HealthState='{0}'", (int)HealthState.Error)
                                                                                                                 , mpClass);
                 IObjectReader<MonitoringObject> moReader = _managementGroup.EntityObjects.GetObjectReader<MonitoringObject>(criteria, ObjectQueryOptions.Default);
+
                 monitoringObjects.AddRange(moReader);
             }
-
+            
             return monitoringObjects;
         }
 

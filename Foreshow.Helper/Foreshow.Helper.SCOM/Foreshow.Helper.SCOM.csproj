@@ -79,9 +79,11 @@
     <Compile Include="RepositoryBase.cs" />
     <Compile Include="SDK\IMonitoringHelper.cs" />
     <Compile Include="SDK\IMPHelper.cs" />
+    <Compile Include="SDK\INotificationHelper.cs" />
     <Compile Include="SDK\ISCOMHelper.cs" />
     <Compile Include="SDK\MonitoringHelper.cs" />
     <Compile Include="SDK\MpHelper.cs" />
+    <Compile Include="SDK\NotificationHelper.cs" />
     <Compile Include="SDK\SCOMHelper.cs" />
   </ItemGroup>
   <ItemGroup>

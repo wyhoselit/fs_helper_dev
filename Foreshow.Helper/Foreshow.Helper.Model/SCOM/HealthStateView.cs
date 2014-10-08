@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Foreshow.Helper.Model.SCOM
 {
@@ -26,6 +27,8 @@ namespace Foreshow.Helper.Model.SCOM
         public DateTime? MaintenanceModeLastModified { get; set; }
 
         public bool IsManaged { get; set; }
+
+        public List<HealthStateView> HierarchyList { get; set; } 
 
         //http://msdn.microsoft.com/en-us/library/hh327681.aspx
         //  The following are valid property names that you can use in the criteria expression, whether for a regular or partial monitoring object:
