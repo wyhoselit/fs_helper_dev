@@ -95,10 +95,15 @@ namespace Foreshow.Helper.CSVHelper.Test
             }
             */
             Console.WriteLine("Total Record: {0}", networkData.Count);
-
+            var idList = networkData.GroupBy(g => g.Id).ToList();
+            Console.WriteLine("Total id: {0}", idList.Count);
+            foreach (var id in idList)
+            {
+                //Console.WriteLine("{0}: {1}", id.Key, id.Count());
+            }
             stopWatch.Stop();
             Console.WriteLine("ReadAllRecords Time: {0}", stopWatch.Elapsed);
-            Console.ReadLine();
+            //Console.ReadLine();
 
         }
 
