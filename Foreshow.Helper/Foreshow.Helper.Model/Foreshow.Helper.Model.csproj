@@ -41,7 +41,6 @@
   <ItemGroup>
     <Compile Include="DB\DBSetting.cs" />
     <Compile Include="FET\LogFileSetting.cs" />
-    <Compile Include="FET\NetworkDataFormat.cs" />
     <Compile Include="OperationStatus.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCOM\AlertView.cs" />
