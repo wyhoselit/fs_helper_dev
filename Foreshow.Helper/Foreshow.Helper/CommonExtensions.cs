@@ -12,5 +12,17 @@
         {
             return source != null;
         }
+
+        //http://stackoverflow.com/questions/2961656/generic-tryparse
+
+        public static T TryParse<T>(string value, TryParseHandler<T> handler) where T : struct
+        {
+            T result;
+            return handler(value, out result) ? result : new T();
+        }
+
+        public delegate bool TryParseHandler<T>(string value, out T result);
+
     }
+
 }

@@ -2,6 +2,7 @@
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Security;
@@ -12,6 +13,26 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        public static double TryGetDouble(this string val)
+        {
+            //http://stackoverflow.com/questions/16613224/can-i-use-a-tryparse-inside-linq-comparable
+            double d;
+            var success = double.TryParse(val, out d);
+            return success ? d : 0.0;
+        }
+
+        public static T Convert<T>(this string input)
+        {
+            //http://stackoverflow.com/questions/2961656/generic-tryparse
+            var converter = TypeDescriptor.GetConverter(typeof(T));
+            if (converter.IsNotNull() && !input.IsEmpty())
+            {
+                //Cast ConvertFromString(string text) : object to (T)
+                return (T)converter.ConvertFromString(input);
+            }
+            return default(T);
+        }
+
         public static string ToDisplayBandwidth(this object value, string type = "b/s")
         {
             //http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
