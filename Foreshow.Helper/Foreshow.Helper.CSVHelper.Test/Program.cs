@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using CsvHelper;
 using CsvHelper.Configuration;
 using CsvHelper.TypeConversion;
+using Foreshow.Helper.CSVHelper.Test.Helper;
 
 namespace Foreshow.Helper.CSVHelper.Test
 {
@@ -35,11 +36,38 @@ namespace Foreshow.Helper.CSVHelper.Test
             foreach (var file in files)
             {
                 Console.WriteLine("Log File: {0}", file);
-                ReadMapRecords(file);
+                 ConvertData( file);
+                //ReadMapRecords(file);
                 //CsvParseTest(file);
                 //ReadAllRecords(file);
             }
             //Console.ReadLine();
+
+        }
+
+        private static void ConvertData(string fileName)
+        {
+            var stopWatch = new Stopwatch();
+            stopWatch.Start();
+            var rawDataList = new List<NetworkDataFormat>();
+
+            using (var stream = File.OpenRead(fileName))
+            using (var reader = new CsvReader(new StreamReader(stream)))
+            {
+
+                reader.Configuration.RegisterClassMap<NetworkDataMap>();
+                var records = reader.GetRecords<NetworkDataFormat>();
+                rawDataList.AddRange(records);
+
+            }
+
+            var nodeList = rawDataList.ToNetworkNodes();
+            var nodeDataList = rawDataList.ToNetworkNodeDatas();
+
+            stopWatch.Stop();
+            Console.WriteLine("ReadAllRecords Time: {0}", stopWatch.Elapsed);
+
+            Console.WriteLine("=".Repeat(100));
 
         }
 

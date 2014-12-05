@@ -1,4 +1,7 @@
-﻿namespace Foreshow.Helper.CSVHelper.Test.Helper
+﻿using System.Collections.Generic;
+using System.Linq;
+
+namespace Foreshow.Helper.CSVHelper.Test.Helper
 {
     public static class NetworkDataExtensions
     {
@@ -36,6 +39,16 @@
             };
             return nodeData;
 
+        }
+
+        public static List<NetworkNode> ToNetworkNodes(this List<NetworkDataFormat> rawDatas)
+        {
+            return rawDatas.Select(raw => raw.ToNetworkNode()).ToList();
+        }
+
+        public static List<NetworkNodeData> ToNetworkNodeDatas(this List<NetworkDataFormat> rawDatas)
+        {
+            return rawDatas.Select(raw => raw.ToNetworkNodeData()).ToList();
         }
     }
 }
