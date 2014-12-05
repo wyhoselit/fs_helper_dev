@@ -177,6 +177,29 @@ namespace Foreshow.Helper.CSVHelper.Test
                                                                                                                , topGroupOutBound.Total.ToDisplayBandwidth("b/s")
                                                                                                                ));
             }
+            Console.WriteLine("Down Status List");
+            Console.WriteLine("=".Repeat(100));
+            var downStateList = networkData
+                                    .Where(s => s.ResourceAPIfStatus.Contains("down"))
+                                    .GroupBy(g => g.Id)
+                                    .Select(d => new
+                                    {
+                                        Id  = d.Key,
+                                        Group = d.First().Group,
+                                        Count = d.Count()
+                                    }
+                                        
+                                        )
+                .ToList();
+            Console.WriteLine("Total Down State: {0}".FormatString(downStateList.Count));
+            foreach (var downList in downStateList)
+            {
+                Console.WriteLine("{0} : {1} ({2})".FormatString(
+                        downList.Group
+                        , downList.Id
+                        , downList.Count
+                    ));
+            }
 
             stopWatch.Stop();
             Console.WriteLine("ReadAllRecords Time: {0}", stopWatch.Elapsed);
