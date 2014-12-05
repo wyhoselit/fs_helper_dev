@@ -12,6 +12,20 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        public static string ToDisplayBandwidth(long value, string type = "b/s")
+        {
+            //http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
+            var ordinals = new[] { "", "K", "M", "G", "T", "P", "E" };
+            decimal rate = (decimal)value;
+            var ordinal = 0;
+            while (rate > 1024)
+            {
+                rate /= 1024;
+                ordinal++;
+            }
+            return "{0} {1}{2}".FormatString(Math.Round(rate, 2, MidpointRounding.AwayFromZero), ordinals[ordinal], type);
+        }
+
         public static byte[] GetBytes(string str)
         {
             //http://stackoverflow.com/questions/472906/converting-a-string-to-byte-array-without-using-an-encoding-byte-by-byte
