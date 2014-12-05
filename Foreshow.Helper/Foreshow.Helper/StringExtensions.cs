@@ -12,6 +12,21 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        public static byte[] GetBytes(string str)
+        {
+            //http://stackoverflow.com/questions/472906/converting-a-string-to-byte-array-without-using-an-encoding-byte-by-byte
+            byte[] bytes = new byte[str.Length * sizeof(char)];
+            System.Buffer.BlockCopy(str.ToCharArray(), 0, bytes, 0, bytes.Length);
+            return bytes;
+        }
+
+        public static string GetString(byte[] bytes)
+        {
+            char[] chars = new char[bytes.Length / sizeof(char)];
+            System.Buffer.BlockCopy(bytes, 0, chars, 0, bytes.Length);
+            return new String(chars);
+        }
+
         public static string Add(this string str, params object[] args)
         {
             StringBuilder sb = new StringBuilder();
