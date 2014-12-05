@@ -14,14 +14,14 @@ namespace Sample.CodeFirst
                 Console.Write("Enter a name for a new Blog: ");
                 var name = Console.ReadLine();
 
-                var blog = new Blog {Name = name};
+                var blog = new Blog { Name = name };
                 db.Blogs.Add(blog);
                 db.SaveChanges();
 
                 //Display all Blogs from the database.
                 var query = from b in db.Blogs
-                    orderby b.Name
-                    select b;
+                            orderby b.Name
+                            select b;
                 Console.WriteLine("All Blogs in the Database: ");
                 foreach (var item in query)
                 {
@@ -37,6 +37,8 @@ namespace Sample.CodeFirst
             public int BlogId { get; set; }
 
             public string Name { get; set; }
+
+            public string Url { get; set; }
 
             //virtual. This enables the Lazy Loading feature of Entity Framework. Lazy Loading means that the contents of these properties will be automatically loaded from the database when you try to access them.
             public virtual List<Post> Posts { get; set; }
