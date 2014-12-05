@@ -68,6 +68,17 @@ namespace Sample.CodeFirst
 
         public class BloggingContext : DbContext
         {
+
+
+            //http://www.codeproject.com/Articles/753510/SocialClub-A-Sample-application-using-Csharp-NET-E
+
+            public BloggingContext()
+                : base("Blogging.DbConnection")
+            {
+                //http://stackoverflow.com/questions/6570901/entity-framework-not-creating-database/6591278#6591278
+                Database.SetInitializer<BloggingContext>(new CreateDatabaseIfNotExists<BloggingContext>());
+                Configuration.ProxyCreationEnabled = false;
+            }
             public DbSet<Blog> Blogs { get; set; }
 
             public DbSet<Post> Posts { get; set; }
