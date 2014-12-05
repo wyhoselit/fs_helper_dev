@@ -4,9 +4,11 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using CsvHelper;
 using CsvHelper.Configuration;
+using CsvHelper.TypeConversion;
 
 namespace Foreshow.Helper.CSVHelper.Test
 {
@@ -37,7 +39,7 @@ namespace Foreshow.Helper.CSVHelper.Test
                 //CsvParseTest(file);
                 //ReadAllRecords(file);
             }
-            Console.ReadLine();
+            //Console.ReadLine();
 
         }
 
@@ -94,15 +96,94 @@ namespace Foreshow.Helper.CSVHelper.Test
                 Console.WriteLine(networkDataFormat);
             }
             */
+
+            Console.WriteLine("Summary in {0}".FormatString(fileName));
             Console.WriteLine("Total Record: {0}", networkData.Count);
             var idList = networkData.GroupBy(g => g.Id).ToList();
             Console.WriteLine("Total id: {0}", idList.Count);
-            foreach (var id in idList)
+             var groupList = networkData.GroupBy(g => g.Group).ToList();
+            Console.WriteLine("Total Group: {0}", groupList.Count);
+
+            //foreach (var id in idList)
+            //{
+            //    Console.WriteLine("{0}: {1}", id.Key, id.Count());
+            //}
+            Console.WriteLine("=".Repeat(100));
+            Console.WriteLine("Group List");
+            Console.WriteLine("=".Repeat(100));
+            foreach (var group in groupList.OrderByDescending(g => g.Count()))
             {
-                //Console.WriteLine("{0}: {1}", id.Key, id.Count());
+                Console.WriteLine("{0}: {1}", group.Key, group.Count());
             }
+
+            Console.WriteLine("=".Repeat(100));
+            //var testList = networkData
+            //    .Where(e => e.UniversalThroughputOutboundBPS.IsEmpty() == false)
+            //    .GroupBy(g => g.UniversalThroughputOutboundBPS).ToList();
+            //Console.WriteLine("Total id: {0}", testList.Count);
+            //foreach (var test in testList)
+            //{
+            //    double toDouble;
+            //    bool parsed = double.TryParse(test.Key, out toDouble);
+            //    if (!parsed)
+            //    {
+            //        Console.WriteLine("Cant parse: {0}", test.Key);
+            //        Console.ReadLine();
+            //    }
+            //    Console.WriteLine("Double {0}({1}): {2}",toDouble.ToDisplayBandwidth("b/s"), toDouble, test.Count());
+            //}
+            //http://stackoverflow.com/questions/20375437/convert-string-to-int-for-sum-in-linq
+            var topOutBounds = networkData
+                .Where(e => e.UniversalThroughputOutboundBPS.IsEmpty() == false)
+                            .GroupBy(n => n.Id)
+                            .Select(g=> new 
+                             { 
+                               Id = g.Key,
+                               Group = g.First().Group,
+                             Total = g.Sum(x => double.Parse( x.UniversalThroughputOutboundBPS)) 
+                             })
+                            .OrderByDescending(x=> x.Total)
+                            .Take(20);
+
+            Console.WriteLine("Top 20 ID list");
+            Console.WriteLine("=".Repeat(100));
+            foreach (var topOutBound in topOutBounds)
+            {
+                Console.WriteLine("{0} ({1}) {2}".FormatString(
+                                                                                                               topOutBound.Id
+                                                                                                               , topOutBound.Group
+                                                                                                               , topOutBound.Total.ToDisplayBandwidth("b/s")
+                                                                                                               ));
+            }
+
+            Console.WriteLine("=".Repeat(100));
+            var topGroupOutBounds = networkData
+     .Where(e => e.UniversalThroughputOutboundBPS.IsEmpty() == false)
+                 .GroupBy(n => n.Group)
+                 .Select(g => new
+                 {
+                     Group = g.Key,
+                     Total = g.Sum(x => double.Parse(x.UniversalThroughputOutboundBPS))
+                 })
+                 .OrderByDescending(x => x.Total)
+                 .Take(20);
+
+            Console.WriteLine("Top 20 Group List");
+            Console.WriteLine("=".Repeat(100));
+            foreach (var topGroupOutBound in topGroupOutBounds)
+            {
+                Console.WriteLine("{0}  {1}".FormatString(
+                                                                                                               topGroupOutBound.Group
+                                                                                                               , topGroupOutBound.Total.ToDisplayBandwidth("b/s")
+                                                                                                               ));
+            }
+
             stopWatch.Stop();
             Console.WriteLine("ReadAllRecords Time: {0}", stopWatch.Elapsed);
+
+            Console.WriteLine("=".Repeat(100));
+
+            Console.WriteLine("=".Repeat(100));
             //Console.ReadLine();
 
         }
@@ -131,16 +212,63 @@ namespace Foreshow.Helper.CSVHelper.Test
             }
 
         }
+        public class CustomTypeConverter : ITypeConverter
+        {
+            public bool CanConvertFrom(Type type)
+            {
+                throw new NotImplementedException();
+            }
 
+            public bool CanConvertTo(Type type)
+            {
+                throw new NotImplementedException();
+            }
+
+            public object ConvertFromString(TypeConverterOptions options, string text)
+            {
+                try
+                {
+                    if (text.IsEmpty())
+                    {
+                        return 0.0;
+                    }
+
+                    return Convert.ToDouble(text);
+                }
+                catch (Exception)
+                {
+                    return 0.0;
+                }
+            }
+
+            public string ConvertToString(TypeConverterOptions options, object value)
+            {
+                return "{0}".FormatString(value.ToString());
+            }
+        }
+
+        
         public sealed class NetworkDataMap : CsvClassMap<NetworkDataFormat>
         {
+            //http://joshclose.github.io/CsvHelper/#reading-reading-records-manually
             public NetworkDataMap()
             {
                 Map(m => m.Group).Index(0);
                 Map(m => m.Id).Index(1);
                 Map(m => m.Time).Index(2);
                 Map(m => m.InterfaceInboundPPS).Index(3);
-
+                Map(m => m.InterfaceOutboundPPS).Index(4);
+                Map(m => m.UniversalInboundErrorPDU).Index(5);
+                Map(m => m.UniversalOutboundErrorPDU).Index(6);
+                Map(m => m.UniversalThroughputInboundBPS).Index(7);
+                Map(m => m.UniversalThroughputOutboundBPS).Index(8);
+                Map(m => m.ResourceAPIfSpeed).Index(9);
+                Map(m => m.ResourceAPIfStatus).Index(10);
+                Map(m => m.ResourceAPIfType).Index(11);
+                Map(m => m.ResourceSysName).Index(12);
+                Map(m => m.ResourceAPIfName).Index(13);
+                Map(m => m.ResourceName).Index(14);
+                Map(m => m.ResourceLabel).Index(15);
             }
 
         }
@@ -170,7 +298,7 @@ namespace Foreshow.Helper.CSVHelper.Test
         public string UniversalOutboundErrorPDU { get; set; }
 
         public string UniversalThroughputInboundBPS { get; set; }
-
+              
         public string UniversalThroughputOutboundBPS { get; set; }
 
         public string ResourceAPIfSpeed { get; set; }
