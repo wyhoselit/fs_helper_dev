@@ -12,21 +12,29 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
-        public static string ToDisplayBandwidth(long value, string type = "b/s")
+        public static string ToDisplayBandwidth(this object value, string type = "b/s")
         {
             //http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
             var ordinals = new[] { "", "K", "M", "G", "T", "P", "E" };
-            decimal rate = (decimal)value;
-            var ordinal = 0;
-            while (rate > 1024)
+            double rate;
+            bool parsed = double.TryParse(value.ToString(), out rate);
+            if (parsed)
             {
-                rate /= 1024;
-                ordinal++;
+                var ordinal = 0;
+                while (rate > 1024)
+                {
+                    rate /= 1024;
+                    ordinal++;
+                }
+                return "{0} {1}{2}".FormatString(Math.Round(rate, 2, MidpointRounding.AwayFromZero), ordinals[ordinal], type);
             }
-            return "{0} {1}{2}".FormatString(Math.Round(rate, 2, MidpointRounding.AwayFromZero), ordinals[ordinal], type);
+            else
+            {
+                return "{0} {1}".FormatString(value.ToString(), type);
+            }
         }
 
-        public static byte[] GetBytes(string str)
+        public static byte[] GetBytes(this string str)
         {
             //http://stackoverflow.com/questions/472906/converting-a-string-to-byte-array-without-using-an-encoding-byte-by-byte
             byte[] bytes = new byte[str.Length * sizeof(char)];
@@ -34,7 +42,7 @@ namespace Foreshow.Helper
             return bytes;
         }
 
-        public static string GetString(byte[] bytes)
+        public static string GetString(this byte[] bytes)
         {
             char[] chars = new char[bytes.Length / sizeof(char)];
             System.Buffer.BlockCopy(bytes, 0, chars, 0, bytes.Length);
