@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Data.Entity;
 using System.Linq;
 
@@ -57,11 +58,21 @@ namespace Sample.CodeFirst
             public virtual Blog Blog { get; set; }
         }
 
+        public class User
+        {
+            [Key]
+            public string Username { get; set; }
+
+            public string DisplayName { get; set; }
+        }
+
         public class BloggingContext : DbContext
         {
             public DbSet<Blog> Blogs { get; set; }
 
             public DbSet<Post> Posts { get; set; }
+
+            public DbSet<User> Users { get; set; }
         }
     }
 }

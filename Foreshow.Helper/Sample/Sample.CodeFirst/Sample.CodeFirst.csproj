@@ -56,6 +56,10 @@
     <Compile Include="Migrations\201412050608339_AddUrl.Designer.cs">
       <DependentUpon>201412050608339_AddUrl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201412050613502_AddUser.cs" />
+    <Compile Include="Migrations\201412050613502_AddUser.Designer.cs">
+      <DependentUpon>201412050613502_AddUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -70,6 +74,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201412050608339_AddUrl.resx">
       <DependentUpon>201412050608339_AddUrl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412050613502_AddUser.resx">
+      <DependentUpon>201412050613502_AddUser.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
