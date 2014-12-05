@@ -15,9 +15,7 @@ namespace Foreshow.Helper
 
         public static void TraceLog(this Object obj, string message)
         {
-           LoggingExtensions.Logging.Log.InitializeWith<LoggingExtensions.NLog.NLogLog>();
-
-           obj.Log().Info(() => "{0}".FormatString(message));
+           
         }
     }
 }
