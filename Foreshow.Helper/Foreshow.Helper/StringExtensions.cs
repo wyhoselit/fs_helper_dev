@@ -58,7 +58,7 @@ namespace Foreshow.Helper
         public static byte[] GetBytes(this string str)
         {
             //http://stackoverflow.com/questions/472906/converting-a-string-to-byte-array-without-using-an-encoding-byte-by-byte
-            byte[] bytes = new byte[str.Length * sizeof(char)];
+            var bytes = new byte[str.Length * sizeof(char)];
             System.Buffer.BlockCopy(str.ToCharArray(), 0, bytes, 0, bytes.Length);
             return bytes;
         }
@@ -72,7 +72,7 @@ namespace Foreshow.Helper
 
         public static string Add(this string str, params object[] args)
         {
-            StringBuilder sb = new StringBuilder();
+            var sb = new StringBuilder();
             sb.Append(str);
 
             foreach (var add in args)
@@ -89,19 +89,14 @@ namespace Foreshow.Helper
 
         public static List<string> JsonToList(this string str)
         {
-            if (str.IsNull())
-            {
-                return new List<string>();
-            }
-            return JsonConvert.DeserializeObject<List<string>>(str);
+            return str.IsNull() ? new List<string>() : JsonConvert.DeserializeObject<List<string>>(str);
         }
 
         public static string ToJson(this Object obj)
         {
             try
             {
-                if (obj.IsNull()) return String.Empty;
-                return JsonConvert.SerializeObject(obj);
+                return obj.IsNull() ? String.Empty : JsonConvert.SerializeObject(obj);
             }
             catch (Exception ex)
             {
@@ -126,13 +121,10 @@ namespace Foreshow.Helper
 
         public static SecureString ToSecure(this string current)
         {
-            if (current.IsNotNull())
-            {
-                var secure = new SecureString();
-                foreach (var c in current.ToCharArray()) secure.AppendChar(c);
-                return secure;
-            }
-            return null;
+            if (!current.IsNotNull()) return null;
+            var secure = new SecureString();
+            foreach (var c in current.ToCharArray()) secure.AppendChar(c);
+            return secure;
         }
 
         // This is the extension method.
@@ -165,7 +157,7 @@ namespace Foreshow.Helper
 
         public static int ToInteger(this string s)
         {
-            int integerValue = 0;
+            var integerValue = 0;
             int.TryParse(s, out integerValue);
             return integerValue;
         }
