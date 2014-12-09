@@ -5,12 +5,13 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{8010A542-6BF9-46BD-B86D-95B8090D30B4}</ProjectGuid>
-    <OutputType>Exe</OutputType>
+    <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Foreshow.Helper.FET</RootNamespace>
     <AssemblyName>Foreshow.Helper.FET</AssemblyName>
-    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -31,8 +32,53 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Helpers\csvMapping.cs" />
+    <Compile Include="Helpers\NetworkEngine.cs" />
+    <Compile Include="Model\Key.cs" />
+    <Compile Include="Model\LogFileSetting.cs" />
+    <Compile Include="Model\LogRawFormat.cs" />
+    <Compile Include="Model\NetworkNode.cs" />
+    <Compile Include="Model\NetworkNodeData.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="CsvHelper">
+      <HintPath>..\packages\CsvHelper.2.10.0\lib\net40-client\CsvHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\packages\EntityFramework.6.1.1\lib\net40\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.1\lib\net40\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
+      <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
+      <Name>Foreshow.Helper.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Foreshow.Helper.Repository\Foreshow.Helper.Repository.csproj">
+      <Project>{4b4f9f05-a4b9-4807-b34f-ad233c7efe83}</Project>
+      <Name>Foreshow.Helper.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Foreshow.Helper\Foreshow.Helper.csproj">
+      <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
+      <Name>Foreshow.Helper</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Repository\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
