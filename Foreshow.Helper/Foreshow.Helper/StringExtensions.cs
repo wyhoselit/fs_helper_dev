@@ -13,6 +13,13 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        public static bool EndWith(this string value, IEnumerable<string> values)
+        {
+            //http://stackoverflow.com/questions/1641499/how-can-i-use-linq-to-to-determine-if-this-string-endswith-a-value-from-a-colle
+            //, StringComparison.OrdinalIgnoreCase
+            return values.Any(value.EndsWith);
+        }
+
         public static double TryGetDouble(this string val)
         {
             //http://stackoverflow.com/questions/16613224/can-i-use-a-tryparse-inside-linq-comparable
