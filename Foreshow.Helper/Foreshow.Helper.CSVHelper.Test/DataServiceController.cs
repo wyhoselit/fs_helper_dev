@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET;
+using Microsoft.Practices.Unity;
 
 namespace Foreshow.Helper.CSVHelper.Test
 {
@@ -13,7 +14,7 @@ namespace Foreshow.Helper.CSVHelper.Test
 
         public DataServiceController(ITrafficRepository trafficRepo)
         {
-            _trafficRepository = trafficRepo ?? new TrafficRepository();
+            _trafficRepository = trafficRepo ?? ModelContainer.Instance.Resolve<ITrafficRepository>();
 
         }
 
