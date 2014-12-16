@@ -42,12 +42,16 @@
   <ItemGroup>
     <Compile Include="Helpers\csvMapping.cs" />
     <Compile Include="Helpers\NetworkEngine.cs" />
+    <Compile Include="Helpers\NetworkExtensions.cs" />
+    <Compile Include="ITrafficeRepository.cs" />
     <Compile Include="Model\Key.cs" />
     <Compile Include="Model\LogFileSetting.cs" />
-    <Compile Include="Model\LogRawFormat.cs" />
-    <Compile Include="Model\NetworkNode.cs" />
-    <Compile Include="Model\NetworkNodeData.cs" />
+    <Compile Include="Model\LogFormatType.cs" />
+    <Compile Include="Model\TrafficLogRawFormat.cs" />
+    <Compile Include="Model\TrafficNode.cs" />
+    <Compile Include="Model\TrafficNodeData.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TrafficRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="CsvHelper">
@@ -62,6 +66,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.XML" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">

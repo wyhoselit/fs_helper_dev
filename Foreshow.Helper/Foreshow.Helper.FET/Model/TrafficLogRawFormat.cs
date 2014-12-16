@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Foreshow.Helper.FET.Model
 {
-    public class LogRawFormat
+    public class TrafficLogRawFormat
     {
         //group,id,time,
         //"raw(AP~Generic~Interface~Inbound Broadcast (pps))","raw(AP~Generic~Interface~Outbound Broadcast (pps))",

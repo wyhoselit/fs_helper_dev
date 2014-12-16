@@ -4,10 +4,10 @@ using Foreshow.Helper.FET.Model;
 namespace Foreshow.Helper.FET.Helpers
 {
 
-    public sealed class RawDataMap : CsvClassMap<LogRawFormat>
+    public sealed class TrafficRawDataMap : CsvClassMap<TrafficLogRawFormat>
     {
         //http://joshclose.github.io/CsvHelper/#reading-reading-records-manually
-        public RawDataMap()
+        public TrafficRawDataMap()
         {
             Map(m => m.Group).Index(0);
             Map(m => m.Id).Index(1);

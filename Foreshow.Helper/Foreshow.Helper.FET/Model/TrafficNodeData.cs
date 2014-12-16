@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Foreshow.Helper.FET.Model
 {
-    public class NetworkNodeData
+    public class TrafficNodeData
     {
         [Key]
         public string NetworkNodeId { get; set; }

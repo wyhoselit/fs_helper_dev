@@ -1,15 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace Foreshow.Helper.FET.Model
 {
-    public class NetworkNode
+    public class TrafficNode
     {
+
         public string NetworkNodeId { get; set; }
 
         public string Group { get; set; }
+
+        public string GroupId
+        {
+            get
+            {
+                return this.Group.GetFileName("~");
+            }
+        }
+
+        public string GroupLabel
+        {
+            get
+            {
+                return this.Group.GetFileName("~").Left(5);
+            }
+        }
 
         public double ResourceAPIfSpeed { get; set; }
 
@@ -25,6 +39,6 @@ namespace Foreshow.Helper.FET.Model
 
         public string ResourceLabel { get; set; }
 
-        public virtual List<NetworkNodeData> NetworkNodeDatas { get; set; }
+        public virtual List<TrafficNodeData> TrafficNodeDatas { get; set; }
     }
 }

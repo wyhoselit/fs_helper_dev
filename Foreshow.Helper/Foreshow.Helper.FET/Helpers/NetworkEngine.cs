@@ -1,8 +1,8 @@
-﻿using System;
+﻿using CsvHelper;
+using Foreshow.Helper.FET.Model;
+using System;
 using System.Collections.Generic;
 using System.IO;
-using CsvHelper;
-using Foreshow.Helper.FET.Model;
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -10,40 +10,42 @@ namespace Foreshow.Helper.FET.Helpers
     {
 
 
-
-        private List<LogRawFormat> GetLogRawData(string fileName)
+        public List<TrafficNode> GetTrafficNodes(string file)
         {
-            var logRawDataList = new List<LogRawFormat>();
+            var rawData = GetLogRawData(file);
+            var networkNode = rawData.ToNetworkNodes();
+            //var nodeData = rawData.ToNetworkNodeDatas();
+            return networkNode;
+        }
+
+        private List<TrafficLogRawFormat> GetLogRawData(string fileName)
+        {
+            var logRawDataList = new List<TrafficLogRawFormat>();
 
             try
             {
                 using (var stream = File.OpenRead(fileName))
                 using (var reader = new CsvReader(new StreamReader(stream)))
                 {
-
-                    reader.Configuration.RegisterClassMap<RawDataMap>();
-                    var records = reader.GetRecords<LogRawFormat>();
+                    reader.Configuration.RegisterClassMap<TrafficRawDataMap>();
+                    var records = reader.GetRecords<TrafficLogRawFormat>();
                     logRawDataList.AddRange(records);
-
                 }
             }
             catch (Exception exp)
             {
-                    logRawDataList.Add(
-                        new LogRawFormat
-                        {
-                            Id = "-1",
-                            Group = "Problem Parsing Log File. {0}".FormatString(
-                                exp.Message
-                            ),
-
-                        }
-                        );
+                logRawDataList.Add(
+                    new TrafficLogRawFormat
+                    {
+                        Id = "-1",
+                        Group = "Problem Parsing Log File. {0}".FormatString(
+                            exp.Message
+                        ),
+                    }
+                    );
             }
-            
 
             return logRawDataList;
         }
-
     }
 }

@@ -33,5 +33,8 @@ namespace Foreshow.Helper.FET.Model
             get { return _idFilterList; }
             set { _idFilterList = value; }
         }
+
+        public LogFormatType LogFormatType { get; set; }
+
     }
 }
