@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 namespace Foreshow.Helper.FET.Model
 {
     public class TrafficNode
     {
-
+        [Key]
         public string NetworkNodeId { get; set; }
 
         public string Group { get; set; }
@@ -38,6 +40,10 @@ namespace Foreshow.Helper.FET.Model
         public string ResourceName { get; set; }
 
         public string ResourceLabel { get; set; }
+
+        public DateTime RetrievalDateTime { get; set; }
+
+        public bool ReadyToDelete { get; set; }
 
         public virtual List<TrafficNodeData> TrafficNodeDatas { get; set; }
     }

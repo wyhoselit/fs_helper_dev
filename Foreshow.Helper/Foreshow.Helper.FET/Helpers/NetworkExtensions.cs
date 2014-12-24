@@ -7,7 +7,7 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public static class NetworkExtensions
     {
-        public static TrafficNode ToNetworkNode(this TrafficLogRawFormat rawFormat)
+        public static TrafficNode ToTrafficNode(this TrafficLogRawFormat rawFormat)
         {
             return new TrafficNode()
             {
@@ -23,7 +23,7 @@ namespace Foreshow.Helper.FET.Helpers
             };
         }
 
-        public static TrafficNodeData ToNetworkNodeData(this TrafficLogRawFormat rawFormat)
+        public static TrafficNodeData ToTrafficNodeData(this TrafficLogRawFormat rawFormat)
         {
             var nodeData = new TrafficNodeData()
             {
@@ -39,7 +39,7 @@ namespace Foreshow.Helper.FET.Helpers
             return nodeData;
 
         }
-        public static List<TrafficNode> ToNetworkNodes(this List<TrafficLogRawFormat> rawDataList)
+        public static List<TrafficNode> ToTrafficNodes(this List<TrafficLogRawFormat> rawDataList)
         {
             //http://www.prowareness.com/blog/rownumber-with-partition-cool-and-powerful-feature-of-sqllinq/
             //var result =tbl.OrderBy(x => x.ReviewId)
@@ -69,12 +69,12 @@ namespace Foreshow.Helper.FET.Helpers
                     .First())
                    ;
 
-            return result.Select(raw => raw.ToNetworkNode()).ToList();
+            return result.Select(raw => raw.ToTrafficNode()).ToList();
         }
 
-        public static List<TrafficNodeData> ToNetworkNodeDatas(this List<TrafficLogRawFormat> rawDataList)
+        public static List<TrafficNodeData> ToTrafficNodeDatas(this List<TrafficLogRawFormat> rawDataList)
         {
-            return rawDataList.Select(raw => raw.ToNetworkNodeData()).ToList();
+            return rawDataList.Select(raw => raw.ToTrafficNodeData()).ToList();
         }
 
     }

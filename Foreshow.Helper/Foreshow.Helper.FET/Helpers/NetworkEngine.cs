@@ -13,8 +13,8 @@ namespace Foreshow.Helper.FET.Helpers
         public List<TrafficNode> GetTrafficNodes(string file)
         {
             var rawData = GetLogRawData(file);
-            var networkNode = rawData.ToNetworkNodes();
-            //var nodeData = rawData.ToNetworkNodeDatas();
+            var networkNode = rawData.ToTrafficNodes();
+           
             return networkNode;
         }
 
