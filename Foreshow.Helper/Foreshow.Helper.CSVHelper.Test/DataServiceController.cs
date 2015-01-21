@@ -14,7 +14,7 @@ namespace Foreshow.Helper.CSVHelper.Test
 
         public DataServiceController(ITrafficRepository trafficRepo)
         {
-            _trafficRepository = trafficRepo ?? ModelContainer.Instance.Resolve<ITrafficRepository>();
+         //   _trafficRepository = trafficRepo ?? ModelContainer.Instance.Resolve<ITrafficRepository>();
 
         }
 

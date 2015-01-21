@@ -1,4 +1,4 @@
-﻿using System.Linq;
+﻿using System.Data.Entity;
 using EntityFramework.BulkInsert.Extensions;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
@@ -8,6 +8,7 @@ using Foreshow.Helper.Windows;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Foreshow.Helper.FET
 {
@@ -48,12 +49,9 @@ namespace Foreshow.Helper.FET
             // Parse Traffic Data
             //engine.GetTrafficNodes();
             // Save to Repository
-            using (DataContext)
-            {
                 LogFIleManagement();
                 //DataContext.TrafficeNotes
                 //db.TrafficeNotes.
-            }
             //Move to Archive Folder
 
             return opStatus;
@@ -75,13 +73,15 @@ namespace Foreshow.Helper.FET
                 }
                 var currentLogFile = currentLog.GetFileName();
                 //todo: multitrace
-                var parseOpStatus = ParseTrafficLog(Path.Combine(_configuration.ProcessFolder, currentLogFile));
+                //http://stackoverflow.com/questions/6126616/is-dbcontext-thread-safe
+
+                var parseOpStatus = ParseTrafficLog(Path.Combine(_configuration.ProcessFolder, currentLogFile), DataContext);
             }
 
             return opStatus;
         }
 
-        private OperationStatus ParseTrafficLog(string fileName)
+        private OperationStatus ParseTrafficLog(string fileName, DbContext dbContext)
         {
             var opStatus = new OperationStatus { Status = true };
             var engine = new NetworkEngine();
@@ -94,11 +94,29 @@ namespace Foreshow.Helper.FET
                     return opStatus;
                 }
 
-                using (DataContext)
+                using (dbContext)
                 {
-                    DataContext.BulkInsert( engine.GetTrafficNodes(fileName) );
-                    DataContext.SaveChanges();
+                    //BulkInsertOptions option = new BulkInsertOptions();
+
+                    //error in update; TODO
+                    dbContext.BulkInsert(engine.GetTrafficNodes(fileName));
+                    dbContext.SaveChanges();
+
+                    // https://github.com/loresoft/EntityFramework.Extended
+                    // http://fabzter.com/blog/batch-update-delete-entity-framework
+                    // http://stackoverflow.com/questions/19269535/batch-update-using-entityframework-extended
+                    ////update all tasks with status of 1 to status of 2
+                    //context.Tasks.Update(
+                    //    t => t.StatusId == 1,
+                    //    t2 => new Task { StatusId = 2 });
+
+                    ////example of using an IQueryable as the filter for the update
+                    //var users = context.Users.Where(u => u.FirstName == "firstname");
+                    //context.Users.Update(users, u => new User { FirstName = "newfirstname" });
+                    //http://stackoverflow.com/questions/12751258/batch-update-delete-ef5
+
                 }
+                
 
                 IFileHelper fileHelper = new FileHelper();
 
@@ -118,14 +136,13 @@ namespace Foreshow.Helper.FET
             var opStatus = new OperationStatus { Status = true };
             try
             {
-                using (DataContext)
+                using (var db = DataContext)
                 {
                     var networkNodeId = trafficNodes.Select(n => n.NetworkNodeId);
 
                     var nodeInDb = DataContext.TrafficeNotes
                         .Where(n => networkNodeId.Contains(n.NetworkNodeId))
                         .ToList(); // single db query;
-
 
                     foreach (var trafficNode in trafficNodes)
                     {
@@ -144,9 +161,35 @@ namespace Foreshow.Helper.FET
             {
                 return OperationStatus.CreateFromException("Error Saving Repository Total:{0} ".FormatString(trafficNodes.Count), exp);
             }
-            
 
             return opStatus;
+        }
+
+        public List<TrafficGroupView> GetTrafficGroup()
+        {
+            try
+            {
+                using (DataContext)
+                {
+                    return DataContext.TrafficeNotes
+                        .GroupBy(g => g.Group)
+                        .Select(g => new TrafficGroupView()
+                    {
+                        Group = g.Key,
+                        InterfaceInboundPPS = g.Sum(x => x.InterfaceInboundPPS),
+                        InterfaceOutboundPPS = g.Sum(x => x.InterfaceOutboundPPS),
+                        UniversalInboundErrorPDU = g.Sum(x => x.UniversalInboundErrorPDU),
+                        UniversalThroughputInboundBPS = g.Sum(x => x.UniversalThroughputInboundBPS),
+                        UniversalThroughputOutboundBPS = g.Sum(x => x.UniversalThroughputOutboundBPS),
+                        NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
+                    }).ToList();
+                }
+            }
+            catch (Exception exp)
+            {
+                OperationStatus.CreateFromException("Error GetTrafficGroup ", exp);
+            }
+            return null;
         }
     }
 }

@@ -60,10 +60,15 @@
     <Compile Include="Helpers\NetworkEngine.cs" />
     <Compile Include="Helpers\NetworkExtensions.cs" />
     <Compile Include="ITrafficRepository.cs" />
+    <Compile Include="Migrations\201412240838269_add-traffice.cs" />
+    <Compile Include="Migrations\201412240838269_add-traffice.Designer.cs">
+      <DependentUpon>201412240838269_add-traffice.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Model\Key.cs" />
     <Compile Include="Model\LogFileConfiguration.cs" />
     <Compile Include="Model\LogFormatType.cs" />
+    <Compile Include="Model\TrafficGroupView.cs" />
     <Compile Include="Model\TrafficLogRawFormat.cs" />
     <Compile Include="Model\TrafficNode.cs" />
     <Compile Include="Model\TrafficNodeData.cs" />
@@ -138,6 +143,11 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
       <DependentUpon>FETNetwork.mdf</DependentUpon>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\201412240838269_add-traffice.resx">
+      <DependentUpon>201412240838269_add-traffice.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

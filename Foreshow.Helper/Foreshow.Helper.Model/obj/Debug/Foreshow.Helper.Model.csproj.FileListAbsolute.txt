@@ -7,6 +7,5 @@ D:\Projects\foreshow-helper\Foreshow.Helper\Foreshow.Helper.Model\obj\Debug\Fore
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\bin\Debug\Foreshow.Helper.Model.dll.config
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\bin\Debug\Foreshow.Helper.Model.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\bin\Debug\Foreshow.Helper.Model.pdb
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\obj\Debug\Foreshow.Helper.Model.csprojResolveAssemblyReference.cache
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\obj\Debug\Foreshow.Helper.Model.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\obj\Debug\Foreshow.Helper.Model.pdb

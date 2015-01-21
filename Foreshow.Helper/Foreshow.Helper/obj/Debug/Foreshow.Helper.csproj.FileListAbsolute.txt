@@ -17,12 +17,8 @@ D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\Foresh
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\Foreshow.Helper.pdb
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\Foreshow.Helper.Model.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\Newtonsoft.Json.dll
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\NLog.dll
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\this.Log-NLog.dll
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\this.Log.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\Foreshow.Helper.Model.pdb
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\Newtonsoft.Json.xml
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\NLog.xml
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\obj\Debug\Foreshow.Helper.csprojResolveAssemblyReference.cache
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\obj\Debug\Foreshow.Helper.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\obj\Debug\Foreshow.Helper.pdb

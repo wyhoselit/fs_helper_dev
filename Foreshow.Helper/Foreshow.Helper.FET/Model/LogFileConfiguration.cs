@@ -5,8 +5,8 @@ namespace Foreshow.Helper.FET.Model
 {
     public class LogFileConfiguration
     {
-        private string _processFolder = @"Processing\";
-        private string _backupFolder = @"Backup\";
+        private string _processFolder = @"..\Processing\";
+        private string _backupFolder = @"..\Backup\";
         private string _logFolder = @"Log\";
         private List<string> _logFileFilter = new List<string>(){".csv"};
         private string _delimiter = ",";

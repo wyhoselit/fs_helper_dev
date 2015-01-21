@@ -41,16 +41,13 @@ D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\this.Log-log4net.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\this.Log.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\EntityFramework.dll
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\this.Log-NLog.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\Newtonsoft.Json.dll
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\NLog.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\Foreshow.Helper.Model.pdb
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\Foreshow.Helper.SCOM.pdb
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\Foreshow.Helper.pdb
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\log4net.xml
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\EntityFramework.xml
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\Newtonsoft.Json.xml
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Debug\NLog.xml
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\obj\Debug\Foreshow.Helper.SCOM.Sample.csprojResolveAssemblyReference.cache
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\obj\Debug\Foreshow.Helper.SCOM.Sample.exe
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\obj\Debug\Foreshow.Helper.SCOM.Sample.pdb

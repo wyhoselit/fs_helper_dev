@@ -19,7 +19,15 @@ namespace Foreshow.Helper.FET.Helpers
                 ResourceAPIfType = rawFormat.ResourceAPIfType,
                 ResourceLabel = rawFormat.ResourceLabel,
                 ResourceName = rawFormat.ResourceName,
-                ResourceSysName = rawFormat.ResourceSysName
+                ResourceSysName = rawFormat.ResourceSysName,
+                Time = rawFormat.Time.Convert<DateTime>(),
+                InterfaceInboundPPS = rawFormat.InterfaceInboundPPS.TryGetDouble(),
+                InterfaceOutboundPPS = rawFormat.InterfaceOutboundPPS.TryGetDouble(),
+                UniversalInboundErrorPDU = rawFormat.UniversalInboundErrorPDU.TryGetDouble(),
+                UniversalOutboundErrorPDU = rawFormat.UniversalOutboundErrorPDU.TryGetDouble(),
+                UniversalThroughputInboundBPS = rawFormat.UniversalThroughputInboundBPS.TryGetDouble(),
+                UniversalThroughputOutboundBPS = rawFormat.UniversalThroughputOutboundBPS.TryGetDouble(),
+                RetrievalDateTime = DateTime.Now
             };
         }
 

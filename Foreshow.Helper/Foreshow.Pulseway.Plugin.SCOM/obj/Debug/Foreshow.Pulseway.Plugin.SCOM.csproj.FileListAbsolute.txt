@@ -39,16 +39,12 @@ D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bi
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\Microsoft.EnterpriseManagement.Runtime.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\PCMonitorClient.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\EntityFramework.dll
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\this.Log.dll
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\this.Log-NLog.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\Newtonsoft.Json.dll
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\NLog.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\Foreshow.Helper.Model.pdb
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\Foreshow.Helper.SCOM.pdb
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\Foreshow.Helper.pdb
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\EntityFramework.xml
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\Newtonsoft.Json.xml
-D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Debug\NLog.xml
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Debug\Foreshow.Pulseway.Plugin.SCOM.csprojResolveAssemblyReference.cache
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Debug\Foreshow.Pulseway.Plugin.SCOM.ScomHealthStateViewConfig.resources
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Debug\Foreshow.Pulseway.Plugin.SCOM.csproj.GenerateResource.Cache

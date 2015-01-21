@@ -10,6 +10,9 @@ using CsvHelper;
 using CsvHelper.Configuration;
 using CsvHelper.TypeConversion;
 using Foreshow.Helper.CSVHelper.Test.Helper;
+using Foreshow.Helper.FET;
+using Foreshow.Helper.FET.Helpers;
+using Foreshow.Helper.Windows;
 
 namespace Foreshow.Helper.CSVHelper.Test
 {
@@ -17,9 +20,6 @@ namespace Foreshow.Helper.CSVHelper.Test
     {
         static void Main(string[] args)
         {
-            //http://msdn.microsoft.com/en-us/library/ms171890.aspx
-
-            //http://msdn.microsoft.com/en-us/library/dd383571.aspx
 
             //http://stackoverflow.com/questions/163162/can-you-call-directory-getfiles-with-multiple-filters
 
@@ -29,19 +29,46 @@ namespace Foreshow.Helper.CSVHelper.Test
             //    //do work here
             //}
             
-            var files = Directory.EnumerateFiles("Log", "*.*", SearchOption.AllDirectories)
-            .Where(s => s.EndsWith(".csv", StringComparison.OrdinalIgnoreCase) 
-                                || s.EndsWith(".log", StringComparison.OrdinalIgnoreCase));
-            
+            //var files = Directory.EnumerateFiles("Log", "*.*", SearchOption.AllDirectories)
+            //.Where(s => s.EndsWith(".csv", StringComparison.OrdinalIgnoreCase) 
+            //                    || s.EndsWith(".log", StringComparison.OrdinalIgnoreCase));
+            var endfile = new List<string>
+            {
+                ".csv",
+                ".log"
+            };
+            IFileHelper filehelper = new FileHelper();
+            var files = filehelper.GetAllFiles("", endfile);
+
             foreach (var file in files)
             {
                 Console.WriteLine("Log File: {0}", file);
-                 ConvertData( file);
+                TestHelper( file);
+                 //ConvertData( file);
                 //ReadMapRecords(file);
                 //CsvParseTest(file);
                 //ReadAllRecords(file);
             }
             //Console.ReadLine();
+
+        }
+
+        private static void TestHelper(string file)
+        {
+            var networkEngine = new NetworkEngine();
+
+            var networkNodeList = networkEngine.GetTrafficNodes(file);
+
+            foreach ( var networkGroup in networkNodeList.GroupBy(g => g.GroupLabel))
+            {
+                
+                Console.WriteLine("Group :{0}".FormatString(networkGroup.Key));
+                //foreach (var groupLabel in networkNodeList.Where(g => g.GroupId  == networkGroup.Key.ToString()))
+                //{
+                    
+                //}
+                
+            }
 
         }
 

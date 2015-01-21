@@ -14,7 +14,19 @@ namespace Foreshow.Helper.FET.Sample
 
             trafficRepo.Configuration.LogFolder = "Traffic";
 
+            trafficRepo.UpdateTrafficData();
+            
+            
+            trafficRepo = new TrafficRepository();
 
+            var trafficGroup =  trafficRepo.GetTrafficGroup();
+           
+
+            foreach (var trafficGroupView in trafficGroup)
+            {
+                Console.WriteLine("Group : {0} \n Interface NetworkNode: {1}",trafficGroupView.GroupId, trafficGroupView.NetworkNodeList.Count);
+            }
+            Console.ReadLine();
         }
     }
 }
