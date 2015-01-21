@@ -1,0 +1,28 @@
+﻿using System.Collections.Generic;
+
+namespace Foreshow.Helper.FET.Model
+{
+    internal class LogStatusView
+    {
+    }
+
+    public class TypeView
+    {
+        public string LogType { get; set; }
+
+        public int Count { get; set; }
+
+        public List<LogStatusNode> LogStatusNodes { get; set; }
+    }
+
+    public class TypeStatusView
+    {
+        public string LogType { get; set; }
+
+        public string Status { get; set; }
+
+        public int Count { get; set; }
+
+        public List<LogStatusNode> LogStatusNodes { get; set; }
+    }
+}

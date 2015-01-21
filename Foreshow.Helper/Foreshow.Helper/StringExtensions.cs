@@ -188,6 +188,7 @@ namespace Foreshow.Helper
 
         public static bool IsEmpty(this string s)
         {
+            if (s.IsNull()) return true;
             return String.IsNullOrEmpty(s.Trim());
         }
 

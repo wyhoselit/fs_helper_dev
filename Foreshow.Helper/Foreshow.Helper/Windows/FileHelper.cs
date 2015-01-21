@@ -16,9 +16,14 @@ namespace Foreshow.Helper.Windows
 
             if (directory.IsEmpty()) directory = @".\";
 
-            var files = Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
-                .Where(s => endsWithList.Any(s.EndsWith));
-            return files.ToList();
+            List<string> files = new List<string>();
+            if (Directory.Exists(directory))
+            {
+                files = Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
+                .Where(s => endsWithList.Any(s.EndsWith)).ToList();
+            }
+
+            return files;
         }
 
         public OperationStatus MoveFile(string source, string target)

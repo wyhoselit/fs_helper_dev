@@ -57,9 +57,11 @@
   <ItemGroup>
     <Compile Include="FETNetwork.cs" />
     <Compile Include="Helpers\csvMapping.cs" />
+    <Compile Include="Helpers\LogStatusExtensions.cs" />
     <Compile Include="Helpers\NetworkEngine.cs" />
     <Compile Include="Helpers\NetworkExtensions.cs" />
     <Compile Include="ITrafficRepository.cs" />
+    <Compile Include="LogStatusRepository.cs" />
     <Compile Include="Migrations\201412240838269_add-traffice.cs" />
     <Compile Include="Migrations\201412240838269_add-traffice.Designer.cs">
       <DependentUpon>201412240838269_add-traffice.cs</DependentUpon>
@@ -68,6 +70,11 @@
     <Compile Include="Model\Key.cs" />
     <Compile Include="Model\LogFileConfiguration.cs" />
     <Compile Include="Model\LogFormatType.cs" />
+    <Compile Include="Helpers\LogStatusEngine.cs" />
+    <Compile Include="Model\LogStatusFilter.cs" />
+    <Compile Include="Model\LogStatusNode.cs" />
+    <Compile Include="Model\LogStatusRawFormat.cs" />
+    <Compile Include="Model\LogStatusView.cs" />
     <Compile Include="Model\TrafficGroupView.cs" />
     <Compile Include="Model\TrafficLogRawFormat.cs" />
     <Compile Include="Model\TrafficNode.cs" />

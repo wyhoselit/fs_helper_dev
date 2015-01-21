@@ -49,7 +49,7 @@ namespace Foreshow.Helper.FET
             // Parse Traffic Data
             //engine.GetTrafficNodes();
             // Save to Repository
-                LogFIleManagement();
+                LogFileManagement();
                 //DataContext.TrafficeNotes
                 //db.TrafficeNotes.
             //Move to Archive Folder
@@ -57,7 +57,7 @@ namespace Foreshow.Helper.FET
             return opStatus;
         }
 
-        private OperationStatus LogFIleManagement()
+        private OperationStatus LogFileManagement()
         {
             var opStatus = new OperationStatus { Status = true };
             IFileHelper fileHelper = new FileHelper();
@@ -66,6 +66,7 @@ namespace Foreshow.Helper.FET
 
             foreach (var currentLog in currentLogs)
             {
+                // lock processing file
                 var moveOpStatus = fileHelper.MoveFile(currentLog, _configuration.ProcessFolder);
                 if (!moveOpStatus.Status)
                 {

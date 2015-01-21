@@ -9,3 +9,4 @@ D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\bin\Debug\
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\bin\Debug\Foreshow.Helper.Model.pdb
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\obj\Debug\Foreshow.Helper.Model.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\obj\Debug\Foreshow.Helper.Model.pdb
+D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper.Model\obj\Debug\Foreshow.Helper.Model.csprojResolveAssemblyReference.cache
