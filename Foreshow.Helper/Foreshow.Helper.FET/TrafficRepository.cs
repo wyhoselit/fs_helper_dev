@@ -67,16 +67,17 @@ namespace Foreshow.Helper.FET
             foreach (var currentLog in currentLogs)
             {
                 // lock processing file
-                var moveOpStatus = fileHelper.MoveFile(currentLog, _configuration.ProcessFolder);
+                var lockFile = currentLog + ".lock";
+                var moveOpStatus = fileHelper.MoveFile(currentLog, lockFile);
                 if (!moveOpStatus.Status)
                 {
                     return moveOpStatus;
                 }
-                var currentLogFile = currentLog.GetFileName();
+                //var currentLogFile = currentLog.GetFileName();
                 //todo: multitrace
                 //http://stackoverflow.com/questions/6126616/is-dbcontext-thread-safe
 
-                var parseOpStatus = ParseTrafficLog(Path.Combine(_configuration.ProcessFolder, currentLogFile), DataContext);
+                var parseOpStatus = ParseTrafficLog(lockFile, DataContext);
             }
 
             return opStatus;
@@ -85,7 +86,7 @@ namespace Foreshow.Helper.FET
         private OperationStatus ParseTrafficLog(string fileName, DbContext dbContext)
         {
             var opStatus = new OperationStatus { Status = true };
-            var engine = new NetworkEngine();
+            var engine = new TrafficEngine();
             try
             {
                 if (!File.Exists(fileName))
@@ -191,6 +192,30 @@ namespace Foreshow.Helper.FET
                 OperationStatus.CreateFromException("Error GetTrafficGroup ", exp);
             }
             return null;
+        }
+
+        public List<TrafficGroupIDListView> GetTrafficGroupIDList()
+        {
+            try
+            {
+                using (DataContext)
+                {
+                    return DataContext.TrafficeNotes
+                        .GroupBy(g => g.GroupId)
+                        .Select(g => new TrafficGroupIDListView()
+                    {
+                        GroupID = g.Key,
+                        Count = g.Count(),
+                        NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
+                    }).ToList();
+                }
+            }
+            catch (Exception exp)
+            {
+                OperationStatus.CreateFromException("Error GetTrafficGroup ", exp);
+            }
+            return null;
+
         }
     }
 }

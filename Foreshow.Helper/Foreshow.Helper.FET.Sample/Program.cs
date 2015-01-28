@@ -11,22 +11,33 @@ namespace Foreshow.Helper.FET.Sample
     {
         static void Main(string[] args)
         {
+            LogStatusDemo();
 
+            //TrafficDemo();
+        }
+
+        private static void LogStatusDemo()
+        {
             LogStatusRepository logStatusRepo = new LogStatusRepository();
             logStatusRepo.Configuration.LogFolder = "LogStatus";
 
+            //List<string> test = 
             var _filter = new LogStatusFilter
             {
-                LogType = "",
-                Status = ""
+                LogType = "T",
+                Status = "2",
+                Description2 = "",
+                HostName = "sdf"
             };
+            //_filter.HostNames.Add("sdfasd","");
             var logTypeStatusNodes = logStatusRepo.GetTypeStatusGroup(_filter);
 
             foreach (var node in logTypeStatusNodes)
             {
+                
                 Console.WriteLine("Log Type : {0}  Status: {1} ({2})", node.LogType, node.Status, node.Count);
             }
-           
+
 
             Console.ReadLine();
 
@@ -45,28 +56,39 @@ namespace Foreshow.Helper.FET.Sample
             {
                 Console.WriteLine("Log Type : {0}  ID {1}", node.LogType, node.ID);
             }
+        }
 
-
-            
-
-
+        private static void TrafficDemo()
+        {
             ITrafficRepository trafficRepo = new TrafficRepository();
 
             trafficRepo.Configuration.LogFolder = "Traffic";
 
             trafficRepo.UpdateTrafficData();
             
-            
+
             trafficRepo = new TrafficRepository();
 
-            var trafficGroup =  trafficRepo.GetTrafficGroup();
-           
+            var trafficGroupList = trafficRepo.GetTrafficGroupIDList();
+
+
+            foreach (var view in trafficGroupList)
+            {
+                Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupID, view.Count);
+            }
+
+
+
+            var trafficGroup = trafficRepo.GetTrafficGroup();
+
 
             foreach (var trafficGroupView in trafficGroup)
             {
-                Console.WriteLine("Group : {0} \n Interface NetworkNode: {1}",trafficGroupView.GroupId, trafficGroupView.NetworkNodeList.Count);
+                Console.WriteLine("Group : {0} \n Interface NetworkNode: {1}", trafficGroupView.GroupId, trafficGroupView.NetworkNodeList.Count);
             }
             Console.ReadLine();
         }
+
+
     }
 }

@@ -12,6 +12,8 @@ namespace Foreshow.Helper.FET.Model
 
         public int Count { get; set; }
 
+            //TODO
+        //public List<Hostname Group> 
         public List<LogStatusNode> LogStatusNodes { get; set; }
     }
 
@@ -22,7 +24,8 @@ namespace Foreshow.Helper.FET.Model
         public string Status { get; set; }
 
         public int Count { get; set; }
-
+        //TODO
+        //public List<Hostname Group> 
         public List<LogStatusNode> LogStatusNodes { get; set; }
     }
 }

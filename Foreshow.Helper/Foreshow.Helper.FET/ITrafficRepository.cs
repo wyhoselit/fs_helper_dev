@@ -12,6 +12,6 @@ namespace Foreshow.Helper.FET
         LogFileConfiguration Configuration { get;  }
         OperationStatus UpdateTrafficData();
         List<TrafficGroupView> GetTrafficGroup();
-         
+        List<TrafficGroupIDListView> GetTrafficGroupIDList();
     }
 }

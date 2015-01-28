@@ -58,8 +58,8 @@
     <Compile Include="FETNetwork.cs" />
     <Compile Include="Helpers\csvMapping.cs" />
     <Compile Include="Helpers\LogStatusExtensions.cs" />
-    <Compile Include="Helpers\NetworkEngine.cs" />
-    <Compile Include="Helpers\NetworkExtensions.cs" />
+    <Compile Include="Helpers\TrafficEngine.cs" />
+    <Compile Include="Helpers\TrafficExtensions.cs" />
     <Compile Include="ITrafficRepository.cs" />
     <Compile Include="LogStatusRepository.cs" />
     <Compile Include="Migrations\201412240838269_add-traffice.cs" />
@@ -75,6 +75,8 @@
     <Compile Include="Model\LogStatusNode.cs" />
     <Compile Include="Model\LogStatusRawFormat.cs" />
     <Compile Include="Model\LogStatusView.cs" />
+    <Compile Include="Model\TrafficFilter.cs" />
+    <Compile Include="Model\TrafficGroupIDListView.cs" />
     <Compile Include="Model\TrafficGroupView.cs" />
     <Compile Include="Model\TrafficLogRawFormat.cs" />
     <Compile Include="Model\TrafficNode.cs" />

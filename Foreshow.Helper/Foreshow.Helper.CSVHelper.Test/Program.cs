@@ -55,7 +55,7 @@ namespace Foreshow.Helper.CSVHelper.Test
 
         private static void TestHelper(string file)
         {
-            var networkEngine = new NetworkEngine();
+            var networkEngine = new TrafficEngine();
 
             var networkNodeList = networkEngine.GetTrafficNodes(file);
 

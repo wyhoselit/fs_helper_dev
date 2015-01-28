@@ -36,7 +36,7 @@ namespace Foreshow.Helper
             //http://stackoverflow.com/questions/16613224/can-i-use-a-tryparse-inside-linq-comparable
             double d;
             var success = double.TryParse(val, out d);
-            return success ? d : 0.0;
+            return success ? d : -1.0;
         }
 
         public static T Convert<T>(this string input)

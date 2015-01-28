@@ -6,15 +6,13 @@ using System.IO;
 
 namespace Foreshow.Helper.FET.Helpers
 {
-    public class NetworkEngine
+    public class TrafficEngine
     {
-
-
         public List<TrafficNode> GetTrafficNodes(string file)
         {
             var rawData = GetLogRawData(file);
             var networkNode = rawData.ToTrafficNodes();
-           
+
             return networkNode;
         }
 
