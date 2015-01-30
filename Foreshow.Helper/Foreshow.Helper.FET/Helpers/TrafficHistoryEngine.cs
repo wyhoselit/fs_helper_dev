@@ -1,0 +1,173 @@
+﻿using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.Windows;
+using log4net;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+
+namespace Foreshow.Helper.FET.Helpers
+{
+    public class TrafficHistoryEngine
+    {
+        private readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
+        private readonly LogFileConfiguration _configuration;
+
+        public delegate void Func();
+
+        #region HistoryData
+
+        public void SaveTrafficHistory(TrafficNodes nodeData, string file, bool async = true)
+        {
+            Logger.Debug("Call SaveTrafficHistory with {0}".FormatString(async ? "Async" : "Normal"));
+            Func saveTraffic = () =>
+            {
+                if (nodeData.Count == 0)
+                {
+                    Logger.Warn("no Data in this nodeData.{1}{0}\n{1}".FormatString(
+                            nodeData.ToJson(),
+                            "=".Repeat(30) + "\n"
+                        ));
+                    return;
+                }
+                var engine = new TrafficEngine(_configuration);
+
+                var opSave = engine.SaveCacheHistoryFile(nodeData);
+                if (opSave.Status)
+                {
+                    // move to backup.
+                    FileHelper fileHelper = new FileHelper();
+                    fileHelper.MoveFile(file,
+                        Path.Combine(_configuration.BackupFolder,
+                        file.GetFileName().Replace(".success",".saved"))
+                        );
+                    Logger.Info("Move {0} to {1} ".FormatString(
+                            file,
+                            Path.Combine(_configuration.BackupFolder,
+                            file.GetFileName().Replace(".success", ".saved"))
+                        ));
+                    CleanTrafficHistory();
+                }
+            };
+            if (async)
+            {
+                AsyncCallback callbackFunction = ar =>
+                {
+                    //Excuted when update  complete.
+                    Logger.Debug("SaveTrafficHistory Async Complete.");
+                };
+                saveTraffic.BeginInvoke(callbackFunction, null);
+            }
+            else
+            {
+                saveTraffic();
+            }
+        }
+
+        public void CleanTrafficHistory()
+        {
+            //http://stackoverflow.com/questions/8964561/timespan-between-now-and-past-datetime
+            IFileHelper fileHelper = new FileHelper();
+            //get all history files if creation time is greater delete it.
+            var historyFileName = new List<string> { ".bin" };
+            try
+            {
+                var historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder, historyFileName).ToList();
+
+                var totalSize = historyFiles.Select(s => s.Length).Sum();
+                Logger.Info("There are {0} Files with Total {1} sizes in {2}".FormatString(
+                            historyFiles.Count(),
+                            totalSize.ToDisplayBandwidth("Bytes"),
+                            _configuration.HistoryFolder
+                        ));
+
+                var cleanLists = historyFiles
+                    .Where(c => DateTime.Now.Subtract(c.CreationTime) > _configuration.HistorySavePeriod)
+                    .Select(s => s.FullName)
+                    .ToList();
+                Logger.Debug("There are {0} history files to delete.".FormatString(
+                    cleanLists.Count
+                    ));
+                foreach (var cleanList in cleanLists)
+                {
+                    File.Delete(cleanList);
+                    Logger.Info("Older History Files: {0} deleted.".FormatString(
+                    cleanList
+                    ));
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("Clean TrafficHistory Error", exp);
+            }
+        }
+
+        public TrafficNodeHistory GetLastHistoryData()
+        {
+            var historyFileName = new List<string> { ".bin" };
+            IFileHelper fileHelper = new FileHelper();
+            Logger.Warn("Calling getLastHistoryData.");
+            
+            try
+            {
+                var historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder, historyFileName);
+
+                Logger.Debug("There are {0} history Files in {1}".FormatString(
+                    historyFiles.Count(),
+                    _configuration.HistoryFolder
+                    ));
+                var lastHistory = historyFiles
+                    .OrderByDescending(o => o.CreationTime)
+                    .Select(s => s.FullName);
+                var engine = new TrafficEngine(_configuration);
+
+                foreach (var lastFile in lastHistory)
+                {
+                    var nodeHistroy =  engine.GetCacheFile(lastFile);
+                    
+                    if (nodeHistroy.TrafficNodes.Count > 0)
+                    {
+                        engine.SaveCacheTrafficNotes(nodeHistroy);
+                        return nodeHistroy;
+                    }
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("getLastHistoryData Error", exp);
+                return new TrafficNodeHistory();
+            }
+            return new TrafficNodeHistory();
+        }
+
+        #endregion HistoryData
+
+        #region InitialTrafficHistoryEngine
+
+        public virtual LogFileConfiguration Configuration
+        {
+            get { return _configuration; }
+        }
+
+        public TrafficHistoryEngine()
+            : this(new LogFileConfiguration()
+            {
+                LogFolder = "Traffic",
+                LogFormatType = LogFormatType.Traffic
+            })
+        {
+        }
+
+        public TrafficHistoryEngine(LogFileConfiguration configuration)
+        {
+            if (configuration.IsNull())
+            {
+                Logger.Error("configuration is null?");
+                throw new ArgumentNullException("configuration");
+            }
+            this._configuration = configuration;
+        }
+
+        #endregion InitialTrafficHistoryEngine
+    }
+}

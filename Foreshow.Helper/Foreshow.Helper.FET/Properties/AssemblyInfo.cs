@@ -31,3 +31,10 @@ using System.Runtime.InteropServices;
 //
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
+
+// Log4Net configuration file location
+//http://stackoverflow.com/questions/1028375/how-do-you-configure-and-enable-log4net-for-a-stand-alone-class-library-assembly
+//http://www.codeproject.com/Articles/140911/log4net-Tutorial
+[assembly: log4net.Config.Repository("Foreshow.Helper.FET")]
+[assembly: log4net.Config.XmlConfigurator(ConfigFile = "Foreshow.Helper.FET.config", Watch = true)]
+

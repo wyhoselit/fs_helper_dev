@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,9 +12,9 @@ namespace Foreshow.Helper.FET.Sample
     {
         static void Main(string[] args)
         {
-            LogStatusDemo();
-
-            //TrafficDemo();
+            //LogStatusDemo();
+           
+            TrafficDemo();
         }
 
         private static void LogStatusDemo()
@@ -62,22 +63,22 @@ namespace Foreshow.Helper.FET.Sample
         {
             ITrafficRepository trafficRepo = new TrafficRepository();
 
+            //If Log Folder is not in Traffic. config it.
             trafficRepo.Configuration.LogFolder = "Traffic";
 
-            trafficRepo.UpdateTrafficData();
             
-
-            trafficRepo = new TrafficRepository();
+            
+            //trafficRepo = new TrafficRepository();
 
             var trafficGroupList = trafficRepo.GetTrafficGroupIDList();
 
 
-            foreach (var view in trafficGroupList)
+            foreach (var view in trafficGroupList.OrderByDescending(o => o.Count).Take(10))
             {
                 Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupID, view.Count);
             }
 
-
+            /*
 
             var trafficGroup = trafficRepo.GetTrafficGroup();
 
@@ -86,6 +87,7 @@ namespace Foreshow.Helper.FET.Sample
             {
                 Console.WriteLine("Group : {0} \n Interface NetworkNode: {1}", trafficGroupView.GroupId, trafficGroupView.NetworkNodeList.Count);
             }
+             * */
             Console.ReadLine();
         }
 

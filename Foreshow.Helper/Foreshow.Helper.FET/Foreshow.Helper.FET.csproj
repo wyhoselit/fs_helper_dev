@@ -52,14 +52,22 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="Foreshow.Helper.FET.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FETNetwork.cs" />
     <Compile Include="Helpers\csvMapping.cs" />
     <Compile Include="Helpers\LogStatusExtensions.cs" />
+    <Compile Include="Helpers\TrafficCacheEngine.cs" />
+    <Compile Include="Helpers\TrafficDBEngine.cs" />
     <Compile Include="Helpers\TrafficEngine.cs" />
     <Compile Include="Helpers\TrafficExtensions.cs" />
+    <Compile Include="Helpers\TrafficFolderManageEngine.cs" />
+    <Compile Include="Helpers\TrafficHistoryEngine.cs" />
+    <Compile Include="Helpers\TrafficRawEngine.cs" />
     <Compile Include="ITrafficRepository.cs" />
     <Compile Include="LogStatusRepository.cs" />
     <Compile Include="Migrations\201412240838269_add-traffice.cs" />
@@ -75,12 +83,15 @@
     <Compile Include="Model\LogStatusNode.cs" />
     <Compile Include="Model\LogStatusRawFormat.cs" />
     <Compile Include="Model\LogStatusView.cs" />
+    <Compile Include="Model\TrafficNodeInfo.cs" />
     <Compile Include="Model\TrafficFilter.cs" />
     <Compile Include="Model\TrafficGroupIDListView.cs" />
     <Compile Include="Model\TrafficGroupView.cs" />
     <Compile Include="Model\TrafficLogRawFormat.cs" />
     <Compile Include="Model\TrafficNode.cs" />
     <Compile Include="Model\TrafficNodeData.cs" />
+    <Compile Include="Model\TrafficNodeHistory.cs" />
+    <Compile Include="Model\TrafficNodes.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TrafficRepository.cs" />
   </ItemGroup>
@@ -101,6 +112,12 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\EntityFramework.6.1.1\lib\net40\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Itenso.TimePeriod">
+      <HintPath>..\packages\TimePeriodLibrary.NET.2.0.0\lib\net35\Desktop.Release\Itenso.TimePeriod.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\packages\log4net.2.0.3\lib\net40-full\log4net.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />

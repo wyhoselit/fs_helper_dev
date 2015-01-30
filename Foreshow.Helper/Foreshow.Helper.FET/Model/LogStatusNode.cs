@@ -3,6 +3,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Foreshow.Helper.FET.Model
 {
+    [Serializable]
     public class LogStatusNode
     {
         private DateTime _retrievalDateTime = DateTime.Now;

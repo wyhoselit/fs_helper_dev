@@ -3,47 +3,48 @@ using Foreshow.Helper.FET.Model;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Foreshow.Helper.Model;
+using log4net;
 
 namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficEngine
     {
-        public List<TrafficNode> GetTrafficNodes(string file)
-        {
-            var rawData = GetLogRawData(file);
-            var networkNode = rawData.ToTrafficNodes();
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
+        private readonly LogFileConfiguration _configuration;
 
-            return networkNode;
+
+
+
+
+        #region InitialTrafficEngine
+        public virtual LogFileConfiguration Configuration
+        {
+            get { return _configuration; }
         }
 
-        private List<TrafficLogRawFormat> GetLogRawData(string fileName)
+        public TrafficEngine()
+            : this(new LogFileConfiguration()
+            {
+                LogFolder = "Traffic",
+                LogFormatType = LogFormatType.Traffic
+            })
         {
-            var logRawDataList = new List<TrafficLogRawFormat>();
-
-            try
-            {
-                using (var stream = File.OpenRead(fileName))
-                using (var reader = new CsvReader(new StreamReader(stream)))
-                {
-                    reader.Configuration.RegisterClassMap<TrafficRawDataMap>();
-                    var records = reader.GetRecords<TrafficLogRawFormat>();
-                    logRawDataList.AddRange(records);
-                }
-            }
-            catch (Exception exp)
-            {
-                logRawDataList.Add(
-                    new TrafficLogRawFormat
-                    {
-                        Id = "-1",
-                        Group = "Problem Parsing Log File. {0}".FormatString(
-                            exp.Message
-                        ),
-                    }
-                    );
-            }
-
-            return logRawDataList;
         }
+
+
+        public TrafficEngine(LogFileConfiguration configuration)
+        {
+            if (configuration.IsNull())
+            {
+                Logger.Error("configuration is null?");
+                throw new ArgumentNullException("configuration");
+            }
+            this._configuration = configuration;
+        }
+
+        #endregion
+
+
     }
 }

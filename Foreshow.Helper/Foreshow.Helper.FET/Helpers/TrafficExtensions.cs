@@ -2,16 +2,22 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Foreshow.Helper.Model;
+using log4net;
+using log4net.Repository.Hierarchy;
 
 namespace Foreshow.Helper.FET.Helpers
 {
     public static class TrafficExtensions
     {
-        public static List<TrafficNode> Filter(this List<TrafficNode> nodeList, TrafficFilter filter)
+
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
+
+        public static TrafficNodes Filter(this TrafficNodes nodeList, TrafficFilter filter)
         {
             return nodeList
                 .Where(n =>
-                     (filter.NetworkNodeId.IsEmpty() || (n.NetworkNodeId ?? string.Empty).ToLower().Contains((filter.NetworkNodeId ?? string.Empty).ToLower())) &&
+                    (filter.NetworkNodeId.IsEmpty() || (n.NetworkNodeId ?? string.Empty).ToLower().Contains((filter.NetworkNodeId ?? string.Empty).ToLower())) &&
                     (filter.Group.IsEmpty() || (n.Group ?? string.Empty).ToLower().Contains((filter.Group ?? string.Empty).ToLower())) &&
                     (filter.GroupId.IsEmpty() || (n.GroupId ?? string.Empty).ToLower().Contains((filter.GroupId ?? string.Empty).ToLower())) &&
                     (filter.ResourceAPIfSpeed.IsNull() || (n.ResourceAPIfSpeed >= filter.ResourceAPIfSpeed)) &&
@@ -30,15 +36,28 @@ namespace Foreshow.Helper.FET.Helpers
                     (filter.UniversalThroughputInboundBPS.IsNull() || (n.UniversalThroughputInboundBPS >= filter.UniversalThroughputInboundBPS)) &&
                     (filter.UniversalThroughputOutboundBPS.IsNull() || (n.UniversalThroughputOutboundBPS >= filter.UniversalThroughputOutboundBPS))
 
-                    ).ToList();
+                ).ToList() as TrafficNodes;
         }
 
+        public static TrafficNodeHistory ToTrafficNoteHistory(this TrafficNodes trafficNodes)
+        {
+            return new TrafficNodeHistory()
+            {
+                RetrievalDateTime = trafficNodes.Last().RetrievalDateTime,
+                TrafficTimeRange = new DateRange(
+                    trafficNodes.OrderBy(o => o.Time).First().Time,
+                    trafficNodes.OrderByDescending(o=>o.Time).First().Time
+                    ),
+                TrafficNodes = trafficNodes
+            };
+        }
         public static TrafficNode ToTrafficNode(this TrafficLogRawFormat rawFormat)
         {
             return new TrafficNode()
             {
                 NetworkNodeId = rawFormat.Id,
                 Group = rawFormat.Group,
+                GroupId = rawFormat.Group.GetFileName("~"),
                 ResourceAPIfName = rawFormat.ResourceAPIfName,
                 ResourceAPIfSpeed = rawFormat.ResourceAPIfSpeed.TryGetDouble(),
                 ResourceAPIfStatus = rawFormat.ResourceAPIfStatus,
@@ -57,23 +76,121 @@ namespace Foreshow.Helper.FET.Helpers
             };
         }
 
-        public static TrafficNodeData ToTrafficNodeData(this TrafficLogRawFormat rawFormat)
+        public static TrafficNodes ToGroupByNodeId(this List<TrafficNodeHistory> trafficeHistorys)
         {
-            var nodeData = new TrafficNodeData()
+            var trafficNodes = new TrafficNodes();
+            foreach (var trafficNodeHistory in trafficeHistorys)
             {
-                NetworkNodeId = rawFormat.Id,
-                Time = rawFormat.Time.Convert<DateTime>(),
-                InterfaceInboundPPS = rawFormat.InterfaceInboundPPS.TryGetDouble(),
-                InterfaceOutboundPPS = rawFormat.InterfaceOutboundPPS.TryGetDouble(),
-                UniversalInboundErrorPDU = rawFormat.UniversalInboundErrorPDU.TryGetDouble(),
-                UniversalOutboundErrorPDU = rawFormat.UniversalOutboundErrorPDU.TryGetDouble(),
-                UniversalThroughputInboundBPS = rawFormat.UniversalThroughputInboundBPS.TryGetDouble(),
-                UniversalThroughputOutboundBPS = rawFormat.UniversalThroughputOutboundBPS.TryGetDouble()
-            };
-            return nodeData;
+                trafficNodes.AddRange(trafficNodeHistory.TrafficNodes);
+            }
+            return trafficNodes.ToGroupByNodeId();
         }
 
-        public static List<TrafficNode> ToTrafficNodes(this List<TrafficLogRawFormat> rawDataList)
+        public static TrafficNodes ToGroupByNodeId(this List<TrafficNodes> trafficNodesList)
+        {
+            var trafficNodes = new TrafficNodes();
+            foreach (var nodes in trafficNodesList)
+            {
+                trafficNodes.AddRange(nodes);
+            }
+            return trafficNodes.ToGroupByNodeId();
+        }
+
+        public static TrafficNodes ToTrafficNodes(this List<TrafficNode> listNode)
+        {
+            var trafficNodes = new TrafficNodes();
+            trafficNodes.AddRange(listNode);
+            return trafficNodes;
+        }
+        public static TrafficNodes ToGroupByNodeId(this TrafficNodes trafficeNodes)
+        {
+            try
+            {
+                if (trafficeNodes.IsNotNull() && trafficeNodes.Count > 0)
+                {
+                   var  groupNodes =  trafficeNodes
+                        .GroupBy(g => g.NetworkNodeId)
+                        .Select(n => new TrafficNode()
+                        {
+                            Group = n.Last().Group,
+                            GroupId = n.Last().GroupId,
+                            NetworkNodeId = n.Key,
+                            InterfaceInboundPPS = (n.Where(v => v.InterfaceInboundPPS >= 0)
+                                .Sum(x => x.InterfaceInboundPPS)) ?? -1,
+                            InterfaceOutboundPPS = (n.Where(v => v.InterfaceOutboundPPS >= 0)
+                                .Sum(x => x.InterfaceOutboundPPS)) ?? -1,
+                            UniversalInboundErrorPDU = (n.Where(v => v.UniversalInboundErrorPDU >= 0)
+                                .Sum(x => x.UniversalInboundErrorPDU)) ?? -1,
+                            UniversalThroughputInboundBPS = (n.Where(v => v.UniversalThroughputInboundBPS >= 0)
+                                .Sum(x => x.UniversalThroughputInboundBPS)) ?? -1,
+                            UniversalThroughputOutboundBPS = (n.Where(v => v.UniversalThroughputOutboundBPS >= 0)
+                                .Sum(x => x.UniversalThroughputOutboundBPS)) ?? -1,
+                            Time = n.Last().Time,
+                            ResourceAPIfSpeed = n.Last().ResourceAPIfSpeed,
+                            ResourceAPIfStatus = n.Last().ResourceAPIfStatus,
+                            ResourceAPIfType = n.Last().ResourceAPIfType,
+                            ResourceSysName = n.Last().ResourceSysName,
+                            ResourceAPIfName = n.Last().ResourceAPIfName,
+                            ResourceName = n.Last().ResourceName,
+                            ResourceLabel = n.Last().ResourceLabel
+                        }).ToList().ToTrafficNodes();
+                    return groupNodes;
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ToGroupByNodeId Error", exp);
+                return new TrafficNodes();
+                
+            }
+           
+            
+            return new TrafficNodes();
+        }
+        public static TrafficNodes ToTrafficNodeById(this List<TrafficLogRawFormat> rawDataList)
+        {
+            try
+            {
+                var result = rawDataList
+                                                   .Select(raw => raw.ToTrafficNode())
+                                                   .ToList();
+                var nodes = result.GroupBy(g => g.NetworkNodeId)
+                    .Select(n => new TrafficNode()
+                    {
+                        Group = n.Last().Group,
+                        GroupId = n.Last().GroupId,
+                        NetworkNodeId = n.Key,
+                        InterfaceInboundPPS = (n.Where(v => v.InterfaceInboundPPS >= 0)
+                                                                                .Sum(x => x.InterfaceInboundPPS)) ?? -1,
+                        InterfaceOutboundPPS = (n.Where(v => v.InterfaceOutboundPPS >= 0)
+                                                                                        .Sum(x => x.InterfaceOutboundPPS)) ?? -1,
+                        UniversalInboundErrorPDU = (n.Where(v => v.UniversalInboundErrorPDU >= 0)
+                                                                                                    .Sum(x => x.UniversalInboundErrorPDU)) ?? -1,
+                        UniversalThroughputInboundBPS = (n.Where(v => v.UniversalThroughputInboundBPS >= 0)
+                                                                                            .Sum(x => x.UniversalThroughputInboundBPS)) ?? -1,
+                        UniversalThroughputOutboundBPS = (n.Where(v => v.UniversalThroughputOutboundBPS >= 0)
+                                                                                                    .Sum(x => x.UniversalThroughputOutboundBPS)) ?? -1,
+                        Time = n.Last().Time,
+                        ResourceAPIfSpeed = n.Last().ResourceAPIfSpeed,
+                        ResourceAPIfStatus = n.Last().ResourceAPIfStatus,
+                        ResourceAPIfType = n.Last().ResourceAPIfType,
+                        ResourceSysName = n.Last().ResourceSysName,
+                        ResourceAPIfName = n.Last().ResourceAPIfName,
+                        ResourceName = n.Last().ResourceName,
+                        ResourceLabel = n.Last().ResourceLabel
+                    }).ToList().ToTrafficNodes();
+
+                return nodes;
+            }
+            catch (Exception exp)
+            {
+
+                Logger.Error("Error Raw to TrafficNodes", exp);
+                return new TrafficNodes();
+            }
+           
+        }
+        public static TrafficNodes ToTrafficRawNodes(this List<TrafficLogRawFormat> rawDataList)
         {
             //http://www.prowareness.com/blog/rownumber-with-partition-cool-and-powerful-feature-of-sqllinq/
             //var result =tbl.OrderBy(x => x.ReviewId)
@@ -98,17 +215,44 @@ namespace Foreshow.Helper.FET.Helpers
             //    );
             //http://stackoverflow.com/questions/19012986/how-to-get-first-record-in-each-group-using-linq
             //var result = input.GroupBy(x => x.F1, (key, g) => g.OrderBy(e => e.F2).First());
-            var result = rawDataList.GroupBy(g => g.Id,
-                (key, l) => l.OrderByDescending(e => e.Time.Convert<DateTime>())
-                    .First())
-                   ;
+            //var result = rawDataList
+            //            .GroupBy(g => g.Id,
+            //            (key, l) => l.OrderByDescending(e => e.Time.Convert<DateTime>()
+            //                )
+            //        .First())
+            //       ;
 
-            return result.Select(raw => raw.ToTrafficNode()).ToList();
+            //Todo get raw list and total value by grouping id
+            var result = rawDataList
+                                                    .Select(raw => raw.ToTrafficNode())
+                                                    .ToList().ToTrafficNodes();
+            return result;
         }
+        #region Obsolate
+
+
+
+        public static TrafficNodeData ToTrafficNodeData(this TrafficLogRawFormat rawFormat)
+        {
+            var nodeData = new TrafficNodeData()
+            {
+                NetworkNodeId = rawFormat.Id,
+                Time = rawFormat.Time.Convert<DateTime>(),
+                InterfaceInboundPPS = rawFormat.InterfaceInboundPPS.TryGetDouble(),
+                InterfaceOutboundPPS = rawFormat.InterfaceOutboundPPS.TryGetDouble(),
+                UniversalInboundErrorPDU = rawFormat.UniversalInboundErrorPDU.TryGetDouble(),
+                UniversalOutboundErrorPDU = rawFormat.UniversalOutboundErrorPDU.TryGetDouble(),
+                UniversalThroughputInboundBPS = rawFormat.UniversalThroughputInboundBPS.TryGetDouble(),
+                UniversalThroughputOutboundBPS = rawFormat.UniversalThroughputOutboundBPS.TryGetDouble()
+            };
+            return nodeData;
+        }
+
 
         public static List<TrafficNodeData> ToTrafficNodeDatas(this List<TrafficLogRawFormat> rawDataList)
         {
             return rawDataList.Select(raw => raw.ToTrafficNodeData()).ToList();
-        }
+        } 
+        #endregion
     }
 }

@@ -22,3 +22,5 @@ D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\Newton
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\obj\Debug\Foreshow.Helper.csprojResolveAssemblyReference.cache
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\obj\Debug\Foreshow.Helper.dll
 D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\obj\Debug\Foreshow.Helper.pdb
+D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\Itenso.TimePeriod.dll
+D:\Projects\foreshow_helper_dev\Foreshow.Helper\Foreshow.Helper\bin\Debug\de\Itenso.TimePeriod.resources.dll

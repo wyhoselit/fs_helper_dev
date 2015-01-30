@@ -4,8 +4,17 @@ using System.Text;
 
 namespace Foreshow.Helper
 {
+
+
     public static class TimeExtensions
     {
+        // http://stackoverflow.com/questions/4781611/how-to-know-if-a-datetime-is-between-a-daterange-in-c-sharp
+        //dateToCheck.InRange(startDate, endDate)
+        public static bool InRange(this DateTime dateToCheck, DateTime startDate, DateTime endDate)
+        {
+            return dateToCheck >= startDate && dateToCheck < endDate;
+        }
+
         //http://msdn.microsoft.com/en-us/library/system.diagnostics.stopwatch.elapsed(v=vs.110).aspx
 
         public static string ToElapsedTime(this TimeSpan timeSpan)
@@ -87,7 +96,7 @@ namespace Foreshow.Helper
        // TimeSpan s = DateTime.Now.Subtract(d);
         //http://stackoverflow.com/questions/1138723/timespan-to-friendly-string-library-c
         //
-        public static string ToFriendlyDisplay(this TimeSpan timeSpan, int maxNrOfElements)
+        public static string ToFriendlyDisplay(this TimeSpan timeSpan, int maxNrOfElements = 3)
         {
             maxNrOfElements = Math.Max(Math.Min(maxNrOfElements, 5), 1);
             var parts = new[]

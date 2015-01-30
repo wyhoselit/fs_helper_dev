@@ -1,221 +1,195 @@
-﻿using System.Data.Entity;
-using EntityFramework.BulkInsert.Extensions;
-using Foreshow.Helper.FET.Helpers;
+﻿using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Repository;
 using Foreshow.Helper.Windows;
+using log4net;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Core.Objects;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
 namespace Foreshow.Helper.FET
 {
-    public class TrafficRepository : RepositoryBase<FETNetwork>, ITrafficRepository
+    public class TrafficRepository : ITrafficRepository
     {
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficRepository));
+
         private readonly LogFileConfiguration _configuration;
+        private TrafficNodes _trafficNodes = new TrafficNodes();
+        private readonly List<string> _sucessFiles = new List<string>();
+        private List<string> _errorFiles = new List<string>();
+
+        private readonly TrafficEngine _trafficEngine;
 
         public virtual LogFileConfiguration Configuration
         {
             get { return _configuration; }
         }
 
+        #region Initialize TrafficRepository
+
         public TrafficRepository()
             : this(new LogFileConfiguration()
-                     {
-                         LogFolder = "Traffic",
-                         LogFormatType = LogFormatType.Traffic
-                     })
+            {
+                LogFolder = "Traffic",
+                LogFormatType = LogFormatType.Traffic
+            })
         {
+            _trafficEngine = new TrafficEngine(_configuration);
+            InitialTrafficLog();
         }
 
         public TrafficRepository(LogFileConfiguration configuration)
         {
             if (configuration.IsNull())
             {
+                Logger.Error("configuration is null?");
                 throw new ArgumentNullException("configuration");
             }
             this._configuration = configuration;
+            _trafficEngine = new TrafficEngine(configuration);
         }
 
-        public OperationStatus UpdateTrafficData()
+        #endregion Initialize TrafficRepository
+
+        #region InitializeTrafficLog
+
+        private OperationStatus InitialTrafficLog()
         {
             var opStatus = new OperationStatus { Status = true };
-
-            // Get All Log File from logFileSetting
-            //Move to Process Folder
-            //MultiTrace? call parse and save;
-            // Parse Traffic Data
-            //engine.GetTrafficNodes();
-            // Save to Repository
-                LogFileManagement();
-                //DataContext.TrafficeNotes
-                //db.TrafficeNotes.
-            //Move to Archive Folder
-
-            return opStatus;
-        }
-
-        private OperationStatus LogFileManagement()
-        {
-            var opStatus = new OperationStatus { Status = true };
-            IFileHelper fileHelper = new FileHelper();
-
-            var currentLogs = fileHelper.GetAllFiles(_configuration.LogFolder, _configuration.LogFileFilter);
-
-            foreach (var currentLog in currentLogs)
             {
-                // lock processing file
-                var lockFile = currentLog + ".lock";
-                var moveOpStatus = fileHelper.MoveFile(currentLog, lockFile);
-                if (!moveOpStatus.Status)
+                Logger.Debug("trafficNodes not in memory.");
+                if (File.Exists(_configuration.CacheName))
                 {
-                    return moveOpStatus;
+                    //get from cache.
+                    //deserialize
+                    var async = false;
+                    try
+                    {
+                        //in bad format .
+
+                        var trafficCache = _trafficEngine.GetCacheFile(_configuration.CacheName);
+
+                        _trafficNodes = trafficCache.TrafficNodes;
+
+                        Logger.Info("cache Info \n{0}".FormatString(
+                            trafficCache.Summary
+                            ));
+                        async = (_trafficNodes.Count != 0);
+                    }
+                    catch (Exception exp)
+                    {
+                        Logger.Error("Read Cache Error. ", exp);
+                    }
+
+                    //update or get new .
+                    UpdateTrafficLog(async);
                 }
-                //var currentLogFile = currentLog.GetFileName();
-                //todo: multitrace
-                //http://stackoverflow.com/questions/6126616/is-dbcontext-thread-safe
-
-                var parseOpStatus = ParseTrafficLog(lockFile, DataContext);
+                else
+                {
+                    // May be First Time we need to parse data.
+                    UpdateTrafficLog(false);
+                }
             }
-
-            return opStatus;
-        }
-
-        private OperationStatus ParseTrafficLog(string fileName, DbContext dbContext)
-        {
-            var opStatus = new OperationStatus { Status = true };
-            var engine = new TrafficEngine();
-            try
+            //No Data?
+            if (_trafficNodes.IsNull() || _trafficNodes.Count == 0)
             {
-                if (!File.Exists(fileName))
+                var historyEngine = new TrafficHistoryEngine(_configuration);
+                var lastHistoryData = historyEngine.GetLastHistoryData();
+                _trafficNodes = lastHistoryData.TrafficNodes;
+
+                if (_trafficNodes.Count == 0)
                 {
                     opStatus.Status = false;
-                    opStatus.Message = "{0} not Exists. ".FormatString(fileName);
-                    return opStatus;
-                }
-
-                using (dbContext)
-                {
-                    //BulkInsertOptions option = new BulkInsertOptions();
-
-                    //error in update; TODO
-                    dbContext.BulkInsert(engine.GetTrafficNodes(fileName));
-                    dbContext.SaveChanges();
-
-                    // https://github.com/loresoft/EntityFramework.Extended
-                    // http://fabzter.com/blog/batch-update-delete-entity-framework
-                    // http://stackoverflow.com/questions/19269535/batch-update-using-entityframework-extended
-                    ////update all tasks with status of 1 to status of 2
-                    //context.Tasks.Update(
-                    //    t => t.StatusId == 1,
-                    //    t2 => new Task { StatusId = 2 });
-
-                    ////example of using an IQueryable as the filter for the update
-                    //var users = context.Users.Where(u => u.FirstName == "firstname");
-                    //context.Users.Update(users, u => new User { FirstName = "newfirstname" });
-                    //http://stackoverflow.com/questions/12751258/batch-update-delete-ef5
-
-                }
-                
-
-                IFileHelper fileHelper = new FileHelper();
-
-                var moveFile = fileHelper.MoveFile(fileName, _configuration.BackupFolder);
-                if (!moveFile.Status) opStatus = moveFile;
-
-                return opStatus;
-            }
-            catch (Exception exp)
-            {
-                return OperationStatus.CreateFromException("Error Parsing File {0} ".FormatString(fileName), exp);
-            }
-        }
-
-        private OperationStatus SaveTrafficNotes(ICollection<TrafficNode> trafficNodes)
-        {
-            var opStatus = new OperationStatus { Status = true };
-            try
-            {
-                using (var db = DataContext)
-                {
-                    var networkNodeId = trafficNodes.Select(n => n.NetworkNodeId);
-
-                    var nodeInDb = DataContext.TrafficeNotes
-                        .Where(n => networkNodeId.Contains(n.NetworkNodeId))
-                        .ToList(); // single db query;
-
-                    foreach (var trafficNode in trafficNodes)
-                    {
-                        var isExist = nodeInDb
-                                        .SingleOrDefault(n => n.NetworkNodeId == trafficNode.NetworkNodeId);
-                        if (isExist.IsNotNull())
-                        {
-                            //DataContext.TrafficeNotes.ApplyCu
-                        }
-                    }
-                    DataContext.TrafficeNotes.AddRange(trafficNodes);
-                    DataContext.SaveChanges();
+                    opStatus.Message = "No Traffic Data. Please check Log Folder.";
+                    Logger.Error(opStatus.Message);
                 }
             }
-            catch (Exception exp)
-            {
-                return OperationStatus.CreateFromException("Error Saving Repository Total:{0} ".FormatString(trafficNodes.Count), exp);
-            }
-
+            //Already Load
             return opStatus;
         }
 
-        public List<TrafficGroupView> GetTrafficGroup()
+        #endregion InitializeTrafficLog
+
+
+        public delegate void Func();
+
+        #region UpdateTrafficLog
+
+        public void UpdateTrafficLog(bool async = true)
         {
-            try
+            Logger.Debug("Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
+            // http://stackoverflow.com/questions/5290690/creating-a-new-background-thread-each-time-i-invoke-specific-method
+            Func updateTraffic = () =>
             {
-                using (DataContext)
+                var opStatus = new OperationStatus { Status = true };
+                opStatus.Stopwatch.Start();
+
+                var allTrafficData = _trafficEngine.UpdateTrafficFromRaw();
+                _trafficNodes = allTrafficData.ToGroupByNodeId();
+
+                opStatus.Stopwatch.Stop();
+                Logger.Debug("UpdateTrafficLog span: {0}".FormatString(
+                        opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
+                    ));
+                
+            };
+            if (async)
+            {
+                Logger.Debug("Start UpdateTrafficLog Async");
+                AsyncCallback callbackFunction = ar =>
                 {
-                    return DataContext.TrafficeNotes
-                        .GroupBy(g => g.Group)
-                        .Select(g => new TrafficGroupView()
-                    {
-                        Group = g.Key,
-                        InterfaceInboundPPS = g.Sum(x => x.InterfaceInboundPPS),
-                        InterfaceOutboundPPS = g.Sum(x => x.InterfaceOutboundPPS),
-                        UniversalInboundErrorPDU = g.Sum(x => x.UniversalInboundErrorPDU),
-                        UniversalThroughputInboundBPS = g.Sum(x => x.UniversalThroughputInboundBPS),
-                        UniversalThroughputOutboundBPS = g.Sum(x => x.UniversalThroughputOutboundBPS),
-                        NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
-                    }).ToList();
-                }
+                    //Excuted when update  complete.
+                    Logger.Debug("UpdateTrafficLog Async Complete.");
+                };
+                updateTraffic.BeginInvoke(callbackFunction, null);
             }
-            catch (Exception exp)
+            else
             {
-                OperationStatus.CreateFromException("Error GetTrafficGroup ", exp);
+                updateTraffic();
             }
-            return null;
         }
+
+ 
+        #endregion UpdateTrafficLog
+
+
+
+        #region Call Method
 
         public List<TrafficGroupIDListView> GetTrafficGroupIDList()
         {
-            try
+            Logger.Debug("Call GetTrafficGroupIDList");
+
+            var opStatus = InitialTrafficLog();
+            if (_trafficNodes.Count > 0)
             {
-                using (DataContext)
-                {
-                    return DataContext.TrafficeNotes
-                        .GroupBy(g => g.GroupId)
-                        .Select(g => new TrafficGroupIDListView()
+                return _trafficNodes.GroupBy(g => g.GroupId)
+                    .Select(g => new TrafficGroupIDListView()
                     {
                         GroupID = g.Key,
                         Count = g.Count(),
                         NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
                     }).ToList();
-                }
             }
-            catch (Exception exp)
-            {
-                OperationStatus.CreateFromException("Error GetTrafficGroup ", exp);
-            }
-            return null;
+            Logger.Error("Something wrong. Cant Get traffic Data.");
+            return new List<TrafficGroupIDListView>();
+        }
 
+        #endregion Call Method
+
+
+        public List<TrafficGroupView> GetTrafficGroup()
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<TrafficGroupIDListView> GetTrafficGroupSummary()
+        {
+            throw new NotImplementedException();
         }
     }
 }

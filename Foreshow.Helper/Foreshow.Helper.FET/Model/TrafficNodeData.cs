@@ -8,7 +8,11 @@ namespace Foreshow.Helper.FET.Model
         [Key]
         public string NetworkNodeId { get; set; }
 
+        public string GroupId { get; set; }
+
         public DateTime Time { get; set; }
+
+        public string ResourceAPIfStatus { get; set; }
 
         public double InterfaceInboundPPS { get; set; }
 

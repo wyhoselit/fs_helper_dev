@@ -24,7 +24,10 @@ namespace Foreshow.Helper.Model
                     return String.Format("{0} @ Runtime: {1}s", _message, Stopwatch.ElapsedMilliseconds / 1000);
                 else return _message;
             }
-            set { _message += ((_message.Length > 0) ? ";" : "") + value; }
+            set
+            {
+                _message += ((_message.Length > 0) ? ";" : "") + value;
+            }
         }
 
         public Stopwatch Stopwatch
@@ -83,6 +86,8 @@ namespace Foreshow.Helper.Model
         }
 
         public Object OperationID { get; set; }
+
+        public Object Data { get; set; }
 
         public string ExceptionMessage { get; set; }
 

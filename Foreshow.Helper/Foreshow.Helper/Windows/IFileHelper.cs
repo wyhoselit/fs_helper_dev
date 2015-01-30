@@ -1,14 +1,16 @@
-﻿using System;
+﻿using Foreshow.Helper.Model;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using Foreshow.Helper.Model;
+using System.IO;
 
 namespace Foreshow.Helper.Windows
 {
-    public interface  IFileHelper
+    public interface IFileHelper
     {
-        List<string> GetAllFiles(string directory, List<string> endsWithList);
+        List<string> GetAllFiles(string directory, List<string> endsWithList, SearchOption searchOption = SearchOption.TopDirectoryOnly);
+
+        IEnumerable<FileInfo> GetFilesInfo(string path, List<string> searchPatterns,
+            SearchOption searchOption = SearchOption.TopDirectoryOnly);
+
         OperationStatus MoveFile(string source, string target);
     }
 }

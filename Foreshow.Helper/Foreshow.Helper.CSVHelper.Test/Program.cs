@@ -59,7 +59,7 @@ namespace Foreshow.Helper.CSVHelper.Test
 
             var networkNodeList = networkEngine.GetTrafficNodes(file);
 
-            foreach ( var networkGroup in networkNodeList.GroupBy(g => g.GroupLabel))
+            foreach ( var networkGroup in networkNodeList.GroupBy(g => g.GroupId))
             {
                 
                 Console.WriteLine("Group :{0}".FormatString(networkGroup.Key));

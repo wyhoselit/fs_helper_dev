@@ -10,8 +10,9 @@ namespace Foreshow.Helper.FET
     public interface ITrafficRepository
     {
         LogFileConfiguration Configuration { get;  }
-        OperationStatus UpdateTrafficData();
+        void UpdateTrafficLog(bool async = true);
         List<TrafficGroupView> GetTrafficGroup();
         List<TrafficGroupIDListView> GetTrafficGroupIDList();
+        List<TrafficGroupIDListView> GetTrafficGroupSummary();
     }
 }
