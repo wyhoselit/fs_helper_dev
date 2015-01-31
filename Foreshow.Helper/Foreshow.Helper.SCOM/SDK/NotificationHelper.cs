@@ -1,17 +1,17 @@
-﻿using Foreshow.Helper.Model;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Foreshow.Helper.Model;
 using Foreshow.Helper.Model.SCOM;
 using Microsoft.EnterpriseManagement;
 using Microsoft.EnterpriseManagement.Administration;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Foreshow.Helper.SCOM.SDK
 {
     public class NotificationHelper : INotificationHelper
     {
         private readonly ManagementGroup _managementGroup;
-        private OperationStatus _mgStatus = new OperationStatus { Status = true };
+        private readonly OperationStatus _mgStatus = new OperationStatus {Status = true};
 
         public NotificationHelper(SCOMManagementServer managementServer)
         {
@@ -53,21 +53,29 @@ namespace Foreshow.Helper.SCOM.SDK
         {
             if (_managementGroup.IsConnected)
             {
-                var notificationSubscriptions = _managementGroup.Notifications.GetNotificationSubscriptions();
+                IList<NotificationSubscription> notificationSubscriptions =
+                    _managementGroup.Notifications.GetNotificationSubscriptions();
                 return notificationSubscriptions;
             }
             return null;
         }
 
+        public OperationStatus ManagementGroupStatus
+        {
+            get { return _mgStatus; }
+        }
+
         public NotificationSubscription GetNotificationSubscription(string notificationName)
         {
-            var notificationSubscription = _managementGroup.Notifications.GetNotificationSubscription(notificationName);
+            NotificationSubscription notificationSubscription =
+                _managementGroup.Notifications.GetNotificationSubscription(notificationName);
             return notificationSubscription;
         }
 
         public NotificationSubscription GetNotificationSubscription(Guid guid)
         {
-            var notificationSubscription = _managementGroup.Notifications.GetNotificationSubscription(guid);
+            NotificationSubscription notificationSubscription =
+                _managementGroup.Notifications.GetNotificationSubscription(guid);
 
             return notificationSubscription;
         }
@@ -96,20 +104,21 @@ namespace Foreshow.Helper.SCOM.SDK
             //    ));
             summary = summary.Add("Recipients \n");
             summary = notificationSubscription.ToRecipients.Aggregate(summary,
-               (current, recipient) => current.Add("  {0}\n".FormatString(recipient.Name)));
+                (current, recipient) => current.Add("  {0}\n".FormatString(recipient.Name)));
             summary = notificationSubscription.CcRecipients.Aggregate(summary,
                 (current, recipient) => current.Add("  {0}\n".FormatString(recipient.Name)));
             summary = notificationSubscription.BccRecipients.Aggregate(summary,
                 (current, recipient) => current.Add("  {0}\n".FormatString(recipient.Name)));
-            
+
             summary = summary.Add("Channels\n");
-            summary = notificationSubscription.Actions.Aggregate(summary, (current, action) => current.Add("  {0}({1})\n".FormatString(action.DisplayName, action.Description)));
+            summary = notificationSubscription.Actions.Aggregate(summary,
+                (current, action) => current.Add("  {0}({1})\n".FormatString(action.DisplayName, action.Description)));
             return summary;
         }
 
         public OperationStatus SwitchNotificationSubscription(NotificationSubscription notificationSubscription)
         {
-            var operationStatus = new OperationStatus { Status = true };
+            var operationStatus = new OperationStatus {Status = true};
             try
             {
                 notificationSubscription.Enabled = !notificationSubscription.Enabled;
@@ -128,11 +137,6 @@ namespace Foreshow.Helper.SCOM.SDK
             return SwitchNotificationSubscription(
                 GetNotificationSubscription(subscriptionName)
                 );
-        }
-
-        public OperationStatus ManagementGroupStatus
-        {
-            get { return _mgStatus; }
         }
     }
 }

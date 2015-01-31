@@ -1,7 +1,7 @@
-﻿using Itenso.TimePeriod;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Itenso.TimePeriod;
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -17,7 +17,7 @@ namespace Foreshow.Helper.FET.Model
                 timeRange.End = this.Max(s => s.Time);
                 return "Number of TrafficNodes: {0}\n Collection Period: {1}"
                     .FormatString(
-                        this.Count,
+                        Count,
                         timeRange
                     );
             }

@@ -9,7 +9,7 @@ namespace Foreshow.Helper
         public long RunTime(Action methondToTime)
         {
             //http://stackoverflow.com/questions/18119018/how-to-use-stopwatch-multiple-times-in-c
-            Stopwatch stopWatch = new Stopwatch();
+            var stopWatch = new Stopwatch();
             stopWatch.Start();
             methondToTime();
             stopWatch.Stop();

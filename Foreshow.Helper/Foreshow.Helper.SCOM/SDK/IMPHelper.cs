@@ -1,5 +1,5 @@
-﻿using Foreshow.Helper.Model;
-using System.Reflection;
+﻿using System.Reflection;
+using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.SCOM.SDK
 {

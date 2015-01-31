@@ -1,20 +1,15 @@
-﻿using Foreshow.Helper.Model;
+﻿using System;
+using Foreshow.Helper.Model;
 using Foreshow.Helper.Model.SCOM;
 using Microsoft.EnterpriseManagement;
 using Microsoft.EnterpriseManagement.Common;
-using System;
 
 namespace Foreshow.Helper.SCOM.SDK
 {
     public class SCOMHelper : ISCOMHelper
     {
         private readonly ManagementGroup _managementGroup;
-        private OperationStatus _scomHelperStatus = new OperationStatus { Status = true };
-
-        public OperationStatus ManagementGroupStatus
-        {
-            get { return _scomHelperStatus; }
-        }
+        private readonly OperationStatus _scomHelperStatus = new OperationStatus {Status = true};
 
         public SCOMHelper(SCOMManagementServer managementServer)
         {
@@ -32,7 +27,10 @@ namespace Foreshow.Helper.SCOM.SDK
                     {
                         Domain = managementServer.Domain,
                         UserName = managementServer.Username,
-                        Password = managementServer.SecurePassword.IsNotNull() ? managementServer.SecurePassword : managementServer.Password.ToSecure()
+                        Password =
+                            managementServer.SecurePassword.IsNotNull()
+                                ? managementServer.SecurePassword
+                                : managementServer.Password.ToSecure()
                     };
                     _managementGroup = new ManagementGroup(mgConnectionSetting);
                 }
@@ -123,6 +121,11 @@ namespace Foreshow.Helper.SCOM.SDK
             _scomHelperStatus.Stopwatch.Stop();
         }
 
+        public OperationStatus ManagementGroupStatus
+        {
+            get { return _scomHelperStatus; }
+        }
+
         public ManagementGroup GetManagementGroup()
         {
             return _managementGroup;
@@ -130,7 +133,7 @@ namespace Foreshow.Helper.SCOM.SDK
 
         public OperationStatus GetManagementGroupname()
         {
-            var optStatus = new OperationStatus() { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             optStatus.Stopwatch.Start();
             try
             {
@@ -160,7 +163,7 @@ namespace Foreshow.Helper.SCOM.SDK
 
         public OperationStatus ConnectionStatus()
         {
-            var optStatus = new OperationStatus() { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 optStatus.OperationID = _managementGroup.Name;

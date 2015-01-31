@@ -1,9 +1,11 @@
 ﻿using System.Reflection;
 using System.Runtime.InteropServices;
+using log4net.Config;
 
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
+
 [assembly: AssemblyTitle("Foreshow.Helper.FET")]
 [assembly: AssemblyDescription("for FET")]
 [assembly: AssemblyConfiguration("")]
@@ -16,9 +18,11 @@ using System.Runtime.InteropServices;
 // Setting ComVisible to false makes the types in this assembly not visible
 // to COM components.  If you need to access a type in this assembly from
 // COM, set the ComVisible attribute to true on that type.
+
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
+
 [assembly: Guid("f771554e-c925-430b-a8aa-42907215209c")]
 
 // Version information for an assembly consists of the following four values:
@@ -28,11 +32,13 @@ using System.Runtime.InteropServices;
 //      Build Number
 //      Revision
 //
+
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
 
 // Log4Net configuration file location
 //http://stackoverflow.com/questions/1028375/how-do-you-configure-and-enable-log4net-for-a-stand-alone-class-library-assembly
 //http://www.codeproject.com/Articles/140911/log4net-Tutorial
-[assembly: log4net.Config.Repository("Foreshow.Helper.FET")]
-[assembly: log4net.Config.XmlConfigurator(ConfigFile = "Foreshow.Helper.FET.config", Watch = true)]
+
+[assembly: Repository("Foreshow.Helper.FET")]
+[assembly: XmlConfigurator(ConfigFile = "Foreshow.Helper.FET.config", Watch = true)]

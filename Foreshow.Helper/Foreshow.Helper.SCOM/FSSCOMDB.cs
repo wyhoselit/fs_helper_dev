@@ -1,5 +1,5 @@
-﻿using Foreshow.Helper.Model.SCOM;
-using System.Data.Entity;
+﻿using System.Data.Entity;
+using Foreshow.Helper.Model.SCOM;
 
 namespace Foreshow.Helper.SCOM
 {

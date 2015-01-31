@@ -1,16 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.Repository
 {
     public class RepositoryBase<C> : IDisposable
-          where C : DbContext, new()
+        where C : DbContext, new()
     {
         private C _DataContext;
 
@@ -21,7 +18,7 @@ namespace Foreshow.Helper.Repository
                 if (_DataContext == null)
                 {
                     _DataContext = new C();
-                    this.AllowSerialization = true;
+                    AllowSerialization = true;
                     //Disable ProxyCreationDisabled to prevent the "In order to serialize the parameter, add the type to the known types collection for the operation using ServiceKnownTypeAttribute" error
                 }
                 return _DataContext;
@@ -36,10 +33,12 @@ namespace Foreshow.Helper.Repository
                 //.ObjectContext.ContextOptions.ProxyCreationEnabled = false;
                 return _DataContext.Configuration.ProxyCreationEnabled;
             }
-            set
-            {
-                _DataContext.Configuration.ProxyCreationEnabled = !value;
-            }
+            set { _DataContext.Configuration.ProxyCreationEnabled = !value; }
+        }
+
+        public void Dispose()
+        {
+            if (DataContext != null) DataContext.Dispose();
         }
 
         public virtual T Get<T>(Expression<Func<T, bool>> predicate) where T : class
@@ -51,10 +50,7 @@ namespace Foreshow.Helper.Repository
                     return DataContext.Set<T>().Where(predicate).SingleOrDefault();
                 }
             }
-            else
-            {
-                throw new ApplicationException("Predicate value must be passed to Get<T>.");
-            }
+            throw new ApplicationException("Predicate value must be passed to Get<T>.");
         }
 
         public virtual IQueryable<T> GetList<T>(Expression<Func<T, bool>> predicate) where T : class
@@ -63,7 +59,7 @@ namespace Foreshow.Helper.Repository
             {
                 return DataContext.Set<T>().Where(predicate);
             }
-            catch (Exception )
+            catch (Exception)
             {
                 //Log error
             }
@@ -77,7 +73,7 @@ namespace Foreshow.Helper.Repository
             {
                 return GetList(predicate).OrderBy(orderBy);
             }
-            catch (Exception )
+            catch (Exception)
             {
                 //Log error
             }
@@ -90,7 +86,7 @@ namespace Foreshow.Helper.Repository
             {
                 return GetList<T>().OrderBy(orderBy);
             }
-            catch (Exception )
+            catch (Exception)
             {
                 //Log error
             }
@@ -103,7 +99,7 @@ namespace Foreshow.Helper.Repository
             {
                 return DataContext.Set<T>();
             }
-            catch (Exception )
+            catch (Exception)
             {
                 //Log error
             }
@@ -112,7 +108,7 @@ namespace Foreshow.Helper.Repository
 
         public virtual OperationStatus Save<T>(T entity) where T : class
         {
-            OperationStatus opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
 
             try
             {
@@ -120,7 +116,7 @@ namespace Foreshow.Helper.Repository
             }
             catch (Exception exp)
             {
-                opStatus = OperationStatus.CreateFromException("Error saving " + typeof(T) + ".", exp);
+                opStatus = OperationStatus.CreateFromException("Error saving " + typeof (T) + ".", exp);
             }
 
             return opStatus;
@@ -128,7 +124,7 @@ namespace Foreshow.Helper.Repository
 
         public virtual OperationStatus Update<T>(T entity, params string[] propsToUpdate) where T : class
         {
-            OperationStatus opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
 
             try
             {
@@ -137,7 +133,7 @@ namespace Foreshow.Helper.Repository
             }
             catch (Exception exp)
             {
-                opStatus = OperationStatus.CreateFromException("Error updating " + typeof(T) + ".", exp);
+                opStatus = OperationStatus.CreateFromException("Error updating " + typeof (T) + ".", exp);
             }
 
             return opStatus;
@@ -145,7 +141,7 @@ namespace Foreshow.Helper.Repository
 
         public OperationStatus ExecuteStoreCommand(string cmdText, params object[] parameters)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
 
             try
             {
@@ -178,10 +174,5 @@ namespace Foreshow.Helper.Repository
 
         //    return opStatus;
         //}
-
-        public void Dispose()
-        {
-            if (DataContext != null) DataContext.Dispose();
-        }
     }
 }

@@ -1,6 +1,6 @@
-﻿using Foreshow.Helper.Model;
+﻿using System;
+using Foreshow.Helper.Model;
 using Microsoft.Win32;
-using System;
 
 namespace Foreshow.Helper.Windows
 {
@@ -17,12 +17,12 @@ namespace Foreshow.Helper.Windows
 
         public OperationStatus RegistryRead(RegistryKey rk, string subKey, string keyName)
         {
-            var optStatus = new OperationStatus() { Status = true };
+            var optStatus = new OperationStatus {Status = true};
 
             // Open a subKey as read-only
             try
             {
-                var rkSubKey = rk.OpenSubKey(subKey);
+                RegistryKey rkSubKey = rk.OpenSubKey(subKey);
                 // If the RegistrySubKey doesn't exist -> (null)
                 optStatus.Traces.Add("OpensubKey: {0}".FormatString(subKey));
                 if (rkSubKey.IsNull())
@@ -31,22 +31,19 @@ namespace Foreshow.Helper.Windows
                     optStatus.Status = false;
                     return optStatus;
                 }
+                // If the RegistryKey exists I get its value
+                if (rkSubKey.GetValue(keyName.ToUpper()).IsNull())
+                {
+                    // or null is returned.
+                    optStatus.Status = false;
+                    optStatus.Message = "{0} Key is null".FormatString(keyName.ToUpper());
+                }
                 else
                 {
-                    // If the RegistryKey exists I get its value
-                    if (rkSubKey.GetValue(keyName.ToUpper()).IsNull())
-                    {
-                        // or null is returned.
-                        optStatus.Status = false;
-                        optStatus.Message = "{0} Key is null".FormatString(keyName.ToUpper());
-                    }
-                    else
-                    {
-                        optStatus.OperationID = (string)rkSubKey.GetValue(keyName.ToUpper());
-                    }
-
-                    return optStatus;
+                    optStatus.OperationID = rkSubKey.GetValue(keyName.ToUpper());
                 }
+
+                return optStatus;
             }
             catch (Exception e)
             {

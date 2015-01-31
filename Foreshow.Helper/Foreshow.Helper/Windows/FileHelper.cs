@@ -1,14 +1,15 @@
-﻿using Foreshow.Helper.Model;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.Windows
 {
     public class FileHelper : IFileHelper
     {
-        public List<string> GetAllFiles(string directory, List<string> endsWithList, SearchOption searchOption = SearchOption.TopDirectoryOnly)
+        public List<string> GetAllFiles(string directory, List<string> endsWithList,
+            SearchOption searchOption = SearchOption.TopDirectoryOnly)
         {
             //http://stackoverflow.com/questions/163162/can-you-call-directory-getfiles-with-multiple-filters
             //http://msdn.microsoft.com/en-us/library/ms171890.aspx
@@ -16,32 +17,33 @@ namespace Foreshow.Helper.Windows
             //http://stackoverflow.com/questions/10965165/order-and-enumerate-directory-listing-by-file-creation-date
             if (directory.IsEmpty()) directory = @".\";
 
-            List<string> files = new List<string>();
+            var files = new List<string>();
             if (Directory.Exists(directory))
             {
                 files = Directory.EnumerateFiles(directory, "*", searchOption)
-                .Where(s => endsWithList.Any(s.EndsWith))
-                .ToList();
+                    .Where(s => endsWithList.Any(s.EndsWith))
+                    .ToList();
             }
 
             return files;
         }
 
-        public IEnumerable<FileInfo> GetFilesInfo(string path, List<string> searchPatterns, SearchOption searchOption = SearchOption.TopDirectoryOnly)
+        public IEnumerable<FileInfo> GetFilesInfo(string path, List<string> searchPatterns,
+            SearchOption searchOption = SearchOption.TopDirectoryOnly)
         {
             var dir = new DirectoryInfo(path);
-            var files = dir.EnumerateFiles("*", searchOption)
+            IEnumerable<FileInfo> files = dir.EnumerateFiles("*", searchOption)
                 .Where(s => searchPatterns.Any(s.Name.EndsWith));
             return files;
         }
 
         public OperationStatus MoveFile(string source, string target)
         {
-            var opStatus = new OperationStatus { Status = true };
-            var srcDir = source.GetFolder();
-            var srcFile = source.GetFileName();
-            var destDir = target.GetFolder();
-            var destFile = target.GetFileName();
+            var opStatus = new OperationStatus {Status = true};
+            string srcDir = source.GetFolder();
+            string srcFile = source.GetFileName();
+            string destDir = target.GetFolder();
+            string destFile = target.GetFileName();
             if (destFile.IsEmpty()) destFile = srcFile;
 
             try
@@ -71,7 +73,8 @@ namespace Foreshow.Helper.Windows
             }
             catch (Exception exp)
             {
-                return OperationStatus.CreateFromException("Error Moving File {0} to {1}".FormatString(source, target), exp);
+                return OperationStatus.CreateFromException("Error Moving File {0} to {1}".FormatString(source, target),
+                    exp);
             }
         }
     }

@@ -1,23 +1,18 @@
-﻿using CsvHelper;
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using CsvHelper;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using log4net;
-using log4net.Repository.Hierarchy;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
 
 namespace Foreshow.Helper.FET.Helpers
 {
     //http://www.codeproject.com/Articles/24948/Three-Ways-To-Extend-A-Class
     public static class TrafficRawEngine
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
-        private static LogFileConfiguration _configuration;
-        private static TrafficEngine _engine;
-
         public delegate void Func();
 
         #region Update Log Files
@@ -30,7 +25,7 @@ namespace Foreshow.Helper.FET.Helpers
             try
             {
                 IFileHelper fileHelper = new FileHelper();
-                var currentLogs = fileHelper.GetAllFiles(_configuration.LogFolder, _configuration.LogFileFilter);
+                List<string> currentLogs = fileHelper.GetAllFiles(_configuration.LogFolder, _configuration.LogFileFilter);
 
                 if (currentLogs.Count == 0)
                 {
@@ -38,11 +33,11 @@ namespace Foreshow.Helper.FET.Helpers
                 }
                 else
                 {
-                    foreach (var currentLog in currentLogs)
+                    foreach (string currentLog in currentLogs)
                     {
                         Logger.Debug("Try to parse {0}".FormatString(currentLog));
 
-                        var nodeData = ParseTrafficLog(currentLog);
+                        TrafficNodes nodeData = ParseTrafficLog(currentLog);
 
                         if (nodeData.Count > 0)
                         {
@@ -62,9 +57,9 @@ namespace Foreshow.Helper.FET.Helpers
         private static TrafficNodes ParseTrafficLog(string currentLog)
         {
             var trafficNote = new TrafficNodes();
-            var thisTimer = Stopwatch.StartNew();
+            Stopwatch thisTimer = Stopwatch.StartNew();
             IFileHelper fileHelper = new FileHelper();
-            var lockFile = currentLog + ".lock";
+            string lockFile = currentLog + ".lock";
             try
             {
                 if (!File.Exists(currentLog))
@@ -74,7 +69,7 @@ namespace Foreshow.Helper.FET.Helpers
                     return trafficNote;
                 }
 
-                var moveOpStatus = fileHelper.MoveFile(currentLog, lockFile);
+                OperationStatus moveOpStatus = fileHelper.MoveFile(currentLog, lockFile);
                 if (!moveOpStatus.Status)
                 {
                     Logger.Error("Cannot lock file {0}".FormatString(currentLog));
@@ -82,15 +77,15 @@ namespace Foreshow.Helper.FET.Helpers
                     lockFile = currentLog;
                 }
 
-                var trafficeData = GetTrafficNodesById(lockFile);
+                TrafficNodes trafficeData = GetTrafficNodesById(lockFile);
 
                 Logger.Debug("{0} File Info \n {1}".FormatString(
                     lockFile,
                     trafficeData.Summary
                     ));
 
-                var successFileName = lockFile.GetFileName().Replace(".lock", ".success");
-                var successFile = Path.Combine(_configuration.LogFolder, successFileName);
+                string successFileName = lockFile.GetFileName().Replace(".lock", ".success");
+                string successFile = Path.Combine(_configuration.LogFolder, successFileName);
                 fileHelper.MoveFile(lockFile, successFile);
 
                 var historyEngine = new TrafficHistoryEngine(_configuration);
@@ -99,10 +94,10 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
-                var errorFile = lockFile.GetFileName().Replace(".lock", ".err");
+                string errorFile = lockFile.GetFileName().Replace(".lock", ".err");
 
-                var backupFile = Path.Combine(_configuration.BackupFolder, errorFile);
-                var moveFile = fileHelper.MoveFile(lockFile, backupFile);
+                string backupFile = Path.Combine(_configuration.BackupFolder, errorFile);
+                OperationStatus moveFile = fileHelper.MoveFile(lockFile, backupFile);
 
                 Logger.Error("Error Parsing File {0} ".FormatString(lockFile), exp);
             }
@@ -121,8 +116,8 @@ namespace Foreshow.Helper.FET.Helpers
 
         private static TrafficNodes GetTrafficNodesById(string file)
         {
-            var rawData = GetLogRawData(file);
-            var networkNode = rawData.ToTrafficNodeById();
+            List<TrafficLogRawFormat> rawData = GetLogRawData(file);
+            TrafficNodes networkNode = rawData.ToTrafficNodeById();
             return networkNode;
         }
 
@@ -134,8 +129,8 @@ namespace Foreshow.Helper.FET.Helpers
 
         private static TrafficNodes GetTrafficRawNodes(string file)
         {
-            var rawData = GetLogRawData(file);
-            var networkNode = rawData.ToTrafficRawNodes();
+            List<TrafficLogRawFormat> rawData = GetLogRawData(file);
+            TrafficNodes networkNode = rawData.ToTrafficRawNodes();
 
             return networkNode;
         }
@@ -147,18 +142,18 @@ namespace Foreshow.Helper.FET.Helpers
 
         private static List<TrafficLogRawFormat> GetLogRawData(string fileName)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             opStatus.Stopwatch.Start();
 
             var logRawDataList = new List<TrafficLogRawFormat>();
 
             try
             {
-                using (var stream = File.OpenRead(fileName))
+                using (FileStream stream = File.OpenRead(fileName))
                 using (var reader = new CsvReader(new StreamReader(stream)))
                 {
                     reader.Configuration.RegisterClassMap<TrafficRawDataMap>();
-                    var records = reader.GetRecords<TrafficLogRawFormat>();
+                    IEnumerable<TrafficLogRawFormat> records = reader.GetRecords<TrafficLogRawFormat>();
                     logRawDataList.AddRange(records);
                 }
             }
@@ -173,7 +168,7 @@ namespace Foreshow.Helper.FET.Helpers
                         Id = "-1",
                         Group = "Problem Parsing Log File. {0}".FormatString(
                             exp.Message
-                        ),
+                            ),
                     }
                     );
             }
@@ -190,5 +185,9 @@ namespace Foreshow.Helper.FET.Helpers
         }
 
         #endregion RawToTrafficNode
+
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
+        private static LogFileConfiguration _configuration;
+        private static TrafficEngine _engine;
     }
 }

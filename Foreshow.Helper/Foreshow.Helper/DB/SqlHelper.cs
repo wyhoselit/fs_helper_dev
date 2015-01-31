@@ -1,9 +1,10 @@
-﻿using Foreshow.Helper.Model;
-using Foreshow.Helper.Model.DB;
-using System;
+﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
 using System.Text.RegularExpressions;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Model.DB;
 
 namespace Foreshow.Helper.DB
 {
@@ -29,22 +30,22 @@ namespace Foreshow.Helper.DB
 
         public OperationStatus CheckSPFunctionsExist(List<string> spNames)
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             var existingSP = new List<string>();
             try
             {
                 ConnectDataBase();
                 _sqlconn.Open();
-                var namelist = "'" + string.Join<string>("','", spNames) + "'";
+                string namelist = "'" + string.Join<string>("','", spNames) + "'";
 
-                var sqlcmd = @"SELECT Name,Type FROM sysobjects
+                string sqlcmd = @"SELECT Name,Type FROM sysobjects
                                                      WHERE
                                                         type in ('P', 'TF','FN','IF')
                                                         and name in ({0})
                                             ".FormatString(namelist);
 
                 var cmd = new SqlCommand(sqlcmd, _sqlconn);
-                using (var reader = cmd.ExecuteReader())
+                using (SqlDataReader reader = cmd.ExecuteReader())
                     while (reader.Read())
                         existingSP.Add(reader.GetOrdinal("Name").ToString());
                 _sqlconn.Close();
@@ -82,40 +83,38 @@ namespace Foreshow.Helper.DB
 
         public OperationStatus DropStoreProcedure(List<string> spNames)
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 optStatus.Traces.Add("Connect Database.");
                 ConnectDataBase();
                 optStatus.Traces.Add("DB Open.");
 
-                foreach (var spName in spNames)
+                foreach (string spName in spNames)
                 {
-                    var deleteQuery = @"IF OBJECT_ID('{0}') IS NOT NULL
+                    string deleteQuery = @"IF OBJECT_ID('{0}') IS NOT NULL
                                             DROP PROCEDURE {0}
                                         ".FormatString(spName);
                     optStatus.Traces.Add("Execute: {0}".FormatString(deleteQuery));
-                    var executeNonQuery = ExecuteNonQuery(deleteQuery);
+                    OperationStatus executeNonQuery = ExecuteNonQuery(deleteQuery);
                     if (!executeNonQuery.Status)
                         executeNonQuery.DebugPrint();
                 }
 
                 optStatus.Traces.Add("Call CheckSPFunctionsExist");
-                var existingStoreProcedure = CheckSPFunctionsExist(spNames);
+                OperationStatus existingStoreProcedure = CheckSPFunctionsExist(spNames);
 
                 optStatus.DebugPrint();
                 if (existingStoreProcedure.OperationID.IsNotNull())
                 {
-                    if ((int)existingStoreProcedure.OperationID == 0)
+                    if ((int) existingStoreProcedure.OperationID == 0)
                     {
                         return optStatus;
                     }
-                    else
-                    {
-                        optStatus.Status = false;
-                        optStatus.Message =
-                            "Drop Stored Procedure Error. {0} Left in Database.".FormatString((int)existingStoreProcedure.OperationID);
-                    }
+                    optStatus.Status = false;
+                    optStatus.Message =
+                        "Drop Stored Procedure Error. {0} Left in Database.".FormatString(
+                            (int) existingStoreProcedure.OperationID);
                 }
                 else
                 {
@@ -139,18 +138,18 @@ namespace Foreshow.Helper.DB
 
         public OperationStatus DropFunctions(List<string> functionNames)
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 ConnectDataBase();
                 optStatus.Traces.Add("Try to Connect to Database.");
-                var connectDataBase = ConnectDataBase();
+                OperationStatus connectDataBase = ConnectDataBase();
                 //_sqlconn.Open();
                 optStatus.Traces.Add("SQL Connection Open.");
 
-                foreach (var function in functionNames)
+                foreach (string function in functionNames)
                 {
-                    var deleteQuery = @"IF OBJECT_ID('{0}') IS NOT NULL
+                    string deleteQuery = @"IF OBJECT_ID('{0}') IS NOT NULL
                                             DROP FUNCTION {0}
                                         ".FormatString(function);
                     optStatus.Traces.Add("Execute: {0}".FormatString(deleteQuery));
@@ -159,21 +158,19 @@ namespace Foreshow.Helper.DB
                 //_sqlconn.Close();
                 optStatus.Traces.Add("SQL Connection Closed.");
                 optStatus.Traces.Add("Call CheckSPFunctionsExist.");
-                var existingFunction = CheckSPFunctionsExist(functionNames);
+                OperationStatus existingFunction = CheckSPFunctionsExist(functionNames);
 
                 optStatus.DebugPrint();
                 if (existingFunction.OperationID.IsNotNull())
                 {
-                    if ((int)existingFunction.OperationID == 0)
+                    if ((int) existingFunction.OperationID == 0)
                     {
                         return optStatus;
                     }
-                    else
-                    {
-                        optStatus.Status = false;
-                        optStatus.Message =
-                            "Drop Stored Procedure Error. {0} Left in Database.".FormatString((int)existingFunction.OperationID);
-                    }
+                    optStatus.Status = false;
+                    optStatus.Message =
+                        "Drop Stored Procedure Error. {0} Left in Database.".FormatString(
+                            (int) existingFunction.OperationID);
                 }
                 else
                 {
@@ -195,11 +192,11 @@ namespace Foreshow.Helper.DB
 
         private OperationStatus ConnectDataBase()
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
 
             try
             {
-                if (_sqlconn != null && _sqlconn.State == System.Data.ConnectionState.Open)
+                if (_sqlconn != null && _sqlconn.State == ConnectionState.Open)
                 {
                     optStatus.Traces.Add("Sql State is open.");
                     return optStatus;
@@ -226,14 +223,14 @@ namespace Foreshow.Helper.DB
             catch (SqlException se)
             {
                 return OperationStatus.CreateFromException(
-                       "SQl Connection Error",
-                       se);
+                    "SQl Connection Error",
+                    se);
             }
             catch (Exception ex)
             {
                 return OperationStatus.CreateFromException(
-                        "SQl Connection Error",
-                        ex);
+                    "SQl Connection Error",
+                    ex);
             }
 
             return optStatus;
@@ -241,21 +238,21 @@ namespace Foreshow.Helper.DB
 
         private OperationStatus ExecuteNonQuery(string tsql)
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
 
             string[] sqlCmds = Regex.Split(tsql, @"GO\r\n|GO\n|GO\s+\n|GO\s+\r\n");
-            foreach (var thiscmd in sqlCmds)
+            foreach (string thiscmd in sqlCmds)
             {
                 try
                 {
                     if (thiscmd.Trim().Length > 0)
                     {
-                        if (_sqlconn.State != System.Data.ConnectionState.Open) _sqlconn.Open();
+                        if (_sqlconn.State != ConnectionState.Open) _sqlconn.Open();
                         var sqlcmd = new SqlCommand();
                         sqlcmd.CommandText = thiscmd;
                         sqlcmd.Connection = _sqlconn;
                         sqlcmd.ExecuteNonQuery();
-                        if (_sqlconn.State != System.Data.ConnectionState.Closed) _sqlconn.Close();
+                        if (_sqlconn.State != ConnectionState.Closed) _sqlconn.Close();
                     }
                 }
                 catch (SqlException se)

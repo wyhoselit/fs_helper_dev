@@ -1,13 +1,13 @@
-﻿using Foreshow.Helper.Model;
-using Foreshow.Helper.Model.SCOM;
-using Microsoft.EnterpriseManagement;
-using Microsoft.EnterpriseManagement.Configuration;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Model.SCOM;
+using Microsoft.EnterpriseManagement;
+using Microsoft.EnterpriseManagement.Configuration;
 
 namespace Foreshow.Helper.SCOM.SDK
 {
@@ -28,7 +28,7 @@ namespace Foreshow.Helper.SCOM.SDK
         public MpHelper(string managementServer)
         {
             _managementGroup =
-                 new SCOMHelper(managementServer).GetManagementGroup();
+                new SCOMHelper(managementServer).GetManagementGroup();
         }
 
         public MpHelper(ManagementGroup managementGroup)
@@ -36,37 +36,9 @@ namespace Foreshow.Helper.SCOM.SDK
             _managementGroup = managementGroup;
         }
 
-        public OperationStatus ImportMPFolder(string mpFolder)
-        {
-            var optStatus = new OperationStatus() { Status = true };
-            try
-            {
-                if (!Directory.Exists(mpFolder))
-                {
-                    optStatus.Status = false;
-                    optStatus.Message = "{0} dost not exist.".FormatString(mpFolder);
-                    return optStatus;
-                }
-
-                return optStatus;
-            }
-            catch (Exception ex)
-            {
-                return OperationStatus.CreateFromException("Import Management Failed.", ex);
-            }
-        }
-
-        public IList<ManagementPack> FindManagementPack(string mpName)
-        {
-            var query = "Name='{0}'".FormatString(mpName);
-            var mpCriteria = new ManagementPackCriteria(query);
-            var mpCollection = _managementGroup.ManagementPacks.GetManagementPacks(mpCriteria);
-            return mpCollection;
-        }
-
         public OperationStatus ImportMPFile(string mpFilePath)
         {
-            var optStatus = new OperationStatus() { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 //http://msdn.microsoft.com/en-us/library/bb423593.aspx
@@ -88,10 +60,10 @@ namespace Foreshow.Helper.SCOM.SDK
 
                 var managementPack = new ManagementPack(mpFilePath);
                 optStatus.Traces.Add("Check Current installed MP.");
-                var currentMP = FindManagementPack(managementPack.Name);
+                IList<ManagementPack> currentMP = FindManagementPack(managementPack.Name);
                 if (currentMP.Count > 0)
                 {
-                    var currentVersion = currentMP.First().Version.ToString();
+                    string currentVersion = currentMP.First().Version.ToString();
                     optStatus.Traces.Add("Found: {0}".FormatString(currentMP));
                     optStatus.Message += "Imported current MP Version: {0}\n".FormatString(currentVersion);
                     if (currentVersion == managementPack.Version.ToString())
@@ -102,7 +74,9 @@ namespace Foreshow.Helper.SCOM.SDK
                     else
                     {
                         optStatus.Traces.Add("Version difference. and import again.");
-                        optStatus.Message += "MP Version Difference: Installed version-{0} vs this version- {1} ".FormatString(currentVersion, managementPack.Version.ToString());
+                        optStatus.Message +=
+                            "MP Version Difference: Installed version-{0} vs this version- {1} ".FormatString(
+                                currentVersion, managementPack.Version.ToString());
 
                         _managementGroup.ManagementPacks.ImportManagementPack(managementPack);
                     }
@@ -110,7 +84,9 @@ namespace Foreshow.Helper.SCOM.SDK
                 else
                 {
                     optStatus.Traces.Add("New version. import it.");
-                    optStatus.Message += "{0} not found on Server, install {1}.\n".FormatString(managementPack.DisplayName, managementPack.Version.ToString());
+                    optStatus.Message +=
+                        "{0} not found on Server, install {1}.\n".FormatString(managementPack.DisplayName,
+                            managementPack.Version.ToString());
                     _managementGroup.ManagementPacks.ImportManagementPack(managementPack);
                 }
                 optStatus.DebugPrint();
@@ -124,7 +100,7 @@ namespace Foreshow.Helper.SCOM.SDK
 
         public OperationStatus ImportAssemblyMP(Assembly assembly)
         {
-            var optStatus = new OperationStatus() { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 //http://goo.gl/DE3lR
@@ -133,22 +109,22 @@ namespace Foreshow.Helper.SCOM.SDK
                 //http://edndoc.esri.com/arcobjects/9.1/ArcGISDevHelp/DevelopmentEnvs/DotNet/WorkingWithResources.htm
                 //http://stackoverflow.com/questions/96317/how-do-you-get-the-root-namespace-of-an-assembly
 
-                var resourceNamespace = assembly.GetName().Name + ".Resources.";
+                string resourceNamespace = assembly.GetName().Name + ".Resources.";
                 optStatus.Traces.Add("Assembly namespace: {0}".FormatString(assembly.GetName().Name));
                 string[] resourceNames = assembly.GetManifestResourceNames();
 
-                var mpTmpDirectory = Environment.GetEnvironmentVariable("TEMP") ?? @"C:\TEMP";
+                string mpTmpDirectory = Environment.GetEnvironmentVariable("TEMP") ?? @"C:\TEMP";
 
                 Debug.Assert(mpTmpDirectory != null, "mpTmpDirectory != null");
                 if (!Directory.Exists(mpTmpDirectory)) Directory.CreateDirectory(mpTmpDirectory);
 
-                foreach (var resourceName in resourceNames)
+                foreach (string resourceName in resourceNames)
                 {
                     if (resourceName.Match(".mp"))
                     {
                         optStatus.Traces.Add("MP Found: {0}".FormatString(resourceName));
-                        var mpFileName = "".Random(10) + ".mp"; //resourceName.Replace(resourceNamespace, "");
-                        var mpPath = mpTmpDirectory.PathCombine(mpFileName);
+                        string mpFileName = "".Random(10) + ".mp"; //resourceName.Replace(resourceNamespace, "");
+                        string mpPath = mpTmpDirectory.PathCombine(mpFileName);
                         using (Stream inputStream = assembly.GetManifestResourceStream(resourceName))
                         {
                             using (Stream outputFile = File.Create(mpPath))
@@ -182,8 +158,8 @@ namespace Foreshow.Helper.SCOM.SDK
         {
             try
             {
-                var optStatus = new OperationStatus() { Status = true };
-                var currentMP = FindManagementPack(mpName);
+                var optStatus = new OperationStatus {Status = true};
+                IList<ManagementPack> currentMP = FindManagementPack(mpName);
                 if (currentMP.Count == 0)
                 {
                     optStatus.Message = "{0} Not Installed. no need to Remove.".FormatString(mpName);
@@ -199,6 +175,34 @@ namespace Foreshow.Helper.SCOM.SDK
             {
                 return OperationStatus.CreateFromException("Remove Management Pack Error", ex);
             }
+        }
+
+        public OperationStatus ImportMPFolder(string mpFolder)
+        {
+            var optStatus = new OperationStatus {Status = true};
+            try
+            {
+                if (!Directory.Exists(mpFolder))
+                {
+                    optStatus.Status = false;
+                    optStatus.Message = "{0} dost not exist.".FormatString(mpFolder);
+                    return optStatus;
+                }
+
+                return optStatus;
+            }
+            catch (Exception ex)
+            {
+                return OperationStatus.CreateFromException("Import Management Failed.", ex);
+            }
+        }
+
+        public IList<ManagementPack> FindManagementPack(string mpName)
+        {
+            string query = "Name='{0}'".FormatString(mpName);
+            var mpCriteria = new ManagementPackCriteria(query);
+            IList<ManagementPack> mpCollection = _managementGroup.ManagementPacks.GetManagementPacks(mpCriteria);
+            return mpCollection;
         }
     }
 }

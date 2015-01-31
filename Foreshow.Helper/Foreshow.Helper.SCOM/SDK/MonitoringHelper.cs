@@ -1,18 +1,18 @@
-﻿using Foreshow.Helper.Model;
+﻿using System.Collections.Generic;
+using Foreshow.Helper.Model;
 using Foreshow.Helper.Model.SCOM;
 using Foreshow.Helper.SCOM.Helper;
 using Microsoft.EnterpriseManagement;
 using Microsoft.EnterpriseManagement.Common;
 using Microsoft.EnterpriseManagement.Configuration;
 using Microsoft.EnterpriseManagement.Monitoring;
-using System.Collections.Generic;
 
 namespace Foreshow.Helper.SCOM.SDK
 {
     public class MonitoringHelper : IMonitoringHelper
     {
         private readonly ManagementGroup _managementGroup;
-        private OperationStatus _monitoringHelperStatus = new OperationStatus { Status = true };
+        private readonly OperationStatus _monitoringHelperStatus = new OperationStatus {Status = true};
 
         public MonitoringHelper(SCOMManagementServer managementServer)
         {
@@ -51,7 +51,7 @@ namespace Foreshow.Helper.SCOM.SDK
         }
 
         /// <summary>
-        /// Gets all classes.
+        ///     Gets all classes.
         /// </summary>
         /// <param name="search">can input like sql query % _ .</param>
         /// <returns>IList of ManagementPackClass</returns>
@@ -66,13 +66,13 @@ namespace Foreshow.Helper.SCOM.SDK
                 //http://msdn.microsoft.com/en-us/library/hh352626.aspx
 
                 //EnterpriseManagementObjectGenericPropertyName.DisplayName
-                ManagementPackClassCriteria criteria = new ManagementPackClassCriteria(
-                                                                                    "{1} LIKE '{0}'  OR {2} LIKE '{0}' ".FormatString(
-                                                                                        search
-                                                                                        , EnterpriseManagementObjectGenericPropertyName.DisplayName
-                                                                                        , EnterpriseManagementObjectGenericPropertyName.Name
-                                                                                    )
-                                                                                    );
+                var criteria = new ManagementPackClassCriteria(
+                    "{1} LIKE '{0}'  OR {2} LIKE '{0}' ".FormatString(
+                        search
+                        , EnterpriseManagementObjectGenericPropertyName.DisplayName
+                        , EnterpriseManagementObjectGenericPropertyName.Name
+                        )
+                    );
                 mpClasses = _managementGroup.EntityTypes.GetClasses(criteria);
             }
             else
@@ -84,7 +84,7 @@ namespace Foreshow.Helper.SCOM.SDK
         }
 
         /// <summary>
-        /// Direct Gets the health state list.
+        ///     Direct Gets the health state list.
         /// </summary>
         /// <param name="searchClass">can input like sql query % _ .</param>
         /// <returns>HealthStateList</returns>
@@ -92,9 +92,9 @@ namespace Foreshow.Helper.SCOM.SDK
         {
             var healthStateList = new HealthStateList(searchClass);
 
-            var monitoringObjects = GetMonitoringObjects(searchClass);
+            List<MonitoringObject> monitoringObjects = GetMonitoringObjects(searchClass);
 
-            foreach (var monitoringObject in monitoringObjects)
+            foreach (MonitoringObject monitoringObject in monitoringObjects)
             {
                 healthStateList.HealthStateViews.Add(monitoringObject.ToHealthStateView());
             }
@@ -103,7 +103,7 @@ namespace Foreshow.Helper.SCOM.SDK
         }
 
         /// <summary>
-        /// Gets the monitoring objects.
+        ///     Gets the monitoring objects.
         /// </summary>
         /// <param name="searchClass">can input like sql query % _ .</param>
         /// <returns>List of MonitoringObject</returns>
@@ -113,13 +113,16 @@ namespace Foreshow.Helper.SCOM.SDK
             var monitoringObjects = new List<MonitoringObject>();
             //SystemMonitoringClass
 
-            var mpClasses = GetAllClasses(searchClass);
+            IList<ManagementPackClass> mpClasses = GetAllClasses(searchClass);
 
-            foreach (var mpClass in mpClasses)
+            foreach (ManagementPackClass mpClass in mpClasses)
             {
-                var criteria = new EnterpriseManagementObjectCriteria(""//string.Format("HealthState='{0}'", (int)HealthState.Error)
-                                                                                                                , mpClass);
-                IObjectReader<MonitoringObject> moReader = _managementGroup.EntityObjects.GetObjectReader<MonitoringObject>(criteria, ObjectQueryOptions.Default);
+                var criteria = new EnterpriseManagementObjectCriteria(
+                    "" //string.Format("HealthState='{0}'", (int)HealthState.Error)
+                    , mpClass);
+                IObjectReader<MonitoringObject> moReader =
+                    _managementGroup.EntityObjects.GetObjectReader<MonitoringObject>(criteria,
+                        ObjectQueryOptions.Default);
 
                 monitoringObjects.AddRange(moReader);
             }
@@ -130,15 +133,18 @@ namespace Foreshow.Helper.SCOM.SDK
         public List<PartialMonitoringObject> GetPartialMonitoringObjects(string searchClass = "")
         {
             //// http://msdn.microsoft.com/en-us/library/hh327706.aspx
-            List<PartialMonitoringObject> partialMonitoringObjects = new List<PartialMonitoringObject>();
+            var partialMonitoringObjects = new List<PartialMonitoringObject>();
 
-            var mpClasses = GetAllClasses(searchClass);
+            IList<ManagementPackClass> mpClasses = GetAllClasses(searchClass);
 
-            foreach (var mpClass in mpClasses)
+            foreach (ManagementPackClass mpClass in mpClasses)
             {
-                EnterpriseManagementObjectCriteria criteria = new EnterpriseManagementObjectCriteria(""//string.Format("HealthState='{0}'", (int)HealthState.Error)
-                                                                                                                , mpClass);
-                IObjectReader<PartialMonitoringObject> moReader = _managementGroup.EntityObjects.GetObjectReader<PartialMonitoringObject>(mpClass, ObjectQueryOptions.Default);
+                var criteria = new EnterpriseManagementObjectCriteria(
+                    "" //string.Format("HealthState='{0}'", (int)HealthState.Error)
+                    , mpClass);
+                IObjectReader<PartialMonitoringObject> moReader =
+                    _managementGroup.EntityObjects.GetObjectReader<PartialMonitoringObject>(mpClass,
+                        ObjectQueryOptions.Default);
                 partialMonitoringObjects.AddRange(moReader);
             }
 

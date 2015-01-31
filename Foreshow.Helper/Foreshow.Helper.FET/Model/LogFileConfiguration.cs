@@ -6,16 +6,16 @@ namespace Foreshow.Helper.FET.Model
 {
     public class LogFileConfiguration
     {
+        private string _backupFolder = @"Backup\";
+        private TimeSpan _backupPeriod = new TimeSpan(1, 0, 0);
         private string _cacheFolder = @"Cache\";
         private string _cacheName = @"trafficLog.bin";
-        private string _backupFolder = @"Backup\";
+        private string _delimiter = ",";
         private string _historyFolder = @"History\";
         private TimeSpan _historyPeriod = new TimeSpan(1, 0, 0, 0);
-        private TimeSpan _backupPeriod = new TimeSpan(1, 0, 0);
-        private string _logFolder = @"Log\";
-        private List<string> _logFileFilter = new List<string>() { ".csv" };
-        private string _delimiter = ",";
         private List<string> _idFilterList = new List<string>();
+        private List<string> _logFileFilter = new List<string> {".csv"};
+        private string _logFolder = @"Log\";
 
         public string LogFolder
         {
@@ -27,43 +27,34 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                var cacheFolder = Path.Combine(_logFolder, _cacheFolder);
+                string cacheFolder = Path.Combine(_logFolder, _cacheFolder);
                 if (!Directory.Exists(cacheFolder))
                 {
                     Directory.CreateDirectory(cacheFolder);
                 }
                 return cacheFolder;
             }
-            set
-            {
-                _cacheFolder = value;
-            }
+            set { _cacheFolder = value; }
         }
 
         public string HistoryFolder
         {
             get
             {
-                var historyFolder = Path.Combine(_logFolder, _historyFolder);
+                string historyFolder = Path.Combine(_logFolder, _historyFolder);
                 if (!Directory.Exists(historyFolder))
                 {
                     Directory.CreateDirectory(historyFolder);
                 }
                 return historyFolder;
             }
-            set
-            {
-                _historyFolder = value;
-            }
+            set { _historyFolder = value; }
         }
 
         public TimeSpan HistorySavePeriod
         {
             get { return _historyPeriod; }
-            set
-            {
-                _historyPeriod = value;
-            }
+            set { _historyPeriod = value; }
         }
 
         public string CacheName
@@ -76,26 +67,20 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                var bkFolder = Path.Combine(_logFolder, _backupFolder);
+                string bkFolder = Path.Combine(_logFolder, _backupFolder);
                 if (!Directory.Exists(bkFolder))
                 {
                     Directory.CreateDirectory(bkFolder);
                 }
                 return bkFolder;
             }
-            set
-            {
-                _backupFolder = value;
-            }
+            set { _backupFolder = value; }
         }
 
         public TimeSpan BackupSavePeriod
         {
             get { return _backupPeriod; }
-            set
-            {
-                _backupPeriod = value;
-            }
+            set { _backupPeriod = value; }
         }
 
         public List<string> LogFileFilter

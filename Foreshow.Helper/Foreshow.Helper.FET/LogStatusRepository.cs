@@ -1,11 +1,11 @@
-﻿using Foreshow.Helper.FET.Helpers;
-using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Model;
-using Foreshow.Helper.Windows;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Foreshow.Helper.FET.Helpers;
+using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Windows;
 
 namespace Foreshow.Helper.FET
 {
@@ -14,13 +14,8 @@ namespace Foreshow.Helper.FET
         private readonly LogFileConfiguration _configuration;
         private readonly List<LogStatusNode> _logStatusNodes = new List<LogStatusNode>();
 
-        public virtual LogFileConfiguration Configuration
-        {
-            get { return _configuration; }
-        }
-
         public LogStatusRepository()
-            : this(new LogFileConfiguration()
+            : this(new LogFileConfiguration
             {
                 LogFolder = "LogStatus",
                 LogFormatType = LogFormatType.LogStatus
@@ -34,26 +29,31 @@ namespace Foreshow.Helper.FET
             {
                 throw new ArgumentNullException("configuration");
             }
-            this._configuration = configuration;
+            _configuration = configuration;
+        }
+
+        public virtual LogFileConfiguration Configuration
+        {
+            get { return _configuration; }
         }
 
         public OperationStatus LogFileManagement()
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             IFileHelper fileHelper = new FileHelper();
-            var currentLogs = fileHelper.GetAllFiles(_configuration.LogFolder, _configuration.LogFileFilter);
-            foreach (var currentLog in currentLogs)
+            List<string> currentLogs = fileHelper.GetAllFiles(_configuration.LogFolder, _configuration.LogFileFilter);
+            foreach (string currentLog in currentLogs)
             {
-                var currentLogFile = currentLog.GetFileName();
+                string currentLogFile = currentLog.GetFileName();
 
-                var parseOptStatus = ParseLogStatus(Path.Combine(_configuration.LogFolder, currentLogFile));
+                OperationStatus parseOptStatus = ParseLogStatus(Path.Combine(_configuration.LogFolder, currentLogFile));
             }
             return opStatus;
         }
 
         private OperationStatus ParseLogStatus(string fileName)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             var engine = new LogStatusEngine();
             try
             {
@@ -93,9 +93,9 @@ namespace Foreshow.Helper.FET
                 LogFileManagement();
             }
 
-            var logTypeViews = _logStatusNodes.Filter(filter)
+            List<TypeView> logTypeViews = _logStatusNodes.Filter(filter)
                 .GroupBy(g => g.LogType)
-                .Select(g => new TypeView()
+                .Select(g => new TypeView
                 {
                     LogType = g.Key,
                     Count = g.Count(),
@@ -118,9 +118,9 @@ namespace Foreshow.Helper.FET
                 LogFileManagement();
             }
             //http://stackoverflow.com/questions/3360772/linq-contains-case-insensitive
-            var typeStatusViews = _logStatusNodes.Filter(filter)
-                .GroupBy(g => new { g.LogType, g.Status })
-                .Select(g => new TypeStatusView()
+            List<TypeStatusView> typeStatusViews = _logStatusNodes.Filter(filter)
+                .GroupBy(g => new {g.LogType, g.Status})
+                .Select(g => new TypeStatusView
                 {
                     LogType = g.Key.LogType,
                     Status = g.Key.Status,

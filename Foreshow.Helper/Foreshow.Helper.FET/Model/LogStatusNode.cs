@@ -29,10 +29,7 @@ namespace Foreshow.Helper.FET.Model
 
         public DateTime RetrievalDateTime
         {
-            get
-            {
-                return _retrievalDateTime;
-            }
+            get { return _retrievalDateTime; }
             set { _retrievalDateTime = value; }
         }
     }

@@ -1,5 +1,5 @@
-﻿using Foreshow.Helper.Model;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.DB
 {

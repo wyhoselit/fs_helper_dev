@@ -1,6 +1,4 @@
-﻿using Foreshow.Helper.Model;
-using Newtonsoft.Json;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
@@ -9,6 +7,9 @@ using System.Linq;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
+using Foreshow.Helper.Model;
+using Microsoft.Win32;
+using Newtonsoft.Json;
 
 namespace Foreshow.Helper
 {
@@ -37,18 +38,18 @@ namespace Foreshow.Helper
         {
             //http://stackoverflow.com/questions/16613224/can-i-use-a-tryparse-inside-linq-comparable
             double d;
-            var success = double.TryParse(val, out d);
+            bool success = double.TryParse(val, out d);
             return success ? d : -1;
         }
 
         public static T Convert<T>(this string input)
         {
             //http://stackoverflow.com/questions/2961656/generic-tryparse
-            var converter = TypeDescriptor.GetConverter(typeof(T));
+            TypeConverter converter = TypeDescriptor.GetConverter(typeof (T));
             if (converter.IsNotNull() && !input.IsEmpty())
             {
                 //Cast ConvertFromString(string text) : object to (T)
-                return (T)converter.ConvertFromString(input);
+                return (T) converter.ConvertFromString(input);
             }
             return default(T);
         }
@@ -56,37 +57,35 @@ namespace Foreshow.Helper
         public static string ToDisplayBandwidth(this object value, string type = "b/s")
         {
             //http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
-            var ordinals = new[] { "", "K", "M", "G", "T", "P", "E" };
+            var ordinals = new[] {"", "K", "M", "G", "T", "P", "E"};
             double rate;
             bool parsed = double.TryParse(value.ToString(), out rate);
             if (parsed)
             {
-                var ordinal = 0;
+                int ordinal = 0;
                 while (rate > 1024)
                 {
                     rate /= 1024;
                     ordinal++;
                 }
-                return "{0} {1}{2}".FormatString(Math.Round(rate, 2, MidpointRounding.AwayFromZero), ordinals[ordinal], type);
+                return "{0} {1}{2}".FormatString(Math.Round(rate, 2, MidpointRounding.AwayFromZero), ordinals[ordinal],
+                    type);
             }
-            else
-            {
-                return "{0} {1}".FormatString(value.ToString(), type);
-            }
+            return "{0} {1}".FormatString(value.ToString(), type);
         }
 
         public static byte[] GetBytes(this string str)
         {
             //http://stackoverflow.com/questions/472906/converting-a-string-to-byte-array-without-using-an-encoding-byte-by-byte
-            var bytes = new byte[str.Length * sizeof(char)];
-            System.Buffer.BlockCopy(str.ToCharArray(), 0, bytes, 0, bytes.Length);
+            var bytes = new byte[str.Length*sizeof (char)];
+            Buffer.BlockCopy(str.ToCharArray(), 0, bytes, 0, bytes.Length);
             return bytes;
         }
 
         public static string GetString(this byte[] bytes)
         {
-            char[] chars = new char[bytes.Length / sizeof(char)];
-            System.Buffer.BlockCopy(bytes, 0, chars, 0, bytes.Length);
+            var chars = new char[bytes.Length/sizeof (char)];
+            Buffer.BlockCopy(bytes, 0, chars, 0, bytes.Length);
             return new String(chars);
         }
 
@@ -95,9 +94,9 @@ namespace Foreshow.Helper
             var sb = new StringBuilder();
             sb.Append(str);
 
-            foreach (var add in args)
+            foreach (object add in args)
             {
-                sb.Append(add.ToString());
+                sb.Append(add);
             }
             return sb.ToString();
         }
@@ -122,7 +121,7 @@ namespace Foreshow.Helper
             {
                 OperationStatus optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
                 return "Obj Type: {0}\nError: {1}\n".FormatString(
-                        obj.GetType().Name.ToString()
+                    obj.GetType().Name
                     , optStatus.ToJson()
                     );
             }
@@ -130,12 +129,12 @@ namespace Foreshow.Helper
 
         public static string Random(this string str, int number)
         {
-            var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
             var random = new Random();
             var result = new string(
                 Enumerable.Repeat(chars, number)
-                          .Select(s => s[random.Next(s.Length)])
-                          .ToArray());
+                    .Select(s => s[random.Next(s.Length)])
+                    .ToArray());
             return str + result;
         }
 
@@ -143,7 +142,7 @@ namespace Foreshow.Helper
         {
             if (!current.IsNotNull()) return null;
             var secure = new SecureString();
-            foreach (var c in current.ToCharArray()) secure.AppendChar(c);
+            foreach (char c in current.ToCharArray()) secure.AppendChar(c);
             return secure;
         }
 
@@ -177,7 +176,7 @@ namespace Foreshow.Helper
 
         public static int ToInteger(this string s)
         {
-            var integerValue = 0;
+            int integerValue = 0;
             int.TryParse(s, out integerValue);
             return integerValue;
         }
@@ -270,23 +269,23 @@ namespace Foreshow.Helper
 
         public static string Extension(this string value)
         {
-            var extension = System.IO.Path.GetExtension(value);
+            string extension = Path.GetExtension(value);
             return extension != null ? extension.ToLower() : "";
         }
 
         public static string PathCombine(this string path, string path2)
         {
-            return System.IO.Path.Combine(path, path2);
+            return Path.Combine(path, path2);
         }
 
         public static string MimeType(this string value)
         {
             //http://www.csharpfriends.com/Forums/ShowPost.aspx?PostID=46068
             //http://petrocel.wordpress.com/2008/01/09/how-to-get-the-content-typemimetype-of-a-file-c/
-            var mime = "application/octetstream";
+            string mime = "application/octetstream";
 
             var ext = value.Extension();
-            var rk = Microsoft.Win32.Registry.ClassesRoot.OpenSubKey(ext);
+            RegistryKey rk = Registry.ClassesRoot.OpenSubKey(ext);
             if (rk != null && rk.GetValue("Content Type") != null)
                 mime = rk.GetValue("Content Type").ToString();
 

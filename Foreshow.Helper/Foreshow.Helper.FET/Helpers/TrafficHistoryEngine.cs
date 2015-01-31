@@ -1,18 +1,16 @@
-﻿using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Windows;
-using log4net;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Windows;
+using log4net;
 
 namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficHistoryEngine
     {
-        private readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
-        private readonly LogFileConfiguration _configuration;
-
         public delegate void Func();
 
         #region HistoryData
@@ -25,25 +23,25 @@ namespace Foreshow.Helper.FET.Helpers
                 if (nodeData.Count == 0)
                 {
                     Logger.Warn("no Data in this nodeData.{1}{0}\n{1}".FormatString(
-                            nodeData.ToJson(),
-                            "=".Repeat(30) + "\n"
+                        nodeData.ToJson(),
+                        "=".Repeat(30) + "\n"
                         ));
                     return;
                 }
                 var engine = new TrafficEngine(_configuration);
 
-                var opSave = engine.SaveCacheHistoryFile(nodeData);
+                OperationStatus opSave = engine.SaveCacheHistoryFile(nodeData);
                 if (opSave.Status)
                 {
                     // move to backup.
-                    FileHelper fileHelper = new FileHelper();
+                    var fileHelper = new FileHelper();
                     fileHelper.MoveFile(file,
                         Path.Combine(_configuration.BackupFolder,
-                        file.GetFileName().Replace(".success", ".saved"))
+                            file.GetFileName().Replace(".success", ".saved"))
                         );
                     Logger.Info("Move {0} to {1} ".FormatString(
-                            file,
-                            Path.Combine(_configuration.BackupFolder,
+                        file,
+                        Path.Combine(_configuration.BackupFolder,
                             file.GetFileName().Replace(".success", ".saved"))
                         ));
                     CleanTrafficHistory();
@@ -69,31 +67,32 @@ namespace Foreshow.Helper.FET.Helpers
             //http://stackoverflow.com/questions/8964561/timespan-between-now-and-past-datetime
             IFileHelper fileHelper = new FileHelper();
             //get all history files if creation time is greater delete it.
-            var historyFileName = new List<string> { ".bin" };
+            var historyFileName = new List<string> {".bin"};
             try
             {
-                var historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder, historyFileName).ToList();
+                List<FileInfo> historyFiles =
+                    fileHelper.GetFilesInfo(_configuration.HistoryFolder, historyFileName).ToList();
 
-                var totalSize = historyFiles.Select(s => s.Length).Sum();
+                long totalSize = historyFiles.Select(s => s.Length).Sum();
                 Logger.Info("There are {0} Files with Total {1} sizes in {2}".FormatString(
-                            historyFiles.Count(),
-                            totalSize.ToDisplayBandwidth("Bytes"),
-                            _configuration.HistoryFolder
-                        ));
+                    historyFiles.Count(),
+                    totalSize.ToDisplayBandwidth("Bytes"),
+                    _configuration.HistoryFolder
+                    ));
 
-                var cleanLists = historyFiles
+                List<string> cleanLists = historyFiles
                     .Where(c => DateTime.Now.Subtract(c.CreationTime) > _configuration.HistorySavePeriod)
                     .Select(s => s.FullName)
                     .ToList();
                 Logger.Debug("There are {0} history files to delete.".FormatString(
                     cleanLists.Count
                     ));
-                foreach (var cleanList in cleanLists)
+                foreach (string cleanList in cleanLists)
                 {
                     File.Delete(cleanList);
                     Logger.Info("Older History Files: {0} deleted.".FormatString(
-                    cleanList
-                    ));
+                        cleanList
+                        ));
                 }
             }
             catch (Exception exp)
@@ -104,26 +103,27 @@ namespace Foreshow.Helper.FET.Helpers
 
         public TrafficNodeHistory GetLastHistoryData()
         {
-            var historyFileName = new List<string> { ".bin" };
+            var historyFileName = new List<string> {".bin"};
             IFileHelper fileHelper = new FileHelper();
             Logger.Warn("Calling getLastHistoryData.");
 
             try
             {
-                var historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder, historyFileName);
+                IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder,
+                    historyFileName);
 
                 Logger.Debug("There are {0} history Files in {1}".FormatString(
                     historyFiles.Count(),
                     _configuration.HistoryFolder
                     ));
-                var lastHistory = historyFiles
+                IEnumerable<string> lastHistory = historyFiles
                     .OrderByDescending(o => o.CreationTime)
                     .Select(s => s.FullName);
                 var engine = new TrafficEngine(_configuration);
 
-                foreach (var lastFile in lastHistory)
+                foreach (string lastFile in lastHistory)
                 {
-                    var nodeHistroy = engine.GetCacheFile(lastFile);
+                    TrafficNodeHistory nodeHistroy = engine.GetCacheFile(lastFile);
 
                     if (nodeHistroy.TrafficNodes.Count > 0)
                     {
@@ -144,13 +144,8 @@ namespace Foreshow.Helper.FET.Helpers
 
         #region InitialTrafficHistoryEngine
 
-        public virtual LogFileConfiguration Configuration
-        {
-            get { return _configuration; }
-        }
-
         public TrafficHistoryEngine()
-            : this(new LogFileConfiguration()
+            : this(new LogFileConfiguration
             {
                 LogFolder = "Traffic",
                 LogFormatType = LogFormatType.Traffic
@@ -165,9 +160,17 @@ namespace Foreshow.Helper.FET.Helpers
                 Logger.Error("configuration is null?");
                 throw new ArgumentNullException("configuration");
             }
-            this._configuration = configuration;
+            _configuration = configuration;
+        }
+
+        public virtual LogFileConfiguration Configuration
+        {
+            get { return _configuration; }
         }
 
         #endregion InitialTrafficHistoryEngine
+
+        private readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
+        private readonly LogFileConfiguration _configuration;
     }
 }

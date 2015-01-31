@@ -1,24 +1,21 @@
-﻿using Foreshow.Helper.Model;
-using System;
+﻿using System;
+using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.FET.Model
 {
     [Serializable]
     public class TrafficNodeHistory
     {
+        private DateTime _retrievalDateTime = DateTime.Now;
+
         public TrafficNodeHistory()
         {
             TrafficNodes = new TrafficNodes();
         }
 
-        private DateTime _retrievalDateTime = DateTime.Now;
-
         public DateTime RetrievalDateTime
         {
-            get
-            {
-                return _retrievalDateTime;
-            }
+            get { return _retrievalDateTime; }
             set { _retrievalDateTime = value; }
         }
 
@@ -31,8 +28,8 @@ namespace Foreshow.Helper.FET.Model
             get
             {
                 return "TrafficNode-{0}-{1}.bin".FormatString(
-                        this.TrafficTimeRange.Start.ToString("yyyyMMddHHmm"),
-                        this.TrafficTimeRange.End.ToString("yyyyMMddHHmm")
+                    TrafficTimeRange.Start.ToString("yyyyMMddHHmm"),
+                    TrafficTimeRange.End.ToString("yyyyMMddHHmm")
                     );
             }
         }
@@ -53,7 +50,7 @@ namespace Foreshow.Helper.FET.Model
 
         public override string ToString()
         {
-            return this.Summary;
+            return Summary;
         }
     }
 }

@@ -1,16 +1,16 @@
-﻿using CsvHelper;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using CsvHelper;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using log4net;
-using System;
-using System.Collections.Generic;
-using System.IO;
 
 namespace Foreshow.Helper.FET.Helpers
 {
     public class LogStatusEngine
     {
-        private static readonly ILog _log = LogManager.GetLogger(typeof(LogStatusEngine));
+        private static readonly ILog _log = LogManager.GetLogger(typeof (LogStatusEngine));
 
         public List<LogStatusNode> GetLogStatusNode(string fileName)
         {
@@ -19,18 +19,18 @@ namespace Foreshow.Helper.FET.Helpers
 
         public List<LogStatusRawFormat> GetLogStatusRawData(string fileName)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             opStatus.Stopwatch.Start();
 
             var logRawData = new List<LogStatusRawFormat>();
 
             try
             {
-                using (var stream = File.OpenRead(fileName))
+                using (FileStream stream = File.OpenRead(fileName))
                 using (var reader = new CsvReader(new StreamReader(stream)))
                 {
                     reader.Configuration.RegisterClassMap<LogStatusRawDataMap>();
-                    var records = reader.GetRecords<LogStatusRawFormat>();
+                    IEnumerable<LogStatusRawFormat> records = reader.GetRecords<LogStatusRawFormat>();
                     logRawData.AddRange(records);
                 }
             }
@@ -41,13 +41,13 @@ namespace Foreshow.Helper.FET.Helpers
                     ), exp);
 
                 logRawData.Add(
-                        new LogStatusRawFormat
-                        {
-                            ID = "-1",
-                            Description = "Problem Parsing Log File. {0}".FormatString(
-                                    exp.Message
+                    new LogStatusRawFormat
+                    {
+                        ID = "-1",
+                        Description = "Problem Parsing Log File. {0}".FormatString(
+                            exp.Message
                             )
-                        }
+                    }
                     );
             }
             opStatus.Stopwatch.Stop();

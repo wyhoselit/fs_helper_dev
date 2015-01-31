@@ -1,8 +1,8 @@
-﻿using Foreshow.Helper.Model;
-using System;
+﻿using System;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
+using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.SCOM
 {
@@ -18,7 +18,7 @@ namespace Foreshow.Helper.SCOM
                 if (_DataContext == null)
                 {
                     _DataContext = new C();
-                    this.AllowSerialization = true;
+                    AllowSerialization = true;
                     //Disable ProxyCreationDisabled to prevent the "In order to serialize the parameter, add the type to the known types collection for the operation using ServiceKnownTypeAttribute" error
                 }
                 return _DataContext;
@@ -33,10 +33,12 @@ namespace Foreshow.Helper.SCOM
                 //.ObjectContext.ContextOptions.ProxyCreationEnabled = false;
                 return _DataContext.Configuration.ProxyCreationEnabled;
             }
-            set
-            {
-                _DataContext.Configuration.ProxyCreationEnabled = !value;
-            }
+            set { _DataContext.Configuration.ProxyCreationEnabled = !value; }
+        }
+
+        public void Dispose()
+        {
+            if (DataContext != null) DataContext.Dispose();
         }
 
         public virtual T Get<T>(Expression<Func<T, bool>> predicate) where T : class
@@ -48,10 +50,7 @@ namespace Foreshow.Helper.SCOM
                     return DataContext.Set<T>().Where(predicate).SingleOrDefault();
                 }
             }
-            else
-            {
-                throw new ApplicationException("Predicate value must be passed to Get<T>.");
-            }
+            throw new ApplicationException("Predicate value must be passed to Get<T>.");
         }
 
         public virtual IQueryable<T> GetList<T>(Expression<Func<T, bool>> predicate) where T : class
@@ -109,7 +108,7 @@ namespace Foreshow.Helper.SCOM
 
         public virtual OperationStatus Save<T>(T entity) where T : class
         {
-            OperationStatus opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
 
             try
             {
@@ -117,7 +116,7 @@ namespace Foreshow.Helper.SCOM
             }
             catch (Exception exp)
             {
-                opStatus = OperationStatus.CreateFromException("Error saving " + typeof(T) + ".", exp);
+                opStatus = OperationStatus.CreateFromException("Error saving " + typeof (T) + ".", exp);
             }
 
             return opStatus;
@@ -125,7 +124,7 @@ namespace Foreshow.Helper.SCOM
 
         public virtual OperationStatus Update<T>(T entity, params string[] propsToUpdate) where T : class
         {
-            OperationStatus opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
 
             try
             {
@@ -134,7 +133,7 @@ namespace Foreshow.Helper.SCOM
             }
             catch (Exception exp)
             {
-                opStatus = OperationStatus.CreateFromException("Error updating " + typeof(T) + ".", exp);
+                opStatus = OperationStatus.CreateFromException("Error updating " + typeof (T) + ".", exp);
             }
 
             return opStatus;
@@ -142,7 +141,7 @@ namespace Foreshow.Helper.SCOM
 
         public OperationStatus ExecuteStoreCommand(string cmdText, params object[] parameters)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
 
             try
             {
@@ -175,10 +174,5 @@ namespace Foreshow.Helper.SCOM
 
         //    return opStatus;
         //}
-
-        public void Dispose()
-        {
-            if (DataContext != null) DataContext.Dispose();
-        }
     }
 }

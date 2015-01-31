@@ -8,9 +8,9 @@ namespace Foreshow.Helper
         public static void PrintConsole(this object obj, string message)
         {
             Console.WriteLine(String.Format("\n{0} \nObject: {1}\nJson Value: {2}\n\n"
-                                            , message
-                                            , obj.GetType().Name.ToString()
-                                            , obj.ToJson()));
+                , message
+                , obj.GetType().Name
+                , obj.ToJson()));
         }
 
         public static void TraceLog(this Object obj, string message)

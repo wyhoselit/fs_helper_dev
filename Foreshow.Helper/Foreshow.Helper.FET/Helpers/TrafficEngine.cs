@@ -1,23 +1,18 @@
-﻿using Foreshow.Helper.FET.Model;
+﻿using System;
+using Foreshow.Helper.FET.Model;
 using log4net;
-using System;
 
 namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficEngine
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
         private readonly LogFileConfiguration _configuration;
 
         #region InitialTrafficEngine
 
-        public virtual LogFileConfiguration Configuration
-        {
-            get { return _configuration; }
-        }
-
         public TrafficEngine()
-            : this(new LogFileConfiguration()
+            : this(new LogFileConfiguration
             {
                 LogFolder = "Traffic",
                 LogFormatType = LogFormatType.Traffic
@@ -32,7 +27,12 @@ namespace Foreshow.Helper.FET.Helpers
                 Logger.Error("configuration is null?");
                 throw new ArgumentNullException("configuration");
             }
-            this._configuration = configuration;
+            _configuration = configuration;
+        }
+
+        public virtual LogFileConfiguration Configuration
+        {
+            get { return _configuration; }
         }
 
         #endregion InitialTrafficEngine

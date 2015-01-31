@@ -1,5 +1,5 @@
-﻿using Foreshow.Helper.FET.Model;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using Foreshow.Helper.FET.Model;
 
 namespace Foreshow.Helper.FET
 {

@@ -10,18 +10,12 @@ namespace Foreshow.Helper.FET.Model
 
         public string GroupId
         {
-            get
-            {
-                return this.Group.GetFileName("~");
-            }
+            get { return Group.GetFileName("~"); }
         }
 
         public string GroupLabel
         {
-            get
-            {
-                return this.Group.GetFileName("~").Left(5);
-            }
+            get { return Group.GetFileName("~").Left(5); }
         }
 
         public double InterfaceInboundPPS { get; set; }

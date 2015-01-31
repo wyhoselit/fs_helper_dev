@@ -6,7 +6,7 @@ namespace Foreshow.Helper.SCOM
     {
         public OperationStatus GetHealthState()
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             using (DataContext)
             {
             }
@@ -15,7 +15,7 @@ namespace Foreshow.Helper.SCOM
 
         public OperationStatus UpdateHealthState()
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
 
             return opStatus;
         }
