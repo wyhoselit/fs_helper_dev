@@ -4,8 +4,6 @@ using System.Text;
 
 namespace Foreshow.Helper
 {
-
-
     public static class TimeExtensions
     {
         // http://stackoverflow.com/questions/4781611/how-to-know-if-a-datetime-is-between-a-daterange-in-c-sharp
@@ -24,14 +22,13 @@ namespace Foreshow.Helper
                 timeSpan.Hours,
                 timeSpan.Minutes,
                 timeSpan.Seconds,
-                timeSpan.Milliseconds /10
+                timeSpan.Milliseconds / 10
                 );
         }
 
-
         //http://stackoverflow.com/questions/11/how-do-i-calculate-relative-time?page=1&tab=votes#tab-top
         /// <summary>
-        /// Compares a supplied date to the current date and generates a friendly English 
+        /// Compares a supplied date to the current date and generates a friendly English
         /// comparison ("5 days ago", "5 days from now")
         /// </summary>
         /// <param name="date">The date to convert</param>
@@ -76,8 +73,6 @@ namespace Foreshow.Helper
             return sb.ToString();
         }
 
-
-
         //http://nodatime.org/
         //http://relativetime.codeplex.com
         private enum TimeSpanElement
@@ -93,7 +88,7 @@ namespace Foreshow.Helper
         //new TimeSpan(1,2,3,4,5).ToFriendlyDisplay(3).Dump();
         //new TimeSpan(0,5,3,4,5).ToFriendlyDisplay(3).Dump();
         // Get time span elapsed since the date.
-       // TimeSpan s = DateTime.Now.Subtract(d);
+        // TimeSpan s = DateTime.Now.Subtract(d);
         //http://stackoverflow.com/questions/1138723/timespan-to-friendly-string-library-c
         //
         public static string ToFriendlyDisplay(this TimeSpan timeSpan, int maxNrOfElements = 3)

@@ -1,10 +1,6 @@
-﻿using CsvHelper;
-using Foreshow.Helper.FET.Model;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using Foreshow.Helper.Model;
+﻿using Foreshow.Helper.FET.Model;
 using log4net;
+using System;
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -13,11 +9,8 @@ namespace Foreshow.Helper.FET.Helpers
         private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
         private readonly LogFileConfiguration _configuration;
 
-
-
-
-
         #region InitialTrafficEngine
+
         public virtual LogFileConfiguration Configuration
         {
             get { return _configuration; }
@@ -32,7 +25,6 @@ namespace Foreshow.Helper.FET.Helpers
         {
         }
 
-
         public TrafficEngine(LogFileConfiguration configuration)
         {
             if (configuration.IsNull())
@@ -43,8 +35,6 @@ namespace Foreshow.Helper.FET.Helpers
             this._configuration = configuration;
         }
 
-        #endregion
-
-
+        #endregion InitialTrafficEngine
     }
 }

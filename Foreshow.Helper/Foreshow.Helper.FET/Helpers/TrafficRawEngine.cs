@@ -1,15 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Text;
-using CsvHelper;
+﻿using CsvHelper;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using log4net;
 using log4net.Repository.Hierarchy;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -19,6 +17,7 @@ namespace Foreshow.Helper.FET.Helpers
         private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
         private static LogFileConfiguration _configuration;
         private static TrafficEngine _engine;
+
         public delegate void Func();
 
         #region Update Log Files
@@ -41,28 +40,21 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     foreach (var currentLog in currentLogs)
                     {
-                        
-
                         Logger.Debug("Try to parse {0}".FormatString(currentLog));
 
-
                         var nodeData = ParseTrafficLog(currentLog);
-                        
+
                         if (nodeData.Count > 0)
                         {
                             allTrafficLog.Add(nodeData);
                         }
-                       
-                }
-                   
-
+                    }
                 }
             }
             catch (Exception exp)
             {
                 Logger.Error("Error in UpdateTrafficFromRaw", exp);
             }
-
 
             return allTrafficLog;
         }
@@ -81,7 +73,6 @@ namespace Foreshow.Helper.FET.Helpers
                     thisTimer.Stop();
                     return trafficNote;
                 }
-
 
                 var moveOpStatus = fileHelper.MoveFile(currentLog, lockFile);
                 if (!moveOpStatus.Status)
@@ -105,7 +96,6 @@ namespace Foreshow.Helper.FET.Helpers
                 var historyEngine = new TrafficHistoryEngine(_configuration);
 
                 historyEngine.SaveTrafficHistory(trafficeData, successFile);
-
             }
             catch (Exception exp)
             {
@@ -115,7 +105,6 @@ namespace Foreshow.Helper.FET.Helpers
                 var moveFile = fileHelper.MoveFile(lockFile, backupFile);
 
                 Logger.Error("Error Parsing File {0} ".FormatString(lockFile), exp);
-                
             }
             thisTimer.Stop();
             Logger.Debug("Parsing Log File {0} span: {1}".FormatString(
@@ -124,13 +113,10 @@ namespace Foreshow.Helper.FET.Helpers
                 ));
 
             return trafficNote;
-
         }
 
+        #endregion Update Log Files
 
-
-
-        #endregion
         #region RawToTrafficNode
 
         private static TrafficNodes GetTrafficNodesById(string file)
@@ -146,7 +132,6 @@ namespace Foreshow.Helper.FET.Helpers
             return GetTrafficNodesById(file);
         }
 
-
         private static TrafficNodes GetTrafficRawNodes(string file)
         {
             var rawData = GetLogRawData(file);
@@ -157,11 +142,10 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static TrafficNodes GetTrafficRawNodes(this TrafficEngine engine, string file)
         {
-            
             return GetTrafficRawNodes(file);
         }
 
-        private static List<TrafficLogRawFormat> GetLogRawData( string fileName)
+        private static List<TrafficLogRawFormat> GetLogRawData(string fileName)
         {
             var opStatus = new OperationStatus { Status = true };
             opStatus.Stopwatch.Start();
@@ -205,8 +189,6 @@ namespace Foreshow.Helper.FET.Helpers
             return logRawDataList;
         }
 
-        #endregion
-
-
+        #endregion RawToTrafficNode
     }
 }

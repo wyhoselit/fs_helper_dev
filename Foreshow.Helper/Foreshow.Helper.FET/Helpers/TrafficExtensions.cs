@@ -1,16 +1,15 @@
 ﻿using Foreshow.Helper.FET.Model;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using Foreshow.Helper.Model;
 using log4net;
 using log4net.Repository.Hierarchy;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Foreshow.Helper.FET.Helpers
 {
     public static class TrafficExtensions
     {
-
         private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
 
         public static TrafficNodes Filter(this TrafficNodes nodeList, TrafficFilter filter)
@@ -36,7 +35,7 @@ namespace Foreshow.Helper.FET.Helpers
                     (filter.UniversalThroughputInboundBPS.IsNull() || (n.UniversalThroughputInboundBPS >= filter.UniversalThroughputInboundBPS)) &&
                     (filter.UniversalThroughputOutboundBPS.IsNull() || (n.UniversalThroughputOutboundBPS >= filter.UniversalThroughputOutboundBPS))
 
-                ).ToList() as TrafficNodes;
+                ).ToList().ToTrafficNodes();
         }
 
         public static TrafficNodeHistory ToTrafficNoteHistory(this TrafficNodes trafficNodes)
@@ -46,11 +45,12 @@ namespace Foreshow.Helper.FET.Helpers
                 RetrievalDateTime = trafficNodes.Last().RetrievalDateTime,
                 TrafficTimeRange = new DateRange(
                     trafficNodes.OrderBy(o => o.Time).First().Time,
-                    trafficNodes.OrderByDescending(o=>o.Time).First().Time
+                    trafficNodes.OrderByDescending(o => o.Time).First().Time
                     ),
                 TrafficNodes = trafficNodes
             };
         }
+
         public static TrafficNode ToTrafficNode(this TrafficLogRawFormat rawFormat)
         {
             return new TrafficNode()
@@ -102,38 +102,39 @@ namespace Foreshow.Helper.FET.Helpers
             trafficNodes.AddRange(listNode);
             return trafficNodes;
         }
+
         public static TrafficNodes ToGroupByNodeId(this TrafficNodes trafficeNodes)
         {
             try
             {
                 if (trafficeNodes.IsNotNull() && trafficeNodes.Count > 0)
                 {
-                   var  groupNodes =  trafficeNodes
-                        .GroupBy(g => g.NetworkNodeId)
-                        .Select(n => new TrafficNode()
-                        {
-                            Group = n.Last().Group,
-                            GroupId = n.Last().GroupId,
-                            NetworkNodeId = n.Key,
-                            InterfaceInboundPPS = (n.Where(v => v.InterfaceInboundPPS >= 0)
-                                .Sum(x => x.InterfaceInboundPPS)) ?? -1,
-                            InterfaceOutboundPPS = (n.Where(v => v.InterfaceOutboundPPS >= 0)
-                                .Sum(x => x.InterfaceOutboundPPS)) ?? -1,
-                            UniversalInboundErrorPDU = (n.Where(v => v.UniversalInboundErrorPDU >= 0)
-                                .Sum(x => x.UniversalInboundErrorPDU)) ?? -1,
-                            UniversalThroughputInboundBPS = (n.Where(v => v.UniversalThroughputInboundBPS >= 0)
-                                .Sum(x => x.UniversalThroughputInboundBPS)) ?? -1,
-                            UniversalThroughputOutboundBPS = (n.Where(v => v.UniversalThroughputOutboundBPS >= 0)
-                                .Sum(x => x.UniversalThroughputOutboundBPS)) ?? -1,
-                            Time = n.Last().Time,
-                            ResourceAPIfSpeed = n.Last().ResourceAPIfSpeed,
-                            ResourceAPIfStatus = n.Last().ResourceAPIfStatus,
-                            ResourceAPIfType = n.Last().ResourceAPIfType,
-                            ResourceSysName = n.Last().ResourceSysName,
-                            ResourceAPIfName = n.Last().ResourceAPIfName,
-                            ResourceName = n.Last().ResourceName,
-                            ResourceLabel = n.Last().ResourceLabel
-                        }).ToList().ToTrafficNodes();
+                    var groupNodes = trafficeNodes
+                         .GroupBy(g => g.NetworkNodeId)
+                         .Select(n => new TrafficNode()
+                         {
+                             Group = n.Last().Group,
+                             GroupId = n.Last().GroupId,
+                             NetworkNodeId = n.Key,
+                             InterfaceInboundPPS = (n.Where(v => v.InterfaceInboundPPS >= 0)
+                                 .Sum(x => x.InterfaceInboundPPS)) ?? -1,
+                             InterfaceOutboundPPS = (n.Where(v => v.InterfaceOutboundPPS >= 0)
+                                 .Sum(x => x.InterfaceOutboundPPS)) ?? -1,
+                             UniversalInboundErrorPDU = (n.Where(v => v.UniversalInboundErrorPDU >= 0)
+                                 .Sum(x => x.UniversalInboundErrorPDU)) ?? -1,
+                             UniversalThroughputInboundBPS = (n.Where(v => v.UniversalThroughputInboundBPS >= 0)
+                                 .Sum(x => x.UniversalThroughputInboundBPS)) ?? -1,
+                             UniversalThroughputOutboundBPS = (n.Where(v => v.UniversalThroughputOutboundBPS >= 0)
+                                 .Sum(x => x.UniversalThroughputOutboundBPS)) ?? -1,
+                             Time = n.Last().Time,
+                             ResourceAPIfSpeed = n.Last().ResourceAPIfSpeed,
+                             ResourceAPIfStatus = n.Last().ResourceAPIfStatus,
+                             ResourceAPIfType = n.Last().ResourceAPIfType,
+                             ResourceSysName = n.Last().ResourceSysName,
+                             ResourceAPIfName = n.Last().ResourceAPIfName,
+                             ResourceName = n.Last().ResourceName,
+                             ResourceLabel = n.Last().ResourceLabel
+                         }).ToList().ToTrafficNodes();
                     return groupNodes;
                 }
             }
@@ -141,12 +142,11 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 Logger.Error("ToGroupByNodeId Error", exp);
                 return new TrafficNodes();
-                
             }
-           
-            
+
             return new TrafficNodes();
         }
+
         public static TrafficNodes ToTrafficNodeById(this List<TrafficLogRawFormat> rawDataList)
         {
             try
@@ -184,12 +184,11 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
-
                 Logger.Error("Error Raw to TrafficNodes", exp);
                 return new TrafficNodes();
             }
-           
         }
+
         public static TrafficNodes ToTrafficRawNodes(this List<TrafficLogRawFormat> rawDataList)
         {
             //http://www.prowareness.com/blog/rownumber-with-partition-cool-and-powerful-feature-of-sqllinq/
@@ -228,9 +227,8 @@ namespace Foreshow.Helper.FET.Helpers
                                                     .ToList().ToTrafficNodes();
             return result;
         }
+
         #region Obsolate
-
-
 
         public static TrafficNodeData ToTrafficNodeData(this TrafficLogRawFormat rawFormat)
         {
@@ -248,11 +246,11 @@ namespace Foreshow.Helper.FET.Helpers
             return nodeData;
         }
 
-
         public static List<TrafficNodeData> ToTrafficNodeDatas(this List<TrafficLogRawFormat> rawDataList)
         {
             return rawDataList.Select(raw => raw.ToTrafficNodeData()).ToList();
-        } 
-        #endregion
+        }
+
+        #endregion Obsolate
     }
 }

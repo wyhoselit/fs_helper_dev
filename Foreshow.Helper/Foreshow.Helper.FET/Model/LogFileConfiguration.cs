@@ -10,8 +10,8 @@ namespace Foreshow.Helper.FET.Model
         private string _cacheName = @"trafficLog.bin";
         private string _backupFolder = @"Backup\";
         private string _historyFolder = @"History\";
-        private TimeSpan _historyPeriod = new TimeSpan(1,0,0,0);
-        private TimeSpan _backupPeriod = new TimeSpan(1,0,0);
+        private TimeSpan _historyPeriod = new TimeSpan(1, 0, 0, 0);
+        private TimeSpan _backupPeriod = new TimeSpan(1, 0, 0);
         private string _logFolder = @"Log\";
         private List<string> _logFileFilter = new List<string>() { ".csv" };
         private string _delimiter = ",";
@@ -37,9 +37,9 @@ namespace Foreshow.Helper.FET.Model
             set
             {
                 _cacheFolder = value;
-                
             }
         }
+
         public string HistoryFolder
         {
             get
@@ -53,11 +53,10 @@ namespace Foreshow.Helper.FET.Model
             }
             set
             {
-                
                 _historyFolder = value;
-
             }
         }
+
         public TimeSpan HistorySavePeriod
         {
             get { return _historyPeriod; }
@@ -87,9 +86,9 @@ namespace Foreshow.Helper.FET.Model
             set
             {
                 _backupFolder = value;
-                
             }
         }
+
         public TimeSpan BackupSavePeriod
         {
             get { return _backupPeriod; }
@@ -98,6 +97,7 @@ namespace Foreshow.Helper.FET.Model
                 _backupPeriod = value;
             }
         }
+
         public List<string> LogFileFilter
         {
             get { return _logFileFilter; }

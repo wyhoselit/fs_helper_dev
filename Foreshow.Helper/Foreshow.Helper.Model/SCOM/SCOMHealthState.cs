@@ -18,5 +18,4 @@ namespace Foreshow.Helper.Model.SCOM
         [XmlEnum(Name = "Error")]
         Error = 3,
     }
-
 }

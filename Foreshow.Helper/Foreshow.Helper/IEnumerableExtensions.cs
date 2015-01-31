@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 namespace Foreshow.Helper
 {
@@ -25,6 +23,5 @@ namespace Foreshow.Helper
                 yield return toReturn;
             }
         }
-
     }
 }

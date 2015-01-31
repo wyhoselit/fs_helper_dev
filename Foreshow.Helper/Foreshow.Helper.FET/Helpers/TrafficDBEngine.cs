@@ -1,17 +1,10 @@
-﻿using System;
+﻿using Foreshow.Helper.FET.Model;
 using System.Collections.Generic;
-using System.Data.Linq;
-using System.Linq;
-using System.Text;
-using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Model;
-using Foreshow.Helper.Repository;
 
 namespace Foreshow.Helper.FET.Helpers
 {
-    public class TrafficDBEngine: RepositoryBase<FETNetwork>
+    public class TrafficDBEngine //: RepositoryBase<FETNetwork>
     {
-
         /* Local DB Version
         private OperationStatus LogFileManagement()
         {
@@ -123,41 +116,29 @@ namespace Foreshow.Helper.FET.Helpers
         }
         */
 
- 
-
         public List<TrafficGroupView> GetTrafficGroup()
         {
-            try
-            {
-                using (DataContext)
-                {
-                    return DataContext.TrafficeNotes
-                        .GroupBy(g => g.Group)
-                        .Select(g => new TrafficGroupView()
-                        {
-                            Group = g.Key,
-                            InterfaceInboundPPS =
-                                g.Where(v => v.InterfaceInboundPPS >= 0).Sum(x => x.InterfaceInboundPPS) ?? -1,
-                            InterfaceOutboundPPS =
-                                g.Where(v => v.InterfaceOutboundPPS >= 0).Sum(x => x.InterfaceOutboundPPS) ?? -1,
-                            UniversalInboundErrorPDU =
-                                g.Where(v => v.InterfaceOutboundPPS >= 0).Sum(x => x.UniversalInboundErrorPDU) ?? -1,
-                            UniversalThroughputInboundBPS =
-                                g.Where(v => v.UniversalThroughputInboundBPS >= 0)
-                                    .Sum(x => x.UniversalThroughputInboundBPS) ?? -1,
-                            UniversalThroughputOutboundBPS =
-                                g.Where(v => v.UniversalThroughputOutboundBPS >= 0)
-                                    .Sum(x => x.UniversalThroughputOutboundBPS) ?? -1,
-                            NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
-                        }).ToList();
-                }
-            }
-            catch (Exception exp)
-            {
-                OperationStatus.CreateFromException("Error GetTrafficGroup ", exp);
-            }
+            //return DataContext.TrafficeNotes
+            //    .GroupBy(g => g.Group)
+            //    .Select(g => new TrafficGroupView()
+            //    {
+            //        Group = g.Key,
+            //        InterfaceInboundPPS =
+            //            g.Where(v => v.InterfaceInboundPPS >= 0).Sum(x => x.InterfaceInboundPPS) ?? -1,
+            //        InterfaceOutboundPPS =
+            //            g.Where(v => v.InterfaceOutboundPPS >= 0).Sum(x => x.InterfaceOutboundPPS) ?? -1,
+            //        UniversalInboundErrorPDU =
+            //            g.Where(v => v.InterfaceOutboundPPS >= 0).Sum(x => x.UniversalInboundErrorPDU) ?? -1,
+            //        UniversalThroughputInboundBPS =
+            //            g.Where(v => v.UniversalThroughputInboundBPS >= 0)
+            //                .Sum(x => x.UniversalThroughputInboundBPS) ?? -1,
+            //        UniversalThroughputOutboundBPS =
+            //            g.Where(v => v.UniversalThroughputOutboundBPS >= 0)
+            //                .Sum(x => x.UniversalThroughputOutboundBPS) ?? -1,
+            //        NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
+            //    }).ToList();
+
             return null;
         }
-
     }
 }

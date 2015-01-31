@@ -1,6 +1,4 @@
-﻿using System;
-using Foreshow.Helper.Model;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System.IO;
 using System.Xml.Serialization;
 
@@ -37,12 +35,12 @@ namespace Foreshow.Helper
         {
             //try
             //{
-                using (Stream stream = File.Open(filePath, FileMode.Open))
-                {
-                    var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
-                    stream.Position = 0;
-                    return (T)binaryFormatter.Deserialize(stream);
-                }
+            using (Stream stream = File.Open(filePath, FileMode.Open))
+            {
+                var binaryFormatter = new System.Runtime.Serialization.Formatters.Binary.BinaryFormatter();
+                stream.Position = 0;
+                return (T)binaryFormatter.Deserialize(stream);
+            }
             //}
             //catch (Exception exp)
             //{
@@ -50,7 +48,6 @@ namespace Foreshow.Helper
             //    //throw;
             //    return (T);
             //}
-           
         }
 
         /// <summary>

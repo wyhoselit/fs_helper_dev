@@ -1,13 +1,10 @@
 ﻿using Foreshow.Helper.Model;
-using Foreshow.Helper.Model.SCOM;
 using Microsoft.EnterpriseManagement;
 
 namespace Foreshow.Helper.SCOM.SDK
 {
     public interface ISCOMHelper
     {
-
-      
         /// <summary>
         /// Gets the management groupname.
         /// </summary>

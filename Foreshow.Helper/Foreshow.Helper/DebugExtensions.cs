@@ -15,7 +15,6 @@ namespace Foreshow.Helper
 
         public static void TraceLog(this Object obj, string message)
         {
-           
         }
     }
 }

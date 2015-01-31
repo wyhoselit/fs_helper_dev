@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using Foreshow.Helper.Model;
+﻿using Foreshow.Helper.Model;
+using System;
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -40,7 +36,6 @@ namespace Foreshow.Helper.FET.Model
                     );
             }
         }
-        
 
         public string Summary
         {

@@ -22,7 +22,5 @@
         }
 
         public delegate bool TryParseHandler<T>(string value, out T result);
-
     }
-
 }

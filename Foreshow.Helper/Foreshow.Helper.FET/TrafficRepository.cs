@@ -1,13 +1,9 @@
 ﻿using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
-using Foreshow.Helper.Repository;
-using Foreshow.Helper.Windows;
 using log4net;
 using System;
 using System.Collections.Generic;
-using System.Data.Entity.Core.Objects;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 
@@ -19,8 +15,6 @@ namespace Foreshow.Helper.FET
 
         private readonly LogFileConfiguration _configuration;
         private TrafficNodes _trafficNodes = new TrafficNodes();
-        private readonly List<string> _sucessFiles = new List<string>();
-        private List<string> _errorFiles = new List<string>();
 
         private readonly TrafficEngine _trafficEngine;
 
@@ -114,7 +108,6 @@ namespace Foreshow.Helper.FET
 
         #endregion InitializeTrafficLog
 
-
         public delegate void Func();
 
         #region UpdateTrafficLog
@@ -135,7 +128,6 @@ namespace Foreshow.Helper.FET
                 Logger.Debug("UpdateTrafficLog span: {0}".FormatString(
                         opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
                     ));
-                
             };
             if (async)
             {
@@ -153,10 +145,7 @@ namespace Foreshow.Helper.FET
             }
         }
 
- 
         #endregion UpdateTrafficLog
-
-
 
         #region Call Method
 
@@ -180,7 +169,6 @@ namespace Foreshow.Helper.FET
         }
 
         #endregion Call Method
-
 
         public List<TrafficGroupView> GetTrafficGroup()
         {

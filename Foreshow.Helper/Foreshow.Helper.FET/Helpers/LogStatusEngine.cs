@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using CsvHelper;
+﻿using CsvHelper;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using log4net;
+using System;
+using System.Collections.Generic;
+using System.IO;
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -16,6 +16,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             return GetLogStatusRawData(fileName).ToLogStatusNode();
         }
+
         public List<LogStatusRawFormat> GetLogStatusRawData(string fileName)
         {
             var opStatus = new OperationStatus { Status = true };
@@ -26,7 +27,7 @@ namespace Foreshow.Helper.FET.Helpers
             try
             {
                 using (var stream = File.OpenRead(fileName))
-                using(var  reader = new CsvReader(new StreamReader(stream)))
+                using (var reader = new CsvReader(new StreamReader(stream)))
                 {
                     reader.Configuration.RegisterClassMap<LogStatusRawDataMap>();
                     var records = reader.GetRecords<LogStatusRawFormat>();
@@ -48,7 +49,6 @@ namespace Foreshow.Helper.FET.Helpers
                             )
                         }
                     );
-                
             }
             opStatus.Stopwatch.Stop();
             _log.Debug("{0} file span: {1} convert to RawFormat".FormatString(

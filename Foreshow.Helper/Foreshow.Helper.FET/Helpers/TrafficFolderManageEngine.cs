@@ -1,11 +1,10 @@
-﻿using System;
+﻿using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.Windows;
+using log4net;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Windows;
-using log4net;
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -31,7 +30,6 @@ namespace Foreshow.Helper.FET.Helpers
         #endregion LogFileManagement
 
         #region SaveTrafficAndBackupManagement
-
 
         public void CleanBackupFolder()
         {
@@ -97,6 +95,5 @@ namespace Foreshow.Helper.FET.Helpers
         }
 
         #endregion InitialTrafficHistoryEngine
-
     }
 }

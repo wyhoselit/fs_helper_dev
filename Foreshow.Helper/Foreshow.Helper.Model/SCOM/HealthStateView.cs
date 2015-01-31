@@ -5,7 +5,6 @@ namespace Foreshow.Helper.Model.SCOM
 {
     public class HealthStateView : SCOMMonitoringObject
     {
-
         #region Assembly Microsoft.EnterpriseManagement.Core.dll, v7.0.5000.0
 
         // Microsoft.EnterpriseManagement.Core.dll
@@ -28,7 +27,7 @@ namespace Foreshow.Helper.Model.SCOM
 
         public bool IsManaged { get; set; }
 
-        public List<HealthStateView> HierarchyList { get; set; } 
+        public List<HealthStateView> HierarchyList { get; set; }
 
         //http://msdn.microsoft.com/en-us/library/hh327681.aspx
         //  The following are valid property names that you can use in the criteria expression, whether for a regular or partial monitoring object:

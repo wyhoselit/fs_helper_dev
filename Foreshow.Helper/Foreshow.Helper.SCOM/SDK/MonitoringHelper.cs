@@ -123,7 +123,7 @@ namespace Foreshow.Helper.SCOM.SDK
 
                 monitoringObjects.AddRange(moReader);
             }
-            
+
             return monitoringObjects;
         }
 

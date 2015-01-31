@@ -5,7 +5,6 @@ using System.Text.RegularExpressions;
 
 namespace Foreshow.Helper.Model.SCOM
 {
-
     /// <summary>
     ///  Monitoring Object to Helper MonitoringObject
     /// </summary>
@@ -79,50 +78,50 @@ namespace Foreshow.Helper.Model.SCOM
         //AvailabilityLastModified
         //InMaintenanceMode
         //MaintenanceModeLastModified
-/*
-        Element	Description
-AvailabilityLastModified
-The description of the last time that the availability of the monitor was changed
-Connection
-The connection string to the System Center Operations Manager server that you are using
-DisplayName
-The display name of the System Center Operations Manager monitoring object
-Domain
-The domain from which the alert came
-FullName
-The full name of the System Center Operations Manager monitoring object
-HealthState
-The current health state of the System Center Operations Manager monitoring object
-Id
-The unique ID of the System Center Operations Manager monitoring object
-InMaintenanceMode
-Indicates whether the System Center Operations Manager monitoring object is in maintenance mode
-IsAvailable
-Indicates whether the System Center Operations Manager monitoring object is available to perform a monitoring operation
-IsManaged
-Indicates whether the System Center Operations Manager monitoring object is managed
-LastModified
-The date that the System Center Operations Manager monitoring object was last modified
-LeastDerivedNonAbstractingMonitoringClassId
-The globally unique ID for the least derived non-abstract monitoring class
-MaintenanceModeLastModified
-The time that the monitor maintenance mode was last changed
-ManagementGroup
-The Management Group to which the System Center Operations Manager monitoring object belongs
-ManagementGroupId
-The unique ID of the Management Group
-MonitorCount
-The number of System Center Operations Manager monitoring objects that met the filter criteria
-Name
-The name of the System Center Operations Manager monitoring object
-Path
-The path to the System Center Operations Manager monitoring object
-Server
-The name of the System Center Operations Manager server
-StateLastModified
-The time that the alert state was last changed
-Username
-The user name that was used to access the System Center Operations Manager server
-*/
+        /*
+                Element	Description
+        AvailabilityLastModified
+        The description of the last time that the availability of the monitor was changed
+        Connection
+        The connection string to the System Center Operations Manager server that you are using
+        DisplayName
+        The display name of the System Center Operations Manager monitoring object
+        Domain
+        The domain from which the alert came
+        FullName
+        The full name of the System Center Operations Manager monitoring object
+        HealthState
+        The current health state of the System Center Operations Manager monitoring object
+        Id
+        The unique ID of the System Center Operations Manager monitoring object
+        InMaintenanceMode
+        Indicates whether the System Center Operations Manager monitoring object is in maintenance mode
+        IsAvailable
+        Indicates whether the System Center Operations Manager monitoring object is available to perform a monitoring operation
+        IsManaged
+        Indicates whether the System Center Operations Manager monitoring object is managed
+        LastModified
+        The date that the System Center Operations Manager monitoring object was last modified
+        LeastDerivedNonAbstractingMonitoringClassId
+        The globally unique ID for the least derived non-abstract monitoring class
+        MaintenanceModeLastModified
+        The time that the monitor maintenance mode was last changed
+        ManagementGroup
+        The Management Group to which the System Center Operations Manager monitoring object belongs
+        ManagementGroupId
+        The unique ID of the Management Group
+        MonitorCount
+        The number of System Center Operations Manager monitoring objects that met the filter criteria
+        Name
+        The name of the System Center Operations Manager monitoring object
+        Path
+        The path to the System Center Operations Manager monitoring object
+        Server
+        The name of the System Center Operations Manager server
+        StateLastModified
+        The time that the alert state was last changed
+        Username
+        The user name that was used to access the System Center Operations Manager server
+        */
     }
 }

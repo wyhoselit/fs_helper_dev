@@ -12,7 +12,7 @@ namespace Foreshow.Helper.FET.Model
         public string NetworkType { get; set; }
 
         public string HostName { get; set; }
-        
+
         public List<string> HostNames { get; set; }
 
         public string Description { get; set; }

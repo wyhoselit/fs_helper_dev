@@ -1,10 +1,10 @@
-﻿using System.IO;
-using Foreshow.Helper.Model;
+﻿using Foreshow.Helper.Model;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Security;
 using System.Text;
@@ -19,11 +19,13 @@ namespace Foreshow.Helper
             //http://msdn.microsoft.com/en-us/library/system.io.path.getdirectoryname(v=vs.110).aspx
             return Path.GetDirectoryName(value);
         }
+
         public static string GetFileName(this string value, string splitWith = @"\")
         {
             //http://msdn.microsoft.com/en-us/library/system.io.path.getfilename.aspx
             return Path.GetFileName(value.Replace(splitWith, @"/"));
         }
+
         public static bool EndWith(this string value, IEnumerable<string> values)
         {
             //http://stackoverflow.com/questions/1641499/how-can-i-use-linq-to-to-determine-if-this-string-endswith-a-value-from-a-colle

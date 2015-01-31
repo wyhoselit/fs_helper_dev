@@ -41,6 +41,5 @@ namespace Foreshow.Helper.SCOM.SDK
         /// </summary>
         /// <returns>OperationStatus</returns>
         OperationStatus ManagementGroupStatus { get; }
-
     }
 }

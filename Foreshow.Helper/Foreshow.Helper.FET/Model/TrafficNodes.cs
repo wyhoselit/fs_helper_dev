@@ -1,7 +1,7 @@
-﻿using System;
+﻿using Itenso.TimePeriod;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using Itenso.TimePeriod;
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -20,7 +20,6 @@ namespace Foreshow.Helper.FET.Model
                         this.Count,
                         timeRange
                     );
-
             }
         }
     }

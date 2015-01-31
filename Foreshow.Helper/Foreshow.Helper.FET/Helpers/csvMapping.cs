@@ -3,7 +3,6 @@ using Foreshow.Helper.FET.Model;
 
 namespace Foreshow.Helper.FET.Helpers
 {
-
     public sealed class TrafficRawDataMap : CsvClassMap<TrafficLogRawFormat>
     {
         //http://joshclose.github.io/CsvHelper/#reading-reading-records-manually
@@ -44,5 +43,4 @@ namespace Foreshow.Helper.FET.Helpers
             Map(m => m.Status).Index(8);
         }
     }
-
 }

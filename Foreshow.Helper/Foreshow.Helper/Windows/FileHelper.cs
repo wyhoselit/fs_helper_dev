@@ -8,12 +8,12 @@ namespace Foreshow.Helper.Windows
 {
     public class FileHelper : IFileHelper
     {
-        public List<string> GetAllFiles(string directory, List<string> endsWithList , SearchOption searchOption = SearchOption.TopDirectoryOnly)
+        public List<string> GetAllFiles(string directory, List<string> endsWithList, SearchOption searchOption = SearchOption.TopDirectoryOnly)
         {
             //http://stackoverflow.com/questions/163162/can-you-call-directory-getfiles-with-multiple-filters
             //http://msdn.microsoft.com/en-us/library/ms171890.aspx
             //http://msdn.microsoft.com/en-us/library/dd383571.aspx
-        //http://stackoverflow.com/questions/10965165/order-and-enumerate-directory-listing-by-file-creation-date
+            //http://stackoverflow.com/questions/10965165/order-and-enumerate-directory-listing-by-file-creation-date
             if (directory.IsEmpty()) directory = @".\";
 
             List<string> files = new List<string>();
@@ -26,7 +26,7 @@ namespace Foreshow.Helper.Windows
 
             return files;
         }
-        
+
         public IEnumerable<FileInfo> GetFilesInfo(string path, List<string> searchPatterns, SearchOption searchOption = SearchOption.TopDirectoryOnly)
         {
             var dir = new DirectoryInfo(path);
@@ -42,7 +42,7 @@ namespace Foreshow.Helper.Windows
             var srcFile = source.GetFileName();
             var destDir = target.GetFolder();
             var destFile = target.GetFileName();
-             if(destFile.IsEmpty() )   destFile = srcFile ;
+            if (destFile.IsEmpty()) destFile = srcFile;
 
             try
             {
@@ -74,6 +74,5 @@ namespace Foreshow.Helper.Windows
                 return OperationStatus.CreateFromException("Error Moving File {0} to {1}".FormatString(source, target), exp);
             }
         }
-
     }
 }

@@ -39,7 +39,7 @@ namespace Foreshow.Helper.FET.Helpers
                     FileHelper fileHelper = new FileHelper();
                     fileHelper.MoveFile(file,
                         Path.Combine(_configuration.BackupFolder,
-                        file.GetFileName().Replace(".success",".saved"))
+                        file.GetFileName().Replace(".success", ".saved"))
                         );
                     Logger.Info("Move {0} to {1} ".FormatString(
                             file,
@@ -107,7 +107,7 @@ namespace Foreshow.Helper.FET.Helpers
             var historyFileName = new List<string> { ".bin" };
             IFileHelper fileHelper = new FileHelper();
             Logger.Warn("Calling getLastHistoryData.");
-            
+
             try
             {
                 var historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder, historyFileName);
@@ -123,8 +123,8 @@ namespace Foreshow.Helper.FET.Helpers
 
                 foreach (var lastFile in lastHistory)
                 {
-                    var nodeHistroy =  engine.GetCacheFile(lastFile);
-                    
+                    var nodeHistroy = engine.GetCacheFile(lastFile);
+
                     if (nodeHistroy.TrafficNodes.Count > 0)
                     {
                         engine.SaveCacheTrafficNotes(nodeHistroy);

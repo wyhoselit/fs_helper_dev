@@ -3,84 +3,157 @@
     public class SCOMMPClass
     {
         public static string SystemEntity { get { return "System.Entity"; } }
+
         public static string SystemDatabase { get { return "System.Database"; } }
+
         public static string SystemDevice { get { return "System.Device"; } }
+
         public static string SystemComputer { get { return "System.Computer"; } }
+
         public static string SystemEnvironment { get { return "System.Environment"; } }
+
         public static string SystemFTPSite { get { return "System.FTPSite"; } }
+
         public static string SystemGroup { get { return "System.Group"; } }
+
         public static string SystemLocalApplication { get { return "System.LocalApplication"; } }
+
         public static string SystemMobileDevice { get { return "System.MobileDevice"; } }
+
         public static string SystemNetworkAdapter { get { return "System.NetworkAdapter"; } }
+
         public static string SystemDeviceNetworkAdapter { get { return "System.Device.NetworkAdapter"; } }
+
         public static string SystemGenericNetworkAdapter { get { return "System.GenericNetworkAdapter"; } }
+
         public static string SystemNetworkDevice { get { return "System.NetworkDevice"; } }
+
         public static string SystemOperatingSystem { get { return "System.OperatingSystem"; } }
+
         public static string SystemOperatingSystemMobile { get { return "System.OperatingSystem.Mobile"; } }
+
         public static string SystemService { get { return "System.Service"; } }
+
         public static string SystemSoftwareInstallation { get { return "System.SoftwareInstallation"; } }
+
         public static string SystemUser { get { return "System.User"; } }
+
         public static string SystemDomainUser { get { return "System.Domain.User"; } }
+
         public static string SystemWebSite { get { return "System.WebSite"; } }
+
         public static string SystemSoftwareUpdate { get { return "System.SoftwareUpdate"; } }
+
         public static string MicrosoftADGroup { get { return "Microsoft.AD.Group"; } }
+
         public static string MicrosoftADUser { get { return "Microsoft.AD.User"; } }
+
         public static string MicrosoftWindowsApplicationComponent { get { return "Microsoft.Windows.ApplicationComponent"; } }
+
         public static string MicrosoftWindowsComputer { get { return "Microsoft.Windows.Computer"; } }
+
         public static string MicrosoftWindowsClientComputer { get { return "Microsoft.Windows.Client.Computer"; } }
+
         public static string MicrosoftWindowsComputerNetworkAdapter { get { return "Microsoft.Windows.ComputerNetworkAdapter"; } }
+
         public static string MicrosoftWindowsComputerRole { get { return "Microsoft.Windows.ComputerRole"; } }
+
         public static string MicrosoftWindowsLocalApplication { get { return "Microsoft.Windows.LocalApplication"; } }
+
         public static string MicrosoftWindowsUserApplication { get { return "Microsoft.Windows.UserApplication"; } }
+
         public static string MicrosoftWindowsLogicalDisk { get { return "Microsoft.Windows.LogicalDisk"; } }
+
         public static string MicrosoftWindowsPhysicalDisk { get { return "Microsoft.Windows.PhysicalDisk"; } }
+
         public static string MicrosoftWindowsServerComputer { get { return "Microsoft.Windows.Server.Computer"; } }
+
         public static string MicrosoftWindowsServerDCComputer { get { return "Microsoft.Windows.Server.DC.Computer"; } }
+
         public static string MicrosoftWindowsServerOperatingSystem { get { return "Microsoft.Windows.Server.OperatingSystem"; } }
+
         public static string MicrosoftSystemCenterDatabaseAppMonitoring { get { return "Microsoft.SystemCenter.Database.AppMonitoring"; } }
+
         public static string MicrosoftSystemCenterHealthService { get { return "Microsoft.SystemCenter.HealthService"; } }
+
         public static string MicrosoftSystemCenterAgent { get { return "Microsoft.SystemCenter.Agent"; } }
+
         public static string MicrosoftSystemCenterRootManagementServerComputersGroup { get { return "Microsoft.SystemCenter.RootManagementServerComputersGroup"; } }
+
         public static string MicrosoftSystemCenterDataWarehouse { get { return "Microsoft.SystemCenter.DataWarehouse"; } }
+
         public static string SystemPhysicalDisk { get { return "System.PhysicalDisk"; } }
+
         public static string MicrosoftWindowsServer2008Computer { get { return "Microsoft.Windows.Server.2008.Computer"; } }
+
         public static string MicrosoftWindowsHyperVServerRole { get { return "Microsoft.Windows.HyperV.ServerRole"; } }
+
         public static string MicrosoftWindowsHyperVVirtualMachine { get { return "Microsoft.Windows.HyperV.VirtualMachine"; } }
+
         public static string MicrosoftWindowsServer2003Computer { get { return "Microsoft.Windows.Server.2003.Computer"; } }
+
         public static string MicrosoftWindowsServerADDomain { get { return "Microsoft.Windows.Server.AD.Domain"; } }
+
         public static string MicrosoftWindowsServerADSite { get { return "Microsoft.Windows.Server.AD.Site"; } }
+
         public static string MicrosoftWindowsServerADSiteLink { get { return "Microsoft.Windows.Server.AD.SiteLink"; } }
+
         public static string MicrosoftSQLServerDBFile { get { return "Microsoft.SQLServer.DBFile"; } }
+
         public static string MicrosoftSQLServerAgent { get { return "Microsoft.SQLServer.Agent"; } }
+
         public static string MicrosoftSQLServerAgentJob { get { return "Microsoft.SQLServer.AgentJob"; } }
+
         public static string MicrosoftSQLServerAnalysisServices { get { return "Microsoft.SQLServer.AnalysisServices"; } }
+
         public static string MicrosoftSQLServerDBEngine { get { return "Microsoft.SQLServer.DBEngine"; } }
+
         public static string MicrosoftSQLServerDatabase { get { return "Microsoft.SQLServer.Database"; } }
+
         public static string MicrosoftSQLServerReportingServices { get { return "Microsoft.SQLServer.ReportingServices"; } }
+
         public static string MicrosoftSystemCenterACSCollector { get { return "Microsoft.SystemCenter.ACS.Collector"; } }
+
         public static string MicrosoftSystemCenterACSForwarder { get { return "Microsoft.SystemCenter.ACS.Forwarder"; } }
+
         public static string MicrosoftWindowsServer62Computer { get { return "Microsoft.Windows.Server.6.2.Computer"; } }
+
         public static string MicrosoftWindowsServer2008R2Computer { get { return "Microsoft.Windows.Server.2008.R2.Computer"; } }
+
         public static string MicrosoftWindowsServerADForest { get { return "Microsoft.Windows.Server.AD.Forest"; } }
+
         public static string MicrosoftWindowsServerNetworkAdapter { get { return "Microsoft.Windows.Server.NetworkAdapter"; } }
+
         public static string MicrosoftWindowsServerPhysicalDisk { get { return "Microsoft.Windows.Server.PhysicalDisk"; } }
+
         public static string MicrosoftWindowsServerProcessor { get { return "Microsoft.Windows.Server.Processor"; } }
+
         public static string MicrosoftWindowsCluster { get { return "Microsoft.Windows.Cluster"; } }
+
         public static string MicrosoftWindowsClusterVirtualServer { get { return "Microsoft.Windows.Cluster.VirtualServer"; } }
+
         public static string SystemVirtualMachine { get { return "System.VirtualMachine"; } }
+
         public static string MicrosoftUnixComputer { get { return "Microsoft.Unix.Computer"; } }
+
         public static string MicrosoftWindowsInternetInformationServicesFTPServer { get { return "Microsoft.Windows.InternetInformationServices.FTPServer"; } }
+
         public static string MicrosoftWindowsInternetInformationServicesFTPSite { get { return "Microsoft.Windows.InternetInformationServices.FTPSite"; } }
+
         public static string MicrosoftWindowsInternetInformationServicesServerRole { get { return "Microsoft.Windows.InternetInformationServices.ServerRole"; } }
+
         public static string MicrosoftWindowsInternetInformationServicesWebServer { get { return "Microsoft.Windows.InternetInformationServices.WebServer"; } }
+
         public static string MicrosoftWindowsInternetInformationServicesWebSite { get { return "Microsoft.Windows.InternetInformationServices.WebSite"; } }
+
         public static string MicrosoftWindowsServerDNSDNSDomain { get { return "Microsoft.Windows.Server.DNS.DNSDomain"; } }
+
         public static string MicrosoftWindowsServerDNSZoneGlobal { get { return "Microsoft.Windows.Server.DNS.Zone.Global"; } }
+
         public static string MicrosoftWindowsServerDNSServerIPAddress { get { return "Microsoft.Windows.Server.DNS.Server.IPAddress"; } }
+
         public static string MicrosoftWindowsClusters { get { return "Microsoft.Windows.Clusters"; } }
 
-        
-        
         /*
 public static string System.Collections { get { return "System.Collections"; } }
 public static string System.ConfigItem { get { return "System.ConfigItem"; } }

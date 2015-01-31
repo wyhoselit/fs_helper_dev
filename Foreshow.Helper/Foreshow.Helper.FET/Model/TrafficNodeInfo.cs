@@ -10,7 +10,7 @@ namespace Foreshow.Helper.FET.Model
         public string NetworkNodeId { get; set; }
 
         public string Group { get; set; }
-        
+
         public string GroupId { get; set; }
 
         public double ResourceAPIfSpeed { get; set; }

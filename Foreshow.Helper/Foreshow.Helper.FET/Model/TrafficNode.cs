@@ -1,5 +1,4 @@
 ﻿using System;
-using System.ComponentModel.DataAnnotations;
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -7,6 +6,7 @@ namespace Foreshow.Helper.FET.Model
     public class TrafficNode : TrafficNodeInfo
     {
         private DateTime _retrievalDateTime = DateTime.Now;
+
         public DateTime Time { get; set; }
 
         public double? InterfaceInboundPPS { get; set; }
@@ -21,7 +21,8 @@ namespace Foreshow.Helper.FET.Model
 
         public double? UniversalThroughputOutboundBPS { get; set; }
 
-        public DateTime RetrievalDateTime {
+        public DateTime RetrievalDateTime
+        {
             get
             {
                 return _retrievalDateTime;

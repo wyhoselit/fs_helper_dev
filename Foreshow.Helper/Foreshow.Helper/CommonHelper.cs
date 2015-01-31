@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Diagnostics;
 using System.IO;
+
 namespace Foreshow.Helper
 {
     public class CommonHelper : ICommonHelper
     {
-
         public long RunTime(Action methondToTime)
         {
             //http://stackoverflow.com/questions/18119018/how-to-use-stopwatch-multiple-times-in-c
