@@ -111,7 +111,13 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder,
                     historyFileName);
-
+                if (historyFiles.Count() == 0)
+                {
+                    Logger.Info("No history File in {0}.".FormatString(
+                        _configuration.HistoryFolder
+                        ));
+                    return new TrafficNodeHistory();
+                }
                 Logger.Debug("There are {0} history Files in {1}".FormatString(
                     historyFiles.Count(),
                     _configuration.HistoryFolder

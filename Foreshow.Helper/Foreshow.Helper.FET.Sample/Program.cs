@@ -1,25 +1,22 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 
 namespace Foreshow.Helper.FET.Sample
 {
-    class Program
+    internal class Program
     {
-        static void Main(string[] args)
+        private static void Main(string[] args)
         {
             //LogStatusDemo();
-           
+
             TrafficDemo();
         }
 
         private static void LogStatusDemo()
         {
-            LogStatusRepository logStatusRepo = new LogStatusRepository();
+            var logStatusRepo = new LogStatusRepository();
             logStatusRepo.Configuration.LogFolder = "LogStatus";
 
             //List<string> test = 
@@ -31,29 +28,28 @@ namespace Foreshow.Helper.FET.Sample
                 HostName = "sdf"
             };
             //_filter.HostNames.Add("sdfasd","");
-            var logTypeStatusNodes = logStatusRepo.GetTypeStatusGroup(_filter);
+            List<TypeStatusView> logTypeStatusNodes = logStatusRepo.GetTypeStatusGroup(_filter);
 
-            foreach (var node in logTypeStatusNodes)
+            foreach (TypeStatusView node in logTypeStatusNodes)
             {
-                
                 Console.WriteLine("Log Type : {0}  Status: {1} ({2})", node.LogType, node.Status, node.Count);
             }
 
 
             Console.ReadLine();
 
-            var logTypeNodes = logStatusRepo.GetTypeGroup();
+            List<TypeView> logTypeNodes = logStatusRepo.GetTypeGroup();
 
-            foreach (var node in logTypeNodes)
+            foreach (TypeView node in logTypeNodes)
             {
                 Console.WriteLine("Log Type : {0} ({1})", node.LogType, node.Count);
             }
 
             Console.ReadLine();
 
-            var logStatusNodes = logStatusRepo.GetAllList();
+            List<LogStatusNode> logStatusNodes = logStatusRepo.GetAllList();
 
-            foreach (var node in logStatusNodes)
+            foreach (LogStatusNode node in logStatusNodes)
             {
                 Console.WriteLine("Log Type : {0}  ID {1}", node.LogType, node.ID);
             }
@@ -66,14 +62,13 @@ namespace Foreshow.Helper.FET.Sample
             //If Log Folder is not in Traffic. config it.
             trafficRepo.Configuration.LogFolder = "Traffic";
 
-            
-            
+
             //trafficRepo = new TrafficRepository();
 
-            var trafficGroupList = trafficRepo.GetTrafficGroupIDList();
+            List<TrafficGroupIDListView> trafficGroupList = trafficRepo.GetTrafficGroupIDList();
 
 
-            foreach (var view in trafficGroupList.OrderByDescending(o => o.Count).Take(10))
+            foreach (TrafficGroupIDListView view in trafficGroupList.OrderByDescending(o => o.Count).Take(10))
             {
                 Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupID, view.Count);
             }
@@ -90,7 +85,5 @@ namespace Foreshow.Helper.FET.Sample
              * */
             Console.ReadLine();
         }
-
-
     }
 }

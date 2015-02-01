@@ -1,0 +1,6 @@
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Foreshow.Helper.FET.Sample.exe.config
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Foreshow.Helper.FET.Sample.exe
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Foreshow.Helper.FET.Sample.pdb
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\obj\Release\Foreshow.Helper.FET.Sample.csprojResolveAssemblyReference.cache
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\obj\Release\Foreshow.Helper.FET.Sample.exe
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\obj\Release\Foreshow.Helper.FET.Sample.pdb

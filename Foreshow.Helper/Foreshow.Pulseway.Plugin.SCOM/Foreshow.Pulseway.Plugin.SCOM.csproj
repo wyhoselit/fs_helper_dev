@@ -40,9 +40,8 @@
     <Reference Include="Microsoft.EnterpriseManagement.Runtime">
       <HintPath>..\Foreshow.Helper.SCOM\Reference\Microsoft.EnterpriseManagement.Runtime.dll</HintPath>
     </Reference>
-    <Reference Include="PCMonitorClient, Version=1.0.0.0, Culture=neutral, PublicKeyToken=b091260bcabfd8b0, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Pulseway\Tutorials\Windows\Reference\PCMonitorClient.dll</HintPath>
+    <Reference Include="PCMonitorClient">
+      <HintPath>References\PCMonitorClient.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />

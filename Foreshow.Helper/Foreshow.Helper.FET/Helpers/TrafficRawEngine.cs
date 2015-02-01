@@ -29,7 +29,9 @@ namespace Foreshow.Helper.FET.Helpers
 
                 if (currentLogs.Count == 0)
                 {
-                    Logger.Debug("No New log File to update.");
+                    Logger.Info("No New log File in Folder [{0}] to update.".FormatString(
+                        _configuration.LogFolder
+                        ));
                 }
                 else
                 {

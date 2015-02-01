@@ -1,0 +1,4 @@
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\bin\Release\Foreshow.Helper.FET.Test.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\bin\Release\Foreshow.Helper.FET.Test.pdb
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\obj\Release\Foreshow.Helper.FET.Test.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\obj\Release\Foreshow.Helper.FET.Test.pdb

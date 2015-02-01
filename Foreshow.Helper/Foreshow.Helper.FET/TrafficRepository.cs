@@ -28,7 +28,7 @@ namespace Foreshow.Helper.FET
                 _trafficNodes = allTrafficData.ToGroupByNodeId();
 
                 opStatus.Stopwatch.Stop();
-                Logger.Debug("UpdateTrafficLog span: {0}".FormatString(
+                Logger.Info("UpdateTrafficLog span: {0}".FormatString(
                     opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
                     ));
             };
@@ -101,7 +101,6 @@ namespace Foreshow.Helper.FET
             })
         {
             _trafficEngine = new TrafficEngine(_configuration);
-            InitialTrafficLog();
         }
 
         public TrafficRepository(LogFileConfiguration configuration)
@@ -113,6 +112,10 @@ namespace Foreshow.Helper.FET
             }
             _configuration = configuration;
             _trafficEngine = new TrafficEngine(configuration);
+            if (Directory.Exists(_configuration.LogFolder))
+            {
+                InitialTrafficLog();
+            }
         }
 
         public virtual LogFileConfiguration Configuration
@@ -171,7 +174,10 @@ namespace Foreshow.Helper.FET
                 if (_trafficNodes.Count == 0)
                 {
                     opStatus.Status = false;
-                    opStatus.Message = "No Traffic Data. Please check Log Folder.";
+                    opStatus.Message = "No Traffic History Data in Folder: [{0}].\n Please check Log Folder: [{0}].".FormatString(
+                        _configuration.HistoryFolder,
+                        _configuration.LogFolder
+                        );
                     Logger.Error(opStatus.Message);
                 }
             }
