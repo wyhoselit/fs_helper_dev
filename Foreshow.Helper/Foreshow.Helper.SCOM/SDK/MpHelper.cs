@@ -6,6 +6,7 @@ using System.Linq;
 using System.Reflection;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Model.SCOM;
+using log4net;
 using Microsoft.EnterpriseManagement;
 using Microsoft.EnterpriseManagement.Configuration;
 
@@ -13,6 +14,7 @@ namespace Foreshow.Helper.SCOM.SDK
 {
     public class MpHelper : IMPHelper
     {
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(MpHelper));
         private readonly ManagementGroup _managementGroup;
 
         public MpHelper(SCOMManagementServer managementServer)
@@ -59,21 +61,24 @@ namespace Foreshow.Helper.SCOM.SDK
                 }
 
                 var managementPack = new ManagementPack(mpFilePath);
-                optStatus.Traces.Add("Check Current installed MP.");
+                Logger.Debug("ImportMPFile: Check Current installed MP.");
                 IList<ManagementPack> currentMP = FindManagementPack(managementPack.Name);
                 if (currentMP.Count > 0)
                 {
                     string currentVersion = currentMP.First().Version.ToString();
-                    optStatus.Traces.Add("Found: {0}".FormatString(currentMP));
+                    Logger.Debug("ImportMPFile: Found: {0}".FormatString(currentMP));
+                    Logger.Debug("ImportMPFile: Imported current MP Version: {0}\n".FormatString(currentVersion));
                     optStatus.Message += "Imported current MP Version: {0}\n".FormatString(currentVersion);
                     if (currentVersion == managementPack.Version.ToString())
                     {
-                        optStatus.Traces.Add("Same version installed. no need to install.");
+                        Logger.Debug("ImportMPFile: Same version installed. no need to install.");
+                        Logger.Debug("ImportMPFile: {0} is Installed.\n".FormatString(managementPack.DisplayName));
                         optStatus.Message += "{0} is Installed.\n".FormatString(managementPack.DisplayName);
                     }
                     else
                     {
-                        optStatus.Traces.Add("Version difference. and import again.");
+                        Logger.Info("ImportMPFile: MP Version Difference: Installed version-{0} vs this version- {1} ".FormatString(
+                                currentVersion, managementPack.Version.ToString()));
                         optStatus.Message +=
                             "MP Version Difference: Installed version-{0} vs this version- {1} ".FormatString(
                                 currentVersion, managementPack.Version.ToString());
@@ -83,7 +88,9 @@ namespace Foreshow.Helper.SCOM.SDK
                 }
                 else
                 {
-                    optStatus.Traces.Add("New version. import it.");
+                    Logger.Info("ImportMPFile: New version. import it.");
+                    Logger.Info("ImportMPFile: {0} not found on Server, install {1}.\n".FormatString(managementPack.DisplayName,
+                            managementPack.Version.ToString()));
                     optStatus.Message +=
                         "{0} not found on Server, install {1}.\n".FormatString(managementPack.DisplayName,
                             managementPack.Version.ToString());
@@ -94,6 +101,9 @@ namespace Foreshow.Helper.SCOM.SDK
             }
             catch (Exception ex)
             {
+                Logger.Error("ImportMPFile: Import MP File path Fail. Path: {0}".FormatString(
+                    mpFilePath
+                    ), ex);
                 return OperationStatus.CreateFromException("Import MP File path Fail.", ex);
             }
         }
@@ -110,7 +120,7 @@ namespace Foreshow.Helper.SCOM.SDK
                 //http://stackoverflow.com/questions/96317/how-do-you-get-the-root-namespace-of-an-assembly
 
                 string resourceNamespace = assembly.GetName().Name + ".Resources.";
-                optStatus.Traces.Add("Assembly namespace: {0}".FormatString(assembly.GetName().Name));
+                Logger.Debug("ImportAssemblyMP: Assembly namespace: {0}".FormatString(assembly.GetName().Name));
                 string[] resourceNames = assembly.GetManifestResourceNames();
 
                 string mpTmpDirectory = Environment.GetEnvironmentVariable("TEMP") ?? @"C:\TEMP";
@@ -122,7 +132,7 @@ namespace Foreshow.Helper.SCOM.SDK
                 {
                     if (resourceName.Match(".mp"))
                     {
-                        optStatus.Traces.Add("MP Found: {0}".FormatString(resourceName));
+                        Logger.Debug("ImportAssemblyMP: MP Found: {0}".FormatString(resourceName));
                         string mpFileName = "".Random(10) + ".mp"; //resourceName.Replace(resourceNamespace, "");
                         string mpPath = mpTmpDirectory.PathCombine(mpFileName);
                         using (Stream inputStream = assembly.GetManifestResourceStream(resourceName))
@@ -131,7 +141,7 @@ namespace Foreshow.Helper.SCOM.SDK
                             {
                                 new CommonHelper().CopyStream(inputStream, outputFile);
                             }
-                            optStatus.Traces.Add("Try to Import MP.");
+                            Logger.Debug("ImportAssemblyMP: Try to Import MP.");
                             optStatus.DebugPrint();
                             optStatus = ImportMPFile(mpPath);
                         }
@@ -141,7 +151,7 @@ namespace Foreshow.Helper.SCOM.SDK
                     }
                     else
                     {
-                        Debug.WriteLine("ResourceName: {0}".FormatString(resourceName));
+                        Logger.Debug("ImportAssemblyMP: ResourceName: {0}".FormatString(resourceName));
                     }
                 }
                 optStatus.Message += "\r\n Check Windows Operation Manager Event with 31568(OK), 31567(Error)";
@@ -150,6 +160,7 @@ namespace Foreshow.Helper.SCOM.SDK
             }
             catch (Exception ex)
             {
+                Logger.Error("ImportAssemblyMP: Import Management Failed.", ex);
                 return OperationStatus.CreateFromException("Import Management Failed.", ex);
             }
         }
@@ -173,6 +184,9 @@ namespace Foreshow.Helper.SCOM.SDK
             }
             catch (Exception ex)
             {
+                Logger.Error("UninstallMP: Remove Management Pack Error {0}".FormatString(
+                    mpName
+                    ), ex);
                 return OperationStatus.CreateFromException("Remove Management Pack Error", ex);
             }
         }

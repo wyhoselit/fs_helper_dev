@@ -13,47 +13,67 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static TrafficNodes Filter(this TrafficNodes nodeList, TrafficFilter filter)
         {
-            return nodeList
-                .Where(n =>
-                    (filter.NetworkNodeId.IsEmpty() ||
-                     (n.NetworkNodeId ?? string.Empty).ToLower()
-                         .Contains((filter.NetworkNodeId ?? string.Empty).ToLower())) &&
-                    (filter.Group.IsEmpty() ||
-                     (n.Group ?? string.Empty).ToLower().Contains((filter.Group ?? string.Empty).ToLower())) &&
-                    (filter.GroupId.IsEmpty() ||
-                     (n.GroupId ?? string.Empty).ToLower().Contains((filter.GroupId ?? string.Empty).ToLower())) &&
-                    (filter.ResourceAPIfSpeed.IsNull() || (n.ResourceAPIfSpeed >= filter.ResourceAPIfSpeed)) &&
-                    (filter.ResourceAPIfStatus.IsEmpty() ||
-                     (n.ResourceAPIfStatus ?? string.Empty).ToLower()
-                         .Contains((filter.ResourceAPIfStatus ?? string.Empty).ToLower())) &&
-                    (filter.ResourceAPIfType.IsEmpty() ||
-                     (n.ResourceAPIfType ?? string.Empty).ToLower()
-                         .Contains((filter.ResourceAPIfType ?? string.Empty).ToLower())) &&
-                    (filter.ResourceSysName.IsEmpty() ||
-                     (n.ResourceSysName ?? string.Empty).ToLower()
-                         .Contains((filter.ResourceSysName ?? string.Empty).ToLower())) &&
-                    (filter.ResourceAPIfName.IsEmpty() ||
-                     (n.ResourceAPIfName ?? string.Empty).ToLower()
-                         .Contains((filter.ResourceAPIfName ?? string.Empty).ToLower())) &&
-                    (filter.ResourceName.IsEmpty() ||
-                     (n.ResourceName ?? string.Empty).ToLower()
-                         .Contains((filter.ResourceName ?? string.Empty).ToLower())) &&
-                    (filter.ResourceLabel.IsEmpty() ||
-                     (n.ResourceLabel ?? string.Empty).ToLower()
-                         .Contains((filter.ResourceLabel ?? string.Empty).ToLower())) &&
-                    (filter.StartTime.IsNull() || (n.Time >= filter.StartTime)) &&
-                    (filter.EndTime.IsNull() || (n.Time <= filter.EndTime)) &&
-                    (filter.InterfaceInboundPPS.IsNull() || (n.InterfaceInboundPPS >= filter.InterfaceInboundPPS)) &&
-                    (filter.InterfaceOutboundPPS.IsNull() || (n.InterfaceOutboundPPS >= filter.InterfaceOutboundPPS)) &&
-                    (filter.UniversalInboundErrorPDU.IsNull() ||
-                     (n.UniversalInboundErrorPDU >= filter.UniversalInboundErrorPDU)) &&
-                    (filter.UniversalOutboundErrorPDU.IsNull() ||
-                     (n.UniversalOutboundErrorPDU >= filter.UniversalOutboundErrorPDU)) &&
-                    (filter.UniversalThroughputInboundBPS.IsNull() ||
-                     (n.UniversalThroughputInboundBPS >= filter.UniversalThroughputInboundBPS)) &&
-                    (filter.UniversalThroughputOutboundBPS.IsNull() ||
-                     (n.UniversalThroughputOutboundBPS >= filter.UniversalThroughputOutboundBPS))
-                ).ToList().ToTrafficNodes();
+            try
+            {
+                if (!filter.GroupId.IsEmpty())
+                {
+                    filter.GroupIds.AddRange(
+                        filter.GroupId.Split(filter.SplitBy)
+                        );
+                }
+                if (!filter.NetworkNodeId.IsEmpty())
+                {
+                    filter.NetworkNodeIds.AddRange(
+                        filter.NetworkNodeId.Split(filter.SplitBy)
+                        );
+                }
+
+                return nodeList
+                    .Where(n =>
+                        (filter.NetworkNodeIds.Count == 0 ||
+                         filter.NetworkNodeIds.Any(f => n.NetworkNodeId.Contains(f))) &&
+                        (filter.GroupIds.Count == 0 ||
+                         filter.GroupIds.Any(f => n.GroupId.Contains(f))) &&
+                        (filter.Group.IsEmpty() ||
+                         (n.Group ?? string.Empty).ToLower().Contains((filter.Group ?? string.Empty).ToLower())) &&
+                        (filter.ResourceAPIfSpeed.IsNull() || (n.ResourceAPIfSpeed >= filter.ResourceAPIfSpeed)) &&
+                        (filter.ResourceAPIfStatus.IsEmpty() ||
+                         (n.ResourceAPIfStatus ?? string.Empty).ToLower()
+                             .Contains((filter.ResourceAPIfStatus ?? string.Empty).ToLower())) &&
+                        (filter.ResourceAPIfType.IsEmpty() ||
+                         (n.ResourceAPIfType ?? string.Empty).ToLower()
+                             .Contains((filter.ResourceAPIfType ?? string.Empty).ToLower())) &&
+                        (filter.ResourceSysName.IsEmpty() ||
+                         (n.ResourceSysName ?? string.Empty).ToLower()
+                             .Contains((filter.ResourceSysName ?? string.Empty).ToLower())) &&
+                        (filter.ResourceAPIfName.IsEmpty() ||
+                         (n.ResourceAPIfName ?? string.Empty).ToLower()
+                             .Contains((filter.ResourceAPIfName ?? string.Empty).ToLower())) &&
+                        (filter.ResourceName.IsEmpty() ||
+                         (n.ResourceName ?? string.Empty).ToLower()
+                             .Contains((filter.ResourceName ?? string.Empty).ToLower())) &&
+                        (filter.ResourceLabel.IsEmpty() ||
+                         (n.ResourceLabel ?? string.Empty).ToLower()
+                             .Contains((filter.ResourceLabel ?? string.Empty).ToLower())) &&
+                        (filter.StartTime.IsNull() || (n.Time >= filter.StartTime)) &&
+                        (filter.EndTime.IsNull() || (n.Time <= filter.EndTime)) &&
+                        (filter.InterfaceInboundPPS.IsNull() || (n.InterfaceInboundPPS >= filter.InterfaceInboundPPS)) &&
+                        (filter.InterfaceOutboundPPS.IsNull() || (n.InterfaceOutboundPPS >= filter.InterfaceOutboundPPS)) &&
+                        (filter.UniversalInboundErrorPDU.IsNull() ||
+                         (n.UniversalInboundErrorPDU >= filter.UniversalInboundErrorPDU)) &&
+                        (filter.UniversalOutboundErrorPDU.IsNull() ||
+                         (n.UniversalOutboundErrorPDU >= filter.UniversalOutboundErrorPDU)) &&
+                        (filter.UniversalThroughputInboundBPS.IsNull() ||
+                         (n.UniversalThroughputInboundBPS >= filter.UniversalThroughputInboundBPS)) &&
+                        (filter.UniversalThroughputOutboundBPS.IsNull() ||
+                         (n.UniversalThroughputOutboundBPS >= filter.UniversalThroughputOutboundBPS))
+                    ).ToList().ToTrafficNodes();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("TrafficNodes Filter Error", exp);
+                return new TrafficNodes();
+            }
         }
 
         public static TrafficNodeHistory ToTrafficNoteHistory(this TrafficNodes trafficNodes)

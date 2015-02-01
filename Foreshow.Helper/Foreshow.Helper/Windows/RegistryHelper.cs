@@ -1,11 +1,13 @@
 ﻿using System;
 using Foreshow.Helper.Model;
+using log4net;
 using Microsoft.Win32;
 
 namespace Foreshow.Helper.Windows
 {
     public class RegistryHelper : IRegistryHelper
     {
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(RegistryHelper));
         /**
          * RegistryRead function
 
@@ -24,10 +26,11 @@ namespace Foreshow.Helper.Windows
             {
                 RegistryKey rkSubKey = rk.OpenSubKey(subKey);
                 // If the RegistrySubKey doesn't exist -> (null)
-                optStatus.Traces.Add("OpensubKey: {0}".FormatString(subKey));
+                
+                Logger.Debug("OpensubKey: {0}".FormatString(subKey));
                 if (rkSubKey.IsNull())
                 {
-                    optStatus.Traces.Add("OpensubKey: {0} is null".FormatString(subKey));
+                    Logger.Debug("OpensubKey: {0} is null".FormatString(subKey));
                     optStatus.Status = false;
                     return optStatus;
                 }
@@ -47,6 +50,9 @@ namespace Foreshow.Helper.Windows
             }
             catch (Exception e)
             {
+                Logger.Error(
+                    "Reading registry Fail: {0}".FormatString(keyName.ToUpper())
+                    , e);
                 return OperationStatus.CreateFromException(
                     "Reading registry Fail: {0}".FormatString(keyName.ToUpper())
                     , e);

@@ -9,7 +9,7 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public static class TrafficCacheEngine
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficCacheEngine));
         private static LogFileConfiguration _configuration;
 
         public static TrafficNodeHistory GetCacheFile(this TrafficEngine traffic, string fileName)
@@ -20,16 +20,20 @@ namespace Foreshow.Helper.FET.Helpers
                 if (File.Exists(fileName))
                 {
                     trafficNodeHistory = ObjectExtensions.ReadFromBinaryFile<TrafficNodeHistory>(fileName);
-                    Logger.Info("{0} cache Info:\n {1} ".FormatString(
+                    Logger.Info("GetCacheFile: {0} cache Info:\n {1} ".FormatString(
                         fileName,
                         trafficNodeHistory.Summary
                         ));
                 }
-                Logger.Warn("cache File: {0} no found".FormatString(fileName));
+                else
+                {
+                    Logger.Warn("GetCacheFile: cache File: {0} not found".FormatString(fileName));   
+                }
+                
             }
             catch (Exception exp)
             {
-                Logger.Error("GetCacheFile {0} Error.".FormatString(fileName), exp);
+                Logger.Error("GetCacheFile: {0} Error.".FormatString(fileName), exp);
             }
             return trafficNodeHistory;
         }
@@ -66,13 +70,13 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 if (File.Exists(fileName))
                 {
-                    Logger.Info("{0} history cache files already exist and delete it.".FormatString(
+                    Logger.Info("SaveCacheFile: {0} history cache files already exist and delete it.".FormatString(
                         fileName));
                     File.Delete(fileName);
                 }
                 ObjectExtensions.WriteToBinaryFile(fileName, trafficNotesHistory);
 
-                Logger.Info("{0} history Saved. Info:\n {1} ".FormatString(
+                Logger.Info("SaveCacheFile: {0} history Saved. Info:\n {1} ".FormatString(
                     fileName,
                     trafficNotesHistory.Summary
                     ));
@@ -83,7 +87,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
-                Logger.Error("Save History file error {0} Error.".FormatString(fileName), exp);
+                Logger.Error("SaveCacheFile: Save History file error {0} Error.".FormatString(fileName), exp);
                 return OperationStatus.CreateFromException("Save History file error {0} Error.".FormatString(fileName),
                     exp);
             }
@@ -106,7 +110,7 @@ namespace Foreshow.Helper.FET.Helpers
                 if (nodeHistory.TrafficNodes.Count > 0)
                 {
                     string tempCache = Path.GetTempFileName();
-                    Logger.Debug("Cache Temp file: {0}".FormatString(tempCache));
+                    Logger.Debug("SaveCacheTrafficNotes: Cache Temp file: {0}".FormatString(tempCache));
                     OperationStatus saveStatus = SaveCacheFile(nodeHistory, tempCache);
 
                     if (saveStatus.Status)
@@ -114,13 +118,13 @@ namespace Foreshow.Helper.FET.Helpers
                         OperationStatus moveFile = fileHelper.MoveFile(tempCache, _configuration.CacheName);
                         if (moveFile.Status)
                         {
-                            Logger.Info("CacheFile update with this Traffice Data\n{0}".FormatString(
+                            Logger.Info("SaveCacheTrafficNotes: CacheFile update with this Traffice Data\n{0}".FormatString(
                                 nodeHistory.Summary
                                 ));
                         }
                         else
                         {
-                            Logger.Error("Cannot update Cache File. Error Message: {0}\n {1}".FormatString(
+                            Logger.Error("SaveCacheTrafficNotes: Cannot update Cache File. Error Message: {0}\n {1}".FormatString(
                                 moveFile.Message,
                                 moveFile.ExceptionMessage
                                 ));
@@ -131,7 +135,7 @@ namespace Foreshow.Helper.FET.Helpers
                 }
                 else
                 {
-                    Logger.Error("Current Traffic Node have no Data. {0}".FormatString(
+                    Logger.Error("SaveCacheTrafficNotes: Current Traffic Node have no Data. {0}".FormatString(
                         nodeHistory.Summary
                         ));
                 }
@@ -140,8 +144,8 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
-                Logger.Error("Error SaveTrafficNotes ", exp);
-                return OperationStatus.CreateFromException("Error SaveTrafficNotes ", exp);
+                //Logger.Error("SaveCacheTrafficNotes: Error SaveTrafficNotes ", exp);
+                return OperationStatus.CreateFromException("SaveCacheTrafficNotes: Error SaveTrafficNotes ", exp);
             }
         }
     }

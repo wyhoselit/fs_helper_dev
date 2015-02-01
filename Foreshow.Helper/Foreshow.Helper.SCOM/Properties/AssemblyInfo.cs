@@ -4,6 +4,7 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
+using log4net.Config;
 
 [assembly: AssemblyTitle("Foreshow.Helper.SCOM")]
 [assembly: AssemblyDescription("")]
@@ -37,3 +38,7 @@ using System.Runtime.InteropServices;
 
 [assembly: AssemblyVersion("7.1.20149.151")]
 [assembly: AssemblyFileVersion("7.1.20149.151")]
+
+
+[assembly: Repository("Foreshow.Helper.SCOM")]
+[assembly: XmlConfigurator(ConfigFile = @"FSLibs\Logger.config", Watch = true)]

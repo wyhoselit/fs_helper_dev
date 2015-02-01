@@ -11,7 +11,8 @@ namespace Foreshow.Helper.FET
 
         List<TrafficGroupView> GetTrafficGroup();
 
-        List<TrafficGroupIDListView> GetTrafficGroupIDList();
+        List<TrafficGroupIDListView> GetTrafficGroupIdList();
+        List<TrafficGroupIDListView> GetTrafficGroupIdList(TrafficFilter trafficFilter);
 
         List<TrafficGroupIDListView> GetTrafficGroupSummary();
     }

@@ -57,18 +57,7 @@
       <Name>Foreshow.Helper.FET</Name>
       <Private>False</Private>
     </ProjectReference>
-    <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
-      <Project>{2B380B53-4B87-47F6-B071-9EC18875102F}</Project>
-      <Name>Foreshow.Helper.Model</Name>
-      <Private>False</Private>
-    </ProjectReference>
-    <ProjectReference Include="..\Foreshow.Helper.Repository\Foreshow.Helper.Repository.csproj">
-      <Project>{4B4F9F05-A4B9-4807-B34F-AD233C7EFE83}</Project>
-      <Name>Foreshow.Helper.Repository</Name>
-      <Private>False</Private>
-    </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

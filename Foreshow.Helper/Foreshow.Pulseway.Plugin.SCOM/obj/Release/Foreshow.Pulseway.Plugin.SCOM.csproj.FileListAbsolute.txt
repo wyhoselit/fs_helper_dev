@@ -23,3 +23,5 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\ob
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Release\Foreshow.Pulseway.Plugin.SCOM.csproj.GenerateResource.Cache
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Release\Foreshow.Pulseway.Plugin.SCOM.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Release\Foreshow.Pulseway.Plugin.SCOM.pdb
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\log4net.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\log4net.xml

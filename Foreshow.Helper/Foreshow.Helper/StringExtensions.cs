@@ -15,6 +15,12 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        public static string[] Split(this string str, string splitter)
+        {
+        //http://stackoverflow.com/questions/2245442/c-sharp-split-a-string-by-another-string
+            return str.Split(new[] { splitter }, StringSplitOptions.None);
+        }
+
         public static string GetFolder(this string value)
         {
             //http://msdn.microsoft.com/en-us/library/system.io.path.getdirectoryname(v=vs.110).aspx

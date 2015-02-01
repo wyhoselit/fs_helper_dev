@@ -10,6 +10,11 @@ namespace Foreshow.Helper.FET.Sample
         private static void Main(string[] args)
         {
             //LogStatusDemo();
+            //var filter = new TrafficFilter
+            //{
+            //    GroupIds = new List<string> { "FKHPE" }
+            //};
+
 
             TrafficDemo();
         }
@@ -57,21 +62,43 @@ namespace Foreshow.Helper.FET.Sample
 
         private static void TrafficDemo()
         {
-            ITrafficRepository trafficRepo = new TrafficRepository();
+            LogFileConfiguration config = new LogFileConfiguration
+            {
+                LogFolder = "Traffic"
+            };
+            ITrafficRepository trafficRepo = new TrafficRepository(config);
 
             //If Log Folder is not in Traffic. config it.
-            trafficRepo.Configuration.LogFolder = "Traffic";
+            //trafficRepo.Configuration.LogFolder = "Traffic";
 
 
-            //trafficRepo = new TrafficRepository();
+            Console.WriteLine("Sample for using Filter.");
+            var filter = new TrafficFilter
+            {
+                GroupId =  "FKHPE",
+                GroupIds = new List<string> { "NH220-" }
+            };
 
-            List<TrafficGroupIDListView> trafficGroupList = trafficRepo.GetTrafficGroupIDList();
+            List<TrafficGroupIDListView> trafficFilterList = trafficRepo.GetTrafficGroupIdList(filter);
+
+            foreach (TrafficGroupIDListView view in trafficFilterList.OrderByDescending(o => o.Count).Take(10))
+            {
+                Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupID, view.Count);
+            }
+
+
+            Console.ReadLine();
+
+            Console.WriteLine("All GroupID List");
+            List<TrafficGroupIDListView> trafficGroupList = trafficRepo.GetTrafficGroupIdList();
 
 
             foreach (TrafficGroupIDListView view in trafficGroupList.OrderByDescending(o => o.Count).Take(10))
             {
                 Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupID, view.Count);
             }
+
+
 
             /*
 

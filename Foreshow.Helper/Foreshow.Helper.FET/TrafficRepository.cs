@@ -25,7 +25,11 @@ namespace Foreshow.Helper.FET
                 opStatus.Stopwatch.Start();
 
                 List<TrafficNodes> allTrafficData = _trafficEngine.UpdateTrafficFromRaw();
-                _trafficNodes = allTrafficData.ToGroupByNodeId();
+                if (allTrafficData.Count > 0)
+                {
+                    TrafficNodes allGroupedNode = allTrafficData.ToGroupByNodeId();
+                    if (allGroupedNode.Count > 0) _trafficNodes = allGroupedNode;
+                }
 
                 opStatus.Stopwatch.Stop();
                 Logger.Info("UpdateTrafficLog span: {0}".FormatString(
@@ -52,14 +56,20 @@ namespace Foreshow.Helper.FET
 
         #region Call Method
 
-        public List<TrafficGroupIDListView> GetTrafficGroupIDList()
+        public List<TrafficGroupIDListView> GetTrafficGroupIdList()
         {
-            Logger.Debug("Call GetTrafficGroupIDList");
+            return GetTrafficGroupIdList(new TrafficFilter());
+        }
+
+        public List<TrafficGroupIDListView> GetTrafficGroupIdList(TrafficFilter filter)
+        {
+            Logger.Debug("Call GetTrafficGroupIDList ");
 
             OperationStatus opStatus = InitialTrafficLog();
             if (_trafficNodes.Count > 0)
             {
-                return _trafficNodes.GroupBy(g => g.GroupId)
+                return _trafficNodes.Filter(filter)
+                    .GroupBy(g => g.GroupId)
                     .Select(g => new TrafficGroupIDListView
                     {
                         GroupID = g.Key,
@@ -130,6 +140,7 @@ namespace Foreshow.Helper.FET
         private OperationStatus InitialTrafficLog()
         {
             var opStatus = new OperationStatus {Status = true};
+            if (_trafficNodes.Count == 0)
             {
                 Logger.Debug("trafficNodes not in memory.");
                 if (File.Exists(_configuration.CacheName))
@@ -142,8 +153,8 @@ namespace Foreshow.Helper.FET
                         //in bad format .
 
                         TrafficNodeHistory trafficCache = _trafficEngine.GetCacheFile(_configuration.CacheName);
-
-                        _trafficNodes = trafficCache.TrafficNodes;
+                        if (trafficCache.TrafficNodes.Count > 0 )
+                            _trafficNodes = trafficCache.TrafficNodes;
 
                         Logger.Info("cache Info \n{0}".FormatString(
                             trafficCache.Summary
@@ -174,9 +185,10 @@ namespace Foreshow.Helper.FET
                 if (_trafficNodes.Count == 0)
                 {
                     opStatus.Status = false;
-                    opStatus.Message = "No Traffic History Data in Folder: [{0}].\n Please check Log Folder: [{0}].".FormatString(
-                        _configuration.HistoryFolder,
-                        _configuration.LogFolder
+                    opStatus.Message = "No Traffic History Data in Folder: [{0}].\n Please check Log Folder: [{0}]."
+                        .FormatString(
+                            _configuration.HistoryFolder,
+                            _configuration.LogFolder
                         );
                     Logger.Error(opStatus.Message);
                 }

@@ -1,14 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using log4net;
 
 namespace Foreshow.Helper.Model
 {
     [DebuggerDisplay("Status: {Status}")]
     public class OperationStatus
     {
-        private IList<string> _trace = new List<string>();
-        private IList<string> _messages = new List<string>();
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(OperationStatus));
+
+        private readonly IList<string> _messages = new List<string>();
         private string _message = string.Empty;
         private Stopwatch _stopWatch = new Stopwatch();
 
@@ -20,14 +22,11 @@ namespace Foreshow.Helper.Model
         {
             get
             {
-                if (this.Stopwatch.ElapsedMilliseconds > 0)
-                    return String.Format("{0} @ Runtime: {1}s", _message, Stopwatch.ElapsedMilliseconds / 1000);
-                else return _message;
+                if (Stopwatch.ElapsedMilliseconds > 0)
+                    return String.Format("{0} @ Runtime: {1}s", _message, Stopwatch.ElapsedMilliseconds/1000);
+                return _message;
             }
-            set
-            {
-                _message += ((_message.Length > 0) ? ";" : "") + value;
-            }
+            set { _message += ((_message.Length > 0) ? ";" : "") + value; }
         }
 
         public Stopwatch Stopwatch
@@ -46,42 +45,10 @@ namespace Foreshow.Helper.Model
                 if (value != null)
                 {
                     _messages.Add(String.Format("{0}: {1}"
-                                    , DateTime.Now.ToString("MM/dd HH:mm:ss")
-                                    , value.ToString()
-                                    ));
+                        , DateTime.Now.ToString("MM/dd HH:mm:ss")
+                        , value
+                        ));
                 }
-            }
-        }
-
-        public IList<string> Traces
-        {
-            get { return _trace; }
-            set
-            {
-                if (value != null)
-                {
-                    _trace.Add(String.Format("{0}: {1}"
-                                    , DateTime.Now.ToString("MM/dd HH:mm:ss")
-                                    , value.ToString()
-                                    ));
-                }
-            }
-        }
-
-        public void DebugPrint()
-        {
-            Debug.Print(this.Message);
-            Debug.Print(this.ExceptionStackTrace);
-            Debug.Print(this.ExceptionMessage);
-            Debug.Print(this.ExceptionInnerMessage);
-            Debug.Print(this.ExceptionInnerStackTrace);
-            foreach (var message in this.Messages)
-            {
-                Debug.Print(message);
-            }
-            foreach (var trace in this.Traces)
-            {
-                Debug.Print(trace);
             }
         }
 
@@ -97,6 +64,20 @@ namespace Foreshow.Helper.Model
 
         public string ExceptionInnerStackTrace { get; set; }
 
+        public void DebugPrint()
+        {
+            Debug.Print(Message);
+            Debug.Print(ExceptionStackTrace);
+            Debug.Print(ExceptionMessage);
+            Debug.Print(ExceptionInnerMessage);
+            Debug.Print(ExceptionInnerStackTrace);
+            foreach (string message in Messages)
+            {
+                Logger.Debug("OperationStatus: " + message);
+                Debug.Print(message);
+            }
+        }
+
         public static OperationStatus CreateFromException(string message, Exception ex)
         {
             var opStatus = new OperationStatus
@@ -105,13 +86,28 @@ namespace Foreshow.Helper.Model
                 Message = message,
                 OperationID = null
             };
+            Logger.Error("OperationStatus: " + message);
 
             if (ex != null)
             {
+                Logger.Error("OperationStatus: Exception\n " + ex.Message);
                 opStatus.ExceptionMessage = ex.Message;
+
+                Logger.Error("OperationStatus: StackTrace\n " + ex.StackTrace);
+
                 opStatus.ExceptionStackTrace = ex.StackTrace;
                 opStatus.ExceptionInnerMessage = (ex.InnerException == null) ? null : ex.InnerException.Message;
+                if (opStatus.ExceptionInnerMessage != null)
+                {
+                    Logger.Error("OperationStatus: ExceptionInnerMessage\n " + opStatus.ExceptionInnerMessage);
+                }
+
+
                 opStatus.ExceptionInnerStackTrace = (ex.InnerException == null) ? null : ex.InnerException.StackTrace;
+                if (opStatus.ExceptionInnerStackTrace != null)
+                {
+                    Logger.Error("OperationStatus: ExceptionInnerStackTrace\n " + opStatus.ExceptionInnerStackTrace);
+                }
             }
             return opStatus;
         }

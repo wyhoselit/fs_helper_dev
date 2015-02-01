@@ -33,12 +33,12 @@ using log4net.Config;
 //      Revision
 //
 
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.2015.2.15")]
+[assembly: AssemblyFileVersion("1.2015.2.15")]
 
 // Log4Net configuration file location
 //http://stackoverflow.com/questions/1028375/how-do-you-configure-and-enable-log4net-for-a-stand-alone-class-library-assembly
 //http://www.codeproject.com/Articles/140911/log4net-Tutorial
 
 [assembly: Repository("Foreshow.Helper.FET")]
-[assembly: XmlConfigurator(ConfigFile = "Logger.config", Watch = true)]
+[assembly: XmlConfigurator(ConfigFile = @"FSLibs\Logger.config", Watch = true)]

@@ -17,12 +17,12 @@ namespace Foreshow.Helper.FET.Helpers
 
         public void SaveTrafficHistory(TrafficNodes nodeData, string file, bool async = true)
         {
-            Logger.Debug("Call SaveTrafficHistory with {0}".FormatString(async ? "Async" : "Normal"));
+            Logger.Debug("SaveTrafficHistory: with {0}".FormatString(async ? "Async" : "Normal"));
             Func saveTraffic = () =>
             {
                 if (nodeData.Count == 0)
                 {
-                    Logger.Warn("no Data in this nodeData.{1}{0}\n{1}".FormatString(
+                    Logger.Warn("SaveTrafficHistory: no Data in this nodeData.{1}{0}\n{1}".FormatString(
                         nodeData.ToJson(),
                         "=".Repeat(30) + "\n"
                         ));
@@ -39,7 +39,7 @@ namespace Foreshow.Helper.FET.Helpers
                         Path.Combine(_configuration.BackupFolder,
                             file.GetFileName().Replace(".success", ".saved"))
                         );
-                    Logger.Info("Move {0} to {1} ".FormatString(
+                    Logger.Info("SaveTrafficHistory: Move {0} to {1} ".FormatString(
                         file,
                         Path.Combine(_configuration.BackupFolder,
                             file.GetFileName().Replace(".success", ".saved"))
@@ -52,7 +52,7 @@ namespace Foreshow.Helper.FET.Helpers
                 AsyncCallback callbackFunction = ar =>
                 {
                     //Excuted when update  complete.
-                    Logger.Debug("SaveTrafficHistory Async Complete.");
+                    Logger.Debug("SaveTrafficHistory: SaveTrafficHistory Async Complete.");
                 };
                 saveTraffic.BeginInvoke(callbackFunction, null);
             }
@@ -74,7 +74,7 @@ namespace Foreshow.Helper.FET.Helpers
                     fileHelper.GetFilesInfo(_configuration.HistoryFolder, historyFileName).ToList();
 
                 long totalSize = historyFiles.Select(s => s.Length).Sum();
-                Logger.Info("There are {0} Files with Total {1} sizes in {2}".FormatString(
+                Logger.Info("CleanTrafficHistory: There are {0} Files with Total {1} sizes in {2}".FormatString(
                     historyFiles.Count(),
                     totalSize.ToDisplayBandwidth("Bytes"),
                     _configuration.HistoryFolder
@@ -84,20 +84,20 @@ namespace Foreshow.Helper.FET.Helpers
                     .Where(c => DateTime.Now.Subtract(c.CreationTime) > _configuration.HistorySavePeriod)
                     .Select(s => s.FullName)
                     .ToList();
-                Logger.Debug("There are {0} history files to delete.".FormatString(
+                Logger.Debug("CleanTrafficHistory: There are {0} history files to delete.".FormatString(
                     cleanLists.Count
                     ));
                 foreach (string cleanList in cleanLists)
                 {
                     File.Delete(cleanList);
-                    Logger.Info("Older History Files: {0} deleted.".FormatString(
+                    Logger.Info("CleanTrafficHistory: Older History Files: {0} deleted.".FormatString(
                         cleanList
                         ));
                 }
             }
             catch (Exception exp)
             {
-                Logger.Error("Clean TrafficHistory Error", exp);
+                Logger.Error("CleanTrafficHistory: Clean TrafficHistory Error", exp);
             }
         }
 
@@ -105,7 +105,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             var historyFileName = new List<string> {".bin"};
             IFileHelper fileHelper = new FileHelper();
-            Logger.Warn("Calling getLastHistoryData.");
+            Logger.Warn("GetLastHistoryData: Calling getLastHistoryData.");
 
             try
             {
@@ -113,12 +113,12 @@ namespace Foreshow.Helper.FET.Helpers
                     historyFileName);
                 if (historyFiles.Count() == 0)
                 {
-                    Logger.Info("No history File in {0}.".FormatString(
+                    Logger.Info("GetLastHistoryData: No history File in {0}.".FormatString(
                         _configuration.HistoryFolder
                         ));
                     return new TrafficNodeHistory();
                 }
-                Logger.Debug("There are {0} history Files in {1}".FormatString(
+                Logger.Debug("GetLastHistoryData: There are {0} history Files in {1}".FormatString(
                     historyFiles.Count(),
                     _configuration.HistoryFolder
                     ));
@@ -140,7 +140,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
-                Logger.Error("getLastHistoryData Error", exp);
+                Logger.Error("GetLastHistoryData: getLastHistoryData Error", exp);
                 return new TrafficNodeHistory();
             }
             return new TrafficNodeHistory();
@@ -163,7 +163,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             if (configuration.IsNull())
             {
-                Logger.Error("configuration is null?");
+                Logger.Error("TrafficHistoryEngine: configuration is null?");
                 throw new ArgumentNullException("configuration");
             }
             _configuration = configuration;
@@ -176,7 +176,7 @@ namespace Foreshow.Helper.FET.Helpers
 
         #endregion InitialTrafficHistoryEngine
 
-        private readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
+        private readonly ILog Logger = LogManager.GetLogger(typeof (TrafficHistoryEngine));
         private readonly LogFileConfiguration _configuration;
     }
 }

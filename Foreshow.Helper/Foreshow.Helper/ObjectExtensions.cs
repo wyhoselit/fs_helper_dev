@@ -42,7 +42,7 @@ namespace Foreshow.Helper
         {
             //try
             //{
-            using (Stream stream = File.Open(filePath, FileMode.Open))
+            using (Stream stream = File.Open(filePath, FileMode.Open,FileAccess.Read))
             {
                 var binaryFormatter = new BinaryFormatter();
                 stream.Position = 0;

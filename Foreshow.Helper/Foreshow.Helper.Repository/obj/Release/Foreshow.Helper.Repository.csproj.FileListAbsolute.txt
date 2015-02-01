@@ -27,3 +27,5 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\bin\R
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\obj\Release\Foreshow.Helper.Repository.csprojResolveAssemblyReference.cache
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\obj\Release\Foreshow.Helper.Repository.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\obj\Release\Foreshow.Helper.Repository.pdb
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\bin\Release\FSLibs\log4net.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\bin\Release\FSLibs\log4net.xml
