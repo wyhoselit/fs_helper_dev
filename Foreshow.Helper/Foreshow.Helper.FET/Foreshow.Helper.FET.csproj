@@ -92,15 +92,15 @@
   <ItemGroup>
     <Reference Include="CsvHelper">
       <HintPath>..\packages\CsvHelper.2.10.0\lib\net40-client\CsvHelper.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
     </Reference>
     <Reference Include="Itenso.TimePeriod">
       <HintPath>..\packages\TimePeriodLibrary.NET.2.0.0\lib\net35\Desktop.Release\Itenso.TimePeriod.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
     </Reference>
     <Reference Include="log4net">
       <HintPath>..\packages\log4net.2.0.3\lib\net40-full\log4net.dll</HintPath>
-      <Private>False</Private>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -112,17 +112,12 @@
     <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
       <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
       <Name>Foreshow.Helper.Model</Name>
-      <Private>False</Private>
-    </ProjectReference>
-    <ProjectReference Include="..\Foreshow.Helper.Repository\Foreshow.Helper.Repository.csproj">
-      <Project>{4b4f9f05-a4b9-4807-b34f-ad233c7efe83}</Project>
-      <Name>Foreshow.Helper.Repository</Name>
-      <Private>False</Private>
+      <Private>True</Private>
     </ProjectReference>
     <ProjectReference Include="..\Foreshow.Helper\Foreshow.Helper.csproj">
       <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
       <Name>Foreshow.Helper</Name>
-      <Private>False</Private>
+      <Private>True</Private>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

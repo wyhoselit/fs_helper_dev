@@ -101,17 +101,15 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
-        public TrafficNodeHistory GetLastHistoryData()
+        public TrafficNodeHistory GetLastHistoryData(string fileFolder)
         {
-            var historyFileName = new List<string> {".bin"};
             IFileHelper fileHelper = new FileHelper();
             Logger.Warn("GetLastHistoryData: Calling getLastHistoryData.");
 
             try
             {
-                IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder,
-                    historyFileName);
-                if (historyFiles.Count() == 0)
+                IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(fileFolder,".bin").ToList();
+                if (!historyFiles.Any())
                 {
                     Logger.Info("GetLastHistoryData: No history File in {0}.".FormatString(
                         _configuration.HistoryFolder
@@ -133,7 +131,7 @@ namespace Foreshow.Helper.FET.Helpers
 
                     if (nodeHistroy.TrafficNodes.Count > 0)
                     {
-                        engine.SaveCacheTrafficNotes(nodeHistroy);
+                        //engine.SaveCacheTrafficNotes(nodeHistroy);
                         return nodeHistroy;
                     }
                 }

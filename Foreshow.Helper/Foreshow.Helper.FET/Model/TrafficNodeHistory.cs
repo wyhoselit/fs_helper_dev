@@ -34,7 +34,7 @@ namespace Foreshow.Helper.FET.Model
             }
         }
 
-        public string Summary
+        public string Infomation
         {
             get
             {
@@ -50,7 +50,7 @@ namespace Foreshow.Helper.FET.Model
 
         public override string ToString()
         {
-            return Summary;
+            return Infomation;
         }
     }
 }

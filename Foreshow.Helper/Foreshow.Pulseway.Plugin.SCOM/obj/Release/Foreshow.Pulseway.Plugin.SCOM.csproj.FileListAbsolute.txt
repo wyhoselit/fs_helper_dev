@@ -10,11 +10,13 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bi
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\Microsoft.EnterpriseManagement.OperationsManager.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\Microsoft.EnterpriseManagement.Runtime.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\PCMonitorClient.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\log4net.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\EntityFramework.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\Newtonsoft.Json.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\Foreshow.Helper.Model.pdb
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\Foreshow.Helper.SCOM.pdb
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\Foreshow.Helper.pdb
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\log4net.xml
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\EntityFramework.xml
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\Newtonsoft.Json.xml
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Release\Foreshow.Pulseway.Plugin.SCOM.csprojResolveAssemblyReference.cache
@@ -23,5 +25,3 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\ob
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Release\Foreshow.Pulseway.Plugin.SCOM.csproj.GenerateResource.Cache
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Release\Foreshow.Pulseway.Plugin.SCOM.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\obj\Release\Foreshow.Pulseway.Plugin.SCOM.pdb
-F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\log4net.dll
-F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\log4net.xml

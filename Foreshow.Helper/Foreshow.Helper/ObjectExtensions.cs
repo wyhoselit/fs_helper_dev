@@ -7,6 +7,25 @@ namespace Foreshow.Helper
 {
     public static class ObjectExtensions
     {
+        public static void WriteToBinaryFile<T>(this T objectToWrite, string filePath, bool append = false)
+        {
+            using (Stream stream = File.Open(filePath, append ? FileMode.Append : FileMode.Create))
+            {
+                var binaryFormatter = new BinaryFormatter();
+                binaryFormatter.Serialize(stream, objectToWrite);
+            }
+        }
+
+        public static T ReadBinaryFile<T>(this string filePath)
+        {
+            using (Stream stream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            {
+                var binaryFormatter = new BinaryFormatter();
+                stream.Position = 0;
+                return (T) binaryFormatter.Deserialize(stream);
+            }
+        }
+
         //http://stackoverflow.com/questions/16352879/write-list-of-objects-to-a-file
         /// <summary>
         ///     Writes the given object instance to a binary file.
@@ -32,6 +51,7 @@ namespace Foreshow.Helper
             }
         }
 
+
         /// <summary>
         ///     Reads an object instance from a binary file.
         /// </summary>
@@ -42,7 +62,7 @@ namespace Foreshow.Helper
         {
             //try
             //{
-            using (Stream stream = File.Open(filePath, FileMode.Open,FileAccess.Read))
+            using (Stream stream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
             {
                 var binaryFormatter = new BinaryFormatter();
                 stream.Position = 0;

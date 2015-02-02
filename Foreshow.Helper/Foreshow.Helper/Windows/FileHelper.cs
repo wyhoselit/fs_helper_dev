@@ -8,6 +8,14 @@ namespace Foreshow.Helper.Windows
 {
     public class FileHelper : IFileHelper
     {
+        public List<string> GetAllFiles(string directory, string endsWithList,
+            SearchOption searchOption = SearchOption.TopDirectoryOnly)
+        {
+            var endsList = new List<string> {endsWithList};
+
+            return GetAllFiles(directory, endsList, searchOption);
+        }
+
         public List<string> GetAllFiles(string directory, List<string> endsWithList,
             SearchOption searchOption = SearchOption.TopDirectoryOnly)
         {
@@ -26,6 +34,13 @@ namespace Foreshow.Helper.Windows
             }
 
             return files;
+        }
+
+        public IEnumerable<FileInfo> GetFilesInfo(string path, string searchPattern,
+            SearchOption searchOption = SearchOption.TopDirectoryOnly)
+        {
+            var searchpatterns = new List<string> {searchPattern};
+            return GetFilesInfo(path, searchpatterns, searchOption);
         }
 
         public IEnumerable<FileInfo> GetFilesInfo(string path, List<string> searchPatterns,

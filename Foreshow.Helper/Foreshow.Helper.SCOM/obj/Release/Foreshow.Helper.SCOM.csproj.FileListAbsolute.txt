@@ -34,6 +34,7 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\FSLibs\Fore
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\FSLibs\EntityFramework.xml
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\FSLibs\EntityFramework.SqlServer.xml
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\FSLibs\Newtonsoft.Json.xml
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\log4net.xml
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\Repos\FsScomDB.mdf
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\Repos\FsScomDB_log.ldf
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\Foreshow.Helper.SCOM.dll.config
@@ -43,6 +44,7 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\EntityFramework.SqlServer.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\Foreshow.Helper.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\Foreshow.Helper.Model.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\log4net.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\Microsoft.EnterpriseManagement.Core.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\Microsoft.EnterpriseManagement.OperationsManager.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\Microsoft.EnterpriseManagement.Runtime.dll
@@ -55,5 +57,3 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\obj\Release\Foreshow.Helper.SCOM.csprojResolveAssemblyReference.cache
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\obj\Release\Foreshow.Helper.SCOM.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\obj\Release\Foreshow.Helper.SCOM.pdb
-F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\log4net.dll
-F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\log4net.xml

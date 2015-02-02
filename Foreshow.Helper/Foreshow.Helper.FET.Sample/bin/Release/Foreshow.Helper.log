@@ -1,150 +1,36 @@
-[2015-02-02 00:01:37,346] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
-[2015-02-02 00:01:37,390] [9](:0) [ERROR] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: Traffic\Cache\trafficLog.bin Error.
-System.IO.IOException: The process cannot access the file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin' because it is being used by another process.
-   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
-   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
-   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
-   at System.IO.File.Open(String path, FileMode mode)
-   at Foreshow.Helper.ObjectExtensions.ReadFromBinaryFile[T](String filePath)
-   at Foreshow.Helper.FET.Helpers.TrafficCacheEngine.GetCacheFile(TrafficEngine traffic, String fileName)
-[2015-02-02 00:01:37,452] [9](:0) [ERROR] Foreshow.Helper.FET.TrafficRepository - Read Cache Error. 
-System.NullReferenceException: Object reference not set to an instance of an object.
-   at Foreshow.Helper.FET.Model.TrafficNodeHistory.get_Summary()
-   at Foreshow.Helper.FET.TrafficRepository.InitialTrafficLog()
-[2015-02-02 00:01:37,453] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call Update Traffic Log with normal
-[2015-02-02 00:01:37,456] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficEngine - No New log File in Folder [Traffic] to update.
-[2015-02-02 00:01:37,459] [9](:0) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog span: 3 Milliseconds
-[2015-02-02 00:01:37,460] [9](:0) [ WARN] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
-[2015-02-02 00:01:37,464] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 6 history Files in Traffic\History\
-[2015-02-02 00:01:37,950] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\History\TrafficNode-201403111525-201403111530.bin cache Info:
+[2015-02-02 19:55:12,286] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:149) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
+[2015-02-02 19:55:12,314] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\TrafficHistoryEngine.cs:111) [ WARN] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-02 19:55:12,319] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\TrafficHistoryEngine.cs:123) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 1 history Files in Traffic\History\
+[2015-02-02 19:55:12,967] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\TrafficCacheEngine.cs:24) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin cache Info:
  Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
  Collect at: 2015-02-01 14:52
  Total Number of Traffice Nodes: 15967 
-[2015-02-02 00:01:37,954] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheTrafficNotes: Cache Temp file: C:\Users\slowhand\AppData\Local\Temp\tmp6EEA.tmp
-[2015-02-02 00:01:37,955] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: C:\Users\slowhand\AppData\Local\Temp\tmp6EEA.tmp history cache files already exist and delete it.
-[2015-02-02 00:01:38,405] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: C:\Users\slowhand\AppData\Local\Temp\tmp6EEA.tmp history Saved. Info:
+[2015-02-02 19:55:12,971] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:167) [ INFO] Foreshow.Helper.FET.TrafficRepository - cache Info 
+Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
+ Collect at: 2015-02-01 14:52
+ Total Number of Traffice Nodes: 15967
+[2015-02-02 19:55:12,972] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:23) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call Update Traffic Log with Async
+[2015-02-02 19:55:12,972] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:43) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Start UpdateTrafficLog Async
+[2015-02-02 19:55:12,975] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:69) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
+[2015-02-02 19:55:13,058] [13](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\TrafficRawEngine.cs:32) [ INFO] Foreshow.Helper.FET.Helpers.TrafficEngine - No New log File in Folder [Traffic] to update.
+[2015-02-02 19:55:13,068] [13](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:36) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog span: 5 Milliseconds
+[2015-02-02 19:55:13,071] [13](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:46) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog Async Complete.
+[2015-02-02 19:55:29,258] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:69) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
+[2015-02-02 19:56:36,150] [11](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:149) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
+[2015-02-02 19:56:36,218] [11](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\TrafficHistoryEngine.cs:111) [ WARN] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-02 19:56:36,224] [11](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\TrafficHistoryEngine.cs:123) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 1 history Files in Traffic\History\
+[2015-02-02 19:56:37,319] [11](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\TrafficCacheEngine.cs:24) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin cache Info:
  Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
  Collect at: 2015-02-01 14:52
  Total Number of Traffice Nodes: 15967 
-[2015-02-02 00:01:38,538] [9](:0) [ERROR] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheTrafficNotes: Cannot update Cache File. Error Message: Error Moving File C:\Users\slowhand\AppData\Local\Temp\tmp6EEA.tmp to Traffic\Cache\trafficLog.bin
- The process cannot access the file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin' because it is being used by another process.
-[2015-02-02 00:05:58,263] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
-[2015-02-02 00:05:58,313] [9](:0) [ERROR] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: Traffic\Cache\trafficLog.bin Error.
-System.IO.IOException: The process cannot access the file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin' because it is being used by another process.
-   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
-   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
-   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
-   at System.IO.File.Open(String path, FileMode mode)
-   at Foreshow.Helper.ObjectExtensions.ReadFromBinaryFile[T](String filePath)
-   at Foreshow.Helper.FET.Helpers.TrafficCacheEngine.GetCacheFile(TrafficEngine traffic, String fileName)
-[2015-02-02 00:05:58,348] [9](:0) [ERROR] Foreshow.Helper.FET.TrafficRepository - Read Cache Error. 
-System.NullReferenceException: Object reference not set to an instance of an object.
-   at Foreshow.Helper.FET.Model.TrafficNodeHistory.get_Summary()
-   at Foreshow.Helper.FET.TrafficRepository.InitialTrafficLog()
-[2015-02-02 00:05:58,350] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call Update Traffic Log with normal
-[2015-02-02 00:05:58,355] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficEngine - No New log File in Folder [Traffic] to update.
-[2015-02-02 00:05:58,359] [9](:0) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog span: 3 Milliseconds
-[2015-02-02 00:05:58,362] [9](:0) [ WARN] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
-[2015-02-02 00:05:58,364] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 6 history Files in Traffic\History\
-[2015-02-02 00:05:59,117] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\History\TrafficNode-201403111525-201403111530.bin cache Info:
- Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
+[2015-02-02 19:56:37,320] [11](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:167) [ INFO] Foreshow.Helper.FET.TrafficRepository - cache Info 
+Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
  Collect at: 2015-02-01 14:52
- Total Number of Traffice Nodes: 15967 
-[2015-02-02 00:05:59,121] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheTrafficNotes: Cache Temp file: C:\Users\slowhand\AppData\Local\Temp\tmp3170.tmp
-[2015-02-02 00:05:59,122] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: C:\Users\slowhand\AppData\Local\Temp\tmp3170.tmp history cache files already exist and delete it.
-[2015-02-02 00:06:00,092] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: C:\Users\slowhand\AppData\Local\Temp\tmp3170.tmp history Saved. Info:
- Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
- Collect at: 2015-02-01 14:52
- Total Number of Traffice Nodes: 15967 
-[2015-02-02 00:06:00,527] [9](:0) [ERROR] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheTrafficNotes: Cannot update Cache File. Error Message: Error Moving File C:\Users\slowhand\AppData\Local\Temp\tmp3170.tmp to Traffic\Cache\trafficLog.bin
- The process cannot access the file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin' because it is being used by another process.
-[2015-02-02 00:06:00,539] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
-[2015-02-02 00:06:06,249] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
-[2015-02-02 00:15:57,900] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
-[2015-02-02 00:15:57,969] [9](:0) [ERROR] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: Traffic\Cache\trafficLog.bin Error.
-System.IO.IOException: The process cannot access the file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin' because it is being used by another process.
-   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
-   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
-   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
-   at System.IO.File.Open(String path, FileMode mode)
-   at Foreshow.Helper.ObjectExtensions.ReadFromBinaryFile[T](String filePath)
-   at Foreshow.Helper.FET.Helpers.TrafficCacheEngine.GetCacheFile(TrafficEngine traffic, String fileName)
-[2015-02-02 00:15:58,011] [9](:0) [ERROR] Foreshow.Helper.FET.TrafficRepository - Read Cache Error. 
-System.NullReferenceException: Object reference not set to an instance of an object.
-   at Foreshow.Helper.FET.Model.TrafficNodeHistory.get_Summary()
-   at Foreshow.Helper.FET.TrafficRepository.InitialTrafficLog()
-[2015-02-02 00:15:58,014] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call Update Traffic Log with normal
-[2015-02-02 00:15:58,017] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficEngine - No New log File in Folder [Traffic] to update.
-[2015-02-02 00:15:58,022] [9](:0) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog span: 4 Milliseconds
-[2015-02-02 00:15:58,024] [9](:0) [ WARN] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
-[2015-02-02 00:15:58,028] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 6 history Files in Traffic\History\
-[2015-02-02 00:15:58,549] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\History\TrafficNode-201403111525-201403111530.bin cache Info:
- Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
- Collect at: 2015-02-01 14:52
- Total Number of Traffice Nodes: 15967 
-[2015-02-02 00:15:58,552] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheTrafficNotes: Cache Temp file: C:\Users\slowhand\AppData\Local\Temp\tmpF054.tmp
-[2015-02-02 00:15:58,753] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
-[2015-02-02 00:18:08,261] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
-[2015-02-02 00:18:08,317] [9](:0) [ERROR] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: Traffic\Cache\trafficLog.bin Error.
-System.IO.IOException: The process cannot access the file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin' because it is being used by another process.
-   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
-   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
-   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
-   at System.IO.File.Open(String path, FileMode mode)
-   at Foreshow.Helper.ObjectExtensions.ReadFromBinaryFile[T](String filePath)
-   at Foreshow.Helper.FET.Helpers.TrafficCacheEngine.GetCacheFile(TrafficEngine traffic, String fileName)
-[2015-02-02 00:18:08,341] [9](:0) [ERROR] Foreshow.Helper.FET.TrafficRepository - Read Cache Error. 
-System.NullReferenceException: Object reference not set to an instance of an object.
-   at Foreshow.Helper.FET.Model.TrafficNodeHistory.get_Summary()
-   at Foreshow.Helper.FET.TrafficRepository.InitialTrafficLog()
-[2015-02-02 00:18:08,345] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call Update Traffic Log with normal
-[2015-02-02 00:18:08,350] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficEngine - No New log File in Folder [Traffic] to update.
-[2015-02-02 00:18:08,358] [9](:0) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog span: 5 Milliseconds
-[2015-02-02 00:18:08,362] [9](:0) [ WARN] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
-[2015-02-02 00:18:08,365] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 6 history Files in Traffic\History\
-[2015-02-02 00:18:09,190] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\History\TrafficNode-201403111525-201403111530.bin cache Info:
- Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
- Collect at: 2015-02-01 14:52
- Total Number of Traffice Nodes: 15967 
-[2015-02-02 00:18:09,194] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheTrafficNotes: Cache Temp file: C:\Users\slowhand\AppData\Local\Temp\tmpC042.tmp
-[2015-02-02 00:18:09,195] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: C:\Users\slowhand\AppData\Local\Temp\tmpC042.tmp history cache files already exist and delete it.
-[2015-02-02 00:18:10,106] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: C:\Users\slowhand\AppData\Local\Temp\tmpC042.tmp history Saved. Info:
- Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
- Collect at: 2015-02-01 14:52
- Total Number of Traffice Nodes: 15967 
-[2015-02-02 00:18:10,433] [9](:0) [ERROR] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheTrafficNotes: Cannot update Cache File. Error Message: Error Moving File C:\Users\slowhand\AppData\Local\Temp\tmpC042.tmp to Traffic\Cache\trafficLog.bin
- The process cannot access the file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin' because it is being used by another process.
-[2015-02-02 00:18:10,437] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
-[2015-02-02 00:18:44,974] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
-[2015-02-02 00:23:39,708] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
-[2015-02-02 00:23:40,285] [9](:0) [ERROR] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: Traffic\Cache\trafficLog.bin Error.
-System.IO.IOException: The process cannot access the file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin' because it is being used by another process.
-   at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
-   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
-   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
-   at System.IO.File.Open(String path, FileMode mode)
-   at Foreshow.Helper.ObjectExtensions.ReadFromBinaryFile[T](String filePath)
-   at Foreshow.Helper.FET.Helpers.TrafficCacheEngine.GetCacheFile(TrafficEngine traffic, String fileName)
-[2015-02-02 00:23:40,312] [9](:0) [ERROR] Foreshow.Helper.FET.TrafficRepository - Read Cache Error. 
-System.NullReferenceException: Object reference not set to an instance of an object.
-   at Foreshow.Helper.FET.Model.TrafficNodeHistory.get_Summary()
-   at Foreshow.Helper.FET.TrafficRepository.InitialTrafficLog()
-[2015-02-02 00:23:40,314] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call Update Traffic Log with normal
-[2015-02-02 00:23:40,318] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficEngine - No New log File in Folder [Traffic] to update.
-[2015-02-02 00:23:40,322] [9](:0) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog span: 3 Milliseconds
-[2015-02-02 00:23:40,331] [9](:0) [ WARN] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
-[2015-02-02 00:23:40,342] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 6 history Files in Traffic\History\
-[2015-02-02 00:23:41,045] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\History\TrafficNode-201403111525-201403111530.bin cache Info:
- Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
- Collect at: 2015-02-01 14:52
- Total Number of Traffice Nodes: 15967 
-[2015-02-02 00:23:41,048] [9](:0) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheTrafficNotes: Cache Temp file: C:\Users\slowhand\AppData\Local\Temp\tmp8246.tmp
-[2015-02-02 00:23:41,049] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: C:\Users\slowhand\AppData\Local\Temp\tmp8246.tmp history cache files already exist and delete it.
-[2015-02-02 00:23:42,507] [9](:0) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: C:\Users\slowhand\AppData\Local\Temp\tmp8246.tmp history Saved. Info:
- Traffic Data Period: 2014-03-11 15:25-2014-03-11 15:30 
- Collect at: 2015-02-01 14:52
- Total Number of Traffice Nodes: 15967 
-[2015-02-02 00:23:42,695] [9](:0) [ERROR] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheTrafficNotes: Cannot update Cache File. Error Message: Error Moving File C:\Users\slowhand\AppData\Local\Temp\tmp8246.tmp to Traffic\Cache\trafficLog.bin
- The process cannot access the file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\trafficLog.bin' because it is being used by another process.
-[2015-02-02 00:23:42,698] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
-[2015-02-02 00:24:00,669] [9](:0) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
+ Total Number of Traffice Nodes: 15967
+[2015-02-02 19:56:37,323] [11](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:23) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call Update Traffic Log with Async
+[2015-02-02 19:56:37,323] [11](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:43) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Start UpdateTrafficLog Async
+[2015-02-02 19:56:37,325] [11](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:69) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
+[2015-02-02 19:56:37,391] [7](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\TrafficRawEngine.cs:32) [ INFO] Foreshow.Helper.FET.Helpers.TrafficEngine - No New log File in Folder [Traffic] to update.
+[2015-02-02 19:56:37,399] [7](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:36) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog span: 4 Milliseconds
+[2015-02-02 19:56:37,401] [7](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:46) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog Async Complete.
+[2015-02-02 19:56:46,159] [11](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:69) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 

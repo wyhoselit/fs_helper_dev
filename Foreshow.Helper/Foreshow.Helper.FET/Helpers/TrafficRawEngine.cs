@@ -29,7 +29,7 @@ namespace Foreshow.Helper.FET.Helpers
 
                 if (currentLogs.Count == 0)
                 {
-                    Logger.Info("No New log File in Folder [{0}] to update.".FormatString(
+                    Logger.Debug("No New log File in Folder [{0}] to update.".FormatString(
                         _configuration.LogFolder
                         ));
                 }
@@ -83,7 +83,7 @@ namespace Foreshow.Helper.FET.Helpers
 
                 Logger.Debug("{0} File Info \n {1}".FormatString(
                     lockFile,
-                    trafficeData.Summary
+                    trafficeData.Infomation
                     ));
 
                 string successFileName = lockFile.GetFileName().Replace(".lock", ".success");

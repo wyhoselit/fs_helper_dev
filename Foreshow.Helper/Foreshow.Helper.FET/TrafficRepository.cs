@@ -5,6 +5,7 @@ using System.Linq;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
+using Foreshow.Helper.Windows;
 using log4net;
 
 namespace Foreshow.Helper.FET
@@ -140,6 +141,8 @@ namespace Foreshow.Helper.FET
         private OperationStatus InitialTrafficLog()
         {
             var opStatus = new OperationStatus {Status = true};
+            var historyEngine = new TrafficHistoryEngine(_configuration);
+
             if (_trafficNodes.Count == 0)
             {
                 Logger.Debug("trafficNodes not in memory.");
@@ -152,12 +155,14 @@ namespace Foreshow.Helper.FET
                     {
                         //in bad format .
 
-                        TrafficNodeHistory trafficCache = _trafficEngine.GetCacheFile(_configuration.CacheName);
-                        if (trafficCache.TrafficNodes.Count > 0 )
-                            _trafficNodes = trafficCache.TrafficNodes;
-
+                        
+                        TrafficNodeHistory lastCacheData = historyEngine.GetLastHistoryData(_configuration.CacheFolder);
+                        if (lastCacheData.TrafficNodes.Any())
+                        {
+                            _trafficNodes = lastCacheData.TrafficNodes;
+                        }
                         Logger.Info("cache Info \n{0}".FormatString(
-                            trafficCache.Summary
+                            lastCacheData.Infomation
                             ));
                         async = (_trafficNodes.Count != 0);
                     }
@@ -178,11 +183,16 @@ namespace Foreshow.Helper.FET
             //No Data?
             if (_trafficNodes.IsNull() || _trafficNodes.Count == 0)
             {
-                var historyEngine = new TrafficHistoryEngine(_configuration);
-                TrafficNodeHistory lastHistoryData = historyEngine.GetLastHistoryData();
-                _trafficNodes = lastHistoryData.TrafficNodes;
-
-                if (_trafficNodes.Count == 0)
+                
+                TrafficNodeHistory lastHistoryData = historyEngine.GetLastHistoryData(_configuration.HistoryFolder);
+                if (lastHistoryData.TrafficNodes.Any())
+                {
+                    Logger.Warn("Read Cache Data Problem, save last history ");
+                    //Save this to Cache.
+                    _trafficEngine.SaveCacheFile(lastHistoryData);
+                    _trafficNodes = lastHistoryData.TrafficNodes;
+                }
+                else
                 {
                     opStatus.Status = false;
                     opStatus.Message = "No Traffic History Data in Folder: [{0}].\n Please check Log Folder: [{0}]."
