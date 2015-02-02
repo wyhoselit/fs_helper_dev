@@ -1,0 +1,29 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace Foreshow.Helper.FET.Model.Traffic
+{
+    public class TrafficNodeData
+    {
+        [Key]
+        public string NetworkNodeId { get; set; }
+
+        public string GroupId { get; set; }
+
+        public DateTime Time { get; set; }
+
+        public string ResourceAPIfStatus { get; set; }
+
+        public double InterfaceInboundPPS { get; set; }
+
+        public double InterfaceOutboundPPS { get; set; }
+
+        public double UniversalInboundErrorPDU { get; set; }
+
+        public double UniversalOutboundErrorPDU { get; set; }
+
+        public double UniversalThroughputInboundBPS { get; set; }
+
+        public double UniversalThroughputOutboundBPS { get; set; }
+    }
+}

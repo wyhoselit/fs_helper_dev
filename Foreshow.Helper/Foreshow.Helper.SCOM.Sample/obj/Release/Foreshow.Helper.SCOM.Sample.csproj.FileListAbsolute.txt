@@ -23,3 +23,5 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\obj\Release\Foreshow.Helper.SCOM.Sample.csprojResolveAssemblyReference.cache
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\obj\Release\Foreshow.Helper.SCOM.Sample.exe
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\obj\Release\Foreshow.Helper.SCOM.Sample.pdb
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Release\Itenso.TimePeriod.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM.Sample\bin\Release\de\Itenso.TimePeriod.resources.dll

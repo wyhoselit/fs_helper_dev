@@ -2,11 +2,23 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Foreshow.Helper.Model;
+using Itenso.TimePeriod;
 
 namespace Foreshow.Helper
 {
     public static class TimeExtensions
     {
+        public static TimeRange ToTimeRange(this DateRange dateRange)
+        {
+            return new TimeRange(dateRange.Start, dateRange.End);
+        }
+
+        public static TimeRange ToTimeRange(this DateTime startTime, DateTime endTime)
+        {
+            return new TimeRange(startTime, endTime);
+        }
+
         // http://stackoverflow.com/questions/4781611/how-to-know-if-a-datetime-is-between-a-daterange-in-c-sharp
         //dateToCheck.InRange(startDate, endDate)
         public static bool InRange(this DateTime dateToCheck, DateTime startDate, DateTime endDate)

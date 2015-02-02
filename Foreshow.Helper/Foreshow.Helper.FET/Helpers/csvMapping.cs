@@ -1,5 +1,6 @@
 ﻿using CsvHelper.Configuration;
 using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.FET.Model.Traffic;
 
 namespace Foreshow.Helper.FET.Helpers
 {

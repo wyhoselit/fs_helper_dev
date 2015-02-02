@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace Foreshow.Helper.FET.Model.Traffic
+{
+    public class TrafficGroupView
+    {
+        private List<string> _networkNoteList = new List<string>();
+
+        public string Group { get; set; }
+
+        public string GroupId { get; set; }
+
+        public string GroupLabel { get; set; }
+
+        public DateTime Time { get; set; }
+        public double InterfaceInboundPPS { get; set; }
+
+        public double InterfaceOutboundPPS { get; set; }
+
+        public double UniversalInboundErrorPDU { get; set; }
+
+        public double UniversalOutboundErrorPDU { get; set; }
+
+        public double UniversalThroughputInboundBPS { get; set; }
+
+        public double UniversalThroughputOutboundBPS { get; set; }
+
+        public List<string> NetworkNodeList
+        {
+            get { return _networkNoteList; }
+            set { _networkNoteList = value; }
+        }
+    }
+}

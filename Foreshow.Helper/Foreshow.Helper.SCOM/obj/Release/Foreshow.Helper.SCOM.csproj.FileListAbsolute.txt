@@ -57,3 +57,5 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\obj\Release\Foreshow.Helper.SCOM.csprojResolveAssemblyReference.cache
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\obj\Release\Foreshow.Helper.SCOM.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\obj\Release\Foreshow.Helper.SCOM.pdb
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\Itenso.TimePeriod.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.SCOM\bin\Release\FSLibs\de\Itenso.TimePeriod.resources.dll

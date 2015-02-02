@@ -1,7 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.FET.Model.LogStatus;
+using Foreshow.Helper.FET.Model.Traffic;
 
 namespace Foreshow.Helper.FET.Sample
 {
@@ -72,6 +75,7 @@ namespace Foreshow.Helper.FET.Sample
             //trafficRepo.Configuration.LogFolder = "Traffic";
 
 
+
             Console.WriteLine("Sample for using Filter.");
             var filter = new TrafficFilter
             {
@@ -86,7 +90,40 @@ namespace Foreshow.Helper.FET.Sample
                 Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupID, view.Count);
             }
 
+            Console.WriteLine("This is All Nodes with Filter list. Press Enter to Cont.");
+            Console.ReadLine();
 
+            var groupSummaryList = trafficRepo.GetTrafficGroupSummary(filter);
+            Console.WriteLine("Group Traffic Summary : ");
+            
+            Console.WriteLine("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}",
+                            "InterfaceInboundPPS",
+                            "InterfaceOutboundPPS",
+                            "UniversalInboundErrorPDU",
+                            "UniversalOutboundErrorPDU",
+                            "UniversalThroughputInboundBPS",
+                            "UniversalThroughputOutboundBPS",
+                            "Last Time"
+                        );
+            foreach (var trafficGroupView in groupSummaryList)
+            {
+                Console.WriteLine("GroupID: {0}",trafficGroupView.GroupId);
+                Console.WriteLine("====================================");
+                
+                Console.WriteLine("{0}\t{1}\t{2}\t{3}\t{4}\t{5}\t{6}",
+                            trafficGroupView.InterfaceInboundPPS,
+                            trafficGroupView.InterfaceOutboundPPS,
+                            trafficGroupView.UniversalInboundErrorPDU,
+                            trafficGroupView.UniversalOutboundErrorPDU,
+                            trafficGroupView.UniversalThroughputInboundBPS,
+                            trafficGroupView.UniversalThroughputOutboundBPS,
+                            trafficGroupView.Time.ToString("yyyy-MM-dd HH:mm:ss")
+                        );
+                Console.WriteLine("====================================");
+            }
+
+            Console.WriteLine("This is All Nodes Summary with Filter list. Press Enter to Cont.");
+            
             Console.ReadLine();
 
             Console.WriteLine("All GroupID List");
@@ -98,18 +135,7 @@ namespace Foreshow.Helper.FET.Sample
                 Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupID, view.Count);
             }
 
-
-
-            /*
-
-            var trafficGroup = trafficRepo.GetTrafficGroup();
-
-
-            foreach (var trafficGroupView in trafficGroup)
-            {
-                Console.WriteLine("Group : {0} \n Interface NetworkNode: {1}", trafficGroupView.GroupId, trafficGroupView.NetworkNodeList.Count);
-            }
-             * */
+            Console.WriteLine("This is All Group list without. Press Enter to Cont.");
             Console.ReadLine();
         }
     }

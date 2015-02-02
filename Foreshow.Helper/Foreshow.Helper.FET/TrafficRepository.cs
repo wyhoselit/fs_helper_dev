@@ -2,8 +2,9 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Foreshow.Helper.FET.Helpers;
+using Foreshow.Helper.FET.Helpers.Traffic;
 using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using log4net;
@@ -57,6 +58,48 @@ namespace Foreshow.Helper.FET
 
         #region Call Method
 
+
+        public List<TrafficGroupView> GetTrafficGroup()
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<TrafficGroupView> GetTrafficGroupSummary()
+        {
+            return GetTrafficGroupSummary(new TrafficFilter());
+        }
+
+        public List<TrafficGroupView> GetTrafficGroupSummary(TrafficFilter filter)
+        {
+            Logger.Debug("GetTrafficGroupSummary: Call GetTrafficGroupSummary ");
+
+            OperationStatus opStatus = InitialTrafficLog();
+            if (_trafficNodes.Count > 0)
+            {
+                return _trafficNodes.Filter(filter)
+                    .GroupBy(g => g.GroupId)
+                    .Select(g => new TrafficGroupView
+                    {
+                        GroupId = g.Key,
+                        Group = g.Last().Group,
+                        InterfaceInboundPPS = (g.Where(v => v.InterfaceInboundPPS >= 0)
+                                .Sum(x => x.InterfaceInboundPPS)) ?? -1,
+                        InterfaceOutboundPPS = (g.Where(v => v.InterfaceOutboundPPS >= 0)
+                            .Sum(x => x.InterfaceOutboundPPS)) ?? -1,
+                        UniversalInboundErrorPDU = (g.Where(v => v.UniversalInboundErrorPDU >= 0)
+                            .Sum(x => x.UniversalInboundErrorPDU)) ?? -1,
+                        UniversalThroughputInboundBPS = (g.Where(v => v.UniversalThroughputInboundBPS >= 0)
+                            .Sum(x => x.UniversalThroughputInboundBPS)) ?? -1,
+                        UniversalThroughputOutboundBPS = (g.Where(v => v.UniversalThroughputOutboundBPS >= 0)
+                            .Sum(x => x.UniversalThroughputOutboundBPS)) ?? -1,
+                        Time = g.Last().Time,
+                        NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
+                    }).ToList();
+            }
+            Logger.Error("Something wrong. Cant Get traffic Data.");
+            return new List<TrafficGroupView>();
+        }
+
         public List<TrafficGroupIDListView> GetTrafficGroupIdList()
         {
             return GetTrafficGroupIdList(new TrafficFilter());
@@ -92,15 +135,6 @@ namespace Foreshow.Helper.FET
         private TrafficNodes _trafficNodes = new TrafficNodes();
 
 
-        public List<TrafficGroupView> GetTrafficGroup()
-        {
-            throw new NotImplementedException();
-        }
-
-        public List<TrafficGroupIDListView> GetTrafficGroupSummary()
-        {
-            throw new NotImplementedException();
-        }
 
         #region Initialize TrafficRepository
 
@@ -140,13 +174,15 @@ namespace Foreshow.Helper.FET
 
         private OperationStatus InitialTrafficLog()
         {
-            var opStatus = new OperationStatus {Status = true};
+            var opStatus = new OperationStatus { Status = true };
             var historyEngine = new TrafficHistoryEngine(_configuration);
 
             if (_trafficNodes.Count == 0)
             {
                 Logger.Debug("trafficNodes not in memory.");
-                if (File.Exists(_configuration.CacheName))
+                var fileHelper = new FileHelper();
+
+                if (fileHelper.GetAllFiles(_configuration.CacheFolder,".bin").Any())
                 {
                     //get from cache.
                     //deserialize
@@ -155,7 +191,7 @@ namespace Foreshow.Helper.FET
                     {
                         //in bad format .
 
-                        
+
                         TrafficNodeHistory lastCacheData = historyEngine.GetLastHistoryData(_configuration.CacheFolder);
                         if (lastCacheData.TrafficNodes.Any())
                         {
@@ -183,7 +219,6 @@ namespace Foreshow.Helper.FET
             //No Data?
             if (_trafficNodes.IsNull() || _trafficNodes.Count == 0)
             {
-                
                 TrafficNodeHistory lastHistoryData = historyEngine.GetLastHistoryData(_configuration.HistoryFolder);
                 if (lastHistoryData.TrafficNodes.Any())
                 {

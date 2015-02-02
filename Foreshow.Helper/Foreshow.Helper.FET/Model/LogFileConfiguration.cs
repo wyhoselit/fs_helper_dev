@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using Foreshow.Helper.FET.Model.LogStatus;
 
 namespace Foreshow.Helper.FET.Model
 {

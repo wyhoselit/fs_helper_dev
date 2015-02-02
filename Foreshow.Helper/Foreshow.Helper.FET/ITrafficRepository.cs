@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.FET.Model.Traffic;
 
 namespace Foreshow.Helper.FET
 {
@@ -14,6 +15,7 @@ namespace Foreshow.Helper.FET
         List<TrafficGroupIDListView> GetTrafficGroupIdList();
         List<TrafficGroupIDListView> GetTrafficGroupIdList(TrafficFilter trafficFilter);
 
-        List<TrafficGroupIDListView> GetTrafficGroupSummary();
+        List<TrafficGroupView> GetTrafficGroupSummary();
+        List<TrafficGroupView> GetTrafficGroupSummary(TrafficFilter trafficFilter);
     }
 }
