@@ -81,11 +81,12 @@ namespace Foreshow.Helper.FET.Helpers.Traffic
                     lockFile = currentLog;
                 }
 
-                TrafficNodes trafficeData = GetTrafficNodesById(lockFile);
+                trafficNote = GetTrafficNodesById(lockFile);
 
+                
                 Logger.Debug("{0} File Info \n {1}".FormatString(
                     lockFile,
-                    trafficeData.Infomation
+                    trafficNote.Infomation
                     ));
 
                 string successFileName = lockFile.GetFileName().Replace(".lock", ".success");
@@ -94,7 +95,7 @@ namespace Foreshow.Helper.FET.Helpers.Traffic
 
                 var historyEngine = new TrafficHistoryEngine(_configuration);
 
-                historyEngine.SaveTrafficHistory(trafficeData, successFile);
+                historyEngine.SaveTrafficHistory(trafficNote, successFile);
             }
             catch (Exception exp)
             {

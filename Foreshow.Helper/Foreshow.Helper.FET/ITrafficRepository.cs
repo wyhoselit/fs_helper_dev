@@ -9,13 +9,14 @@ namespace Foreshow.Helper.FET
         LogFileConfiguration Configuration { get; }
 
         void UpdateTrafficLog(bool async = true);
-
-        List<TrafficGroupView> GetTrafficGroup();
-
+        
         List<TrafficGroupIDListView> GetTrafficGroupIdList();
         List<TrafficGroupIDListView> GetTrafficGroupIdList(TrafficFilter trafficFilter);
 
         List<TrafficGroupView> GetTrafficGroupSummary();
         List<TrafficGroupView> GetTrafficGroupSummary(TrafficFilter trafficFilter);
+
+        TrafficNodes GetTrafficNodes();
+        TrafficNodes GetTrafficNodes(TrafficFilter trafficFilter);
     }
 }

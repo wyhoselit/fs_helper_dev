@@ -8,6 +8,7 @@ using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using log4net;
+using log4net.Util;
 
 namespace Foreshow.Helper.FET
 {
@@ -15,28 +16,35 @@ namespace Foreshow.Helper.FET
     {
         public delegate void Func();
 
+        public delegate TrafficNodes UpdateTrafficToCall();
         #region UpdateTrafficLog
 
         public void UpdateTrafficLog(bool async = true)
         {
             Logger.Debug("Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
             // http://stackoverflow.com/questions/5290690/creating-a-new-background-thread-each-time-i-invoke-specific-method
-            Func updateTraffic = () =>
+            UpdateTrafficToCall updateTraffic = () =>
             {
                 var opStatus = new OperationStatus {Status = true};
                 opStatus.Stopwatch.Start();
-
+                TrafficNodes allGroupedNode = new TrafficNodes();
+                
                 List<TrafficNodes> allTrafficData = _trafficEngine.UpdateTrafficFromRaw();
                 if (allTrafficData.Count > 0)
                 {
-                    TrafficNodes allGroupedNode = allTrafficData.ToGroupByNodeId();
-                    if (allGroupedNode.Count > 0) _trafficNodes = allGroupedNode;
+                    allGroupedNode = allTrafficData.ToGroupByNodeId();
+                    //UPDATE CURRENT NODES
+                    //_trafficNodes = allGroupedNode;
+                    //SAVE TO CACHE.
+                    _trafficEngine.SaveCacheFile(allGroupedNode.ToTrafficNoteHistory());
+
                 }
 
                 opStatus.Stopwatch.Stop();
                 Logger.Info("UpdateTrafficLog span: {0}".FormatString(
                     opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
                     ));
+                return allGroupedNode;
             };
             if (async)
             {
@@ -44,13 +52,24 @@ namespace Foreshow.Helper.FET
                 AsyncCallback callbackFunction = ar =>
                 {
                     //Excuted when update  complete.
+                    var returnNodes = updateTraffic.EndInvoke(ar);
+                    if (returnNodes.Count >0 )
+                    {
+                        Logger.Debug("New Log Data return. Update memory.");
+                        _trafficNodes = returnNodes;
+                    }
                     Logger.Debug("UpdateTrafficLog Async Complete.");
                 };
                 updateTraffic.BeginInvoke(callbackFunction, null);
             }
             else
             {
-                updateTraffic();
+                var returnNodes = updateTraffic();
+                if (returnNodes.Count > 0)
+                {
+                    Logger.Debug("New Log Data return. Update memory.");
+                    _trafficNodes = returnNodes;
+                }
             }
         }
 
@@ -58,12 +77,20 @@ namespace Foreshow.Helper.FET
 
         #region Call Method
 
-
-        public List<TrafficGroupView> GetTrafficGroup()
+        
+        public TrafficNodes GetTrafficNodes()
         {
-            throw new NotImplementedException();
+            return GetTrafficNodes(new TrafficFilter());
         }
+        public TrafficNodes GetTrafficNodes(TrafficFilter filter)
+        {
+            Logger.Debug("GetTrafficNodes: Call GetTrafficNodes ");
+            OperationStatus opStatus = InitialTrafficLog();
+            if (_trafficNodes.Count == 0) return new TrafficNodes();
 
+            return _trafficNodes.Filter(filter);
+
+        } 
         public List<TrafficGroupView> GetTrafficGroupSummary()
         {
             return GetTrafficGroupSummary(new TrafficFilter());
@@ -76,25 +103,7 @@ namespace Foreshow.Helper.FET
             OperationStatus opStatus = InitialTrafficLog();
             if (_trafficNodes.Count > 0)
             {
-                return _trafficNodes.Filter(filter)
-                    .GroupBy(g => g.GroupId)
-                    .Select(g => new TrafficGroupView
-                    {
-                        GroupId = g.Key,
-                        Group = g.Last().Group,
-                        InterfaceInboundPPS = (g.Where(v => v.InterfaceInboundPPS >= 0)
-                                .Sum(x => x.InterfaceInboundPPS)) ?? -1,
-                        InterfaceOutboundPPS = (g.Where(v => v.InterfaceOutboundPPS >= 0)
-                            .Sum(x => x.InterfaceOutboundPPS)) ?? -1,
-                        UniversalInboundErrorPDU = (g.Where(v => v.UniversalInboundErrorPDU >= 0)
-                            .Sum(x => x.UniversalInboundErrorPDU)) ?? -1,
-                        UniversalThroughputInboundBPS = (g.Where(v => v.UniversalThroughputInboundBPS >= 0)
-                            .Sum(x => x.UniversalThroughputInboundBPS)) ?? -1,
-                        UniversalThroughputOutboundBPS = (g.Where(v => v.UniversalThroughputOutboundBPS >= 0)
-                            .Sum(x => x.UniversalThroughputOutboundBPS)) ?? -1,
-                        Time = g.Last().Time,
-                        NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
-                    }).ToList();
+                return _trafficNodes.GroupSummary(filter);
             }
             Logger.Error("Something wrong. Cant Get traffic Data.");
             return new List<TrafficGroupView>();
@@ -157,10 +166,10 @@ namespace Foreshow.Helper.FET
             }
             _configuration = configuration;
             _trafficEngine = new TrafficEngine(configuration);
-            if (Directory.Exists(_configuration.LogFolder))
-            {
-                InitialTrafficLog();
-            }
+            //if (Directory.Exists(_configuration.LogFolder))
+            //{
+            //   // InitialTrafficLog();
+            //}
         }
 
         public virtual LogFileConfiguration Configuration
@@ -177,48 +186,42 @@ namespace Foreshow.Helper.FET
             var opStatus = new OperationStatus { Status = true };
             var historyEngine = new TrafficHistoryEngine(_configuration);
 
-            if (_trafficNodes.Count == 0)
+            if (_trafficNodes.Count != 0) return opStatus;
+
+            Logger.Debug("trafficNodes not in memory.");
+            var fileHelper = new FileHelper();
+            bool async = false;
+
+            if (fileHelper.GetAllFiles(_configuration.CacheFolder,".bin").Any())
             {
-                Logger.Debug("trafficNodes not in memory.");
-                var fileHelper = new FileHelper();
-
-                if (fileHelper.GetAllFiles(_configuration.CacheFolder,".bin").Any())
+                //get from cache.
+                //deserialize  
+                try
                 {
-                    //get from cache.
-                    //deserialize
-                    bool async = false;
-                    try
+                    TrafficNodeHistory lastCacheData = historyEngine.GetLastHistoryData(_configuration.CacheFolder);
+                    if (lastCacheData.TrafficNodes.Any())
                     {
-                        //in bad format .
-
-
-                        TrafficNodeHistory lastCacheData = historyEngine.GetLastHistoryData(_configuration.CacheFolder);
-                        if (lastCacheData.TrafficNodes.Any())
-                        {
-                            _trafficNodes = lastCacheData.TrafficNodes;
-                        }
-                        Logger.Info("cache Info \n{0}".FormatString(
-                            lastCacheData.Infomation
-                            ));
-                        async = (_trafficNodes.Count != 0);
+                        _trafficNodes = lastCacheData.TrafficNodes;
                     }
-                    catch (Exception exp)
-                    {
-                        Logger.Error("Read Cache Error. ", exp);
-                    }
-
-                    //update or get new .
-                    UpdateTrafficLog(async);
+                    Logger.Info("cache Info \n{0}".FormatString(
+                        lastCacheData.Infomation
+                        ));
+                    async = (_trafficNodes.Count != 0);
                 }
-                else
+                catch (Exception exp)
                 {
-                    // May be First Time we need to parse data.
-                    UpdateTrafficLog(false);
+                    Logger.Error("Read Cache Error. ", exp);
                 }
+
             }
-            //No Data?
-            if (_trafficNodes.IsNull() || _trafficNodes.Count == 0)
+
+            //No Data After Read last Cache?
+            if (_trafficNodes.IsNull() || !_trafficNodes.Any())
             {
+                Logger.Warn("After Read Cache Data, No TrafficNodes in cache? \n{0}".FormatString(
+                    _trafficNodes.ToJson()
+                    ));
+                Logger.Info("Try to get data from history file.");
                 TrafficNodeHistory lastHistoryData = historyEngine.GetLastHistoryData(_configuration.HistoryFolder);
                 if (lastHistoryData.TrafficNodes.Any())
                 {
@@ -238,6 +241,11 @@ namespace Foreshow.Helper.FET
                     Logger.Error(opStatus.Message);
                 }
             }
+            if (!_trafficNodes.Any()) Logger.Error("If this is not first time call Repo. Contact to Foreshow with error Log.");
+
+            // Need to Check any new Raw data.
+            //update or get new .
+            UpdateTrafficLog(async);
             //Already Load
             return opStatus;
         }

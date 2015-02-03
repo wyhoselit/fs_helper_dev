@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Remoting.Messaging;
+using Foreshow.Helper.FET.Helpers.Traffic;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.FET.Model.LogStatus;
 using Foreshow.Helper.FET.Model.Traffic;
@@ -17,7 +18,7 @@ namespace Foreshow.Helper.FET.Sample
             //{
             //    GroupIds = new List<string> { "FKHPE" }
             //};
-
+           
 
             TrafficDemo();
         }
@@ -74,9 +75,35 @@ namespace Foreshow.Helper.FET.Sample
             //If Log Folder is not in Traffic. config it.
             //trafficRepo.Configuration.LogFolder = "Traffic";
 
+            TrafficNodes allNodes = trafficRepo.GetTrafficNodes();
+            foreach (var trafficNode in allNodes.Filter(new TrafficFilter
+                                                            {
+                                                                NetworkNodeId = "A-NH3F-S-3750G-175.129_If"
+                                                            })
+            )
+            {
+                PrintTrafficNode(trafficNode);
+            }
+            
+            Console.Write("Sample for Get Filtered Node Value. Press Enter");
+            Console.ReadLine();
 
+            TrafficNodes emptyNodes = allNodes.GetEmptyValue();
+            if(emptyNodes.Count > 0 )
+            Console.WriteLine("Number of Empty value are {0} on Total{1} {2}%.",
+                            emptyNodes.Count,
+                            allNodes.Count,
+                            100* emptyNodes.Count/ allNodes.Count
+                        );
 
-            Console.WriteLine("Sample for using Filter.");
+            foreach (var trafficNode in emptyNodes.Take(20))
+            {
+                PrintTrafficNode(trafficNode);
+            }
+
+            Console.Write("Sample for Empty Value. Press Enter");
+            Console.ReadLine();
+
             var filter = new TrafficFilter
             {
                 GroupId =  "FKHPE",
@@ -137,6 +164,15 @@ namespace Foreshow.Helper.FET.Sample
 
             Console.WriteLine("This is All Group list without. Press Enter to Cont.");
             Console.ReadLine();
+        }
+
+        private static void PrintTrafficNode(TrafficNode trafficNode)
+        {
+            if (trafficNode != null)
+            {
+                Console.WriteLine(trafficNode.Information);
+            }
+            
         }
     }
 }
