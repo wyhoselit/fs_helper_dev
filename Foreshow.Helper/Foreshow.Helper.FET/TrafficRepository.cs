@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Foreshow.Helper.FET.Helpers.Traffic;
+using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using log4net;

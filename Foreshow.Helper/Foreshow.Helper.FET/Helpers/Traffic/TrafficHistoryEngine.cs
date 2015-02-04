@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using log4net;
 
-namespace Foreshow.Helper.FET.Helpers.Traffic
+namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficHistoryEngine
     {

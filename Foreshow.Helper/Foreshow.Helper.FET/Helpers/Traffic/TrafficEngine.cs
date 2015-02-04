@@ -2,7 +2,7 @@
 using Foreshow.Helper.FET.Model;
 using log4net;
 
-namespace Foreshow.Helper.FET.Helpers.Traffic
+namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficEngine
     {

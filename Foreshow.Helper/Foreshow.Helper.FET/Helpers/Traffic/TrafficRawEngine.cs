@@ -5,12 +5,11 @@ using System.IO;
 using System.Linq;
 using CsvHelper;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using log4net;
 
-namespace Foreshow.Helper.FET.Helpers.Traffic
+namespace Foreshow.Helper.FET.Helpers
 {
     //http://www.codeproject.com/Articles/24948/Three-Ways-To-Extend-A-Class
     public static class TrafficRawEngine
@@ -102,7 +101,7 @@ namespace Foreshow.Helper.FET.Helpers.Traffic
                 string errorFile = lockFile.GetFileName().Replace(".lock", ".err");
 
                 string backupFile = Path.Combine(_configuration.BackupFolder, errorFile);
-                OperationStatus moveFile = fileHelper.MoveFile(lockFile, backupFile);
+                fileHelper.MoveFile(lockFile, backupFile);
 
                 Logger.Error("Error Parsing File {0} ".FormatString(lockFile), exp);
             }

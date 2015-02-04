@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using Foreshow.Helper.FET.Model.LogStatus;
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -10,7 +9,6 @@ namespace Foreshow.Helper.FET.Model
         private string _backupFolder = @"Backup\";
         private TimeSpan _backupPeriod = new TimeSpan(1, 0, 0);
         private string _cacheFolder = @"Cache\";
-        private string _cacheName = @"trafficLog.bin";
         private string _delimiter = ",";
         private string _historyFolder = @"History\";
         private TimeSpan _historyPeriod = new TimeSpan(1, 0, 0, 0);
@@ -56,12 +54,6 @@ namespace Foreshow.Helper.FET.Model
         {
             get { return _historyPeriod; }
             set { _historyPeriod = value; }
-        }
-
-        public string CacheName
-        {
-            get { return Path.Combine(_logFolder, _cacheFolder, _cacheName); }
-            set { _cacheName = value; }
         }
 
         public string BackupFolder

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Foreshow.Helper.FET.Model.Traffic
+namespace Foreshow.Helper.FET.Model
 {
     [Serializable]
     public class TrafficNode : TrafficNodeInfo
@@ -35,20 +35,19 @@ namespace Foreshow.Helper.FET.Model.Traffic
         {
             get
             {
-                var info = "";
-                
+                string info = "";
+
                 info = info.Add(
-                            "GroupId: {0} \n NodeId: {1}\n".FormatString(GroupId, NetworkNodeId),
-                            "Group: {0}\n".FormatString(Group),
-                            "=".Repeat(80),
-                            "\tTime: {0}\n".FormatString(Time.ToString("yyy-MM-dd HH:mm:ss")),
-                            "\tResource AP If Status: {0}\n".FormatString(ResourceAPIfStatus),
-                            "\tInterfaceIn/OutPPS: {0}/{1}\n".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
-                            "\tUniversalIn/OutboundErrorPDU: {0}/{1}\n".FormatString(UniversalInboundErrorPDU,
-                    UniversalOutboundErrorPDU),
+                    "GroupId: {0} \n NodeId: {1}\n".FormatString(GroupId, NetworkNodeId),
+                    " ===  === ".Repeat(4),
+                    "\n\tTime: {0}\n".FormatString(Time.ToString("yyy-MM-dd HH:mm:ss")),
+                    "\tResource AP If Status: {0}\n".FormatString(ResourceAPIfStatus),
+                    "\tInterfaceIn/OutPPS: {0}/{1}\n".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
+                    "\tUniversalIn/OutboundErrorPDU: {0}/{1}\n".FormatString(UniversalInboundErrorPDU,
+                        UniversalOutboundErrorPDU),
                     "\tUniversalThroughputIn/OutboundBPS: {0}/{1}\n".FormatString(UniversalThroughputInboundBPS,
-                    UniversalThroughputOutboundBPS),
-                    "=".Repeat(80)
+                        UniversalThroughputOutboundBPS),
+                    " ===  === ".Repeat(4)
                     );
                 return info;
             }

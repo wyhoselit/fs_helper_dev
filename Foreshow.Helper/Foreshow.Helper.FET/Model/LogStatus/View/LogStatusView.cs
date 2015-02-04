@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Foreshow.Helper.FET.Model.LogStatus
+namespace Foreshow.Helper.FET.Model
 {
     internal class LogStatusView
     {

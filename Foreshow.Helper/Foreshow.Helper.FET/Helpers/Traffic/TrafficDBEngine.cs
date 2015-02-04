@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using Foreshow.Helper.FET.Model.Traffic;
+using Foreshow.Helper.FET.Model;
 
-namespace Foreshow.Helper.FET.Helpers.Traffic
+namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficDBEngine //: RepositoryBase<FETNetwork>
     {

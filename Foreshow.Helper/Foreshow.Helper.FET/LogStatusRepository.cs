@@ -3,9 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Foreshow.Helper.FET.Helpers;
-using Foreshow.Helper.FET.Helpers.LogStatus;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.FET.Model.LogStatus;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 

@@ -2,10 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Remoting.Messaging;
-using Foreshow.Helper.FET.Helpers.Traffic;
+using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.FET.Model.LogStatus;
-using Foreshow.Helper.FET.Model.Traffic;
 
 namespace Foreshow.Helper.FET.Sample
 {

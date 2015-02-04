@@ -3,11 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using CsvHelper;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.FET.Model.LogStatus;
 using Foreshow.Helper.Model;
 using log4net;
 
-namespace Foreshow.Helper.FET.Helpers.LogStatus
+namespace Foreshow.Helper.FET.Helpers
 {
     public class LogStatusEngine
     {

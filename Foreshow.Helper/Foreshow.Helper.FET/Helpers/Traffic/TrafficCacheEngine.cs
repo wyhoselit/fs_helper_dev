@@ -2,12 +2,11 @@
 using System.Collections.Generic;
 using System.IO;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using log4net;
 
-namespace Foreshow.Helper.FET.Helpers.Traffic
+namespace Foreshow.Helper.FET.Helpers
 {
     public static class TrafficCacheEngine
     {
@@ -74,25 +73,25 @@ namespace Foreshow.Helper.FET.Helpers.Traffic
             {
                 if (File.Exists(fileName))
                 {
-                    Logger.Info("SaveCacheFile: {0} history cache files already exist and delete it.".FormatString(
+                    Logger.Info("SaveCacheFile: {0} cache files already exist and delete it.".FormatString(
                         fileName));
                     File.Delete(fileName);
                 }
                 trafficNotesHistory.WriteToBinaryFile(fileName);
 
-                Logger.Info("SaveCacheFile: {0} history Saved. Info:\n {1} ".FormatString(
+                Logger.Info("SaveCacheFile: {0} Cache Saved. Info:\n {1} ".FormatString(
                     fileName,
                     trafficNotesHistory.Infomation
                     ));
 
                 //Logger.Warn("cache File: {0} no found".FormatString(fileName));
-                opStatus.Message = "Already save history Data.";
+                opStatus.Message = "Already save Cache Data.";
                 return opStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveCacheFile: Save History file error {0} Error.".FormatString(fileName), exp);
-                return OperationStatus.CreateFromException("Save History file error {0} Error.".FormatString(fileName),
+                Logger.Error("SaveCacheFile: Save Cache file error {0} Error.".FormatString(fileName), exp);
+                return OperationStatus.CreateFromException("Save Cache file error {0} Error.".FormatString(fileName),
                     exp);
             }
         }

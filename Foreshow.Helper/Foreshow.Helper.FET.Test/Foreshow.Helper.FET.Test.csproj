@@ -50,8 +50,25 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
-    <Compile Include="LogStatusTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TrafficNotesTest.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Foreshow.Helper.FET\Foreshow.Helper.FET.csproj">
+      <Project>{8010a542-6bf9-46bd-b86d-95b8090d30b4}</Project>
+      <Name>Foreshow.Helper.FET</Name>
+      <Private>True</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
+      <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
+      <Name>Foreshow.Helper.Model</Name>
+      <Private>True</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\Foreshow.Helper\Foreshow.Helper.csproj">
+      <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
+      <Name>Foreshow.Helper</Name>
+      <Private>True</Private>
+    </ProjectReference>
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

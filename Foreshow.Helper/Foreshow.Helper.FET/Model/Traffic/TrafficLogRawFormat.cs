@@ -1,4 +1,4 @@
-﻿namespace Foreshow.Helper.FET.Model.Traffic
+﻿namespace Foreshow.Helper.FET.Model
 {
     public class TrafficLogRawFormat
     {

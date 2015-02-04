@@ -203,3 +203,43 @@ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04
 [2015-02-03 18:27:03,269] [1](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:121) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
 [2015-02-03 18:27:04,128] [1](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:103) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficGroupSummary: Call GetTrafficGroupSummary 
 [2015-02-03 18:27:04,859] [1](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:121) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
+[2015-02-03 21:05:09,027] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:88) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficNodes: Call GetTrafficNodes 
+[2015-02-03 21:05:09,527] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:192) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
+[2015-02-03 21:05:09,550] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:112) [DEBUG] Foreshow.Helper.FET.Helpers.Traffic.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-03 21:05:09,553] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:124) [DEBUG] Foreshow.Helper.FET.Helpers.Traffic.TrafficHistoryEngine - GetLastHistoryData: There are 1 cache Files in Traffic\Cache\
+[2015-02-03 21:05:10,327] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficCacheEngine.cs:26) [ INFO] Foreshow.Helper.FET.Helpers.Traffic.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\TrafficNode-201403111500-201403111505.bin cache Info:
+ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-03 18:27
+ Total Number of Traffice Nodes: 15967 
+[2015-02-03 21:05:10,331] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:209) [ INFO] Foreshow.Helper.FET.TrafficRepository - cache Info 
+Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-03 18:27
+ Total Number of Traffice Nodes: 15967
+[2015-02-03 21:05:10,333] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:26) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call Update Traffic Log with Async
+[2015-02-03 21:05:10,333] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:52) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Start UpdateTrafficLog Async
+[2015-02-03 21:05:10,343] [4](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:34) [DEBUG] Foreshow.Helper.FET.Helpers.Traffic.TrafficEngine - No New log File in Folder [Traffic] to update.
+[2015-02-03 21:05:10,352] [4](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:47) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog span: 3 Milliseconds
+[2015-02-03 21:05:10,353] [4](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:61) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog Async Complete.
+[2015-02-03 21:05:14,341] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:121) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
+[2015-02-03 21:05:15,649] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:103) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficGroupSummary: Call GetTrafficGroupSummary 
+[2015-02-03 21:05:16,783] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:121) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
+[2015-02-03 23:12:09,417] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:88) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficNodes: Call GetTrafficNodes 
+[2015-02-03 23:12:09,598] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:192) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
+[2015-02-03 23:12:09,609] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:112) [DEBUG] Foreshow.Helper.FET.Helpers.Traffic.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-03 23:12:09,610] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:124) [DEBUG] Foreshow.Helper.FET.Helpers.Traffic.TrafficHistoryEngine - GetLastHistoryData: There are 1 cache Files in Traffic\Cache\
+[2015-02-03 23:12:10,167] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficCacheEngine.cs:26) [ INFO] Foreshow.Helper.FET.Helpers.Traffic.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Sample\bin\Release\Traffic\Cache\TrafficNode-201403111500-201403111505.bin cache Info:
+ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-03 18:27
+ Total Number of Traffice Nodes: 15967 
+[2015-02-03 23:12:10,170] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:209) [ INFO] Foreshow.Helper.FET.TrafficRepository - cache Info 
+Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-03 18:27
+ Total Number of Traffice Nodes: 15967
+[2015-02-03 23:12:10,172] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:26) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call Update Traffic Log with Async
+[2015-02-03 23:12:10,172] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:52) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Start UpdateTrafficLog Async
+[2015-02-03 23:12:10,181] [4](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:34) [DEBUG] Foreshow.Helper.FET.Helpers.Traffic.TrafficEngine - No New log File in Folder [Traffic] to update.
+[2015-02-03 23:12:10,185] [4](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:47) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog span: 3 Milliseconds
+[2015-02-03 23:12:10,185] [4](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:61) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog Async Complete.
+[2015-02-03 23:12:11,899] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:121) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 
+[2015-02-03 23:12:12,384] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:103) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficGroupSummary: Call GetTrafficGroupSummary 
+[2015-02-03 23:12:12,905] [10](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:121) [DEBUG] Foreshow.Helper.FET.TrafficRepository - Call GetTrafficGroupIDList 

@@ -1,9 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Foreshow.Helper.FET.Helpers;
 using Itenso.TimePeriod;
 
-namespace Foreshow.Helper.FET.Model.Traffic
+namespace Foreshow.Helper.FET.Model
 {
     [Serializable]
     public class TrafficNodes : List<TrafficNode>
@@ -19,6 +20,11 @@ namespace Foreshow.Helper.FET.Model.Traffic
                         timeRange
                     );
             }
+        }
+
+        public SummaryAnalysis SummaryAnalysis
+        {
+            get { return this.GetSummaryAnalysis(); }
         }
     }
 }

@@ -1,7 +1,7 @@
 ﻿using System;
 using Foreshow.Helper.Model;
 
-namespace Foreshow.Helper.FET.Model.Traffic
+namespace Foreshow.Helper.FET.Model
 {
     [Serializable]
     public class TrafficNodeHistory

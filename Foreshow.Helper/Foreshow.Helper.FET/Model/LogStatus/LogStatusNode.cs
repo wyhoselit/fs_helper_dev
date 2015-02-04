@@ -1,7 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace Foreshow.Helper.FET.Model.LogStatus
+namespace Foreshow.Helper.FET.Model
 {
     [Serializable]
     public class LogStatusNode

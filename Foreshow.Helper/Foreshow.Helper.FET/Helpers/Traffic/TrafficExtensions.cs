@@ -1,48 +1,153 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Foreshow.Helper.FET.Model.Traffic;
+using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
+using Itenso.TimePeriod;
 using log4net;
-using log4net.Repository.Hierarchy;
 
-namespace Foreshow.Helper.FET.Helpers.Traffic
+namespace Foreshow.Helper.FET.Helpers
 {
     public static class TrafficExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
 
+        public static SummaryAnalysis GetSummaryAnalysis(this TrafficNodes trafficNodes)
+        {
+            return trafficNodes.ToList().GetSummaryAnalysis();
+        }
+
+        public static SummaryAnalysis GetSummaryAnalysis(this List<TrafficNode> trafficNodes)
+        {
+            var summaryAnalysis = new SummaryAnalysis() { };
+
+            summaryAnalysis.TrafficNodeAnalysis = new Analysis
+            {
+                Count = (uint)trafficNodes.Count,
+                CompleteCase = (uint)trafficNodes.GetEmptyValue().Count,
+                TimeRange = new TimeRange(trafficNodes.Min(t => t.Time), trafficNodes.Max(t => t.Time))
+
+
+            };
+            summaryAnalysis.InterfaceInboundPPSAnalysis = trafficNodes
+                .Select(n => n.InterfaceInboundPPS)
+                .ToList()
+                .GetAnalysisData();
+            summaryAnalysis.InterfaceInboundPPSAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.InterfaceInboundPPSAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
+
+            summaryAnalysis.InterfaceOutboundPPSAnalysis = trafficNodes
+                .Select(n => n.InterfaceOutboundPPS)
+                .ToList()
+                .GetAnalysisData();
+            summaryAnalysis.InterfaceOutboundPPSAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.InterfaceOutboundPPSAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
+
+            summaryAnalysis.UniversalInboundErrorPDUAnalysis = trafficNodes
+               .Select(n => n.UniversalInboundErrorPDU)
+               .ToList()
+               .GetAnalysisData();
+            summaryAnalysis.UniversalInboundErrorPDUAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.UniversalInboundErrorPDUAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
+
+            summaryAnalysis.UniversalOutboundErrorPDUAnalysis = trafficNodes
+               .Select(n => n.UniversalOutboundErrorPDU)
+               .ToList()
+               .GetAnalysisData();
+            summaryAnalysis.UniversalOutboundErrorPDUAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.UniversalOutboundErrorPDUAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
+
+            summaryAnalysis.UniversalThroughputInboundBPSAnalysis = trafficNodes
+               .Select(n => n.UniversalThroughputInboundBPS)
+               .ToList()
+               .GetAnalysisData();
+            summaryAnalysis.UniversalThroughputInboundBPSAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.UniversalThroughputInboundBPSAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
+
+            summaryAnalysis.UniversalThroughputOutboundBPSAnalysis = trafficNodes
+               .Select(n => n.UniversalThroughputOutboundBPS)
+               .ToList()
+               .GetAnalysisData();
+            summaryAnalysis.UniversalThroughputOutboundBPSAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.UniversalThroughputOutboundBPSAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
+
+            return summaryAnalysis;
+        }
+
+        public static Analysis GetAnalysisData(this List<double?> dataset)
+        {
+            return dataset.Where(n=>n >= 0)
+                .Select(s => s.GetValueOrDefault())
+                .ToList()
+                .GetAnalysisData();
+        }
+
+        public static Analysis GetAnalysisData(this List<double> dataset)
+        {
+            var analysis = new Analysis();
+            //Complete only value >=0 in our case.
+            List<double> completeSet = dataset.Where(nc => nc >= 0)
+                .ToList();
+
+            if (completeSet.Count > 0)
+            {
+                analysis.CompleteCase = (uint) completeSet.Count;
+                analysis.Min = completeSet.Min();
+                analysis.Max = completeSet.Max();
+                analysis.Avg = completeSet.Average();
+                analysis.Sum = completeSet.Sum();
+                analysis.Mean = completeSet.Mean();
+                analysis.StandardDeviation = completeSet.StandardDeviation();
+                analysis.Median = completeSet.Median();
+                analysis.FirstQuartile = completeSet.FirstQuartile();
+                analysis.ThirdQuartile = completeSet.ThirdQuartile();
+            }
+            return analysis;
+        }
+
         public static List<TrafficGroupView> GroupSummary(this TrafficNodes nodeList)
         {
             return nodeList.GroupSummary(new TrafficFilter());
         }
+
         public static List<TrafficGroupView> GroupSummary(this TrafficNodes nodeList, TrafficFilter filter)
         {
             return nodeList.Filter(filter)
-                    .GroupBy(g => g.GroupId)
-                    .Select(g => new TrafficGroupView
-                    {
-                        GroupId = g.Key,
-                        Group = g.Last().Group,
-                        InterfaceInboundPPS = g.All(nu => nu.InterfaceInboundPPS == -1) ? -1 : 
-                                (g.Where(v => v.InterfaceInboundPPS >= 0)
-                                .Sum(x => x.InterfaceInboundPPS)) ?? -1,
-                        InterfaceOutboundPPS = g.All(nu => nu.InterfaceOutboundPPS == -1) ? -1 : 
-                                    (g.Where(v => v.InterfaceOutboundPPS >= 0)
+                .GroupBy(g => g.GroupId)
+                .Select(g => new TrafficGroupView
+                {
+                    GroupId = g.Key,
+                    Group = g.Last().Group,
+                    InterfaceInboundPPS = g.All(nu => nu.InterfaceInboundPPS == -1)
+                        ? -1
+                        : (g.Where(v => v.InterfaceInboundPPS >= 0)
+                            .Sum(x => x.InterfaceInboundPPS)) ?? -1,
+                    InterfaceOutboundPPS = g.All(nu => nu.InterfaceOutboundPPS == -1)
+                        ? -1
+                        : (g.Where(v => v.InterfaceOutboundPPS >= 0)
                             .Sum(x => x.InterfaceOutboundPPS)) ?? -1,
-                        UniversalInboundErrorPDU = g.All(nu => nu.UniversalInboundErrorPDU == -1) ? -1 : 
-                                (g.Where(v => v.UniversalInboundErrorPDU >= 0)
+                    UniversalInboundErrorPDU = g.All(nu => nu.UniversalInboundErrorPDU == -1)
+                        ? -1
+                        : (g.Where(v => v.UniversalInboundErrorPDU >= 0)
                             .Sum(x => x.UniversalInboundErrorPDU)) ?? -1,
-                        UniversalThroughputInboundBPS = g.All(nu => nu.UniversalThroughputInboundBPS == -1) ? -1 : 
-                                (g.Where(v => v.UniversalThroughputInboundBPS >= 0)
+                    UniversalThroughputInboundBPS = g.All(nu => nu.UniversalThroughputInboundBPS == -1)
+                        ? -1
+                        : (g.Where(v => v.UniversalThroughputInboundBPS >= 0)
                             .Sum(x => x.UniversalThroughputInboundBPS)) ?? -1,
-                        UniversalThroughputOutboundBPS = g.All(nu => nu.UniversalThroughputOutboundBPS == -1) ? -1 : 
-                                    (g.Where(v => v.UniversalThroughputOutboundBPS >= 0)
+                    UniversalThroughputOutboundBPS = g.All(nu => nu.UniversalThroughputOutboundBPS == -1)
+                        ? -1
+                        : (g.Where(v => v.UniversalThroughputOutboundBPS >= 0)
                             .Sum(x => x.UniversalThroughputOutboundBPS)) ?? -1,
-                        Time = g.Last().Time,
-                        NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
-                    }).ToList(); 
+                    Time = g.Last().Time,
+                    NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
+                }).ToList();
         }
+
+        public static TrafficNodes GetEmptyValue(this List<TrafficNode> nodeLists)
+        {
+            return nodeLists.ToTrafficNodes().GetEmptyValue(new TrafficFilter());
+        }
+
         public static TrafficNodes GetEmptyValue(this TrafficNodes nodeLists)
         {
             return nodeLists.GetEmptyValue(new TrafficFilter());
@@ -52,12 +157,12 @@ namespace Foreshow.Helper.FET.Helpers.Traffic
         {
             return nodeLists.Filter(filter)
                 .Where(n =>
-                    n.InterfaceInboundPPS.IsNull() || n.InterfaceInboundPPS == -1 
-                   || n.InterfaceOutboundPPS.IsNull() ||n.InterfaceOutboundPPS == -1
-                   || n.UniversalInboundErrorPDU.IsNull() || n.UniversalInboundErrorPDU == -1
-                   || n.UniversalOutboundErrorPDU.IsNull() || n.UniversalOutboundErrorPDU == -1
-                   || n.UniversalThroughputInboundBPS.IsNull() || n.UniversalThroughputInboundBPS == -1
-                   || n.UniversalThroughputOutboundBPS.IsNull() || n.UniversalThroughputOutboundBPS == -1
+                    n.InterfaceInboundPPS.IsNull() || n.InterfaceInboundPPS == -1
+                    || n.InterfaceOutboundPPS.IsNull() || n.InterfaceOutboundPPS == -1
+                    || n.UniversalInboundErrorPDU.IsNull() || n.UniversalInboundErrorPDU == -1
+                    || n.UniversalOutboundErrorPDU.IsNull() || n.UniversalOutboundErrorPDU == -1
+                    || n.UniversalThroughputInboundBPS.IsNull() || n.UniversalThroughputInboundBPS == -1
+                    || n.UniversalThroughputOutboundBPS.IsNull() || n.UniversalThroughputOutboundBPS ==-1
                 ).ToList().ToTrafficNodes();
         }
 
@@ -204,24 +309,30 @@ namespace Foreshow.Helper.FET.Helpers.Traffic
                             Group = n.Last().Group,
                             GroupId = n.Last().GroupId,
                             NetworkNodeId = n.Key,
-                            InterfaceInboundPPS = n.All(nu => nu.InterfaceInboundPPS == -1) ? -1 : 
-                                        (n.Where(v => v.InterfaceInboundPPS >= 0)
-                                .Sum(x => x.InterfaceInboundPPS)),
-                            InterfaceOutboundPPS = n.All(nu => nu.InterfaceOutboundPPS == -1) ? -1 : 
-                                        (n.Where(v => v.InterfaceOutboundPPS >= 0)
-                                .Sum(x => x.InterfaceOutboundPPS)),
-                            UniversalInboundErrorPDU = n.All(nu => nu.UniversalInboundErrorPDU == -1) ? -1 : 
-                                            (n.Where(v => v.UniversalInboundErrorPDU >= 0)
-                                .Sum(x => x.UniversalInboundErrorPDU)) ,
-                            UniversalOutboundErrorPDU = n.All(nu => nu.UniversalOutboundErrorPDU == -1) ? -1 :
-                                       (n.Where(v => v.UniversalOutboundErrorPDU >= 0)
-                           .Sum(x => x.UniversalInboundErrorPDU)),
-                            UniversalThroughputInboundBPS = n.All(nu => nu.UniversalThroughputInboundBPS == -1) ? -1 : 
-                                            (n.Where(v => v.UniversalThroughputInboundBPS >= 0)
-                                .Sum(x => x.UniversalThroughputInboundBPS)),
-                            UniversalThroughputOutboundBPS = n.All(nu => nu.UniversalThroughputOutboundBPS == -1) ? -1 : 
-                                            (n.Where(v => v.UniversalThroughputOutboundBPS >= 0)
-                                .Sum(x => x.UniversalThroughputOutboundBPS)),
+                            InterfaceInboundPPS = n.All(nu => nu.InterfaceInboundPPS == double.MinValue)
+                                ? -1
+                                : (n.Where(v => v.InterfaceInboundPPS >= 0)
+                                    .Sum(x => x.InterfaceInboundPPS)),
+                            InterfaceOutboundPPS = n.All(nu => nu.InterfaceOutboundPPS == double.MinValue)
+                                ? -1
+                                : (n.Where(v => v.InterfaceOutboundPPS >= 0)
+                                    .Sum(x => x.InterfaceOutboundPPS)),
+                            UniversalInboundErrorPDU = n.All(nu => nu.UniversalInboundErrorPDU == double.MinValue)
+                                ? -1
+                                : (n.Where(v => v.UniversalInboundErrorPDU >= 0)
+                                    .Sum(x => x.UniversalInboundErrorPDU)),
+                            UniversalOutboundErrorPDU = n.All(nu => nu.UniversalOutboundErrorPDU == double.MinValue)
+                                ? -1
+                                : (n.Where(v => v.UniversalOutboundErrorPDU >= 0)
+                                    .Sum(x => x.UniversalInboundErrorPDU)),
+                            UniversalThroughputInboundBPS = n.All(nu => nu.UniversalThroughputInboundBPS == double.MinValue)
+                                ? -1
+                                : (n.Where(v => v.UniversalThroughputInboundBPS >= 0)
+                                    .Sum(x => x.UniversalThroughputInboundBPS)),
+                            UniversalThroughputOutboundBPS = n.All(nu => nu.UniversalThroughputOutboundBPS == double.MinValue)
+                                ? -1
+                                : (n.Where(v => v.UniversalThroughputOutboundBPS >= 0)
+                                    .Sum(x => x.UniversalThroughputOutboundBPS)),
                             Time = n.Last().Time,
                             ResourceAPIfSpeed = n.Last().ResourceAPIfSpeed,
                             ResourceAPIfStatus = n.Last().ResourceAPIfStatus,
@@ -250,41 +361,7 @@ namespace Foreshow.Helper.FET.Helpers.Traffic
                 List<TrafficNode> result = rawDataList
                     .Select(raw => raw.ToTrafficNode())
                     .ToList();
-                TrafficNodes nodes = result.GroupBy(g => g.NetworkNodeId)
-                    .Select(n => new TrafficNode
-                    {
-                        Group = n.Last().Group,
-                        GroupId = n.Last().GroupId,
-                        NetworkNodeId = n.Key,
-                        InterfaceInboundPPS = n.All(nu => nu.InterfaceInboundPPS == -1)? -1 : 
-                                                            (n.Where(v => v.InterfaceInboundPPS >= 0)
-                                                            .Sum(x => x.InterfaceInboundPPS)),
-                        InterfaceOutboundPPS = n.All(nu => nu.InterfaceOutboundPPS == -1) ? -1 : 
-                                                        (n.Where(v => v.InterfaceOutboundPPS >= 0)
-                                                             .Sum(x => x.InterfaceOutboundPPS)),
-                        UniversalInboundErrorPDU = n.All(nu => nu.UniversalInboundErrorPDU == -1) ? -1 : 
-                                                (n.Where(v => v.UniversalInboundErrorPDU >= 0)
-                                                        .Sum(x => x.UniversalInboundErrorPDU)),
-                        UniversalOutboundErrorPDU = n.All(nu => nu.UniversalOutboundErrorPDU == -1) ? -1 : 
-                                        (n.Where(v => v.UniversalOutboundErrorPDU >= 0)
-                                                    .Sum(x => x.UniversalOutboundErrorPDU)),
-                        UniversalThroughputInboundBPS = n.All(nu => nu.UniversalThroughputInboundBPS == -1) ? -1 : 
-                                        (n.Where(v => v.UniversalThroughputInboundBPS >= 0)
-                            .Sum(x => x.UniversalThroughputInboundBPS)),
-                        UniversalThroughputOutboundBPS = n.All(nu => nu.UniversalThroughputOutboundBPS == -1) ? -1 : 
-                                                (n.Where(v => v.UniversalThroughputOutboundBPS >= 0)
-                            .Sum(x => x.UniversalThroughputOutboundBPS)) ,
-                        Time = n.Last().Time,
-                        ResourceAPIfSpeed = n.Last().ResourceAPIfSpeed,
-                        ResourceAPIfStatus = n.Last().ResourceAPIfStatus,
-                        ResourceAPIfType = n.Last().ResourceAPIfType,
-                        ResourceSysName = n.Last().ResourceSysName,
-                        ResourceAPIfName = n.Last().ResourceAPIfName,
-                        //duplicate with id.//ResourceName = n.Last().ResourceName,
-                        ResourceLabel = n.Last().ResourceLabel
-                    }).ToList().ToTrafficNodes();
-
-                return nodes;
+                return result.ToTrafficNodes().ToGroupByNodeId();
             }
             catch (Exception exp)
             {

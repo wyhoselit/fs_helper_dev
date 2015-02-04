@@ -52,10 +52,34 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="FSLibs\Foreshow.Helper.FET.dll.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="FSLibs\Logger.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="Logger.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="packages.config" />
+    <None Include="SampleLog\Traffic\A20140311.1505+0800-20140311.1510+0800_timeseriesraw.csv.delme">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleLog\Traffic\A20140311.1510+0800-20140311.1515+0800_timeseriesraw.csv.delme">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleLog\Traffic\A20140311.1515+0800-20140311.1520+0800_timeseriesraw.csv.delme">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleLog\Traffic\A20140311.1520+0800-20140311.1525+0800_timeseriesraw.csv.delme">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleLog\Traffic\A20140311.1525+0800-20140311.1530+0800_timeseriesraw.csv.delme">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helpers\csvMapping.cs" />
@@ -77,6 +101,8 @@
     <Compile Include="Model\LogStatus\LogStatusNode.cs" />
     <Compile Include="Model\LogStatus\LogStatusRawFormat.cs" />
     <Compile Include="Model\LogStatus\View\LogStatusView.cs" />
+    <Compile Include="Model\Analysis.cs" />
+    <Compile Include="Model\Traffic\SummaryAnalysis.cs" />
     <Compile Include="Model\Traffic\TrafficNodeInfo.cs" />
     <Compile Include="Model\Traffic\TrafficFilter.cs" />
     <Compile Include="Model\Traffic\View\TrafficGroupIDListView.cs" />
@@ -141,6 +167,51 @@
       <ProductName>Windows Installer 4.5</ProductName>
       <Install>true</Install>
     </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="FSLibs\CsvHelper.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\CsvHelper.pdb">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\CsvHelper.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\de\Itenso.TimePeriod.resources.dll" />
+    <Content Include="FSLibs\Foreshow.Helper.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\Foreshow.Helper.FET.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\Foreshow.Helper.FET.pdb">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\Foreshow.Helper.Model.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\Foreshow.Helper.Model.pdb">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\Foreshow.Helper.pdb">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\Itenso.TimePeriod.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\log4net.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\log4net.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\Newtonsoft.Json.dll">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="FSLibs\Newtonsoft.Json.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -40,13 +40,6 @@ namespace Foreshow.Helper
             return values.Any(value.EndsWith);
         }
 
-        public static double TryGetDouble(this string val)
-        {
-            //http://stackoverflow.com/questions/16613224/can-i-use-a-tryparse-inside-linq-comparable
-            double d;
-            bool success = double.TryParse(val, out d);
-            return success ? d : -1;
-        }
 
         public static T Convert<T>(this string input)
         {
@@ -241,36 +234,6 @@ namespace Foreshow.Helper
         {
             var regex = new Regex(pattern);
             return regex.Replace(value, replacement);
-        }
-
-        public static long ToInt16(this string value)
-        {
-            Int16 result = 0;
-
-            if (!string.IsNullOrEmpty(value))
-                Int16.TryParse(value, out result);
-
-            return result;
-        }
-
-        public static long ToInt32(this string value)
-        {
-            Int32 result = 0;
-
-            if (!string.IsNullOrEmpty(value))
-                Int32.TryParse(value, out result);
-
-            return result;
-        }
-
-        public static long ToInt64(this string value)
-        {
-            Int64 result = 0;
-
-            if (!string.IsNullOrEmpty(value))
-                Int64.TryParse(value, out result);
-
-            return result;
         }
 
         public static string Extension(this string value)

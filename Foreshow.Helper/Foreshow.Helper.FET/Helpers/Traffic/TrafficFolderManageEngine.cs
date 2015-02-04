@@ -6,7 +6,7 @@ using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Windows;
 using log4net;
 
-namespace Foreshow.Helper.FET.Helpers.Traffic
+namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficFolderManageEngine
     {

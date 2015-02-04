@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.FET.Model.LogStatus;
 
-namespace Foreshow.Helper.FET.Helpers.LogStatus
+namespace Foreshow.Helper.FET.Helpers
 {
     public static class LogStatusExtensions
     {
