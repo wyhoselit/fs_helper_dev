@@ -30,8 +30,7 @@ namespace Foreshow.Helper.FET
 
         public void UpdateTrafficLog(bool async = true)
         {
-            async = false; 
-            // TODO async have Tread A Thread­Abor­tEx­cep­tion is thrown in a thread pool thread, because Abort was called.
+            
             Logger.Debug("UpdateTrafficLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
             // http://stackoverflow.com/questions/5290690/creating-a-new-background-thread-each-time-i-invoke-specific-method
             UpdateTrafficToCall updateTraffic = () =>
@@ -62,6 +61,8 @@ namespace Foreshow.Helper.FET
             };
             if (async)
             {
+
+                // TODO async have Tread A Thread­Abor­tEx­cep­tion is thrown in a thread pool thread, because Abort was called.
                 //TaskList.Add(BackgroundUpdateTrafficLog());
                     
                 //http://stackoverflow.com/questions/2528907/spawn-multiple-threads-for-work-then-wait-until-all-finished
@@ -267,7 +268,7 @@ namespace Foreshow.Helper.FET
 
             // Need to Check any new Raw data.
             //update or get new .
-            UpdateTrafficLog(async);
+            UpdateTrafficLog(false);
             //Already Load
             //Task.WaitAll(TaskList.ToArray());
             return opStatus;
