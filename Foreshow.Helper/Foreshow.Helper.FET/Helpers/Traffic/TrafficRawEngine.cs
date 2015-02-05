@@ -14,8 +14,7 @@ namespace Foreshow.Helper.FET.Helpers
     //http://www.codeproject.com/Articles/24948/Three-Ways-To-Extend-A-Class
     public static class TrafficRawEngine
     {
-        public delegate void Func();
-
+        
         #region Update Log Files
 
         public static List<TrafficNodes> UpdateTrafficFromRaw(this TrafficEngine engine)
@@ -30,71 +29,95 @@ namespace Foreshow.Helper.FET.Helpers
 
                 if (currentLogs.Count == 0)
                 {
-                    Logger.Debug("No New log File in Folder [{0}] to update.".FormatString(
+                    Logger.Debug("UpdateTrafficFromRaw: No New log File in Folder [{0}] to update.".FormatString(
                         _configuration.LogFolder
                         ));
+                    return allTrafficLog;
                 }
-                else
+                //Lock File
+                var lockFiles = new List<string>();
+
+                foreach (string currentLog in currentLogs)
                 {
-                    foreach (string currentLog in currentLogs)
+                    Logger.Debug("UpdateTrafficFromRaw: currentLog {0} File will be lock.".FormatString(currentLog));
+
+                    string lockFile = currentLog + ".lock";
+                    OperationStatus mvStatus = fileHelper.MoveFile(currentLog, lockFile, 10);
+                    if (mvStatus.Status)
                     {
-                        Logger.Debug("Try to parse {0}".FormatString(currentLog));
+                        lockFiles.Add(lockFile);
+                    }
+                    else
+                    {
+                        Logger.Warn("UpdateTrafficFromRaw: Cannot Lock {0} File.".FormatString(currentLog));
+                    }
+                }
+                foreach (string lockFile in lockFiles)
+                {
+                    Logger.Debug("UpdateTrafficFromRaw: Try to parse {0}".FormatString(lockFile));
 
-                        TrafficNodes nodeData = ParseTrafficLog(currentLog);
+                    TrafficNodes nodesData = ParseTrafficLog(lockFile);
 
-                        if (nodeData.Count > 0)
-                        {
-                            allTrafficLog.Add(nodeData);
-                        }
+                    if (nodesData.Count > 0)
+                    {
+                        allTrafficLog.Add(nodesData);
                     }
                 }
             }
             catch (Exception exp)
             {
-                Logger.Error("Error in UpdateTrafficFromRaw", exp);
+                Logger.Error("UpdateTrafficFromRaw: Exception Error", exp);
             }
 
             return allTrafficLog;
         }
 
-        private static TrafficNodes ParseTrafficLog(string currentLog)
+        private static TrafficNodes ParseTrafficLog(string lockFile)
         {
             var trafficNote = new TrafficNodes();
             Stopwatch thisTimer = Stopwatch.StartNew();
             IFileHelper fileHelper = new FileHelper();
-            string lockFile = currentLog + ".lock";
             try
             {
-                if (!File.Exists(currentLog))
+                if (!File.Exists(lockFile))
                 {
-                    Logger.Warn("Raw Log File: {0} not Exists. ".FormatString(currentLog));
+                    Logger.Warn("ParseTrafficLog: Raw Log File: {0} not Exists. "
+                        .FormatString(lockFile));
                     thisTimer.Stop();
                     return trafficNote;
                 }
-
-                OperationStatus moveOpStatus = fileHelper.MoveFile(currentLog, lockFile);
-                if (!moveOpStatus.Status)
+                if (File.Exists(lockFile))
                 {
-                    Logger.Error("Cannot lock file {0}".FormatString(currentLog));
-                    //return moveOpStatus;
-                    lockFile = currentLog;
+                    trafficNote = GetTrafficNodesById(lockFile);
+
+                    if (trafficNote.Any())
+                    {
+                        Logger.Debug("ParseTrafficLog: {0} File Info \n {1}".FormatString(
+                            lockFile,
+                            trafficNote.Infomation
+                            ));
+                        string successFileName = lockFile.GetFileName().Replace(".lock", ".success");
+
+                        string successFile = Path.Combine(_configuration.LogFolder, successFileName);
+
+                        fileHelper.MoveFile(lockFile, successFile, 10);
+
+                        var historyEngine = new TrafficHistoryEngine(_configuration);
+
+                        historyEngine.SaveTrafficHistory(trafficNote, successFile);
+                    }
+                    else
+                    {
+                        Logger.Warn("ParseTrafficLog: {0} File is Empty Row?".FormatString(
+                            lockFile
+                            ));
+                        string errFileName = lockFile.GetFileName().Replace(".lock", ".err");
+
+                        string errFile = Path.Combine(_configuration.LogFolder, errFileName);
+
+                        fileHelper.MoveFile(lockFile, errFile, 10);
+                    }
                 }
-
-                trafficNote = GetTrafficNodesById(lockFile);
-
-                
-                Logger.Debug("{0} File Info \n {1}".FormatString(
-                    lockFile,
-                    trafficNote.Infomation
-                    ));
-
-                string successFileName = lockFile.GetFileName().Replace(".lock", ".success");
-                string successFile = Path.Combine(_configuration.LogFolder, successFileName);
-                fileHelper.MoveFile(lockFile, successFile);
-
-                var historyEngine = new TrafficHistoryEngine(_configuration);
-
-                historyEngine.SaveTrafficHistory(trafficNote, successFile);
             }
             catch (Exception exp)
             {
@@ -103,11 +126,11 @@ namespace Foreshow.Helper.FET.Helpers
                 string backupFile = Path.Combine(_configuration.BackupFolder, errorFile);
                 fileHelper.MoveFile(lockFile, backupFile);
 
-                Logger.Error("Error Parsing File {0} ".FormatString(lockFile), exp);
+                Logger.Error("ParseTrafficLog: Error Parsing File {0} ".FormatString(lockFile), exp);
             }
             thisTimer.Stop();
-            Logger.Debug("Parsing Log File {0} span: {1}".FormatString(
-                currentLog,
+            Logger.Debug("ParseTrafficLog: Parsing Log File {0} span: {1}".FormatString(
+                lockFile,
                 thisTimer.Elapsed.ToFriendlyDisplay()
                 ));
 
@@ -170,11 +193,11 @@ namespace Foreshow.Helper.FET.Helpers
                     ), exp);
             }
             opStatus.Stopwatch.Stop();
-            Logger.Debug("{0} file span: {1} convert to RawFormat".FormatString(
+            Logger.Debug("GetLogRawData: {0} file span: {1} convert to RawFormat".FormatString(
                 fileName,
                 opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
                 ));
-            Logger.Info("{0} files have {1} rows.".FormatString(fileName,
+            Logger.Info("GetLogRawData: {0} files have {1} rows.".FormatString(fileName,
                 logRawDataList.Count
                 )
                 );

@@ -13,20 +13,25 @@ namespace Foreshow.Helper
 
         public static double FirstQuartile(this IEnumerable<double> list)
         {
+            if (list.Count() < 4) return default(double);
+
             return GetQuartile(list, 0.25);
         }
         public static double ThirdQuartile(this IEnumerable<double> list)
         {
+            if (list.Count() < 4) return default(double);
             return GetQuartile(list, 0.75);
         }
 
         public static double MiddleQuartile(this IEnumerable<double> list)
         {
+            if (list.Count() < 4) return default(double);
             return GetQuartile(list, 0.50);
         }
 
         public static double InterQuartileRange(this IEnumerable<double> list)
         {
+            if (list.Count() < 4) return default(double);
             return list.ThirdQuartile() - list.FirstQuartile();
         }
 
@@ -100,22 +105,31 @@ namespace Foreshow.Helper
             List<double> orderList = listDoubles
                 .OrderBy(n => n)
                 .ToList();
+            
             int listSize = orderList.Count;
             double result;
-            if (listSize%2 == 0) //even
+            if (listSize != 2)
             {
-                int midIndex = listSize/2;
-                result = (
-                    (orderList.ElementAt(midIndex - 1)
-                     + orderList.ElementAt(midIndex)
-                        )/2);
+                if (listSize%2 == 0) //even
+                {
+                    int midIndex = listSize/2;
+                    result = (
+                        (orderList.ElementAt(midIndex - 1)
+                         + orderList.ElementAt(midIndex)
+                            )/2);
+                }
+                else //odd
+                {
+                    double element = (double) listSize/2;
+                    element = Math.Round(element, MidpointRounding.AwayFromZero);
+                    result = orderList.ElementAt((int) (element - 1));
+                }
             }
-            else //odd
+            else
             {
-                double element = (double) listSize/2;
-                element = Math.Round(element, MidpointRounding.AwayFromZero);
-                result = orderList.ElementAt((int) (element - 1));
+                result = (orderList.ElementAt(0) + orderList.ElementAt(1))/2;
             }
+
             return result;
         }
 

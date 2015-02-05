@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -19,7 +20,7 @@ namespace Foreshow.Helper.FET.Test
         public void TrafficRepoFirstTimeTest()
         {
             //arrange
-            var totalNodes = 15967;
+            int totalNodes = 15967;
             var config = new LogFileConfiguration
             {
                 LogFolder = @"SampleLog\Traffic"
@@ -33,11 +34,11 @@ namespace Foreshow.Helper.FET.Test
                     histFile + ".bk"
                     );
 
-                var opStatus = fileHelper.MoveFile(histFile, histFile + ".bk");
-                Console.WriteLine("History Move Result: {0}",opStatus.Message);
+                OperationStatus opStatus = fileHelper.MoveFile(histFile, histFile + ".bk");
+                Console.WriteLine("History Move Result: {0}", opStatus.Message);
                 Assert.AreEqual(true, opStatus.Status);
             }
-            
+
             Console.WriteLine("=====".Repeat(4) + "\n\n");
             // Clear Cache
             foreach (string cacheFile in fileHelper.GetAllFiles(trafficRepo.Configuration.CacheFolder, ".bin"))
@@ -45,7 +46,7 @@ namespace Foreshow.Helper.FET.Test
                 Console.WriteLine("Moving {0} => {1}", cacheFile,
                     cacheFile + ".bk"
                     );
-                var opStatus = fileHelper.MoveFile(cacheFile, cacheFile + ".bk");
+                OperationStatus opStatus = fileHelper.MoveFile(cacheFile, cacheFile + ".bk");
                 Console.WriteLine("Cache Move Result: {0}", opStatus.Message);
                 Assert.AreEqual(true, opStatus.Status);
             }
@@ -59,7 +60,7 @@ namespace Foreshow.Helper.FET.Test
                 Console.WriteLine("Moving {0} => {1}", bkFile,
                     logFile
                     );
-                var opStatus = fileHelper.MoveFile(bkFile, logFile);
+                OperationStatus opStatus = fileHelper.MoveFile(bkFile, logFile);
                 Console.WriteLine("backup Move Result: {0}", opStatus.Message);
                 Assert.AreEqual(true, opStatus.Status);
             }
@@ -103,12 +104,10 @@ namespace Foreshow.Helper.FET.Test
             if (logCount.Count > 0)
             {
                 Console.WriteLine("All Log file need to be saved in {0}. and we found {1} file : {2}",
-                 trafficRepo.Configuration.LogFolder,
-                 logCount.Count,
-                 logCount.FirstOrDefault().GetFileName()); 
+                    trafficRepo.Configuration.LogFolder,
+                    logCount.Count,
+                    logCount.FirstOrDefault().GetFileName());
             }
-            
-
         }
 
         [TestMethod]
@@ -116,7 +115,7 @@ namespace Foreshow.Helper.FET.Test
         public void GetTrafficGroupIdListTest()
         {
             //arrange
-            var totalGroup = 112;
+            int totalGroup = 112;
 
             //act
             var config = new LogFileConfiguration
@@ -126,7 +125,7 @@ namespace Foreshow.Helper.FET.Test
             ITrafficRepository trafficRepo = new TrafficRepository(config);
 
 
-            var trafficGroupList = trafficRepo.GetTrafficGroupIdList();
+            List<TrafficGroupIDListView> trafficGroupList = trafficRepo.GetTrafficGroupIdList();
             Console.WriteLine("Number of GroupIdList {0}".FormatString(trafficGroupList.Count));
 
             Console.WriteLine("=====".Repeat(4) + "\n\n");
@@ -162,7 +161,7 @@ namespace Foreshow.Helper.FET.Test
         public void GetTrafficGroupIdListFilterTest()
         {
             //arrange
-            var totalGroup = 112;
+            int totalGroup = 112;
             //var totalNodes = 15967;
 
             //act
@@ -176,7 +175,7 @@ namespace Foreshow.Helper.FET.Test
                 GroupId = "FKHPE",
                 GroupIds = new List<string> {"NH220-"}
             };
-            var trafficFilterList = trafficRepo.GetTrafficGroupIdList(filter);
+            List<TrafficGroupIDListView> trafficFilterList = trafficRepo.GetTrafficGroupIdList(filter);
             Console.WriteLine("Number of GroupIdList {0}".FormatString(trafficFilterList.Count));
 
             Console.WriteLine("=====".Repeat(4) + "\n\n");
@@ -209,20 +208,121 @@ namespace Foreshow.Helper.FET.Test
             }
         }
 
+        [TestMethod]
+        [TestCategory("Traffic.Group")]
         public void GetTrafficGroupSummaryTest()
         {
-            LogFileConfiguration config = new LogFileConfiguration
+            int totalGroup = 112;
+            var config = new LogFileConfiguration
             {
                 LogFolder = @"SampleLog\Traffic"
             };
             ITrafficRepository trafficRepo = new TrafficRepository(config);
+            List<TrafficGroupView> groupSummary = trafficRepo.GetTrafficGroupSummary();
+            Assert.AreEqual(totalGroup, groupSummary.Count);
+
+            Console.WriteLine("Total Group: {0}", groupSummary.Count);
+            foreach (TrafficGroupView trafficGroupView in groupSummary
+                .OrderByDescending(o => o.NetworkNodeList.Count)
+                .Take(10))
+            {
+                Console.WriteLine("GroupID: {0} - NodeCount:{1}",
+                    trafficGroupView.GroupId,
+                    trafficGroupView.NetworkNodeList.Count);
+                Console.WriteLine("Total InterfaceIn/OutboundPPS:{0}/{1}",
+                    trafficGroupView.InterfaceInboundPPS
+                    , trafficGroupView.InterfaceOutboundPPS);
+                Console.WriteLine("Total UniversalIn/OutboundErrorPDU: {0}/{1}",
+                    trafficGroupView.UniversalInboundErrorPDU,
+                    trafficGroupView.UniversalOutboundErrorPDU);
+                Console.WriteLine("Total UniversalThroughputIn/OutboundBPS: {0}/{1}",
+                    trafficGroupView.UniversalThroughputInboundBPS,
+                    trafficGroupView.UniversalThroughputOutboundBPS);
+
+                Console.WriteLine("Summary of InterfaceInboundPPSAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.InterfaceInboundPPSAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+                Console.WriteLine("Summary of InterfaceOutboundPPSAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.InterfaceOutboundPPSAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+                Console.WriteLine("Summary of UniversalInboundErrorPDUAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalInboundErrorPDUAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+                Console.WriteLine("Summary of UniversalOutboundErrorPDUAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalOutboundErrorPDUAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+                Console.WriteLine("Summary of UniversalThroughputInboundBPSAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalThroughputInboundBPSAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+
+                Console.WriteLine("Summary of UniversalThroughputOutboundBPSAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalThroughputOutboundBPSAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+            }
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Group")]
+        public void GetTrafficGroupSummaryFilterTest()
+        {
+            int totalGroup = 1;
+            var config = new LogFileConfiguration
+            {
+                LogFolder = @"SampleLog\Traffic"
+            };
+            ITrafficRepository trafficRepo = new TrafficRepository(config);
+            var filter = new TrafficFilter
+            {
+                GroupId = "NH220-RT-ASR1K-1"
+            };
+
+            List<TrafficGroupView> groupSummary = trafficRepo.GetTrafficGroupSummary(filter);
+            Assert.AreEqual(totalGroup, groupSummary.Count);
+
+            Console.WriteLine("Total Group: {0}", groupSummary.Count);
+            foreach (TrafficGroupView trafficGroupView in groupSummary
+                .OrderByDescending(o => o.NetworkNodeList.Count)
+                .Take(10))
+            {
+                Console.WriteLine("GroupID: {0} - NodeCount:{1}",
+                    trafficGroupView.GroupId,
+                    trafficGroupView.NetworkNodeList.Count);
+                Console.WriteLine("Total InterfaceIn/OutboundPPS:{0}/{1}",
+                    trafficGroupView.InterfaceInboundPPS
+                    , trafficGroupView.InterfaceOutboundPPS);
+                Console.WriteLine("Total UniversalIn/OutboundErrorPDU: {0}/{1}",
+                    trafficGroupView.UniversalInboundErrorPDU,
+                    trafficGroupView.UniversalOutboundErrorPDU);
+                Console.WriteLine("Total UniversalThroughputIn/OutboundBPS: {0}/{1}",
+                    trafficGroupView.UniversalThroughputInboundBPS,
+                    trafficGroupView.UniversalThroughputOutboundBPS);
+
+                Console.WriteLine("Summary of InterfaceInboundPPSAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.InterfaceInboundPPSAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+                Console.WriteLine("Summary of InterfaceOutboundPPSAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.InterfaceOutboundPPSAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+                Console.WriteLine("Summary of UniversalInboundErrorPDUAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalInboundErrorPDUAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+                Console.WriteLine("Summary of UniversalOutboundErrorPDUAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalOutboundErrorPDUAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+                Console.WriteLine("Summary of UniversalThroughputInboundBPSAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalThroughputInboundBPSAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+
+                Console.WriteLine("Summary of UniversalThroughputOutboundBPSAnalysis Node.");
+                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalThroughputOutboundBPSAnalysis.Infomation);
+                Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
+            }
         }
 
         [TestMethod]
         [TestCategory("Traffic.Node")]
         public void GetEmptyValueTest()
         {
-
             const int totalNodes = 15967;
 
             var config = new LogFileConfiguration
@@ -230,7 +330,7 @@ namespace Foreshow.Helper.FET.Test
                 LogFolder = @"SampleLog\Traffic"
             };
             ITrafficRepository trafficRepo = new TrafficRepository(config);
-            var emptyNodes = trafficRepo.GetTrafficNodes().GetEmptyValue();
+            TrafficNodes emptyNodes = trafficRepo.GetTrafficNodes().GetEmptyValue();
 
             Console.WriteLine("There are {0} non Complete Nodes", emptyNodes.Count);
             Console.WriteLine("=====".Repeat(4) + "\n\n");
@@ -238,12 +338,12 @@ namespace Foreshow.Helper.FET.Test
             Assert.AreNotEqual(totalNodes, emptyNodes.Count);
 
             Console.WriteLine("Sample 10 nodes.");
-            PrintTrafficeNote(emptyNodes.Take(10),10);
+            PrintTrafficeNote(emptyNodes.Take(10), 10);
 
             Console.WriteLine("Sample 5 interfaceInbound nodes.");
             PrintTrafficeNote(emptyNodes
                 .OrderBy(o => o.InterfaceInboundPPS)
-                .Take(5)) ;
+                .Take(5));
 
             Console.WriteLine("Sample 5 InterfaceOutboundPPS nodes.");
             PrintTrafficeNote(emptyNodes
@@ -264,51 +364,46 @@ namespace Foreshow.Helper.FET.Test
             Console.WriteLine("Sample 5 UniversalThroughputInboundBPS nodes.");
             PrintTrafficeNote(emptyNodes
                 .OrderBy(o => o.UniversalThroughputInboundBPS)
-                .Take(5)); 
+                .Take(5));
 
             Console.WriteLine("Sample 5 UniversalThroughputOutboundBPS nodes.");
             PrintTrafficeNote(emptyNodes
                 .OrderBy(o => o.UniversalThroughputOutboundBPS)
                 .Take(5));
-
         }
 
         private void PrintTrafficeNote(IEnumerable<TrafficNode> trafficNodes, int limit = 5)
         {
             Console.WriteLine("=== === ".Repeat(4) + "\n\n");
-            foreach (var trafficNode in trafficNodes
-               .Take(limit))
+            foreach (TrafficNode trafficNode in trafficNodes
+                .Take(limit))
             {
                 Console.WriteLine(trafficNode.Information);
             }
 
-            Console.WriteLine("  =====  ".Repeat(4) + "\n\n"); 
+            Console.WriteLine("  =====  ".Repeat(4) + "\n\n");
         }
 
         [TestMethod]
         [TestCategory("Traffic.Node")]
         public void GetTrafficNodesTest()
         {
-            LogFileConfiguration config = new LogFileConfiguration
+            var config = new LogFileConfiguration
             {
                 LogFolder = @"SampleLog\Traffic"
             };
             ITrafficRepository trafficRepo = new TrafficRepository(config);
             const int totalNodes = 15967;
-            var allNodes = trafficRepo.GetTrafficNodes();
+            TrafficNodes allNodes = trafficRepo.GetTrafficNodes();
 
-            Assert.AreEqual(expected: totalNodes,actual: allNodes.Count);
+            Assert.AreEqual(totalNodes, allNodes.Count);
 
-            
+
             Console.WriteLine("Empty interfaceInbound: {0}",
-                
-                (allNodes.Select(n=>n.InterfaceInboundPPS).Count(x => x<0))
-
+                (allNodes.Select(n => n.InterfaceInboundPPS).Count(x => x < 0))
                 );
             Console.WriteLine("Empty interfaceInbound: {0}",
-
                 (allNodes.Select(n => n.InterfaceInboundPPS).Count(x => x < 0))
-
                 );
             Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
 
@@ -320,7 +415,7 @@ namespace Foreshow.Helper.FET.Test
             Console.WriteLine(allNodes.SummaryAnalysis.InterfaceInboundPPSAnalysis.Infomation);
             Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
 
-            PrintTrafficeNote(allNodes.OrderBy(o=> o.InterfaceInboundPPS).Take(5));
+            PrintTrafficeNote(allNodes.OrderBy(o => o.InterfaceInboundPPS).Take(5));
 
             Console.WriteLine("Summary of InterfaceOutboundPPS.");
             Console.WriteLine(allNodes.SummaryAnalysis.InterfaceOutboundPPSAnalysis.Infomation);
@@ -348,7 +443,6 @@ namespace Foreshow.Helper.FET.Test
             Console.WriteLine(allNodes.SummaryAnalysis.UniversalThroughputOutboundBPSAnalysis.Infomation);
             Console.WriteLine(" ===== ".Repeat(4) + "\n\n");
             PrintTrafficeNote(allNodes.OrderBy(o => o.UniversalThroughputOutboundBPS).Take(5));
-
         }
     }
 }

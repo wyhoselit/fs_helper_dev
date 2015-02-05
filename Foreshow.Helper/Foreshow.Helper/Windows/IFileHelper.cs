@@ -18,6 +18,10 @@ namespace Foreshow.Helper.Windows
         IEnumerable<FileInfo> GetFilesInfo(string path, List<string> searchPatterns,
             SearchOption searchOption = SearchOption.TopDirectoryOnly);
 
-        OperationStatus MoveFile(string source, string target);
+        OperationStatus MoveFile(string source, string target, int waitForUnlockTime = 0);
+        OperationStatus DeleteFile(string filePath, int waitForUnlockTime = 0);
+        bool IsFileLocked(string filePath, int retryTime = 0);
+        bool TryOpenRead(string path, int timeout, out FileStream file);
+
     }
 }

@@ -1,0 +1,134 @@
+[2015-02-05 10:38:37,858] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:106) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficGroupSummary: Call GetTrafficGroupSummary 
+[2015-02-05 10:38:37,894] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:195) [DEBUG] Foreshow.Helper.FET.TrafficRepository - trafficNodes not in memory.
+[2015-02-05 10:38:37,901] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:111) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-05 10:38:37,904] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:119) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 1 cache Files in SampleLog\Traffic\Cache\
+[2015-02-05 10:38:38,685] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficCacheEngine.cs:25) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\bin\Release\SampleLog\Traffic\Cache\TrafficNode-201403111500-201403111505.bin cache Info:
+ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-04 21:19
+ Total Number of Traffice Nodes: 15967 
+[2015-02-05 10:38:38,688] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:212) [ INFO] Foreshow.Helper.FET.TrafficRepository - cache Info 
+Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-04 21:19
+ Total Number of Traffice Nodes: 15967
+[2015-02-05 10:38:38,689] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:25) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call Update Traffic Log with Async
+[2015-02-05 10:38:38,691] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:32) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call update Traffic From raw
+[2015-02-05 10:38:38,700] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:58) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - UpdateTrafficFromRaw: Try to parse SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock
+[2015-02-05 10:38:38,774] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:175) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - GetLogRawData: SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock
+[2015-02-05 10:38:39,576] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\OperationStatus.cs:91) [ERROR] Foreshow.Helper.Model.OperationStatus - OperationStatus: IsFileLocked: SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock IOException  
+[2015-02-05 10:38:39,614] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\OperationStatus.cs:94) [ERROR] Foreshow.Helper.Model.OperationStatus - OperationStatus: Exception
+ Could not find file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock'.
+[2015-02-05 10:38:39,647] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\OperationStatus.cs:98) [ERROR] Foreshow.Helper.Model.OperationStatus - OperationStatus: StackTrace
+    at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.FileStream.Init(String path, FileMode mode, FileAccess access, Int32 rights, Boolean useRights, FileShare share, Int32 bufferSize, FileOptions options, SECURITY_ATTRIBUTES secAttrs, String msgPath, Boolean bFromProxy, Boolean useLongPath, Boolean checkHost)
+   at System.IO.FileStream..ctor(String path, FileMode mode, FileAccess access, FileShare share)
+   at Foreshow.Helper.Windows.FileHelper.IsFileLocked(String filePath, Int32 retryTime) in f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper\Windows\FileHelper.cs:line 60
+[2015-02-05 10:38:39,653] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\OperationStatus.cs:91) [ERROR] Foreshow.Helper.Model.OperationStatus - OperationStatus: MoveFile: Error Moving File SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock to SampleLog\Traffic\Backup\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.err
+[2015-02-05 10:38:39,656] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\OperationStatus.cs:94) [ERROR] Foreshow.Helper.Model.OperationStatus - OperationStatus: Exception
+ Could not find file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock'.
+[2015-02-05 10:38:39,665] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\OperationStatus.cs:98) [ERROR] Foreshow.Helper.Model.OperationStatus - OperationStatus: StackTrace
+    at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.File.InternalMove(String sourceFileName, String destFileName, Boolean checkHost)
+   at Foreshow.Helper.Windows.FileHelper.MoveFile(String source, String target, Int32 waitForUnlockTime) in f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper\Windows\FileHelper.cs:line 189
+
+   
+   
+   
+   
+   
+   
+   
+   [2015-02-05 10:49:42,444] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:106) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficGroupSummary: Call GetTrafficGroupSummary 
+[2015-02-05 10:49:42,476] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:195) [DEBUG] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: trafficNodes not in memory.
+[2015-02-05 10:49:42,482] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:111) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-05 10:49:42,484] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:119) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 1 cache Files in SampleLog\Traffic\Cache\
+[2015-02-05 10:49:43,084] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficCacheEngine.cs:25) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\bin\Release\SampleLog\Traffic\Cache\TrafficNode-201403111500-201403111505.bin cache Info:
+ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-04 21:19
+ Total Number of Traffice Nodes: 15967 
+[2015-02-05 10:49:43,085] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:212) [ INFO] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: cache Info 
+Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-04 21:19
+ Total Number of Traffice Nodes: 15967
+[2015-02-05 10:49:43,088] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:25) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call Update Traffic Log with Async
+[2015-02-05 10:49:43,090] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:32) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call update Traffic From raw
+[2015-02-05 10:58:40,551] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:91) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficNodes: Call GetTrafficNodes 
+[2015-02-05 10:58:40,588] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:195) [DEBUG] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: trafficNodes not in memory.
+[2015-02-05 10:58:40,914] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:224) [ WARN] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: After Read Cache Data, No TrafficNodes in cache? 
+[]
+[2015-02-05 10:58:40,915] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:224) [ INFO] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: Try to get data from history file.
+[2015-02-05 10:58:40,921] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:111) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-05 10:58:40,926] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:117) [ INFO] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: No Cache File in SampleLog\Traffic\History\.
+[2015-02-05 10:58:40,927] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:244) [ERROR] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: No Traffic History Data in Folder: [SampleLog\Traffic\History\].
+ Please check Log Folder: [SampleLog\Traffic\History\].
+[2015-02-05 10:58:40,927] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:248) [ERROR] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: If this is not first time call Repo. Contact to Foreshow with error Log.
+[2015-02-05 10:58:40,929] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:25) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call Update Traffic Log with normal
+[2015-02-05 10:58:40,934] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:32) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call update Traffic From raw
+[2015-02-05 10:58:40,940] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:58) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - UpdateTrafficFromRaw: Try to parse SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock
+[2015-02-05 10:58:40,968] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:175) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - GetLogRawData: SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock
+[2015-02-05 10:58:42,755] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:185) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - GetLogRawData: SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock have 51955 records
+[2015-02-05 10:58:42,761] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:199) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock file span: 2 Seconds, 45 Milliseconds convert to RawFormat
+[2015-02-05 10:58:42,761] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:203) [ INFO] Foreshow.Helper.FET.Helpers.TrafficEngine - SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock files have 51955 rows.
+[2015-02-05 10:58:43,612] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:94) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - ParseTrafficLog: SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock File Info 
+ Number of TrafficNodes: 15967
+ Collection Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04
+[2015-02-05 10:58:43,615] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:21) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - SaveTrafficHistory: with Async
+[2015-02-05 10:58:43,624] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:136) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - Parsing Log File SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock span: 3 Seconds, 263 Milliseconds
+[2015-02-05 10:58:43,624] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:40) [ INFO] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: span: 3 Seconds, 273 Milliseconds
+[2015-02-05 10:58:43,902] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:44) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call Save Cache File
+[2015-02-05 10:58:45,330] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficCacheEngine.cs:88) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: SampleLog\Traffic\History\TrafficNode-201403111500-201403111505.bin Cache Saved. Info:
+ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-05 10:58
+ Total Number of Traffice Nodes: 15967 
+[2015-02-05 10:58:45,332] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:47) [ INFO] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - SaveTrafficHistory: Move SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.success to SampleLog\Traffic\Backup\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.saved 
+[2015-02-05 10:58:45,339] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:77) [ INFO] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - CleanTrafficHistory: There are 1 Files with Total 5.52 MBytes sizes in SampleLog\Traffic\History\
+[2015-02-05 10:58:45,341] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:90) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - CleanTrafficHistory: There are 0 history files to delete.
+[2015-02-05 10:58:45,342] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:55) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - SaveTrafficHistory: SaveTrafficHistory Async Complete.
+[2015-02-05 10:58:45,560] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficCacheEngine.cs:88) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - SaveCacheFile: SampleLog\Traffic\Cache\TrafficNode-201403111500-201403111505.bin Cache Saved. Info:
+ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-05 10:58
+ Total Number of Traffice Nodes: 15967 
+[2015-02-05 10:58:45,561] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:74) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: New Log Data return. Update memory.
+[2015-02-05 11:11:15,874] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:106) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficGroupSummary: Call GetTrafficGroupSummary 
+[2015-02-05 11:11:15,941] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:195) [DEBUG] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: trafficNodes not in memory.
+[2015-02-05 11:11:15,960] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:111) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-05 11:11:15,967] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:119) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 1 cache Files in SampleLog\Traffic\Cache\
+[2015-02-05 11:11:17,781] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficCacheEngine.cs:25) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\bin\Release\SampleLog\Traffic\Cache\TrafficNode-201403111500-201403111505.bin cache Info:
+ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-05 10:58
+ Total Number of Traffice Nodes: 15967 
+[2015-02-05 11:11:17,785] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:25) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call Update Traffic Log with Async
+[2015-02-05 11:11:17,851] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:32) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call update Traffic From raw
+[2015-02-05 11:11:17,855] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:36) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - UpdateTrafficFromRaw: No New log File in Folder [SampleLog\Traffic] to update.
+[2015-02-05 11:12:40,214] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:106) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficGroupSummary: Call GetTrafficGroupSummary 
+[2015-02-05 11:12:40,250] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:195) [DEBUG] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: trafficNodes not in memory.
+[2015-02-05 11:12:40,258] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:111) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-05 11:12:40,262] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:119) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 1 cache Files in SampleLog\Traffic\Cache\
+[2015-02-05 11:12:40,989] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficCacheEngine.cs:25) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\bin\Release\SampleLog\Traffic\Cache\TrafficNode-201403111500-201403111505.bin cache Info:
+ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-05 10:58
+ Total Number of Traffice Nodes: 15967 
+[2015-02-05 11:12:40,993] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:25) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call Update Traffic Log with Async
+[2015-02-05 11:12:40,995] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:32) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call update Traffic From raw
+[2015-02-05 11:12:40,999] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:45) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - UpdateTrafficFromRaw: currentLog SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv File will be lock.
+[2015-02-05 11:12:41,005] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:60) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - UpdateTrafficFromRaw: Try to parse SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock
+[2015-02-05 11:12:41,013] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:177) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - GetLogRawData: SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock
+[2015-02-05 11:12:41,599] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\OperationStatus.cs:91) [ERROR] Foreshow.Helper.Model.OperationStatus - OperationStatus: MoveFile: Error Moving File SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock to SampleLog\Traffic\Backup\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.err
+[2015-02-05 11:12:41,612] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\OperationStatus.cs:94) [ERROR] Foreshow.Helper.Model.OperationStatus - OperationStatus: Exception
+ Could not find file 'F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock'.
+[2015-02-05 11:12:41,627] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\OperationStatus.cs:98) [ERROR] Foreshow.Helper.Model.OperationStatus - OperationStatus: StackTrace
+    at System.IO.__Error.WinIOError(Int32 errorCode, String maybeFullPath)
+   at System.IO.File.InternalMove(String sourceFileName, String destFileName, Boolean checkHost)
+   at Foreshow.Helper.Windows.FileHelper.MoveFile(String source, String target, Int32 waitForUnlockTime) in f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper\Windows\FileHelper.cs:line 186
+[2015-02-05 11:19:01,807] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:106) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficGroupSummary: Call GetTrafficGroupSummary 
+[2015-02-05 11:19:03,033] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:195) [DEBUG] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: trafficNodes not in memory.
+[2015-02-05 11:19:03,063] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:111) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
+[2015-02-05 11:19:03,094] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:123) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 1 cache Files in SampleLog\Traffic\Cache\
+[2015-02-05 11:19:04,197] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficCacheEngine.cs:25) [ INFO] Foreshow.Helper.FET.Helpers.TrafficCacheEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\bin\Release\SampleLog\Traffic\Cache\TrafficNode-201403111500-201403111505.bin cache Info:
+ Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
+ Collect at: 2015-02-05 10:58
+ Total Number of Traffice Nodes: 15967 
+[2015-02-05 11:19:04,203] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:25) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call Update Traffic Log with Async
+[2015-02-05 11:19:04,206] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:32) [DEBUG] Foreshow.Helper.FET.TrafficRepository - UpdateTrafficLog: Call update Traffic From raw
+[2015-02-05 11:19:04,210] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:45) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - UpdateTrafficFromRaw: currentLog SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv File will be lock.
+[2015-02-05 11:19:04,216] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:60) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - UpdateTrafficFromRaw: Try to parse SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock
+[2015-02-05 11:19:04,304] [6](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficRawEngine.cs:177) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficEngine - GetLogRawData: SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv.lock

@@ -33,8 +33,8 @@ using log4net.Config;
 //      Revision
 //
 
-[assembly: AssemblyVersion("1.20149.15.1")]
-[assembly: AssemblyFileVersion("1.20149.15.1")]
+[assembly: AssemblyVersion("1.2015.2.51")]
+[assembly: AssemblyFileVersion("1.2015.2.51")]
 
 [assembly: Repository("Foreshow.Helper")]
-[assembly: XmlConfigurator(ConfigFile = @"FSLibs\Logger.config", Watch = true)]
+[assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.config", Watch = true)]

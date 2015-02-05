@@ -88,20 +88,31 @@ namespace Foreshow.Helper.FET.Helpers
             //Complete only value >=0 in our case.
             List<double> completeSet = dataset.Where(nc => nc >= 0)
                 .ToList();
-
-            if (completeSet.Count > 0)
+            try
             {
-                analysis.CompleteCase = (uint) completeSet.Count;
-                analysis.Min = completeSet.Min();
-                analysis.Max = completeSet.Max();
-                analysis.Avg = completeSet.Average();
-                analysis.Sum = completeSet.Sum();
-                analysis.Mean = completeSet.Mean();
-                analysis.StandardDeviation = completeSet.StandardDeviation();
-                analysis.Median = completeSet.Median();
-                analysis.FirstQuartile = completeSet.FirstQuartile();
-                analysis.ThirdQuartile = completeSet.ThirdQuartile();
+                
+
+                if (completeSet.Count > 0)
+                {
+                    analysis.CompleteCase = (uint)completeSet.Count;
+                    analysis.Min = completeSet.Min();
+                    analysis.Max = completeSet.Max();
+                    analysis.Avg = completeSet.Average();
+                    analysis.Sum = completeSet.Sum();
+                    analysis.Mean = completeSet.Mean();
+                    analysis.StandardDeviation = completeSet.StandardDeviation();
+                    analysis.Median = completeSet.Median();
+                    analysis.FirstQuartile = completeSet.FirstQuartile();
+                    analysis.ThirdQuartile = completeSet.ThirdQuartile();
+                }
             }
+            catch (Exception exp)
+            {
+                Logger.Error("Data : {0}".FormatString(completeSet.ToJson()));
+                Logger.Error("GetAnalysisData: Error Get analysis",exp);
+                
+            }
+            
             return analysis;
         }
 
@@ -139,6 +150,7 @@ namespace Foreshow.Helper.FET.Helpers
                         : (g.Where(v => v.UniversalThroughputOutboundBPS >= 0)
                             .Sum(x => x.UniversalThroughputOutboundBPS)) ?? -1,
                     Time = g.Last().Time,
+                    SummaryAnalysis = g.Select(n=>n).ToList().GetSummaryAnalysis(),
                     NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
                 }).ToList();
         }

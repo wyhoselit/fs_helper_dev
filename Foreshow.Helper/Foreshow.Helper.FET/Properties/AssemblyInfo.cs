@@ -41,4 +41,4 @@ using log4net.Config;
 //http://www.codeproject.com/Articles/140911/log4net-Tutorial
 
 [assembly: Repository("Foreshow.Helper.FET")]
-[assembly: XmlConfigurator(ConfigFile = @"FSLibs\Logger.config", Watch = true)]
+[assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.FET.config", Watch = true)]

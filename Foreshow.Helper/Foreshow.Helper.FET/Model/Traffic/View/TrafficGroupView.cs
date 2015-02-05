@@ -10,9 +10,7 @@ namespace Foreshow.Helper.FET.Model
         public string Group { get; set; }
 
         public string GroupId { get; set; }
-
-        public string GroupLabel { get; set; }
-
+        
         public DateTime Time { get; set; }
         public double InterfaceInboundPPS { get; set; }
 
@@ -25,6 +23,8 @@ namespace Foreshow.Helper.FET.Model
         public double UniversalThroughputInboundBPS { get; set; }
 
         public double UniversalThroughputOutboundBPS { get; set; }
+
+        public SummaryAnalysis SummaryAnalysis { get; set; }
 
         public List<string> NetworkNodeList
         {
