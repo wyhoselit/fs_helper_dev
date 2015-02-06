@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 
 namespace Foreshow.Helper.FET
@@ -7,7 +8,7 @@ namespace Foreshow.Helper.FET
     {
         LogFileConfiguration Configuration { get; }
 
-        void UpdateTrafficLog(bool async = true);
+        void UpdateTrafficLogsAsync();
         
         List<TrafficGroupIDListView> GetTrafficGroupIdList();
         List<TrafficGroupIDListView> GetTrafficGroupIdList(TrafficFilter trafficFilter);

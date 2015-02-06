@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using CsvHelper;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
@@ -57,6 +58,7 @@ namespace Foreshow.Helper.FET.Helpers
                     Logger.Debug("UpdateTrafficFromRaw: Try to parse {0}".FormatString(lockFile));
 
                     TrafficNodes nodesData = ParseTrafficLog(lockFile);
+                    //var nodesData = await ParseTrafficLogAsync(lockFile);
 
                     if (nodesData.Count > 0)
                     {
@@ -70,6 +72,12 @@ namespace Foreshow.Helper.FET.Helpers
             }
 
             return allTrafficLog;
+        }
+
+
+        public static async Task<TrafficNodes> ParseTrafficLogAsync(this TrafficEngine engine, string lockFile)
+        {
+            return TrafficRawEngine.ParseTrafficLog(lockFile);
         }
 
         private static TrafficNodes ParseTrafficLog(string lockFile)

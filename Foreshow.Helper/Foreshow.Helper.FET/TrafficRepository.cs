@@ -27,6 +27,93 @@ namespace Foreshow.Helper.FET
         //    _trafficEngine.UpdateTrafficFromRaw();
         //}
 
+        public void UpdateTrafficLogsAsync()
+        {
+            //http://channel9.msdn.com/Events/TechEd/Europe/2013/DEV-B318#fbid=
+            //http://www.infoq.com/articles/Async-API-Design
+            //http://stackoverflow.com/questions/14870478/write-a-well-designed-async-non-async-api
+            
+               var tasks = new List<Task>();
+                //try
+                //{
+                    var allTrafficLog = new List<TrafficNodes>();
+                    IFileHelper fileHelper = new FileHelper();
+                    List<string> currentLogs = fileHelper.GetAllFiles(_configuration.LogFolder,
+                        _configuration.LogFileFilter);
+
+                    if (currentLogs.Count == 0)
+                    {
+                        Logger.Debug("UpdateTrafficFromRaw: No New log File in Folder [{0}] to update.".FormatString(
+                            _configuration.LogFolder
+                            ));
+                    }
+                    //Lock File
+                    var lockFiles = new List<string>();
+
+                    foreach (string currentLog in currentLogs)
+                    {
+                        Logger.Debug("UpdateTrafficFromRaw: currentLog {0} File will be lock.".FormatString(currentLog));
+
+                        string lockFile = currentLog + ".lock";
+                        OperationStatus mvStatus = fileHelper.MoveFile(currentLog, lockFile, 10);
+                        if (mvStatus.Status)
+                        {
+                            lockFiles.Add(lockFile);
+                        }
+                        else
+                        {
+                            Logger.Warn("UpdateTrafficFromRaw: Cannot Lock {0} File.".FormatString(currentLog));
+                        }
+                    }
+                    if (lockFiles.Any())
+                    {
+                        tasks.Add(UpdateTrafficFromRawAsync(lockFiles));
+                    }
+                    Task.WhenAll(tasks);
+                //}
+                //catch (Exception exp)
+                //{
+                //    Logger.Error("UpdateTrafficFromRaw: Exception Error", exp);
+                //}
+            
+
+
+        }
+        public async Task UpdateTrafficFromRawAsync(List<string> lockFiles )
+        {
+            
+            try
+            {
+                var allTrafficLog = new List<TrafficNodes>();
+               
+                foreach (string lockFile in lockFiles)
+                {
+                    Logger.Debug("UpdateTrafficFromRaw: Try to parse {0}".FormatString(lockFile));
+
+                    //TrafficNodes nodesData = ParseTrafficLog(lockFile);
+                    var nodesData = await _trafficEngine.ParseTrafficLogAsync(lockFile);
+
+                    if (nodesData.Count > 0)
+                    {
+                        allTrafficLog.Add(nodesData);
+                    }
+                }
+                var allGroupedNode = allTrafficLog.ToGroupByNodeId();
+
+                if (allGroupedNode.Any())
+                {
+                    //save it not cache
+                    _trafficEngine.SaveCacheFile(allGroupedNode.ToTrafficNoteHistory());
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateTrafficFromRaw: Exception Error", exp);
+            }
+
+            //return allTrafficLog;
+        }
+
 
         public void UpdateTrafficLog(bool async = true)
         {
@@ -73,6 +160,7 @@ namespace Foreshow.Helper.FET
 
                 //var updateThread = new Thread(BackgroundUpdateTrafficLog);
                 //updateThread.Start();
+                //http://www.albahari.com/threading/
 
                 AsyncCallback callbackFunction = ar =>
                 {
@@ -85,7 +173,12 @@ namespace Foreshow.Helper.FET
                     }
                     // Logger.Debug("UpdateTrafficLog Async Complete.");
                 };
-                updateTraffic.BeginInvoke(callbackFunction, null);
+                IAsyncResult result = updateTraffic.BeginInvoke(callbackFunction, null);
+                while (result.IsCompleted == false)
+                {
+                    Thread.Sleep(250);
+                    Console.Write(".");
+                }
             }
             else
             {

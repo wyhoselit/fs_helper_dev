@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
@@ -13,6 +14,14 @@ namespace Foreshow.Helper.FET.Test
     [TestClass]
     public class TrafficNotesTest
     {
+
+
+        public void UpdateTrafficFromRawAsyncTest()
+        {
+            var tasks = new List<Task>();
+
+        }
+
         [TestMethod]
         [Priority(0)]
         [TestCategory("Traffic.FirstTime")]
