@@ -52,6 +52,7 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TrafficNotesTest.cs" />
+    <Compile Include="TrafficRawEngineAsyncTest.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Foreshow.Helper.FET\Foreshow.Helper.FET.csproj">

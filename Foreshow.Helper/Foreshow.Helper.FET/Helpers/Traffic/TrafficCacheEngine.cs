@@ -13,32 +13,6 @@ namespace Foreshow.Helper.FET.Helpers
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficCacheEngine));
         private static LogFileConfiguration _configuration;
 
-        public static TrafficNodeHistory GetCacheFile(this TrafficEngine traffic, string fileName)
-        {
-            var trafficNodeHistory = new TrafficNodeHistory();
-            try
-            {
-                if (File.Exists(fileName))
-                {
-                    trafficNodeHistory = ObjectExtensions.ReadFromBinaryFile<TrafficNodeHistory>(fileName); 
-                    //fileName.ReadBinaryFile<TrafficNodeHistory>();
-                    Logger.Info("GetCacheFile: {0} cache Info:\n {1} ".FormatString(
-                        fileName,
-                        trafficNodeHistory.Infomation
-                        ));
-                }
-                else
-                {
-                    Logger.Warn("GetCacheFile: cache File: {0} not found".FormatString(fileName));
-                }
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("GetCacheFile: {0} Error.".FormatString(fileName), exp);
-            }
-            return trafficNodeHistory;
-        }
-
         public static OperationStatus SaveCacheHistoryFile(this TrafficEngine engine, TrafficNodes trafficNotes)
         {
             TrafficNodeHistory trafficNotesHistory = trafficNotes.ToTrafficNoteHistory();

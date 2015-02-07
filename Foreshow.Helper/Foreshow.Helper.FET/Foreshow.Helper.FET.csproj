@@ -88,6 +88,7 @@
     <Compile Include="Helpers\Traffic\TrafficExtensions.cs" />
     <Compile Include="Helpers\Traffic\TrafficFolderManageEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficHistoryEngine.cs" />
+    <Compile Include="Helpers\Traffic\TrafficRawAsyncEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficRawEngine.cs" />
     <Compile Include="ITrafficRepository.cs" />
     <Compile Include="LogStatusRepository.cs" />

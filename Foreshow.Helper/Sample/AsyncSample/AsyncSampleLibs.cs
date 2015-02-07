@@ -39,6 +39,7 @@ namespace AsyncSample
             // Poll while simulating work. 
             while (result.IsCompleted == false)
             {
+                //await Task.Delay(250); 
                 Thread.Sleep(250);
                 Console.Write(".");
             }

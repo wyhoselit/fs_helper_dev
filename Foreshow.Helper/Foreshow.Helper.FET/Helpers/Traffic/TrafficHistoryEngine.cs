@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
@@ -15,51 +16,79 @@ namespace Foreshow.Helper.FET.Helpers
 
         #region HistoryData
 
-        public void SaveTrafficHistory(TrafficNodes nodeData, string file, bool async = true)
+        public async Task SaveTrafficHistoryAsync(TrafficNodes nodeData, string file)
         {
-            Logger.Debug("SaveTrafficHistory: with {0}".FormatString(async ? "Async" : "Normal"));
-            Func saveTraffic = () =>
-            {
+            var save = await SaveTrafficHistoryTask(nodeData, file);
+        }
+
+        public async Task<OperationStatus> SaveTrafficHistoryTask(TrafficNodes nodeData, string file, bool async = true)
+        {
+            return SaveTrafficHistory(nodeData, file);
+        }
+
+        public OperationStatus SaveTrafficHistory(TrafficNodes nodeData, string file)
+        {
+            Logger.Debug("SaveTrafficHistory: save to File {0}".FormatString(file));
+            //Func saveTraffic = () =>
+            //{
+            OperationStatus opStatus = new OperationStatus{Status = true};
                 if (nodeData.Count == 0)
                 {
                     Logger.Warn("SaveTrafficHistory: no Data in this nodeData.{1}{0}\n{1}".FormatString(
                         nodeData.ToJson(),
-                        "=".Repeat(30) + "\n"
+                        " ========== ".Repeat(3) + "\n"
                         ));
-                    return;
+                    return opStatus;
                 }
                 var engine = new TrafficEngine(_configuration);
 
                 OperationStatus opSave = engine.SaveCacheHistoryFile(nodeData);
                 if (opSave.Status)
                 {
-                    // move to backup.
                     var fileHelper = new FileHelper();
-                    fileHelper.MoveFile(file,
-                        Path.Combine(_configuration.BackupFolder,
-                            file.GetFileName().Replace(".success", ".saved"))
-                        );
-                    Logger.Info("SaveTrafficHistory: Move {0} to {1} ".FormatString(
-                        file,
-                        Path.Combine(_configuration.BackupFolder,
-                            file.GetFileName().Replace(".success", ".saved"))
-                        ));
-                    CleanTrafficHistory();
+                    try
+                    {
+                        // move to backup.
+                        var backupFile = Path.Combine(_configuration.BackupFolder,
+                            file.GetFileName().Replace(".success", ".saved"));
+                        fileHelper.MoveFile(file,backupFile);
+                        Logger.Info("SaveTrafficHistory: Move {0} to {1} ".FormatString(
+                            file,
+                            backupFile
+                            ));
+                        CleanTrafficHistory();
+                    }
+                    catch (Exception exp)
+                    {
+                        
+                        var resaveFile = Path.Combine(_configuration.LogFolder,
+                            file.GetFileName().Replace(".success", ""));
+                        fileHelper.MoveFile(file,resaveFile);
+                        Logger.Info("SaveTrafficHistory: move {0} to {1}".FormatString(
+                            file,resaveFile
+                            ));
+                        Logger.Error("SaveTrafficHistory: Cannot move to backup File",exp);
+                        return OperationStatus.CreateFromException("SaveTrafficHistory: Error in Save to backup.", exp);
+
+                    }
+                    
                 }
-            };
-            if (async)
-            {
-                AsyncCallback callbackFunction = ar =>
-                {
-                    //Excuted when update  complete.
-                    Logger.Debug("SaveTrafficHistory: SaveTrafficHistory Async Complete.");
-                };
-                saveTraffic.BeginInvoke(callbackFunction, null);
-            }
-            else
-            {
-                saveTraffic();
-            }
+            return opStatus;
+
+            //};
+            //if (async)
+            //{
+            //    AsyncCallback callbackFunction = ar =>
+            //    {
+            //        //Excuted when update  complete.
+            //        Logger.Debug("SaveTrafficHistory: SaveTrafficHistory Async Complete.");
+            //    };
+            //    saveTraffic.BeginInvoke(callbackFunction, null);
+            //}
+            //else
+            //{
+            //    saveTraffic();
+            //}
         }
 
         public void CleanTrafficHistory()
@@ -101,6 +130,33 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
+
+        public TrafficNodeHistory GetCacheFile(string fileName)
+        {
+            var trafficNodeHistory = new TrafficNodeHistory();
+            try
+            {
+                if (File.Exists(fileName))
+                {
+                    trafficNodeHistory = ObjectExtensions.ReadFromBinaryFile<TrafficNodeHistory>(fileName);
+                    //fileName.ReadBinaryFile<TrafficNodeHistory>();
+                    Logger.Info("GetCacheFile: {0} cache Info:\n {1} ".FormatString(
+                        fileName,
+                        trafficNodeHistory.Infomation
+                        ));
+                }
+                else
+                {
+                    Logger.Warn("GetCacheFile: cache File: {0} not found".FormatString(fileName));
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetCacheFile: {0} Error.".FormatString(fileName), exp);
+            }
+            return trafficNodeHistory;
+        }
+
         public TrafficNodeHistory GetLastHistoryData(string fileFolder)
         {
             IFileHelper fileHelper = new FileHelper();
@@ -127,7 +183,7 @@ namespace Foreshow.Helper.FET.Helpers
 
                 foreach (string lastFile in lastHistory)
                 {
-                    TrafficNodeHistory nodeHistroy = engine.GetCacheFile(lastFile);
+                    TrafficNodeHistory nodeHistroy = GetCacheFile(lastFile);
 
                     if (nodeHistroy.TrafficNodes.Count > 0)
                     {

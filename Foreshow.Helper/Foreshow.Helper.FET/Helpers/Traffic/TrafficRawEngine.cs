@@ -75,81 +75,90 @@ namespace Foreshow.Helper.FET.Helpers
         }
 
 
-        public static async Task<TrafficNodes> ParseTrafficLogAsync(this TrafficEngine engine, string lockFile)
-        {
-            return TrafficRawEngine.ParseTrafficLog(lockFile);
-        }
 
-        private static TrafficNodes ParseTrafficLog(string lockFile)
+        private static TrafficNodes ParseTrafficLog(string logFile)
         {
-            var trafficNote = new TrafficNodes();
+            var trafficNode = new TrafficNodes();
             Stopwatch thisTimer = Stopwatch.StartNew();
             IFileHelper fileHelper = new FileHelper();
             try
             {
-                if (!File.Exists(lockFile))
+                if (!File.Exists(logFile))
                 {
                     Logger.Warn("ParseTrafficLog: Raw Log File: {0} not Exists. "
-                        .FormatString(lockFile));
+                        .FormatString(logFile));
                     thisTimer.Stop();
-                    return trafficNote;
+                    return trafficNode;
                 }
-                if (File.Exists(lockFile))
+                else
                 {
-                    trafficNote = GetTrafficNodesById(lockFile);
+                    var lockFile = logFile.Add(".lock");
+                    //Rename lockfile
+                    var opLockStatus = fileHelper.MoveFile(logFile, lockFile,10);
+                    if (!opLockStatus.Status)
+                    {
+                        Logger.Warn("ParseTrafficLog: Cannot Lock File as {0}".FormatString(
+                            lockFile
+                            ));
+                        lockFile = logFile;
+                    }
+                    trafficNode = GetTrafficNodesById(lockFile);
 
-                    if (trafficNote.Any())
+                    if (trafficNode.Any())
                     {
                         Logger.Debug("ParseTrafficLog: {0} File Info \n {1}".FormatString(
-                            lockFile,
-                            trafficNote.Infomation
+                            logFile,
+                            trafficNode.Infomation
                             ));
-                        string successFileName = lockFile.GetFileName().Replace(".lock", ".success");
-
+                        string successFileName = (opLockStatus.Status) ?
+                            logFile.GetFileName().Replace(".lock", ".success"):
+                            logFile.GetFileName().Add(".success")
+                            ;
+                       
                         string successFile = Path.Combine(_configuration.LogFolder, successFileName);
 
-                        fileHelper.MoveFile(lockFile, successFile, 10);
+                        fileHelper.MoveFile(logFile, successFile, 10);
 
                         var historyEngine = new TrafficHistoryEngine(_configuration);
-
-                        historyEngine.SaveTrafficHistory(trafficNote, successFile);
+                        //Todo 
+                        historyEngine.SaveTrafficHistory(trafficNode, successFile);
                     }
                     else
                     {
                         Logger.Warn("ParseTrafficLog: {0} File is Empty Row?".FormatString(
-                            lockFile
+                            logFile
                             ));
-                        string errFileName = lockFile.GetFileName().Replace(".lock", ".err");
+                        string errFileName = logFile.GetFileName().Replace(".lock", ".err");
 
                         string errFile = Path.Combine(_configuration.LogFolder, errFileName);
 
-                        fileHelper.MoveFile(lockFile, errFile, 10);
+                        fileHelper.MoveFile(logFile, errFile, 10);
                     }
                 }
             }
             catch (Exception exp)
             {
-                string errorFile = lockFile.GetFileName().Replace(".lock", ".err");
+                string errorFile = logFile.GetFileName().Replace(".lock", ".err");
 
                 string backupFile = Path.Combine(_configuration.BackupFolder, errorFile);
-                fileHelper.MoveFile(lockFile, backupFile);
+                fileHelper.MoveFile(logFile, backupFile);
 
-                Logger.Error("ParseTrafficLog: Error Parsing File {0} ".FormatString(lockFile), exp);
+                Logger.Error("ParseTrafficLog: Error Parsing File {0} ".FormatString(logFile), exp);
             }
             thisTimer.Stop();
             Logger.Debug("ParseTrafficLog: Parsing Log File {0} span: {1}".FormatString(
-                lockFile,
+                logFile,
                 thisTimer.Elapsed.ToFriendlyDisplay()
                 ));
 
-            return trafficNote;
+            return trafficNode;
         }
 
         #endregion Update Log Files
 
         #region RawToTrafficNode
 
-        private static TrafficNodes GetTrafficNodesById(string file)
+        public static TrafficNodes GetTrafficNodesById(string file)
         {
             List<TrafficLogRawFormat> rawData = GetLogRawData(file);
             TrafficNodes networkNode = rawData.ToTrafficNodeById();
@@ -162,7 +171,7 @@ namespace Foreshow.Helper.FET.Helpers
             return GetTrafficNodesById(file);
         }
 
-        private static TrafficNodes GetTrafficRawNodes(string file)
+        public static TrafficNodes GetTrafficRawNodes(string file)
         {
             List<TrafficLogRawFormat> rawData = GetLogRawData(file);
             TrafficNodes networkNode = rawData.ToTrafficRawNodes();
@@ -175,6 +184,8 @@ namespace Foreshow.Helper.FET.Helpers
             return GetTrafficRawNodes(file);
         }
 
+       
+
         private static List<TrafficLogRawFormat> GetLogRawData(string fileName)
         {
             var opStatus = new OperationStatus {Status = true};
@@ -185,6 +196,7 @@ namespace Foreshow.Helper.FET.Helpers
 
             try
             {
+                
                 using (FileStream stream = File.OpenRead(fileName))
                 using (var reader = new CsvReader(new StreamReader(stream)))
                 {

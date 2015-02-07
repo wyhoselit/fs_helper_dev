@@ -15,6 +15,7 @@ namespace Foreshow.Helper.FET.Model
         private List<string> _idFilterList = new List<string>();
         private List<string> _logFileFilter = new List<string> {".csv"};
         private string _logFolder = @"Log\";
+        private bool _updateLogOnCall = false;
 
         public string LogFolder
         {
@@ -94,6 +95,11 @@ namespace Foreshow.Helper.FET.Model
             set { _idFilterList = value; }
         }
 
+        public bool UpdateLogOnCall
+        {
+            get { return _updateLogOnCall; }
+            set { _updateLogOnCall = value; }
+        }
         public LogFormatType LogFormatType { get; set; }
     }
 }

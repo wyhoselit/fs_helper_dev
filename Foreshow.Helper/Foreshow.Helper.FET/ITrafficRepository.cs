@@ -8,8 +8,6 @@ namespace Foreshow.Helper.FET
     {
         LogFileConfiguration Configuration { get; }
 
-        void UpdateTrafficLogsAsync();
-        
         List<TrafficGroupIDListView> GetTrafficGroupIdList();
         List<TrafficGroupIDListView> GetTrafficGroupIdList(TrafficFilter trafficFilter);
 
