@@ -8,13 +8,16 @@ namespace Foreshow.Helper.FET
     {
         LogFileConfiguration Configuration { get; }
 
-        List<TrafficGroupIDListView> GetTrafficGroupIdList();
-        List<TrafficGroupIDListView> GetTrafficGroupIdList(TrafficFilter trafficFilter);
+        List<TrafficGroupIdListView> GetTrafficGroupIdList();
+        List<TrafficGroupIdListView> GetTrafficGroupIdList(TrafficFilter trafficFilter);
 
         List<TrafficGroupView> GetTrafficGroupSummary();
         List<TrafficGroupView> GetTrafficGroupSummary(TrafficFilter trafficFilter);
 
         TrafficNodes GetTrafficNodes();
         TrafficNodes GetTrafficNodes(TrafficFilter trafficFilter);
+
+        TrafficNode GetTrafficSingleNode();
+        TrafficNode GetTrafficSingleNode(TrafficFilter filter);
     }
 }

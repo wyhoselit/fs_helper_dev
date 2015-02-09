@@ -30,82 +30,26 @@ namespace Foreshow.Helper.FET
                 _trafficNodes = _runTrafficNodesTasks.First().Result;
             }
 
-            // // http://stackoverflow.com/questions/5290690/creating-a-new-background-thread-each-time-i-invoke-specific-method
-            //UpdateTrafficToCall updateTraffic = () =>
-            //{
-
-            //    var opStatus = new OperationStatus {Status = true};
-            //    opStatus.Stopwatch.Start();
-            //    TrafficNodes allGroupedNode = new TrafficNodes();
-            //    Logger.Debug("UpdateTrafficLog: Call update Traffic From raw");
-            //    List<TrafficNodes> allTrafficData = _trafficEngine.UpdateTrafficFromRaw();
-            //    opStatus.Stopwatch.Stop();
-
-            //    if (allTrafficData.Count > 0)
-            //    {
-            //        Logger.Info("UpdateTrafficLog: span: {0}".FormatString(
-            //            opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
-            //            ));
-            //        allGroupedNode = allTrafficData.ToGroupByNodeId();
-            //        //UPDATE CURRENT NODES
-            //        //_trafficNodes = allGroupedNode;
-            //        //SAVE TO CACHE.
-            //        Logger.Debug("UpdateTrafficLog: Call Save Cache File");
-            //        _trafficEngine.SaveCacheFile(allGroupedNode.ToTrafficNoteHistory());
-
-            //    }
-
-            //    return allGroupedNode;
-            //};
-            //if (async)
-            //{
-
-            //    // TODO async have Tread A Thread­Abor­tEx­cep­tion is thrown in a thread pool thread, because Abort was called.
-            //    //TaskList.Add(BackgroundUpdateTrafficLog());
-
-            //    //http://stackoverflow.com/questions/2528907/spawn-multiple-threads-for-work-then-wait-until-all-finished
-            //    //Task<int>[] tasks = new Task<int>[1];
-            //    //tasks[0] = Task<int>.Factory.StartNew(updateTraffic, null);
-
-            //    //Task.WaitAll(Task.Factory.StartNew(updateTraffic(0)));
-
-            //    //var updateThread = new Thread(BackgroundUpdateTrafficLog);
-            //    //updateThread.Start();
-            //    //http://www.albahari.com/threading/
-
-            //    AsyncCallback callbackFunction = ar =>
-            //    {
-            //        //Excuted when update  complete.
-            //        var returnNodes = updateTraffic.EndInvoke(ar);
-            //        if (returnNodes.Count > 0)
-            //        {
-            //            Logger.Debug("UpdateTrafficLog: New Log Data return. Update memory.");
-            //            _trafficNodes = returnNodes;
-            //        }
-            //        // Logger.Debug("UpdateTrafficLog Async Complete.");
-            //    };
-            //    IAsyncResult result = updateTraffic.BeginInvoke(callbackFunction, null);
-            //    while (result.IsCompleted == false)
-            //    {
-            //        Thread.Sleep(250);
-            //        Console.Write(".");
-            //    }
-            //}
-            //else
-            //{
-
-            //    var returnNodes = updateTraffic();
-            //    if (returnNodes.Count > 0)
-            //    {
-            //        Logger.Debug("UpdateTrafficLog: New Log Data return. Update memory.");
-            //        _trafficNodes = returnNodes;
-            //    }
-            //}
         }
 
         #endregion UpdateTrafficLog
 
         #region Call Method
+
+        public TrafficNode GetTrafficSingleNode()
+        {
+            return GetTrafficSingleNode(new TrafficFilter());
+        }
+
+        public TrafficNode GetTrafficSingleNode(TrafficFilter filter)
+        {
+            Logger.Debug("GetTrafficSingleNode: {0}".FormatString(
+                filter.ToString()));
+            OperationStatus opStatus = InitialTrafficLog();
+            if (!_trafficNodes.Any()) return new TrafficNode();
+            AsyncCompleted();
+            return _trafficNodes.Filter(filter).FirstOrDefault();
+        }
 
         public TrafficNodes GetTrafficNodes()
         {
@@ -140,12 +84,12 @@ namespace Foreshow.Helper.FET
             return new List<TrafficGroupView>();
         }
 
-        public List<TrafficGroupIDListView> GetTrafficGroupIdList()
+        public List<TrafficGroupIdListView> GetTrafficGroupIdList()
         {
             return GetTrafficGroupIdList(new TrafficFilter());
         }
 
-        public List<TrafficGroupIDListView> GetTrafficGroupIdList(TrafficFilter filter)
+        public List<TrafficGroupIdListView> GetTrafficGroupIdList(TrafficFilter filter)
         {
             Logger.Debug("GetTrafficGroupIdList: Call GetTrafficGroupIDList ");
 
@@ -154,16 +98,16 @@ namespace Foreshow.Helper.FET
             {
                 return _trafficNodes.Filter(filter)
                     .GroupBy(g => g.GroupId)
-                    .Select(g => new TrafficGroupIDListView
+                    .Select(g => new TrafficGroupIdListView
                     {
-                        GroupID = g.Key,
+                        GroupId = g.Key,
                         Count = g.Count(),
-                        NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
+                        TrafficNodeList = g.Select(s => s.NetworkNodeId).ToList()
                     }).ToList();
             }
             Logger.Error("Something wrong. Cant Get traffic Data.");
             AsyncCompleted();
-            return new List<TrafficGroupIDListView>();
+            return new List<TrafficGroupIdListView>();
         }
 
         private void AsyncCompleted()

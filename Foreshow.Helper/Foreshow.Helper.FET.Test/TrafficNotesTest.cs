@@ -120,6 +120,38 @@ namespace Foreshow.Helper.FET.Test
         }
 
         [TestMethod]
+        [TestCategory("FuntionTest")]
+        public void TestRegReplaceTest()
+        {
+            var t= Enumerable.Range(0, 100).GroupBy(x => x / 5);
+            Console.WriteLine(t.ToJson());
+            List<string> stringlist = new List<string>();
+            for (int i = 0; i < 28; i++)
+            {
+                stringlist.Add("NH220-RT-ASR1K-1_If<{0}>".FormatString(i));
+            }
+            for (int i = 0; i < 28; i++)
+            {
+                stringlist.Add("NH221-RT-ASR1K-1_If<{0}>".FormatString(i));
+            }
+
+            var labelSplit = stringlist.LabelTrafficNodeSplit(10);
+            foreach (var labeledString in labelSplit)
+            {
+                Console.WriteLine("Print:{0}({1}): {2}",labeledString.Label,
+                    labeledString.Count
+                    ,labeledString.Members.Join(", ")
+                    );
+            }
+            
+            string sample = "NH220-RT-ASR1K-1_If<1002>";
+            var test = sample.RegReplace("<.*?>", "");
+            Console.WriteLine("1. {0}",test);
+            test = sample.RegReplace(".*<(.*)>", "$1").RegReplace(".", "x");
+            Console.WriteLine("2. {0}",test);
+        }
+
+        [TestMethod]
         [TestCategory("Traffic.Group")]
         public void GetTrafficGroupIdListTest()
         {
@@ -134,7 +166,7 @@ namespace Foreshow.Helper.FET.Test
             ITrafficRepository trafficRepo = new TrafficRepository(config);
 
 
-            List<TrafficGroupIDListView> trafficGroupList = trafficRepo.GetTrafficGroupIdList();
+            List<TrafficGroupIdListView> trafficGroupList = trafficRepo.GetTrafficGroupIdList();
             Console.WriteLine("Number of GroupIdList {0}".FormatString(trafficGroupList.Count));
 
             Console.WriteLine("=====".Repeat(4) + "\n\n");
@@ -145,22 +177,16 @@ namespace Foreshow.Helper.FET.Test
 
             Console.WriteLine("Top 10 Nodes Groups");
             Console.WriteLine("=====".Repeat(4) + "\n\n");
-            foreach (TrafficGroupIDListView view in trafficGroupList.OrderByDescending(o => o.Count).Take(10))
+            foreach (TrafficGroupIdListView view in trafficGroupList.OrderByDescending(o => o.Count).Take(10))
             {
-                Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}".FormatString(
-                    view.GroupID,
-                    view.Count
-                    ));
+                Console.WriteLine(view.Information);
             }
             Console.WriteLine("=====".Repeat(4) + "\n\n");
 
             Console.WriteLine("Bottom 10 Nodes Groups");
-            foreach (TrafficGroupIDListView view in trafficGroupList.OrderBy(o => o.Count).Take(10))
+            foreach (TrafficGroupIdListView view in trafficGroupList.OrderBy(o => o.Count).Take(10))
             {
-                Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}".FormatString(
-                    view.GroupID,
-                    view.Count
-                    ));
+                Console.WriteLine(view.Information);
             }
             Console.WriteLine("=====".Repeat(4) + "\n\n");
         }
@@ -184,7 +210,7 @@ namespace Foreshow.Helper.FET.Test
                 GroupId = "FKHPE",
                 GroupIds = new List<string> {"NH220-"}
             };
-            List<TrafficGroupIDListView> trafficFilterList = trafficRepo.GetTrafficGroupIdList(filter);
+            List<TrafficGroupIdListView> trafficFilterList = trafficRepo.GetTrafficGroupIdList(filter);
             Console.WriteLine("Number of GroupIdList {0}".FormatString(trafficFilterList.Count));
 
             Console.WriteLine("=====".Repeat(4) + "\n\n");
@@ -194,24 +220,18 @@ namespace Foreshow.Helper.FET.Test
             Assert.AreNotEqual(totalGroup, trafficFilterList.Count);
 
             Console.WriteLine("Top 10 Nodes Groups");
-            foreach (TrafficGroupIDListView view in trafficFilterList.OrderByDescending(o => o.Count).Take(10))
+            foreach (TrafficGroupIdListView view in trafficFilterList.OrderByDescending(o => o.Count).Take(10))
             {
-                Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}".FormatString(
-                    view.GroupID,
-                    view.Count
-                    ));
+                Console.WriteLine(view.Information);
             }
             Console.WriteLine("=====".Repeat(4) + "\n\n");
 
             if (trafficFilterList.Count > 10)
             {
                 Console.WriteLine("Bottom 10 Nodes Groups");
-                foreach (TrafficGroupIDListView view in trafficFilterList.OrderBy(o => o.Count).Take(10))
+                foreach (TrafficGroupIdListView view in trafficFilterList.OrderBy(o => o.Count).Take(10))
                 {
-                    Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}".FormatString(
-                        view.GroupID,
-                        view.Count
-                        ));
+                    Console.WriteLine(view.Information);
                 }
                 Console.WriteLine("=====".Repeat(4) + "\n\n");
             }

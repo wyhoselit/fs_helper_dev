@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography.X509Certificates;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 using log4net;
+using log4net.Core;
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -12,6 +14,82 @@ namespace Foreshow.Helper.FET.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
 
+        public static List<LabeledString> LabelTrafficNodeSplit(this List<string> strList,int splitNumber=50)
+        {
+            //http://stackoverflow.com/questions/21283581/how-to-group-list-and-split-every-n-records
+    //        var query =
+    //items.GroupBy(item => item.Name)
+    //     .SelectMany(g => g.Select((item, index) => new { item, index })
+    //                       .GroupBy(x => x.index / 10)
+    //                       .Select(batch => new Item
+    //                       {
+    //                           Name = batch.First().item.Name,
+    //                           Quantity = batch.Sum(x => x.item.Quantity)
+    //                       })).OrderBy(item => item.Name);
+            //http://stackoverflow.com/questions/860305/how-to-use-linq-to-group-every-n-number-of-rows
+
+            var labeledList = strList.OrderBy(o => o.RegReplace(@"<(.*)>", ""))
+                        .ThenBy(o => o.RegReplace(@".*?<(.*)>", "$1").ToInteger())
+                    .GroupBy(g => g.RegReplace(@"<(.*)>", ""))
+                    .SelectMany(sm => sm
+                       .Select((v, i) => new { Value = v, Index = i })
+                        .GroupBy(x => new
+                        {
+                            Index = x.Index / splitNumber
+                        })
+                        .Select(s => new LabeledString
+                        {
+                            Label = "{0}<{1}-{2}>".FormatString(
+                            s.First().Value.RegReplace(@"<(.*)>", ""),
+                            s.First().Value.RegReplace(@".*?<(.*)>", "$1"),
+                            s.Last().Value.RegReplace(@".*?<(.*)>", "$1")
+                            ),
+                            Count = s.Count(),
+                            Members = s.Select(m => m.Value).ToList()
+
+                        })
+                )
+                .ToList();
+
+                //.Select(g => new LabeledString
+                //{
+                //    Label =g.Key,
+                //    Count = g.Count(),
+                //    Members = g.ToList()
+                //})
+                //.GroupBy(item => item.Label)
+                //.SelectMany(g => g.Select(
+                //    item,
+                //    ))
+                //.SelectMany(
+                //    g => g.Select(
+                //        (item, index } ) => new {item, index, item.ToList()})
+                //    .}GroupBy(x => x.index/20)
+                //    .Select(batch => new LabeledString
+                //    {
+                //        Label = batch.First().item,
+                //        Count = batch.Count(),
+                //        Members = batch.ToList()
+                //    })).ToList();
+
+            return labeledList;
+        } 
+
+        public static List<LabeledString> LabelTrafficNode(this List<string> strList)
+        {
+            var labeledList = strList.GroupBy(
+                s => new {
+                    node = s.RegReplace(@"<(.*)>", ""),
+                    id = s.RegReplace(@".*?<(.*)>", "$1").RegReplace(".", "x")
+                     }
+                ).Select(g => new LabeledString
+                {
+                    Label ="{0}<{1}>".FormatString(g.Key.node,g.Key.id),
+                    Count = g.Count(),
+                    Members = g.ToList()
+                }).ToList();
+            return labeledList;
+        } 
         public static SummaryAnalysis GetSummaryAnalysis(this TrafficNodes trafficNodes)
         {
             return trafficNodes.ToList().GetSummaryAnalysis();

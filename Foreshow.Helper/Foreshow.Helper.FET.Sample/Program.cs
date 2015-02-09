@@ -108,11 +108,11 @@ namespace Foreshow.Helper.FET.Sample
                 GroupIds = new List<string> { "NH220-" }
             };
 
-            List<TrafficGroupIDListView> trafficFilterList = trafficRepo.GetTrafficGroupIdList(filter);
+            List<TrafficGroupIdListView> trafficFilterList = trafficRepo.GetTrafficGroupIdList(filter);
 
-            foreach (TrafficGroupIDListView view in trafficFilterList.OrderByDescending(o => o.Count).Take(10))
+            foreach (TrafficGroupIdListView view in trafficFilterList.OrderByDescending(o => o.Count).Take(10))
             {
-                Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupID, view.Count);
+                Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupId, view.Count);
             }
 
             Console.WriteLine("This is All Nodes with Filter list. Press Enter to Cont.");
@@ -152,12 +152,12 @@ namespace Foreshow.Helper.FET.Sample
             Console.ReadLine();
 
             Console.WriteLine("All GroupID List");
-            List<TrafficGroupIDListView> trafficGroupList = trafficRepo.GetTrafficGroupIdList();
+            List<TrafficGroupIdListView> trafficGroupList = trafficRepo.GetTrafficGroupIdList();
 
 
-            foreach (TrafficGroupIDListView view in trafficGroupList.OrderByDescending(o => o.Count).Take(10))
+            foreach (TrafficGroupIdListView view in trafficGroupList.OrderByDescending(o => o.Count).Take(10))
             {
-                Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupID, view.Count);
+                Console.WriteLine("GroupID : {0} \n Interface NetworkNode: {1}", view.GroupId, view.Count);
             }
 
             Console.WriteLine("This is All Group list without. Press Enter to Cont.");

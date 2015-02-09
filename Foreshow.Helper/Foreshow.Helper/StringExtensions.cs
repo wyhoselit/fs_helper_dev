@@ -15,6 +15,35 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        public static List<LabeledString> LabelByLeftPercent(this List<string> strList, int leftPercent)
+        {
+            leftPercent = leftPercent < 1 ? 1 : leftPercent;
+            leftPercent = leftPercent > 100 ? 100 : leftPercent;
+            
+            var labeledList = strList.GroupBy(
+                s => s.Left(leftPercent*s.Length/100)
+                ).Select(g => new LabeledString
+                {
+                    Label = g.Key,
+                    Count = g.Count(),
+                    Members = g.ToList()
+                }).ToList();
+            return labeledList;
+        } 
+        public static List<LabeledString> LabelByLeftChar(this List<string> strList, int numleftChar)
+        {
+            numleftChar = numleftChar < 1 ? 1 : numleftChar;
+
+            var labeledList = strList.GroupBy(
+                s => s.Length >numleftChar? s.Left(numleftChar): s
+                ).Select(g => new LabeledString
+                {
+                    Label = g.Key,
+                    Count = g.Count(),
+                    Members = g.ToList()
+                }).ToList();
+            return labeledList;
+        } 
         public static string[] Split(this string str, string splitter)
         {
         //http://stackoverflow.com/questions/2245442/c-sharp-split-a-string-by-another-string
@@ -156,6 +185,26 @@ namespace Foreshow.Helper
         public static string ConvertWhitespacesToSingleSpaces(this string value)
         {
             return Regex.Replace(value, @"\s+", " ");
+        }
+
+        public static string Join(this List<string> sList, string joinBy = ",")
+        {
+            try
+            {
+                if (!sList.IsNull())
+                {
+
+                    return String.Join(joinBy, sList);
+                }
+                else
+                {
+                    return String.Empty;
+                }
+            }
+            catch (Exception)
+            {
+                return sList.ToString();
+            }
         }
 
         public static string Left(this string s, int count)
