@@ -59,9 +59,6 @@
     <None Include="SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Include="Foreshow.Helper.FET.config">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Include="packages.config" />
     <None Include="SampleLog\Traffic\A20140311.1505+0800-20140311.1510+0800_timeseriesraw.csv.delme">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

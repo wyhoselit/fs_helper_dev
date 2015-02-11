@@ -1,8 +1,0 @@
-[2015-02-09 12:21:31,899] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:96) [DEBUG] Foreshow.Helper.FET.TrafficRepository - GetTrafficGroupIdList: Call GetTrafficGroupIDList 
-[2015-02-09 12:21:31,969] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\TrafficRepository.cs:173) [DEBUG] Foreshow.Helper.FET.TrafficRepository - InitialTrafficLog: trafficNodes not in memory.
-[2015-02-09 12:21:31,973] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:167) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: Calling getLastHistoryData.
-[2015-02-09 12:21:31,975] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:175) [DEBUG] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetLastHistoryData: There are 1 cache Files in SampleLog\Traffic\Cache\
-[2015-02-09 12:21:32,868] [8](f:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Helpers\Traffic\TrafficHistoryEngine.cs:143) [ INFO] Foreshow.Helper.FET.Helpers.TrafficHistoryEngine - GetCacheFile: F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET.Test\bin\Release\SampleLog\Traffic\Cache\TrafficNode-201403111500-201403111505.bin cache Info:
- Traffic Data Period: 3/11/2014 3:00:02 PM - 3:05:00 PM | 0.00:04 
- Collect at: 2015-02-08 18:21
- Total Number of Traffice Nodes: 15967 

@@ -27,14 +27,23 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                return "TrafficNode-{0}-{1}.bin".FormatString(
-                    TrafficTimeRange.Start.ToString("yyyyMMddHHmm"),
-                    TrafficTimeRange.End.ToString("yyyyMMddHHmm")
+                try
+                {
+                    return "TrafficNode-{0}-{1}.bin".FormatString(
+                    TrafficTimeRange.Start.Value.ToString("yyyyMMddHHmm"),
+                    TrafficTimeRange.End.Value.ToString("yyyyMMddHHmm")
                     );
+                }
+                catch (Exception)
+                {
+                    return "TrafficNode-{0}.bin".FormatString(
+                        Guid.NewGuid());
+                }
+                
             }
         }
 
-        public string Infomation
+        public virtual string Information
         {
             get
             {
@@ -49,7 +58,7 @@ namespace Foreshow.Helper.FET.Model
 
         public override string ToString()
         {
-            return Infomation;
+            return Information;
         }
     }
 }

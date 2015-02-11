@@ -27,3 +27,4 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bi
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\EntityFramework.xml
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\Newtonsoft.Json.xml
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\de\Itenso.TimePeriod.resources.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Pulseway.Plugin.SCOM\bin\Release\Foreshow.Helper.xml

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -9,7 +10,7 @@ namespace Foreshow.Helper.FET.Model
         private string _networkNodeId = String.Empty;
         private List<string> _groupIds = new List<string>(); 
         private List<string> _networkNodeIds = new List<string>();
-        private string _splitBy = ",";
+        private string _splitBy = " ";
 
         public string NetworkNodeId { get; set; }
 
@@ -34,9 +35,9 @@ namespace Foreshow.Helper.FET.Model
                 return _groupIds;
             }
             set { _groupIds = value; }
-        }  
+        }
 
-        public double? ResourceAPIfSpeed { get; set; }
+        public DoubleRange ResourceAPIfSpeed { get; set; }
 
         public string ResourceAPIfStatus { get; set; }
 
@@ -50,23 +51,21 @@ namespace Foreshow.Helper.FET.Model
 
         public string ResourceLabel { get; set; }
 
-        public DateTime? StartTime { get; set; }
+        public DateRange TimeRange { get; set; }
 
-        public DateTime? EndTime { get; set; }
+        public DoubleRange InterfaceInboundPPS { get; set; }
 
-        public double? InterfaceInboundPPS { get; set; }
+        public DoubleRange InterfaceOutboundPPS { get; set; }
 
-        public double? InterfaceOutboundPPS { get; set; }
+        public DoubleRange UniversalInboundErrorPDU { get; set; }
 
-        public double? UniversalInboundErrorPDU { get; set; }
+        public DoubleRange UniversalOutboundErrorPDU { get; set; }
 
-        public double? UniversalOutboundErrorPDU { get; set; }
+        public DoubleRange UniversalThroughputInboundBPS { get; set; }
 
-        public double? UniversalThroughputInboundBPS { get; set; }
+        public DoubleRange UniversalThroughputOutboundBPS { get; set; }
 
-        public double? UniversalThroughputOutboundBPS { get; set; }
-
-        public DateTime? RetrievalDateTime { get; set; }
+        public DateRange RetrievalDateTime { get; set; }
 
         public string SplitBy {
             get { return _splitBy; }

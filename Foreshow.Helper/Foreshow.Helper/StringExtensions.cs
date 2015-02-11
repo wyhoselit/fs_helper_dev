@@ -50,6 +50,10 @@ namespace Foreshow.Helper
             return str.Split(new[] { splitter }, StringSplitOptions.None);
         }
 
+        public static bool IsPathRooted(this string path)
+        {
+            return Path.IsPathRooted(path);
+        }
         public static string GetFolder(this string value)
         {
             //http://msdn.microsoft.com/en-us/library/system.io.path.getdirectoryname(v=vs.110).aspx
@@ -124,7 +128,7 @@ namespace Foreshow.Helper
 
             foreach (object add in args)
             {
-                sb.Append(add);
+                sb.Append(add +"\n");
             }
             return sb.ToString();
         }
@@ -139,11 +143,26 @@ namespace Foreshow.Helper
             return str.IsNull() ? new List<string>() : JsonConvert.DeserializeObject<List<string>>(str);
         }
 
-        public static string ToJson(this Object obj)
+
+        public static Formatting ToFormatting(this JsonFormatting value)
+        {
+            switch (value)
+            {
+                case JsonFormatting.Indented:
+                    return Formatting.Indented;
+                case JsonFormatting.None:
+                default:
+                    return Formatting.None;
+
+            }
+        }
+
+        public static string ToJson(this Object obj, JsonFormatting format = JsonFormatting.None)
         {
             try
             {
-                return obj.IsNull() ? String.Empty : JsonConvert.SerializeObject(obj);
+
+                return obj.IsNull() ? String.Empty : JsonConvert.SerializeObject(obj, format.ToFormatting());
             }
             catch (Exception ex)
             {

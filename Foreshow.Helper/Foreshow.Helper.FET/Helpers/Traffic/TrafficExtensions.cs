@@ -17,15 +17,6 @@ namespace Foreshow.Helper.FET.Helpers
         public static List<LabeledString> LabelTrafficNodeSplit(this List<string> strList,int splitNumber=50)
         {
             //http://stackoverflow.com/questions/21283581/how-to-group-list-and-split-every-n-records
-    //        var query =
-    //items.GroupBy(item => item.Name)
-    //     .SelectMany(g => g.Select((item, index) => new { item, index })
-    //                       .GroupBy(x => x.index / 10)
-    //                       .Select(batch => new Item
-    //                       {
-    //                           Name = batch.First().item.Name,
-    //                           Quantity = batch.Sum(x => x.item.Quantity)
-    //                       })).OrderBy(item => item.Name);
             //http://stackoverflow.com/questions/860305/how-to-use-linq-to-group-every-n-number-of-rows
 
             var labeledList = strList.OrderBy(o => o.RegReplace(@"<(.*)>", ""))
@@ -50,27 +41,6 @@ namespace Foreshow.Helper.FET.Helpers
                         })
                 )
                 .ToList();
-
-                //.Select(g => new LabeledString
-                //{
-                //    Label =g.Key,
-                //    Count = g.Count(),
-                //    Members = g.ToList()
-                //})
-                //.GroupBy(item => item.Label)
-                //.SelectMany(g => g.Select(
-                //    item,
-                //    ))
-                //.SelectMany(
-                //    g => g.Select(
-                //        (item, index } ) => new {item, index, item.ToList()})
-                //    .}GroupBy(x => x.index/20)
-                //    .Select(batch => new LabeledString
-                //    {
-                //        Label = batch.First().item,
-                //        Count = batch.Count(),
-                //        Members = batch.ToList()
-                //    })).ToList();
 
             return labeledList;
         } 
@@ -281,7 +251,7 @@ namespace Foreshow.Helper.FET.Helpers
                          filter.GroupIds.Any(f => n.GroupId.Contains(f))) &&
                         (filter.Group.IsEmpty() ||
                          (n.Group ?? string.Empty).ToLower().Contains((filter.Group ?? string.Empty).ToLower())) &&
-                        (filter.ResourceAPIfSpeed.IsNull() || (n.ResourceAPIfSpeed >= filter.ResourceAPIfSpeed)) &&
+                        (filter.ResourceAPIfSpeed.IsNull() || filter.ResourceAPIfSpeed.Includes(n.ResourceAPIfSpeed)) &&
                         (filter.ResourceAPIfStatus.IsEmpty() ||
                          (n.ResourceAPIfStatus ?? string.Empty).ToLower()
                              .Contains((filter.ResourceAPIfStatus ?? string.Empty).ToLower())) &&
@@ -300,18 +270,15 @@ namespace Foreshow.Helper.FET.Helpers
                         (filter.ResourceLabel.IsEmpty() ||
                          (n.ResourceLabel ?? string.Empty).ToLower()
                              .Contains((filter.ResourceLabel ?? string.Empty).ToLower())) &&
-                        (filter.StartTime.IsNull() || (n.Time >= filter.StartTime)) &&
-                        (filter.EndTime.IsNull() || (n.Time <= filter.EndTime)) &&
-                        (filter.InterfaceInboundPPS.IsNull() || (n.InterfaceInboundPPS >= filter.InterfaceInboundPPS)) &&
-                        (filter.InterfaceOutboundPPS.IsNull() || (n.InterfaceOutboundPPS >= filter.InterfaceOutboundPPS)) &&
-                        (filter.UniversalInboundErrorPDU.IsNull() ||
-                         (n.UniversalInboundErrorPDU >= filter.UniversalInboundErrorPDU)) &&
-                        (filter.UniversalOutboundErrorPDU.IsNull() ||
-                         (n.UniversalOutboundErrorPDU >= filter.UniversalOutboundErrorPDU)) &&
-                        (filter.UniversalThroughputInboundBPS.IsNull() ||
-                         (n.UniversalThroughputInboundBPS >= filter.UniversalThroughputInboundBPS)) &&
-                        (filter.UniversalThroughputOutboundBPS.IsNull() ||
-                         (n.UniversalThroughputOutboundBPS >= filter.UniversalThroughputOutboundBPS))
+                        (filter.TimeRange.IsNull() || (filter.TimeRange.ToTimeRange().HasInside(n.Time))) &&
+                        (filter.RetrievalDateTime.IsNull() || (filter.RetrievalDateTime.ToTimeRange().HasInside(n.RetrievalDateTime))) &&
+                        (filter.InterfaceInboundPPS.IsNull() ||  filter.InterfaceInboundPPS.Includes(n.InterfaceInboundPPS)) &&
+                        (filter.InterfaceOutboundPPS.IsNull() || filter.InterfaceOutboundPPS.Includes(n.InterfaceOutboundPPS)) &&
+                        (filter.UniversalInboundErrorPDU.IsNull() || filter.UniversalInboundErrorPDU.Includes(n.UniversalInboundErrorPDU)) &&
+                        (filter.UniversalOutboundErrorPDU.IsNull() || filter.UniversalOutboundErrorPDU.Includes(n.UniversalOutboundErrorPDU)) &&
+                        (filter.UniversalThroughputInboundBPS.IsNull() || filter.UniversalThroughputInboundBPS.Includes(n.UniversalThroughputInboundBPS)) &&
+                        (filter.UniversalThroughputOutboundBPS.IsNull() || filter.UniversalThroughputOutboundBPS.Includes(n.UniversalThroughputOutboundBPS))
+                        
                     ).ToList().ToTrafficNodes();
             }
             catch (Exception exp)
@@ -321,7 +288,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
-        public static TrafficNodeHistory ToTrafficNoteHistory(this TrafficNodes trafficNodes)
+        public static TrafficNodeHistory ToTrafficNodeHistory(this TrafficNodes trafficNodes)
         {
             return new TrafficNodeHistory
             {

@@ -1,29 +1,43 @@
 ﻿using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Xml.Serialization;
+using Foreshow.Helper.Model;
 using Newtonsoft.Json;
 
 namespace Foreshow.Helper
 {
     public static class ObjectExtensions
     {
-        public static void WriteToBinaryFile<T>(this T objectToWrite, string filePath, bool append = false)
+
+        /// <summary>
+        ///     Writes the given object instance to a binary file.
+        ///     <para>Object type (and all child types) must be decorated with the [Serializable] attribute.</para>
+        ///     <para>
+        ///         To prevent a variable from being serialized, decorate it with the [NonSerialized] attribute; cannot be
+        ///         applied to properties.
+        ///     </para>
+        /// </summary>
+        /// <typeparam name="T">The type of object being written to the Binary file.</typeparam>
+        /// <param name="filePath">The file path to write the object instance to.</param>
+        /// <param name="objectToWrite">The object instance to write to the Binary file.</param>
+        /// <param name="append">
+        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
+        ///     to the file.
+        /// </param>
+         public static void WriteBinaryFile<T>(this T objectToWrite, string filePath, bool append = false)
         {
-            using (Stream stream = File.Open(filePath, append ? FileMode.Append : FileMode.Create))
-            {
-                var binaryFormatter = new BinaryFormatter();
-                binaryFormatter.Serialize(stream, objectToWrite);
-            }
+            WriteToBinaryFile(filePath, objectToWrite, append);
         }
 
+        /// <summary>
+        /// Reads the binary file.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="filePath">The file path.</param>
+        /// <returns>T.</returns>
         public static T ReadBinaryFile<T>(this string filePath)
         {
-            using (Stream stream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-            {
-                var binaryFormatter = new BinaryFormatter();
-                stream.Position = 0;
-                return (T) binaryFormatter.Deserialize(stream);
-            }
+            return ReadFromBinaryFile<T>(filePath);
         }
 
         //http://stackoverflow.com/questions/16352879/write-list-of-objects-to-a-file
@@ -76,7 +90,29 @@ namespace Foreshow.Helper
             //    return (T);
             //}
         }
-
+        /// <summary>
+        ///     Writes the given object instance to an XML file.
+        ///     <para>
+        ///         Only Public properties and variables will be written to the file. These can be any type though, even other
+        ///         classes.
+        ///     </para>
+        ///     <para>
+        ///         If there are public properties/variables that you do not want written to the file, decorate them with the
+        ///         [XmlIgnore] attribute.
+        ///     </para>
+        ///     <para>Object type must have a parameterless constructor.</para>
+        /// </summary>
+        /// <typeparam name="T">The type of object being written to the file.</typeparam>
+        /// <param name="filePath">The file path to write the object instance to.</param>
+        /// <param name="objectToWrite">The object instance to write to the file.</param>
+        /// <param name="append">
+        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
+        ///     to the file.
+        /// </param>
+        public static void WriteXmlFile<T>(this T objectToWrite, string filePath, bool append = false) where T : new()
+        {
+            WriteToXmlFile(filePath,objectToWrite,append);
+        }
         /// <summary>
         ///     Writes the given object instance to an XML file.
         ///     <para>
@@ -110,6 +146,18 @@ namespace Foreshow.Helper
                 if (writer != null)
                     writer.Close();
             }
+        }
+
+        /// <summary>
+        ///     Reads an object instance from an XML file.
+        ///     <para>Object type must have a parameterless constructor.</para>
+        /// </summary>
+        /// <typeparam name="T">The type of object to read from the file.</typeparam>
+        /// <param name="filePath">The file path to read the object instance from.</param>
+        /// <returns>Returns a new instance of the object read from the XML file.</returns>
+        public static T ReadXmlFile<T>(this string filePath) where T : new()
+        {
+            return ReadFromXmlFile<T>(filePath);
         }
 
         /// <summary>
@@ -154,12 +202,36 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-        public static void WriteToJsonFile<T>(string filePath, T objectToWrite, bool append = false) where T : new()
+        public static void WriteJsonFile<T>(this T objectToWrite, string filePath, bool append = false, JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
+        {
+            WriteToJsonFile(filePath, objectToWrite,append,jsonFormat);
+        }
+
+        /// <summary>
+        ///     Writes the given object instance to a Json file.
+        ///     <para>Object type must have a parameterless constructor.</para>
+        ///     <para>
+        ///         Only Public properties and variables will be written to the file. These can be any type though, even other
+        ///         classes.
+        ///     </para>
+        ///     <para>
+        ///         If there are public properties/variables that you do not want written to the file, decorate them with the
+        ///         [JsonIgnore] attribute.
+        ///     </para>
+        /// </summary>
+        /// <typeparam name="T">The type of object being written to the file.</typeparam>
+        /// <param name="filePath">The file path to write the object instance to.</param>
+        /// <param name="objectToWrite">The object instance to write to the file.</param>
+        /// <param name="append">
+        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
+        ///     to the file.
+        /// </param>
+        public static void WriteToJsonFile<T>(string filePath, T objectToWrite, bool append = false, JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
         {
             TextWriter writer = null;
             try
             {
-                string contentsToWriteToFile = JsonConvert.SerializeObject(objectToWrite);
+                string contentsToWriteToFile = JsonConvert.SerializeObject(objectToWrite,jsonFormat.ToFormatting());
                 writer = new StreamWriter(filePath, append);
                 writer.Write(contentsToWriteToFile);
             }
@@ -170,6 +242,17 @@ namespace Foreshow.Helper
             }
         }
 
+        /// <summary>
+        ///     Reads an object instance from an Json file.
+        ///     <para>Object type must have a parameterless constructor.</para>
+        /// </summary>
+        /// <typeparam name="T">The type of object to read from the file.</typeparam>
+        /// <param name="filePath">The file path to read the object instance from.</param>
+        /// <returns>Returns a new instance of the object read from the Json file.</returns>
+        public static T ReadJsonFile<T>(this string filePath) where T : new()
+        {
+            return ReadFromJsonFile<T>(filePath);
+        }
         /// <summary>
         ///     Reads an object instance from an Json file.
         ///     <para>Object type must have a parameterless constructor.</para>

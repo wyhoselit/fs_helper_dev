@@ -87,7 +87,7 @@ namespace Foreshow.Helper.FET.Helpers
 
                 var trafficEngine = new TrafficEngine(_configuration);
                 Logger.Info("UpdateTrafficLogsAsync:Call SaveCacheFile");
-                trafficEngine.SaveCacheFile(trafficNodes.ToTrafficNoteHistory());
+                trafficEngine.SaveCacheFile(trafficNodes.ToTrafficNodeHistory());
             }
             thisTimer.Stop();
 
@@ -125,7 +125,7 @@ namespace Foreshow.Helper.FET.Helpers
                     {
                         Logger.Debug("ParseTrafficLogAsync: {0} File Info \n {1}".FormatString(
                             lockFile,
-                            trafficNode.Infomation
+                            trafficNode.Information
                             ));
                         string successFileName = (opLockStatus.Status) ?
                             lockFile.GetFileName().Replace(".lock", ".success") :

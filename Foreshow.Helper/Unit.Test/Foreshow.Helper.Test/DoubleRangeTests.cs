@@ -1,0 +1,79 @@
+﻿using System;
+using System.Diagnostics;
+using Foreshow.Helper.Model;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+
+namespace Foreshow.Helper.Test
+{
+    [TestClass]
+    public class DoubleRangeTests
+    {
+        [TestMethod]
+        [TestCategory("Helper.Range")]
+        public void DoubleRangeTest()
+        {
+
+            double? numnull = null;
+            var range = new DoubleRange(numnull, numnull);
+
+            CheckRange(numnull, range);
+            CheckRange(5, range);
+
+            range.Start = 5;
+            CheckRange(1, range,false);
+            CheckRange(-1, range, false);
+
+            range.End = 10;
+            CheckRange(7, range);
+
+
+            //Range include test.
+            CheckRange(range,range);
+            var range2 = new DoubleRange(2, 5);
+            CheckRange(range2, range, false);
+
+
+            range2.Start = null;
+            range2.End = null;
+            CheckRange(range2, range, true);
+            
+            range2.Start = 10;
+            range2.End = null;
+            range.Start = 5;
+                range.End = null;
+            CheckRange(range2, range, true);
+
+
+        }
+
+        public void CheckRange(double? num, DoubleRange range, bool except=true)
+        {
+            Console.WriteLine(" Number: {0}, Range: {1}",
+                num,
+                range
+                );
+            Assert.AreEqual(except, range.Includes(num));
+            Console.WriteLine("in Range? Except:{0} Actual: {1}", 
+                except,
+                range.Includes(num));
+        }
+        public void CheckRange(DoubleRange compareRange, DoubleRange range, bool except = true)
+        {
+            Console.WriteLine(" search: {0}, Range: {1}",
+                compareRange,
+                range
+                );
+            Assert.AreEqual(except, range.Includes(compareRange));
+            Console.WriteLine("in Range? Except:{0} Actual: {1}",
+                except,
+                range.Includes(compareRange));
+            Console.WriteLine("Overlap? Actual: {0}",
+                range.Overlap(compareRange, range));
+            Console.WriteLine("Intersection: {0}",
+                    range.GetIntersection(compareRange, range));
+
+            Console.WriteLine("\n\n");
+        }
+    }
+}

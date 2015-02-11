@@ -15,7 +15,7 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static OperationStatus SaveCacheHistoryFile(this TrafficEngine engine, TrafficNodes trafficNotes)
         {
-            TrafficNodeHistory trafficNotesHistory = trafficNotes.ToTrafficNoteHistory();
+            TrafficNodeHistory trafficNotesHistory = trafficNotes.ToTrafficNodeHistory();
             string historyFilename = Path.Combine(
                 engine.Configuration.HistoryFolder,
                 trafficNotesHistory.FileName
@@ -51,11 +51,11 @@ namespace Foreshow.Helper.FET.Helpers
                         fileName));
                     File.Delete(fileName);
                 }
-                trafficNotesHistory.WriteToBinaryFile(fileName);
+                trafficNotesHistory.WriteBinaryFile(fileName);
 
                 Logger.Info("SaveCacheFile: {0} Cache Saved. Info:\n {1} ".FormatString(
                     fileName,
-                    trafficNotesHistory.Infomation
+                    trafficNotesHistory.Information
                     ));
 
                 //Logger.Warn("cache File: {0} no found".FormatString(fileName));
@@ -118,7 +118,7 @@ namespace Foreshow.Helper.FET.Helpers
                 else
                 {
                     Logger.Error("SaveCacheTrafficNotes: Current Traffic Node have no Data. {0}".FormatString(
-                        nodeHistory.Infomation
+                        nodeHistory.Information
                         ));
                 }
 

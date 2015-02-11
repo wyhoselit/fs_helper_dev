@@ -37,4 +37,4 @@ using log4net.Config;
 [assembly: AssemblyFileVersion("1.2015.2.51")]
 
 [assembly: Repository("Foreshow.Helper")]
-[assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.config", Watch = true)]
+[assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.dll.config", Watch = true)]

@@ -31,3 +31,4 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\bin\R
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\bin\Release\FSLibs\Foreshow.Helper.pdb
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\bin\Release\FSLibs\Newtonsoft.Json.xml
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\bin\Release\FSLibs\de\Itenso.TimePeriod.resources.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Repository\bin\Release\FSLibs\Foreshow.Helper.xml

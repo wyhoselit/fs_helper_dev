@@ -21,3 +21,4 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper\bin\Release\FSLi
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper\obj\Release\Foreshow.Helper.csprojResolveAssemblyReference.cache
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper\obj\Release\Foreshow.Helper.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper\obj\Release\Foreshow.Helper.pdb
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper\bin\Release\FSLibs\Foreshow.Helper.XML

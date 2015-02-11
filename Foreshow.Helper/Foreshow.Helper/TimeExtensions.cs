@@ -9,9 +9,15 @@ namespace Foreshow.Helper
 {
     public static class TimeExtensions
     {
+       
         public static TimeRange ToTimeRange(this DateRange dateRange)
         {
-            return new TimeRange(dateRange.Start, dateRange.End);
+            if(dateRange.Start.HasValue && dateRange.End.HasValue)
+                return new TimeRange(dateRange.Start.Value, dateRange.End.Value);
+            else
+            {
+                return new TimeRange();
+            }
         }
 
         public static TimeRange ToTimeRange(this DateTime startTime, DateTime endTime)
@@ -136,5 +142,81 @@ namespace Foreshow.Helper
             Hour,
             Day
         }
+
+        public static string GetReadableTimespan(this TimeSpan ts)
+        {
+            //http://stackoverflow.com/questions/16689468/how-to-produce-human-readable-strings-to-represent-a-timespan
+            // formats and its cutoffs based on totalseconds
+            var cutoff = new SortedList<long, string> { 
+                           {60, "{3:S}" },
+                           {60*60, "{2:M}, {3:S}"},
+                           {24*60*60, "{1:H}, {2:M}"},
+                           {Int64.MaxValue , "{0:D}, {1:H}"}
+                         };
+
+            // find nearest best match
+            var find = cutoff.Keys.ToList()
+                          .BinarySearch((long)ts.TotalSeconds);
+            // negative values indicate a nearest match
+            var near = find < 0 ? Math.Abs(find) - 1 : find;
+            // use custom formatter to get the string
+            return String.Format(
+                new HMSFormatter(),
+                cutoff[cutoff.Keys[near]],
+                ts.Days,
+                ts.Hours,
+                ts.Minutes,
+                ts.Seconds);
+        }
+
+        // formatter for plural/singular forms of
+        // seconds/hours/days
+        public class HMSFormatter : ICustomFormatter, IFormatProvider
+        {
+            string _plural, _singular;
+
+            public HMSFormatter() { }
+
+            private HMSFormatter(string plural, string singular)
+            {
+                _plural = plural;
+                _singular = singular;
+            }
+
+            public object GetFormat(Type formatType)
+            {
+                return formatType == typeof(ICustomFormatter) ? this : null;
+            }
+
+            public string Format(string format, object arg, IFormatProvider formatProvider)
+            {
+                if (arg != null)
+                {
+                    string fmt;
+                    switch (format)
+                    {
+                        case "S": // second
+                            fmt = String.Format(new HMSFormatter("{0} Seconds", "{0} Second"), "{0}", arg);
+                            break;
+                        case "M": // minute
+                            fmt = String.Format(new HMSFormatter("{0} Minutes", "{0} Minute"), "{0}", arg);
+                            break;
+                        case "H": // hour
+                            fmt = String.Format(new HMSFormatter("{0} Hours", "{0} Hour"), "{0}", arg);
+                            break;
+                        case "D": // day
+                            fmt = String.Format(new HMSFormatter("{0} Days", "{0} Day"), "{0}", arg);
+                            break;
+                        default:
+                            // plural/ singular             
+                            fmt = String.Format((int)arg > 1 ? _plural : _singular, arg);  // watch the cast to int here...
+                            break;
+                    }
+                    return fmt;
+                }
+                return String.Format(format, arg);
+            }
+        }
+
     }
 }

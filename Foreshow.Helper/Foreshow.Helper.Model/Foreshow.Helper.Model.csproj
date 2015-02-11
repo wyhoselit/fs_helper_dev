@@ -42,6 +42,10 @@
   <ItemGroup>
     <Compile Include="DateRange.cs" />
     <Compile Include="DB\DBSetting.cs" />
+    <Compile Include="DoubleRange.cs" />
+    <Compile Include="IDouble.cs" />
+    <Compile Include="IRange.cs" />
+    <Compile Include="JsonFormatting.cs" />
     <Compile Include="LabeledString.cs" />
     <Compile Include="OperationStatus.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

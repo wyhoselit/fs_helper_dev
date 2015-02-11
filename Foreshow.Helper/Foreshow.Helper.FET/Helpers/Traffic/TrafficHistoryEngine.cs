@@ -142,7 +142,7 @@ namespace Foreshow.Helper.FET.Helpers
                     //fileName.ReadBinaryFile<TrafficNodeHistory>();
                     Logger.Info("GetCacheFile: {0} cache Info:\n {1} ".FormatString(
                         fileName,
-                        trafficNodeHistory.Infomation
+                        trafficNodeHistory.Information
                         ));
                 }
                 else

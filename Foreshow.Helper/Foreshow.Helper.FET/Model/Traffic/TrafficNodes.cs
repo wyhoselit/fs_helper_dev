@@ -9,7 +9,7 @@ namespace Foreshow.Helper.FET.Model
     [Serializable]
     public class TrafficNodes : List<TrafficNode>
     {
-        public string Infomation
+        public string Information
         {
             get
             {

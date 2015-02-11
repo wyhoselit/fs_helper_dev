@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
@@ -10,15 +11,18 @@ using log4net;
 
 namespace Foreshow.Helper.FET
 {
+    /// <summary>
+    ///     Class TrafficRepository.
+    /// </summary>
     public class TrafficRepository : ITrafficRepository
     {
-        //http://stackoverflow.com/questions/19849847/use-task-waitall-to-handle-awaited-tasks
-
-        public delegate TrafficNodes UpdateTrafficToCall();
-
         #region UpdateTrafficLog
 
-        public void UpdateTrafficLog(bool async = true)
+        /// <summary>
+        ///     Updates the traffic raw log.
+        /// </summary>
+        /// <param name="async">if set to <c>true</c> [asynchronous].</param>
+        public void UpdateTrafficRawLog(bool async = true)
         {
             var trafficRawAsyncEngine = new TrafficRawAsyncEngine(_configuration);
             Logger.Debug("UpdateTrafficLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
@@ -29,16 +33,23 @@ namespace Foreshow.Helper.FET
                 Task.WhenAll(_runTrafficNodesTasks).Wait();
                 _trafficNodes = _runTrafficNodesTasks.First().Result;
             }
-
         }
 
         #endregion UpdateTrafficLog
 
         #region Call Method
 
-        public TrafficNode GetTrafficSingleNode()
+        /// <summary>
+        ///     Gets the traffic single node.
+        /// </summary>
+        /// <param name="networkNodeId">The network node identifier.</param>
+        /// <returns>TrafficNode.</returns>
+        public TrafficNode GetTrafficSingleNode(string networkNodeId)
         {
-            return GetTrafficSingleNode(new TrafficFilter());
+            return GetTrafficSingleNode(new TrafficFilter
+            {
+                NetworkNodeId = networkNodeId
+            });
         }
 
         public TrafficNode GetTrafficSingleNode(TrafficFilter filter)
@@ -73,15 +84,19 @@ namespace Foreshow.Helper.FET
         public List<TrafficGroupView> GetTrafficGroupSummary(TrafficFilter filter)
         {
             Logger.Debug("GetTrafficGroupSummary: Call GetTrafficGroupSummary ");
-
+            var trafficGroupView = new List<TrafficGroupView>();
             OperationStatus opStatus = InitialTrafficLog();
-            if (_trafficNodes.Count > 0)
+            if (_trafficNodes.Count == 0)
             {
-                return _trafficNodes.GroupSummary(filter);
+                Logger.Error("GetTrafficGroupSummary: Something wrong. Cant Get traffic Data.");
             }
-            Logger.Error("Something wrong. Cant Get traffic Data.");
+            else
+            {
+                trafficGroupView = _trafficNodes.GroupSummary(filter);
+            }
+
             AsyncCompleted();
-            return new List<TrafficGroupView>();
+            return trafficGroupView;
         }
 
         public List<TrafficGroupIdListView> GetTrafficGroupIdList()
@@ -102,13 +117,18 @@ namespace Foreshow.Helper.FET
                     {
                         GroupId = g.Key,
                         Count = g.Count(),
-                        TrafficNodeList = g.Select(s => s.NetworkNodeId).ToList()
+                        TrafficNodeList = g.Select(s => s.NetworkNodeId)
+                            .OrderBy(o => o.RegReplace(@"<(.*)>", ""))
+                            .ThenBy(o => o.RegReplace(@".*?<(.*)>", "$1").ToInteger())
+                            .ToList()
                     }).ToList();
             }
             Logger.Error("Something wrong. Cant Get traffic Data.");
             AsyncCompleted();
             return new List<TrafficGroupIdListView>();
         }
+
+
 
         private void AsyncCompleted()
         {
@@ -117,6 +137,17 @@ namespace Foreshow.Helper.FET
 
         #endregion Call Method
 
+        #region Async Method
+        public async Task<TrafficNode> GetTrafficSingleNodeAsync(string networkNodeId)
+        {
+            return GetTrafficSingleNode(networkNodeId);
+        }
+
+        #endregion Async Method
+
+
+        //http://stackoverflow.com/questions/19849847/use-task-waitall-to-handle-awaited-tasks
+
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficRepository));
 
         private readonly LogFileConfiguration _configuration;
@@ -124,9 +155,14 @@ namespace Foreshow.Helper.FET
 
         private readonly TrafficEngine _trafficEngine;
         private TrafficNodes _trafficNodes = new TrafficNodes();
-        private bool _updateLog = false;
-
+        private string _trafficLogFile = "TrafficLogConfig.conf";
         #region Initialize TrafficRepository
+
+        private void SetTrafficLogFile()
+        {
+            var appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
+            _trafficLogFile =  Path.Combine(appBaseDir, _trafficLogFile);
+        }
 
         public TrafficRepository()
             : this(new LogFileConfiguration
@@ -135,6 +171,13 @@ namespace Foreshow.Helper.FET
                 LogFormatType = LogFormatType.Traffic
             })
         {
+            SetTrafficLogFile();
+
+            if (File.Exists(_trafficLogFile))
+            {
+                var savedConfig = _trafficLogFile.ReadJsonFile<LogFileConfiguration>();
+                if (savedConfig.IsNotNull()) _configuration = savedConfig;
+            }
             _trafficEngine = new TrafficEngine(_configuration);
         }
 
@@ -146,6 +189,8 @@ namespace Foreshow.Helper.FET
                 throw new ArgumentNullException("configuration");
             }
             _configuration = configuration;
+            SetTrafficLogFile();
+            _configuration.WriteJsonFile(_trafficLogFile,jsonFormat: JsonFormatting.Indented);
             _trafficEngine = new TrafficEngine(configuration);
             //if (Directory.Exists(_configuration.LogFolder))
             //{
@@ -222,7 +267,7 @@ namespace Foreshow.Helper.FET
                 Logger.Error(
                     "InitialTrafficLog: If this is not first time call Repo. Contact to Foreshow with error Log.");
                 //Nothing we need to get New
-                UpdateTrafficLog(false);
+                UpdateTrafficRawLog(false);
             }
             else
             {
@@ -230,7 +275,7 @@ namespace Foreshow.Helper.FET
                 {
                     // Need to Check any new Raw data.
                     //update or get new .
-                    UpdateTrafficLog(true);
+                    UpdateTrafficRawLog(true);
                 }
             }
 

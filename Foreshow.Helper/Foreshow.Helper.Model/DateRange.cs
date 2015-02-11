@@ -3,38 +3,104 @@
 namespace Foreshow.Helper.Model
 {
     //http://stackoverflow.com/questions/4781611/how-to-know-if-a-datetime-is-between-a-daterange-in-c-sharp
-    public interface IRange<T>
-    {
-        T Start { get; }
 
-        T End { get; }
+    //[Serializable]
+    //public class DateRange : IRange<DateTime>
+    //{
+    //    public DateRange(DateTime start, DateTime end)
+    //    {
+    //        Start = start;
+    //        End = end;
+    //    }
 
-        bool Includes(T value);
+    //    public DateTime Start { get; private set; }
 
-        bool Includes(IRange<T> range);
-    }
+    //    public DateTime End { get; private set; }
 
+    //    public bool Includes(DateTime value)
+    //    {
+    //        return (Start <= value) && (value <= End);
+    //    }
+
+    //    public bool Includes(IRange<DateTime> range)
+    //    {
+    //        return (Start <= range.Start) && (range.End <= End);
+    //    }
+
+
+    //    public IRange<DateTime> GetIntersection(IRange<DateTime> range1, IRange<DateTime> range2)
+    //    {
+    //        var greastestStart = range1.Start > range2.Start ? range1.Start : range2.Start;
+    //        var smallestEnd = range1.End < range2.End ? range1.End : range2.End;
+    //        if (greastestStart > smallestEnd)
+    //        {
+    //            return null;
+    //        }
+    //        return new DateRange(greastestStart,smallestEnd);
+    //    }
+
+    //    public bool Overlap(IRange<DateTime> range1, IRange<DateTime> range2)
+    //    {
+    //        if (range2.Includes(range1.Start) || range1.Includes(range2.Start))
+    //        {
+    //            return true;
+    //        }
+    //        return false;
+    //    }
+    //}
     [Serializable]
-    public class DateRange : IRange<DateTime>
+    public class DateRange : IRange<DateTime?>
     {
-        public DateRange(DateTime start, DateTime end)
+        public DateRange(DateTime? start, DateTime? end)
         {
             Start = start;
             End = end;
         }
 
-        public DateTime Start { get; private set; }
+        public DateTime? Start { get; private set; }
 
-        public DateTime End { get; private set; }
+        public DateTime? End { get; private set; }
 
-        public bool Includes(DateTime value)
+        public bool Includes(DateTime? value)
         {
-            return (Start <= value) && (value <= End);
+            return (!Start.HasValue || Start <= value) && (!End.HasValue || value <= End);
         }
 
-        public bool Includes(IRange<DateTime> range)
+        public bool Includes(IRange<DateTime?> range)
         {
-            return (Start <= range.Start) && (range.End <= End);
+            return (!Start.HasValue || !range.Start.HasValue || Start.Value <= range.Start.Value)
+                   && (
+                       !End.HasValue || !range.End.HasValue ||
+                       range.End <= End);
+        }
+
+
+        public IRange<DateTime?> GetIntersection(IRange<DateTime?> range1, IRange<DateTime?> range2)
+        {
+            var greastestStart = range1.Start > range2.Start ? range1.Start : range2.Start;
+            var smallestEnd = range1.End < range2.End ? range1.End : range2.End;
+            if (greastestStart > smallestEnd)
+            {
+                return null;
+            }
+            return new DateRange(greastestStart, smallestEnd);
+        }
+
+        public bool Overlap(IRange<DateTime?> range1, IRange<DateTime?> range2)
+        {
+            if (range2.Includes(range1.Start) || range1.Includes(range2.Start))
+            {
+                return true;
+            }
+            return false;
+        }
+        public override string ToString()
+        {
+            return String.Format("Start: {0} End: {1} : Range: {2}",
+                Start,
+                End,
+                End - Start
+                );
         }
     }
 }

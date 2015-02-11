@@ -137,8 +137,8 @@ namespace Foreshow.Helper.Windows
         public IEnumerable<FileInfo> GetFilesInfo(string path, string searchPattern,
             SearchOption searchOption = SearchOption.TopDirectoryOnly)
         {
-            var searchpatterns = new List<string> {searchPattern};
-            return GetFilesInfo(path, searchpatterns, searchOption);
+            var searchPatterns = new List<string> {searchPattern};
+            return GetFilesInfo(path, searchPatterns, searchOption);
         }
 
         public IEnumerable<FileInfo> GetFilesInfo(string path, List<string> searchPatterns,

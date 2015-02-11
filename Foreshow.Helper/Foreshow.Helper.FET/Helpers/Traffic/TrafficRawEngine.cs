@@ -108,7 +108,7 @@ namespace Foreshow.Helper.FET.Helpers
                     {
                         Logger.Debug("ParseTrafficLog: {0} File Info \n {1}".FormatString(
                             logFile,
-                            trafficNode.Infomation
+                            trafficNode.Information
                             ));
                         string successFileName = (opLockStatus.Status) ?
                             logFile.GetFileName().Replace(".lock", ".success"):
