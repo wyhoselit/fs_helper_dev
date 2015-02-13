@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using Itenso.TimePeriod;
 
 namespace Foreshow.Helper.Windows
@@ -13,6 +14,20 @@ namespace Foreshow.Helper.Windows
     public static class FileExtensions
     {
 
+        /// <summary>
+        /// Gets the valid path.
+        /// </summary>
+        /// <param name="path">The path.</param>
+        /// <returns>System.String.</returns>
+        public static string GetValidPath(this string path)
+        {
+            //http://stackoverflow.com/questions/146134/how-to-remove-illegal-characters-from-path-and-filenames
+
+            string regexSearch = new string(Path.GetInvalidFileNameChars()) + new string(Path.GetInvalidPathChars());
+            Regex r = new Regex(string.Format("[{0}]", Regex.Escape(regexSearch)));
+            path = r.Replace(path, "");
+            return path;
+        }
 
         /// <summary>
         /// Files the information information.

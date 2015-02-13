@@ -13,6 +13,18 @@ namespace Foreshow.Helper.FET
         LogFileConfiguration Configuration { get; }
 
         /// <summary>
+        /// Gets the traffic group identifier single.
+        /// </summary>
+        /// <param name="groupId">The group identifier.</param>
+        /// <returns>TrafficGroupIdListView.</returns>
+        TrafficGroupIdListView GetTrafficGroupIdSingle(string groupId);
+        /// <summary>
+        /// Gets the traffic group identifier single.
+        /// </summary>
+        /// <param name="trafficFilter">The traffic filter.</param>
+        /// <returns>TrafficGroupIdListView.</returns>
+        TrafficGroupIdListView GetTrafficGroupIdSingle(TrafficFilter trafficFilter);
+        /// <summary>
         /// Gets the traffic group identifier list.
         /// </summary>
         /// <returns>List&lt;TrafficGroupIdListView&gt;.</returns>
@@ -24,6 +36,18 @@ namespace Foreshow.Helper.FET
         /// <returns>List&lt;TrafficGroupIdListView&gt;.</returns>
         List<TrafficGroupIdListView> GetTrafficGroupIdList(TrafficFilter trafficFilter);
 
+        /// <summary>
+        /// Gets the traffic group summary single.
+        /// </summary>
+        /// <param name="groupId">The group identifier.</param>
+        /// <returns>TrafficGroupView.</returns>
+        TrafficGroupView GetTrafficGroupSummarySingle(string groupId);
+        /// <summary>
+        /// Gets the traffic group summary single.
+        /// </summary>
+        /// <param name="trafficFilter">The traffic filter.</param>
+        /// <returns>TrafficGroupView.</returns>
+        TrafficGroupView GetTrafficGroupSummarySingle(TrafficFilter trafficFilter);
         /// <summary>
         /// Gets the traffic group summary.
         /// </summary>
@@ -53,12 +77,12 @@ namespace Foreshow.Helper.FET
         /// </summary>
         /// <param name="networkNodeId">The network NodeId.</param>
         /// <returns>First of TrafficNode.</returns>
-        TrafficNode GetTrafficSingleNode(string networkNodeId);
+        TrafficNode GetTrafficNodeSingle(string networkNodeId);
         /// <summary>
         /// Gets the traffic single node.
         /// </summary>
         /// <param name="filter">The filter.</param>
         /// <returns>TrafficNode.</returns>
-        TrafficNode GetTrafficSingleNode(TrafficFilter filter);
+        TrafficNode GetTrafficNodeSingle(TrafficFilter filter);
     }
 }

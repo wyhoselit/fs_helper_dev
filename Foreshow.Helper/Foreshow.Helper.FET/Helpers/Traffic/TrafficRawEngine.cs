@@ -92,7 +92,7 @@ namespace Foreshow.Helper.FET.Helpers
                 }
                 else
                 {
-                    var lockFile = logFile.Add(".lock");
+                    var lockFile = logFile.AddString(".lock");
                     //Rename lockfile
                     var opLockStatus = fileHelper.MoveFile(logFile, lockFile,10);
                     if (!opLockStatus.Status)
@@ -112,7 +112,7 @@ namespace Foreshow.Helper.FET.Helpers
                             ));
                         string successFileName = (opLockStatus.Status) ?
                             logFile.GetFileName().Replace(".lock", ".success"):
-                            logFile.GetFileName().Add(".success")
+                            logFile.GetFileName().AddString(".success")
                             ;
                        
                         string successFile = Path.Combine(_configuration.LogFolder, successFileName);
@@ -202,7 +202,6 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     reader.Configuration.RegisterClassMap<TrafficRawDataMap>();
                     IEnumerable<TrafficLogRawFormat> records = reader.GetRecords<TrafficLogRawFormat>().ToList();
-                    Logger.Debug("GetLogRawData: {0} have {1} records".FormatString(fileName, records.Count()));
                     logRawDataList.AddRange(records);
                 }
             }
@@ -213,12 +212,9 @@ namespace Foreshow.Helper.FET.Helpers
                     ), exp);
             }
             opStatus.Stopwatch.Stop();
-            Logger.Debug("GetLogRawData: {0} file span: {1} convert to RawFormat".FormatString(
-                fileName,
-                opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
-                ));
-            Logger.Info("GetLogRawData: {0} files have {1} rows.".FormatString(fileName,
+            Logger.Info("GetLogRawData: {0} files have {1} rows. Span: {2}".FormatString(fileName,
                 logRawDataList.Count
+                , opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
                 )
                 );
             return logRawDataList;

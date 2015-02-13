@@ -152,6 +152,7 @@ namespace Foreshow.Helper.Windows
 
         public OperationStatus MoveFile(string source, string target,int waitForUnlockTime = 0)
         {
+
             var opStatus = new OperationStatus {Status = true};
             string srcDir = source.GetFolder();
             string srcFile = source.GetFileName();

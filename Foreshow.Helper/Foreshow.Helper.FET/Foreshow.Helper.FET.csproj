@@ -78,6 +78,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helpers\csvMapping.cs" />
+    <Compile Include="Helpers\LogFileConfigurationExtensions.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusExtensions.cs" />
     <Compile Include="Helpers\Traffic\TrafficCacheEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficDBEngine.cs" />
@@ -91,6 +92,7 @@
     <Compile Include="LogStatusRepository.cs" />
     <Compile Include="Model\Key.cs" />
     <Compile Include="Model\LogFileConfiguration.cs" />
+    <Compile Include="Model\LogFileIndex.cs" />
     <Compile Include="Model\LogFormatType.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusEngine.cs" />
     <Compile Include="Model\LogStatus\LogStatusFilter.cs" />

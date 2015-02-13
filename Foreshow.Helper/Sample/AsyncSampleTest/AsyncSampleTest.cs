@@ -10,6 +10,7 @@ namespace AsyncSampleTest
 // ReSharper disable once InconsistentNaming
         private readonly AsyncSampleLibs AsyncSampleLibs = new AsyncSampleLibs();
         [TestMethod]
+        [TestCategory("Async")]
         public void AsyncCallCompleteSampleTest()
         {
             PrintWithTime("start");
@@ -18,6 +19,7 @@ namespace AsyncSampleTest
         }
 
         [TestMethod]
+        [TestCategory("Async")]
         public void AsyncWithWaitHandleSampleTest()
         {
             PrintWithTime("start");
@@ -25,6 +27,7 @@ namespace AsyncSampleTest
             PrintWithTime();
         }
         [TestMethod]
+        [TestCategory("Async")]
         public void SampleTaskTest()
         {
             PrintWithTime("Start");
@@ -33,6 +36,7 @@ namespace AsyncSampleTest
         }
 
         [TestMethod]
+        [TestCategory("Async")]
         public void BeginInvokeSampleTest()
         {
             PrintWithTime("Start");
@@ -47,6 +51,7 @@ namespace AsyncSampleTest
             Console.WriteLine("{0} @ {1}", message, DateTime.Now.ToString("HH:mm:ss.fff"));
         }
         [TestMethod]
+        [TestCategory("Async")]
         public void ThreadNamingTest()
         {
             PrintWithTime("start");
@@ -54,6 +59,7 @@ namespace AsyncSampleTest
             PrintWithTime();
         }
         [TestMethod]
+        [TestCategory("Async")]
         public void PassingDataToThreadTest()
         {
             var test = AsyncSampleLibs.PassingDataToThread();
@@ -61,6 +67,7 @@ namespace AsyncSampleTest
         }
 
         [TestMethod]
+        [TestCategory("Async")]
         public void ThreadTestSampleTest()
         {
 

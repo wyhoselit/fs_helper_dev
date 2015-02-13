@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
@@ -45,6 +46,12 @@ namespace Foreshow.Helper.FET.Helpers
             var opStatus = new OperationStatus {Status = true};
             try
             {
+                if (!trafficNotesHistory.TrafficNodes.Any())
+                {
+                    opStatus.Status = false;
+                    opStatus.Message = "SaveCacheFile: No TrafficNodes data. we pass it. ";
+                    Logger.Debug(opStatus.Message);
+                }
                 if (File.Exists(fileName))
                 {
                     Logger.Info("SaveCacheFile: {0} cache files already exist and delete it.".FormatString(

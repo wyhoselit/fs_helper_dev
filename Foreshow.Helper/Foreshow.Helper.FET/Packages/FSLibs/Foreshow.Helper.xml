@@ -1,0 +1,230 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Foreshow.Helper</name>
+    </assembly>
+    <members>
+        <member name="M:Foreshow.Helper.ObjectExtensions.WriteBinaryFile``1(``0,System.String,System.Boolean)">
+            <summary>
+                Writes the given object instance to a binary file.
+                <para>Object type (and all child types) must be decorated with the [Serializable] attribute.</para>
+                <para>
+                    To prevent a variable from being serialized, decorate it with the [NonSerialized] attribute; cannot be
+                    applied to properties.
+                </para>
+            </summary>
+            <typeparam name="T">The type of object being written to the Binary file.</typeparam>
+            <param name="filePath">The file path to write the object instance to.</param>
+            <param name="objectToWrite">The object instance to write to the Binary file.</param>
+            <param name="append">
+                If false the file will be overwritten if it already exists. If true the contents will be appended
+                to the file.
+            </param>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.ReadBinaryFile``1(System.String)">
+            <summary>
+            Reads the binary file.
+            </summary>
+            <typeparam name="T"></typeparam>
+            <param name="filePath">The file path.</param>
+            <returns>T.</returns>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.WriteToBinaryFile``1(System.String,``0,System.Boolean)">
+            <summary>
+                Writes the given object instance to a binary file.
+                <para>Object type (and all child types) must be decorated with the [Serializable] attribute.</para>
+                <para>
+                    To prevent a variable from being serialized, decorate it with the [NonSerialized] attribute; cannot be
+                    applied to properties.
+                </para>
+            </summary>
+            <typeparam name="T">The type of object being written to the XML file.</typeparam>
+            <param name="filePath">The file path to write the object instance to.</param>
+            <param name="objectToWrite">The object instance to write to the XML file.</param>
+            <param name="append">
+                If false the file will be overwritten if it already exists. If true the contents will be appended
+                to the file.
+            </param>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.ReadFromBinaryFile``1(System.String)">
+            <summary>
+                Reads an object instance from a binary file.
+            </summary>
+            <typeparam name="T">The type of object to read from the XML.</typeparam>
+            <param name="filePath">The file path to read the object instance from.</param>
+            <returns>Returns a new instance of the object read from the binary file.</returns>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.WriteXmlFile``1(``0,System.String,System.Boolean)">
+            <summary>
+                Writes the given object instance to an XML file.
+                <para>
+                    Only Public properties and variables will be written to the file. These can be any type though, even other
+                    classes.
+                </para>
+                <para>
+                    If there are public properties/variables that you do not want written to the file, decorate them with the
+                    [XmlIgnore] attribute.
+                </para>
+                <para>Object type must have a parameterless constructor.</para>
+            </summary>
+            <typeparam name="T">The type of object being written to the file.</typeparam>
+            <param name="filePath">The file path to write the object instance to.</param>
+            <param name="objectToWrite">The object instance to write to the file.</param>
+            <param name="append">
+                If false the file will be overwritten if it already exists. If true the contents will be appended
+                to the file.
+            </param>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.WriteToXmlFile``1(System.String,``0,System.Boolean)">
+            <summary>
+                Writes the given object instance to an XML file.
+                <para>
+                    Only Public properties and variables will be written to the file. These can be any type though, even other
+                    classes.
+                </para>
+                <para>
+                    If there are public properties/variables that you do not want written to the file, decorate them with the
+                    [XmlIgnore] attribute.
+                </para>
+                <para>Object type must have a parameterless constructor.</para>
+            </summary>
+            <typeparam name="T">The type of object being written to the file.</typeparam>
+            <param name="filePath">The file path to write the object instance to.</param>
+            <param name="objectToWrite">The object instance to write to the file.</param>
+            <param name="append">
+                If false the file will be overwritten if it already exists. If true the contents will be appended
+                to the file.
+            </param>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.ReadXmlFile``1(System.String)">
+            <summary>
+                Reads an object instance from an XML file.
+                <para>Object type must have a parameterless constructor.</para>
+            </summary>
+            <typeparam name="T">The type of object to read from the file.</typeparam>
+            <param name="filePath">The file path to read the object instance from.</param>
+            <returns>Returns a new instance of the object read from the XML file.</returns>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.ReadFromXmlFile``1(System.String)">
+            <summary>
+                Reads an object instance from an XML file.
+                <para>Object type must have a parameterless constructor.</para>
+            </summary>
+            <typeparam name="T">The type of object to read from the file.</typeparam>
+            <param name="filePath">The file path to read the object instance from.</param>
+            <returns>Returns a new instance of the object read from the XML file.</returns>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.WriteJsonFile``1(``0,System.String,System.Boolean,Foreshow.Helper.Model.JsonFormatting)">
+            <summary>
+                Writes the given object instance to a Json file.
+                <para>Object type must have a parameterless constructor.</para>
+                <para>
+                    Only Public properties and variables will be written to the file. These can be any type though, even other
+                    classes.
+                </para>
+                <para>
+                    If there are public properties/variables that you do not want written to the file, decorate them with the
+                    [JsonIgnore] attribute.
+                </para>
+            </summary>
+            <typeparam name="T">The type of object being written to the file.</typeparam>
+            <param name="filePath">The file path to write the object instance to.</param>
+            <param name="objectToWrite">The object instance to write to the file.</param>
+            <param name="append">
+                If false the file will be overwritten if it already exists. If true the contents will be appended
+                to the file.
+            </param>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.WriteToJsonFile``1(System.String,``0,System.Boolean,Foreshow.Helper.Model.JsonFormatting)">
+            <summary>
+                Writes the given object instance to a Json file.
+                <para>Object type must have a parameterless constructor.</para>
+                <para>
+                    Only Public properties and variables will be written to the file. These can be any type though, even other
+                    classes.
+                </para>
+                <para>
+                    If there are public properties/variables that you do not want written to the file, decorate them with the
+                    [JsonIgnore] attribute.
+                </para>
+            </summary>
+            <typeparam name="T">The type of object being written to the file.</typeparam>
+            <param name="filePath">The file path to write the object instance to.</param>
+            <param name="objectToWrite">The object instance to write to the file.</param>
+            <param name="append">
+                If false the file will be overwritten if it already exists. If true the contents will be appended
+                to the file.
+            </param>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.ReadJsonFile``1(System.String)">
+            <summary>
+                Reads an object instance from an Json file.
+                <para>Object type must have a parameterless constructor.</para>
+            </summary>
+            <typeparam name="T">The type of object to read from the file.</typeparam>
+            <param name="filePath">The file path to read the object instance from.</param>
+            <returns>Returns a new instance of the object read from the Json file.</returns>
+        </member>
+        <member name="M:Foreshow.Helper.ObjectExtensions.ReadFromJsonFile``1(System.String)">
+            <summary>
+                Reads an object instance from an Json file.
+                <para>Object type must have a parameterless constructor.</para>
+            </summary>
+            <typeparam name="T">The type of object to read from the file.</typeparam>
+            <param name="filePath">The file path to read the object instance from.</param>
+            <returns>Returns a new instance of the object read from the Json file.</returns>
+        </member>
+        <member name="M:Foreshow.Helper.ProbabilityExtensions.BinomialProbability(System.Int32,System.Double,System.Int32)">
+             http://www.remondo.net/binomial-probability-distribution-example-csharp/
+             A statistical binomial experiment (or Bernoulli trial) is a fixed number 
+             of independent trials with a binary outcome. 
+             That is a success or failure outcome with a constant probability for 
+             each trial. 
+             E.g. we flip a fair or loaded coin ten times and it can land on either 
+             heads or tails. 
+             If we want to calculate the probability that we throw heads exactly 
+             three times out of these ten flips, we are asking for the binomial 
+             probability of this occurrence.
+            
+        </member>
+        <member name="M:Foreshow.Helper.TimeExtensions.ToRelativeDateString(System.DateTime,System.Boolean)">
+            <summary>
+                Compares a supplied date to the current date and generates a friendly English
+                comparison ("5 days ago", "5 days from now")
+            </summary>
+            <param name="date">The date to convert</param>
+            <param name="approximate">
+                When off, calculate timespan down to the second.
+                When on, approximate to the largest round unit of time.
+            </param>
+            <returns></returns>
+        </member>
+        <member name="T:Foreshow.Helper.Windows.FileExtensions">
+            <summary>
+            Class FileExtensions.
+            </summary>
+        </member>
+        <member name="M:Foreshow.Helper.Windows.FileExtensions.GetValidPath(System.String)">
+            <summary>
+            Gets the valid path.
+            </summary>
+            <param name="path">The path.</param>
+            <returns>System.String.</returns>
+        </member>
+        <member name="M:Foreshow.Helper.Windows.FileExtensions.FileInfoInformation(System.Collections.Generic.IEnumerable{System.IO.FileInfo})">
+            <summary>
+            Files the information information.
+            </summary>
+            <param name="fileInfos">The file infos.</param>
+            <returns>System.String.</returns>
+        </member>
+        <member name="M:Foreshow.Helper.Windows.RegistryHelper.RegistryRead(Microsoft.Win32.RegistryKey,System.String,System.String)">
+                     * RegistryRead function
+            
+                        * input: the key name (string)
+                        * output: value of the key (string
+                     *
+            
+        </member>
+    </members>
+</doc>

@@ -39,6 +39,7 @@ using log4net.Config;
 // Log4Net configuration file location
 //http://stackoverflow.com/questions/1028375/how-do-you-configure-and-enable-log4net-for-a-stand-alone-class-library-assembly
 //http://www.codeproject.com/Articles/140911/log4net-Tutorial
-
+//http://haacked.com/archive/2006/09/27/Log4Net_Troubleshooting.aspx/
+//http://logging.apache.org/log4net/release/faq.html#internalDebug
 [assembly: Repository("Foreshow.Helper.FET")]
 [assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.FET.dll.config", Watch = true)]

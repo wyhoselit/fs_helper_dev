@@ -42,7 +42,7 @@ namespace AsyncSample
     {
         public static async Task FetchFile(int fileNum)
         {
-            //Dont Use like This
+            //Don't Use like This
             await Task.Run(() =>
             {
                 var contents = IO.DownloadFile();

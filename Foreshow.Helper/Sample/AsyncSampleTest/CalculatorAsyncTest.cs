@@ -8,6 +8,7 @@ namespace AsyncSampleTest
     public class CalculatorAsyncTest
     {
         [TestMethod]
+        [TestCategory("Async")]
         public void CallTest()
         {
             var calcAsync = new CalculatorAsync();

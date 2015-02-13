@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
@@ -37,22 +38,22 @@ namespace Foreshow.Helper.FET
 
         #endregion UpdateTrafficLog
 
-        #region Call Method
+        #region Call Method TrafficNode
 
         /// <summary>
         ///     Gets the traffic single node.
         /// </summary>
         /// <param name="networkNodeId">The network node identifier.</param>
         /// <returns>TrafficNode.</returns>
-        public TrafficNode GetTrafficSingleNode(string networkNodeId)
+        public TrafficNode GetTrafficNodeSingle(string networkNodeId)
         {
-            return GetTrafficSingleNode(new TrafficFilter
+            return GetTrafficNodeSingle(new TrafficFilter
             {
                 NetworkNodeId = networkNodeId
             });
         }
 
-        public TrafficNode GetTrafficSingleNode(TrafficFilter filter)
+        public TrafficNode GetTrafficNodeSingle(TrafficFilter filter)
         {
             Logger.Debug("GetTrafficSingleNode: {0}".FormatString(
                 filter.ToString()));
@@ -74,6 +75,21 @@ namespace Foreshow.Helper.FET
             if (_trafficNodes.Count == 0) return new TrafficNodes();
             AsyncCompleted();
             return _trafficNodes.Filter(filter);
+        }
+
+        #endregion Call Method TrafficNode
+        #region Call Method TrafficGroup
+        public TrafficGroupView GetTrafficGroupSummarySingle(string groupId)
+        {
+            return GetTrafficGroupSummary(new TrafficFilter
+            {
+                GroupId = groupId
+            }).FirstOrDefault();
+        }
+
+        public TrafficGroupView GetTrafficGroupSummarySingle(TrafficFilter trafficFilter)
+        {
+            return GetTrafficGroupSummary(trafficFilter).FirstOrDefault();
         }
 
         public List<TrafficGroupView> GetTrafficGroupSummary()
@@ -99,6 +115,18 @@ namespace Foreshow.Helper.FET
             return trafficGroupView;
         }
 
+        public TrafficGroupIdListView GetTrafficGroupIdSingle(string groupId)
+        {
+            return GetTrafficGroupIdList(new TrafficFilter
+            {
+                GroupId = groupId
+            }).FirstOrDefault();
+        }
+
+        public TrafficGroupIdListView GetTrafficGroupIdSingle(TrafficFilter trafficFilter)
+        {
+            return GetTrafficGroupIdList(trafficFilter).FirstOrDefault();
+        }
         public List<TrafficGroupIdListView> GetTrafficGroupIdList()
         {
             return GetTrafficGroupIdList(new TrafficFilter());
@@ -128,19 +156,20 @@ namespace Foreshow.Helper.FET
             return new List<TrafficGroupIdListView>();
         }
 
+        #endregion Call Method TrafficGroup
 
-
+        #region Call Async Method
         private void AsyncCompleted()
         {
             Task.WhenAll(_runTrafficNodesTasks).Wait();
         }
 
-        #endregion Call Method
+        #endregion Call Async Method
 
-        #region Async Method
+        #region Async Method Traffic
         public async Task<TrafficNode> GetTrafficSingleNodeAsync(string networkNodeId)
         {
-            return GetTrafficSingleNode(networkNodeId);
+            return GetTrafficNodeSingle(networkNodeId);
         }
 
         #endregion Async Method

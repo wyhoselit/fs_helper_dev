@@ -149,6 +149,19 @@ namespace Foreshow.Helper.FET.Model
         /// <value><c>true</c> if [update log on call]; otherwise, <c>false (Default)</c>.</value>
         public bool UpdateLogOnCall { get; set; }
 
+        public string IndexFile
+        {
+            get
+            {
+                var indexFolder = Path.Combine(LogFolder, ".index");
+                if (Directory.Exists(indexFolder))
+                {
+                    Directory.CreateDirectory(indexFolder);
+                }
+                return Path.Combine(indexFolder, @"Index");
+            }
+        }
+
         /// <summary>
         ///     Gets or sets the type of the log format.(NA)
         /// </summary>

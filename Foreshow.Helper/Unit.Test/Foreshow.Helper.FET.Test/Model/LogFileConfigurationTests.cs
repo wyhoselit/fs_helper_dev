@@ -13,7 +13,7 @@ namespace Foreshow.Helper.FET.Test.Model
     {
 
         [TestMethod()]
-        [TestCategory("Traffice.LogFileConfig")]
+        [TestCategory("Traffic.LogFileConfig")]
         public void CallTrafficRepoPreDefineLogConfigTest()
         {
 
@@ -44,7 +44,7 @@ namespace Foreshow.Helper.FET.Test.Model
         }
 
         [TestMethod()]
-        [TestCategory("Traffice.LogFileConfig")]
+        [TestCategory("Traffic.LogFileConfig")]
         public void CallTrafficRepoDefaultLogConfigTest()
         {
 
@@ -60,7 +60,7 @@ namespace Foreshow.Helper.FET.Test.Model
         }
 
         [TestMethod]
-        [TestCategory("Traffice.LogFileConfig")]
+        [TestCategory("Traffic.LogFileConfig")]
         [Ignore]
         public void SaveLogFileConfigurationTest()
         {
@@ -87,7 +87,7 @@ namespace Foreshow.Helper.FET.Test.Model
             Console.WriteLine(configContent);
 
             var savedConfig = configurationFile.ReadJsonFile<LogFileConfiguration>();
-            Console.WriteLine("svaed Content: ");
+            Console.WriteLine("saved Content: ");
             Console.WriteLine(savedConfig.ToJson(JsonFormatting.Indented));
         }
 

@@ -8,6 +8,7 @@ using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 using Foreshow.Helper.Model;
+using Foreshow.Helper.Windows;
 using Microsoft.Win32;
 using Newtonsoft.Json;
 
@@ -121,14 +122,25 @@ namespace Foreshow.Helper
             return new String(chars);
         }
 
-        public static string Add(this string str, params object[] args)
+        public static string AddString(this string str, params object[] args)
+        {
+            var sb = new StringBuilder();
+            sb.Append(str);
+            foreach (object add in args)
+            {
+                sb.Append(add);
+            }
+            return sb.ToString();
+        }
+
+        public static string Add(this string str, params object[] args )
         {
             var sb = new StringBuilder();
             sb.Append(str);
 
             foreach (object add in args)
             {
-                sb.Append(add +"\n");
+                    sb.Append(add + "\n");
             }
             return sb.ToString();
         }

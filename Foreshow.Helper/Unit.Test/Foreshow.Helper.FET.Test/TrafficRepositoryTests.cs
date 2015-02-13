@@ -81,12 +81,101 @@ namespace Foreshow.Helper.FET.Tests
         {
             Assert.Fail();
         }
-    }
-}
 
-namespace Foreshow.Helper.FET.Test
-{
-    class TrafficRepositoryTests
-    {
+        [TestMethod()]
+        public void UpdateTrafficRawLogTest1()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficNodeSingleTest()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficNodeSingleTest1()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficNodesTest2()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficNodesTest3()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficGroupSummarySingleTest()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficGroupSummarySingleTest1()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficGroupSummaryTest2()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficGroupSummaryTest3()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficGroupIdSingleTest()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficGroupIdSingleTest1()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficGroupIdListTest2()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficGroupIdListTest3()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTrafficSingleNodeAsyncTest1()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void TrafficRepositoryTest2()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void TrafficRepositoryTest3()
+        {
+            Assert.Fail();
+        }
     }
 }

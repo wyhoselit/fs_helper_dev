@@ -10,6 +10,7 @@ namespace AsyncSampleTest
     public class AsyncLibTest
     {
         [TestMethod]
+        [TestCategory("Async")]
         public void RunAwaitAsync()
         {
             var tasks = new List<Task>();
@@ -30,6 +31,7 @@ namespace AsyncSampleTest
         }
 
         [TestMethod]
+        [TestCategory("Async")]
         public void RunTest()
         {
             //https://msdn.microsoft.com/en-us/magazine/dn818493.aspx

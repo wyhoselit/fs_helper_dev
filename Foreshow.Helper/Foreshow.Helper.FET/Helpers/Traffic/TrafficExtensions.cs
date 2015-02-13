@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using Foreshow.Helper.FET.Model;
@@ -326,10 +327,10 @@ namespace Foreshow.Helper.FET.Helpers
             };
         }
 
-        public static TrafficNodes ToGroupByNodeId(this List<TrafficNodeHistory> trafficeHistorys)
+        public static TrafficNodes ToGroupByNodeId(this List<TrafficNodeHistory> trafficHistories)
         {
             var trafficNodes = new TrafficNodes();
-            foreach (TrafficNodeHistory trafficNodeHistory in trafficeHistorys)
+            foreach (TrafficNodeHistory trafficNodeHistory in trafficHistories)
             {
                 trafficNodes.AddRange(trafficNodeHistory.TrafficNodes);
             }
@@ -351,15 +352,18 @@ namespace Foreshow.Helper.FET.Helpers
             var trafficNodes = new TrafficNodes();
             trafficNodes.AddRange(listNode);
             return trafficNodes;
+
         }
 
-        public static TrafficNodes ToGroupByNodeId(this TrafficNodes trafficeNodes)
+        public static TrafficNodes ToGroupByNodeId(this List<TrafficNode> trafficNodes)
         {
             try
             {
-                if (trafficeNodes.IsNotNull() && trafficeNodes.Count > 0)
+                var thisSpan = Stopwatch.StartNew();
+
+                if (trafficNodes.IsNotNull() && trafficNodes.Count > 0)
                 {
-                    TrafficNodes groupNodes = trafficeNodes
+                    var groupNodes = trafficNodes
                         .GroupBy(g => g.NetworkNodeId)
                         .Select(n => new TrafficNode
                         {
@@ -398,8 +402,12 @@ namespace Foreshow.Helper.FET.Helpers
                             ResourceAPIfName = n.Last().ResourceAPIfName,
                             ResourceName = n.Last().ResourceName,
                             ResourceLabel = n.Last().ResourceLabel
-                        }).ToList().ToTrafficNodes();
-                    return groupNodes;
+                        }).ToList();
+
+                    thisSpan.Stop();
+                    Logger.Info("ToGroupByNodeId span : {0}".FormatString(thisSpan.Elapsed.ToFriendlyDisplay()));
+
+                    return groupNodes.ToTrafficNodes();
                 }
             }
             catch (Exception exp)
@@ -415,10 +423,13 @@ namespace Foreshow.Helper.FET.Helpers
         {
             try
             {
+                var thisSpan = Stopwatch.StartNew();
                 List<TrafficNode> result = rawDataList
                     .Select(raw => raw.ToTrafficNode())
                     .ToList();
-                return result.ToTrafficNodes().ToGroupByNodeId();
+                thisSpan.Stop();
+                Logger.Info("ToTrafficNodeById span : {0}".FormatString(thisSpan.Elapsed.ToFriendlyDisplay()));
+                return result.ToGroupByNodeId();
             }
             catch (Exception exp)
             {
@@ -484,9 +495,9 @@ namespace Foreshow.Helper.FET.Helpers
             return nodeData;
         }
 
-        public static List<TrafficNodeData> ToTrafficNodeDatas(this List<TrafficLogRawFormat> rawDataList)
+        public static IEnumerable<TrafficNodeData> ToTrafficNodeDatas(this List<TrafficLogRawFormat> rawDataList)
         {
-            return rawDataList.Select(raw => raw.ToTrafficNodeData()).ToList();
+            return rawDataList.Select(raw => raw.ToTrafficNodeData());
         }
 
         #endregion Obsolate

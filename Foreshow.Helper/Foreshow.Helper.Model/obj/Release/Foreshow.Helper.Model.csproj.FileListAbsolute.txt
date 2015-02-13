@@ -9,6 +9,5 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\bin\Releas
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\bin\Release\FSLibs\Foreshow.Helper.Model.pdb
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\bin\Release\FSLibs\log4net.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\bin\Release\FSLibs\log4net.xml
-F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\obj\Release\Foreshow.Helper.Model.csprojResolveAssemblyReference.cache
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\obj\Release\Foreshow.Helper.Model.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.Model\obj\Release\Foreshow.Helper.Model.pdb
