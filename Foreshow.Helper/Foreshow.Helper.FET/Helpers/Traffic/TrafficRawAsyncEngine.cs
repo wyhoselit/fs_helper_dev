@@ -118,6 +118,7 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     Logger.Warn("ParseTrafficLogAsync: Raw Log File: {0} not Exists. "
                         .FormatString(logFile));
+
                     return trafficNode;
                 }
                 string lockFile = logFile.AddString(".lock");
@@ -125,7 +126,6 @@ namespace Foreshow.Helper.FET.Helpers
                 //var updateLogIndex = _configuration.GetIndexFile()
                 //        .FirstOrDefault(s => s.FileName == logFile) 
                 //        ;
-                
                 OperationStatus opLockStatus = fileHelper.MoveFile(logFile, lockFile, 10);
 
                 if (!opLockStatus.Status)
@@ -133,9 +133,12 @@ namespace Foreshow.Helper.FET.Helpers
                     Logger.Warn("ParseTrafficLogAsync: Cannot Lock File as {0}".FormatString(
                         lockFile
                         ));
+                    _configuration.AddOrUpdateCurrentFile(logFile, logFile, LogProcessState.Error,"Cannot Lock File.");
+                
                     lockFile = logFile;
                 }
-
+                _configuration.AddOrUpdateCurrentFile(logFile, lockFile, LogProcessState.Lock);
+                
                 //updateLogIndex = updateLogIndex.IsNull() ? new LogFileIndex() : updateLogIndex;
                 //updateLogIndex.CurrentFileName = lockFile;
                 //updateLogIndex.State = LogProcessState.Lock;
@@ -168,6 +171,8 @@ namespace Foreshow.Helper.FET.Helpers
                             ));
                         successFile = lockFile;
                     }
+                    _configuration.AddOrUpdateCurrentFile(lockFile, successFile, LogProcessState.Success);
+                    
                     OperationStatus opStatus = await SaveTrafficHistoryAsync(trafficNode, successFile);
                     if (!opStatus.Status)
                     {
@@ -179,6 +184,11 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
+                _configuration.AddOrUpdateCurrentFile(logFile,
+                    "",
+                    LogProcessState.Error,
+                    "ParseTrafficLogAsync Execption: {0}".FormatString(
+                    exp.Message));
                 Logger.Error("ParseTrafficLogAsync: Exception occur", exp);
             }
 

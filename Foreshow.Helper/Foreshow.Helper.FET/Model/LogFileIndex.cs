@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Xml.Serialization;
+using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 
 namespace Foreshow.Helper.FET.Model
@@ -22,8 +23,10 @@ namespace Foreshow.Helper.FET.Model
         
         public List<ProcessingHistory> HistoryList { get; set; }
 
-
-
+        public override string ToString()
+        {
+            return this.ToJson(JsonFormatting.Indented);
+        }
     }
 
 
@@ -54,6 +57,7 @@ namespace Foreshow.Helper.FET.Model
 
     public static class ListLogFileIndexExtension
     {
+
         public static void AddRange(this List<LogFileIndex> indexList,
             List<string> fileNames)
         {
@@ -64,6 +68,26 @@ namespace Foreshow.Helper.FET.Model
                 indexList.Add(fileName);
             }
 
+        }
+
+        public static List<LogFileIndex> UpdateCurrent(this List<LogFileIndex> indexList
+            , string currentFile
+            , string newFileName
+            , LogProcessState state
+            , string message)
+        {
+            if (!currentFile.IsEmpty())
+            {
+
+                var updateIndex = indexList.First(o => o.CurrentFileName == currentFile);
+                updateIndex.CurrentFileName = newFileName.IsEmpty() ? updateIndex.CurrentFileName: newFileName;
+                updateIndex.State = state;
+                updateIndex.HistoryList.Add(
+                    DateTime.Now,state,message);
+                indexList.InsertOrUpdate(updateIndex);
+            }
+
+            return indexList;
         }
         //http://stackoverflow.com/questions/8391885/storing-data-into-list-with-class
         public static void Add(this List<LogFileIndex> indexList,

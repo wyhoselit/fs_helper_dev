@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
@@ -13,37 +11,56 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public static class LogFileConfigurationExtensions
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(LogFileConfigurationExtensions));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (LogFileConfigurationExtensions));
+
+        public static OperationStatus AddOrUpdateCurrentFile(this LogFileConfiguration config
+            , string currentFile
+            , string newFileName
+            , LogProcessState state
+            , string message="")
+        {
+            var opStatus = new OperationStatus {Status = true};
+            try
+            {
+                List<LogFileIndex> logIndex = config.GetIndexFile();
+                logIndex.UpdateCurrent(currentFile, newFileName, state, message);
+                config.SaveIndexFile(logIndex);
+                return opStatus;
+            }
+            catch (Exception exp)
+            {
+                return OperationStatus.CreateFromException("AddOrUpdateCurrentFIle: Error", exp);
+            }
+        }
 
         public static OperationStatus SaveIndexFile(this LogFileConfiguration config, List<LogFileIndex> logIndex)
         {
             var opStatus = new OperationStatus {Status = true};
             try
             {
-                
                 //Logger.Debug("UpdateIndexFile: currentIndex \n{0}".FormatString(_logFileIndex.ToJson(JsonFormatting.Indented)));
-                var indexSave = config.BackupSavePeriod.Add(TimeSpan.FromDays(1));
+                TimeSpan indexSave = config.BackupSavePeriod.Add(TimeSpan.FromDays(1));
                 //Logger.Debug("indexSave: " + indexSave.ToFriendlyDisplay());
                 logIndex = logIndex
                     .Where(e =>
                         DateTime.Now.Subtract(e.ModifiedTime) <= indexSave).ToList();
                 IFileHelper fileHelper = new FileHelper();
-                
+
                 //wait fo unLock 5 times.
-                var fileLock = fileHelper.IsFileLocked(config.IndexFile, 5);
+                bool fileLock = fileHelper.IsFileLocked(config.IndexFile, 5);
                 if (fileLock)
                 {
                     opStatus.Message = "SaveIndexFile: {0} file is lock?".FormatString(config.IndexFile);
                     Logger.Warn(opStatus.Message);
                 }
-                
+
                 logIndex
                     .WriteJsonFile(config.IndexFile);
                 return opStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveIndexFile: Error",exp);
+                Logger.Error("SaveIndexFile: Error", exp);
                 Logger.Info("LogIndex context:\n {0}".FormatString(
                     logIndex.ToJson(JsonFormatting.Indented)
                     ));
@@ -51,9 +68,9 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
-        public static List<LogFileIndex> GetIndexFile(this LogFileConfiguration config )
+        public static List<LogFileIndex> GetIndexFile(this LogFileConfiguration config)
         {
-           IFileHelper fileHelper = new FileHelper();
+            IFileHelper fileHelper = new FileHelper();
             var logIndex = new List<LogFileIndex>();
             try
             {
@@ -61,7 +78,6 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     try
                     {
-
                         if (fileHelper.IsFileLocked(config.IndexFile))
                         {
                             Logger.Debug("GetIndexFile: Index File is lock.");
@@ -77,7 +93,7 @@ namespace Foreshow.Helper.FET.Helpers
                     }
 
                     //Get All Log Files and update to Index.
-                    var currentLogs = fileHelper.GetAllFiles(config.LogFolder,
+                    List<string> currentLogs = fileHelper.GetAllFiles(config.LogFolder,
                         config.LogFileFilter);
                     currentLogs = currentLogs.Except(
                         logIndex.Select(o => o.FileName)
@@ -87,7 +103,8 @@ namespace Foreshow.Helper.FET.Helpers
                     var inputIndex = new List<LogFileIndex>();
                     inputIndex.AddRange(currentLogs);
                     if (inputIndex.Any())
-                        Logger.Debug("GetIndexFile: inputIndex \n{0}".FormatString(inputIndex.ToJson(JsonFormatting.Indented)));
+                        Logger.Debug(
+                            "GetIndexFile: inputIndex \n{0}".FormatString(inputIndex.ToJson(JsonFormatting.Indented)));
 
                     //http://stackoverflow.com/questions/8749398/how-can-i-add-elements-from-one-collection-that-do-not-exist-in-a-second-collect
 
@@ -95,8 +112,7 @@ namespace Foreshow.Helper.FET.Helpers
                         inputIndex
                         );
 
-                    var opStatus =  config.SaveIndexFile(logIndex);
-
+                    OperationStatus opStatus = config.SaveIndexFile(logIndex);
                 }
             }
             catch (Exception exp)
@@ -106,6 +122,6 @@ namespace Foreshow.Helper.FET.Helpers
             }
 
             return logIndex;
-        } 
+        }
     }
 }

@@ -51,7 +51,24 @@ namespace Foreshow.Helper.FET.Helpers
                         // move to backup.
                         var backupFile = Path.Combine(_configuration.BackupFolder,
                             file.GetFileName().Replace(".success", ".saved"));
-                        fileHelper.MoveFile(file,backupFile);
+                        var mvStatus = fileHelper.MoveFile(file,backupFile);
+                        if (!mvStatus.Status)
+                        {
+                            Logger.Warn("SaveTrafficHistory: Move {0} to {1} Error: {2}".FormatString(
+                             file,
+                             backupFile,
+                             mvStatus.Message
+                             ));
+
+                            _configuration.AddOrUpdateCurrentFile(file, "", LogProcessState.Error,
+                                "SaveTrafficHistory: Move {0} to {1} Error: {2}".FormatString(
+                             file,
+                             backupFile,
+                             mvStatus.Message
+                             ));
+                        }
+                        _configuration.AddOrUpdateCurrentFile(file, backupFile, LogProcessState.Backup);
+                    
                         Logger.Info("SaveTrafficHistory: Move {0} to {1} ".FormatString(
                             file,
                             backupFile
