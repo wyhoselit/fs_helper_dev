@@ -50,6 +50,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="Helpers\LogFileConfigurationExtensionsTests.cs" />
     <Compile Include="Helpers\Traffic\TrafficFolderManageEngineTests.cs" />
     <Compile Include="Helpers\Traffic\TrafficRawAsyncEngineTests.cs" />
     <Compile Include="Model\LogFileConfigurationTests.cs" />

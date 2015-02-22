@@ -1,26 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
+using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Xml.Serialization;
+using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.Model;
-using Itenso.TimePeriod;
+using log4net;
+using log4net.Repository.Hierarchy;
 
 namespace Foreshow.Helper.FET.Model
 {
+   
     public class LogFileIndex
     {
         public LogFileIndex()
         {
             HistoryList = new List<ProcessingHistory>();
         }
+
         public string FileName { get; set; }
         public string CurrentFileName { get; set; }
         public LogProcessState State { get; set; }
         public DateTime ModifiedTime { get; set; }
         public int RetryTime { get; set; }
-        
+
         public List<ProcessingHistory> HistoryList { get; set; }
 
         public override string ToString()
@@ -28,7 +31,6 @@ namespace Foreshow.Helper.FET.Model
             return this.ToJson(JsonFormatting.Indented);
         }
     }
-
 
 
     public class ProcessingHistory
@@ -57,17 +59,32 @@ namespace Foreshow.Helper.FET.Model
 
     public static class ListLogFileIndexExtension
     {
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(LogFileIndex));
+
+        public static string GetCurrentFilename(this List<LogFileIndex> indexList, string fileName)
+        {
+            return indexList.First(c => 
+                    c.FileName.Equals(fileName) ||
+                    c.CurrentFileName.Equals(fileName)
+                ).CurrentFileName;
+        }
+        public static LogFileIndex GetCurrentIndex(this List<LogFileIndex> indexList, string fileName)
+        {
+            return indexList.First(c =>
+                    c.FileName.Equals(fileName) ||
+                    c.CurrentFileName.Equals(fileName)
+                );
+        }
 
         public static void AddRange(this List<LogFileIndex> indexList,
             List<string> fileNames)
         {
             if (indexList.IsNull()) throw new NullReferenceException();
 
-            foreach (var fileName in fileNames)
+            foreach (string fileName in fileNames)
             {
                 indexList.Add(fileName);
             }
-
         }
 
         public static List<LogFileIndex> UpdateCurrent(this List<LogFileIndex> indexList
@@ -76,24 +93,42 @@ namespace Foreshow.Helper.FET.Model
             , LogProcessState state
             , string message)
         {
-            if (!currentFile.IsEmpty())
+            try
             {
-
-                var updateIndex = indexList.First(o => o.CurrentFileName == currentFile);
-                updateIndex.CurrentFileName = newFileName.IsEmpty() ? updateIndex.CurrentFileName: newFileName;
-                updateIndex.State = state;
-                updateIndex.HistoryList.Add(
-                    DateTime.Now,state,message);
-                indexList.InsertOrUpdate(updateIndex);
+                if (!currentFile.IsEmpty())
+                {
+                    LogFileIndex updateIndex = indexList.First(
+                        o => o.CurrentFileName.Equals(currentFile)||
+                            o.FileName.Equals(currentFile)
+                        );
+                    if (updateIndex.IsNotNull())
+                    {
+                        updateIndex.CurrentFileName = newFileName.IsEmpty() ? updateIndex.CurrentFileName : newFileName;
+                        updateIndex.State = state;
+                        updateIndex.HistoryList.Add(
+                            DateTime.Now, state, message);
+                        indexList.InsertOrUpdate(updateIndex); 
+                    }
+                    else
+                    {
+                        Logger.Warn("UpdateCurrent: Cant found current File:{0}");
+                    }
+                }
             }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateCurrent: Error", exp);
+            }
+
 
             return indexList;
         }
+
         //http://stackoverflow.com/questions/8391885/storing-data-into-list-with-class
         public static void Add(this List<LogFileIndex> indexList,
             string fileName)
         {
-            if(indexList.IsNull()) throw new NullReferenceException();
+            if (indexList.IsNull()) throw new NullReferenceException();
 
             var indexLog = new LogFileIndex
             {
@@ -103,58 +138,68 @@ namespace Foreshow.Helper.FET.Model
                 ModifiedTime = DateTime.Now,
                 RetryTime = 0
             };
-            indexLog.HistoryList.Add(indexLog.ModifiedTime,indexLog.State);
+            indexLog.HistoryList.Add(indexLog.ModifiedTime, indexLog.State);
             indexList.Add(indexLog);
         }
 
         public static LogFileIndex Combine(this LogFileIndex logIndex, LogFileIndex currentIndex)
         {
-            if(logIndex.IsNull() ) logIndex = new LogFileIndex();
+            if (logIndex.IsNull()) logIndex = new LogFileIndex();
             if (currentIndex.IsNull()) return logIndex;
 
             logIndex.FileName = currentIndex.FileName;
-            logIndex.CurrentFileName = currentIndex.CurrentFileName.IsEmpty() ? logIndex.CurrentFileName: currentIndex.CurrentFileName ;
+            logIndex.CurrentFileName = currentIndex.CurrentFileName.IsEmpty()
+                ? logIndex.CurrentFileName
+                : currentIndex.CurrentFileName;
             logIndex.ModifiedTime = currentIndex.ModifiedTime.IsNull() ? DateTime.Now : currentIndex.ModifiedTime;
-            logIndex.State = currentIndex.State.IsNull()? logIndex.State: currentIndex.State;
-            logIndex.RetryTime = currentIndex.RetryTime.IsNull()? logIndex.RetryTime: currentIndex.RetryTime;
-            logIndex.HistoryList.AddRange( currentIndex.HistoryList );
-            logIndex.HistoryList.Add(currentIndex.ModifiedTime,currentIndex.State);
+            logIndex.State = currentIndex.State.IsNull() ? logIndex.State : currentIndex.State;
+            logIndex.RetryTime = currentIndex.RetryTime.IsNull() ? logIndex.RetryTime : currentIndex.RetryTime;
+            logIndex.HistoryList.AddRange(currentIndex.HistoryList);
+            logIndex.HistoryList.Add(currentIndex.ModifiedTime, currentIndex.State);
             return logIndex;
         }
-        
+
         public static List<LogFileIndex> InsertOrUpdate(this List<LogFileIndex> logIndexList, LogFileIndex logIndex)
         {
-            var toUpdateIndex = logIndexList.Where(f => f.FileName == logIndex.FileName);
-
-            if (toUpdateIndex.Any())
+            try
             {
-                //https://rajatmig29.wordpress.com/2012/09/26/search-for-item-in-list-and-update-it-using-linq/
-                logIndexList.Where(f => f.FileName == logIndex.FileName)
-                .Select(u =>
+                IEnumerable<LogFileIndex> toUpdateIndex = logIndexList.Where(f => f.FileName == logIndex.FileName);
+
+                if (toUpdateIndex.Any())
                 {
-                    u = logIndex; //if caller need to call Combine by itself. in here replace it.
-                    return u;
-                }).ToList();
-            }
-            else
-            {
-                logIndexList.Add(logIndex);
-            }
+                    //https://rajatmig29.wordpress.com/2012/09/26/search-for-item-in-list-and-update-it-using-linq/
+                    logIndexList.Where(f => f.FileName == logIndex.FileName)
+                        .Select(u =>
+                        {
+                            u = logIndex; //if caller need to call Combine by itself. in here replace it.
+                            return u;
+                        }).ToList();
+                }
+                else
+                {
+                    logIndexList.Add(logIndex);
+                }
 
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("InsertOrUpdate Error",exp);
+            }
+       
             return logIndexList;
         }
-        
+
 
         public static void Add(this List<ProcessingHistory> processing,
-           DateTime time,LogProcessState processState, string errorMessage="")
+            DateTime time, LogProcessState processState, string errorMessage = "")
         {
             if (processing.IsNull()) throw new NullReferenceException();
 
             var processingHistory = new ProcessingHistory
             {
-               Time = time,
-               ProcessSate = processState,
-               ErrorMessage = errorMessage
+                Time = time,
+                ProcessSate = processState,
+                ErrorMessage = errorMessage
             };
             processing.Add(processingHistory);
         }

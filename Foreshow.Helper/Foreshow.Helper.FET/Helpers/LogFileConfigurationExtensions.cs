@@ -13,6 +13,10 @@ namespace Foreshow.Helper.FET.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (LogFileConfigurationExtensions));
 
+        public static LogFileIndex GetCurrentIndex(this LogFileConfiguration config, string fileName)
+        {
+            return config.GetIndexFile().GetCurrentIndex(fileName);
+        }
         public static OperationStatus AddOrUpdateCurrentFile(this LogFileConfiguration config
             , string currentFile
             , string newFileName
@@ -29,7 +33,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
-                return OperationStatus.CreateFromException("AddOrUpdateCurrentFIle: Error", exp);
+                return OperationStatus.CreateFromException("AddOrUpdateCurrentFile: Error", exp);
             }
         }
 

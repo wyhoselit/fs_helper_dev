@@ -12,7 +12,7 @@ namespace Foreshow.Helper.FET.Helpers
             return nodeList
                 .Where(n =>
                     (filter.ID.IsEmpty() ||
-                     (n.ID ?? string.Empty).ToLower().Contains((filter.ID ?? string.Empty).ToLower())) &&
+                     (n.Id ?? string.Empty).ToLower().Contains((filter.ID ?? string.Empty).ToLower())) &&
                     (filter.LogType.IsEmpty() ||
                      (n.LogType ?? string.Empty).ToLower().Contains((filter.LogType ?? string.Empty).ToLower())) &&
                     (filter.NetworkType.IsEmpty() ||
@@ -41,7 +41,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
             return new LogStatusNode
             {
-                ID = rawFormat.ID,
+                Id = rawFormat.ID,
                 LogType = rawFormat.LogType,
                 NetworkType = rawFormat.NetworkType,
                 HostName = rawFormat.HostName,

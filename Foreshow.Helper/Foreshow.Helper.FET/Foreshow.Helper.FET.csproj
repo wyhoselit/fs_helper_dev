@@ -80,6 +80,7 @@
     <Compile Include="Helpers\csvMapping.cs" />
     <Compile Include="Helpers\LogFileConfigurationExtensions.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusExtensions.cs" />
+    <Compile Include="Helpers\LogStatus\LogStatusRawAsyncEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficCacheEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficDBEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficEngine.cs" />
@@ -98,6 +99,7 @@
     <Compile Include="Model\LogStatus\LogStatusFilter.cs" />
     <Compile Include="Model\LogStatus\LogStatusNode.cs" />
     <Compile Include="Model\LogStatus\LogStatusRawFormat.cs" />
+    <Compile Include="Model\LogStatus\View\LogStatusNodes.cs" />
     <Compile Include="Model\LogStatus\View\LogStatusView.cs" />
     <Compile Include="Model\Analysis.cs" />
     <Compile Include="Model\Traffic\SummaryAnalysis.cs" />

@@ -75,20 +75,6 @@ namespace Foreshow.Helper.FET.Helpers.Tests
             }
         }
 
-        [TestMethod()]
-        [TestCategory("Traffic.Raw.Async")]
-        public void UpdateIndexFileTest()
-        {
-            CONFIG.LogFileFilter.Add(".delme");
-            var indexFile = rawEngine.Configuration.GetIndexFile();
 
-            Assert.AreEqual(true, File.Exists(rawEngine.Configuration.IndexFile));
-
-            Console.WriteLine("Current Index Context");
-            Console.WriteLine(
-                rawEngine.Configuration.IndexFile
-                .ReadJsonFile<List<LogFileIndex>>()
-                .ToJson(JsonFormatting.Indented));
-        }
     }
 }

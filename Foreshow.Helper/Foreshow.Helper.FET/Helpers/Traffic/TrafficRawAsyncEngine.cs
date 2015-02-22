@@ -16,7 +16,7 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficRawAsyncEngine
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficRawAsyncEngine));
         private readonly LogFileConfiguration _configuration;
            
         public async Task<TrafficNodes> UpdateTrafficLogsAsync()
@@ -121,7 +121,9 @@ namespace Foreshow.Helper.FET.Helpers
 
                     return trafficNode;
                 }
-                string lockFile = logFile.AddString(".lock");
+
+                string lockFile = logFile.AddString(".{0}".FormatString(LogProcessState.Lock.ToString()));
+
                 //Rename lockfile
                 //var updateLogIndex = _configuration.GetIndexFile()
                 //        .FirstOrDefault(s => s.FileName == logFile) 
@@ -139,23 +141,22 @@ namespace Foreshow.Helper.FET.Helpers
                 }
                 _configuration.AddOrUpdateCurrentFile(logFile, lockFile, LogProcessState.Lock);
                 
-                //updateLogIndex = updateLogIndex.IsNull() ? new LogFileIndex() : updateLogIndex;
-                //updateLogIndex.CurrentFileName = lockFile;
-                //updateLogIndex.State = LogProcessState.Lock;
-                //updateLogIndex.HistoryList.Add(DateTime.Now,updateLogIndex.State);
-                
-                
-
+                // Call Get Raw Data to trafficNode.
                 trafficNode = await GetLogRawDataAsync(lockFile);
+
+
                 if (trafficNode.Any())
                 {
                     Logger.Debug("ParseTrafficLogAsync: {0} File Info \n {1}".FormatString(
                         lockFile,
                         trafficNode.Information
                         ));
-                    string successFileName = (opLockStatus.Status)
-                        ? lockFile.GetFileName().Replace(".lock", ".success")
-                        : lockFile.GetFileName().AddString(".success")
+                    string successFileName = 
+                        (opLockStatus.Status)
+                        ? lockFile.GetFileName().Replace(
+                        "."+ LogProcessState.Lock.ToString(),
+                        "."+LogProcessState.Success.ToString())
+                        : lockFile.GetFileName().AddString("." + LogProcessState.Success.ToString())
                         ;
 
                     string successFile = Path.Combine(_configuration.LogFolder, successFileName);
@@ -173,6 +174,7 @@ namespace Foreshow.Helper.FET.Helpers
                     }
                     _configuration.AddOrUpdateCurrentFile(lockFile, successFile, LogProcessState.Success);
                     
+                    // Call save cache
                     OperationStatus opStatus = await SaveTrafficHistoryAsync(trafficNode, successFile);
                     if (!opStatus.Status)
                     {
@@ -184,6 +186,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
+                
                 _configuration.AddOrUpdateCurrentFile(logFile,
                     "",
                     LogProcessState.Error,
