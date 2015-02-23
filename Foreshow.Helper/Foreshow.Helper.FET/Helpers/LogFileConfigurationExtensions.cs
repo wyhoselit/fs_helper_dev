@@ -141,6 +141,7 @@ namespace Foreshow.Helper.FET.Helpers
             var opStatus = new OperationStatus {Status = true};
             try
             {
+
                 //Logger.Debug("UpdateIndexFile: currentIndex \n{0}".FormatString(_logFileIndex.ToJson(JsonFormatting.Indented)));
                 TimeSpan indexSave = config.BackupSavePeriod.Add(TimeSpan.FromDays(1));
                 //Logger.Debug("indexSave: " + indexSave.ToFriendlyDisplay());
@@ -169,6 +170,16 @@ namespace Foreshow.Helper.FET.Helpers
                     ));
                 return OperationStatus.CreateFromException("SaveIndexFile: Error", exp);
             }
+        }
+
+        public static List<LogFileIndex> GetIndexFileToUpdate(this LogFileConfiguration config)
+        {
+            var indexList = config.GetIndexFile();
+
+            return indexList.Where(
+                w => w.State == LogProcessState.Add ||
+                    w.State == LogProcessState.Error
+                ).ToList();
         }
 
         public static List<LogFileIndex> GetIndexFile(this LogFileConfiguration config)
@@ -219,7 +230,9 @@ namespace Foreshow.Helper.FET.Helpers
                         inputIndex
                         );
 
-                    OperationStatus opStatus = config.SaveIndexFile(logIndex);
+                    //OperationStatus opStatus = 
+                        config.SaveIndexFile(logIndex);
+                    
                 }
             }
             catch (Exception exp)

@@ -154,7 +154,7 @@ namespace Foreshow.Helper.FET.Model
             get
             {
                 var indexFolder = Path.Combine(LogFolder, ".index");
-                if (Directory.Exists(indexFolder))
+                if (!Directory.Exists(indexFolder))
                 {
                     Directory.CreateDirectory(indexFolder);
                 }

@@ -35,12 +35,9 @@ namespace Foreshow.Helper.FET.Helpers
             Stopwatch thisTimer = Stopwatch.StartNew();
 
             var trafficNodes = new TrafficNodes();
+            var indexList = _configuration.GetIndexFileToUpdate();
 
-            //_tasks.Add();
-            IFileHelper fileHelper = new FileHelper();
-            List<string> currentLogs = fileHelper.GetAllFiles(_configuration.LogFolder,
-             _configuration.LogFileFilter);   
-            if (!currentLogs.Any()) // No New Log File
+            if (!indexList.Any()) // No New Log File
             {
                 Logger.Debug("UpdateTrafficLogsAsync: No New log File in Folder [{0}] to update.".FormatString(
                     _configuration.LogFolder
@@ -63,15 +60,16 @@ namespace Foreshow.Helper.FET.Helpers
 
             // Have Log Files in Log
             Logger.Info("UpdateTrafficLogsAsync: There are #{0} in {1}".FormatString(
-                currentLogs.Count,
+                indexList.Count,
                 _configuration.LogFolder
                 ));
             var tasksNodes = new List<Task<TrafficNodes>>();
 
-            foreach (string currentLog in currentLogs)
+            foreach (string currentLog in indexList.Select(s => s.CurrentFileName))
             {
                 tasksNodes.Add(ParseTrafficLogSaveHistoryAsync(currentLog));
             }
+
             Logger.Debug("UpdateTrafficLogsAsync: Waiting for task complete.");
             //Wait all task done.
             await Task.WhenAll(tasksNodes);
