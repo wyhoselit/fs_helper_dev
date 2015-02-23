@@ -52,7 +52,7 @@ namespace Foreshow.Helper.FET.Model
 
         [XmlEnum(Name = "Error")] Error = -1,
 
-        [XmlEnum(Name = "Backup")] Backup = 40,
+        [XmlEnum(Name = "Saved")] Saved = 40,
 
         [XmlEnum(Name = "Deleted")] Deleted = 50,
     }

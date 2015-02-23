@@ -12,11 +12,7 @@ namespace Foreshow.Helper.FET.Model.LogStatus.View
     {
         public string Information
         {
-            get
-            {
-                return this.ToJson(JsonFormatting.Indented)
-                    
-            }
+            get { return this.ToJson(JsonFormatting.Indented); }
         }
     }
 }

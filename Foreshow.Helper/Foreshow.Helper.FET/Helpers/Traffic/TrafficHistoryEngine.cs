@@ -45,50 +45,19 @@ namespace Foreshow.Helper.FET.Helpers
                 OperationStatus opSave = engine.SaveCacheHistoryFile(nodeData);
                 if (opSave.Status)
                 {
-                    var fileHelper = new FileHelper();
-                    try
-                    {
-                        // move to backup.
-                        var backupFile = Path.Combine(_configuration.BackupFolder,
-                            file.GetFileName().Replace(".success", ".saved"));
-                        var mvStatus = fileHelper.MoveFile(file,backupFile);
-                        if (!mvStatus.Status)
-                        {
-                            Logger.Warn("SaveTrafficHistory: Move {0} to {1} Error: {2}".FormatString(
-                             file,
-                             backupFile,
-                             mvStatus.Message
-                             ));
+                    // move to backup.
+                        var savedFile = _configuration.LogFileProcess(file, LogProcessState.Saved);
 
-                            _configuration.AddOrUpdateCurrentFile(file, "", LogProcessState.Error,
-                                "SaveTrafficHistory: Move {0} to {1} Error: {2}".FormatString(
-                             file,
-                             backupFile,
-                             mvStatus.Message
-                             ));
-                        }
-                        _configuration.AddOrUpdateCurrentFile(file, backupFile, LogProcessState.Backup);
-                    
-                        Logger.Info("SaveTrafficHistory: Move {0} to {1} ".FormatString(
-                            file,
-                            backupFile
-                            ));
                         CleanTrafficHistory();
-                    }
-                    catch (Exception exp)
-                    {
-                        
-                        var resaveFile = Path.Combine(_configuration.LogFolder,
-                            file.GetFileName().Replace(".success", ""));
-                        fileHelper.MoveFile(file,resaveFile);
-                        Logger.Info("SaveTrafficHistory: move {0} to {1}".FormatString(
-                            file,resaveFile
-                            ));
-                        Logger.Error("SaveTrafficHistory: Cannot move to backup File",exp);
-                        return OperationStatus.CreateFromException("SaveTrafficHistory: Error in Save to backup.", exp);
-
-                    }
                     
+                }
+                else
+                {
+                    var reSavedIt = _configuration.LogFileProcess(file, LogProcessState.Add);
+
+                    Logger.Error("SaveTrafficHistory: Error {0}\n {1}".FormatString(
+                        opStatus.Message
+                        ,opStatus.ExceptionMessage));
                 }
             return opStatus;
 

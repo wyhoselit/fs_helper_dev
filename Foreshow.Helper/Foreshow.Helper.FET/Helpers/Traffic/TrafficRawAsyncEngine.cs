@@ -121,26 +121,8 @@ namespace Foreshow.Helper.FET.Helpers
 
                     return trafficNode;
                 }
+                string lockFile = _configuration.LogFileProcess(logFile, LogProcessState.Lock);
 
-                string lockFile = logFile.AddString(".{0}".FormatString(LogProcessState.Lock.ToString()));
-
-                //Rename lockfile
-                //var updateLogIndex = _configuration.GetIndexFile()
-                //        .FirstOrDefault(s => s.FileName == logFile) 
-                //        ;
-                OperationStatus opLockStatus = fileHelper.MoveFile(logFile, lockFile, 10);
-
-                if (!opLockStatus.Status)
-                {
-                    Logger.Warn("ParseTrafficLogAsync: Cannot Lock File as {0}".FormatString(
-                        lockFile
-                        ));
-                    _configuration.AddOrUpdateCurrentFile(logFile, logFile, LogProcessState.Error,"Cannot Lock File.");
-                
-                    lockFile = logFile;
-                }
-                _configuration.AddOrUpdateCurrentFile(logFile, lockFile, LogProcessState.Lock);
-                
                 // Call Get Raw Data to trafficNode.
                 trafficNode = await GetLogRawDataAsync(lockFile);
 
@@ -151,29 +133,10 @@ namespace Foreshow.Helper.FET.Helpers
                         lockFile,
                         trafficNode.Information
                         ));
-                    string successFileName = 
-                        (opLockStatus.Status)
-                        ? lockFile.GetFileName().Replace(
-                        "."+ LogProcessState.Lock.ToString(),
-                        "."+LogProcessState.Success.ToString())
-                        : lockFile.GetFileName().AddString("." + LogProcessState.Success.ToString())
-                        ;
 
-                    string successFile = Path.Combine(_configuration.LogFolder, successFileName);
+                    string successFile = _configuration.LogFileProcess(lockFile, LogProcessState.Success);
 
-                    OperationStatus moveStatus = fileHelper.MoveFile(lockFile, successFile, 10);
-                    if (!moveStatus.Status)
-                    {
-                        Logger.Warn("ParseTrafficLogAsync: Move Lock File {0} to Success File{1}  Error: {2}"
-                            .FormatString(
-                                lockFile,
-                                successFile,
-                                moveStatus.Message
-                            ));
-                        successFile = lockFile;
-                    }
-                    _configuration.AddOrUpdateCurrentFile(lockFile, successFile, LogProcessState.Success);
-                    
+
                     // Call save cache
                     OperationStatus opStatus = await SaveTrafficHistoryAsync(trafficNode, successFile);
                     if (!opStatus.Status)
@@ -190,7 +153,7 @@ namespace Foreshow.Helper.FET.Helpers
                 _configuration.AddOrUpdateCurrentFile(logFile,
                     "",
                     LogProcessState.Error,
-                    "ParseTrafficLogAsync Execption: {0}".FormatString(
+                    "ParseTrafficLogAsync Exception: {0}".FormatString(
                     exp.Message));
                 Logger.Error("ParseTrafficLogAsync: Exception occur", exp);
             }

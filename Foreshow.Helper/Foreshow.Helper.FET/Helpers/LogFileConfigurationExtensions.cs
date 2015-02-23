@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Linq;
 using Foreshow.Helper.FET.Model;
@@ -12,6 +13,104 @@ namespace Foreshow.Helper.FET.Helpers
     public static class LogFileConfigurationExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (LogFileConfigurationExtensions));
+
+        public static String LogFileProcess(this LogFileConfiguration config, string currentFileName, LogProcessState processState)
+        {
+            IFileHelper fileHelper = new FileHelper();
+            try
+            {
+                List<LogFileIndex> logIndex = config.GetIndexFile();
+                var currentIndex =logIndex.GetCurrentIndex(currentFileName);
+                var moveFileName = "";
+                switch (processState)
+                {
+                    case LogProcessState.Saved:
+                        //Move to backup Folder;
+                        var backFile = currentIndex.CurrentFileName.GetFileName();
+                        backFile += "." + processState.ToString();
+                        moveFileName = Path.Combine(config.BackupFolder, backFile);
+                        break;
+
+                    case LogProcessState.Deleted:
+                        //Delete File
+                        var opDelStatus = fileHelper.DeleteFile(currentIndex.CurrentFileName, 5);
+                        if (opDelStatus.Status)
+                        {
+                            config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
+                            , moveFileName
+                            , processState);
+                            Logger.Info("LogFileProcess: Deleted {0} ".FormatString(
+                            currentIndex.CurrentFileName
+                            ));
+
+                            return "";
+
+                        }
+                        else
+                        {
+                            var errMsg = "LogFileProcess: Delete File {0} Error: {1} \n {2}".FormatString(
+                                currentIndex.FileName,
+                                opDelStatus.Message,
+                                opDelStatus.ExceptionMessage
+                                );
+                            config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
+                            , moveFileName
+                            , processState
+                            , errMsg
+                            );
+                            Logger.Warn(errMsg);
+                            return currentIndex.CurrentFileName;
+                        }
+                    break;
+
+                    case LogProcessState.Add:
+                        moveFileName = currentIndex.FileName;
+                        Logger.Warn("Calling Add?: May be Save History Error");
+                        break;
+
+                    case LogProcessState.Success:
+                    case LogProcessState.Uninitialized:
+                    case LogProcessState.Lock:
+                    case LogProcessState.Error:
+                    default:
+                       moveFileName = currentIndex.FileName + "." + processState.ToString();
+                     break;
+                }
+
+                var opStatus = fileHelper.MoveFile(currentIndex.CurrentFileName, moveFileName,5);
+                if (opStatus.Status)
+                {
+                    config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
+                        , moveFileName
+                        , processState);
+                    Logger.Info("LogFileProcess: Move {0} to {1} ".FormatString(
+                            currentIndex.CurrentFileName
+                            , moveFileName
+                            ));
+                    return moveFileName;
+                }
+                
+                config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
+                    , currentIndex.CurrentFileName
+                    , processState
+                    , "LogFileProcess: move File Error: {0} \n {1}".FormatString(
+                        opStatus.Message,
+                        opStatus.ExceptionMessage
+                        ));
+                Logger.Info("LogFileProcess: move {0} File Error: {1} \n {2}".FormatString(
+                        currentIndex.CurrentFileName
+                        , opStatus.Message,
+                        opStatus.ExceptionMessage
+                        ));
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("LogFileProcess: Error", exp);
+            }
+
+            return currentFileName;
+
+        }
 
         public static LogFileIndex GetCurrentIndex(this LogFileConfiguration config, string fileName)
         {
@@ -78,6 +177,10 @@ namespace Foreshow.Helper.FET.Helpers
             var logIndex = new List<LogFileIndex>();
             try
             {
+                if (!File.Exists(config.IndexFile))
+                {
+                     config.SaveIndexFile(logIndex);
+                }
                 if (File.Exists(config.IndexFile))
                 {
                     try
