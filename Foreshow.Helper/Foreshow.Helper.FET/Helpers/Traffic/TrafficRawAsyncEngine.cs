@@ -43,17 +43,15 @@ namespace Foreshow.Helper.FET.Helpers
                     ));
                 //return current cache.
                 var historyEngine = new TrafficHistoryEngine(_configuration);
-                TrafficNodeHistory trafficNodesHistory = historyEngine.GetLastHistoryData(_configuration.CacheFolder);
-                if (trafficNodesHistory.TrafficNodes.Any())
+                trafficNodes = historyEngine.GetLastNodesData(_configuration.CacheFolder);
+                if (!trafficNodes.Any())
                 {
-                    Logger.Debug("UpdateTrafficLogsAsync: Return Last CacheData.");
-                    trafficNodes = trafficNodesHistory.TrafficNodes;
-                }
-                else
-                {
-                    Logger.Warn("UpdateTrafficLogsAsync: No Log file and cache file.");
+                    trafficNodes = historyEngine.GetLastNodesData(_configuration.HistoryFolder);
                 }
                 thisTimer.Stop();
+                Logger.Info("UpdateTrafficLogsAsync: span {0}".FormatString(
+                    thisTimer.Elapsed.ToFriendlyDisplay()
+                    ));
                 return trafficNodes;
             }
 

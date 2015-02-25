@@ -7,6 +7,16 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public static class LogStatusExtensions
     {
+
+        public static LogStatusNodes ToLogStatusNodes(this IEnumerable<LogStatusNode> listNodes)
+        {
+            var logStatusNodes = new LogStatusNodes();
+
+            logStatusNodes.AddRange(
+                listNodes
+                );
+            return logStatusNodes;
+        }
         public static List<LogStatusNode> Filter(this List<LogStatusNode> nodeList, LogStatusFilter filter)
         {
             return nodeList
@@ -53,9 +63,9 @@ namespace Foreshow.Helper.FET.Helpers
             };
         }
 
-        public static List<LogStatusNode> ToLogStatusNode(this List<LogStatusRawFormat> rawList)
+        public static LogStatusNodes ToLogStatusNode(this List<LogStatusRawFormat> rawList)
         {
-            return rawList.Select(raw => raw.ToLogStatusNode()).ToList();
+            return rawList.Select(raw => raw.ToLogStatusNode()).ToLogStatusNodes();
         }
     }
 }

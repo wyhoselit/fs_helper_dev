@@ -18,26 +18,22 @@ namespace Foreshow.Helper.FET
     /// </summary>
     public class TrafficRepository : ITrafficRepository
     {
-        #region UpdateTrafficLog
+ 
 
-        /// <summary>
-        ///     Updates the traffic raw log.
-        /// </summary>
-        /// <param name="async">if set to <c>true</c> [asynchronous].</param>
-        public void UpdateTrafficRawLog(bool async = true)
+
+        public string CleanLogFolder()
         {
-            var trafficRawAsyncEngine = new TrafficRawAsyncEngine(_configuration);
-            Logger.Debug("UpdateTrafficLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
-
-            _runTrafficNodesTasks.Add(trafficRawAsyncEngine.TrafficNodesFromRawSaveHistory());
-            if (!async)
-            {
-                Task.WhenAll(_runTrafficNodesTasks).Wait();
-                _trafficNodes = _runTrafficNodesTasks.First().Result;
-            }
+            Logger.Debug("CleanLogFolder: Call");
+            return _configuration.CleanLogFolder();
         }
 
-        #endregion UpdateTrafficLog
+
+        public async Task<TrafficNodes> UpdateTrafficLogsAsync()
+        {
+            var rawEngine = new TrafficRawAsyncEngine(_configuration);
+
+            return await rawEngine.TrafficNodesFromRawSaveHistory();
+        }
 
         #region Call Method TrafficNode
 
@@ -56,12 +52,12 @@ namespace Foreshow.Helper.FET
 
         public TrafficNode GetTrafficNodeSingle(TrafficFilter filter)
         {
+            var trafficNodes = GetCacheNodes();
             Logger.Debug("GetTrafficSingleNode: {0}".FormatString(
                 filter.ToString()));
-            OperationStatus opStatus = InitialTrafficLog();
-            if (!_trafficNodes.Any()) return new TrafficNode();
+            if (!trafficNodes.Any()) return new TrafficNode();
             AsyncCompleted();
-            return _trafficNodes.Filter(filter).FirstOrDefault();
+            return trafficNodes.Filter(filter).FirstOrDefault();
         }
 
         public TrafficNodes GetTrafficNodes()
@@ -71,11 +67,11 @@ namespace Foreshow.Helper.FET
 
         public TrafficNodes GetTrafficNodes(TrafficFilter filter)
         {
+            var trafficNodes = GetCacheNodes();
             Logger.Debug("GetTrafficNodes: Call GetTrafficNodes ");
-            OperationStatus opStatus = InitialTrafficLog();
-            if (_trafficNodes.Count == 0) return new TrafficNodes();
+            if (trafficNodes.Count == 0) return new TrafficNodes();
             AsyncCompleted();
-            return _trafficNodes.Filter(filter);
+            return trafficNodes.Filter(filter);
         }
 
         #endregion Call Method TrafficNode
@@ -100,16 +96,16 @@ namespace Foreshow.Helper.FET
 
         public List<TrafficGroupView> GetTrafficGroupSummary(TrafficFilter filter)
         {
+            var trafficNodes = GetCacheNodes();
             Logger.Debug("GetTrafficGroupSummary: Call GetTrafficGroupSummary ");
             var trafficGroupView = new List<TrafficGroupView>();
-            OperationStatus opStatus = InitialTrafficLog();
-            if (_trafficNodes.Count == 0)
+            if (!trafficNodes.Any())
             {
                 Logger.Error("GetTrafficGroupSummary: Something wrong. Cant Get traffic Data.");
             }
             else
             {
-                trafficGroupView = _trafficNodes.GroupSummary(filter);
+                trafficGroupView = trafficNodes.GroupSummary(filter);
             }
 
             AsyncCompleted();
@@ -136,11 +132,10 @@ namespace Foreshow.Helper.FET
         public List<TrafficGroupIdListView> GetTrafficGroupIdList(TrafficFilter filter)
         {
             Logger.Debug("GetTrafficGroupIdList: Call GetTrafficGroupIDList ");
-
-            OperationStatus opStatus = InitialTrafficLog();
-            if (_trafficNodes.Count > 0)
+            var trafficNodes = GetCacheNodes();
+            if (trafficNodes.Any())
             {
-                return _trafficNodes.Filter(filter)
+                return trafficNodes.Filter(filter)
                     .GroupBy(g => g.GroupId)
                     .Select(g => new TrafficGroupIdListView
                     {
@@ -159,33 +154,13 @@ namespace Foreshow.Helper.FET
 
         #endregion Call Method TrafficGroup
 
-        #region Call Async Method
-        private void AsyncCompleted()
-        {
-            Task.WhenAll(_runTrafficNodesTasks).Wait();
-        }
-
-        #endregion Call Async Method
-
-        #region Async Method Traffic
-        public async Task<TrafficNode> GetTrafficSingleNodeAsync(string networkNodeId)
-        {
-            return
-                await Task.Run( () =>
-                GetTrafficNodeSingle(networkNodeId)
-                )
-                ;
-        }
-
-        #endregion Async Method
-
 
         //http://stackoverflow.com/questions/19849847/use-task-waitall-to-handle-awaited-tasks
 
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficRepository));
 
         private readonly LogFileConfiguration _configuration;
-        private readonly List<Task<TrafficNodes>> _runTrafficNodesTasks = new List<Task<TrafficNodes>>();
+        private readonly List<Task<TrafficNodes>> _runUpdateTasks = new List<Task<TrafficNodes>>();
 
         private readonly TrafficEngine _trafficEngine;
         private TrafficNodes _trafficNodes = new TrafficNodes();
@@ -238,100 +213,52 @@ namespace Foreshow.Helper.FET
         }
 
         #endregion Initialize TrafficRepository
-
-        #region InitializeTrafficLog
-
-        private OperationStatus InitialTrafficLog()
+        private TrafficNodes GetCacheNodes()
         {
-            var opStatus = new OperationStatus {Status = true};
-            var historyEngine = new TrafficHistoryEngine(_configuration);
-
-            if (_trafficNodes.Count != 0) return opStatus;
-
-            Logger.Debug("InitialTrafficLog: trafficNodes not in memory.");
-            var fileHelper = new FileHelper();
-
-            if (fileHelper.GetAllFiles(_configuration.CacheFolder, ".bin").Any())
+            if (_trafficNodes.Any())
             {
-                //get from cache.
-                //deserialize  
-                try
-                {
-                    TrafficNodeHistory lastCacheData = historyEngine.GetLastHistoryData(_configuration.CacheFolder);
-                    if (lastCacheData.TrafficNodes.Any())
-                    {
-                        _trafficNodes = lastCacheData.TrafficNodes;
-                    }
-                }
-                catch (Exception exp)
-                {
-                    Logger.Error("InitialTrafficLog: Read Cache Error. ", exp);
-                }
+                //Not First time. Already call updateLog
+                return _trafficNodes;
             }
-
-            //No Data After Read last Cache?
-            if (_trafficNodes.IsNull() || !_trafficNodes.Any())
+            
+            _trafficNodes = _trafficEngine.GetTrafficNodes();
+            
+            if (_configuration.UpdateLogOnCall)
             {
-                Logger.Warn("InitialTrafficLog: After Read Cache Data, No TrafficNodes in cache? \n{0}".FormatString(
-                    _trafficNodes.ToJson()
-                    ));
-                Logger.Info("InitialTrafficLog: Try to get data from history file.");
-                TrafficNodeHistory lastHistoryData = historyEngine.GetLastHistoryData(_configuration.HistoryFolder);
-                if (lastHistoryData.TrafficNodes.Any())
-                {
-                    Logger.Warn("InitialTrafficLog: Read Cache Data Problem, save last history ");
-                    //Save this to Cache.
-                    _trafficEngine.SaveCacheFile(lastHistoryData);
-                    _trafficNodes = lastHistoryData.TrafficNodes;
-                }
-                else
-                {
-                    opStatus.Status = false;
-                    opStatus.Message = "InitialTrafficLog: No Traffic History Data in Folder: [{0}].\n Please check Log Folder: [{0}]."
-                        .FormatString(
-                            _configuration.HistoryFolder,
-                            _configuration.LogFolder
-                        );
-                    Logger.Error(opStatus.Message);
-                }
+                // Need to Check any new Raw data.
+                //update or get new .
+                UpdateTrafficRawLog(true);
             }
-            if (!_trafficNodes.Any())
-            {
-                Logger.Error(
-                    "InitialTrafficLog: If this is not first time call Repo. Contact to Foreshow with error Log.");
-                //Nothing we need to get New
-                UpdateTrafficRawLog(false);
-            }
-            else
-            {
-                if (_configuration.UpdateLogOnCall)
-                {
-                    // Need to Check any new Raw data.
-                    //update or get new .
-                    UpdateTrafficRawLog(true);
-                }
-            }
-
-            //Already Load
-            //Task.WaitAll(TaskList.ToArray());
-            return opStatus;
+            if (_trafficNodes.IsNull()) _trafficNodes = new TrafficNodes();
+            return _trafficNodes;
         }
 
-        #endregion InitializeTrafficLog
+        #region UpdateTrafficLog
 
-
-        public string CleanLogFolder()
+        /// <summary>
+        ///     Updates the traffic raw log.
+        /// </summary>
+        /// <param name="async">if set to <c>true</c> [asynchronous].</param>
+        public void UpdateTrafficRawLog(bool async = true)
         {
-            Logger.Debug("CleanLogFolder: Call");
-            return _configuration.CleanLogFolder();
+            var trafficRawAsyncEngine = new TrafficRawAsyncEngine(_configuration);
+            Logger.Debug("UpdateTrafficLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
+
+            _runUpdateTasks.Add(trafficRawAsyncEngine.TrafficNodesFromRawSaveHistory());
+            if (!async)
+            {
+                Task.WhenAll(_runUpdateTasks).Wait();
+                _trafficNodes = _runUpdateTasks.First().Result;
+            }
+        }
+        #region Call Async Method
+        private void AsyncCompleted()
+        {
+            Task.WhenAll(_runUpdateTasks).Wait();
         }
 
+        #endregion Call Async Method
 
-        public async Task<TrafficNodes> UpdateTrafficLogsAsync()
-        {
-            var rawEngine = new TrafficRawAsyncEngine(_configuration);
-
-            return await rawEngine.TrafficNodesFromRawSaveHistory();
-        }
+        #endregion UpdateTrafficLog
     }
 }

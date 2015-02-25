@@ -101,6 +101,22 @@ namespace Foreshow.Helper.FET.Helpers
             return trafficNodeHistory;
         }
 
+        public TrafficNodes GetLastNodesData(string fileFolder)
+        {
+            var trafficNodes = new TrafficNodes();
+            TrafficNodeHistory trafficNodesHistory = GetLastHistoryData(fileFolder);
+            if (trafficNodesHistory.TrafficNodes.Any())
+            {
+                Logger.Debug("GetLastNodesData: Return Last CacheData.");
+                trafficNodes = trafficNodesHistory.TrafficNodes;
+            }
+            else
+            {
+                Logger.Warn("GetLastNodesData: No Log file and cache file.");
+            }
+            return trafficNodes;
+        }
+
         public TrafficNodeHistory GetLastHistoryData(string fileFolder)
         {
             IFileHelper fileHelper = new FileHelper();
@@ -123,8 +139,7 @@ namespace Foreshow.Helper.FET.Helpers
                 IEnumerable<string> lastHistory = historyFiles
                     .OrderByDescending(o => o.CreationTime)
                     .Select(s => s.FullName);
-                var engine = new TrafficEngine(_configuration);
-
+                
                 foreach (string lastFile in lastHistory)
                 {
                     TrafficNodeHistory nodeHistroy = GetCacheFile(lastFile);
