@@ -16,14 +16,12 @@ namespace Foreshow.Helper.FET.Helpers
 
         #region HistoryData
 
-        public async Task SaveTrafficHistoryAsync(TrafficNodes nodeData, string file)
-        {
-            var save = await SaveTrafficHistoryTask(nodeData, file);
-        }
-
         public async Task<OperationStatus> SaveTrafficHistoryTask(TrafficNodes nodeData, string file, bool async = true)
         {
-            return SaveTrafficHistory(nodeData, file);
+            //Todo: Not True Async???
+            return await Task.Run(()=>
+                SaveTrafficHistory(nodeData, file)
+                ) ;
         }
 
         public OperationStatus SaveTrafficHistory(TrafficNodes nodeData, string file)
@@ -32,7 +30,7 @@ namespace Foreshow.Helper.FET.Helpers
             //Func saveTraffic = () =>
             //{
             OperationStatus opStatus = new OperationStatus{Status = true};
-                if (nodeData.Count == 0)
+                if (!nodeData.Any())
                 {
                     Logger.Warn("SaveTrafficHistory: no Data in this nodeData.{1}{0}\n{1}".FormatString(
                         nodeData.ToJson(),
@@ -47,8 +45,8 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     // move to backup.
                         var savedFile = _configuration.LogFileProcess(file, LogProcessState.Saved);
-
-                        CleanTrafficHistory();
+                        //new History, Clean Older Files.
+                       _configuration.CleanHistory();
                     
                 }
                 else
@@ -76,46 +74,6 @@ namespace Foreshow.Helper.FET.Helpers
             //    saveTraffic();
             //}
         }
-
-        public void CleanTrafficHistory()
-        {
-            //http://stackoverflow.com/questions/8964561/timespan-between-now-and-past-datetime
-            IFileHelper fileHelper = new FileHelper();
-            //get all history files if creation time is greater delete it.
-            var historyFileName = new List<string> {".bin"};
-            try
-            {
-                List<FileInfo> historyFiles =
-                    fileHelper.GetFilesInfo(_configuration.HistoryFolder, historyFileName).ToList();
-
-                long totalSize = historyFiles.Select(s => s.Length).Sum();
-                Logger.Info("CleanTrafficHistory: There are {0} Files with Total {1} sizes in {2}".FormatString(
-                    historyFiles.Count(),
-                    totalSize.ToDisplayBandwidth("Bytes"),
-                    _configuration.HistoryFolder
-                    ));
-
-                List<string> cleanLists = historyFiles
-                    .Where(c => DateTime.Now.Subtract(c.CreationTime) > _configuration.HistorySavePeriod)
-                    .Select(s => s.FullName)
-                    .ToList();
-                Logger.Debug("CleanTrafficHistory: There are {0} history files to delete.".FormatString(
-                    cleanLists.Count
-                    ));
-                foreach (string cleanList in cleanLists)
-                {
-                    File.Delete(cleanList);
-                    Logger.Info("CleanTrafficHistory: Older History Files: {0} deleted.".FormatString(
-                        cleanList
-                        ));
-                }
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("CleanTrafficHistory: Clean TrafficHistory Error", exp);
-            }
-        }
-
 
         public TrafficNodeHistory GetCacheFile(string fileName)
         {

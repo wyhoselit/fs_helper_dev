@@ -50,6 +50,10 @@ namespace Foreshow.Helper.FET.Model
 
         [XmlEnum(Name = "Lock")] Lock = 20,
 
+
+        [XmlEnum(Name = "Cached")]
+        Cached = 30,
+
         [XmlEnum(Name = "Error")] Error = -1,
 
         [XmlEnum(Name = "Saved")] Saved = 40,

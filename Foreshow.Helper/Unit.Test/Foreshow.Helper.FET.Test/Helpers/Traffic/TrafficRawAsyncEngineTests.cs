@@ -1,17 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 namespace Foreshow.Helper.FET.Helpers.Tests
 {
-    [TestClass()]
+    [TestClass]
     public class TrafficRawAsyncEngineTests
     {
         //https://msdn.microsoft.com/en-us/magazine/dn818493.aspx
@@ -20,9 +17,10 @@ namespace Foreshow.Helper.FET.Helpers.Tests
         {
             LogFolder = @"SampleLog\Traffic"
         };
-        TrafficRawAsyncEngine rawEngine = new TrafficRawAsyncEngine(CONFIG);
 
-        [TestMethod()]
+        private readonly TrafficRawAsyncEngine rawEngine = new TrafficRawAsyncEngine(CONFIG);
+
+        [TestMethod]
         [TestCategory("Traffic.Raw.Async")]
         public async Task GetLogRawDataAsyncTest()
         {
@@ -52,29 +50,75 @@ namespace Foreshow.Helper.FET.Helpers.Tests
             //https://www.safaribooksonline.com/library/view/async-in-c/9781449337155/ch11.html
             foreach (var tasksNode in tasksNodes)
             {
-                var trafficNodes = tasksNode.Result;
+                TrafficNodes trafficNodes = tasksNode.Result;
                 Assert.AreNotEqual(0, trafficNodes.Count);
                 Console.WriteLine(trafficNodes.Information);
             }
-
         }
 
-        [TestMethod()]
+        [TestMethod]
         [TestCategory("Traffic.Raw.Async")]
-        public void UpdateTrafficLogsAsyncTest()
+        public void CleanLogFolder()
         {
-            var tasks = new List<Task<TrafficNodes>>();
-            tasks.Add(rawEngine.UpdateTrafficLogsAsync());
+            File.Delete(rawEngine.Configuration.IndexFile);
+            Console.WriteLine("{0} File", rawEngine.Configuration.IndexFile);
+            Assert.AreEqual(false, File.Exists(rawEngine.Configuration.IndexFile));
 
+
+            Console.WriteLine("{0} Folder Delete", rawEngine.Configuration.HistoryFolder);
+            Directory.Delete(rawEngine.Configuration.HistoryFolder, true);
+
+            Console.WriteLine("{0} Folder Delete", rawEngine.Configuration.CacheFolder);
+            Directory.Delete(rawEngine.Configuration.CacheFolder, true);
+
+            Console.WriteLine("{0} Folder Delete", rawEngine.Configuration.BackupFolder);
+            Directory.Delete(rawEngine.Configuration.BackupFolder, true);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Raw.Async")]
+        public void UpdateTrafficLogsSingleAsyncTest()
+        {
+            var tasks = new List<Task<TrafficNodes>>
+            {
+                rawEngine.UpdateTrafficLogsAsync()
+            };
+            //Do other work
+
+
+            //Finally wait for all task
             Task.WhenAll(tasks).Wait();
+            //Done
             foreach (var task in tasks)
             {
-                var trafficNodes = task.Result;
+                TrafficNodes trafficNodes = task.Result;
                 Console.WriteLine("TrafficNodes: {0}",
                     trafficNodes.Information);
             }
         }
 
+        [TestMethod]
+        [TestCategory("Traffic.Raw.Async")]
+        public void UpdateTrafficLogsMultiAsyncTest()
+        {
+            rawEngine.Configuration.LogFileFilter.Add(".delme");
 
+            var tasks = new List<Task<TrafficNodes>>
+            {
+                rawEngine.UpdateTrafficLogsAsync()
+            };
+            //Do other work
+
+
+            //Finally wait for all task
+            Task.WhenAll(tasks).Wait();
+            //Done
+            foreach (var task in tasks)
+            {
+                TrafficNodes trafficNodes = task.Result;
+                Console.WriteLine("TrafficNodes: {0}",
+                    trafficNodes.Information);
+            }
+        }
     }
 }

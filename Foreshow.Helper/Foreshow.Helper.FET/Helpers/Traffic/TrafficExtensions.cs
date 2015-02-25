@@ -359,7 +359,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             try
             {
-                var thisSpan = Stopwatch.StartNew();
+                //var thisSpan = Stopwatch.StartNew();
 
                 if (trafficNodes.IsNotNull() && trafficNodes.Count > 0)
                 {
@@ -404,8 +404,8 @@ namespace Foreshow.Helper.FET.Helpers
                             ResourceLabel = n.Last().ResourceLabel
                         }).ToList();
 
-                    thisSpan.Stop();
-                    Logger.Info("ToGroupByNodeId span : {0}".FormatString(thisSpan.Elapsed.ToFriendlyDisplay()));
+                    //thisSpan.Stop();
+                    //Logger.Info("ToGroupByNodeId span : {0}".FormatString(thisSpan.Elapsed.ToFriendlyDisplay()));
 
                     return groupNodes.ToTrafficNodes();
                 }
@@ -423,12 +423,13 @@ namespace Foreshow.Helper.FET.Helpers
         {
             try
             {
-                var thisSpan = Stopwatch.StartNew();
+                //ToDo: can Faster???
+                //var thisSpan = Stopwatch.StartNew();
                 List<TrafficNode> result = rawDataList
                     .Select(raw => raw.ToTrafficNode())
                     .ToList();
-                thisSpan.Stop();
-                Logger.Info("ToTrafficNodeById span : {0}".FormatString(thisSpan.Elapsed.ToFriendlyDisplay()));
+                //thisSpan.Stop();
+                //Logger.Info("ToTrafficNodeById span : {0}".FormatString(thisSpan.Elapsed.ToFriendlyDisplay()));
                 return result.ToGroupByNodeId();
             }
             catch (Exception exp)

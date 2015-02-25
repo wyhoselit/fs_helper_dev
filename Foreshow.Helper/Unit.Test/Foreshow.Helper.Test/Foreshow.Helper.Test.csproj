@@ -55,6 +55,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="OperationStatusTest.cs" />
     <Compile Include="Windows\FileExtensionsTests.cs" />
+    <Compile Include="Windows\FileHelperTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Foreshow.Helper.FET\Foreshow.Helper.FET.csproj">

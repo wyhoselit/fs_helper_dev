@@ -70,10 +70,10 @@ namespace Foreshow.Helper.FET.Helpers.Tests
         [TestCategory("Traffic.FolderManagement")]
         public void LogFolderInformationTest()
         {
-            TrafficFolderManageEngine engine = new TrafficFolderManageEngine();
+            TrafficEngine engine = new TrafficEngine();
             engine.Configuration.LogFolder = "SampleLog\\Traffic";
             Console.WriteLine("Log Folder Information.");
-            Console.WriteLine(engine.LogFolderInformation());
+            Console.WriteLine(engine.Configuration.LogFolderInformation());
 
         }
     }

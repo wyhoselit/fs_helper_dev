@@ -14,14 +14,271 @@ namespace Foreshow.Helper.FET.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (LogFileConfigurationExtensions));
 
-        public static String LogFileProcess(this LogFileConfiguration config, string currentFileName, LogProcessState processState)
+        public static string CleanLogFolder(this LogFileConfiguration config)
+        {
+            config.CleanLogFolderIndex(); 
+            config.CleanCache();
+            config.CleanHistory();
+            config.CleanBkFiles();
+            config.PurgeOlderFiles();
+            return config.LogFolderInformation();
+        }
+
+        #region LogFolderManagement
+
+        public static void CleanCache(this LogFileConfiguration config)
+        {
+            IFileHelper fileHelper = new FileHelper();
+            var allCacheToDelete = fileHelper
+                .GetFilesInfo(config.CacheFolder, ".bin")
+                .OrderByDescending(o => o.CreationTime)
+                .Skip(1);
+            foreach (var fileInfo in allCacheToDelete)
+            {
+                
+                Logger.Debug("CleanCache: [{0}] File will be deleted.".FormatString(
+                                fileInfo.FullName
+                                ));
+                try
+                {
+                    fileHelper.DeleteFile(fileInfo.FullName);
+                }
+                catch (Exception exp)
+                {
+                    Logger.Error("CleanCache: {0} Cache delete Error".FormatString(
+                        fileInfo.FullName
+                        ), exp);
+                }
+            }
+
+
+        }
+        public static void CleanHistory(this LogFileConfiguration config)
+        {
+            //http://stackoverflow.com/questions/8964561/timespan-between-now-and-past-datetime
+            IFileHelper fileHelper = new FileHelper();
+            //get all history files if creation time is greater delete it.
+            var historyFileExtension = new List<string> { ".bin" };
+            try
+            {
+                List<FileInfo> historyFiles =
+                    fileHelper.GetFilesInfo(config.HistoryFolder, historyFileExtension).ToList();
+
+                long totalSize = historyFiles.Select(s => s.Length).Sum();
+                Logger.Info("CleanHistory: There are {0} Files with Total {1} sizes in {2}".FormatString(
+                    historyFiles.Count(),
+                    totalSize.ToDisplayBandwidth("Bytes"),
+                    config.HistoryFolder
+                    ));
+
+                List<string> cleanLists = historyFiles
+                    .Where(c => DateTime.Now.Subtract(c.CreationTime) > config.HistorySavePeriod)
+                    .Select(s => s.FullName)
+                    .ToList();
+                Logger.Debug("CleanHistory: There are {0} history files to delete.".FormatString(
+                    cleanLists.Count
+                    ));
+                foreach (string cleanList in cleanLists)
+                {
+                    fileHelper.DeleteFile(cleanList);
+                    Logger.Info("CleanHistory: Older History Files: {0} deleted.".FormatString(
+                        cleanList
+                        ));
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("CleanHistory: Clean TrafficHistory Error", exp);
+            }
+        }
+
+        public static void CleanBkFiles(this LogFileConfiguration config)
+        {
+            try
+            {
+                IFileHelper fileHelper = new FileHelper();
+                var bkFiles = fileHelper
+                    .GetFilesInfo(config.LogFolder
+                        , "bk"
+                        , SearchOption.AllDirectories)
+                    .ToList();
+                Logger.Debug("CleanBkFiles: There are #{0} .bk Files".FormatString(
+                    bkFiles.Count
+                    ));
+                var olderBkFiles = bkFiles.Where(
+                    o => DateTime.Now.Subtract(o.CreationTime) > config.HistorySavePeriod)
+                    .Select(f => f.FullName)
+                    ;
+                foreach (var olderBkFile in olderBkFiles)
+                {
+                    Logger.Debug("CleanBkFiles: {0} File will be deleted.".FormatString(
+                        olderBkFile
+                        ));
+                    fileHelper.DeleteFile(olderBkFile,3);
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("CleanBkFiles Error: ", exp);
+            }
+        }
+
+        public static void CleanLogFolderIndex(this LogFileConfiguration config)
+        {
+            try
+            {
+                Logger.Debug("CleanLogFolderIndex: Delete older Files ");
+
+                var indexList = config.GetIndexFile().ToList();
+
+                //Saved List
+                var indexCleanList = indexList.Where(
+                    p => p.State == LogProcessState.Saved)
+                    .Where(o => 
+                                DateTime.Now.Subtract(o.ModifiedTime) > config.BackupSavePeriod)
+                                .ToList();
+                //if file is older then history need, it's useless.
+                indexCleanList.AddRange(
+                    indexList.Where(
+                    p => p.State != LogProcessState.Saved)
+                    .Where(o => 
+                                DateTime.Now.Subtract(o.ModifiedTime) > config.HistorySavePeriod)
+                    
+                    );
+                
+                foreach (var logFileIndex in indexCleanList)
+                {
+                    Logger.Debug("CleanLogFolderIndex: {0} will be Deleted"
+                        .FormatString(
+                        logFileIndex.CurrentFileName
+                        ));
+                    //Delete it 
+                    config.LogFileProcess(logFileIndex.CurrentFileName, 
+                        LogProcessState.Deleted);
+                }
+                
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("CleanLogFolderIndex: Error in CleanBackupFolder.", exp);
+            }
+        }
+
+        private static void PurgeOlderFiles(this LogFileConfiguration config)
+        {
+            //Dangerous ???
+            IFileHelper fileHelper = new FileHelper();
+            TimeSpan olderThenSpan = config.HistorySavePeriod + new TimeSpan(7,0,0,0);
+
+            List<FileInfo> cleanLists = fileHelper.GetFilesInfo(
+                config.LogFolder,""
+                )
+                .Where(c => DateTime.Now.Subtract(c.LastAccessTime) > olderThenSpan)
+                .ToList();
+
+
+            Logger.Debug("There are {0} files will be delete.".FormatString(cleanLists.Count));
+            Logger.Info(cleanLists.FileInfoInformation());
+
+            foreach (string cleanList in cleanLists.Select(s => s.FullName).ToList())
+            {
+                try
+                {
+                    fileHelper.DeleteFile(cleanList, 5);
+                    Logger.Debug("File: {0} deleted.".FormatString(cleanList));
+                }
+                catch (Exception exp)
+                {
+                    Logger.Debug("File: {0} cannot deleted.".FormatString(cleanList), exp);
+                }
+            }
+        }
+
+
+        public static string LogFolderInformation(this LogFileConfiguration config)
+        {
+            string info = String.Empty;
+            IFileHelper fileHelper = new FileHelper();
+            List<FileInfo> allFiles = fileHelper
+                .GetFilesInfo(config.LogFolder
+                    , ""
+                    , SearchOption.AllDirectories).ToList();
+
+            info = info.Add(
+                "Files information in {0} Folder".FormatString(config.LogFolder),
+                allFiles.FileInfoInformation()
+                );
+
+            info = info.Add("Top 5 Biggest Files\n=======================");
+            info = allFiles.OrderByDescending(o => o.Length).Take(5)
+                .Aggregate(info, (current, fileInfo) =>
+                    current.Add(
+                        "\tFile Name: {0}\n Size: {1}".FormatString(fileInfo.FullName,
+                            fileInfo.Length.ToDisplayBandwidth("bytes")),
+                        "\tCreation Time: {0}".FormatString(fileInfo.CreationTime.ToTimeRange(DateTime.Now)),
+                        "\tLastAccessTime: {0}".FormatString(fileInfo.LastAccessTime.ToTimeRange(DateTime.Now)),
+                        "\tLastWriteTime: {0}".FormatString(fileInfo.LastWriteTime.ToTimeRange(DateTime.Now))
+                        , ""));
+            info = info.Add("Top 5 Oldest Write Files\n=======================");
+            info = allFiles.OrderBy(o => o.LastWriteTime).Take(5)
+                .Aggregate(info, (current, fileInfo)
+                    => current.Add(
+                        "\tFile Name: {0}\n Size: {1}".FormatString(fileInfo.FullName,
+                            fileInfo.Length.ToDisplayBandwidth("bytes")),
+                        "\tCreation Time: {0}".FormatString(fileInfo.CreationTime.ToTimeRange(DateTime.Now)),
+                        "\tLastAccessTime: {0}".FormatString(fileInfo.LastAccessTime.ToTimeRange(DateTime.Now)),
+                        "\tLastWriteTime: {0}".FormatString(fileInfo.LastWriteTime.ToTimeRange(DateTime.Now))
+                        , "")
+                );
+            Logger.Debug(info);
+            return info;
+        }
+
+
+        #endregion
+        
+        #region LogIndex
+
+        public static string LogFileProcess(this LogFileConfiguration config, string currentFileName, LogProcessState processState)
         {
             IFileHelper fileHelper = new FileHelper();
             try
             {
                 List<LogFileIndex> logIndex = config.GetIndexFile();
-                var currentIndex =logIndex.GetCurrentIndex(currentFileName);
+                var currentIndex = logIndex.GetCurrentIndex(currentFileName);
                 var moveFileName = "";
+                if (processState == LogProcessState.Deleted)
+                {
+                    //Delete File
+                    var opDelStatus = fileHelper.DeleteFile(currentIndex.CurrentFileName, 5);
+                    if (opDelStatus.Status)
+                    {
+                        config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
+                        , moveFileName
+                        , processState);
+                        Logger.Info("LogFileProcess: Deleted {0} ".FormatString(
+                        currentIndex.CurrentFileName
+                        ));
+
+                        return "";
+
+                    }
+                    else
+                    {
+                        var errMsg = "LogFileProcess: Delete File {0} Error: {1} \n {2}".FormatString(
+                            currentIndex.FileName,
+                            opDelStatus.Message,
+                            opDelStatus.ExceptionMessage
+                            );
+                        config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
+                        , moveFileName
+                        , processState
+                        , errMsg
+                        );
+                        Logger.Warn(errMsg);
+                        return currentIndex.CurrentFileName;
+                    }
+                }
                 switch (processState)
                 {
                     case LogProcessState.Saved:
@@ -30,38 +287,6 @@ namespace Foreshow.Helper.FET.Helpers
                         backFile += "." + processState.ToString();
                         moveFileName = Path.Combine(config.BackupFolder, backFile);
                         break;
-
-                    case LogProcessState.Deleted:
-                        //Delete File
-                        var opDelStatus = fileHelper.DeleteFile(currentIndex.CurrentFileName, 5);
-                        if (opDelStatus.Status)
-                        {
-                            config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
-                            , moveFileName
-                            , processState);
-                            Logger.Info("LogFileProcess: Deleted {0} ".FormatString(
-                            currentIndex.CurrentFileName
-                            ));
-
-                            return "";
-
-                        }
-                        else
-                        {
-                            var errMsg = "LogFileProcess: Delete File {0} Error: {1} \n {2}".FormatString(
-                                currentIndex.FileName,
-                                opDelStatus.Message,
-                                opDelStatus.ExceptionMessage
-                                );
-                            config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
-                            , moveFileName
-                            , processState
-                            , errMsg
-                            );
-                            Logger.Warn(errMsg);
-                            return currentIndex.CurrentFileName;
-                        }
-                    break;
 
                     case LogProcessState.Add:
                         moveFileName = currentIndex.FileName;
@@ -73,11 +298,11 @@ namespace Foreshow.Helper.FET.Helpers
                     case LogProcessState.Lock:
                     case LogProcessState.Error:
                     default:
-                       moveFileName = currentIndex.FileName + "." + processState.ToString();
-                     break;
+                        moveFileName = currentIndex.FileName + "." + processState.ToString();
+                        break;
                 }
 
-                var opStatus = fileHelper.MoveFile(currentIndex.CurrentFileName, moveFileName,5);
+                var opStatus = fileHelper.MoveFile(currentIndex.CurrentFileName, moveFileName, 5);
                 if (opStatus.Status)
                 {
                     config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
@@ -89,7 +314,7 @@ namespace Foreshow.Helper.FET.Helpers
                             ));
                     return moveFileName;
                 }
-                
+
                 config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
                     , currentIndex.CurrentFileName
                     , processState
@@ -120,9 +345,9 @@ namespace Foreshow.Helper.FET.Helpers
             , string currentFile
             , string newFileName
             , LogProcessState state
-            , string message="")
+            , string message = "")
         {
-            var opStatus = new OperationStatus {Status = true};
+            var opStatus = new OperationStatus { Status = true };
             try
             {
                 List<LogFileIndex> logIndex = config.GetIndexFile();
@@ -138,7 +363,7 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static OperationStatus SaveIndexFile(this LogFileConfiguration config, List<LogFileIndex> logIndex)
         {
-            var opStatus = new OperationStatus {Status = true};
+            var opStatus = new OperationStatus { Status = true };
             try
             {
 
@@ -190,7 +415,7 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 if (!File.Exists(config.IndexFile))
                 {
-                     config.SaveIndexFile(logIndex);
+                    config.SaveIndexFile(logIndex);
                 }
                 if (File.Exists(config.IndexFile))
                 {
@@ -231,8 +456,8 @@ namespace Foreshow.Helper.FET.Helpers
                         );
 
                     //OperationStatus opStatus = 
-                        config.SaveIndexFile(logIndex);
-                    
+                    config.SaveIndexFile(logIndex);
+
                 }
             }
             catch (Exception exp)
@@ -242,6 +467,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
 
             return logIndex;
-        }
+        } 
+        #endregion
     }
 }

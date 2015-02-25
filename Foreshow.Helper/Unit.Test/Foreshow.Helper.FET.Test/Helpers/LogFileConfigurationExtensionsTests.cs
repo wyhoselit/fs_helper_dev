@@ -96,5 +96,13 @@ namespace Foreshow.Helper.FET.Helpers.Tests
             //Assert.Fail();
         }
 
+        [TestMethod()]
+        public void CleanHistoryTest()
+        {
+            
+            rawEngine.Configuration.CleanHistory();
+            rawEngine.Configuration.LogFolderInformation();
+        }
+
     }
 }

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Foreshow.Helper.FET.Model;
@@ -12,8 +11,7 @@ namespace Foreshow.Helper.FET.Helpers
     public static class TrafficCacheEngine
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficCacheEngine));
-        private static LogFileConfiguration _configuration;
-
+        
         public static OperationStatus SaveCacheHistoryFile(this TrafficEngine engine, TrafficNodes trafficNotes)
         {
             TrafficNodeHistory trafficNotesHistory = trafficNotes.ToTrafficNodeHistory();
@@ -44,6 +42,8 @@ namespace Foreshow.Helper.FET.Helpers
         private static OperationStatus SaveCacheFile(TrafficNodeHistory trafficNotesHistory, string fileName)
         {
             var opStatus = new OperationStatus {Status = true};
+            IFileHelper fileHelper = new FileHelper();
+            ;
             try
             {
                 if (!trafficNotesHistory.TrafficNodes.Any())
@@ -56,7 +56,7 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     Logger.Info("SaveCacheFile: {0} cache files already exist and delete it.".FormatString(
                         fileName));
-                    File.Delete(fileName);
+                    fileHelper.DeleteFile(fileName, 3);
                 }
                 trafficNotesHistory.WriteBinaryFile(fileName);
 
@@ -77,25 +77,17 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
+        
         public static OperationStatus SaveCacheTrafficNotes(this TrafficEngine engine, TrafficNodeHistory nodeHistory)
-        {
-            _configuration = engine.Configuration;
-            return SaveCacheTrafficNotes(nodeHistory);
-        }
-
-        private static OperationStatus SaveCacheTrafficNotes(TrafficNodeHistory nodeHistory)
         {
             try
             {
-                IFileHelper fileHelper = new FileHelper();
-                List<string> allCacheToDelete = fileHelper.GetAllFiles(_configuration.CacheFolder, ".bin");
-
                 var opStatus = new OperationStatus {Status = true};
                 //serialize
 
                 if (nodeHistory.TrafficNodes.Count > 0)
                 {
-                    string currentCache = Path.Combine(_configuration.CacheFolder, nodeHistory.FileName);
+                    string currentCache = Path.Combine(engine.Configuration.CacheFolder, nodeHistory.FileName);
 
                     Logger.Debug("SaveCacheTrafficNotes: Try to save nodeHistory to {0}".FormatString(
                         currentCache
@@ -104,20 +96,7 @@ namespace Foreshow.Helper.FET.Helpers
 
                     if (saveStatus.Status)
                     {
-                        foreach (string deleteCache in allCacheToDelete)
-                        {
-                            Logger.Debug("SaveCacheTrafficNotes: [{0}] File will be delete.".FormatString(
-                                deleteCache
-                                ));
-                            try
-                            {
-                                File.Delete(deleteCache);
-                            }
-                            catch (Exception exp)
-                            {
-                                Logger.Error("SaveCacheTrafficNotes: {0} Cache delete Error", exp);
-                            }
-                        }
+                        engine.Configuration.CleanCache();
                     }
                     //need to clean backup??
                     //new TrafficFolderManageEngine(_configuration).CleanBackupFolder();

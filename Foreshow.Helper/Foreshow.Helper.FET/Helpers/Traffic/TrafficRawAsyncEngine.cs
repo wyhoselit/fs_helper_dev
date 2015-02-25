@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Net.Mime;
 using System.Text;
 using System.Threading.Tasks;
 using CsvHelper;
@@ -16,9 +15,9 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficRawAsyncEngine
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficRawAsyncEngine));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficRawAsyncEngine));
         private readonly LogFileConfiguration _configuration;
-           
+
         public async Task<TrafficNodes> UpdateTrafficLogsAsync()
         {
             //http://channel9.msdn.com/Events/TechEd/Europe/2013/DEV-B318#fbid=
@@ -35,7 +34,7 @@ namespace Foreshow.Helper.FET.Helpers
             Stopwatch thisTimer = Stopwatch.StartNew();
 
             var trafficNodes = new TrafficNodes();
-            var indexList = _configuration.GetIndexFileToUpdate();
+            List<LogFileIndex> indexList = _configuration.GetIndexFileToUpdate();
 
             if (!indexList.Any()) // No New Log File
             {
@@ -86,22 +85,24 @@ namespace Foreshow.Helper.FET.Helpers
                 Logger.Info("UpdateTrafficLogsAsync: There are #{0} Traffic Nodes in Grouping.".FormatString(
                     trafficNodes.Count
                     ));
+
+                SaveTrafficCache(trafficNodes);
             }
             thisTimer.Stop();
             Logger.Info("UpdateTrafficLogsAsync: Update span {0}".FormatString(
                 thisTimer.Elapsed.GetReadableTimespan()
                 ));
 
-            SaveTrafficCache(trafficNodes);
 
             return trafficNodes;
         }
 
         private OperationStatus SaveTrafficCache(TrafficNodes trafficNodes)
         {
+            if (!trafficNodes.Any()) return new OperationStatus {Status = false, Message = "No TrafficNodes Data."};
             var trafficEngine = new TrafficEngine(_configuration);
-            Logger.Info("UpdateTrafficLogsAsync:Call SaveCacheFile");
-            return trafficEngine.SaveCacheFile(trafficNodes.ToTrafficNodeHistory());
+            //Logger.Info("UpdateTrafficLogsAsync:Call SaveCacheFile");
+            return trafficEngine.SaveCacheTrafficNotes(trafficNodes.ToTrafficNodeHistory());
         }
 
 
@@ -147,12 +148,11 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
-                
                 _configuration.AddOrUpdateCurrentFile(logFile,
                     "",
                     LogProcessState.Error,
                     "ParseTrafficLogAsync Exception: {0}".FormatString(
-                    exp.Message));
+                        exp.Message));
                 Logger.Error("ParseTrafficLogAsync: Exception occur", exp);
             }
 
@@ -165,7 +165,8 @@ namespace Foreshow.Helper.FET.Helpers
             var opStatus = new OperationStatus {Status = true};
             var historyEngine = new TrafficHistoryEngine(_configuration);
             //Todo need to change Async?
-            opStatus = historyEngine.SaveTrafficHistory(trafficNode, fileName);
+            //opStatus = historyEngine.SaveTrafficHistory(trafficNode, fileName);
+            opStatus = await historyEngine.SaveTrafficHistoryTask(trafficNode, fileName);
 
             return opStatus;
         }
@@ -183,7 +184,6 @@ namespace Foreshow.Helper.FET.Helpers
             return uniencoding.GetString(result);
         }
 
-        
 
         public async Task<TrafficNodes> GetLogRawDataAsync(string fileName)
         {
@@ -191,44 +191,48 @@ namespace Foreshow.Helper.FET.Helpers
             Logger.Debug("GetLogRawDataAsync: {0}".FormatString(fileName));
 
             //TrafficNodes trafficNodes =
-              return await ParseLogRawDataAsync(fileName);
+            return await ParseLogRawDataAsync(fileName);
             //return trafficNodes;
         }
 
 
         public static async Task<TrafficNodes> ParseLogRawDataAsync(string fileName)
         {
-            var opStatus = new OperationStatus { Status = true };
-            opStatus.Stopwatch.Start();
-            Logger.Debug("ParseLogRawDataAsync: {0}".FormatString(fileName));
-
-            var logRawDataList = new List<TrafficLogRawFormat>();
-
-            try
+            //TODO: Not True Async???
+            return await Task.Run(() =>
             {
-                using (FileStream stream = File.OpenRead(fileName))
-                using (var reader = new CsvReader(new StreamReader(stream)))
+                var opStatus = new OperationStatus {Status = true};
+                opStatus.Stopwatch.Start();
+                Logger.Debug("ParseLogRawDataAsync: {0}".FormatString(fileName));
+
+                var logRawDataList = new List<TrafficLogRawFormat>();
+
+                try
                 {
-                    reader.Configuration.RegisterClassMap<TrafficRawDataMap>();
-                    IEnumerable<TrafficLogRawFormat> records = reader.GetRecords<TrafficLogRawFormat>().ToList();
-                    logRawDataList.AddRange(records);
+                    using (FileStream stream = File.OpenRead(fileName))
+                    using (var reader = new CsvReader(new StreamReader(stream)))
+                    {
+                        reader.Configuration.RegisterClassMap<TrafficRawDataMap>();
+                        IEnumerable<TrafficLogRawFormat> records = reader.GetRecords<TrafficLogRawFormat>().ToList();
+                        logRawDataList.AddRange(records);
+                    }
                 }
+                catch (Exception exp)
+                {
+                    Logger.Error("ParseLogRawDataAsync: Exception in Read {0} file.".FormatString(
+                        fileName
+                        ), exp);
+                }
+                opStatus.Stopwatch.Stop();
+                Logger.Info("ParseLogRawDataAsync: {0} files have {1} rows. Span: {2}".FormatString(fileName,
+                    logRawDataList.Count
+                    , opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
+                    )
+                    );
+                return logRawDataList.ToTrafficNodeById();
             }
-            catch (Exception exp)
-            {
-                Logger.Error("ParseLogRawDataAsync: Exception in Read {0} file.".FormatString(
-                    fileName
-                    ), exp);
-            }
-            opStatus.Stopwatch.Stop();
-            Logger.Info("ParseLogRawDataAsync: {0} files have {1} rows. Span: {2}".FormatString(fileName,
-                logRawDataList.Count
-                , opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
-                )
                 );
-            return logRawDataList.ToTrafficNodeById();
         }
-
 
         #region InitialTrafficRawAsyncEngine
 
@@ -239,7 +243,6 @@ namespace Foreshow.Helper.FET.Helpers
                 LogFormatType = LogFormatType.Traffic
             })
         {
-            
         }
 
         public TrafficRawAsyncEngine(LogFileConfiguration configuration)

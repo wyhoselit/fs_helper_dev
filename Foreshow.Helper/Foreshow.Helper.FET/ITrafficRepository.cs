@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 
@@ -84,5 +85,7 @@ namespace Foreshow.Helper.FET
         /// <param name="filter">The filter.</param>
         /// <returns>TrafficNode.</returns>
         TrafficNode GetTrafficNodeSingle(TrafficFilter filter);
+
+        string CleanLogFolder();
     }
 }

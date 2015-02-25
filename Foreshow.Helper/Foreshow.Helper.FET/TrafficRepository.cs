@@ -169,7 +169,11 @@ namespace Foreshow.Helper.FET
         #region Async Method Traffic
         public async Task<TrafficNode> GetTrafficSingleNodeAsync(string networkNodeId)
         {
-            return GetTrafficNodeSingle(networkNodeId);
+            return
+                await Task.Run( () =>
+                GetTrafficNodeSingle(networkNodeId)
+                )
+                ;
         }
 
         #endregion Async Method
@@ -245,7 +249,6 @@ namespace Foreshow.Helper.FET
 
             Logger.Debug("InitialTrafficLog: trafficNodes not in memory.");
             var fileHelper = new FileHelper();
-            bool async = false;
 
             if (fileHelper.GetAllFiles(_configuration.CacheFolder, ".bin").Any())
             {
@@ -314,5 +317,12 @@ namespace Foreshow.Helper.FET
         }
 
         #endregion InitializeTrafficLog
+
+
+        public string CleanLogFolder()
+        {
+            Logger.Debug("CleanLogFolder: Call");
+            return _configuration.CleanLogFolder();
+        }
     }
 }
