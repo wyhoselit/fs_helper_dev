@@ -24,12 +24,12 @@ namespace Foreshow.Helper.FET.Helpers
             //http://www.infoq.com/articles/Async-API-Design
             //http://stackoverflow.com/questions/14870478/write-a-well-designed-async-non-async-api
 
-            TrafficNodes trafficNodes = await TrafficNodesFromRawSaveHistory();
+            //TrafficNodes trafficNodes = await TrafficNodesFromRawSaveHistory();
 
-            return trafficNodes;
+            return await TrafficNodesFromRawSaveHistory();
         }
 
-        private async Task<TrafficNodes> TrafficNodesFromRawSaveHistory()
+        public async Task<TrafficNodes> TrafficNodesFromRawSaveHistory()
         {
             Stopwatch thisTimer = Stopwatch.StartNew();
 

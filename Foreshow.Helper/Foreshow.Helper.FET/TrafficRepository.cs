@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
@@ -28,7 +29,7 @@ namespace Foreshow.Helper.FET
             var trafficRawAsyncEngine = new TrafficRawAsyncEngine(_configuration);
             Logger.Debug("UpdateTrafficLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
 
-            _runTrafficNodesTasks.Add(trafficRawAsyncEngine.UpdateTrafficLogsAsync());
+            _runTrafficNodesTasks.Add(trafficRawAsyncEngine.TrafficNodesFromRawSaveHistory());
             if (!async)
             {
                 Task.WhenAll(_runTrafficNodesTasks).Wait();
@@ -323,6 +324,14 @@ namespace Foreshow.Helper.FET
         {
             Logger.Debug("CleanLogFolder: Call");
             return _configuration.CleanLogFolder();
+        }
+
+
+        public async Task<TrafficNodes> UpdateTrafficLogsAsync()
+        {
+            var rawEngine = new TrafficRawAsyncEngine(_configuration);
+
+            return await rawEngine.TrafficNodesFromRawSaveHistory();
         }
     }
 }

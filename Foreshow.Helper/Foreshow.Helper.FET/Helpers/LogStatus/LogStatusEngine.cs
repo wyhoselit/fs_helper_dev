@@ -10,7 +10,7 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public class LogStatusEngine
     {
-        private static readonly ILog _log = LogManager.GetLogger(typeof (LogStatusEngine));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (LogStatusEngine));
 
         public List<LogStatusNode> GetLogStatusNode(string fileName)
         {
@@ -36,7 +36,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
-                _log.Error("Exception in Read {0} file.".FormatString(
+                Logger.Error("Exception in Read {0} file.".FormatString(
                     fileName
                     ), exp);
 
@@ -51,11 +51,11 @@ namespace Foreshow.Helper.FET.Helpers
                     );
             }
             opStatus.Stopwatch.Stop();
-            _log.Debug("{0} file span: {1} convert to RawFormat".FormatString(
+            Logger.Debug("{0} file span: {1} convert to RawFormat".FormatString(
                 fileName,
                 opStatus.Stopwatch.Elapsed.ToFriendlyDisplay()
                 ));
-            _log.Info("{0} files have {1} rows.".FormatString(fileName,
+            Logger.Info("{0} files have {1} rows.".FormatString(fileName,
                 logRawData.Count
                 )
                 );

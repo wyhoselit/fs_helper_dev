@@ -87,5 +87,8 @@ namespace Foreshow.Helper.FET
         TrafficNode GetTrafficNodeSingle(TrafficFilter filter);
 
         string CleanLogFolder();
+
+        Task<TrafficNodes> UpdateTrafficLogsAsync();
+        void UpdateTrafficRawLog(bool async = true);
     }
 }

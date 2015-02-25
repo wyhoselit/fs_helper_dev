@@ -22,7 +22,7 @@ namespace Foreshow.Helper.FET.Helpers.Tests
 
         [TestMethod]
         [TestCategory("Traffic.Raw.Async")]
-        public async Task GetLogRawDataAsyncTest()
+        public void GetLogRawDataAsyncTest()
         {
             //http://blog.stephencleary.com/2012/02/async-unit-tests-part-2-right-way.html
 
@@ -81,7 +81,7 @@ namespace Foreshow.Helper.FET.Helpers.Tests
         {
             var tasks = new List<Task<TrafficNodes>>
             {
-                rawEngine.UpdateTrafficLogsAsync()
+                rawEngine.TrafficNodesFromRawSaveHistory()
             };
             //Do other work
 
@@ -105,7 +105,7 @@ namespace Foreshow.Helper.FET.Helpers.Tests
 
             var tasks = new List<Task<TrafficNodes>>
             {
-                rawEngine.UpdateTrafficLogsAsync()
+                rawEngine.TrafficNodesFromRawSaveHistory()
             };
             //Do other work
 

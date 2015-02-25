@@ -31,10 +31,6 @@ namespace FET.TrafficLog.Test
         {
             const int totalNodes = 15967;
 
-            var config = new LogFileConfiguration
-            {
-                LogFolder = @"SampleLog\Traffic"
-            };
             TrafficNodes emptyNodes = _trafficRepo.GetTrafficNodes().GetEmptyValue();
 
             Console.WriteLine("There are {0} non Complete Nodes", emptyNodes.Count);
@@ -85,13 +81,8 @@ namespace FET.TrafficLog.Test
         [TestCategory("Traffic.Node")]
         public void GetTrafficNodesTest()
         {
-            var config = new LogFileConfiguration
-            {
-                LogFolder = @"SampleLog\Traffic"
-            };
-            ITrafficRepository trafficRepo = new TrafficRepository(config);
             const int totalNodes = 15967;
-            TrafficNodes allNodes = trafficRepo.GetTrafficNodes();
+            TrafficNodes allNodes = _trafficRepo.GetTrafficNodes();
 
             Assert.AreEqual(totalNodes, allNodes.Count);
 
