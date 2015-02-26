@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Security.Cryptography.X509Certificates;
+using AutoMapper;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
@@ -304,6 +305,8 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static TrafficNode ToTrafficNode(this TrafficLogRawFormat rawFormat)
         {
+            //return Mapper.Map<TrafficLogRawFormat, TrafficNode>(rawFormat);
+
             return new TrafficNode
             {
                 NetworkNodeId = rawFormat.Id,
@@ -355,6 +358,11 @@ namespace Foreshow.Helper.FET.Helpers
 
         }
 
+        public static T ToTrafficNode<T>(this IEnumerable<TrafficLogRawFormat> rawFormat)
+        {
+            return Mapper.Map<List<TrafficLogRawFormat>, T>(rawFormat.ToList());
+        }
+        
         public static TrafficNodes ToGroupByNodeId(this List<TrafficNode> trafficNodes)
         {
             try
@@ -419,7 +427,7 @@ namespace Foreshow.Helper.FET.Helpers
             return new TrafficNodes();
         }
 
-        public static TrafficNodes ToTrafficNodeById(this List<TrafficLogRawFormat> rawDataList)
+        public static TrafficNodes ToTrafficNodeById(this IEnumerable<TrafficLogRawFormat> rawDataList)
         {
             try
             {

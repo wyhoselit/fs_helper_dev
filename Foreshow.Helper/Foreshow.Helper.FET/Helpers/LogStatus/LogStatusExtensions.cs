@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using AutoMapper;
 using Foreshow.Helper.FET.Model;
 
 namespace Foreshow.Helper.FET.Helpers
@@ -67,5 +68,10 @@ namespace Foreshow.Helper.FET.Helpers
         {
             return rawList.Select(raw => raw.ToLogStatusNode()).ToLogStatusNodes();
         }
+        public static T ToLogStatusNode<T>(this IEnumerable<LogStatusRawFormat> rawFormat)
+        {
+            return Mapper.Map<List<LogStatusRawFormat>, T>(rawFormat.ToList());
+        }
+
     }
 }

@@ -51,6 +51,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="Helpers\LogFileConfigurationExtensionsTests.cs" />
+    <Compile Include="Helpers\RawAsyncEngineTests.cs" />
     <Compile Include="Helpers\Traffic\TrafficEngineTests.cs" />
     <Compile Include="Helpers\Traffic\TrafficFolderManageEngineTests.cs" />
     <Compile Include="Helpers\Traffic\TrafficRawAsyncEngineTests.cs" />
@@ -74,6 +75,11 @@
       <Name>Foreshow.Helper</Name>
       <Private>True</Private>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="SampleLog\LogStatus\dashboard.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

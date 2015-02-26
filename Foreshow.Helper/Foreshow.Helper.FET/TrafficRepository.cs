@@ -2,13 +2,10 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.Remoting.Messaging;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
-using Foreshow.Helper.Windows;
 using log4net;
 
 namespace Foreshow.Helper.FET
@@ -18,8 +15,68 @@ namespace Foreshow.Helper.FET
     /// </summary>
     public class TrafficRepository : ITrafficRepository
     {
- 
+        //http://stackoverflow.com/questions/19849847/use-task-waitall-to-handle-awaited-tasks
 
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficRepository));
+
+        private readonly LogFileConfiguration _configuration;
+        private readonly List<Task<TrafficNodes>> _runUpdateTasks = new List<Task<TrafficNodes>>();
+
+        private readonly TrafficEngine _trafficEngine;
+        private string _trafficLogFile = "TrafficLogConfig.conf";
+        private TrafficNodes _trafficNodes = new TrafficNodes();
+
+        #region Initialize TrafficRepository
+
+        public TrafficRepository()
+            : this(new LogFileConfiguration
+            {
+                LogFolder = "Traffic",
+                LogFormatType = LogFormatType.Traffic
+            })
+        {
+            SetTrafficLogFile();
+
+            //Sample of AutoMapper.
+            //AutoMapperConfiguration.Configuration();
+            if (File.Exists(_trafficLogFile))
+            {
+                var savedConfig = _trafficLogFile.ReadJsonFile<LogFileConfiguration>();
+                if (savedConfig.IsNotNull()) _configuration = savedConfig;
+            }
+            _trafficEngine = new TrafficEngine(_configuration);
+        }
+
+        public TrafficRepository(LogFileConfiguration configuration)
+        {
+            if (configuration.IsNull())
+            {
+                Logger.Error("configuration is null?");
+                throw new ArgumentNullException("configuration");
+            }
+            //AutoMapperConfiguration.Configuration();
+            _configuration = configuration;
+            SetTrafficLogFile();
+            _configuration.WriteJsonFile(_trafficLogFile, jsonFormat: JsonFormatting.Indented);
+            _trafficEngine = new TrafficEngine(configuration);
+            //if (Directory.Exists(_configuration.LogFolder))
+            //{
+            //   // InitialTrafficLog();
+            //}
+        }
+
+        public virtual LogFileConfiguration Configuration
+        {
+            get { return _configuration; }
+        }
+
+        private void SetTrafficLogFile()
+        {
+            string appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
+            _trafficLogFile = Path.Combine(appBaseDir, _trafficLogFile);
+        }
+
+        #endregion Initialize TrafficRepository
 
         public string CleanLogFolder()
         {
@@ -52,7 +109,7 @@ namespace Foreshow.Helper.FET
 
         public TrafficNode GetTrafficNodeSingle(TrafficFilter filter)
         {
-            var trafficNodes = GetCacheNodes();
+            TrafficNodes trafficNodes = GetCacheNodes();
             Logger.Debug("GetTrafficSingleNode: {0}".FormatString(
                 filter.ToString()));
             if (!trafficNodes.Any()) return new TrafficNode();
@@ -67,7 +124,7 @@ namespace Foreshow.Helper.FET
 
         public TrafficNodes GetTrafficNodes(TrafficFilter filter)
         {
-            var trafficNodes = GetCacheNodes();
+            TrafficNodes trafficNodes = GetCacheNodes();
             Logger.Debug("GetTrafficNodes: Call GetTrafficNodes ");
             if (trafficNodes.Count == 0) return new TrafficNodes();
             AsyncCompleted();
@@ -75,7 +132,9 @@ namespace Foreshow.Helper.FET
         }
 
         #endregion Call Method TrafficNode
+
         #region Call Method TrafficGroup
+
         public TrafficGroupView GetTrafficGroupSummarySingle(string groupId)
         {
             return GetTrafficGroupSummary(new TrafficFilter
@@ -96,7 +155,7 @@ namespace Foreshow.Helper.FET
 
         public List<TrafficGroupView> GetTrafficGroupSummary(TrafficFilter filter)
         {
-            var trafficNodes = GetCacheNodes();
+            TrafficNodes trafficNodes = GetCacheNodes();
             Logger.Debug("GetTrafficGroupSummary: Call GetTrafficGroupSummary ");
             var trafficGroupView = new List<TrafficGroupView>();
             if (!trafficNodes.Any())
@@ -124,6 +183,7 @@ namespace Foreshow.Helper.FET
         {
             return GetTrafficGroupIdList(trafficFilter).FirstOrDefault();
         }
+
         public List<TrafficGroupIdListView> GetTrafficGroupIdList()
         {
             return GetTrafficGroupIdList(new TrafficFilter());
@@ -132,7 +192,7 @@ namespace Foreshow.Helper.FET
         public List<TrafficGroupIdListView> GetTrafficGroupIdList(TrafficFilter filter)
         {
             Logger.Debug("GetTrafficGroupIdList: Call GetTrafficGroupIDList ");
-            var trafficNodes = GetCacheNodes();
+            TrafficNodes trafficNodes = GetCacheNodes();
             if (trafficNodes.Any())
             {
                 return trafficNodes.Filter(filter)
@@ -154,65 +214,6 @@ namespace Foreshow.Helper.FET
 
         #endregion Call Method TrafficGroup
 
-
-        //http://stackoverflow.com/questions/19849847/use-task-waitall-to-handle-awaited-tasks
-
-        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficRepository));
-
-        private readonly LogFileConfiguration _configuration;
-        private readonly List<Task<TrafficNodes>> _runUpdateTasks = new List<Task<TrafficNodes>>();
-
-        private readonly TrafficEngine _trafficEngine;
-        private TrafficNodes _trafficNodes = new TrafficNodes();
-        private string _trafficLogFile = "TrafficLogConfig.conf";
-        #region Initialize TrafficRepository
-
-        private void SetTrafficLogFile()
-        {
-            var appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
-            _trafficLogFile =  Path.Combine(appBaseDir, _trafficLogFile);
-        }
-
-        public TrafficRepository()
-            : this(new LogFileConfiguration
-            {
-                LogFolder = "Traffic",
-                LogFormatType = LogFormatType.Traffic
-            })
-        {
-            SetTrafficLogFile();
-
-            if (File.Exists(_trafficLogFile))
-            {
-                var savedConfig = _trafficLogFile.ReadJsonFile<LogFileConfiguration>();
-                if (savedConfig.IsNotNull()) _configuration = savedConfig;
-            }
-            _trafficEngine = new TrafficEngine(_configuration);
-        }
-
-        public TrafficRepository(LogFileConfiguration configuration)
-        {
-            if (configuration.IsNull())
-            {
-                Logger.Error("configuration is null?");
-                throw new ArgumentNullException("configuration");
-            }
-            _configuration = configuration;
-            SetTrafficLogFile();
-            _configuration.WriteJsonFile(_trafficLogFile,jsonFormat: JsonFormatting.Indented);
-            _trafficEngine = new TrafficEngine(configuration);
-            //if (Directory.Exists(_configuration.LogFolder))
-            //{
-            //   // InitialTrafficLog();
-            //}
-        }
-
-        public virtual LogFileConfiguration Configuration
-        {
-            get { return _configuration; }
-        }
-
-        #endregion Initialize TrafficRepository
         private TrafficNodes GetCacheNodes()
         {
             if (_trafficNodes.Any())
@@ -220,9 +221,9 @@ namespace Foreshow.Helper.FET
                 //Not First time. Already call updateLog
                 return _trafficNodes;
             }
-            
+
             _trafficNodes = _trafficEngine.GetTrafficNodes();
-            
+
             if (_configuration.UpdateLogOnCall)
             {
                 // Need to Check any new Raw data.
@@ -251,7 +252,9 @@ namespace Foreshow.Helper.FET
                 _trafficNodes = _runUpdateTasks.First().Result;
             }
         }
+
         #region Call Async Method
+
         private void AsyncCompleted()
         {
             Task.WhenAll(_runUpdateTasks).Wait();

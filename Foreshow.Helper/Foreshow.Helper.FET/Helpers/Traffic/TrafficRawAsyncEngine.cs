@@ -241,6 +241,7 @@ namespace Foreshow.Helper.FET.Helpers
                 LogFormatType = LogFormatType.Traffic
             })
         {
+            //AutoMapperConfiguration.Configuration();
         }
 
         public TrafficRawAsyncEngine(LogFileConfiguration configuration)
@@ -251,6 +252,7 @@ namespace Foreshow.Helper.FET.Helpers
                 throw new ArgumentNullException("configuration");
             }
             _configuration = configuration;
+            //AutoMapperConfiguration.Configuration();
         }
 
         public virtual LogFileConfiguration Configuration

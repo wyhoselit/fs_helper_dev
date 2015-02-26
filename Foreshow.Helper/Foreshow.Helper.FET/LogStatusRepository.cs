@@ -171,6 +171,7 @@ namespace Foreshow.Helper.FET
         {
             //Not First Time. Already call updatelog
             if (_logStatusNodes.Any()) return _logStatusNodes;
+            return null;
             
 
         }

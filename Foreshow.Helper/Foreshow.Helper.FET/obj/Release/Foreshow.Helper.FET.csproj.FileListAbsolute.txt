@@ -68,3 +68,5 @@ F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Packages\FSL
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\obj\Release\Foreshow.Helper.FET.csprojResolveAssemblyReference.cache
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\obj\Release\Foreshow.Helper.FET.dll
 F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\obj\Release\Foreshow.Helper.FET.pdb
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Packages\FSLibs\AutoMapper.dll
+F:\Projects\Foreshow.Helper.DEV\Foreshow.Helper\Foreshow.Helper.FET\Packages\FSLibs\AutoMapper.xml

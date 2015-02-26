@@ -83,6 +83,8 @@
     <Compile Include="Helpers\LogStatus\LogStatusExtensions.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusHistoryEngine.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusRawAsyncEngine.cs" />
+    <Compile Include="Helpers\RawAsyncEngine.cs" />
+    <Compile Include="Helpers\RawEngineExtension.cs" />
     <Compile Include="Helpers\Traffic\TrafficCacheEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficDBEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficEngine.cs" />
@@ -97,15 +99,19 @@
     <Compile Include="Model\LogFileIndex.cs" />
     <Compile Include="Model\LogFormatType.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusEngine.cs" />
+    <Compile Include="Model\LogHistory.cs" />
     <Compile Include="Model\LogStatus\LogStatusFilter.cs" />
     <Compile Include="Model\LogStatus\LogStatusHistory.cs" />
     <Compile Include="Model\LogStatus\LogStatusNode.cs" />
     <Compile Include="Model\LogStatus\LogStatusNodes.cs" />
     <Compile Include="Model\LogStatus\LogStatusRawFormat.cs" />
+    <Compile Include="Model\LogStatus\LogStatusRawAutoMapProfile.cs" />
     <Compile Include="Model\LogStatus\View\LogStatusNodes.cs" />
     <Compile Include="Model\LogStatus\View\LogStatusView.cs" />
     <Compile Include="Model\Analysis.cs" />
+    <Compile Include="Model\AutoMapperConfiguration.cs" />
     <Compile Include="Model\Traffic\SummaryAnalysis.cs" />
+    <Compile Include="Model\Traffic\TrafficRawAutoMapProfile.cs" />
     <Compile Include="Model\Traffic\TrafficNodeInfo.cs" />
     <Compile Include="Model\Traffic\TrafficFilter.cs" />
     <Compile Include="Model\Traffic\View\TrafficGroupIDListView.cs" />
@@ -119,6 +125,9 @@
     <Compile Include="TrafficRepository.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Reference Include="AutoMapper">
+      <HintPath>..\packages\AutoMapper.4.0.0-ci1032\lib\net40\AutoMapper.dll</HintPath>
+    </Reference>
     <Reference Include="CsvHelper, Version=2.0.0.0, Culture=neutral, PublicKeyToken=8c4959082be5c823, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\CsvHelper.2.11.0\lib\net40-client\CsvHelper.dll</HintPath>

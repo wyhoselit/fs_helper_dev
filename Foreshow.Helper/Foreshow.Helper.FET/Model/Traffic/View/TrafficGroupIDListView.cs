@@ -9,6 +9,8 @@ namespace Foreshow.Helper.FET.Model
 {
     public class TrafficGroupIdListView
     {
+        //http://www.codearsenal.net/2012/12/csharp-object-to-object-mapping-automapper.html#.VO6PUVS3uko
+
         public string GroupId { get; set; }
 
         public int Count { get; set; }

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Foreshow.Helper.FET.Helpers;
+using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 
 namespace Foreshow.Helper.FET.Model
@@ -19,6 +20,14 @@ namespace Foreshow.Helper.FET.Model
                         Count,
                         timeRange
                     );
+            }
+        }
+
+        public virtual DateRange DateRange
+        {
+            get
+            {
+                return new DateRange(this.Min(s => s.Time), this.Max(s => s.Time));
             }
         }
 
