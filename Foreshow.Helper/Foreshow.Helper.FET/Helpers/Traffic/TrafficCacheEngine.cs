@@ -11,7 +11,13 @@ namespace Foreshow.Helper.FET.Helpers
     public static class TrafficCacheEngine
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficCacheEngine));
-        
+
+        public static TrafficNodes GetLastTrafficNodes(this TrafficEngine engine)
+        {
+            //var rawEngine = new Ra
+            return null;
+        }
+
         public static OperationStatus SaveCacheHistoryFile(this TrafficEngine engine, TrafficNodes trafficNotes)
         {
             TrafficNodeHistory trafficNotesHistory = trafficNotes.ToTrafficNodeHistory();

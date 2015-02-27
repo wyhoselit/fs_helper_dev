@@ -1,0 +1,106 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using CsvHelper;
+using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.Model;
+using Itenso.TimePeriod;
+using log4net;
+
+namespace Foreshow.Helper.FET.Helpers
+{
+    public static class RawEngineExtension
+    {
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
+
+        
+        public static LogHistory ToLogHistory(this Object obj)
+        {
+            var logHistory = new LogHistory
+            {
+                Data = obj,
+                RetrievalDateTime = DateTime.Now,
+            };
+            Logger.Debug("ToLogHistory: Type{0}".FormatString(
+                obj.GetType().Name
+                ));
+            switch (obj.GetType().Name)
+            {
+                case "TrafficNodes":
+                    var trafficNodes = (TrafficNodes) obj;
+                    logHistory.TimeRange = trafficNodes.DateRange;
+                    logHistory.RetrievalDateTime = trafficNodes.Last().RetrievalDateTime;
+                    break;
+                case "LogStatusNodes":
+                    var logStatusNodes = (LogStatusNodes) obj;
+                    logHistory.TimeRange = logStatusNodes.DateRange;
+                    
+                    break;
+
+            }
+
+            return logHistory;
+        }
+
+        public static IEnumerable<T> ParseCsvRawData<T>(this RawAsyncEngine engine, string fileName)
+        {
+            Stopwatch thisStopWatch = Stopwatch.StartNew();
+            Logger.Debug("ParseCsvRawData: {0}".FormatString(fileName));
+
+            var logRawDataList = new List<T>();
+
+            if (!File.Exists(fileName))
+            {
+                Logger.Warn("ParseCsvRawData(Type<{0}>): Raw Log File: {1} not Exists. "
+                        .FormatString(
+                        typeof (T).Name,
+                        fileName));
+                return logRawDataList;
+            }
+            try
+            {
+                using (FileStream stream = File.OpenRead(fileName))
+                using (var reader = new CsvReader(new StreamReader(stream)))
+                {
+                    reader.Configuration.IgnoreReadingExceptions = true;
+                    reader.Configuration.SkipEmptyRecords = false;
+                    switch (typeof (T).Name)
+                    {
+                        case "TrafficLogRawFormat":
+                            reader.Configuration.RegisterClassMap<TrafficRawDataMap>();
+                            break;
+                        case "TrafficNode":
+                            reader.Configuration.RegisterClassMap<TrafficNodeDataMap>();
+                            break;
+                        case "LogStatusRawFormat":
+                            reader.Configuration.RegisterClassMap<LogStatusRawDataMap>();
+                            break;
+                        case "LogStatusNode":
+                            reader.Configuration.RegisterClassMap<LogStatusDataMap>();
+                            break;
+                        default:
+                            throw new ArgumentOutOfRangeException();
+                    }
+
+                    IEnumerable<T> records = reader.GetRecords<T>();
+                    logRawDataList.AddRange(records);
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ParseCsvRawData: Exception in Read {0} file.".FormatString(
+                    fileName
+                    ), exp);
+            }
+            thisStopWatch.Stop();
+            Logger.Debug("ParseCsvRawData: {0} files have {1} rows. Span: {2}".FormatString(fileName,
+                logRawDataList.Count
+                , thisStopWatch.Elapsed.ToFriendlyDisplay()
+                )
+                );
+            return logRawDataList;
+        }
+    }
+}

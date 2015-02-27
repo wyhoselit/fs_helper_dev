@@ -14,6 +14,10 @@ namespace Foreshow.Helper.FET.Helpers
 
         public TrafficNodes GetTrafficNodes()
         {
+            var rawEngine = new RawAsyncEngine(_configuration);
+            var logLastHistory = rawEngine.GetNodes<TrafficNodes>();
+            return logLastHistory.Data as TrafficNodes;
+
             Logger.Debug("GetTrafficNodes: trafficNodes From Cache.");
             TrafficNodes trafficNodes = GetLastHistoryData();
             if (!trafficNodes.Any())

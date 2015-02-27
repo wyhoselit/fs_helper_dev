@@ -1,14 +1,12 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 using Foreshow.Helper.Model;
-using Itenso.TimePeriod;
 
 namespace Foreshow.Helper.FET.Model
 {
     [Serializable]
     public class LogStatusNode
     {
-
         [Key]
         public String Id { get; set; }
 
@@ -34,9 +32,9 @@ namespace Foreshow.Helper.FET.Model
                 return dateRange;
             }
         }
+
         public string Description2 { get; set; }
 
         public string Status { get; set; }
-
     }
 }

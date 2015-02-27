@@ -1,0 +1,309 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using System.Threading.Tasks;
+using AutoMapper;
+using CsvHelper;
+using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Windows;
+using log4net;
+
+namespace Foreshow.Helper.FET.Helpers
+{
+    public class RawAsyncEngine
+    {
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(RawAsyncEngine));
+        private readonly LogFileConfiguration _configuration;
+        #region InitialRawAsyncEngine
+
+        public RawAsyncEngine()
+            : this(new LogFileConfiguration
+            {
+                LogFolder = "Traffic",
+                LogFormatType = LogFormatType.Traffic
+            })
+        {
+            AutoMapperConfiguration.Configuration();
+        }
+
+        public RawAsyncEngine(LogFileConfiguration configuration)
+        {
+            if (configuration.IsNull())
+            {
+                Logger.Error("configuration is null?");
+                throw new ArgumentNullException("configuration");
+            }
+            _configuration = configuration;
+            AutoMapperConfiguration.Configuration();
+        }
+
+        public virtual LogFileConfiguration Configuration
+        {
+            get { return _configuration; }
+        }
+
+        #endregion RawAsyncEngine
+
+        public LogHistory GetNodes<T>()
+        {
+            Logger.Debug("GetNodes: GetNodes From Cache.");
+            var nodesData = GetLastHistoryData<T>();
+            if (nodesData.IsNull() )
+            {
+                Logger.Debug("GetNodes: Nodes From Raw.");
+                nodesData = GetRawData<T>();
+
+            }
+            return nodesData;
+        }
+
+        private LogHistory GetRawData<T>()
+        {
+//            UpdateAllRawHistory<T>();
+            var tasks = new List<Task<LogHistory>>
+            {
+                UpdateAllRawHistory<T>()
+            };
+            return tasks.First().Result;
+        }
+
+        private LogHistory GetLastHistoryData<T>()  //class can return null
+        {
+            //http://stackoverflow.com/questions/302096/how-can-i-return-null-from-a-generic-method-in-c
+            var logHistory = GetLastHistory(_configuration.CacheFolder);
+            if (logHistory.IsNotNull())
+            {
+                return logHistory;
+            }
+            logHistory = GetLastHistory(_configuration.HistoryFolder);
+            if (logHistory.IsNotNull())
+            {
+                Logger.Warn("GetLastHistoryData: May be Read Cache Data Problem, save last history ");
+                SaveCacheFile(logHistory.Data, _configuration.CacheFolder);
+                return  logHistory;
+            }
+            var message = "GetLastHistoryData: No Traffic History Data in Folder:\n [{0}].\n Please check Log Folder: [{0}]."
+                    .FormatString(
+                        _configuration.HistoryFolder,
+                        _configuration.LogFolderInformation()
+                    );
+            Logger.Error(message);
+            return null;
+        }
+
+        private LogHistory GetLastHistory(string fileFolder)
+        {
+            IFileHelper fileHelper = new FileHelper();
+            try
+            {
+                IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(fileFolder, ".bin").ToList();
+                if (!historyFiles.Any())
+                {
+                    Logger.Info("GetLastHistoryData: No Cache File in {0}.".FormatString(
+                        fileFolder
+                        ));
+                    return null;
+                }
+                Logger.Debug("GetLastHistoryData: There are {0} cache Files in {1}".FormatString(
+                    historyFiles.Count(),
+                    fileFolder
+                    ));
+                var lastHistory = historyFiles
+                    .OrderByDescending(o => o.CreationTime)
+                    .Select(s => s.FullName);
+
+                foreach (var nodeHistroy in lastHistory
+                    .Select(GetLogHistory)
+                    .Where(nodeHistroy => nodeHistroy.Data.IsNotNull()))
+                {
+                    return nodeHistroy;
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetLastHistoryData: getLastHistoryData Error", exp);
+                
+            }
+            return null;
+        }
+
+        public LogHistory GetLogHistory(string fileName)
+        {
+            var logHistory = new LogHistory();
+            if (!File.Exists(fileName)) return logHistory;
+            try
+            {
+                logHistory = fileName.ReadBinaryFile<LogHistory>();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetLogHistory: {0} Error.".FormatString(fileName), exp);
+            }
+            return logHistory;
+
+        }
+
+        public async Task<LogHistory> UpdateAllRawHistory<T>()
+        {
+            List<LogFileIndex> indexList = _configuration.GetIndexFileToUpdate();
+            if (!indexList.Any()) return new LogHistory();
+            Logger.Info("UpdateAllRawHistory: There are #{0} in {1}".FormatString(
+                indexList.Count,
+                _configuration.LogFolder
+                ));
+            var tasksNodes = indexList
+                            .Select(s => s.CurrentFileName)
+                            .Select(ParseLogSaveHistory<T>)
+                            .ToList();
+
+            Logger.Debug("UpdateAllRawHistory: Waiting for task complete.");
+            //Wait all task done.
+            await Task.WhenAll(tasksNodes);
+            List<LogHistory> logHistoryList = tasksNodes.Select(task => task.Result).ToList();
+            if (!logHistoryList.Any()) return new LogHistory();
+            var logHistory = new LogHistory();
+
+            switch (typeof(T).Name)
+            {
+                case "TrafficNode":
+                case "TrafficNodes":
+                    var trafficNodes = new List<TrafficNode>();
+                    foreach (var thislogHistory in logHistoryList)
+                    {
+                       var nodes = (TrafficNodes) thislogHistory.Data;
+                       trafficNodes.AddRange(nodes); 
+                    }
+                    logHistory = trafficNodes.ToGroupByNodeId().ToLogHistory();
+                    break;
+                case "LogStatusNode":
+                case "LogStatusNodes":
+                    var logStatusNodes = new List<LogStatusNode>();
+                    foreach (var history in logHistoryList)
+                    {
+                        var nodes = (LogStatusNodes) history.Data;
+                        logStatusNodes.AddRange(nodes);
+                    }
+                    logHistory = logStatusNodes.ToLogStatusNodes().ToLogHistory();
+                    break;
+            }
+
+            return logHistory;
+
+
+        }
+
+        
+        public async Task<IEnumerable<T>> ParseRawLogDataAsync<T>(string fileName)
+        {
+            Logger.Debug("ParseRawLogDataAsync : Type {0} File:{1}".FormatString(
+                typeof(T).Name,
+                fileName
+                ));
+            //http://stackoverflow.com/questions/557340/how-to-get-the-type-of-t-from-a-generic-listt
+            return await Task.Run(() => this.ParseCsvRawData<T>(fileName));
+        }
+
+        public async Task<LogHistory> ParseLogSaveHistory<T>(string logFile)
+        {
+            
+            var currentFile = _configuration.LogFileProcess(logFile, LogProcessState.Lock);
+
+
+            switch (typeof(T).Name)
+            {
+                case "TrafficNode":
+                case "TrafficNodes":
+                    var trafficNodes = await ParseRawLogDataAsync<TrafficNode>(currentFile);
+                    var rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
+
+                    rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
+                    SaveCacheProcess(rawTrafficNodes, currentFile);
+                    return rawTrafficNodes.ToLogHistory();
+
+                    break;
+                case "LogStatusNode":
+                case "LogStatusNodes":
+                    var logStatusNode = await ParseRawLogDataAsync<LogStatusNode>(currentFile);
+                    var logStatusNodes = logStatusNode.ToList().ToLogStatusNodes();
+
+                    SaveCacheProcess(logStatusNodes, currentFile);
+                    return logStatusNodes.ToLogHistory();
+                    break;
+                default:
+
+                    var parseNodes = await ParseRawLogDataAsync<T>(currentFile);
+                    var rawNodes = parseNodes.ToList();
+                    SaveCacheProcess(rawNodes, currentFile);
+                    return rawNodes.ToLogHistory();
+
+            }
+
+            
+        }
+
+        private void SaveCacheProcess(Object obj, string currentFile)
+        {
+
+            currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Success);
+
+            var saveCacheState = SaveCacheFile(obj, _configuration.CacheFolder);
+            if (saveCacheState.Status)
+            {
+                currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Cached);
+                _configuration.CleanCache();
+            }
+
+            var saveHistoryState = SaveCacheFile(obj, _configuration.HistoryFolder);
+            if (saveHistoryState.Status)
+            {
+                currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Saved);
+                _configuration.CleanHistory();
+            }
+            else
+            {
+                Logger.Warn("File {0} Cannot save to History.".FormatString(
+                    currentFile
+                    ));
+                currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Add);
+            }
+        }
+
+        public OperationStatus SaveCacheFile(Object data, string saveFolder)
+        {
+            var opStatus = new OperationStatus { Status = true };
+            IFileHelper fileHelper = new FileHelper();
+            var historyData = data.ToLogHistory();
+            var fileName = Path.Combine(saveFolder, historyData.FileName);
+
+            try
+            {
+                if (File.Exists(fileName))
+                {
+                    Logger.Debug("SaveCacheFile: {0} cache files already exist and delete it.".FormatString(
+                        fileName));
+                    fileHelper.DeleteFile(fileName, 3);
+                }
+
+                historyData.WriteBinaryFile(fileName);
+
+                Logger.Debug("SaveCacheFile: {0} Cache Saved.".FormatString(
+                    fileName
+                    ));
+
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveCacheFile: Save Cache file error {0} Error.".FormatString(fileName), exp);
+                return OperationStatus.CreateFromException("Save Cache file error {0} Error.".FormatString(fileName),
+                        exp);
+            }
+            return opStatus;
+        }
+
+    }
+}
