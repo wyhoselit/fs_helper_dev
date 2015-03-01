@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.FET.Model
@@ -12,10 +8,6 @@ namespace Foreshow.Helper.FET.Model
     {
         private DateTime _retrievalDateTime = DateTime.Now;
 
-        public LogHistory()
-        {
-            
-        }
         public DateTime RetrievalDateTime
         {
             get { return _retrievalDateTime; }
@@ -23,6 +15,7 @@ namespace Foreshow.Helper.FET.Model
         }
 
         public DateRange TimeRange { get; set; }
+
 
         public Object Data { get; set; }
 
@@ -33,16 +26,15 @@ namespace Foreshow.Helper.FET.Model
                 try
                 {
                     return "LogHistory-{0}-{1}.bin".FormatString(
-                    TimeRange.Start.Value.ToString("yyyyMMddHHmm"),
-                    TimeRange.End.Value.ToString("yyyyMMddHHmm")
-                    );
+                        TimeRange.Start.Value.ToString("yyyyMMddHHmm"),
+                        TimeRange.End.Value.ToString("yyyyMMddHHmm")
+                        );
                 }
                 catch (Exception)
                 {
                     return "LogHistory-{0}.bin".FormatString(
                         Guid.NewGuid());
                 }
-
             }
         }
 
@@ -62,6 +54,5 @@ namespace Foreshow.Helper.FET.Model
         {
             return Information;
         }
-
     }
 }

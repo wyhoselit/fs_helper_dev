@@ -30,16 +30,15 @@ namespace Foreshow.Helper.FET.Model
                 try
                 {
                     return "TrafficNode-{0}-{1}.bin".FormatString(
-                    TrafficTimeRange.Start.Value.ToString("yyyyMMddHHmm"),
-                    TrafficTimeRange.End.Value.ToString("yyyyMMddHHmm")
-                    );
+                        TrafficTimeRange.Start.Value.ToString("yyyyMMddHHmm"),
+                        TrafficTimeRange.End.Value.ToString("yyyyMMddHHmm")
+                        );
                 }
                 catch (Exception)
                 {
                     return "TrafficNode-{0}.bin".FormatString(
                         Guid.NewGuid());
                 }
-                
             }
         }
 

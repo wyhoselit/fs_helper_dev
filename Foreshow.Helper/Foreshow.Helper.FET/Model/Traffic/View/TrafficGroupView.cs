@@ -10,7 +10,7 @@ namespace Foreshow.Helper.FET.Model
         public string Group { get; set; }
 
         public string GroupId { get; set; }
-        
+
         public DateTime Time { get; set; }
         public double InterfaceInboundPPS { get; set; }
 

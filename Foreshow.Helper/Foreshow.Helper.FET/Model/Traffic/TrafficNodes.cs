@@ -25,10 +25,7 @@ namespace Foreshow.Helper.FET.Model
 
         public virtual DateRange DateRange
         {
-            get
-            {
-                return new DateRange(this.Min(s => s.Time), this.Max(s => s.Time));
-            }
+            get { return new DateRange(this.Min(s => s.Time), this.Max(s => s.Time)); }
         }
 
         public SummaryAnalysis SummaryAnalysis

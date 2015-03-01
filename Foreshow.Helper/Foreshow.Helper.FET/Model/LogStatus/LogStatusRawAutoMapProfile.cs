@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using AutoMapper;
 
 namespace Foreshow.Helper.FET.Model
@@ -19,10 +15,10 @@ namespace Foreshow.Helper.FET.Model
                 .ForMember(dest => dest.StartTime,
                     m => m.MapFrom(v => v.StartTime.Convert<DateTime>()))
                 .ForMember(dest => dest.EndTime,
-                m => m.MapFrom(v => 
-                        (!v.EndTime.IsEmpty())? 
-                            v.EndTime.Convert<DateTime>()
-                            : (DateTime?) null ))
+                    m => m.MapFrom(v =>
+                        (!v.EndTime.IsEmpty())
+                            ? v.EndTime.Convert<DateTime>()
+                            : (DateTime?) null))
                 ;
         }
     }

@@ -1,9 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
@@ -13,7 +10,7 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public static class LogStatusCacheEngine
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(LogStatusCacheEngine));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (LogStatusCacheEngine));
 
         public static OperationStatus SaveCacheFile(this LogStatusEngine engine, LogStatusHistory nodeHistory)
         {
@@ -24,7 +21,7 @@ namespace Foreshow.Helper.FET.Helpers
 
         private static OperationStatus SaveCacheFile(LogStatusHistory nodeHistory, string fileName)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             IFileHelper fileHelper = new FileHelper();
             try
             {
@@ -58,6 +55,5 @@ namespace Foreshow.Helper.FET.Helpers
                     exp);
             }
         }
-
     }
 }

@@ -7,11 +7,11 @@ using log4net.Config;
 // associated with an assembly.
 
 [assembly: AssemblyTitle("Foreshow.Helper.FET")]
-[assembly: AssemblyDescription("for FET")]
+[assembly: AssemblyDescription("Helper for FET")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Foreshow")]
 [assembly: AssemblyProduct("Foreshow.Helper.FET.Properties")]
-[assembly: AssemblyCopyright("Copyright ©  2014")]
+[assembly: AssemblyCopyright("Copyright ©  2015")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -41,5 +41,6 @@ using log4net.Config;
 //http://www.codeproject.com/Articles/140911/log4net-Tutorial
 //http://haacked.com/archive/2006/09/27/Log4Net_Troubleshooting.aspx/
 //http://logging.apache.org/log4net/release/faq.html#internalDebug
+
 [assembly: Repository("Foreshow.Helper.FET")]
 [assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.FET.dll.config", Watch = true)]

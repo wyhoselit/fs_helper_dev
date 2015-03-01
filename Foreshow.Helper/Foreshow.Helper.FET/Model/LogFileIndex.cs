@@ -1,16 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Xml.Serialization;
-using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.Model;
 using log4net;
-using log4net.Repository.Hierarchy;
 
 namespace Foreshow.Helper.FET.Model
 {
-   
     public class LogFileIndex
     {
         public LogFileIndex()
@@ -51,8 +47,7 @@ namespace Foreshow.Helper.FET.Model
         [XmlEnum(Name = "Lock")] Lock = 20,
 
 
-        [XmlEnum(Name = "Cached")]
-        Cached = 30,
+        [XmlEnum(Name = "Cached")] Cached = 30,
 
         [XmlEnum(Name = "Error")] Error = -1,
 
@@ -63,20 +58,21 @@ namespace Foreshow.Helper.FET.Model
 
     public static class ListLogFileIndexExtension
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(LogFileIndex));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (LogFileIndex));
 
         public static string GetCurrentFilename(this List<LogFileIndex> indexList, string fileName)
         {
-            return indexList.First(c => 
-                    c.FileName.Equals(fileName) ||
-                    c.CurrentFileName.Equals(fileName)
+            return indexList.First(c =>
+                c.FileName.Equals(fileName) ||
+                c.CurrentFileName.Equals(fileName)
                 ).CurrentFileName;
         }
+
         public static LogFileIndex GetCurrentIndex(this List<LogFileIndex> indexList, string fileName)
         {
             return indexList.First(c =>
-                    c.FileName.Equals(fileName) ||
-                    c.CurrentFileName.Equals(fileName)
+                c.FileName.Equals(fileName) ||
+                c.CurrentFileName.Equals(fileName)
                 );
         }
 
@@ -102,8 +98,8 @@ namespace Foreshow.Helper.FET.Model
                 if (!currentFile.IsEmpty())
                 {
                     LogFileIndex updateIndex = indexList.First(
-                        o => o.CurrentFileName.Equals(currentFile)||
-                            o.FileName.Equals(currentFile)
+                        o => o.CurrentFileName.Equals(currentFile) ||
+                             o.FileName.Equals(currentFile)
                         );
                     if (updateIndex.IsNotNull())
                     {
@@ -111,7 +107,7 @@ namespace Foreshow.Helper.FET.Model
                         updateIndex.State = state;
                         updateIndex.HistoryList.Add(
                             DateTime.Now, state, message);
-                        indexList.InsertOrUpdate(updateIndex); 
+                        indexList.InsertOrUpdate(updateIndex);
                     }
                     else
                     {
@@ -183,13 +179,12 @@ namespace Foreshow.Helper.FET.Model
                 {
                     logIndexList.Add(logIndex);
                 }
-
             }
             catch (Exception exp)
             {
-                Logger.Error("InsertOrUpdate Error",exp);
+                Logger.Error("InsertOrUpdate Error", exp);
             }
-       
+
             return logIndexList;
         }
 

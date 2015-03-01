@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using CsvHelper;
 using Foreshow.Helper.FET.Model;
@@ -12,10 +11,10 @@ using log4net;
 
 namespace Foreshow.Helper.FET.Helpers.LogStatus
 {
-
     public class LogStatusRawAsyncEngine
     {
-
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (LogStatusRawAsyncEngine));
+        private readonly LogFileConfiguration _configuration;
 
         public async Task<LogStatusNodes> LogStatusNodesFromRawSaveHistory()
         {
@@ -24,11 +23,11 @@ namespace Foreshow.Helper.FET.Helpers.LogStatus
             List<LogFileIndex> indexList = _configuration.GetIndexFileToUpdate();
             if (!indexList.Any())
             {
-                Logger.Debug("LogStatusNodesFromRawSaveHistory: No New log File in Folder [{0}] to update.".FormatString(
-                    _configuration.LogFolder
+                Logger.Debug("LogStatusNodesFromRawSaveHistory: No New log File in Folder [{0}] to update.".FormatString
+                    (
+                        _configuration.LogFolder
                     ));
                 //return current cache.
-
             }
 
             thisTimer.Stop();
@@ -41,7 +40,7 @@ namespace Foreshow.Helper.FET.Helpers.LogStatus
             //TODO: Not True Async???
             return await Task.Run(() =>
             {
-                var opStatus = new OperationStatus { Status = true };
+                var opStatus = new OperationStatus {Status = true};
                 opStatus.Stopwatch.Start();
                 Logger.Debug("ParseLogRawDataAsync: {0}".FormatString(fileName));
 
@@ -74,8 +73,6 @@ namespace Foreshow.Helper.FET.Helpers.LogStatus
                 );
         }
 
-
-
         #region InitialLogStatusRawAsyncEngine
 
         public LogStatusRawAsyncEngine()
@@ -85,7 +82,6 @@ namespace Foreshow.Helper.FET.Helpers.LogStatus
                 LogFormatType = LogFormatType.LogStatus
             })
         {
-            
         }
 
         public LogStatusRawAsyncEngine(LogFileConfiguration configuration)
@@ -104,10 +100,5 @@ namespace Foreshow.Helper.FET.Helpers.LogStatus
         }
 
         #endregion TrafficLogStatusRawAsyncEngine
-
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(LogStatusRawAsyncEngine));
-        private readonly LogFileConfiguration _configuration;
-
-
     }
 }

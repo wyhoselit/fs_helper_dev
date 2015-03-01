@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Xml;
 using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.FET.Model
@@ -45,7 +44,7 @@ namespace Foreshow.Helper.FET.Model
             get
             {
                 string cacheFolder = _cacheFolder;
-                if(!cacheFolder.IsPathRooted())
+                if (!cacheFolder.IsPathRooted())
                     cacheFolder = Path.Combine(_logFolder, _cacheFolder);
                 if (!Directory.Exists(cacheFolder))
                 {
@@ -67,7 +66,7 @@ namespace Foreshow.Helper.FET.Model
                 string historyFolder = _historyFolder;
                 if (!historyFolder.IsPathRooted())
                     historyFolder = Path.Combine(_logFolder, _historyFolder);
-                
+
                 if (!Directory.Exists(historyFolder))
                 {
                     Directory.CreateDirectory(historyFolder);
@@ -96,7 +95,7 @@ namespace Foreshow.Helper.FET.Model
             get
             {
                 string bkFolder = _backupFolder;
-                if(!bkFolder.IsPathRooted()) bkFolder = Path.Combine(_logFolder, _backupFolder);
+                if (!bkFolder.IsPathRooted()) bkFolder = Path.Combine(_logFolder, _backupFolder);
                 if (!Directory.Exists(bkFolder))
                 {
                     Directory.CreateDirectory(bkFolder);
@@ -153,7 +152,7 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                var indexFolder = Path.Combine(LogFolder, ".index");
+                string indexFolder = Path.Combine(LogFolder, ".index");
                 if (!Directory.Exists(indexFolder))
                 {
                     Directory.CreateDirectory(indexFolder);
@@ -182,7 +181,7 @@ namespace Foreshow.Helper.FET.Model
             //        BackupSavePeriod.GetReadableTimespan() ),
             //    "Log Extension Filter: {0}"
             //            .FormatString(LogFileFilter),
-                
+
             //            "Update Raw Log on call: {0}":
             //    );
             return this.ToJson(JsonFormatting.Indented);

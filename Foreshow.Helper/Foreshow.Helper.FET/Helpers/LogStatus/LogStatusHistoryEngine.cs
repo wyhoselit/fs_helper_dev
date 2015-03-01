@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Windows;
 using log4net;
@@ -12,6 +10,8 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public class LogStatusHistoryEngine
     {
+        private readonly ILog Logger = LogManager.GetLogger(typeof (LogStatusHistoryEngine));
+        private readonly LogFileConfiguration _configuration;
 
         public LogStatusHistory GetLastHistoryData(string fileFolder)
         {
@@ -36,7 +36,7 @@ namespace Foreshow.Helper.FET.Helpers
                 IEnumerable<string> lastHistory = historyFiles
                     .OrderByDescending(o => o.CreationTime)
                     .Select(s => s.FullName);
-                
+
                 foreach (string lastFile in lastHistory)
                 {
                     logStatusHistory = GetCacheFile(lastFile);
@@ -80,7 +80,6 @@ namespace Foreshow.Helper.FET.Helpers
             return logStatusHistory;
         }
 
-
         #region InitialLogStatusHistoryEngine
 
         public LogStatusHistoryEngine()
@@ -108,9 +107,5 @@ namespace Foreshow.Helper.FET.Helpers
         }
 
         #endregion InitialTrafficHistoryEngine
-
-        private readonly ILog Logger = LogManager.GetLogger(typeof(LogStatusHistoryEngine));
-        private readonly LogFileConfiguration _configuration;
-
     }
 }

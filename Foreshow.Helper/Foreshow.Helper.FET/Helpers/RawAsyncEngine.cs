@@ -167,7 +167,9 @@ namespace Foreshow.Helper.FET.Helpers
                     var trafficNodes = new List<TrafficNode>();
                     foreach (LogHistory thislogHistory in logHistoryList)
                     {
-                        var nodes = (TrafficNodes) thislogHistory.Data;
+                        Type type = thislogHistory.Data.GetType();
+                        var nodes = (TrafficNodes) thislogHistory.Data; // as TrafficNodes;
+
                         trafficNodes.AddRange(nodes);
                     }
                     logHistory = trafficNodes.ToGroupByNodeId().ToLogHistory();

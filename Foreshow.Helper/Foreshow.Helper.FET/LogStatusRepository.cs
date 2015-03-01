@@ -6,16 +6,12 @@ using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
-using Foreshow.Helper.Windows;
 using log4net;
-using log4net.Repository.Hierarchy;
 
 namespace Foreshow.Helper.FET
 {
     public class LogStatusRepository
     {
-        
-
         public LogStatusNodes GetAllList()
         {
             return GetAllList(new LogStatusFilter());
@@ -75,22 +71,14 @@ namespace Foreshow.Helper.FET
             return typeStatusViews;
         }
 
-        
         #region Initailize
 
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (LogStatusRepository));
         private readonly LogFileConfiguration _configuration;
-        private LogStatusNodes _logStatusNodes = new LogStatusNodes();
-        private string _logStatusLogFile = "LogStatusLogConfig.conf";
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(LogStatusRepository));
-        List<Task<LogStatusNodes>> _runUpdateTasks = new List<Task<LogStatusNodes>>();
         private readonly LogStatusEngine _logStatusEngine;
-
-        private void SetLogStatusLogFile()
-        {
-            Logger.Debug("SetLogStatusLogFile: Set Log Config Location.");
-            var appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
-            _logStatusLogFile = Path.Combine(appBaseDir, _logStatusLogFile);
-        }
+        private string _logStatusLogFile = "LogStatusLogConfig.conf";
+        private LogStatusNodes _logStatusNodes = new LogStatusNodes();
+        private List<Task<LogStatusNodes>> _runUpdateTasks = new List<Task<LogStatusNodes>>();
 
         public LogStatusRepository()
             : this(new LogFileConfiguration
@@ -107,7 +95,6 @@ namespace Foreshow.Helper.FET
                 var savedConfig = _logStatusLogFile.ReadJsonFile<LogFileConfiguration>();
                 if (savedConfig.IsNotNull()) _configuration = savedConfig;
             }
-
         }
 
         public LogStatusRepository(LogFileConfiguration configuration)
@@ -123,7 +110,6 @@ namespace Foreshow.Helper.FET
             _configuration.WriteJsonFile(_logStatusLogFile, jsonFormat: JsonFormatting.Indented);
 
             _logStatusEngine = new LogStatusEngine(_configuration);
-
         }
 
         public virtual LogFileConfiguration Configuration
@@ -131,10 +117,19 @@ namespace Foreshow.Helper.FET
             get { return _configuration; }
         }
 
+        private void SetLogStatusLogFile()
+        {
+            Logger.Debug("SetLogStatusLogFile: Set Log Config Location.");
+            string appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
+            _logStatusLogFile = Path.Combine(appBaseDir, _logStatusLogFile);
+        }
+
         #endregion
 
         #region GetNodes
+
         #region DataUpdate
+
         private LogStatusNodes GetCacheNodes()
         {
             if (_logStatusNodes.Any())

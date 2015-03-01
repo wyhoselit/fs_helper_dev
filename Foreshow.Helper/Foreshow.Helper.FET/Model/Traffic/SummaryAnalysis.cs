@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace Foreshow.Helper.FET.Model
+﻿namespace Foreshow.Helper.FET.Model
 {
     public class SummaryAnalysis
     {
@@ -14,6 +9,5 @@ namespace Foreshow.Helper.FET.Model
         public Analysis UniversalOutboundErrorPDUAnalysis { get; set; }
         public Analysis UniversalThroughputInboundBPSAnalysis { get; set; }
         public Analysis UniversalThroughputOutboundBPSAnalysis { get; set; }
-
     }
 }

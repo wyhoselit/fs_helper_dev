@@ -1,12 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Threading.Tasks;
-using CsvHelper;
-using Foreshow.Helper.FET.Helpers.LogStatus;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Model;
 using log4net;
 
 namespace Foreshow.Helper.FET.Helpers
@@ -16,9 +9,8 @@ namespace Foreshow.Helper.FET.Helpers
         public LogStatusNodes GetLogStatusNodes()
         {
             var rawEngine = new RawAsyncEngine(_configuration);
-            var logLastHistory = rawEngine.GetNodes<LogStatusNodes>();
+            LogHistory logLastHistory = rawEngine.GetNodes<LogStatusNodes>();
             return logLastHistory.Data as LogStatusNodes;
-
         }
 
         #region InitialLogStatusEngine

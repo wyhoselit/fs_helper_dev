@@ -7,8 +7,8 @@ namespace Foreshow.Helper.FET.Model
     public class TrafficFilter
     {
         private string _groupId = String.Empty;
+        private List<string> _groupIds = new List<string>();
         private string _networkNodeId = String.Empty;
-        private List<string> _groupIds = new List<string>(); 
         private List<string> _networkNodeIds = new List<string>();
         private string _splitBy = " ";
 
@@ -16,12 +16,9 @@ namespace Foreshow.Helper.FET.Model
 
         public List<string> NetworkNodeIds
         {
-            get
-            {
-                return _networkNodeIds;
-            }
+            get { return _networkNodeIds; }
             set { _networkNodeIds = value; }
-        }  
+        }
 
 
         public string Group { get; set; }
@@ -30,10 +27,7 @@ namespace Foreshow.Helper.FET.Model
 
         public List<string> GroupIds
         {
-            get
-            {    
-                return _groupIds;
-            }
+            get { return _groupIds; }
             set { _groupIds = value; }
         }
 
@@ -67,7 +61,8 @@ namespace Foreshow.Helper.FET.Model
 
         public DateRange RetrievalDateTime { get; set; }
 
-        public string SplitBy {
+        public string SplitBy
+        {
             get { return _splitBy; }
             set { _splitBy = value; }
         }
