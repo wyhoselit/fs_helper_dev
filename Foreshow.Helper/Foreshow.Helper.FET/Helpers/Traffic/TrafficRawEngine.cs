@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Threading.Tasks;
 using CsvHelper;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
@@ -15,7 +14,6 @@ namespace Foreshow.Helper.FET.Helpers
     //http://www.codeproject.com/Articles/24948/Three-Ways-To-Extend-A-Class
     public static class TrafficRawEngine
     {
-        
         #region Update Log Files
 
         public static List<TrafficNodes> UpdateTrafficFromRaw(this TrafficEngine engine)
@@ -75,7 +73,6 @@ namespace Foreshow.Helper.FET.Helpers
         }
 
 
-
         private static TrafficNodes ParseTrafficLog(string logFile)
         {
             var trafficNode = new TrafficNodes();
@@ -90,50 +87,47 @@ namespace Foreshow.Helper.FET.Helpers
                     thisTimer.Stop();
                     return trafficNode;
                 }
+                string lockFile = logFile.AddString(".lock");
+                //Rename lockfile
+                OperationStatus opLockStatus = fileHelper.MoveFile(logFile, lockFile, 10);
+                if (!opLockStatus.Status)
+                {
+                    Logger.Warn("ParseTrafficLog: Cannot Lock File as {0}".FormatString(
+                        lockFile
+                        ));
+                    lockFile = logFile;
+                }
+                trafficNode = GetTrafficNodesById(lockFile);
+
+                if (trafficNode.Any())
+                {
+                    Logger.Debug("ParseTrafficLog: {0} File Info \n {1}".FormatString(
+                        logFile,
+                        trafficNode.Information
+                        ));
+                    string successFileName = (opLockStatus.Status)
+                        ? logFile.GetFileName().Replace(".lock", ".success")
+                        : logFile.GetFileName().AddString(".success")
+                        ;
+
+                    string successFile = Path.Combine(_configuration.LogFolder, successFileName);
+
+                    fileHelper.MoveFile(logFile, successFile, 10);
+
+                    var historyEngine = new TrafficHistoryEngine(_configuration);
+                    //Todo 
+                    historyEngine.SaveTrafficHistory(trafficNode, successFile);
+                }
                 else
                 {
-                    var lockFile = logFile.AddString(".lock");
-                    //Rename lockfile
-                    var opLockStatus = fileHelper.MoveFile(logFile, lockFile,10);
-                    if (!opLockStatus.Status)
-                    {
-                        Logger.Warn("ParseTrafficLog: Cannot Lock File as {0}".FormatString(
-                            lockFile
-                            ));
-                        lockFile = logFile;
-                    }
-                    trafficNode = GetTrafficNodesById(lockFile);
+                    Logger.Warn("ParseTrafficLog: {0} File is Empty Row?".FormatString(
+                        logFile
+                        ));
+                    string errFileName = logFile.GetFileName().Replace(".lock", ".err");
 
-                    if (trafficNode.Any())
-                    {
-                        Logger.Debug("ParseTrafficLog: {0} File Info \n {1}".FormatString(
-                            logFile,
-                            trafficNode.Information
-                            ));
-                        string successFileName = (opLockStatus.Status) ?
-                            logFile.GetFileName().Replace(".lock", ".success"):
-                            logFile.GetFileName().AddString(".success")
-                            ;
-                       
-                        string successFile = Path.Combine(_configuration.LogFolder, successFileName);
+                    string errFile = Path.Combine(_configuration.LogFolder, errFileName);
 
-                        fileHelper.MoveFile(logFile, successFile, 10);
-
-                        var historyEngine = new TrafficHistoryEngine(_configuration);
-                        //Todo 
-                        historyEngine.SaveTrafficHistory(trafficNode, successFile);
-                    }
-                    else
-                    {
-                        Logger.Warn("ParseTrafficLog: {0} File is Empty Row?".FormatString(
-                            logFile
-                            ));
-                        string errFileName = logFile.GetFileName().Replace(".lock", ".err");
-
-                        string errFile = Path.Combine(_configuration.LogFolder, errFileName);
-
-                        fileHelper.MoveFile(logFile, errFile, 10);
-                    }
+                    fileHelper.MoveFile(logFile, errFile, 10);
                 }
             }
             catch (Exception exp)
@@ -184,7 +178,6 @@ namespace Foreshow.Helper.FET.Helpers
             return GetTrafficRawNodes(file);
         }
 
-       
 
         private static List<TrafficLogRawFormat> GetLogRawData(string fileName)
         {
@@ -196,7 +189,6 @@ namespace Foreshow.Helper.FET.Helpers
 
             try
             {
-                
                 using (FileStream stream = File.OpenRead(fileName))
                 using (var reader = new CsvReader(new StreamReader(stream)))
                 {

@@ -8,7 +8,6 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public static class LogStatusExtensions
     {
-
         public static LogStatusNodes ToLogStatusNodes(this IEnumerable<LogStatusNode> listNodes)
         {
             var logStatusNodes = new LogStatusNodes();
@@ -18,28 +17,42 @@ namespace Foreshow.Helper.FET.Helpers
                 );
             return logStatusNodes;
         }
-        public static List<LogStatusNode> Filter(this List<LogStatusNode> nodeList, LogStatusFilter filter)
+
+        public static LogStatusNodes Filter(this LogStatusNodes nodeList, LogStatusFilter filter)
         {
+            if (!filter.Id.IsEmpty())
+            {
+                filter.Ids.AddRange(
+                    filter.Id.Split(filter.SplitBy)
+                    );
+            }
+            if (!filter.HostName.IsEmpty())
+            {
+                filter.HostNames.AddRange(
+                    filter.HostName.Split(filter.SplitBy)
+                    );
+            }
             return nodeList
                 .Where(n =>
-                    (filter.ID.IsEmpty() ||
-                     (n.Id ?? string.Empty).ToLower().Contains((filter.ID ?? string.Empty).ToLower())) &&
+                    (!filter.Ids.Any() ||
+                     filter.Ids.Any(f => n.Id.Contains(f))) &&
                     (filter.LogType.IsEmpty() ||
                      (n.LogType ?? string.Empty).ToLower().Contains((filter.LogType ?? string.Empty).ToLower())) &&
                     (filter.NetworkType.IsEmpty() ||
                      (n.NetworkType ?? string.Empty).ToLower().Contains((filter.NetworkType ?? string.Empty).ToLower())) &&
-                    (filter.HostName.IsEmpty() ||
-                     (n.HostName ?? string.Empty).ToLower().Contains((filter.HostName ?? string.Empty).ToLower())) &&
+                    (!filter.HostNames.Any() ||
+                     filter.HostNames.Any(f => n.HostName.Contains(f))) &&
                     (filter.Description.IsEmpty() ||
                      (n.Description ?? string.Empty).ToLower().Contains((filter.Description ?? string.Empty).ToLower())) &&
                     (filter.Description2.IsEmpty() ||
                      (n.Description2 ?? string.Empty).ToLower()
                          .Contains((filter.Description2 ?? string.Empty).ToLower())) &&
-                    (filter.StartTime.IsNull() || (n.StartTime >= filter.StartTime)) &&
-                    (filter.EndTime.IsNull() || (n.EndTime <= filter.EndTime)) &&
+                    (!filter.StartTime.HasValue || (n.StartTime >= filter.StartTime)) &&
+                    (!filter.EndTime.HasValue || (n.EndTime <= filter.EndTime)) &&
                     (filter.Status.IsEmpty() ||
                      (n.Status ?? string.Empty).ToLower().Contains((filter.Status ?? string.Empty).ToLower()))
-                ).ToList();
+                ).ToList()
+                .ToLogStatusNodes();
         }
 
         public static LogStatusNode ToLogStatusNode(this LogStatusRawFormat rawFormat)
@@ -68,10 +81,10 @@ namespace Foreshow.Helper.FET.Helpers
         {
             return rawList.Select(raw => raw.ToLogStatusNode()).ToLogStatusNodes();
         }
+
         public static T ToLogStatusNode<T>(this IEnumerable<LogStatusRawFormat> rawFormat)
         {
             return Mapper.Map<List<LogStatusRawFormat>, T>(rawFormat.ToList());
         }
-
     }
 }

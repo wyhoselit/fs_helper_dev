@@ -5,7 +5,6 @@ using Foreshow.Helper.FET.Model;
 
 namespace Foreshow.Helper.FET.Helpers
 {
-    
     public sealed class TrafficRawDataMap : CsvClassMap<TrafficLogRawFormat>
     {
         //http://joshclose.github.io/CsvHelper/#reading-reading-records-manually
@@ -28,14 +27,15 @@ namespace Foreshow.Helper.FET.Helpers
             Map(m => m.ResourceName).Index(14);
             Map(m => m.ResourceLabel).Index(15);
         }
-        
     }
 
     public class MyDoubleConverter : DefaultTypeConverter
     {
         public override object ConvertFromString(TypeConverterOptions options, string text)
         {
-            return text.TryGetDouble();
+            double d;
+            bool success = double.TryParse(text, out d);
+            return success ? d : -1;
         }
 
         public override bool CanConvertFrom(Type type)
@@ -43,6 +43,7 @@ namespace Foreshow.Helper.FET.Helpers
             return type == typeof (string);
         }
     }
+
     public class GroupIdConverter : DefaultTypeConverter
     {
         public override object ConvertFromString(TypeConverterOptions options, string text)
@@ -57,6 +58,7 @@ namespace Foreshow.Helper.FET.Helpers
             return type == typeof (string);
         }
     }
+
     public sealed class TrafficNodeDataMap : CsvClassMap<TrafficNode>
     {
         //http://joshclose.github.io/CsvHelper/#reading-reading-records-manually
@@ -80,7 +82,6 @@ namespace Foreshow.Helper.FET.Helpers
             Map(m => m.ResourceName).Index(14);
             Map(m => m.ResourceLabel).Index(15);
         }
-
     }
 
     public sealed class LogStatusDataMap : CsvClassMap<LogStatusNode>

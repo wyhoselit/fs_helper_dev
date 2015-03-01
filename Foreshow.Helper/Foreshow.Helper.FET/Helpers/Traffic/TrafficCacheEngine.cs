@@ -49,7 +49,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             var opStatus = new OperationStatus {Status = true};
             IFileHelper fileHelper = new FileHelper();
-            
+
             try
             {
                 if (!trafficNotesHistory.TrafficNodes.Any())
@@ -83,7 +83,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
-        
+
         public static OperationStatus SaveCacheTrafficNotes(this TrafficEngine engine, TrafficNodeHistory nodeHistory)
         {
             try

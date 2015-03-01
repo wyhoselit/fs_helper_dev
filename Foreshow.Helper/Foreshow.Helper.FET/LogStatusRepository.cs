@@ -16,48 +16,16 @@ namespace Foreshow.Helper.FET
     {
         
 
-        public OperationStatus LogFileManagement()
-        {
-            var opStatus = new OperationStatus {Status = true};
-            IFileHelper fileHelper = new FileHelper();
-            List<string> currentLogs = fileHelper.GetAllFiles(_configuration.LogFolder, _configuration.LogFileFilter);
-            foreach (string currentLog in currentLogs)
-            {
-                string currentLogFile = currentLog.GetFileName();
-
-                OperationStatus parseOptStatus = ParseLogStatus(Path.Combine(_configuration.LogFolder, currentLogFile));
-            }
-            return opStatus;
-        }
-
-        private OperationStatus ParseLogStatus(string fileName)
-        {
-            var opStatus = new OperationStatus {Status = true};
-            var engine = new LogStatusEngine();
-            try
-            {
-                _logStatusNodes.AddRange(engine.GetLogStatusNode(fileName));
-            }
-            catch (Exception exp)
-            {
-                return OperationStatus.CreateFromException("Error Parsing File {0} ".FormatString(fileName), exp);
-            }
-            return opStatus;
-        }
-
-        public List<LogStatusNode> GetAllList()
+        public LogStatusNodes GetAllList()
         {
             return GetAllList(new LogStatusFilter());
         }
 
-        public List<LogStatusNode> GetAllList(LogStatusFilter filter)
+        public LogStatusNodes GetAllList(LogStatusFilter filter)
         {
-            if (_logStatusNodes.Count == 0)
-            {
-                LogFileManagement();
-            }
+            LogStatusNodes nodes = GetCacheNodes();
 
-            return _logStatusNodes.Filter(filter);
+            return nodes.Filter(filter);
         }
 
         public List<TypeView> GetTypeGroup()
@@ -67,12 +35,10 @@ namespace Foreshow.Helper.FET
 
         public List<TypeView> GetTypeGroup(LogStatusFilter filter)
         {
-            if (_logStatusNodes.Count == 0)
-            {
-                LogFileManagement();
-            }
+            LogStatusNodes nodes = GetCacheNodes();
 
-            List<TypeView> logTypeViews = _logStatusNodes.Filter(filter)
+
+            List<TypeView> logTypeViews = nodes.Filter(filter)
                 .GroupBy(g => g.LogType)
                 .Select(g => new TypeView
                 {
@@ -92,12 +58,10 @@ namespace Foreshow.Helper.FET
 
         public List<TypeStatusView> GetTypeStatusGroup(LogStatusFilter filter)
         {
-            if (_logStatusNodes.Count == 0)
-            {
-                LogFileManagement();
-            }
+            LogStatusNodes nodes = GetCacheNodes();
+
             //http://stackoverflow.com/questions/3360772/linq-contains-case-insensitive
-            List<TypeStatusView> typeStatusViews = _logStatusNodes.Filter(filter)
+            List<TypeStatusView> typeStatusViews = nodes.Filter(filter)
                 .GroupBy(g => new {g.LogType, g.Status})
                 .Select(g => new TypeStatusView
                 {
@@ -111,13 +75,15 @@ namespace Foreshow.Helper.FET
             return typeStatusViews;
         }
 
+        
         #region Initailize
 
         private readonly LogFileConfiguration _configuration;
-        private readonly LogStatusNodes _logStatusNodes = new LogStatusNodes();
+        private LogStatusNodes _logStatusNodes = new LogStatusNodes();
         private string _logStatusLogFile = "LogStatusLogConfig.conf";
         private static readonly ILog Logger = LogManager.GetLogger(typeof(LogStatusRepository));
         List<Task<LogStatusNodes>> _runUpdateTasks = new List<Task<LogStatusNodes>>();
+        private readonly LogStatusEngine _logStatusEngine;
 
         private void SetLogStatusLogFile()
         {
@@ -133,6 +99,7 @@ namespace Foreshow.Helper.FET
                 LogFormatType = LogFormatType.LogStatus
             })
         {
+            _logStatusEngine = new LogStatusEngine(_configuration);
             Logger.Debug("LogStatusRepository: Default Call.");
             SetLogStatusLogFile();
             if (File.Exists(_logStatusLogFile))
@@ -155,6 +122,7 @@ namespace Foreshow.Helper.FET
             SetLogStatusLogFile();
             _configuration.WriteJsonFile(_logStatusLogFile, jsonFormat: JsonFormatting.Indented);
 
+            _logStatusEngine = new LogStatusEngine(_configuration);
 
         }
 
@@ -166,15 +134,28 @@ namespace Foreshow.Helper.FET
         #endregion
 
         #region GetNodes
-
+        #region DataUpdate
         private LogStatusNodes GetCacheNodes()
         {
-            //Not First Time. Already call updatelog
-            if (_logStatusNodes.Any()) return _logStatusNodes;
-            return null;
-            
+            if (_logStatusNodes.Any())
+            {
+                //Not First time. Already call updateLog
+                return _logStatusNodes;
+            }
 
+            _logStatusNodes = _logStatusEngine.GetLogStatusNodes();
+
+            if (_configuration.UpdateLogOnCall)
+            {
+                // Need to Check any new Raw data.
+                //update or get new .
+                //UpdateTrafficRawLog(true);
+            }
+            if (_logStatusNodes.IsNull()) _logStatusNodes = new LogStatusNodes();
+            return _logStatusNodes;
         }
+
+        #endregion
 
         #endregion
     }

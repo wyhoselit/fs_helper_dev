@@ -6,7 +6,6 @@ namespace Foreshow.Helper
 {
     public static class StatisticsExtensions
     {
-
         //http://www.remondo.net/calculate-quartiles-interquartilerange-csharp/
         //http://www.remondo.net/calculate-mean-median-mode-averages-csharp/
         //http://www.remondo.net/calculate-the-variance-and-standard-deviation-in-csharp/
@@ -17,6 +16,7 @@ namespace Foreshow.Helper
 
             return GetQuartile(list, 0.25);
         }
+
         public static double ThirdQuartile(this IEnumerable<double> list)
         {
             if (list.Count() < 4) return default(double);
@@ -73,6 +73,7 @@ namespace Foreshow.Helper
         {
             return (b - a)*remainder;
         }
+
         public static double Mean(this IEnumerable<double> list)
         {
             return list.Average();
@@ -105,7 +106,7 @@ namespace Foreshow.Helper
             List<double> orderList = listDoubles
                 .OrderBy(n => n)
                 .ToList();
-            
+
             int listSize = orderList.Count;
             double result;
             if (listSize != 2)

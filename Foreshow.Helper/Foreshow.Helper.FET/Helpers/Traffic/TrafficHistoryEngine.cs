@@ -19,9 +19,9 @@ namespace Foreshow.Helper.FET.Helpers
         public async Task<OperationStatus> SaveTrafficHistoryTask(TrafficNodes nodeData, string file, bool async = true)
         {
             //Todo: Not True Async???
-            return await Task.Run(()=>
+            return await Task.Run(() =>
                 SaveTrafficHistory(nodeData, file)
-                ) ;
+                );
         }
 
         public OperationStatus SaveTrafficHistory(TrafficNodes nodeData, string file)
@@ -29,34 +29,33 @@ namespace Foreshow.Helper.FET.Helpers
             Logger.Debug("SaveTrafficHistory: save to File {0}".FormatString(file));
             //Func saveTraffic = () =>
             //{
-            OperationStatus opStatus = new OperationStatus{Status = true};
-                if (!nodeData.Any())
-                {
-                    Logger.Warn("SaveTrafficHistory: no Data in this nodeData.{1}{0}\n{1}".FormatString(
-                        nodeData.ToJson(),
-                        " ========== ".Repeat(3) + "\n"
-                        ));
-                    return opStatus;
-                }
-                var engine = new TrafficEngine(_configuration);
+            var opStatus = new OperationStatus {Status = true};
+            if (!nodeData.Any())
+            {
+                Logger.Warn("SaveTrafficHistory: no Data in this nodeData.{1}{0}\n{1}".FormatString(
+                    nodeData.ToJson(),
+                    " ========== ".Repeat(3) + "\n"
+                    ));
+                return opStatus;
+            }
+            var engine = new TrafficEngine(_configuration);
 
-                OperationStatus opSave = engine.SaveCacheHistoryFile(nodeData);
-                if (opSave.Status)
-                {
-                    // move to backup.
-                        var savedFile = _configuration.LogFileProcess(file, LogProcessState.Saved);
-                        //new History, Clean Older Files.
-                       _configuration.CleanHistory();
-                    
-                }
-                else
-                {
-                    var reSavedIt = _configuration.LogFileProcess(file, LogProcessState.Add);
+            OperationStatus opSave = engine.SaveCacheHistoryFile(nodeData);
+            if (opSave.Status)
+            {
+                // move to backup.
+                string savedFile = _configuration.LogFileProcess(file, LogProcessState.Saved);
+                //new History, Clean Older Files.
+                _configuration.CleanHistory();
+            }
+            else
+            {
+                string reSavedIt = _configuration.LogFileProcess(file, LogProcessState.Add);
 
-                    Logger.Error("SaveTrafficHistory: Error {0}\n {1}".FormatString(
-                        opStatus.Message
-                        ,opStatus.ExceptionMessage));
-                }
+                Logger.Error("SaveTrafficHistory: Error {0}\n {1}".FormatString(
+                    opStatus.Message
+                    , opStatus.ExceptionMessage));
+            }
             return opStatus;
 
             //};
@@ -124,7 +123,7 @@ namespace Foreshow.Helper.FET.Helpers
 
             try
             {
-                IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(fileFolder,".bin").ToList();
+                IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(fileFolder, ".bin").ToList();
                 if (!historyFiles.Any())
                 {
                     Logger.Info("GetLastHistoryData: No Cache File in {0}.".FormatString(
@@ -139,7 +138,7 @@ namespace Foreshow.Helper.FET.Helpers
                 IEnumerable<string> lastHistory = historyFiles
                     .OrderByDescending(o => o.CreationTime)
                     .Select(s => s.FullName);
-                
+
                 foreach (string lastFile in lastHistory)
                 {
                     TrafficNodeHistory nodeHistroy = GetCacheFile(lastFile);

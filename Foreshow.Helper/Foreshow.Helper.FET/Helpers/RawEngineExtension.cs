@@ -5,8 +5,6 @@ using System.IO;
 using System.Linq;
 using CsvHelper;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Model;
-using Itenso.TimePeriod;
 using log4net;
 
 namespace Foreshow.Helper.FET.Helpers
@@ -15,7 +13,7 @@ namespace Foreshow.Helper.FET.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
 
-        
+
         public static LogHistory ToLogHistory(this Object obj)
         {
             var logHistory = new LogHistory
@@ -36,9 +34,8 @@ namespace Foreshow.Helper.FET.Helpers
                 case "LogStatusNodes":
                     var logStatusNodes = (LogStatusNodes) obj;
                     logHistory.TimeRange = logStatusNodes.DateRange;
-                    
-                    break;
 
+                    break;
             }
 
             return logHistory;
@@ -54,7 +51,7 @@ namespace Foreshow.Helper.FET.Helpers
             if (!File.Exists(fileName))
             {
                 Logger.Warn("ParseCsvRawData(Type<{0}>): Raw Log File: {1} not Exists. "
-                        .FormatString(
+                    .FormatString(
                         typeof (T).Name,
                         fileName));
                 return logRawDataList;

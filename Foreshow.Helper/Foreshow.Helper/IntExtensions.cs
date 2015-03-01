@@ -1,13 +1,9 @@
 ﻿using System;
-using System.CodeDom.Compiler;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Foreshow.Helper
 {
     public static class IntExtensions
     {
-
         public static double Percent(this int input, int total)
         {
             try
@@ -32,7 +28,7 @@ namespace Foreshow.Helper
             return success ? d : double.MinValue;
         }
 
-        
+
         public static long ToInt16(this string value)
         {
             Int16 result;

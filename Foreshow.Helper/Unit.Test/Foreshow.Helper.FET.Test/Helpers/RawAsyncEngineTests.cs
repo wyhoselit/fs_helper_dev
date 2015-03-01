@@ -19,7 +19,7 @@ namespace Foreshow.Helper.FET.Helpers.Tests
 
         private readonly RawAsyncEngine rawEngine = new RawAsyncEngine(CONFIG);
 
-      
+
         public void CleanLogFolder()
         {
             File.Delete(rawEngine.Configuration.IndexFile);
@@ -50,6 +50,9 @@ namespace Foreshow.Helper.FET.Helpers.Tests
                 Console.WriteLine("File: {0}", currentLog);
                 IEnumerable<TrafficNode> rawData = rawEngine.ParseCsvRawData<TrafficNode>(currentLog);
                 Console.WriteLine("number Of raw #{0}", rawData.ToList().Count);
+                TrafficNodes trafficNodes = rawData.ToList().ToGroupByNodeId();
+                Console.WriteLine("number Of nodes #{0}", trafficNodes.Count);
+                Console.WriteLine("number Of empty nodes #{0}", trafficNodes.GetEmptyValue().Count);
             }
 
 
@@ -135,19 +138,17 @@ namespace Foreshow.Helper.FET.Helpers.Tests
             var trafficNodes = (TrafficNodes) logHistory.Data;
 
             Console.WriteLine("TrafficNode: {0}", trafficNodes.Information);
-        
+
             rawEngine.Configuration.LogFolder = @"SampleLog\LogStatus";
             //CleanLogFolder();
             logHistory = rawEngine.GetNodes<LogStatusNodes>();
-            Assert.AreNotEqual(0 ,logHistory);
+            Assert.AreNotEqual(0, logHistory);
 
             Console.WriteLine("Object Type: {0}", logHistory.Data.GetType());
-            
-            var logNodes = (LogStatusNodes)logHistory.Data;
+
+            var logNodes = (LogStatusNodes) logHistory.Data;
 
             Console.WriteLine("LogStatusNodes: {0}", logNodes.Information);
-        
         }
-
     }
 }

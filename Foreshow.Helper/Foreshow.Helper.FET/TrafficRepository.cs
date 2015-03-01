@@ -87,9 +87,11 @@ namespace Foreshow.Helper.FET
 
         public async Task<TrafficNodes> UpdateTrafficLogsAsync()
         {
-            var rawEngine = new TrafficRawAsyncEngine(_configuration);
-
-            return await rawEngine.TrafficNodesFromRawSaveHistory();
+            //var rawEngine = new TrafficRawAsyncEngine(_configuration);
+//            return await rawEngine.TrafficNodesFromRawSaveHistory();
+            var rawEngine = new RawAsyncEngine(_configuration);
+            LogHistory logHistory = await rawEngine.UpdateAllRawHistory<TrafficNodes>();
+            return logHistory.Data as TrafficNodes;
         }
 
         #region Call Method TrafficNode

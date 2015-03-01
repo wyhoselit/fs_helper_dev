@@ -5,8 +5,17 @@ namespace Foreshow.Helper.FET.Model
 {
     public class LogStatusFilter
     {
-        public string ID { get; set; }
+        private string _splitBy = " ";
 
+        public LogStatusFilter()
+        {
+            Ids = new List<string>();
+            HostNames = new List<string>();
+        }
+
+        public string Id { get; set; }
+
+        public List<string> Ids { get; set; }
         public string LogType { get; set; }
 
         public string NetworkType { get; set; }
@@ -26,5 +35,11 @@ namespace Foreshow.Helper.FET.Model
         public string Status { get; set; }
 
         public DateTime? RetrievalDateTime { get; set; }
+
+        public string SplitBy
+        {
+            get { return _splitBy; }
+            set { _splitBy = value; }
+        }
     }
 }
