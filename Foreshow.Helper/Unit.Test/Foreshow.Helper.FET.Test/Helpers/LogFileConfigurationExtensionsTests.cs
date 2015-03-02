@@ -17,7 +17,7 @@ namespace Foreshow.Helper.FET.Helpers.Tests
         {
             LogFolder = @"SampleLog\Traffic"
         };
-        TrafficRawAsyncEngine rawEngine = new TrafficRawAsyncEngine(CONFIG);
+        RawAsyncEngine rawEngine = new RawAsyncEngine(CONFIG);
 
         [TestMethod()]
         [TestCategory("Traffic.Log.Index")]

@@ -133,10 +133,11 @@ namespace Foreshow.Helper
             return sb.ToString();
         }
 
+        
         public static string Add(this string str, params object[] args )
         {
             var sb = new StringBuilder();
-            sb.Append(str);
+            sb.Append(str + "\n");
 
             foreach (object add in args)
             {

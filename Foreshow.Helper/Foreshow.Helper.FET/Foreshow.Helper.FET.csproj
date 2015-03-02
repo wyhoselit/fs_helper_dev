@@ -85,13 +85,8 @@
     <Compile Include="Helpers\LogStatus\LogStatusRawAsyncEngine.cs" />
     <Compile Include="Helpers\RawAsyncEngine.cs" />
     <Compile Include="Helpers\RawEngineExtension.cs" />
-    <Compile Include="Helpers\Traffic\TrafficCacheEngine.cs" />
-    <Compile Include="Helpers\Traffic\TrafficDBEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficExtensions.cs" />
-    <Compile Include="Helpers\Traffic\TrafficHistoryEngine.cs" />
-    <Compile Include="Helpers\Traffic\TrafficRawAsyncEngine.cs" />
-    <Compile Include="Helpers\Traffic\TrafficRawEngine.cs" />
     <Compile Include="ITrafficRepository.cs" />
     <Compile Include="LogStatusRepository.cs" />
     <Compile Include="Model\Key.cs" />

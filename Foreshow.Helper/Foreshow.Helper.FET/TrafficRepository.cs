@@ -20,7 +20,7 @@ namespace Foreshow.Helper.FET
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficRepository));
 
         private readonly LogFileConfiguration _configuration;
-        private readonly List<Task<TrafficNodes>> _runUpdateTasks = new List<Task<TrafficNodes>>();
+        private readonly List<Task<LogHistory>> _runUpdateTasks = new List<Task<LogHistory>>();
 
         private readonly TrafficEngine _trafficEngine;
         private string _trafficLogFile = "TrafficLogConfig.conf";
@@ -230,7 +230,7 @@ namespace Foreshow.Helper.FET
             {
                 // Need to Check any new Raw data.
                 //update or get new .
-                UpdateTrafficRawLog(true);
+                UpdateTrafficRawLog();
             }
             if (_trafficNodes.IsNull()) _trafficNodes = new TrafficNodes();
             return _trafficNodes;
@@ -244,14 +244,15 @@ namespace Foreshow.Helper.FET
         /// <param name="async">if set to <c>true</c> [asynchronous].</param>
         public void UpdateTrafficRawLog(bool async = true)
         {
-            var trafficRawAsyncEngine = new TrafficRawAsyncEngine(_configuration);
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
             Logger.Debug("UpdateTrafficLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
 
-            _runUpdateTasks.Add(trafficRawAsyncEngine.TrafficNodesFromRawSaveHistory());
+            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistory<TrafficNodes>());
             if (!async)
             {
-                Task.WhenAll(_runUpdateTasks).Wait();
-                _trafficNodes = _runUpdateTasks.First().Result;
+                //Need to wait?
+                AsyncCompleted();
+                //_trafficNodes = (TrafficNodes)_runUpdateTasks.First().Result.Data;
             }
         }
 
@@ -259,6 +260,7 @@ namespace Foreshow.Helper.FET
 
         private void AsyncCompleted()
         {
+            Logger.Debug("AsyncCompleted: waiting for task done.");
             Task.WhenAll(_runUpdateTasks).Wait();
         }
 

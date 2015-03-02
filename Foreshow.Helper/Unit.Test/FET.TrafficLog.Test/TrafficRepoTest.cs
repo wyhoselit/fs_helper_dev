@@ -89,7 +89,7 @@ namespace FET.TrafficLog.Test
             Console.WriteLine("Number of GroupId: {0}", trafficGroup.Count);
 
 
-
+            
             //Finally wait for all task
             Task.WhenAll(tasks).Wait();
             //Done

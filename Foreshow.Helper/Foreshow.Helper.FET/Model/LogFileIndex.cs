@@ -70,10 +70,19 @@ namespace Foreshow.Helper.FET.Model
 
         public static LogFileIndex GetCurrentIndex(this List<LogFileIndex> indexList, string fileName)
         {
-            return indexList.First(c =>
+            try
+            {
+                return indexList.First(c =>
                 c.FileName.Equals(fileName) ||
                 c.CurrentFileName.Equals(fileName)
                 );
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetCurrentIndex: Error", exp);
+                return new LogFileIndex();
+            }
+            
         }
 
         public static void AddRange(this List<LogFileIndex> indexList,

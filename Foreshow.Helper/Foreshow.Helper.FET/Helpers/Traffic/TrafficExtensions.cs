@@ -7,6 +7,7 @@ using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 using log4net;
 
+// ReSharper disable once CheckNamespace
 namespace Foreshow.Helper.FET.Helpers
 {
     public static class TrafficExtensions

@@ -62,7 +62,7 @@ namespace Foreshow.Helper.FET.Helpers
                     fileHelper.GetFilesInfo(config.HistoryFolder, historyFileExtension).ToList();
 
                 long totalSize = historyFiles.Select(s => s.Length).Sum();
-                Logger.Info("CleanHistory: There are {0} Files with Total {1} sizes in {2}".FormatString(
+                Logger.Debug("CleanHistory: There are {0} Files with Total {1} sizes in {2}".FormatString(
                     historyFiles.Count(),
                     totalSize.ToDisplayBandwidth("Bytes"),
                     config.HistoryFolder
@@ -299,7 +299,7 @@ namespace Foreshow.Helper.FET.Helpers
                     config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
                         , moveFileName
                         , processState);
-                    Logger.Info("LogFileProcess: Move {0} to {1} ".FormatString(
+                    Logger.Debug("LogFileProcess: Move {0} to {1} ".FormatString(
                         currentIndex.CurrentFileName
                         , moveFileName
                         ));
@@ -313,7 +313,7 @@ namespace Foreshow.Helper.FET.Helpers
                         opStatus.Message,
                         opStatus.ExceptionMessage
                         ));
-                Logger.Info("LogFileProcess: move {0} File Error: {1} \n {2}".FormatString(
+                Logger.Debug("LogFileProcess: move {0} File Error: {1} \n {2}".FormatString(
                     currentIndex.CurrentFileName
                     , opStatus.Message,
                     opStatus.ExceptionMessage

@@ -31,5 +31,26 @@ namespace Foreshow.Helper.FET.Model
             get { return _networkNoteList; }
             set { _networkNoteList = value; }
         }
+
+        /// <summary>
+        /// Returns a Traffic Group View String.
+        /// </summary>
+        /// <returns>
+        /// A <see cref="System.String" /> that represents this instance.
+        /// </returns>
+        public override string ToString()
+        {
+            var info = "TrafficGroupView Information:".Add(
+                "Group: {0}".FormatString(Group),
+                "GroupId: {0}".FormatString(GroupId),
+                "Number of Nodes: {0}".FormatString(NetworkNodeList.Count),
+                "Time: {0}".FormatString(Time.ToString("yyyy-MM-dd HH:mm:ss")),
+                "InterfaceIn/OutboundPPS: {0}/{1}".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
+                "UniversalIn/OutboundErrorPDU: {0}/{1}".FormatString(UniversalInboundErrorPDU, UniversalOutboundErrorPDU),
+                "UniversalThroughputIn/OutboundBPS: {0}/{1}".FormatString(UniversalThroughputInboundBPS,UniversalThroughputOutboundBPS)
+                
+                );
+            return info;
+        }
     }
 }

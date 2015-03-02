@@ -20,54 +20,54 @@ namespace Foreshow.Helper.FET
         public LogStatusNodes GetAllList(LogStatusFilter filter)
         {
             LogStatusNodes nodes = GetCacheNodes();
-
+            AsyncCompleted();
             return nodes.Filter(filter);
         }
 
-        public List<TypeView> GetTypeGroup()
+        public List<LogStatusTypeView> GetTypeGroup()
         {
             return GetTypeGroup(new LogStatusFilter());
         }
 
-        public List<TypeView> GetTypeGroup(LogStatusFilter filter)
+        public List<LogStatusTypeView> GetTypeGroup(LogStatusFilter filter)
         {
             LogStatusNodes nodes = GetCacheNodes();
 
 
-            List<TypeView> logTypeViews = nodes.Filter(filter)
+            List<LogStatusTypeView> logTypeViews = nodes.Filter(filter)
                 .GroupBy(g => g.LogType)
-                .Select(g => new TypeView
+                .Select(g => new LogStatusTypeView
                 {
                     LogType = g.Key,
                     Count = g.Count(),
-                    LogStatusNodes = g.ToList(),
+                    LogStatusNodes = g.ToList().ToLogStatusNodes(),
                 }
                 ).ToList();
-
+            AsyncCompleted();
             return logTypeViews;
         }
 
-        public List<TypeStatusView> GetTypeStatusGroup()
+        public List<LogStatusTypeStatusView> GetTypeStatusGroup()
         {
             return GetTypeStatusGroup(new LogStatusFilter());
         }
 
-        public List<TypeStatusView> GetTypeStatusGroup(LogStatusFilter filter)
+        public List<LogStatusTypeStatusView> GetTypeStatusGroup(LogStatusFilter filter)
         {
             LogStatusNodes nodes = GetCacheNodes();
 
             //http://stackoverflow.com/questions/3360772/linq-contains-case-insensitive
-            List<TypeStatusView> typeStatusViews = nodes.Filter(filter)
+            List<LogStatusTypeStatusView> typeStatusViews = nodes.Filter(filter)
                 .GroupBy(g => new {g.LogType, g.Status})
-                .Select(g => new TypeStatusView
+                .Select(g => new LogStatusTypeStatusView
                 {
                     LogType = g.Key.LogType,
                     Status = g.Key.Status,
                     Count = g.Count(),
-                    LogStatusNodes = g.ToList(),
+                    LogStatusNodes = g.ToList().ToLogStatusNodes(),
                 }
                 ).ToList();
-
+            AsyncCompleted();
             return typeStatusViews;
         }
 
@@ -76,9 +76,9 @@ namespace Foreshow.Helper.FET
         private static readonly ILog Logger = LogManager.GetLogger(typeof (LogStatusRepository));
         private readonly LogFileConfiguration _configuration;
         private readonly LogStatusEngine _logStatusEngine;
+        private readonly List<Task<LogHistory>> _runUpdateTasks = new List<Task<LogHistory>>();
         private string _logStatusLogFile = "LogStatusLogConfig.conf";
         private LogStatusNodes _logStatusNodes = new LogStatusNodes();
-        private List<Task<LogStatusNodes>> _runUpdateTasks = new List<Task<LogStatusNodes>>();
 
         public LogStatusRepository()
             : this(new LogFileConfiguration
@@ -144,10 +144,30 @@ namespace Foreshow.Helper.FET
             {
                 // Need to Check any new Raw data.
                 //update or get new .
-                //UpdateTrafficRawLog(true);
+                UpdateLogStatusRawLog();
             }
             if (_logStatusNodes.IsNull()) _logStatusNodes = new LogStatusNodes();
             return _logStatusNodes;
+        }
+
+        private void UpdateLogStatusRawLog(bool async = true)
+        {
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
+            Logger.Debug(
+                "UpdateLogStatusRawLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
+
+            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistory<LogStatusNodes>());
+            if (!async)
+            {
+                //Need to wait?
+                AsyncCompleted();
+            }
+        }
+
+        private void AsyncCompleted()
+        {
+            Logger.Debug("AsyncCompleted: waiting for task done.");
+            Task.WhenAll(_runUpdateTasks).Wait();
         }
 
         #endregion

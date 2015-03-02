@@ -6,7 +6,7 @@ namespace Foreshow.Helper.FET.Model
     {
     }
 
-    public class TypeView
+    public class LogStatusTypeView
     {
         public string LogType { get; set; }
 
@@ -14,10 +14,10 @@ namespace Foreshow.Helper.FET.Model
 
         //TODO
         //public List<Hostname Group>
-        public List<LogStatusNode> LogStatusNodes { get; set; }
+        public LogStatusNodes LogStatusNodes { get; set; }
     }
 
-    public class TypeStatusView
+    public class LogStatusTypeStatusView
     {
         public string LogType { get; set; }
 
@@ -27,6 +27,6 @@ namespace Foreshow.Helper.FET.Model
 
         //TODO
         //public List<Hostname Group>
-        public List<LogStatusNode> LogStatusNodes { get; set; }
+        public LogStatusNodes LogStatusNodes { get; set; }
     }
 }
