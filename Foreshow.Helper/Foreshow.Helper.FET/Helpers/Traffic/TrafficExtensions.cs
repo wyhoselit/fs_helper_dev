@@ -188,7 +188,9 @@ namespace Foreshow.Helper.FET.Helpers
                     Time = g.Last().Time,
                     SummaryAnalysis = g.Select(n => n).ToList().GetSummaryAnalysis(),
                     NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
-                }).ToList();
+                })
+                .ToList()
+                ;
         }
 
         public static TrafficNodes GetEmptyValue(this List<TrafficNode> nodeLists)

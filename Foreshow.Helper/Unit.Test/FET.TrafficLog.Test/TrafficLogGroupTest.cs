@@ -19,170 +19,187 @@ namespace FET.TrafficLog.Test
         };
 
         private readonly ITrafficRepository _trafficRepo = new TrafficRepository(Config);
-
-        /// <summary>
-        ///     Gets the traffic group identifier list test.
-        ///     this method is return only groupid and nodes list name, not for the value
-        /// </summary>
         [TestMethod]
-        [TestCategory("Traffic.Group")]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupSummarySingleTest()
+        {
+            TrafficGroupView groupView = _trafficRepo.GetTrafficGroupSummarySingle("FKHPE.JRT001");
+            Assert.AreEqual("FKHPE.JRT001", groupView.GroupId);
+            Console.WriteLine("FKHPE.JRT001 Summary: \n {0}", groupView);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupSummarySingleFilterTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT001"
+            };
+            TrafficGroupView groupView = _trafficRepo.GetTrafficGroupSummarySingle(filter);
+            Assert.AreEqual(filter.GroupId, groupView.GroupId);
+            Console.WriteLine("{0} Summary: \n {1}",
+                groupView.GroupId,
+                groupView);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupSummarySingleFilterShouldEmpltyWhenNotFoundTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT001"
+                ,
+                NetworkNodeId = "NONExist"
+            };
+            TrafficGroupView groupView = _trafficRepo.GetTrafficGroupSummarySingle(filter);
+            Assert.AreNotEqual(filter.GroupId, groupView.GroupId);
+            Console.WriteLine("{0} Summary: \n {1}",
+                groupView.GroupId,
+                groupView);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupSummaryTest()
+        {
+            List<TrafficGroupView> groupViewList = _trafficRepo.GetTrafficGroupSummary();
+            Assert.AreNotEqual(0, groupViewList.Count);
+            foreach (TrafficGroupView trafficGroupView in groupViewList.Take(5))
+            {
+                Console.WriteLine("{0} Summary: \n {1}",
+                    trafficGroupView.GroupId,
+                    trafficGroupView);
+            }
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupSummaryFilterTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT"
+            };
+            List<TrafficGroupView> groupViewList = _trafficRepo.GetTrafficGroupSummary(filter);
+            Assert.AreNotEqual(0, groupViewList.Count);
+
+            foreach (TrafficGroupView trafficGroupView in groupViewList.Take(5))
+            {
+                Console.WriteLine("{0} Summary: \n {1}",
+                    trafficGroupView.GroupId,
+                    trafficGroupView);
+            }
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupSummaryFilterShouldEmptyWhenNotFoundTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT",
+                NetworkNodeId = "NONExist"
+            };
+            List<TrafficGroupView> groupViewList = _trafficRepo.GetTrafficGroupSummary(filter);
+            Assert.AreEqual(0, groupViewList.Count);
+
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupIdSingleTest()
+        {
+            TrafficGroupIdListView groupIdViewList = _trafficRepo.GetTrafficGroupIdSingle("FKHPE.JRT");
+            Assert.AreNotEqual(0, groupIdViewList.Count);
+
+            Console.WriteLine("{0} Summary: \n {1}",
+                groupIdViewList.GroupId,
+                groupIdViewList.Information);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupIdSingleFilterTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT"
+            };
+            TrafficGroupIdListView groupIdViewList = _trafficRepo.GetTrafficGroupIdSingle(filter);
+            Assert.AreNotEqual(0, groupIdViewList.Count);
+
+            Console.WriteLine("{0} Summary: \n {1}",
+                groupIdViewList.GroupId,
+                groupIdViewList.Information);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupIdSingleFilterShoutEmptyWhenNotFoundTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT",
+                NetworkNodeId = "NON Exist"
+            };
+            TrafficGroupIdListView groupIdViewList = _trafficRepo.GetTrafficGroupIdSingle(filter);
+            Assert.AreEqual(0, groupIdViewList.Count);
+
+            Console.WriteLine("{0} Summary: \n {1}",
+                groupIdViewList.GroupId,
+                groupIdViewList.Information);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupIdListTest()
         {
             //arrange
             int totalGroup = 112;
-            List<TrafficGroupIdListView> trafficGroupList = _trafficRepo.GetTrafficGroupIdList();
-            Debug.WriteLine("Number of GroupIdList {0}", trafficGroupList.Count);
-            //Assert
-            Assert.AreNotEqual(0, trafficGroupList.Count);
+
+            List<TrafficGroupIdListView> groupIdViewLists = _trafficRepo.GetTrafficGroupIdList();
+            Debug.WriteLine("Number of GroupIdList {0}", groupIdViewLists.Count);
+
+            Assert.AreNotEqual(0, groupIdViewLists.Count);
             //Total Group is 112
-            Assert.AreEqual(totalGroup, trafficGroupList.Count);
-            trafficGroupList.DebugPrintGroupIdList();
+            Assert.AreEqual(totalGroup, groupIdViewLists.Count);
+            groupIdViewLists.DebugPrintGroupIdList();
         }
 
-        /// <summary>
-        ///     Gets the traffic group identifier list filter test.
-        ///     this method is return only groupid and nodes list name, not for the value
-        /// </summary>
         [TestMethod]
-        [TestCategory("Traffic.Group")]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupIdListFilterTest()
         {
-            //arrange
-            int totalGroup = 112;
             var filter = new TrafficFilter
             {
-                GroupId = "FKHPE",
-                GroupIds = new List<string> {"NH220-"}
+                GroupId = "FKHPE.JRT"
             };
-            List<TrafficGroupIdListView> trafficFilterList = _trafficRepo.GetTrafficGroupIdList(filter);
-            Debug.WriteLine("Number of GroupIdList {0}", trafficFilterList.Count);
+            List<TrafficGroupIdListView> groupIdViewLists = _trafficRepo.GetTrafficGroupIdList(filter);
+            Assert.AreNotEqual(0, groupIdViewLists.Count);
 
-            //Assert
-            Assert.AreNotEqual(0, trafficFilterList.Count);
-            //Total Group is 112
-            Assert.AreNotEqual(totalGroup, trafficFilterList.Count);
-            trafficFilterList.DebugPrintGroupIdList();
+            groupIdViewLists.DebugPrintGroupIdList();
         }
-
-        /// <summary>
-        ///     Gets the traffic group summary test.
-        ///     this method is return groupid with summary value and nodes value
-        /// </summary>
         [TestMethod]
-        [TestCategory("Traffic.Group")]
-        public void GetTrafficGroupSummaryTest()
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupIdListFilterShouldEmptyWhenNotFoundTest()
         {
-            int totalGroup = 112;
-            var config = new LogFileConfiguration
-            {
-                LogFolder = @"SampleLog\Traffic"
-            };
-            ITrafficRepository trafficRepo = new TrafficRepository(config);
-            List<TrafficGroupView> groupSummary = trafficRepo.GetTrafficGroupSummary();
-            Assert.AreEqual(totalGroup, groupSummary.Count);
-
-            Console.WriteLine("Total Group: {0}", groupSummary.Count);
-            foreach (TrafficGroupView trafficGroupView in groupSummary
-                .OrderByDescending(o => o.NetworkNodeList.Count)
-                .Take(10))
-            {
-                Console.WriteLine("GroupID: {0} - NodeCount:{1}",
-                    trafficGroupView.GroupId,
-                    trafficGroupView.NetworkNodeList.Count);
-                Console.WriteLine("Total InterfaceIn/OutboundPPS:{0}/{1}",
-                    trafficGroupView.InterfaceInboundPPS
-                    , trafficGroupView.InterfaceOutboundPPS);
-                Console.WriteLine("Total UniversalIn/OutboundErrorPDU: {0}/{1}",
-                    trafficGroupView.UniversalInboundErrorPDU,
-                    trafficGroupView.UniversalOutboundErrorPDU);
-                Console.WriteLine("Total UniversalThroughputIn/OutboundBPS: {0}/{1}",
-                    trafficGroupView.UniversalThroughputInboundBPS,
-                    trafficGroupView.UniversalThroughputOutboundBPS);
-
-                Console.WriteLine("Summary of InterfaceInboundPPSAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.InterfaceInboundPPSAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of InterfaceOutboundPPSAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.InterfaceOutboundPPSAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of UniversalInboundErrorPDUAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalInboundErrorPDUAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of UniversalOutboundErrorPDUAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalOutboundErrorPDUAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of UniversalThroughputInboundBPSAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalThroughputInboundBPSAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of UniversalThroughputOutboundBPSAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalThroughputOutboundBPSAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-            }
-        }
-
-        /// <summary>
-        ///     Gets the traffic group summary filter test.
-        ///     this method is return groupid with summary value and nodes value
-        /// </summary>
-        [TestMethod]
-        [TestCategory("Traffic.Group")]
-        public void GetTrafficGroupSummaryFilterTest()
-        {
-            int totalGroup = 1;
-            var config = new LogFileConfiguration
-            {
-                LogFolder = @"SampleLog\Traffic"
-            };
-            ITrafficRepository trafficRepo = new TrafficRepository(config);
             var filter = new TrafficFilter
             {
-                GroupId = "NH220-RT-ASR1K-1"
+                GroupId = "FKHPE.JRT"
+                ,
+                NetworkNodeId = "NONExist"
             };
+            List<TrafficGroupIdListView> groupIdViewLists = _trafficRepo.GetTrafficGroupIdList(filter);
+            Assert.AreEqual(0, groupIdViewLists.Count);
 
-            List<TrafficGroupView> groupSummary = trafficRepo.GetTrafficGroupSummary(filter);
-            Assert.AreEqual(totalGroup, groupSummary.Count);
-
-            Console.WriteLine("Total Group: {0}", groupSummary.Count);
-            foreach (TrafficGroupView trafficGroupView in groupSummary
-                .OrderByDescending(o => o.NetworkNodeList.Count)
-                .Take(10))
-            {
-                Console.WriteLine("GroupID: {0} - NodeCount:{1}",
-                    trafficGroupView.GroupId,
-                    trafficGroupView.NetworkNodeList.Count);
-                Console.WriteLine("Total InterfaceIn/OutboundPPS:{0}/{1}",
-                    trafficGroupView.InterfaceInboundPPS
-                    , trafficGroupView.InterfaceOutboundPPS);
-                Console.WriteLine("Total UniversalIn/OutboundErrorPDU: {0}/{1}",
-                    trafficGroupView.UniversalInboundErrorPDU,
-                    trafficGroupView.UniversalOutboundErrorPDU);
-                Console.WriteLine("Total UniversalThroughputIn/OutboundBPS: {0}/{1}",
-                    trafficGroupView.UniversalThroughputInboundBPS,
-                    trafficGroupView.UniversalThroughputOutboundBPS);
-
-                Console.WriteLine("Summary of InterfaceInboundPPSAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.InterfaceInboundPPSAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of InterfaceOutboundPPSAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.InterfaceOutboundPPSAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of UniversalInboundErrorPDUAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalInboundErrorPDUAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of UniversalOutboundErrorPDUAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalOutboundErrorPDUAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of UniversalThroughputInboundBPSAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalThroughputInboundBPSAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-                Console.WriteLine("Summary of UniversalThroughputOutboundBPSAnalysis Node.");
-                Console.WriteLine(trafficGroupView.SummaryAnalysis.UniversalThroughputOutboundBPSAnalysis.Infomation);
-                Console.WriteLine(" =====  =====  =====  ===== " + "\n\n");
-            }
+            groupIdViewLists.DebugPrintGroupIdList();
         }
+        
     }
 
-    public static class PrintExtensions
+    public static class PrintExtensionsTrafficGroup
     {
         /// <summary>
         ///     Debugs the print groupId list.

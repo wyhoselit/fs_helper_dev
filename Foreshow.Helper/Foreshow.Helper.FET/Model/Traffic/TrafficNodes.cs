@@ -14,12 +14,20 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                var timeRange = new TimeRange {Start = this.Min(s => s.Time), End = this.Max(s => s.Time)};
-                return "Number of TrafficNodes: {0}\n Collection Period: {1}"
-                    .FormatString(
-                        Count,
-                        timeRange
-                    );
+                try
+                {
+                    var timeRange = new TimeRange { Start = this.Min(s => s.Time), End = this.Max(s => s.Time) };
+                    return "Number of TrafficNodes: {0}\n Collection Period: {1}"
+                        .FormatString(
+                            Count,
+                            timeRange
+                        );
+                }
+                catch (Exception exp)
+                {
+                    return "Exception Message: {0}".FormatString(exp.Message);
+                }
+                
             }
         }
 

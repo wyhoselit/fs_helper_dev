@@ -116,7 +116,9 @@ namespace Foreshow.Helper.FET
                 filter.ToString()));
             if (!trafficNodes.Any()) return new TrafficNode();
             AsyncCompleted();
-            return trafficNodes.Filter(filter).FirstOrDefault();
+            return trafficNodes.Filter(filter)
+                .DefaultIfEmpty(new TrafficNode())
+                .First();
         }
 
         public TrafficNodes GetTrafficNodes()
@@ -139,15 +141,17 @@ namespace Foreshow.Helper.FET
 
         public TrafficGroupView GetTrafficGroupSummarySingle(string groupId)
         {
-            return GetTrafficGroupSummary(new TrafficFilter
+            return GetTrafficGroupSummarySingle(new TrafficFilter
             {
                 GroupId = groupId
-            }).FirstOrDefault();
+            });
         }
 
         public TrafficGroupView GetTrafficGroupSummarySingle(TrafficFilter trafficFilter)
         {
-            return GetTrafficGroupSummary(trafficFilter).FirstOrDefault();
+            return GetTrafficGroupSummary(trafficFilter)
+                .DefaultIfEmpty(new TrafficGroupView())
+                .First();
         }
 
         public List<TrafficGroupView> GetTrafficGroupSummary()
@@ -175,15 +179,18 @@ namespace Foreshow.Helper.FET
 
         public TrafficGroupIdListView GetTrafficGroupIdSingle(string groupId)
         {
-            return GetTrafficGroupIdList(new TrafficFilter
+            return GetTrafficGroupIdSingle(new TrafficFilter
             {
                 GroupId = groupId
-            }).FirstOrDefault();
+            });
         }
 
         public TrafficGroupIdListView GetTrafficGroupIdSingle(TrafficFilter trafficFilter)
         {
-            return GetTrafficGroupIdList(trafficFilter).FirstOrDefault();
+            return GetTrafficGroupIdList(trafficFilter)
+                .DefaultIfEmpty(
+                new TrafficGroupIdListView()
+                ).First();
         }
 
         public List<TrafficGroupIdListView> GetTrafficGroupIdList()

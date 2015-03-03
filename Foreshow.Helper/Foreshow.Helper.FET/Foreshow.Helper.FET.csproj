@@ -79,14 +79,12 @@
   <ItemGroup>
     <Compile Include="Helpers\csvMapping.cs" />
     <Compile Include="Helpers\LogFileConfigurationExtensions.cs" />
-    <Compile Include="Helpers\LogStatus\LogStatusCacheEngine.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusExtensions.cs" />
-    <Compile Include="Helpers\LogStatus\LogStatusHistoryEngine.cs" />
-    <Compile Include="Helpers\LogStatus\LogStatusRawAsyncEngine.cs" />
     <Compile Include="Helpers\RawAsyncEngine.cs" />
     <Compile Include="Helpers\RawEngineExtension.cs" />
     <Compile Include="Helpers\Traffic\TrafficEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficExtensions.cs" />
+    <Compile Include="ILogStatusRepository.cs" />
     <Compile Include="ITrafficRepository.cs" />
     <Compile Include="LogStatusRepository.cs" />
     <Compile Include="Model\Key.cs" />

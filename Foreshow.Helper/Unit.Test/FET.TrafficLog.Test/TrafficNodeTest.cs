@@ -22,124 +22,108 @@ namespace FET.TrafficLog.Test
         private readonly ITrafficRepository _trafficRepo = new TrafficRepository(CONFIG);
 
 
-        /// <summary>
-        ///     Gets the empty value test.
-        /// </summary>
         [TestMethod]
-        [TestCategory("Traffic.Node")]
-        public void GetEmptyValueTest()
+        [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodeSingleTest()
+        {
+            TrafficNode trafficNode = _trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
+
+            Console.WriteLine("FKHPE.JRT001_If<13> Node Info: \n {0}",
+                trafficNode.Information);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodeSingleFilterTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT001"
+            };
+            TrafficNode trafficNode = _trafficRepo.GetTrafficNodeSingle(filter);
+            Assert.AreEqual(filter.GroupId, trafficNode.GroupId);
+
+            Console.WriteLine("GroupId: {0} Filter Single Node Info: \n {1}",
+                filter.GroupId,
+                trafficNode.Information);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodeSingleFilterShouldEmptyWhenNotFoundTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT001",
+                NetworkNodeId = "NONExist"
+            };
+            TrafficNode trafficNode = _trafficRepo.GetTrafficNodeSingle(filter);
+            Assert.AreEqual(null, trafficNode.GroupId);
+
+            Console.WriteLine("NotFound Single Node Info: \n {0}",
+                trafficNode.Information);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodesAllTest()
         {
             const int totalNodes = 15967;
 
-            TrafficNodes emptyNodes = _trafficRepo.GetTrafficNodes().GetEmptyValue();
+            TrafficNodes trafficNodes = _trafficRepo.GetTrafficNodes();
+            Assert.AreNotEqual(0, trafficNodes.Count);
+            Assert.AreEqual(totalNodes, trafficNodes.Count);
+            Console.WriteLine("TrafficNodes Info: \n {0}",
+                trafficNodes.Information);
 
-            Console.WriteLine("There are {0} non Complete Nodes", emptyNodes.Count);
-            Console.WriteLine("===== ===== ===== =====" + "\n\n");
-            Assert.AreNotEqual(0, emptyNodes.Count);
-            Assert.AreNotEqual(totalNodes, emptyNodes.Count);
-
-            Console.WriteLine("Sample 10 nodes.");
-            PrintTrafficNote(emptyNodes.Take(10), 10);
-
-            Console.WriteLine("Sample 5 interfaceInbound nodes.");
-            PrintTrafficNote(emptyNodes
-                .OrderBy(o => o.InterfaceInboundPPS)
-                .Take(5));
-
-            Console.WriteLine("Sample 5 InterfaceOutboundPPS nodes.");
-            PrintTrafficNote(emptyNodes
-                .OrderBy(o => o.InterfaceOutboundPPS)
-                .Take(5));
-
-            Console.WriteLine("Sample 5 UniversalInboundErrorPDU nodes.");
-            PrintTrafficNote(emptyNodes
-                .OrderBy(o => o.UniversalInboundErrorPDU)
-                .Take(5));
-
-
-            Console.WriteLine("Sample 5 UniversalOutboundErrorPDU nodes.");
-            PrintTrafficNote(emptyNodes
-                .OrderBy(o => o.UniversalOutboundErrorPDU)
-                .Take(5));
-
-            Console.WriteLine("Sample 5 UniversalThroughputInboundBPS nodes.");
-            PrintTrafficNote(emptyNodes
-                .OrderBy(o => o.UniversalThroughputInboundBPS)
-                .Take(5));
-
-            Console.WriteLine("Sample 5 UniversalThroughputOutboundBPS nodes.");
-            PrintTrafficNote(emptyNodes
-                .OrderBy(o => o.UniversalThroughputOutboundBPS)
-                .Take(5));
+            trafficNodes.PrintTrafficNode("Sample of All Nodes");
         }
 
-
-        /// <summary>
-        ///     Gets the traffic nodes test.
-        /// </summary>
         [TestMethod]
-        [TestCategory("Traffic.Node")]
-        public void GetTrafficNodesTest()
+        [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodesFilterTest()
         {
-            const int totalNodes = 15967;
-            TrafficNodes allNodes = _trafficRepo.GetTrafficNodes();
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT001"
+            };
+            TrafficNodes trafficNodes = _trafficRepo.GetTrafficNodes(filter);
+            Assert.AreNotEqual(0, trafficNodes.Count);
+            Console.WriteLine("TrafficNodes Info: \n {0}",
+                trafficNodes.Information);
+            trafficNodes.PrintTrafficNode("Sample In Group Filter " + filter.GroupId);
 
-            Assert.AreEqual(totalNodes, allNodes.Count);
-
-
-            Console.WriteLine("Empty interfaceInbound: {0}",
-                (allNodes.Select(n => n.InterfaceInboundPPS).Count(x => x < 0))
-                );
-            Console.WriteLine("Empty interfaceInbound: {0}",
-                (allNodes.Select(n => n.InterfaceInboundPPS).Count(x => x < 0))
-                );
-            Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
-
-            Console.WriteLine("Summary of Traffic Node.");
-            Console.WriteLine(allNodes.SummaryAnalysis.TrafficNodeAnalysis.Infomation);
-            Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
-
-            Console.WriteLine("Summary of InterfaceInboundPPS.");
-            Console.WriteLine(allNodes.SummaryAnalysis.InterfaceInboundPPSAnalysis.Infomation);
-            Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
-
-            PrintTrafficNote(allNodes.OrderBy(o => o.InterfaceInboundPPS).Take(5));
-
-            Console.WriteLine("Summary of InterfaceOutboundPPS.");
-            Console.WriteLine(allNodes.SummaryAnalysis.InterfaceOutboundPPSAnalysis.Infomation);
-            Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
-            PrintTrafficNote(allNodes.OrderBy(o => o.InterfaceOutboundPPS).Take(5));
-
-            Console.WriteLine("Summary of UniversalInboundErrorPDU.");
-            Console.WriteLine(allNodes.SummaryAnalysis.UniversalInboundErrorPDUAnalysis.Infomation);
-            Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
-
-            PrintTrafficNote(allNodes.OrderBy(o => o.UniversalInboundErrorPDU).Take(5));
-
-
-            Console.WriteLine("Summary of UniversalOutboundErrorPDU.");
-            Console.WriteLine(allNodes.SummaryAnalysis.UniversalOutboundErrorPDUAnalysis.Infomation);
-            Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
-            PrintTrafficNote(allNodes.OrderBy(o => o.UniversalOutboundErrorPDU).Take(5));
-
-            Console.WriteLine("Summary of UniversalThroughputInboundBPS.");
-            Console.WriteLine(allNodes.SummaryAnalysis.UniversalThroughputInboundBPSAnalysis.Infomation);
-            Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
-            PrintTrafficNote(allNodes.OrderBy(o => o.UniversalThroughputInboundBPS).Take(5));
-
-            Console.WriteLine("Summary of UniversalThroughputOutboundBPS.");
-            Console.WriteLine(allNodes.SummaryAnalysis.UniversalThroughputOutboundBPSAnalysis.Infomation);
-            Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
-            PrintTrafficNote(allNodes.OrderBy(o => o.UniversalThroughputOutboundBPS).Take(5));
         }
 
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodesFilterShouldEmptyWhenNotFoundTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT001",
+                NetworkNodeId = "NONExist"
+
+            };
+            TrafficNodes trafficNodesEmpty = _trafficRepo.GetTrafficNodes(filter);
+            Assert.AreEqual(0, trafficNodesEmpty.Count);
+            Console.WriteLine("TrafficNodes Info: \n {0}",
+                trafficNodesEmpty.Information);
+        }
+    }
+    public static class PrintExtensionsTrafficNode
+    {
         /// <summary>
-        ///     Prints the traffic note.
+        /// Prints the traffic note.
         /// </summary>
         /// <param name="trafficNodes">The traffic nodes which you want to print.</param>
+        /// <param name="title">The title.</param>
         /// <param name="limit">The limit of output.</param>
-        private void PrintTrafficNote(IEnumerable<TrafficNode> trafficNodes, int limit = 5)
+        public static void PrintTrafficNode(this IEnumerable<TrafficNode> trafficNodes, string title = "", int limit = 5)
         {
+            if (String.Equals(title, ""))
+                Console.WriteLine(title);
             Console.WriteLine("=== === === === === === === === " + "\n\n");
             foreach (TrafficNode trafficNode in trafficNodes
                 .Take(limit))

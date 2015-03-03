@@ -20,22 +20,32 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                string info = String.Empty;
-                info = info.Add(
-                    "Group Id: {0}\n".FormatString(GroupId),
-                    "# of Nodes: {0}\n".FormatString(Count)
-                    );
-
-                List<LabeledString> nodeLabels = TrafficNodeLabel();
-                foreach (LabeledString label in nodeLabels.Take(5))
+                try
                 {
-                    info = info.Add("\t Node Label: {0}({1})\n \tSample 10 Member:{2}\n".FormatString(
-                        label.Label, label.Count,
-                        string.Join(", ", label.Members.Take(10))
-                        ));
-                }
+                    string info = String.Empty;
+                    info = info.Add(
+                        "Group Id: {0}\n".FormatString(GroupId),
+                        "# of Nodes: {0}\n".FormatString(Count)
+                        );
 
-                return info;
+                    List<LabeledString> nodeLabels = TrafficNodeLabel();
+
+                    return nodeLabels.Take(5)
+                        .Aggregate(info, (current, label) 
+                                    => current
+                                    .Add("\t Node Label: {0}({1})\n \tSample 10 Member:{2}\n"
+                                    .FormatString(label.Label, 
+                                    label.Count, 
+                                    string.Join(", ", label.Members.Take(10)))
+                                    )
+                                    );
+                }
+                catch (Exception exp)
+                {
+                    return "Exception: ".Add(
+                        exp.Message
+                        );
+                }
             }
         }
 
