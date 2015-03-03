@@ -57,7 +57,6 @@ namespace Foreshow.Helper.FET.Helpers.Tests
 
 
             rawEngine.Configuration.LogFolder = @"SampleLog\LogStatus";
-            rawEngine.Configuration.LogFormatType = LogFormatType.LogStatus;
             currentLogs = fileHelper.GetAllFiles(CONFIG.LogFolder,
                 CONFIG.LogFileFilter);
             foreach (string currentLog in currentLogs)

@@ -3,6 +3,7 @@ using Foreshow.Helper.FET.Model;
 using log4net;
 
 // ReSharper disable once CheckNamespace
+
 namespace Foreshow.Helper.FET.Helpers
 {
     public class LogStatusEngine
@@ -23,8 +24,7 @@ namespace Foreshow.Helper.FET.Helpers
         public LogStatusEngine()
             : this(new LogFileConfiguration
             {
-                LogFolder = "LogStatus",
-                LogFormatType = LogFormatType.LogStatus
+                LogFolder = "LogStatus"
             })
         {
         }

@@ -161,29 +161,8 @@ namespace Foreshow.Helper.FET.Model
             }
         }
 
-        /// <summary>
-        ///     Gets or sets the type of the log format.(NA)
-        /// </summary>
-        /// <value>The type of the log format.</value>
-        public LogFormatType LogFormatType { get; set; }
-
         public override string ToString()
         {
-            //var info = "".Add(
-            //    "Log Folder: {0}".FormatString(LogFolder),
-            //    "Cache Folder: {0}".FormatString(CacheFolder),
-            //    "History Folder: {0} will be save for {1}"
-            //        .FormatString(HistoryFolder,
-            //        HistorySavePeriod.GetReadableTimespan()
-            //        ),
-            //    "Backup raw Folder: {0} will be save for {1}"
-            //        .FormatString(BackupFolder,
-            //        BackupSavePeriod.GetReadableTimespan() ),
-            //    "Log Extension Filter: {0}"
-            //            .FormatString(LogFileFilter),
-
-            //            "Update Raw Log on call: {0}":
-            //    );
             return this.ToJson(JsonFormatting.Indented);
         }
     }

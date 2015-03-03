@@ -87,14 +87,12 @@
     <Compile Include="ILogStatusRepository.cs" />
     <Compile Include="ITrafficRepository.cs" />
     <Compile Include="LogStatusRepository.cs" />
-    <Compile Include="Model\Key.cs" />
     <Compile Include="Model\LogFileConfiguration.cs" />
     <Compile Include="Model\LogFileIndex.cs" />
     <Compile Include="Model\LogFormatType.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusEngine.cs" />
     <Compile Include="Model\LogHistory.cs" />
     <Compile Include="Model\LogStatus\LogStatusFilter.cs" />
-    <Compile Include="Model\LogStatus\LogStatusHistory.cs" />
     <Compile Include="Model\LogStatus\LogStatusNode.cs" />
     <Compile Include="Model\LogStatus\LogStatusNodes.cs" />
     <Compile Include="Model\LogStatus\LogStatusRawFormat.cs" />
@@ -112,7 +110,6 @@
     <Compile Include="Model\Traffic\TrafficLogRawFormat.cs" />
     <Compile Include="Model\Traffic\TrafficNode.cs" />
     <Compile Include="Model\Traffic\TrafficNodeData.cs" />
-    <Compile Include="Model\Traffic\TrafficNodeHistory.cs" />
     <Compile Include="Model\Traffic\TrafficNodes.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TrafficRepository.cs" />

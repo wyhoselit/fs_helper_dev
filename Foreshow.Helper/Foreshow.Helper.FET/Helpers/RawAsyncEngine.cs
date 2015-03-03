@@ -20,8 +20,7 @@ namespace Foreshow.Helper.FET.Helpers
         public RawAsyncEngine()
             : this(new LogFileConfiguration
             {
-                LogFolder = "Traffic",
-                LogFormatType = LogFormatType.Traffic
+                LogFolder = "Traffic"
             })
         {
             AutoMapperConfiguration.Configuration();
@@ -48,7 +47,7 @@ namespace Foreshow.Helper.FET.Helpers
         public LogHistory GetNodes<T>()
         {
             Logger.Debug("GetNodes: GetNodes From Cache.");
-            LogHistory nodesData = GetLastHistoryData<T>();
+            LogHistory nodesData = GetLastHistoryData();
             if (nodesData.IsNull())
             {
                 Logger.Debug("GetNodes: Nodes From Raw.");
@@ -67,7 +66,7 @@ namespace Foreshow.Helper.FET.Helpers
             return tasks.First().Result;
         }
 
-        private LogHistory GetLastHistoryData<T>() //class can return null
+        private LogHistory GetLastHistoryData() //class can return null
         {
             //http://stackoverflow.com/questions/302096/how-can-i-return-null-from-a-generic-method-in-c
             LogHistory logHistory = GetLastHistory(_configuration.CacheFolder);
@@ -167,7 +166,6 @@ namespace Foreshow.Helper.FET.Helpers
                     var trafficNodes = new List<TrafficNode>();
                     foreach (LogHistory thislogHistory in logHistoryList)
                     {
-                        Type type = thislogHistory.Data.GetType();
                         var nodes = (TrafficNodes) thislogHistory.Data; // as TrafficNodes;
 
                         trafficNodes.AddRange(nodes);
@@ -248,7 +246,7 @@ namespace Foreshow.Helper.FET.Helpers
             OperationStatus saveHistoryState = SaveCacheFile(obj, _configuration.HistoryFolder);
             if (saveHistoryState.Status)
             {
-                currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Saved);
+                _configuration.LogFileProcess(currentFile, LogProcessState.Saved);
                 _configuration.CleanHistory();
             }
             else
@@ -256,7 +254,7 @@ namespace Foreshow.Helper.FET.Helpers
                 Logger.Warn("File {0} Cannot save to History.".FormatString(
                     currentFile
                     ));
-                currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Add);
+                _configuration.LogFileProcess(currentFile, LogProcessState.Add);
             }
         }
 

@@ -31,8 +31,7 @@ namespace Foreshow.Helper.FET
         public TrafficRepository()
             : this(new LogFileConfiguration
             {
-                LogFolder = "Traffic",
-                LogFormatType = LogFormatType.Traffic
+                LogFolder = "Traffic"
             })
         {
             SetTrafficLogFile();

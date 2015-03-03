@@ -11,6 +11,7 @@ namespace Foreshow.Helper.FET.Model
         {
             Ids = new List<string>();
             HostNames = new List<string>();
+            LogTypes = new List<string>();
         }
 
         public string Id { get; set; }
@@ -18,6 +19,7 @@ namespace Foreshow.Helper.FET.Model
         public List<string> Ids { get; set; }
         public string LogType { get; set; }
 
+        public List<string> LogTypes { get; set; } 
         public string NetworkType { get; set; }
 
         public string HostName { get; set; }

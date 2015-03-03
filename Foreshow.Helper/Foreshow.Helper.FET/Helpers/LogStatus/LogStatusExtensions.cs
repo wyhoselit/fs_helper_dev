@@ -32,12 +32,18 @@ namespace Foreshow.Helper.FET.Helpers
                     filter.HostName.Split(filter.SplitBy)
                     );
             }
+            if (!filter.LogType.IsEmpty())
+            {
+                filter.LogTypes.AddRange(
+                    filter.LogType.Split(filter.SplitBy)
+                    );
+            }
             return nodeList
                 .Where(n =>
                     (!filter.Ids.Any() ||
                      filter.Ids.Any(f => n.Id.Contains(f))) &&
-                    (filter.LogType.IsEmpty() ||
-                     (n.LogType ?? string.Empty).ToLower().Contains((filter.LogType ?? string.Empty).ToLower())) &&
+                    (!filter.LogTypes.Any() ||
+                      filter.LogTypes.Any(f => n.LogType.Contains(f))) &&
                     (filter.NetworkType.IsEmpty() ||
                      (n.NetworkType ?? string.Empty).ToLower().Contains((filter.NetworkType ?? string.Empty).ToLower())) &&
                     (!filter.HostNames.Any() ||

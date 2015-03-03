@@ -31,19 +31,17 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                string info = "";
-
-                info = info.Add(
-                    "GroupId: {0} \n NodeId: {1}\n".FormatString(GroupId, NetworkNodeId),
-                    "Group: {0}\n".FormatString(Group),
-                    " ===  === ".Repeat(4),
-                    "\tResourceAPIfSpeed: {0}\n".FormatString(ResourceAPIfSpeed),
-                    "\tResourceAPIfStatus: {0}\n".FormatString(ResourceAPIfStatus),
-                    "\tResourceAPIfType: {0}/{1}\n".FormatString(ResourceAPIfType),
-                    "\tResourceSysName: {0}/{1}\n".FormatString(ResourceSysName),
-                    "\tResourceAPIfName: {0}/{1}\n".FormatString(ResourceAPIfName),
-                    "\tResourceLabel: {0}/{1}\n".FormatString(ResourceLabel),
-                    " ===  === ".Repeat(4)
+                string info = "".Add(
+                    "GroupId: {0} \n NodeId: {1}".FormatString(GroupId, NetworkNodeId),
+                    "Group: {0}".FormatString(Group),
+                    " ===  ===  ===  ===  ===  ===  ===  === ",
+                    "\tResourceAPIfSpeed: {0}".FormatString(ResourceAPIfSpeed),
+                    "\tResourceAPIfStatus: {0}".FormatString(ResourceAPIfStatus),
+                    "\tResourceAPIfType: {0}/{1}".FormatString(ResourceAPIfType),
+                    "\tResourceSysName: {0}/{1}".FormatString(ResourceSysName),
+                    "\tResourceAPIfName: {0}/{1}".FormatString(ResourceAPIfName),
+                    "\tResourceLabel: {0}/{1}".FormatString(ResourceLabel),
+                    " ===  ===  ===  ===  ===  ===  ===  === "
                     );
                 return info;
             }

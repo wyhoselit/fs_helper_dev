@@ -54,6 +54,7 @@
     <Compile Include="Helpers\LogStatus\LogStatusEngineTests.cs" />
     <Compile Include="Helpers\RawAsyncEngineTests.cs" />
     <Compile Include="Helpers\Traffic\TrafficEngineTests.cs" />
+    <Compile Include="LogStatusRepositoryTests.cs" />
     <Compile Include="Model\LogFileConfigurationTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="TrafficRepositoryTests.cs" />

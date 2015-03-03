@@ -39,7 +39,7 @@ namespace Foreshow.Helper.FET.Model
 
                 info = info.Add(
                     "GroupId: {0} \n NodeId: {1}\n".FormatString(GroupId, NetworkNodeId),
-                    " ===  === ".Repeat(4),
+                    " ===  ===  ===  ===  ===  ===  ===  === ",
                     "\n\tTime: {0}\n".FormatString(Time.ToString("yyy-MM-dd HH:mm:ss")),
                     "\tResource AP If Status: {0}\n".FormatString(ResourceAPIfStatus),
                     "\tInterfaceIn/OutPPS: {0}/{1}\n".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
@@ -47,7 +47,7 @@ namespace Foreshow.Helper.FET.Model
                         UniversalOutboundErrorPDU),
                     "\tUniversalThroughputIn/OutboundBPS: {0}/{1}\n".FormatString(UniversalThroughputInboundBPS,
                         UniversalThroughputOutboundBPS),
-                    " ===  === ".Repeat(4)
+                    " ===  ===  ===  ===  ===  ===  ===  === "
                     );
                 return info;
             }

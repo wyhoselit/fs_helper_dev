@@ -36,5 +36,29 @@ namespace Foreshow.Helper.FET.Model
         public string Description2 { get; set; }
 
         public string Status { get; set; }
+
+        public virtual string Information
+        {
+            get
+            {
+                string info = "".Add(
+                    "Id: {0} LogType: {1}\n".FormatString(Id, LogType),
+                    " ===  ===  ===  ===  ===  ===  ===  === ",
+                    "\n\tDateRange: {0}\n".FormatString(DateRange.ToTimeRange()),
+                    "\tNetworkType: {0}\n".FormatString(NetworkType),
+                    "\tHostName: {0}\n".FormatString(HostName),
+                    "\tDescription: {0}\n".FormatString(Description),
+                    "\tDescription2: {0}\n".FormatString(Description2),
+                    "\tStatus: {0}\n".FormatString(Status),
+                    " ===  ===  ===  ===  ===  ===  ===  === "
+                    );
+                return info;
+            }
+        }
+
+        public override string ToString()
+        {
+            return this.ToJson(JsonFormatting.Indented);
+        }
     }
 }

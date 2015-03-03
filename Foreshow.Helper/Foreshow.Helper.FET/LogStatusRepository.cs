@@ -10,36 +10,37 @@ using log4net;
 
 namespace Foreshow.Helper.FET
 {
-    public class LogStatusRepository
-    {
-        public LogStatusNodes GetAllList()
+     public class LogStatusRepository : ILogStatusRepository
+     {
+        public LogStatusNodes GetAllLogStatusNodes()
         {
-            return GetAllList(new LogStatusFilter());
+            return GetAllLogStatusNodes(new LogStatusFilter());
         }
 
-        public LogStatusNodes GetAllList(LogStatusFilter filter)
+        public LogStatusNodes GetAllLogStatusNodes(LogStatusFilter filter)
         {
             LogStatusNodes nodes = GetCacheNodes();
             AsyncCompleted();
             return nodes.Filter(filter);
         }
 
-        public List<LogStatusTypeView> GetTypeGroup()
+        public List<LogStatusGroupView> GetTypeGroup()
         {
             return GetTypeGroup(new LogStatusFilter());
         }
 
-        public List<LogStatusTypeView> GetTypeGroup(LogStatusFilter filter)
+        public List<LogStatusGroupView> GetTypeGroup(LogStatusFilter filter)
         {
             LogStatusNodes nodes = GetCacheNodes();
 
 
-            List<LogStatusTypeView> logTypeViews = nodes.Filter(filter)
+            List<LogStatusGroupView> logTypeViews = nodes.Filter(filter)
                 .GroupBy(g => g.LogType)
-                .Select(g => new LogStatusTypeView
+                .Select(g => new LogStatusGroupView
                 {
                     LogType = g.Key,
                     Count = g.Count(),
+                    Hostnames = g.Select(h => h.HostName).Distinct().ToList(),
                     LogStatusNodes = g.ToList().ToLogStatusNodes(),
                 }
                 ).ToList();
@@ -47,30 +48,55 @@ namespace Foreshow.Helper.FET
             return logTypeViews;
         }
 
-        public List<LogStatusTypeStatusView> GetTypeStatusGroup()
+        public List<LogStatusGroupView> GetTypeStatusGroup()
         {
             return GetTypeStatusGroup(new LogStatusFilter());
         }
 
-        public List<LogStatusTypeStatusView> GetTypeStatusGroup(LogStatusFilter filter)
+         
+        public List<LogStatusGroupView> GetTypeStatusGroup(LogStatusFilter filter)
         {
             LogStatusNodes nodes = GetCacheNodes();
 
             //http://stackoverflow.com/questions/3360772/linq-contains-case-insensitive
-            List<LogStatusTypeStatusView> typeStatusViews = nodes.Filter(filter)
+            List<LogStatusGroupView> typeStatusViews = nodes.Filter(filter)
                 .GroupBy(g => new {g.LogType, g.Status})
-                .Select(g => new LogStatusTypeStatusView
+                .Select(g => new LogStatusGroupView
                 {
                     LogType = g.Key.LogType,
                     Status = g.Key.Status,
                     Count = g.Count(),
+                    Hostnames = g.Select(h=>h.HostName).Distinct().ToList(),
                     LogStatusNodes = g.ToList().ToLogStatusNodes(),
                 }
                 ).ToList();
             AsyncCompleted();
             return typeStatusViews;
         }
+        public List<LogStatusGroupView> GetTypeDescription2Group()
+        {
+            return GetTypeDescription2Group(
+                new LogStatusFilter());
+        }
+        public List<LogStatusGroupView> GetTypeDescription2Group(LogStatusFilter filter)
+        {
+            LogStatusNodes nodes = GetCacheNodes();
 
+            //http://stackoverflow.com/questions/3360772/linq-contains-case-insensitive
+            List<LogStatusGroupView> typeStatusViews = nodes.Filter(filter)
+                .GroupBy(g => new { g.LogType, g.Description2 })
+                .Select(g => new LogStatusGroupView
+                {
+                    LogType = g.Key.LogType,
+                    Description2 = g.Key.Description2,
+                    Count = g.Count(),
+                    Hostnames = g.Select(h => h.HostName).Distinct().ToList(),
+                    LogStatusNodes = g.ToList().ToLogStatusNodes(),
+                }
+                ).ToList();
+            AsyncCompleted();
+            return typeStatusViews;
+        }
         #region Initailize
 
         private static readonly ILog Logger = LogManager.GetLogger(typeof (LogStatusRepository));
@@ -83,8 +109,7 @@ namespace Foreshow.Helper.FET
         public LogStatusRepository()
             : this(new LogFileConfiguration
             {
-                LogFolder = "LogStatus",
-                LogFormatType = LogFormatType.LogStatus
+                LogFolder = "LogStatus"
             })
         {
             _logStatusEngine = new LogStatusEngine(_configuration);

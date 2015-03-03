@@ -2,6 +2,7 @@
 using Foreshow.Helper.FET.Model;
 using log4net;
 
+// ReSharper disable once CheckNamespace
 namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficEngine
@@ -22,8 +23,7 @@ namespace Foreshow.Helper.FET.Helpers
         public TrafficEngine()
             : this(new LogFileConfiguration
             {
-                LogFolder = "Traffic",
-                LogFormatType = LogFormatType.Traffic
+                LogFolder = "Traffic"
             })
         {
         }

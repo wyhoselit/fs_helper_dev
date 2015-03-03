@@ -8,6 +8,7 @@ using Itenso.TimePeriod;
 using log4net;
 
 // ReSharper disable once CheckNamespace
+
 namespace Foreshow.Helper.FET.Helpers
 {
     public static class TrafficExtensions
@@ -284,19 +285,6 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
-        public static TrafficNodeHistory ToTrafficNodeHistory(this TrafficNodes trafficNodes)
-        {
-            return new TrafficNodeHistory
-            {
-                RetrievalDateTime = trafficNodes.Last().RetrievalDateTime,
-                TrafficTimeRange = new DateRange(
-                    trafficNodes.OrderBy(o => o.Time).First().Time,
-                    trafficNodes.OrderByDescending(o => o.Time).First().Time
-                    ),
-                TrafficNodes = trafficNodes
-            };
-        }
-
         public static TrafficNode ToTrafficNode(this TrafficLogRawFormat rawFormat)
         {
             //return Mapper.Map<TrafficLogRawFormat, TrafficNode>(rawFormat);
@@ -322,16 +310,6 @@ namespace Foreshow.Helper.FET.Helpers
                 UniversalThroughputOutboundBPS = rawFormat.UniversalThroughputOutboundBPS.TryGetDouble(),
                 RetrievalDateTime = DateTime.Now
             };
-        }
-
-        public static TrafficNodes ToGroupByNodeId(this List<TrafficNodeHistory> trafficHistories)
-        {
-            var trafficNodes = new TrafficNodes();
-            foreach (TrafficNodeHistory trafficNodeHistory in trafficHistories)
-            {
-                trafficNodes.AddRange(trafficNodeHistory.TrafficNodes);
-            }
-            return trafficNodes.ToGroupByNodeId();
         }
 
         public static TrafficNodes ToGroupByNodeId(this List<TrafficNodes> trafficNodesList)
