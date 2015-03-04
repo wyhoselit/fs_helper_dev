@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Text.RegularExpressions;
 using Foreshow.Helper.FET.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -81,6 +80,7 @@ namespace Foreshow.Helper.FET.Tests
             Assert.AreNotEqual(0, logStatusNodes.Count);
             logStatusNodes.PrintLogStatusNode();
         }
+
         [TestMethod]
         [TestCategory("LogStatus.Repo.Raw")]
         public void GetAllLogStatusNodesFilterEmptyWhenNotFoundTest()
@@ -93,10 +93,11 @@ namespace Foreshow.Helper.FET.Tests
             Assert.AreEqual(0, logStatusNodes.Count);
             logStatusNodes.PrintLogStatusNode();
         }
+
         [TestMethod]
         public void GetTypeGroupAllTest()
         {
-            var groupView = _logStatusRepo.GetTypeGroup();
+            List<LogStatusGroupView> groupView = _logStatusRepo.GetTypeGroup();
             Assert.AreNotEqual(0, groupView.Count);
             groupView.PrintLogStatusGroup();
         }
@@ -108,7 +109,7 @@ namespace Foreshow.Helper.FET.Tests
             {
                 LogType = "Syslog"
             };
-            var groupView = _logStatusRepo.GetTypeGroup(filter);
+            List<LogStatusGroupView> groupView = _logStatusRepo.GetTypeGroup(filter);
             Assert.AreNotEqual(0, groupView.Count);
             groupView.PrintLogStatusGroup();
         }
@@ -120,7 +121,7 @@ namespace Foreshow.Helper.FET.Tests
             {
                 LogType = "Syslog1"
             };
-            var groupView = _logStatusRepo.GetTypeGroup(filter);
+            List<LogStatusGroupView> groupView = _logStatusRepo.GetTypeGroup(filter);
             Assert.AreEqual(0, groupView.Count);
             groupView.PrintLogStatusGroup();
         }
@@ -128,7 +129,7 @@ namespace Foreshow.Helper.FET.Tests
         [TestMethod]
         public void GetTypeStatusGroupAllTest()
         {
-            var groupView = _logStatusRepo.GetTypeStatusGroup();
+            List<LogStatusGroupView> groupView = _logStatusRepo.GetTypeStatusGroup();
             Assert.AreNotEqual(0, groupView.Count);
             groupView.PrintLogStatusGroup();
         }
@@ -140,7 +141,7 @@ namespace Foreshow.Helper.FET.Tests
             {
                 LogType = "Syslog"
             };
-            var groupView = _logStatusRepo.GetTypeStatusGroup(filter);
+            List<LogStatusGroupView> groupView = _logStatusRepo.GetTypeStatusGroup(filter);
             Assert.AreNotEqual(0, groupView.Count);
             groupView.PrintLogStatusGroup();
         }
@@ -152,7 +153,7 @@ namespace Foreshow.Helper.FET.Tests
             {
                 LogType = "Syslog1"
             };
-            var groupView = _logStatusRepo.GetTypeStatusGroup(filter);
+            List<LogStatusGroupView> groupView = _logStatusRepo.GetTypeStatusGroup(filter);
             Assert.AreEqual(0, groupView.Count);
             groupView.PrintLogStatusGroup();
         }
@@ -160,7 +161,7 @@ namespace Foreshow.Helper.FET.Tests
         [TestMethod]
         public void GetTypeDescription2GroupAllTest()
         {
-            var groupView = _logStatusRepo.GetTypeDescription2Group();
+            List<LogStatusGroupView> groupView = _logStatusRepo.GetTypeDescription2Group();
             Assert.AreNotEqual(0, groupView.Count);
             groupView.PrintLogStatusGroup();
         }
@@ -172,7 +173,7 @@ namespace Foreshow.Helper.FET.Tests
             {
                 LogType = "T.T"
             };
-            var groupView = _logStatusRepo.GetTypeDescription2Group(filter);
+            List<LogStatusGroupView> groupView = _logStatusRepo.GetTypeDescription2Group(filter);
             Assert.AreNotEqual(0, groupView.Count);
             groupView.PrintLogStatusGroup();
         }
@@ -184,7 +185,7 @@ namespace Foreshow.Helper.FET.Tests
             {
                 LogType = "Syslog1"
             };
-            var groupView = _logStatusRepo.GetTypeDescription2Group(filter);
+            List<LogStatusGroupView> groupView = _logStatusRepo.GetTypeDescription2Group(filter);
             Assert.AreEqual(0, groupView.Count);
             groupView.PrintLogStatusGroup();
         }
@@ -233,12 +234,10 @@ namespace Foreshow.Helper.FET.Tests
             foreach (LogStatusGroupView groupView in groupViews
                 .Take(limit))
             {
-                
                 Console.WriteLine(groupView.Information);
             }
 
             Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
         }
     }
-
 }

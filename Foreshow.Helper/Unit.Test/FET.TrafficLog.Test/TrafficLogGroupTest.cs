@@ -19,6 +19,7 @@ namespace FET.TrafficLog.Test
         };
 
         private readonly ITrafficRepository _trafficRepo = new TrafficRepository(Config);
+
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupSummarySingleTest()
@@ -104,7 +105,6 @@ namespace FET.TrafficLog.Test
             };
             List<TrafficGroupView> groupViewList = _trafficRepo.GetTrafficGroupSummary(filter);
             Assert.AreEqual(0, groupViewList.Count);
-
         }
 
         [TestMethod]
@@ -181,6 +181,7 @@ namespace FET.TrafficLog.Test
 
             groupIdViewLists.DebugPrintGroupIdList();
         }
+
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupIdListFilterShouldEmptyWhenNotFoundTest()
@@ -196,7 +197,6 @@ namespace FET.TrafficLog.Test
 
             groupIdViewLists.DebugPrintGroupIdList();
         }
-        
     }
 
     public static class PrintExtensionsTrafficGroup
