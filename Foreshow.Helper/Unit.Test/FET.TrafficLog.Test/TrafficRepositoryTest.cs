@@ -1,15 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Runtime;
-using System.Threading.Tasks;
-using Foreshow.Helper;
 using Foreshow.Helper.FET;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
-using Foreshow.Helper.Windows;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FET.TrafficLog.Test
@@ -31,7 +25,6 @@ namespace FET.TrafficLog.Test
         private readonly ITrafficRepository _trafficRepo = new TrafficRepository(CONFIG);
 
 
-
         [TestMethod]
         [TestCategory("Traffic.Repo.Empty")]
         public void ItShouldEmptyWhenNoLogFolder()
@@ -46,13 +39,10 @@ namespace FET.TrafficLog.Test
             TrafficNode trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
 
-            Console.WriteLine("Nodes Raw: {0}", trafficNode.ToJson(JsonFormatting.Indented));
-
             //Delete All
             Directory.Delete(trafficEmptyRepo.Configuration.LogFolder, true);
 
             Assert.AreEqual(false, Directory.Exists(trafficEmptyRepo.Configuration.LogFolder));
-
         }
 
         [TestMethod]
@@ -66,10 +56,7 @@ namespace FET.TrafficLog.Test
             TrafficNode trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
 
-            Console.WriteLine("Nodes Raw: {0}", trafficNode.ToJson(JsonFormatting.Indented));
             Directory.Delete(trafficEmptyRepo.Configuration.LogFolder, true);
         }
-
-
     }
 }
