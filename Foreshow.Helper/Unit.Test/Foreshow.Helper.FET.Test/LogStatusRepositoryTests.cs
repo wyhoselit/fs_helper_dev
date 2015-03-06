@@ -6,6 +6,7 @@ using System.Linq;
 using Foreshow.Helper.FET.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
+// ReSharper disable once CheckNamespace
 namespace Foreshow.Helper.FET.Tests
 {
     [TestClass]

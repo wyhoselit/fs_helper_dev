@@ -36,6 +36,3 @@ using System.Runtime.InteropServices;
 // [assembly: AssemblyVersion("1.0.*")]
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]
-
-//[assembly: Repository("Foreshow.Helper.FET")]
-//[assembly: XmlConfigurator(ConfigFile = @"FSLibs\Logger.config", Watch = true)]

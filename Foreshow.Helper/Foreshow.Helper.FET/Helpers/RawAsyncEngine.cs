@@ -23,7 +23,6 @@ namespace Foreshow.Helper.FET.Helpers
                 LogFolder = "Traffic"
             })
         {
-            AutoMapperConfiguration.Configuration();
         }
 
         public RawAsyncEngine(LogFileConfiguration configuration)
@@ -34,7 +33,7 @@ namespace Foreshow.Helper.FET.Helpers
                 throw new ArgumentNullException("configuration");
             }
             _configuration = configuration;
-            AutoMapperConfiguration.Configuration();
+            //AutoMapperConfiguration.Configuration();
         }
 
         public virtual LogFileConfiguration Configuration
@@ -59,10 +58,12 @@ namespace Foreshow.Helper.FET.Helpers
         private LogHistory GetRawData<T>()
         {
 //            UpdateAllRawHistory<T>();
+            Logger.Debug("GetRawData: Get From Raw Data");
             var tasks = new List<Task<LogHistory>>
             {
                 UpdateAllRawHistory<T>()
             };
+            Logger.Debug("GetRawData: Waiting UpdateAllRawHistory");
             return tasks.First().Result;
         }
 
@@ -95,6 +96,9 @@ namespace Foreshow.Helper.FET.Helpers
             IFileHelper fileHelper = new FileHelper();
             try
             {
+                //No file Folder return null
+                if (fileFolder.IsEmpty()) return null;
+
                 IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(fileFolder, ".bin").ToList();
                 if (!historyFiles.Any())
                 {

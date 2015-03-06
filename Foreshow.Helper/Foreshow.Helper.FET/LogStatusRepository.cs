@@ -112,14 +112,6 @@ namespace Foreshow.Helper.FET
                 LogFolder = "LogStatus"
             })
         {
-            _logStatusEngine = new LogStatusEngine(_configuration);
-            Logger.Debug("LogStatusRepository: Default Call.");
-            SetLogStatusLogFile();
-            if (File.Exists(_logStatusLogFile))
-            {
-                var savedConfig = _logStatusLogFile.ReadJsonFile<LogFileConfiguration>();
-                if (savedConfig.IsNotNull()) _configuration = savedConfig;
-            }
         }
 
         public LogStatusRepository(LogFileConfiguration configuration)
@@ -130,10 +122,9 @@ namespace Foreshow.Helper.FET
             }
             Logger.Debug("LogStatusRepository: Call with Configuration Setting.");
 
+            _logStatusEngine = new LogStatusEngine(_configuration);
+            Logger.Debug("LogStatusRepository: Default Call.");
             _configuration = configuration;
-            SetLogStatusLogFile();
-            _configuration.WriteJsonFile(_logStatusLogFile, jsonFormat: JsonFormatting.Indented);
-
             _logStatusEngine = new LogStatusEngine(_configuration);
         }
 

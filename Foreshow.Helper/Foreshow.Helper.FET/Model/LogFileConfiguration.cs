@@ -43,6 +43,9 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
+                //no Log folder; do nothing
+                if(!Directory.Exists(LogFolder)) return null;
+
                 string cacheFolder = _cacheFolder;
                 if (!cacheFolder.IsPathRooted())
                     cacheFolder = Path.Combine(_logFolder, _cacheFolder);
@@ -63,6 +66,9 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
+                //no Log folder; do nothing
+                if (!Directory.Exists(LogFolder)) return null;
+
                 string historyFolder = _historyFolder;
                 if (!historyFolder.IsPathRooted())
                     historyFolder = Path.Combine(_logFolder, _historyFolder);
@@ -94,6 +100,8 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
+                //no Log folder; do nothing
+                if (!Directory.Exists(LogFolder)) return null;
                 string bkFolder = _backupFolder;
                 if (!bkFolder.IsPathRooted()) bkFolder = Path.Combine(_logFolder, _backupFolder);
                 if (!Directory.Exists(bkFolder))
@@ -152,6 +160,9 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
+                //no Log folder; do nothing
+                if (!Directory.Exists(LogFolder)) return null;
+
                 string indexFolder = Path.Combine(LogFolder, ".index");
                 if (!Directory.Exists(indexFolder))
                 {

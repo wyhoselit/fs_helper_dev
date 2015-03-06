@@ -34,16 +34,6 @@ namespace Foreshow.Helper.FET
                 LogFolder = "Traffic"
             })
         {
-            SetTrafficLogFile();
-
-            //Sample of AutoMapper.
-            //AutoMapperConfiguration.Configuration();
-            if (File.Exists(_trafficLogFile))
-            {
-                var savedConfig = _trafficLogFile.ReadJsonFile<LogFileConfiguration>();
-                if (savedConfig.IsNotNull()) _configuration = savedConfig;
-            }
-            _trafficEngine = new TrafficEngine(_configuration);
         }
 
         public TrafficRepository(LogFileConfiguration configuration)
@@ -55,13 +45,8 @@ namespace Foreshow.Helper.FET
             }
             //AutoMapperConfiguration.Configuration();
             _configuration = configuration;
-            SetTrafficLogFile();
-            _configuration.WriteJsonFile(_trafficLogFile, jsonFormat: JsonFormatting.Indented);
-            _trafficEngine = new TrafficEngine(configuration);
-            //if (Directory.Exists(_configuration.LogFolder))
-            //{
-            //   // InitialTrafficLog();
-            //}
+            
+            _trafficEngine = new TrafficEngine(_configuration);
         }
 
         public virtual LogFileConfiguration Configuration

@@ -357,6 +357,18 @@ namespace Foreshow.Helper.FET.Helpers
             var opStatus = new OperationStatus {Status = true};
             try
             {
+                if (!Directory.Exists(config.LogFolder))
+                {
+                    Logger.Warn("SaveIndexFile: Log Folder [{0}] not Found .".FormatString(
+                        config.LogFolder
+                        ));
+                    opStatus.Status = false;
+                    opStatus.Message = "Logfolder not found";
+                    return opStatus;
+                }
+                Logger.Debug("SaveIndexFile: in LogFolder ".AddString(
+                           config.LogFolder
+                           ));
                 //Logger.Debug("UpdateIndexFile: currentIndex \n{0}".FormatString(_logFileIndex.ToJson(JsonFormatting.Indented)));
                 TimeSpan indexSave = config.BackupSavePeriod.Add(TimeSpan.FromDays(1));
                 //Logger.Debug("indexSave: " + indexSave.ToFriendlyDisplay());
@@ -403,8 +415,20 @@ namespace Foreshow.Helper.FET.Helpers
             var logIndex = new List<LogFileIndex>();
             try
             {
+                
+                if (!Directory.Exists(config.LogFolder))
+                {
+                    Logger.Warn("GetIndexFile: No Log Folder Found".AddString(
+                        config.LogFolder
+                        ));
+                    //no Logfolder. do nothing
+                    return logIndex;
+                }
                 if (!File.Exists(config.IndexFile))
                 {
+                    Logger.Info("GetIndexFile: {0} Not Found.".FormatString(
+                        config.IndexFile
+                        ));
                     config.SaveIndexFile(logIndex);
                 }
                 if (File.Exists(config.IndexFile))

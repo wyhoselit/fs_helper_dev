@@ -13,21 +13,21 @@ namespace Foreshow.Helper.FET
         LogFileConfiguration Configuration { get; }
 
         /// <summary>
-        ///     Gets the traffic group identifier single.
+        ///     Gets the single traffic groupId with Nodes by groupId.
         /// </summary>
         /// <param name="groupId">The group identifier.</param>
         /// <returns>TrafficGroupIdListView.</returns>
         TrafficGroupIdListView GetTrafficGroupIdSingle(string groupId);
 
         /// <summary>
-        ///     Gets the traffic group identifier single.
+        ///     Gets the single traffic groupId with Nodes by TrafficFilter.
         /// </summary>
         /// <param name="trafficFilter">The traffic filter.</param>
         /// <returns>TrafficGroupIdListView.</returns>
         TrafficGroupIdListView GetTrafficGroupIdSingle(TrafficFilter trafficFilter);
 
         /// <summary>
-        ///     Gets the traffic group identifier list.
+        ///     Gets  All Traffic groupId with Nodes.
         /// </summary>
         /// <returns>List&lt;TrafficGroupIdListView&gt;.</returns>
         List<TrafficGroupIdListView> GetTrafficGroupIdList();

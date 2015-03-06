@@ -41,4 +41,4 @@ using log4net.Config;
 
 
 [assembly: Repository("Foreshow.Helper.SCOM")]
-[assembly: XmlConfigurator(ConfigFile = @"FSLibs\Logger.config", Watch = true)]
+[assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.SCOM.dll.config", Watch = true)]

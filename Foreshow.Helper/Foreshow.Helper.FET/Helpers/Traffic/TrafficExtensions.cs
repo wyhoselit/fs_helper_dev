@@ -15,6 +15,13 @@ namespace Foreshow.Helper.FET.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
 
+        //public static List<string> GetLabelTrafficNodeMembers(this TrafficGroupIdListView groupIdList
+        //                , string trafficLabel
+        //                , int splitNumber = 50)
+        //{
+        //    var labeledNodes = tra
+        //}
+
         public static List<LabeledString> LabelTrafficNodeSplit(this List<string> strList, int splitNumber = 50)
         {
             //http://stackoverflow.com/questions/21283581/how-to-group-list-and-split-every-n-records

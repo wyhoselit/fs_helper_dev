@@ -18,8 +18,14 @@ namespace FET.TrafficLog.Test
             LogFolder = @"SampleLog\Traffic"
         };
 
+        /// <summary>
+        /// Define Traffic Repostiroty for class, so the traffic data can be load in memory. for all Method 
+        /// </summary>
         private readonly ITrafficRepository _trafficRepo = new TrafficRepository(Config);
 
+        /// <summary>
+        /// Gets the single traffic group summary By using GroupID name.
+        /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupSummarySingleTest()
@@ -29,6 +35,9 @@ namespace FET.TrafficLog.Test
             Console.WriteLine("FKHPE.JRT001 Summary: \n {0}", groupView);
         }
 
+        /// <summary>
+        ///  Gets the single traffic group summary By using Filter.
+        /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupSummarySingleFilterTest()
@@ -44,6 +53,9 @@ namespace FET.TrafficLog.Test
                 groupView);
         }
 
+        /// <summary>
+        /// Gets the single traffic group summary when not found in the Log, it'll return Empty TrafficGroupView.
+        /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupSummarySingleFilterShouldEmpltyWhenNotFoundTest()
@@ -61,6 +73,9 @@ namespace FET.TrafficLog.Test
                 groupView);
         }
 
+        /// <summary>
+        /// Gets All the traffic group summary list, if no filter is defined.
+        /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupSummaryTest()
@@ -75,6 +90,9 @@ namespace FET.TrafficLog.Test
             }
         }
 
+        /// <summary>
+        /// Gets the traffic group summary list by filter.
+        /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupSummaryFilterTest()

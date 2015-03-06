@@ -19,7 +19,6 @@ namespace Foreshow.Helper.FET.Helpers.Tests
 
         private readonly RawAsyncEngine rawEngine = new RawAsyncEngine(CONFIG);
 
-
         public void CleanLogFolder()
         {
             File.Delete(rawEngine.Configuration.IndexFile);
@@ -35,6 +34,15 @@ namespace Foreshow.Helper.FET.Helpers.Tests
 
             Console.WriteLine("{0} Folder Delete", rawEngine.Configuration.BackupFolder);
             Directory.Delete(rawEngine.Configuration.BackupFolder, true);
+        }
+
+        [TestMethod]
+        [TestCategory("RawAsyncEngine")]
+        public void itShouldEmptyWhenNoLogFolderFound()
+        {
+            
+            RawAsyncEngine rawEngine = new RawAsyncEngine();
+            //rawEngine.SaveCacheFile()
         }
 
         [TestMethod]

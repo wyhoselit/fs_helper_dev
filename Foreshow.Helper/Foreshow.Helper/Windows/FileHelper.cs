@@ -57,6 +57,7 @@ namespace Foreshow.Helper.Windows
             {
                 try
                 {
+                    if (!File.Exists(filePath)) return false;
                     using (File.Open(filePath, FileMode.Open))
                     {
                     }

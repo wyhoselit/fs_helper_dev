@@ -2,12 +2,15 @@
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Xml.Serialization;
 using Foreshow.Helper.Model;
+using log4net;
 using Newtonsoft.Json;
 
 namespace Foreshow.Helper
 {
     public static class ObjectExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (ObjectExtensions));
+
 
         /// <summary>
         ///     Writes the given object instance to a binary file.
@@ -24,13 +27,13 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-         public static void WriteBinaryFile<T>(this T objectToWrite, string filePath, bool append = false)
+        public static void WriteBinaryFile<T>(this T objectToWrite, string filePath, bool append = false)
         {
             WriteToBinaryFile(filePath, objectToWrite, append);
         }
 
         /// <summary>
-        /// Reads the binary file.
+        ///     Reads the binary file.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="filePath">The file path.</param>
@@ -90,6 +93,7 @@ namespace Foreshow.Helper
             //    return (T);
             //}
         }
+
         /// <summary>
         ///     Writes the given object instance to an XML file.
         ///     <para>
@@ -111,8 +115,9 @@ namespace Foreshow.Helper
         /// </param>
         public static void WriteXmlFile<T>(this T objectToWrite, string filePath, bool append = false) where T : new()
         {
-            WriteToXmlFile(filePath,objectToWrite,append);
+            WriteToXmlFile(filePath, objectToWrite, append);
         }
+
         /// <summary>
         ///     Writes the given object instance to an XML file.
         ///     <para>
@@ -202,9 +207,10 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-        public static void WriteJsonFile<T>(this T objectToWrite, string filePath, bool append = false, JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
+        public static void WriteJsonFile<T>(this T objectToWrite, string filePath, bool append = false,
+            JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
         {
-            WriteToJsonFile(filePath, objectToWrite,append,jsonFormat);
+            WriteToJsonFile(filePath, objectToWrite, append, jsonFormat);
         }
 
         /// <summary>
@@ -226,14 +232,24 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-        public static void WriteToJsonFile<T>(string filePath, T objectToWrite, bool append = false, JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
+        public static void WriteToJsonFile<T>(string filePath, T objectToWrite, bool append = false,
+            JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
         {
             TextWriter writer = null;
             try
             {
-                string contentsToWriteToFile = JsonConvert.SerializeObject(objectToWrite,jsonFormat.ToFormatting());
-                writer = new StreamWriter(filePath, append);
-                writer.Write(contentsToWriteToFile);
+                if (Directory.Exists(filePath.GetFolder()))
+                {
+                    string contentsToWriteToFile = JsonConvert.SerializeObject(objectToWrite, jsonFormat.ToFormatting());
+                    writer = new StreamWriter(filePath, append);
+                    writer.Write(contentsToWriteToFile);
+                }
+                else
+                {
+                    Logger.Warn("WriteToJsonFile: No Directory Found. ".AddString(
+                        filePath
+                        ));
+                }
             }
             finally
             {
@@ -253,6 +269,7 @@ namespace Foreshow.Helper
         {
             return ReadFromJsonFile<T>(filePath);
         }
+
         /// <summary>
         ///     Reads an object instance from an Json file.
         ///     <para>Object type must have a parameterless constructor.</para>
