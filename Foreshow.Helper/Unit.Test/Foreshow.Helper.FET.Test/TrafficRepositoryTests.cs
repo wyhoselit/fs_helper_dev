@@ -78,6 +78,7 @@ namespace Foreshow.Helper.FET.Tests
             Console.WriteLine("Nodes Raw: {0}", trafficNode.ToJson(JsonFormatting.Indented));
 
             //Delete All
+            if (Directory.Exists(trafficEmptyRepo.Configuration.LogFolder))
             Directory.Delete(trafficEmptyRepo.Configuration.LogFolder, true);
 
             Assert.AreEqual(false, Directory.Exists(trafficEmptyRepo.Configuration.LogFolder));
@@ -96,7 +97,9 @@ namespace Foreshow.Helper.FET.Tests
             Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
 
             Console.WriteLine("Nodes Raw: {0}", trafficNode.ToJson(JsonFormatting.Indented));
-            Directory.Delete(trafficEmptyRepo.Configuration.LogFolder, true);
+
+            if (Directory.Exists(trafficEmptyRepo.Configuration.LogFolder))
+                Directory.Delete(trafficEmptyRepo.Configuration.LogFolder, true);
         }
 
         #endregion

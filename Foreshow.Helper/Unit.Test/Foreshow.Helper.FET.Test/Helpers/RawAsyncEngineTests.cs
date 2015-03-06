@@ -113,7 +113,7 @@ namespace Foreshow.Helper.FET.Helpers.Tests
 
             foreach (string currentLog in currentLogs)
             {
-                tasksNodes.Add(rawEngine.ParseLogSaveHistory<TrafficNode>(currentLog));
+                tasksNodes.Add(rawEngine.ParseLogSaveHistoryAsync<TrafficNode>(currentLog));
             }
             Task.WhenAll(tasksNodes).Wait();
         }
@@ -130,7 +130,7 @@ namespace Foreshow.Helper.FET.Helpers.Tests
 
             foreach (string currentLog in currentLogs)
             {
-                tasksNodes.Add(rawEngine.ParseLogSaveHistory<LogStatusNode>(currentLog));
+                tasksNodes.Add(rawEngine.ParseLogSaveHistoryAsync<LogStatusNode>(currentLog));
             }
             Task.WhenAll(tasksNodes).Wait();
         }

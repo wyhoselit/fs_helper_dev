@@ -74,7 +74,7 @@ namespace Foreshow.Helper.FET
             //var rawEngine = new TrafficRawAsyncEngine(_configuration);
 //            return await rawEngine.TrafficNodesFromRawSaveHistory();
             var rawEngine = new RawAsyncEngine(_configuration);
-            LogHistory logHistory = await rawEngine.UpdateAllRawHistory<TrafficNodes>();
+            LogHistory logHistory = await rawEngine.UpdateAllRawHistoryAsync<TrafficNodes>();
             return logHistory.Data as TrafficNodes;
         }
 
@@ -238,7 +238,7 @@ namespace Foreshow.Helper.FET
             var rawAsyncEngine = new RawAsyncEngine(_configuration);
             Logger.Debug("UpdateTrafficLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
 
-            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistory<TrafficNodes>());
+            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<TrafficNodes>());
             if (!async)
             {
                 //Need to wait?

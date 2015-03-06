@@ -5,12 +5,14 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using Foreshow.Helper.Model;
+using log4net;
 using log4net.Repository.Hierarchy;
 
 namespace Foreshow.Helper.Windows
 {
     public class FileHelper : IFileHelper
     {
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(FileHelper));
         public bool TryOpenRead(string path, int timeout, out FileStream file)
         {
             //FileStream file;
@@ -103,6 +105,7 @@ namespace Foreshow.Helper.Windows
             if (directory.IsEmpty()) directory = @".\";
 
             var files = new List<string>();
+            
             if (Directory.Exists(directory))
             {
                 files = Directory.EnumerateFiles(directory, "*", searchOption)
@@ -145,10 +148,20 @@ namespace Foreshow.Helper.Windows
         public IEnumerable<FileInfo> GetFilesInfo(string path, List<string> searchPatterns,
             SearchOption searchOption = SearchOption.TopDirectoryOnly)
         {
-            var dir = new DirectoryInfo(path);
-            IEnumerable<FileInfo> files = dir.EnumerateFiles("*", searchOption)
-                .Where(s => searchPatterns.Any(s.Name.EndsWith));
-            return files;
+            try
+            {
+                if (!Directory.Exists(path)) return new List<FileInfo>();
+
+                var dir = new DirectoryInfo(path);
+                IEnumerable<FileInfo> files = dir.EnumerateFiles("*", searchOption)
+                    .Where(s => searchPatterns.Any(s.Name.EndsWith));
+                return files;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetFilesInfo: Exception", exp);
+            }
+            return new List<FileInfo>();
         }
 
         public OperationStatus MoveFile(string source, string target,int waitForUnlockTime = 0)
@@ -165,6 +178,13 @@ namespace Foreshow.Helper.Windows
             {
                 string sourceFile = Path.Combine(srcDir, srcFile);
                 string destinationFile = Path.Combine(destDir, destFile);
+                if (sourceFile == destinationFile)
+                {
+                    Logger.Debug("MoveFile: Same File no Need to move. src:{0} = dest:{1}".FormatString(
+                        sourceFile, destinationFile
+                        ));
+                    return opStatus;
+                }
 
                 if (!File.Exists(sourceFile))
                 {

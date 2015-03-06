@@ -172,7 +172,7 @@ namespace Foreshow.Helper.FET
             Logger.Debug(
                 "UpdateLogStatusRawLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
 
-            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistory<LogStatusNodes>());
+            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<LogStatusNodes>());
             if (!async)
             {
                 //Need to wait?

@@ -9,6 +9,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Foreshow.Helper.FET.Test.Model
 {
     [TestClass()]
+    [Ignore]
     public class LogFileConfigurationTests
     {
 

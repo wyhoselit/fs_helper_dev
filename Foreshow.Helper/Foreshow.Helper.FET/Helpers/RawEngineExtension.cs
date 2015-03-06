@@ -61,8 +61,8 @@ namespace Foreshow.Helper.FET.Helpers
                 using (FileStream stream = File.OpenRead(fileName))
                 using (var reader = new CsvReader(new StreamReader(stream)))
                 {
-                    reader.Configuration.IgnoreReadingExceptions = true;
-                    reader.Configuration.SkipEmptyRecords = false;
+                    //reader.Configuration.IgnoreReadingExceptions = true;
+                    //reader.Configuration.SkipEmptyRecords = false;
                     switch (typeof (T).Name)
                     {
                         case "TrafficLogRawFormat":
@@ -81,7 +81,11 @@ namespace Foreshow.Helper.FET.Helpers
                             throw new ArgumentOutOfRangeException();
                     }
 
-                    IEnumerable<T> records = reader.GetRecords<T>();
+                    List<T> records = reader.GetRecords<T>().ToList();
+                    Logger.Debug("number of Record #{0} in {1}".FormatString(
+                        records.Count,
+                        fileName
+                        ));
                     logRawDataList.AddRange(records);
                 }
             }
