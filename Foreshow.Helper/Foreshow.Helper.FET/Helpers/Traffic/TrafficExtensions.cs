@@ -228,25 +228,28 @@ namespace Foreshow.Helper.FET.Helpers
         {
             try
             {
-                if (!filter.GroupId.IsEmpty())
+                if (!filter.GroupId.IsEmpty() && !filter.GroupId.Trim().IsEmpty())
                 {
                     filter.GroupIds.AddRange(
-                        filter.GroupId.Split(filter.SplitBy)
+                        filter.GroupId.Trim().Split(filter.SplitBy)
                         );
                 }
-                if (!filter.NetworkNodeId.IsEmpty())
+                if (!filter.NetworkNodeId.IsEmpty() && !filter.NetworkNodeId.Trim().IsEmpty())
                 {
                     filter.NetworkNodeIds.AddRange(
-                        filter.NetworkNodeId.Split(filter.SplitBy)
+                        filter.NetworkNodeId.Trim().Split(filter.SplitBy)
                         );
                 }
-
                 return nodeList
                     .Where(n =>
                         (filter.NetworkNodeIds.Count == 0 ||
-                         filter.NetworkNodeIds.Any(f => n.NetworkNodeId.Contains(f))) &&
+                          filter.NetworkNodeIds.Any(f => n.NetworkNodeId.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
+//                         filter.NetworkNodeIds.Any(f => n.NetworkNodeId.IndexOf(f,StringComparison.OrdinalIgnoreCase) >=0 )) &&
+//                         filter.NetworkNodeIds.Any(f => n.NetworkNodeId.ToLower().Contains(f.ToLower()))) &&
                         (!filter.GroupIds.Any() ||
-                         filter.GroupIds.Any(f => n.GroupId.Contains(f))) &&
+                           filter.GroupIds.Any(f => n.GroupId.Contains(f , StringComparison.OrdinalIgnoreCase))) && 
+//                         filter.GroupIds.Any(f => n.GroupId.IndexOf(f, StringComparison.OrdinalIgnoreCase) >=0 )) &&
+//                         filter.GroupIds.Any(f => n.GroupId.ToLower().Contains(f.ToLower()))) &&
                         (filter.Group.IsEmpty() ||
                          (n.Group ?? string.Empty).ToLower().Contains((filter.Group ?? string.Empty).ToLower())) &&
                         (filter.ResourceAPIfSpeed.IsNull() || filter.ResourceAPIfSpeed.Includes(n.ResourceAPIfSpeed)) &&

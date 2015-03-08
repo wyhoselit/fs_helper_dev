@@ -10,13 +10,23 @@ namespace Foreshow.Helper.FET.Model
     [Serializable]
     public class TrafficNodes : List<TrafficNode>
     {
+        public TrafficNodes()
+        {
+        }
+
+        public TrafficNodes(params TrafficNode[] nodes)
+        {
+            //http://programmers.stackexchange.com/questions/266672/is-it-good-practice-to-inherit-from-generic-types
+            AddRange(nodes);
+        }
+
         public string Information
         {
             get
             {
                 try
                 {
-                    var timeRange = new TimeRange { Start = this.Min(s => s.Time), End = this.Max(s => s.Time) };
+                    var timeRange = new TimeRange {Start = this.Min(s => s.Time), End = this.Max(s => s.Time)};
                     return "Number of TrafficNodes: {0}\n Collection Period: {1}"
                         .FormatString(
                             Count,
@@ -27,7 +37,6 @@ namespace Foreshow.Helper.FET.Model
                 {
                     return "Exception Message: {0}".FormatString(exp.Message);
                 }
-                
             }
         }
 

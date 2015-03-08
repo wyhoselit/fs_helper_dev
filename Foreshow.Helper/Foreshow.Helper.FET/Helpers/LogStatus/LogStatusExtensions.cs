@@ -20,34 +20,34 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static LogStatusNodes Filter(this LogStatusNodes nodeList, LogStatusFilter filter)
         {
-            if (!filter.Id.IsEmpty())
+            if (!filter.Id.IsEmpty() && !filter.Id.Trim().IsEmpty())
             {
                 filter.Ids.AddRange(
-                    filter.Id.Split(filter.SplitBy)
+                    filter.Id.Trim().Split(filter.SplitBy)
                     );
             }
-            if (!filter.HostName.IsEmpty())
+            if (!filter.HostName.IsEmpty() && !filter.HostName.Trim().IsEmpty())
             {
                 filter.HostNames.AddRange(
-                    filter.HostName.Split(filter.SplitBy)
+                    filter.HostName.Trim().Split(filter.SplitBy)
                     );
             }
-            if (!filter.LogType.IsEmpty())
+            if (!filter.LogType.IsEmpty() && !filter.LogType.Trim().IsEmpty())
             {
                 filter.LogTypes.AddRange(
-                    filter.LogType.Split(filter.SplitBy)
+                    filter.LogType.Trim().Split(filter.SplitBy)
                     );
             }
             return nodeList
                 .Where(n =>
                     (!filter.Ids.Any() ||
-                     filter.Ids.Any(f => n.Id.Contains(f))) &&
+                     filter.Ids.Any(f => n.Id.Contains(f,StringComparison.OrdinalIgnoreCase))) &&
                     (!filter.LogTypes.Any() ||
-                      filter.LogTypes.Any(f => n.LogType.Contains(f))) &&
+                      filter.LogTypes.Any(f => n.LogType.Contains(f,StringComparison.OrdinalIgnoreCase))) &&
                     (filter.NetworkType.IsEmpty() ||
                      (n.NetworkType ?? string.Empty).ToLower().Contains((filter.NetworkType ?? string.Empty).ToLower())) &&
                     (!filter.HostNames.Any() ||
-                     filter.HostNames.Any(f => n.HostName.Contains(f))) &&
+                     filter.HostNames.Any(f => n.HostName.Contains(f,StringComparison.OrdinalIgnoreCase))) &&
                     (filter.Description.IsEmpty() ||
                      (n.Description ?? string.Empty).ToLower().Contains((filter.Description ?? string.Empty).ToLower())) &&
                     (filter.Description2.IsEmpty() ||

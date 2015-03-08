@@ -16,6 +16,13 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        
+        public static bool Contains(this string target, string value, StringComparison comparison)
+        {
+            //http://stackoverflow.com/questions/3107765/how-to-ignore-the-case-sensitivity-in-liststring
+            return target.IndexOf(value, comparison) >= 0;
+        }
+
         public static List<LabeledString> LabelByLeftPercent(this List<string> strList, int leftPercent)
         {
             leftPercent = leftPercent < 1 ? 1 : leftPercent;
