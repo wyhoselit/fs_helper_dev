@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Xml.Serialization;
 using Foreshow.Helper.Model;
@@ -10,6 +11,37 @@ namespace Foreshow.Helper
     public static class ObjectExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (ObjectExtensions));
+
+        /// <summary>
+        /// This method clones all of the items and serializable properties of the current collection by 
+        /// serializing the current object to memory, then deserializing it as a new object. This will 
+        /// ensure that all references are cleaned up.
+        /// </summary>
+        /// <returns></returns>
+        /// <remarks></remarks>
+        public static T CreateSerializedCopy<T>(this T oRecordToCopy)
+        {
+            // Exceptions are handled by the caller
+            //http://stackoverflow.com/questions/8568073/make-new-object-from-another-object-without-change-in-new-one-when-i-changed-in
+            if (oRecordToCopy == null)
+            {
+                return default(T);
+            }
+
+            if (!oRecordToCopy.GetType().IsSerializable)
+            {
+                throw new ArgumentException(oRecordToCopy.GetType().ToString() + " is not serializable");
+            }
+
+            BinaryFormatter oFormatter = new BinaryFormatter();
+
+            using (MemoryStream oStream = new MemoryStream())
+            {
+                oFormatter.Serialize(oStream, oRecordToCopy);
+                oStream.Position = 0;
+                return (T)(oFormatter.Deserialize(oStream));
+            }
+        }
 
 
         /// <summary>

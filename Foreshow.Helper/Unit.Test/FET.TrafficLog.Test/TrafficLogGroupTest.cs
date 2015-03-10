@@ -1,8 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using Foreshow.Helper.FET;
+using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -22,6 +24,34 @@ namespace FET.TrafficLog.Test
         /// Define Traffic Repostiroty for class, so the traffic data can be load in memory. for all Method 
         /// </summary>
         private readonly ITrafficRepository _trafficRepo = new TrafficRepository(Config);
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void TrafficRepositoryDefaultChangeLogFolderTest()
+        {
+            ITrafficRepository trafficRepository = new TrafficRepository();
+            trafficRepository.Configuration.LogFolder = @"F:\Temp\SampleLog\Traffic\";
+            var groupIdList = trafficRepository.GetTrafficGroupIdList();
+            Assert.AreNotEqual(0, groupIdList.Count);
+            Assert.AreEqual(112, groupIdList.Count);
+            Console.WriteLine("TrafficGroupIdList Count: {0}", groupIdList.Count);
+ 
+            //Reset
+            ResetLogFolder(trafficRepository);
+        }
+
+        private void ResetLogFolder(ITrafficRepository trafficRepository)
+        {
+            foreach (var logFileIndex in trafficRepository.Configuration.GetIndexFile())
+            {
+                trafficRepository.Configuration.LogFileProcess(logFileIndex.CurrentFileName, LogProcessState.Add);
+            }
+            Directory.Delete(trafficRepository.Configuration.CacheFolder, true);
+            Directory.Delete(trafficRepository.Configuration.HistoryFolder, true);
+            Directory.Delete(trafficRepository.Configuration.BackupFolder, true);
+            Directory.Delete(trafficRepository.Configuration.LogFolder + "/.index", true);
+        }
+
 
         /// <summary>
         /// Gets the single traffic group summary By using GroupID name.

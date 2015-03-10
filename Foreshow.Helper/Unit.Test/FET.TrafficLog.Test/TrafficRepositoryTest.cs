@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Foreshow.Helper.FET;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
@@ -23,6 +25,55 @@ namespace FET.TrafficLog.Test
         ///     The _traffic repo we call in this class.
         /// </summary>
         private readonly ITrafficRepository _trafficRepo = new TrafficRepository(CONFIG);
+
+        #region Update
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Update")]
+        public void UpdateTrafficLogsAsyncTest()
+        {
+            var tasks = new List<Task<TrafficNodes>>
+            {
+                _trafficRepo.UpdateTrafficLogsAsync()
+            };
+            //Do other work
+
+
+            List<TrafficGroupIdListView> trafficGroup = _trafficRepo.GetTrafficGroupIdList();
+            Console.WriteLine("Number of GroupId: {0}", trafficGroup.Count);
+
+
+            //Finally wait for all task
+            Task.WhenAll(tasks).Wait();
+            //Done
+            Console.WriteLine("After Update, Call Again.");
+            trafficGroup = _trafficRepo.GetTrafficGroupIdList();
+            Assert.AreEqual(112, trafficGroup.Count);
+            Console.WriteLine("Number of GroupId: {0}", trafficGroup.Count);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Update")]
+        public void UpdateTrafficRawLogTest()
+        {
+            //Direct Call UpdateTrafficRawLog
+            _trafficRepo.UpdateTrafficRawLog();
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Update")]
+        public void UpdateTrafficRawLogOnAllCallTest()
+        {
+            //Set Update Raw when call Method.
+            _trafficRepo.Configuration.UpdateLogOnCall = true;
+
+
+            List<TrafficGroupIdListView> trafficGroup = _trafficRepo.GetTrafficGroupIdList();
+            Console.WriteLine("Number of GroupId: {0}", trafficGroup.Count);
+
+        }
+
+        #endregion
+
 
         [TestMethod]
         [TestCategory("Traffic.Repo")]
@@ -70,9 +121,6 @@ namespace FET.TrafficLog.Test
             TrafficNode trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
 
-            //Delete All
-            Directory.Delete(trafficEmptyRepo.Configuration.LogFolder, true);
-
             Assert.AreEqual(false, Directory.Exists(trafficEmptyRepo.Configuration.LogFolder));
         }
 
@@ -87,7 +135,6 @@ namespace FET.TrafficLog.Test
             TrafficNode trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
 
-            Directory.Delete(trafficEmptyRepo.Configuration.LogFolder, true);
         }
     }
 }

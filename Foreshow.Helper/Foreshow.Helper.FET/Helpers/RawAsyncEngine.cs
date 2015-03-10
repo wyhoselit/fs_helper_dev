@@ -155,7 +155,7 @@ namespace Foreshow.Helper.FET.Helpers
                 _configuration.LogFolder
                 ));
             List<LogHistory> logHistoryList = new List<LogHistory>();
-            http://stackoverflow.com/questions/12981490/task-waitall-hanging-with-multiple-awaitable-tasks-in-asp-net
+//            http://stackoverflow.com/questions/12981490/task-waitall-hanging-with-multiple-awaitable-tasks-in-asp-net
             foreach (var logFileIndex in indexList)
             {
                 logHistoryList.Add(ParseLogSaveHistory<T>(logFileIndex.CurrentFileName));
@@ -263,7 +263,6 @@ namespace Foreshow.Helper.FET.Helpers
 
 
                     IEnumerable<TrafficNode> trafficNodes = this.ParseCsvRawData<TrafficNode>(currentFile);
-                        //await ParseRawLogDataAsync<TrafficNode>(currentFile);
                     TrafficNodes rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
 
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();

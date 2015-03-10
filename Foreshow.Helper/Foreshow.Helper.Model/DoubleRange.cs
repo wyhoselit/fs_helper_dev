@@ -6,6 +6,19 @@ namespace Foreshow.Helper.Model
     [Serializable]
     public class DoubleRange : IRange<double?>
     {
+        protected bool Equals(DoubleRange other)
+        {
+            return Start.Equals(other.Start) && End.Equals(other.End);
+        }
+
+        public override int GetHashCode()
+        {
+            unchecked
+            {
+                return (Start.GetHashCode()*397) ^ End.GetHashCode();
+            }
+        }
+
         public DoubleRange(double? start, double? end)
         {
             if (start > end)
@@ -62,6 +75,14 @@ namespace Foreshow.Helper.Model
                 return true;
             }
             return false;
+        }
+
+        public override bool Equals(object obj)
+        {
+            if (ReferenceEquals(null, obj)) return false;
+            if (ReferenceEquals(this, obj)) return true;
+            if (obj.GetType() != this.GetType()) return false;
+            return Equals((DoubleRange) obj);
         }
 
         public override string ToString()

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using AutoMapper;
 using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 using log4net;
@@ -14,14 +15,37 @@ namespace Foreshow.Helper.FET.Helpers
     public static class TrafficExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
+        private static readonly TrafficNodesMemories TrafficNodesMemories = new TrafficNodesMemories();
 
-        //public static List<string> GetLabelTrafficNodeMembers(this TrafficGroupIdListView groupIdList
-        //                , string trafficLabel
-        //                , int splitNumber = 50)
-        //{
-        //    var labeledNodes = tra
-        //}
+        public static List<string> GetTrafficNodeMembersFromLabel(this TrafficNodes trafficNodes
+                        , string trafficLabel)
+        {
+            if (trafficLabel.Match(@".*<\d+-\d+>"))
+            {
+                var node = trafficLabel.RegReplace("<.*?>", "");
+                var fromid = trafficLabel.RegReplace(@".*<(\d+)-.*", "$1").ToInt32();
+                var toid = trafficLabel.RegReplace(@".*<.*-(.\d+)>", "$1").ToInt32();
+                Logger.Debug("GetTrafficNodeMembersFromLabel: Node: {0}  From: {1} To: {2}".FormatString(
+                    node,fromid,toid
+                    ));
+                var labeledNodes = trafficNodes
+                    .Where(s => s.NetworkNodeId.Contains(node) &&
+                        s.NetworkNodeId.GetTrafficNodeId() >= fromid
+                        && s.NetworkNodeId.GetTrafficNodeId() <= toid
+                        )
+                    .Select(s => s.NetworkNodeId)
+                    .OrderBy(o => o)
+                    .ToList();
+                return labeledNodes; 
+            }
+            return new List<string>();
+        }
 
+        public static int GetTrafficNodeId(this string trafficNodeId)
+        {
+            return trafficNodeId.RegReplace(@".*<(\d+)>", "$1").Convert<int>();
+        }
+        
         public static List<LabeledString> LabelTrafficNodeSplit(this List<string> strList, int splitNumber = 50)
         {
             //http://stackoverflow.com/questions/21283581/how-to-group-list-and-split-every-n-records
@@ -52,22 +76,6 @@ namespace Foreshow.Helper.FET.Helpers
             return labeledList;
         }
 
-        public static List<LabeledString> LabelTrafficNode(this List<string> strList)
-        {
-            List<LabeledString> labeledList = strList.GroupBy(
-                s => new
-                {
-                    node = s.RegReplace(@"<(.*)>", ""),
-                    id = s.RegReplace(@".*?<(.*)>", "$1").RegReplace(".", "x")
-                }
-                ).Select(g => new LabeledString
-                {
-                    Label = "{0}<{1}>".FormatString(g.Key.node, g.Key.id),
-                    Count = g.Count(),
-                    Members = g.ToList()
-                }).ToList();
-            return labeledList;
-        }
 
         public static SummaryAnalysis GetSummaryAnalysis(this TrafficNodes trafficNodes)
         {
@@ -228,6 +236,20 @@ namespace Foreshow.Helper.FET.Helpers
         {
             try
             {
+                if (filter.IsEmpty())
+                {
+                    Logger.Debug("Filter: No Filter return All.");
+                    //no filter Return all.
+                    return nodeList;
+                }
+                var searchFilter = filter.Clone();
+                var memoryNodes = TrafficNodesMemories.GetNodes(searchFilter);
+                if (memoryNodes.Any())
+                {
+                    Logger.Debug("Filter: Return from Memory Filter");
+                    return memoryNodes;
+                }
+
                 if (!filter.GroupId.IsEmpty() && !filter.GroupId.Trim().IsEmpty())
                 {
                     filter.GroupIds.AddRange(
@@ -239,8 +261,12 @@ namespace Foreshow.Helper.FET.Helpers
                     filter.NetworkNodeIds.AddRange(
                         filter.NetworkNodeId.Trim().Split(filter.SplitBy)
                         );
+                    //Add Label Nodes
+                    filter.NetworkNodeIds.AddRange(
+                        nodeList.GetTrafficNodeMembersFromLabel(filter.NetworkNodeId)
+                        );
                 }
-                return nodeList
+                var filterNode =  nodeList
                     .Where(n =>
                         (filter.NetworkNodeIds.Count == 0 ||
                           filter.NetworkNodeIds.Any(f => n.NetworkNodeId.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
@@ -287,10 +313,14 @@ namespace Foreshow.Helper.FET.Helpers
                         (filter.UniversalThroughputOutboundBPS.IsNull() ||
                          filter.UniversalThroughputOutboundBPS.Includes(n.UniversalThroughputOutboundBPS))
                     ).ToList().ToTrafficNodes();
+
+                Logger.Debug("Filter: Save to Memory Filter");
+                TrafficNodesMemories.SaveMemory(searchFilter, filterNode);
+                return filterNode;
             }
             catch (Exception exp)
             {
-                Logger.Error("TrafficNodes Filter Error", exp);
+                Logger.Error("Filter: TrafficNodes Filter Error", exp);
                 return new TrafficNodes();
             }
         }

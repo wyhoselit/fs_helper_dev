@@ -221,7 +221,7 @@ namespace Foreshow.Helper.FET
             {
                 // Need to Check any new Raw data.
                 //update or get new .
-                UpdateTrafficRawLog();
+                UpdateTrafficRawLog(true);
             }
             if (_trafficNodes.IsNull()) _trafficNodes = new TrafficNodes();
             return _trafficNodes;
@@ -247,6 +247,10 @@ namespace Foreshow.Helper.FET
             }
         }
 
+        public void UpdateTrafficRawLog()
+        {
+            UpdateTrafficRawLog(false);
+        }
         #region Call Async Method
 
         private void AsyncCompleted()

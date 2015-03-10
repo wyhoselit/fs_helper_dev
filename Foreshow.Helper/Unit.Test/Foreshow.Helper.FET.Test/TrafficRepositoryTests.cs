@@ -243,6 +243,51 @@ namespace Foreshow.Helper.FET.Tests
 
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodesEmptyFilterTest()
+        {
+            var filter = new TrafficFilter();
+            TrafficNodes trafficNodes = _trafficRepo.GetTrafficNodes(filter);
+            Assert.AreNotEqual(0, trafficNodes.Count);
+            var filter2 = new TrafficFilter
+            {
+                GroupId = "",
+                NetworkNodeId = ""
+            };
+            trafficNodes = _trafficRepo.GetTrafficNodes(filter2);
+            Assert.AreNotEqual(0, trafficNodes.Count);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodesFilterMemoryTest()
+        {
+            var filter = new TrafficFilter
+            {
+                GroupId = "FKHPE.JRT001"
+            };
+            TrafficNodes trafficNodes = _trafficRepo.GetTrafficNodes(filter);
+            Assert.AreNotEqual(0, trafficNodes.Count);
+            Console.WriteLine("TrafficNodes Info: \n {0}",
+                trafficNodes.Information);
+            trafficNodes.PrintTrafficNode("Sample In Group Filter " + filter.GroupId);
+
+            for (int i = 0; i < 20; i++)
+            {
+                var filter2 = new TrafficFilter();
+                filter2.GroupId = "FKHPE.JRT001";
+                trafficNodes = _trafficRepo.GetTrafficNodes(filter2);
+                Assert.AreNotEqual(0, trafficNodes.Count);
+                Console.WriteLine("TrafficNodes Info: \n {0}",
+                    trafficNodes.Information);
+                trafficNodes.PrintTrafficNode("Sample In Group Filter " + filter.GroupId);
+ 
+            }
+           
+        }
+
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNode")]
         public void GetTrafficNodesFilterSplitTest()
         {
             var filter = new TrafficFilter
@@ -491,17 +536,76 @@ namespace Foreshow.Helper.FET.Tests
         [TestCategory("Traffic.Repo.TrafficNodeGroup")]
         public void GetTrafficGroupIdListFilterSplitTest()
         {
+            //arrange
+            int totalGroup = 112;
+
             var filter = new TrafficFilter
             {
                 GroupId = "ks- fkh fnh fnl "
             };
             List<TrafficGroupIdListView> groupIdViewLists = _trafficRepo.GetTrafficGroupIdList(filter);
             Assert.AreNotEqual(0, groupIdViewLists.Count);
+            Assert.AreNotEqual(totalGroup, groupIdViewLists.Count);
+
             Console.WriteLine("Total GroupId List: {0}", groupIdViewLists.Count);
             foreach (var trafficGroupIdListView in groupIdViewLists.OrderBy(o=>o.GroupId))
             {
                 Console.WriteLine("GroupId: {0}",trafficGroupIdListView.GroupId);
             }
+            //groupIdViewLists.DebugPrintGroupIdList();
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupIdListFilterNodeLabelStyleTest()
+        {
+            //arrange
+            int totalGroup = 112;
+
+            var filter = new TrafficFilter
+            {
+                NetworkNodeId = "FKHPE.JRT003_If<1-286>"
+            };
+            List<TrafficGroupIdListView> groupIdViewLists = _trafficRepo.GetTrafficGroupIdList(filter);
+            Assert.AreNotEqual(0, groupIdViewLists.Count);
+            Assert.AreNotEqual(totalGroup, groupIdViewLists.Count);
+
+            Console.WriteLine("Total GroupId List: {0}", groupIdViewLists.Count);
+            foreach (var trafficGroupIdListView in groupIdViewLists.OrderBy(o => o.GroupId))
+            {
+                Console.WriteLine("GroupId: {0}", trafficGroupIdListView.GroupId);
+                foreach (var trafficNode in trafficGroupIdListView.TrafficNodeList)
+                {
+                    Console.WriteLine("TrafficNode: {0}", trafficNode);
+                }
+            }
+
+            //groupIdViewLists.DebugPrintGroupIdList();
+        }
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupIdSingleFilterNodeLabelStyleTest()
+        {
+            //arrange
+            int totalGroup = 112;
+
+            var filter = new TrafficFilter
+            {
+                NetworkNodeId = "FNLPE.JRT003_If<1-587>"
+//                NetworkNodeId = "FKHPE.JRT003_If<1-986>"
+            };
+            var groupIdView = _trafficRepo.GetTrafficGroupIdSingle(filter);
+            Assert.AreNotEqual(0, groupIdView.Count);
+            Assert.AreNotEqual(totalGroup, groupIdView.Count);
+
+            Console.WriteLine("Total GroupId List: {0}", groupIdView.Count);
+            Console.WriteLine("GroupId: {0}", groupIdView.GroupId);
+            foreach (var trafficNode in groupIdView.TrafficNodeList)
+                {
+                    Console.WriteLine("TrafficNode: {0}", trafficNode);
+                }
+            
+
             //groupIdViewLists.DebugPrintGroupIdList();
         }
 

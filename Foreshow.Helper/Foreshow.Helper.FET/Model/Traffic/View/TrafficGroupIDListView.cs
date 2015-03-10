@@ -49,6 +49,11 @@ namespace Foreshow.Helper.FET.Model
             }
         }
 
+        public override string ToString()
+        {
+            return Information;
+        }
+
         public List<LabeledString> TrafficNodeLabel(int splitNumber = 50)
         {
             //return TrafficNodeList.LabelByLeftPercent(leftPercent);

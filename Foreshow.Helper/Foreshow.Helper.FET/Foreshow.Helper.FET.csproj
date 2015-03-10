@@ -102,6 +102,7 @@
     <Compile Include="Model\Analysis.cs" />
     <Compile Include="Model\AutoMapperConfiguration.cs" />
     <Compile Include="Model\Traffic\SummaryAnalysis.cs" />
+    <Compile Include="Model\Traffic\TrafficNodesMemory.cs" />
     <Compile Include="Model\Traffic\TrafficRawAutoMapProfile.cs" />
     <Compile Include="Model\Traffic\TrafficNodeInfo.cs" />
     <Compile Include="Model\Traffic\TrafficFilter.cs" />

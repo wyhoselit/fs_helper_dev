@@ -97,5 +97,6 @@ namespace Foreshow.Helper.FET
 
         Task<TrafficNodes> UpdateTrafficLogsAsync();
         void UpdateTrafficRawLog(bool async = true);
+        void UpdateTrafficRawLog();
     }
 }

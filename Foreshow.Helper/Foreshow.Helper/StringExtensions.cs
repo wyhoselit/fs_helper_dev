@@ -16,6 +16,15 @@ namespace Foreshow.Helper
 {
     public static class StringExtensions
     {
+        public static bool IsEqual(this List<string> soureList, List<string> targetList, StringComparer stringComparer)
+        {
+            //http://www.dotnetperls.com/sequenceequal
+            if(soureList.Count != targetList.Count) return false;
+
+            return soureList.OrderBy(o => o).SequenceEqual(
+                targetList.OrderBy(o => o), stringComparer
+                );
+        }
         
         public static bool Contains(this string target, string value, StringComparison comparison)
         {
