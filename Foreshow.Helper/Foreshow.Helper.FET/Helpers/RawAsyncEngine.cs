@@ -89,7 +89,7 @@ namespace Foreshow.Helper.FET.Helpers
                     _configuration.HistoryFolder,
                     _configuration.LogFolderInformation()
                 );
-            Logger.Error(message);
+            Logger.Info(message);
             return null;
         }
 
@@ -200,9 +200,11 @@ namespace Foreshow.Helper.FET.Helpers
                 indexList.Count,
                 _configuration.LogFolder
                 ));
-            List<Task<LogHistory>> tasksNodes = Enumerable.ToList(indexList
-                .Select(s => s.CurrentFileName)
-                .Select(ParseLogSaveHistoryAsync<T>));
+            List<Task<LogHistory>> tasksNodes = new List<Task<LogHistory>>();
+            foreach (Task<LogHistory> task in 
+                indexList.Select(s => s.CurrentFileName)
+                .Select(ParseLogSaveHistoryAsync<T>))
+                tasksNodes.Add(task);
 
             Logger.Debug("UpdateAllRawHistory: Waiting for task complete.");
             //Wait all task done.
@@ -326,20 +328,29 @@ namespace Foreshow.Helper.FET.Helpers
 
         private void SaveCacheProcess(Object obj, string currentFile)
         {
+            
             currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Success);
-
+            Logger.Debug("SaveCacheProcess: Successed");
             OperationStatus saveCacheState = SaveCacheFile(obj, _configuration.CacheFolder);
             if (saveCacheState.Status)
             {
-                currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Cached);
+                var cacheFile = (string) saveCacheState.Data;
+                currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Cached,
+                    cacheFile);
+                Logger.Debug("SaveCacheProcess: Cached");
                 _configuration.CleanCache();
+                Logger.Debug("SaveCacheProcess: CleanCached");
             }
 
             OperationStatus saveHistoryState = SaveCacheFile(obj, _configuration.HistoryFolder);
             if (saveHistoryState.Status)
             {
-                _configuration.LogFileProcess(currentFile, LogProcessState.Saved);
+                var historyFile = (string) saveHistoryState.Data;
+                _configuration.LogFileProcess(currentFile, LogProcessState.Saved,
+                    historyFile: historyFile);
+                Logger.Debug("SaveCacheProcess: History Saved");
                 _configuration.CleanHistory();
+                Logger.Debug("SaveCacheProcess: Clean History");
             }
             else
             {
@@ -367,6 +378,7 @@ namespace Foreshow.Helper.FET.Helpers
                 }
 
                 historyData.WriteBinaryFile(fileName);
+                opStatus.Data = fileName;
 
                 Logger.Debug("SaveCacheFile: {0} Cache Saved.".FormatString(
                     fileName

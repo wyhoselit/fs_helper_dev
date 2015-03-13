@@ -16,6 +16,8 @@ namespace Foreshow.Helper.FET.Model
 
         public string FileName { get; set; }
         public string CurrentFileName { get; set; }
+        public string CacheFileName { get; set; }
+        public string HistoryFileName { get; set; }
         public LogProcessState State { get; set; }
         public DateTime ModifiedTime { get; set; }
         public int RetryTime { get; set; }
@@ -33,7 +35,7 @@ namespace Foreshow.Helper.FET.Model
     {
         public DateTime Time { get; set; }
         public LogProcessState ProcessSate { get; set; }
-        public string ErrorMessage { get; set; }
+        public string Message { get; set; }
     }
 
     public enum LogProcessState
@@ -72,13 +74,16 @@ namespace Foreshow.Helper.FET.Model
         {
             try
             {
-                return indexList.First(c =>
+                Logger.Debug("GetCurrentIndex: for File {0}".FormatString(fileName));
+                return indexList.FirstOrDefault(c =>
                 c.FileName.Equals(fileName) ||
                 c.CurrentFileName.Equals(fileName)
-                );
+                )
+                ;
             }
             catch (Exception exp)
             {
+                Logger.Debug(indexList.ToJson());
                 Logger.Error("GetCurrentIndex: Error", exp);
                 return new LogFileIndex();
             }
@@ -96,6 +101,7 @@ namespace Foreshow.Helper.FET.Model
             }
         }
 
+
         public static List<LogFileIndex> UpdateCurrent(this List<LogFileIndex> indexList
             , string currentFile
             , string newFileName
@@ -112,10 +118,7 @@ namespace Foreshow.Helper.FET.Model
                         );
                     if (updateIndex.IsNotNull())
                     {
-                        updateIndex.CurrentFileName = newFileName.IsEmpty() ? updateIndex.CurrentFileName : newFileName;
-                        updateIndex.State = state;
-                        updateIndex.HistoryList.Add(
-                            DateTime.Now, state, message);
+                        updateIndex =  updateIndex.UpdateCurrent(newFileName, state, message);
                         indexList.InsertOrUpdate(updateIndex);
                     }
                     else
@@ -131,6 +134,18 @@ namespace Foreshow.Helper.FET.Model
 
 
             return indexList;
+        }
+
+        public static LogFileIndex UpdateCurrent(this LogFileIndex updateIndex,
+            string newFileName, 
+            LogProcessState state, 
+            string message ="")
+        {
+            updateIndex.CurrentFileName = newFileName.IsEmpty() ? updateIndex.CurrentFileName : newFileName;
+            updateIndex.State = state;
+            updateIndex.HistoryList.Add(
+                DateTime.Now, state, message);
+            return updateIndex;
         }
 
         //http://stackoverflow.com/questions/8391885/storing-data-into-list-with-class
@@ -167,30 +182,38 @@ namespace Foreshow.Helper.FET.Model
             logIndex.HistoryList.Add(currentIndex.ModifiedTime, currentIndex.State);
             return logIndex;
         }
-
-        public static List<LogFileIndex> InsertOrUpdate(this List<LogFileIndex> logIndexList, LogFileIndex logIndex)
+        
+        public static List<LogFileIndex> InsertOrUpdate(this List<LogFileIndex> logIndexList, LogFileIndex updateIndex)
         {
             try
             {
-                IEnumerable<LogFileIndex> toUpdateIndex = logIndexList.Where(f => f.FileName == logIndex.FileName);
-
+                IEnumerable<LogFileIndex> toUpdateIndex = logIndexList
+                    .Where(f => f.FileName.Equals(updateIndex.FileName));
+                Logger.Debug("InsertOrUpdate: toUpdateIndex: " + toUpdateIndex.ToJson());
+                Logger.Debug("InsertOrUpdate: updateIndex: " + updateIndex.ToJson());
                 if (toUpdateIndex.Any())
                 {
                     //https://rajatmig29.wordpress.com/2012/09/26/search-for-item-in-list-and-update-it-using-linq/
-                    logIndexList.Where(f => f.FileName == logIndex.FileName)
-                        .Select(u =>
+                   return logIndexList.Where(
+                        w => w.FileName.Equals(updateIndex.FileName)
+                        )
+                        .Select(i =>
                         {
-                            u = logIndex; //if caller need to call Combine by itself. in here replace it.
-                            return u;
-                        }).ToList();
+                            i = updateIndex;
+                            return i;
+                        }
+                        ).ToList();
+
+//                  Logger.Debug("InsertOrUpdate: logIndexList: "+ logIndexList.ToJson());
                 }
                 else
                 {
-                    logIndexList.Add(logIndex);
+                    logIndexList.Add(updateIndex);
                 }
             }
             catch (Exception exp)
             {
+                Logger.Error("updateIndex: " + updateIndex.ToJson());
                 Logger.Error("InsertOrUpdate Error", exp);
             }
 
@@ -207,7 +230,7 @@ namespace Foreshow.Helper.FET.Model
             {
                 Time = time,
                 ProcessSate = processState,
-                ErrorMessage = errorMessage
+                Message = errorMessage
             };
             processing.Add(processingHistory);
         }

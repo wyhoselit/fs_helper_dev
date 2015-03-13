@@ -249,7 +249,10 @@ namespace Foreshow.Helper.FET
 
         public void UpdateTrafficRawLog()
         {
-            UpdateTrafficRawLog(false);
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
+            Logger.Debug("UpdateTrafficRawLog: Update Raw Log");
+            rawAsyncEngine.UpdateAllRawHistory<TrafficNodes>();
+            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
         }
         #region Call Async Method
 

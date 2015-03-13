@@ -204,27 +204,27 @@ namespace Foreshow.Helper.FET.Helpers
                 allFiles.FileInfoInformation()
                 );
 
-            info = info.Add("Top 5 Biggest Files\n=======================");
-            info = allFiles.OrderByDescending(o => o.Length).Take(5)
-                .Aggregate(info, (current, fileInfo) =>
-                    current.Add(
-                        "\tFile Name: {0}\n Size: {1}".FormatString(fileInfo.FullName,
-                            fileInfo.Length.ToDisplayBandwidth("bytes")),
-                        "\tCreation Time: {0}".FormatString(fileInfo.CreationTime.ToTimeRange(DateTime.Now)),
-                        "\tLastAccessTime: {0}".FormatString(fileInfo.LastAccessTime.ToTimeRange(DateTime.Now)),
-                        "\tLastWriteTime: {0}".FormatString(fileInfo.LastWriteTime.ToTimeRange(DateTime.Now))
-                        , ""));
-            info = info.Add("Top 5 Oldest Write Files\n=======================");
-            info = allFiles.OrderBy(o => o.LastWriteTime).Take(5)
-                .Aggregate(info, (current, fileInfo)
-                    => current.Add(
-                        "\tFile Name: {0}\n Size: {1}".FormatString(fileInfo.FullName,
-                            fileInfo.Length.ToDisplayBandwidth("bytes")),
-                        "\tCreation Time: {0}".FormatString(fileInfo.CreationTime.ToTimeRange(DateTime.Now)),
-                        "\tLastAccessTime: {0}".FormatString(fileInfo.LastAccessTime.ToTimeRange(DateTime.Now)),
-                        "\tLastWriteTime: {0}".FormatString(fileInfo.LastWriteTime.ToTimeRange(DateTime.Now))
-                        , "")
-                );
+//            info = info.Add("Top 5 Biggest Files\n=======================");
+//            info = allFiles.OrderByDescending(o => o.Length).Take(5)
+//                .Aggregate(info, (current, fileInfo) =>
+//                    current.Add(
+//                        "\tFile Name: {0}\n Size: {1}".FormatString(fileInfo.FullName,
+//                            fileInfo.Length.ToDisplayBandwidth("bytes")),
+//                        "\tCreation Time: {0}".FormatString(fileInfo.CreationTime.ToTimeRange(DateTime.Now)),
+//                        "\tLastAccessTime: {0}".FormatString(fileInfo.LastAccessTime.ToTimeRange(DateTime.Now)),
+//                        "\tLastWriteTime: {0}".FormatString(fileInfo.LastWriteTime.ToTimeRange(DateTime.Now))
+//                        , ""));
+//            info = info.Add("Top 5 Oldest Write Files\n=======================");
+//            info = allFiles.OrderBy(o => o.LastWriteTime).Take(5)
+//                .Aggregate(info, (current, fileInfo)
+//                    => current.Add(
+//                        "\tFile Name: {0}\n Size: {1}".FormatString(fileInfo.FullName,
+//                            fileInfo.Length.ToDisplayBandwidth("bytes")),
+//                        "\tCreation Time: {0}".FormatString(fileInfo.CreationTime.ToTimeRange(DateTime.Now)),
+//                        "\tLastAccessTime: {0}".FormatString(fileInfo.LastAccessTime.ToTimeRange(DateTime.Now)),
+//                        "\tLastWriteTime: {0}".FormatString(fileInfo.LastWriteTime.ToTimeRange(DateTime.Now))
+//                        , "")
+//                );
             Logger.Debug(info);
             return info;
         }
@@ -233,24 +233,27 @@ namespace Foreshow.Helper.FET.Helpers
 
         #region LogIndex
 
-        public static string LogFileProcess(this LogFileConfiguration config, string currentFileName,
-            LogProcessState processState)
+        public static string LogFileProcess(this LogFileConfiguration config
+            , string currentFileName,
+            LogProcessState processState
+            ,string cacheFile = ""
+            ,string historyFile = "")
         {
             IFileHelper fileHelper = new FileHelper();
             try
             {
                 List<LogFileIndex> logIndex = config.GetIndexFile();
                 LogFileIndex currentIndex = logIndex.GetCurrentIndex(currentFileName);
-                string moveFileName = "";
+                string moveFileName = String.Empty;
                 if (processState == LogProcessState.Deleted)
                 {
                     //Delete File
                     OperationStatus opDelStatus = fileHelper.DeleteFile(currentIndex.CurrentFileName, 5);
                     if (opDelStatus.Status)
                     {
-                        config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
-                            , moveFileName
-                            , processState);
+                        currentIndex = currentIndex.UpdateCurrent(moveFileName, processState);
+                        config.AddOrUpdateLogIndex(currentIndex);
+                        
                         Logger.Info("LogFileProcess: Deleted {0} ".FormatString(
                             currentIndex.CurrentFileName
                             ));
@@ -262,11 +265,10 @@ namespace Foreshow.Helper.FET.Helpers
                         opDelStatus.Message,
                         opDelStatus.ExceptionMessage
                         );
-                    config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
-                        , moveFileName
-                        , processState
-                        , errMsg
-                        );
+
+                    currentIndex = currentIndex.UpdateCurrent(moveFileName, processState,errMsg);
+                    config.AddOrUpdateLogIndex(currentIndex);
+                        
                     Logger.Warn(errMsg);
                     return currentIndex.CurrentFileName;
                 }
@@ -293,12 +295,14 @@ namespace Foreshow.Helper.FET.Helpers
                         break;
                 }
 
+                if (cacheFile.Any()) currentIndex.CacheFileName = cacheFile;
+                if (historyFile.Any()) currentIndex.HistoryFileName = historyFile;
+
                 OperationStatus opStatus = fileHelper.MoveFile(currentIndex.CurrentFileName, moveFileName, 5);
                 if (opStatus.Status)
                 {
-                    config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
-                        , moveFileName
-                        , processState);
+                    currentIndex = currentIndex.UpdateCurrent(moveFileName, processState);
+                    config.AddOrUpdateLogIndex(currentIndex);
                     Logger.Debug("LogFileProcess: Move {0} to {1} ".FormatString(
                         currentIndex.CurrentFileName
                         , moveFileName
@@ -306,18 +310,14 @@ namespace Foreshow.Helper.FET.Helpers
                     return moveFileName;
                 }
 
-                config.AddOrUpdateCurrentFile(currentIndex.CurrentFileName
-                    , currentIndex.CurrentFileName
-                    , processState
-                    , "LogFileProcess: move File Error: {0} \n {1}".FormatString(
-                        opStatus.Message,
-                        opStatus.ExceptionMessage
-                        ));
-                Logger.Debug("LogFileProcess: move {0} File Error: {1} \n {2}".FormatString(
-                    currentIndex.CurrentFileName
-                    , opStatus.Message,
+                var errmsg = "LogFileProcess: move File Error: {0} \n {1}".FormatString(
+                    opStatus.Message,
                     opStatus.ExceptionMessage
-                    ));
+                    );
+                currentIndex = currentIndex.UpdateCurrent(moveFileName, processState,errmsg);
+                config.AddOrUpdateLogIndex(currentIndex);
+
+                Logger.Warn(errmsg);
             }
             catch (Exception exp)
             {
@@ -330,6 +330,25 @@ namespace Foreshow.Helper.FET.Helpers
         public static LogFileIndex GetCurrentIndex(this LogFileConfiguration config, string fileName)
         {
             return config.GetIndexFile().GetCurrentIndex(fileName);
+        }
+
+        public static OperationStatus AddOrUpdateLogIndex(this LogFileConfiguration config
+            , LogFileIndex currentIndex)
+        {
+            var opStatus = new OperationStatus { Status = true };
+            try
+            {
+                List<LogFileIndex> logIndex = config
+                                                .GetIndexFile()
+                                                .InsertOrUpdate(currentIndex);
+                config.SaveIndexFile(logIndex);
+                return opStatus;
+            }
+            catch (Exception exp)
+            {
+                Logger.Debug("AddOrUpdateLogIndex: currentIndex:\n " + currentIndex.ToJson());
+                return OperationStatus.CreateFromException("AddOrUpdateLogIndex: Error", exp);
+            }
         }
 
         public static OperationStatus AddOrUpdateCurrentFile(this LogFileConfiguration config
@@ -401,12 +420,32 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static List<LogFileIndex> GetIndexFileToUpdate(this LogFileConfiguration config)
         {
+            Logger.Debug("GetIndexFileToUpdate: GetIndexFile");
             List<LogFileIndex> indexList = config.GetIndexFile();
-
-            return indexList.Where(
+            var updateList = indexList.Where(
                 w => w.State == LogProcessState.Add ||
                      w.State == LogProcessState.Error
                 ).ToList();
+            //get Other Not complete state with not update for long time or file not lock??
+            var notFinishState = new List<LogProcessState>();
+            notFinishState.Add(LogProcessState.Lock);
+            notFinishState.Add(LogProcessState.Success);
+            notFinishState.Add(LogProcessState.Cached);
+            notFinishState.Add(LogProcessState.Saved);
+           //_configuration.LogFileProcess(currentFile, LogProcessState.Add)
+
+            var notFinishList = indexList.Where(
+                w => notFinishState.Contains(w.State)
+                    && DateTime.Now.Subtract(w.ModifiedTime) > TimeSpan.FromMinutes(1)
+                );
+            IFileHelper fileHelper = new FileHelper();
+            //Add Not Locked Files.
+            updateList.AddRange(
+                notFinishList
+                .Where(index => !fileHelper.IsFileLocked(index.CurrentFileName)
+                ));
+
+            return updateList;
         }
 
         public static List<LogFileIndex> GetIndexFile(this LogFileConfiguration config)

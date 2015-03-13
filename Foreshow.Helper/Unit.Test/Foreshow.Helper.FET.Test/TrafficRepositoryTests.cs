@@ -27,12 +27,47 @@ namespace Foreshow.Helper.FET.Tests
 
         [TestCategory("Traffic.Repo.FirstTime")]
         [TestMethod]
-        [Ignore]
+        //[Ignore]
+        public void SimulateTrafficRepoNotCompleteUpdateTest()
+        {
+            LogStateChangeInComplete();
+            _trafficRepo.UpdateTrafficRawLog();
+            var index = _trafficRepo.Configuration.GetIndexFile();
+            Console.WriteLine("index: \n {0}",index.ToJson(JsonFormatting.Indented));
+
+        }
+
+        public void LogStateChangeInComplete()
+        {
+
+            var index = _trafficRepo.Configuration.GetIndexFile();
+            foreach (var logFileIndex in index.Where(w => 
+                w.State != LogProcessState.Add ||
+                w.State != LogProcessState.Lock
+                ))
+            {
+
+                if (File.Exists(logFileIndex.CurrentFileName))
+                {
+                    _trafficRepo.Configuration.LogFileProcess(logFileIndex.CurrentFileName, LogProcessState.Lock);
+                }
+
+            }
+        }
+
+
+        [TestCategory("Traffic.Repo.FirstTime")]
+        [TestMethod]
+        //[Ignore]
         public void FirstTimeRunTrafficRepoAndGetDataTest()
         {
-            //Delete all Files in Log Folder;
+//            Backup IndexFile
+            InitTestLogReset();
+
+//            Delete all Files in Log Folder;
             InitTestCleanLogFolder();
             Stopwatch thisTimer = Stopwatch.StartNew();
+            _trafficRepo.Configuration.LogFileFilter.Add("delme");
             TrafficNode trafficNode = _trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
 
@@ -42,8 +77,27 @@ namespace Foreshow.Helper.FET.Tests
             Console.WriteLine("Span Time: {0}", thisTimer.Elapsed.ToFriendlyDisplay());
         }
 
+        public void InitTestLogReset()
+        {
+
+            var index = _trafficRepo.Configuration.GetIndexFile();
+            foreach (var logFileIndex in index)
+            {
+                var currentFile = Path.Combine(_trafficRepo.Configuration.LogFolder, logFileIndex.CurrentFileName);
+                Console.WriteLine("CurrentFile: {0}",currentFile);
+                if (File.Exists(currentFile))
+                {
+                    var logFile = Path.Combine(_trafficRepo.Configuration.LogFolder, logFileIndex.FileName);
+                    File.Move(logFileIndex.CurrentFileName, logFile);
+                }
+                
+            }
+        }
+
         public void InitTestCleanLogFolder()
         {
+            
+
             File.Delete(_trafficRepo.Configuration.IndexFile);
             Console.WriteLine("{0} File", _trafficRepo.Configuration.IndexFile);
             Assert.AreEqual(false, File.Exists(_trafficRepo.Configuration.IndexFile));
@@ -149,7 +203,7 @@ namespace Foreshow.Helper.FET.Tests
         [TestCategory("Traffic.Repo.Update")]
         public void UpdateTrafficRawLogTest()
         {
-            _trafficRepo.UpdateTrafficRawLog(false);
+            _trafficRepo.UpdateTrafficRawLog();
         }
 
         #endregion
