@@ -1,5 +1,9 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -33,10 +37,10 @@ namespace Foreshow.Helper.FET.Model
         }
 
         /// <summary>
-        /// Returns a Traffic Group View String.
+        ///     Returns a Traffic Group View String.
         /// </summary>
         /// <returns>
-        /// A <see cref="System.String" /> that represents this instance.
+        ///     A <see cref="System.String" /> that represents this instance.
         /// </returns>
         public override string ToString()
         {
@@ -47,8 +51,8 @@ namespace Foreshow.Helper.FET.Model
                 "Time: {0}".FormatString(Time.ToString("yyyy-MM-dd HH:mm:ss")),
                 "InterfaceIn/OutboundPPS: {0}/{1}".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
                 "UniversalIn/OutboundErrorPDU: {0}/{1}".FormatString(UniversalInboundErrorPDU, UniversalOutboundErrorPDU),
-                "UniversalThroughputIn/OutboundBPS: {0}/{1}".FormatString(UniversalThroughputInboundBPS,UniversalThroughputOutboundBPS)
-                
+                "UniversalThroughputIn/OutboundBPS: {0}/{1}".FormatString(UniversalThroughputInboundBPS,
+                    UniversalThroughputOutboundBPS)
                 );
             return info;
         }

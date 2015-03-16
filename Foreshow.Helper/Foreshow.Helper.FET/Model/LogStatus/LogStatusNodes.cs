@@ -1,8 +1,12 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {

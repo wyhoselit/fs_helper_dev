@@ -1,11 +1,9 @@
-﻿using System;
-using System.CodeDom;
+﻿#region
+
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using log4net.Repository.Hierarchy;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model.Traffic
 {
@@ -13,22 +11,20 @@ namespace Foreshow.Helper.FET.Model.Traffic
     {
         public TrafficFilter TrafficFilter { get; set; }
         public TrafficNodes TrafficNodes { get; set; }
-
     }
 
     public class TrafficNodesMemories : List<TrafficNodesMemory>
     {
         public TrafficNodesMemories()
         {
-            
         }
 
-        public TrafficNodesMemories(params  TrafficNodesMemory[] nodesMemory)
+        public TrafficNodesMemories(params TrafficNodesMemory[] nodesMemory)
         {
             foreach (var trafficNodesMemory in nodesMemory)
             {
                 SaveMemory(trafficNodesMemory);
-            }         
+            }
         }
 
         public TrafficNodes GetNodes(TrafficFilter trafficFilter)
@@ -42,7 +38,7 @@ namespace Foreshow.Helper.FET.Model.Traffic
         {
             return this.Where(
                 f => f.TrafficFilter.Equals(trafficFiler))
-                .DefaultIfEmpty( new TrafficNodesMemory())
+                .DefaultIfEmpty(new TrafficNodesMemory())
                 .First()
                 ;
         }
@@ -50,7 +46,7 @@ namespace Foreshow.Helper.FET.Model.Traffic
         public void SaveMemory(TrafficNodesMemory trafficNodesMemory)
         {
             var current = GetMemory(trafficNodesMemory.TrafficFilter);
-            this.Remove(current);
+            Remove(current);
             Add(trafficNodesMemory);
         }
 

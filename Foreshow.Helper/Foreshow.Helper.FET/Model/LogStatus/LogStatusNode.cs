@@ -1,6 +1,10 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.ComponentModel.DataAnnotations;
 using Foreshow.Helper.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -41,7 +45,7 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                string info = "".Add(
+                var info = "".Add(
                     "Id: {0} LogType: {1}\n".FormatString(Id, LogType),
                     " ===  ===  ===  ===  ===  ===  ===  === ",
                     "\n\tDateRange: {0}\n".FormatString(DateRange.ToTimeRange()),

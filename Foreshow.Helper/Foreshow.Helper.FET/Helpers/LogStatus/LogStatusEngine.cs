@@ -1,6 +1,10 @@
-﻿using System;
+﻿#region
+
+using System;
 using Foreshow.Helper.FET.Model;
 using log4net;
+
+#endregion
 
 // ReSharper disable once CheckNamespace
 
@@ -11,7 +15,7 @@ namespace Foreshow.Helper.FET.Helpers
         public LogStatusNodes GetLogStatusNodes()
         {
             var rawEngine = new RawAsyncEngine(_configuration);
-            LogHistory logLastHistory = rawEngine.GetNodes<LogStatusNodes>();
+            var logLastHistory = rawEngine.GetNodes<LogStatusNodes>();
             return logLastHistory.Data as LogStatusNodes;
         }
 

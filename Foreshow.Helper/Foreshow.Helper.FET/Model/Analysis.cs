@@ -1,4 +1,8 @@
-﻿using Itenso.TimePeriod;
+﻿#region
+
+using Itenso.TimePeriod;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -38,7 +42,7 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                string info = string.Empty;
+                var info = string.Empty;
                 info = info.Add(
                     "Time Range: {0}\n".FormatString(TimeRange),
                     "Total Count: {0}\n".FormatString(Count),

@@ -1,7 +1,11 @@
-﻿using System;
+﻿#region
+
+using System;
 using CsvHelper.Configuration;
 using CsvHelper.TypeConversion;
 using Foreshow.Helper.FET.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -34,7 +38,7 @@ namespace Foreshow.Helper.FET.Helpers
         public override object ConvertFromString(TypeConverterOptions options, string text)
         {
             double d;
-            bool success = double.TryParse(text, out d);
+            var success = double.TryParse(text, out d);
             return success ? d : -1;
         }
 

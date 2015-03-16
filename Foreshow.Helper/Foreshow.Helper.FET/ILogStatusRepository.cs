@@ -1,5 +1,9 @@
-﻿using System.Collections.Generic;
+﻿#region
+
+using System.Collections.Generic;
 using Foreshow.Helper.FET.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET
 {
@@ -14,7 +18,7 @@ namespace Foreshow.Helper.FET
         LogFileConfiguration Configuration { get; }
 
         /// <summary>
-        /// Gets all log status nodes.
+        ///     Gets all log status nodes.
         /// </summary>
         /// <returns></returns>
         LogStatusNodes GetAllLogStatusNodes();
@@ -53,12 +57,13 @@ namespace Foreshow.Helper.FET
         List<LogStatusGroupView> GetTypeStatusGroup(LogStatusFilter filter);
 
         /// <summary>
-        /// Gets LogStatus by Grouping Type, description2.
+        ///     Gets LogStatus by Grouping Type, description2.
         /// </summary>
         /// <returns></returns>
         List<LogStatusGroupView> GetTypeDescription2Group();
+
         /// <summary>
-        /// Gets LogStatus by Grouping Type, description2.
+        ///     Gets LogStatus by Grouping Type, description2.
         /// </summary>
         /// <param name="filter">The filter.</param>
         /// <returns></returns>

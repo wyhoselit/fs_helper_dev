@@ -1,7 +1,11 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Foreshow.Helper.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -44,9 +48,9 @@ namespace Foreshow.Helper.FET.Model
             get
             {
                 //no Log folder; do nothing
-                if(!Directory.Exists(LogFolder)) return null;
+                if (!Directory.Exists(LogFolder)) return null;
 
-                string cacheFolder = _cacheFolder;
+                var cacheFolder = _cacheFolder;
                 if (!cacheFolder.IsPathRooted())
                     cacheFolder = Path.Combine(_logFolder, _cacheFolder);
                 if (!Directory.Exists(cacheFolder))
@@ -69,7 +73,7 @@ namespace Foreshow.Helper.FET.Model
                 //no Log folder; do nothing
                 if (!Directory.Exists(LogFolder)) return null;
 
-                string historyFolder = _historyFolder;
+                var historyFolder = _historyFolder;
                 if (!historyFolder.IsPathRooted())
                     historyFolder = Path.Combine(_logFolder, _historyFolder);
 
@@ -102,7 +106,7 @@ namespace Foreshow.Helper.FET.Model
             {
                 //no Log folder; do nothing
                 if (!Directory.Exists(LogFolder)) return null;
-                string bkFolder = _backupFolder;
+                var bkFolder = _backupFolder;
                 if (!bkFolder.IsPathRooted()) bkFolder = Path.Combine(_logFolder, _backupFolder);
                 if (!Directory.Exists(bkFolder))
                 {
@@ -163,7 +167,7 @@ namespace Foreshow.Helper.FET.Model
                 //no Log folder; do nothing
                 if (!Directory.Exists(LogFolder)) return null;
 
-                string indexFolder = Path.Combine(LogFolder, ".index");
+                var indexFolder = Path.Combine(LogFolder, ".index");
                 if (!Directory.Exists(indexFolder))
                 {
                     Directory.CreateDirectory(indexFolder);

@@ -1,8 +1,12 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -22,23 +26,23 @@ namespace Foreshow.Helper.FET.Model
             {
                 try
                 {
-                    string info = String.Empty;
+                    var info = String.Empty;
                     info = info.Add(
                         "Group Id: {0}\n".FormatString(GroupId),
                         "# of Nodes: {0}\n".FormatString(Count)
                         );
 
-                    List<LabeledString> nodeLabels = TrafficNodeLabel();
+                    var nodeLabels = TrafficNodeLabel();
 
                     return nodeLabels.Take(5)
-                        .Aggregate(info, (current, label) 
-                                    => current
-                                    .Add("\t Node Label: {0}({1})\n \tSample 10 Member:{2}\n"
-                                    .FormatString(label.Label, 
-                                    label.Count, 
-                                    string.Join(", ", label.Members.Take(10)))
-                                    )
-                                    );
+                        .Aggregate(info, (current, label)
+                            => current
+                                .Add("\t Node Label: {0}({1})\n \tSample 10 Member:{2}\n"
+                                    .FormatString(label.Label,
+                                        label.Count,
+                                        string.Join(", ", label.Members.Take(10)))
+                                )
+                        );
                 }
                 catch (Exception exp)
                 {

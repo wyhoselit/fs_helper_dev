@@ -1,9 +1,13 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Serialization;
 using Foreshow.Helper.Model;
 using log4net;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -76,10 +80,10 @@ namespace Foreshow.Helper.FET.Model
             {
                 Logger.Debug("GetCurrentIndex: for File {0}".FormatString(fileName));
                 return indexList.FirstOrDefault(c =>
-                c.FileName.Equals(fileName) ||
-                c.CurrentFileName.Equals(fileName)
-                )
-                ;
+                    c.FileName.Equals(fileName) ||
+                    c.CurrentFileName.Equals(fileName)
+                    )
+                    ;
             }
             catch (Exception exp)
             {
@@ -87,7 +91,6 @@ namespace Foreshow.Helper.FET.Model
                 Logger.Error("GetCurrentIndex: Error", exp);
                 return new LogFileIndex();
             }
-            
         }
 
         public static void AddRange(this List<LogFileIndex> indexList,
@@ -95,7 +98,7 @@ namespace Foreshow.Helper.FET.Model
         {
             if (indexList.IsNull()) throw new NullReferenceException();
 
-            foreach (string fileName in fileNames)
+            foreach (var fileName in fileNames)
             {
                 indexList.Add(fileName);
             }
@@ -112,13 +115,13 @@ namespace Foreshow.Helper.FET.Model
             {
                 if (!currentFile.IsEmpty())
                 {
-                    LogFileIndex updateIndex = indexList.First(
+                    var updateIndex = indexList.First(
                         o => o.CurrentFileName.Equals(currentFile) ||
                              o.FileName.Equals(currentFile)
                         );
                     if (updateIndex.IsNotNull())
                     {
-                        updateIndex =  updateIndex.UpdateCurrent(newFileName, state, message);
+                        updateIndex = updateIndex.UpdateCurrent(newFileName, state, message);
                         indexList.InsertOrUpdate(updateIndex);
                     }
                     else
@@ -137,9 +140,9 @@ namespace Foreshow.Helper.FET.Model
         }
 
         public static LogFileIndex UpdateCurrent(this LogFileIndex updateIndex,
-            string newFileName, 
-            LogProcessState state, 
-            string message ="")
+            string newFileName,
+            LogProcessState state,
+            string message = "")
         {
             updateIndex.CurrentFileName = newFileName.IsEmpty() ? updateIndex.CurrentFileName : newFileName;
             updateIndex.State = state;
@@ -182,19 +185,19 @@ namespace Foreshow.Helper.FET.Model
             logIndex.HistoryList.Add(currentIndex.ModifiedTime, currentIndex.State);
             return logIndex;
         }
-        
+
         public static List<LogFileIndex> InsertOrUpdate(this List<LogFileIndex> logIndexList, LogFileIndex updateIndex)
         {
             try
             {
-                IEnumerable<LogFileIndex> toUpdateIndex = logIndexList
+                var toUpdateIndex = logIndexList
                     .Where(f => f.FileName.Equals(updateIndex.FileName));
                 Logger.Debug("InsertOrUpdate: toUpdateIndex: " + toUpdateIndex.ToJson());
                 Logger.Debug("InsertOrUpdate: updateIndex: " + updateIndex.ToJson());
                 if (toUpdateIndex.Any())
                 {
                     //https://rajatmig29.wordpress.com/2012/09/26/search-for-item-in-list-and-update-it-using-linq/
-                   return logIndexList.Where(
+                    return logIndexList.Where(
                         w => w.FileName.Equals(updateIndex.FileName)
                         )
                         .Select(i =>
@@ -206,10 +209,7 @@ namespace Foreshow.Helper.FET.Model
 
 //                  Logger.Debug("InsertOrUpdate: logIndexList: "+ logIndexList.ToJson());
                 }
-                else
-                {
-                    logIndexList.Add(updateIndex);
-                }
+                logIndexList.Add(updateIndex);
             }
             catch (Exception exp)
             {

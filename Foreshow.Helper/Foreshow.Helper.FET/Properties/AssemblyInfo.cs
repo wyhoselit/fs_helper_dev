@@ -1,6 +1,10 @@
-﻿using System.Reflection;
+﻿#region
+
+using System.Reflection;
 using System.Runtime.InteropServices;
 using log4net.Config;
+
+#endregion
 
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
@@ -33,8 +37,8 @@ using log4net.Config;
 //      Revision
 //
 
-[assembly: AssemblyVersion("1.2015.2.15")]
-[assembly: AssemblyFileVersion("1.2015.2.15")]
+[assembly: AssemblyVersion("1.2015.3.15")]
+[assembly: AssemblyFileVersion("1.2015.3.15")]
 
 // Log4Net configuration file location
 //http://stackoverflow.com/questions/1028375/how-do-you-configure-and-enable-log4net-for-a-stand-alone-class-library-assembly

@@ -1,4 +1,8 @@
-﻿using System;
+﻿#region
+
+using System;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -35,7 +39,7 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                string info = "";
+                var info = "";
 
                 info = info.Add(
                     "GroupId: {0} \n NodeId: {1}\n".FormatString(GroupId, NetworkNodeId),

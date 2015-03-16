@@ -1,12 +1,15 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Model;
 using log4net;
+
+#endregion
 
 namespace Foreshow.Helper.FET
 {
@@ -45,7 +48,7 @@ namespace Foreshow.Helper.FET
             }
             //AutoMapperConfiguration.Configuration();
             _configuration = configuration;
-            
+
             _trafficEngine = new TrafficEngine(_configuration);
         }
 
@@ -56,7 +59,7 @@ namespace Foreshow.Helper.FET
 
         private void SetTrafficLogFile()
         {
-            string appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
+            var appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
             _trafficLogFile = Path.Combine(appBaseDir, _trafficLogFile);
         }
 
@@ -74,7 +77,7 @@ namespace Foreshow.Helper.FET
             //var rawEngine = new TrafficRawAsyncEngine(_configuration);
 //            return await rawEngine.TrafficNodesFromRawSaveHistory();
             var rawEngine = new RawAsyncEngine(_configuration);
-            LogHistory logHistory = await rawEngine.UpdateAllRawHistoryAsync<TrafficNodes>();
+            var logHistory = await rawEngine.UpdateAllRawHistoryAsync<TrafficNodes>();
             return logHistory.Data as TrafficNodes;
         }
 
@@ -95,7 +98,7 @@ namespace Foreshow.Helper.FET
 
         public TrafficNode GetTrafficNodeSingle(TrafficFilter filter)
         {
-            TrafficNodes trafficNodes = GetCacheNodes();
+            var trafficNodes = GetCacheNodes();
             Logger.Debug("GetTrafficSingleNode: {0}".FormatString(
                 filter.ToString()));
             if (!trafficNodes.Any()) return new TrafficNode();
@@ -112,7 +115,7 @@ namespace Foreshow.Helper.FET
 
         public TrafficNodes GetTrafficNodes(TrafficFilter filter)
         {
-            TrafficNodes trafficNodes = GetCacheNodes();
+            var trafficNodes = GetCacheNodes();
             Logger.Debug("GetTrafficNodes: Call GetTrafficNodes ");
             if (trafficNodes.Count == 0) return new TrafficNodes();
             AsyncCompleted();
@@ -145,7 +148,7 @@ namespace Foreshow.Helper.FET
 
         public List<TrafficGroupView> GetTrafficGroupSummary(TrafficFilter filter)
         {
-            TrafficNodes trafficNodes = GetCacheNodes();
+            var trafficNodes = GetCacheNodes();
             Logger.Debug("GetTrafficGroupSummary: Call GetTrafficGroupSummary ");
             var trafficGroupView = new List<TrafficGroupView>();
             if (!trafficNodes.Any())
@@ -173,7 +176,7 @@ namespace Foreshow.Helper.FET
         {
             return GetTrafficGroupIdList(trafficFilter)
                 .DefaultIfEmpty(
-                new TrafficGroupIdListView()
+                    new TrafficGroupIdListView()
                 ).First();
         }
 
@@ -185,7 +188,7 @@ namespace Foreshow.Helper.FET
         public List<TrafficGroupIdListView> GetTrafficGroupIdList(TrafficFilter filter)
         {
             Logger.Debug("GetTrafficGroupIdList: Call GetTrafficGroupIDList ");
-            TrafficNodes trafficNodes = GetCacheNodes();
+            var trafficNodes = GetCacheNodes();
             if (trafficNodes.Any())
             {
                 return trafficNodes.Filter(filter)
@@ -254,6 +257,7 @@ namespace Foreshow.Helper.FET
             rawAsyncEngine.UpdateAllRawHistory<TrafficNodes>();
             Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
         }
+
         #region Call Async Method
 
         private void AsyncCompleted()

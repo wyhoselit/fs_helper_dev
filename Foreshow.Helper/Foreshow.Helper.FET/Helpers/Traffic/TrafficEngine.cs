@@ -1,8 +1,13 @@
-﻿using System;
+﻿#region
+
+using System;
 using Foreshow.Helper.FET.Model;
 using log4net;
 
+#endregion
+
 // ReSharper disable once CheckNamespace
+
 namespace Foreshow.Helper.FET.Helpers
 {
     public class TrafficEngine
@@ -10,7 +15,7 @@ namespace Foreshow.Helper.FET.Helpers
         public TrafficNodes GetTrafficNodes()
         {
             var rawEngine = new RawAsyncEngine(_configuration);
-            LogHistory logLastHistory = rawEngine.GetNodes<TrafficNodes>();
+            var logLastHistory = rawEngine.GetNodes<TrafficNodes>();
             return logLastHistory.Data as TrafficNodes;
         }
 

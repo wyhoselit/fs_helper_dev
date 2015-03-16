@@ -1,8 +1,12 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using AutoMapper;
 using Foreshow.Helper.FET.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -41,13 +45,13 @@ namespace Foreshow.Helper.FET.Helpers
             return nodeList
                 .Where(n =>
                     (!filter.Ids.Any() ||
-                     filter.Ids.Any(f => n.Id.Contains(f,StringComparison.OrdinalIgnoreCase))) &&
+                     filter.Ids.Any(f => n.Id.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
                     (!filter.LogTypes.Any() ||
-                      filter.LogTypes.Any(f => n.LogType.Contains(f,StringComparison.OrdinalIgnoreCase))) &&
+                     filter.LogTypes.Any(f => n.LogType.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
                     (filter.NetworkType.IsEmpty() ||
                      (n.NetworkType ?? string.Empty).ToLower().Contains((filter.NetworkType ?? string.Empty).ToLower())) &&
                     (!filter.HostNames.Any() ||
-                     filter.HostNames.Any(f => n.HostName.Contains(f,StringComparison.OrdinalIgnoreCase))) &&
+                     filter.HostNames.Any(f => n.HostName.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
                     (filter.Description.IsEmpty() ||
                      (n.Description ?? string.Empty).ToLower().Contains((filter.Description ?? string.Empty).ToLower())) &&
                     (filter.Description2.IsEmpty() ||

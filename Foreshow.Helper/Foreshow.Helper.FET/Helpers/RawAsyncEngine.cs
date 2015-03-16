@@ -1,4 +1,6 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -7,6 +9,8 @@ using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
 using log4net;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -46,7 +50,7 @@ namespace Foreshow.Helper.FET.Helpers
         public LogHistory GetNodes<T>()
         {
             Logger.Debug("GetNodes: GetNodes From Cache.");
-            LogHistory nodesData = GetLastHistoryData();
+            var nodesData = GetLastHistoryData();
             if (nodesData.IsNull())
             {
                 Logger.Debug("GetNodes: Nodes From Raw.");
@@ -57,7 +61,7 @@ namespace Foreshow.Helper.FET.Helpers
 
         private LogHistory GetRawData<T>()
         {
-           return UpdateAllRawHistory<T>();
+            return UpdateAllRawHistory<T>();
 //            UpdateAllRawHistory<T>();
             //Logger.Debug("GetRawData: Get From Raw Data");
             //var tasks = new List<Task<LogHistory>>
@@ -72,7 +76,7 @@ namespace Foreshow.Helper.FET.Helpers
         private LogHistory GetLastHistoryData() //class can return null
         {
             //http://stackoverflow.com/questions/302096/how-can-i-return-null-from-a-generic-method-in-c
-            LogHistory logHistory = GetLastHistory(_configuration.CacheFolder);
+            var logHistory = GetLastHistory(_configuration.CacheFolder);
             if (logHistory.IsNotNull())
             {
                 return logHistory;
@@ -84,7 +88,7 @@ namespace Foreshow.Helper.FET.Helpers
                 SaveCacheFile(logHistory.Data, _configuration.CacheFolder);
                 return logHistory;
             }
-            string message = "GetLastHistoryData: No Traffic History Data in Folder:\n [{0}].\n Please check Log Folder: [{0}]."
+            var message = "GetLastHistoryData: No Traffic History Data in Folder:\n [{0}].\n Please check Log Folder: [{0}]."
                 .FormatString(
                     _configuration.HistoryFolder,
                     _configuration.LogFolderInformation()
@@ -113,11 +117,11 @@ namespace Foreshow.Helper.FET.Helpers
                     historyFiles.Count(),
                     fileFolder
                     ));
-                IEnumerable<string> lastHistory = historyFiles
+                var lastHistory = historyFiles
                     .OrderByDescending(o => o.CreationTime)
                     .Select(s => s.FullName);
 
-                foreach (LogHistory nodeHistroy in lastHistory
+                foreach (var nodeHistroy in lastHistory
                     .Select(GetLogHistory)
                     .Where(nodeHistroy => nodeHistroy.Data.IsNotNull()))
                 {
@@ -148,13 +152,13 @@ namespace Foreshow.Helper.FET.Helpers
 
         public LogHistory UpdateAllRawHistory<T>()
         {
-            List<LogFileIndex> indexList = _configuration.GetIndexFileToUpdate();
+            var indexList = _configuration.GetIndexFileToUpdate();
             if (!indexList.Any()) return new LogHistory();
             Logger.Info("UpdateAllRawHistory: There are #{0} in {1}".FormatString(
                 indexList.Count,
                 _configuration.LogFolder
                 ));
-            List<LogHistory> logHistoryList = new List<LogHistory>();
+            var logHistoryList = new List<LogHistory>();
 //            http://stackoverflow.com/questions/12981490/task-waitall-hanging-with-multiple-awaitable-tasks-in-asp-net
             foreach (var logFileIndex in indexList)
             {
@@ -164,14 +168,14 @@ namespace Foreshow.Helper.FET.Helpers
             if (!logHistoryList.Any()) return new LogHistory();
             var logHistory = new LogHistory();
 
-            switch (typeof(T).Name)
+            switch (typeof (T).Name)
             {
                 case "TrafficNode":
                 case "TrafficNodes":
                     var trafficNodes = new List<TrafficNode>();
-                    foreach (LogHistory thislogHistory in logHistoryList)
+                    foreach (var thislogHistory in logHistoryList)
                     {
-                        var nodes = (TrafficNodes)thislogHistory.Data; // as TrafficNodes;
+                        var nodes = (TrafficNodes) thislogHistory.Data; // as TrafficNodes;
 
                         trafficNodes.AddRange(nodes);
                     }
@@ -180,9 +184,9 @@ namespace Foreshow.Helper.FET.Helpers
                 case "LogStatusNode":
                 case "LogStatusNodes":
                     var logStatusNodes = new List<LogStatusNode>();
-                    foreach (LogHistory history in logHistoryList)
+                    foreach (var history in logHistoryList)
                     {
-                        var nodes = (LogStatusNodes)history.Data;
+                        var nodes = (LogStatusNodes) history.Data;
                         logStatusNodes.AddRange(nodes);
                     }
                     logHistory = logStatusNodes.ToLogStatusNodes().ToLogHistory();
@@ -194,22 +198,22 @@ namespace Foreshow.Helper.FET.Helpers
 
         public async Task<LogHistory> UpdateAllRawHistoryAsync<T>()
         {
-            List<LogFileIndex> indexList = _configuration.GetIndexFileToUpdate();
+            var indexList = _configuration.GetIndexFileToUpdate();
             if (!indexList.Any()) return new LogHistory();
             Logger.Info("UpdateAllRawHistory: There are #{0} in {1}".FormatString(
                 indexList.Count,
                 _configuration.LogFolder
                 ));
-            List<Task<LogHistory>> tasksNodes = new List<Task<LogHistory>>();
-            foreach (Task<LogHistory> task in 
+            var tasksNodes = new List<Task<LogHistory>>();
+            foreach (var task in 
                 indexList.Select(s => s.CurrentFileName)
-                .Select(ParseLogSaveHistoryAsync<T>))
+                    .Select(ParseLogSaveHistoryAsync<T>))
                 tasksNodes.Add(task);
 
             Logger.Debug("UpdateAllRawHistory: Waiting for task complete.");
             //Wait all task done.
             await Task.WhenAll(tasksNodes);
-            List<LogHistory> logHistoryList = tasksNodes.Select(task => task.Result).ToList();
+            var logHistoryList = tasksNodes.Select(task => task.Result).ToList();
             if (!logHistoryList.Any()) return new LogHistory();
             var logHistory = new LogHistory();
 
@@ -218,7 +222,7 @@ namespace Foreshow.Helper.FET.Helpers
                 case "TrafficNode":
                 case "TrafficNodes":
                     var trafficNodes = new List<TrafficNode>();
-                    foreach (LogHistory thislogHistory in logHistoryList)
+                    foreach (var thislogHistory in logHistoryList)
                     {
                         var nodes = (TrafficNodes) thislogHistory.Data; // as TrafficNodes;
 
@@ -229,7 +233,7 @@ namespace Foreshow.Helper.FET.Helpers
                 case "LogStatusNode":
                 case "LogStatusNodes":
                     var logStatusNodes = new List<LogStatusNode>();
-                    foreach (LogHistory history in logHistoryList)
+                    foreach (var history in logHistoryList)
                     {
                         var nodes = (LogStatusNodes) history.Data;
                         logStatusNodes.AddRange(nodes);
@@ -255,37 +259,37 @@ namespace Foreshow.Helper.FET.Helpers
 
         public LogHistory ParseLogSaveHistory<T>(string logFile)
         {
-            string currentFile = _configuration.LogFileProcess(logFile, LogProcessState.Lock);
+            var currentFile = _configuration.LogFileProcess(logFile, LogProcessState.Lock);
 
 
-            switch (typeof(T).Name)
+            switch (typeof (T).Name)
             {
                 case "TrafficNode":
                 case "TrafficNodes":
 
 
-                    IEnumerable<TrafficNode> trafficNodes = this.ParseCsvRawData<TrafficNode>(currentFile);
-                    TrafficNodes rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
+                    var trafficNodes = this.ParseCsvRawData<TrafficNode>(currentFile);
+                    var rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
 
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
                     SaveCacheProcess(rawTrafficNodes, currentFile);
                     return rawTrafficNodes.ToLogHistory();
 
-                //                    break;
+                    //                    break;
                 case "LogStatusNode":
                 case "LogStatusNodes":
-                    IEnumerable<LogStatusNode> logStatusNode = this.ParseCsvRawData<LogStatusNode>(currentFile);
-                        //await ParseRawLogDataAsync<LogStatusNode>(currentFile);
-                    LogStatusNodes logStatusNodes = logStatusNode.ToList().ToLogStatusNodes();
+                    var logStatusNode = this.ParseCsvRawData<LogStatusNode>(currentFile);
+                    //await ParseRawLogDataAsync<LogStatusNode>(currentFile);
+                    var logStatusNodes = logStatusNode.ToList().ToLogStatusNodes();
 
                     SaveCacheProcess(logStatusNodes, currentFile);
                     return logStatusNodes.ToLogHistory();
-                //                    break;
+                    //                    break;
                 default:
 
-                    IEnumerable<T> parseNodes = this.ParseCsvRawData<T>(currentFile);
-                        //await ParseRawLogDataAsync<T>(currentFile);
-                    List<T> rawNodes = parseNodes.ToList();
+                    var parseNodes = this.ParseCsvRawData<T>(currentFile);
+                    //await ParseRawLogDataAsync<T>(currentFile);
+                    var rawNodes = parseNodes.ToList();
                     SaveCacheProcess(rawNodes, currentFile);
                     return rawNodes.ToLogHistory();
             }
@@ -294,33 +298,33 @@ namespace Foreshow.Helper.FET.Helpers
 
         public async Task<LogHistory> ParseLogSaveHistoryAsync<T>(string logFile)
         {
-            string currentFile = _configuration.LogFileProcess(logFile, LogProcessState.Lock);
+            var currentFile = _configuration.LogFileProcess(logFile, LogProcessState.Lock);
 
 
-            switch (typeof(T).Name)
+            switch (typeof (T).Name)
             {
                 case "TrafficNode":
                 case "TrafficNodes":
-                    IEnumerable<TrafficNode> trafficNodes = await ParseRawLogDataAsync<TrafficNode>(currentFile);
-                    TrafficNodes rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
+                    var trafficNodes = await ParseRawLogDataAsync<TrafficNode>(currentFile);
+                    var rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
 
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
                     SaveCacheProcess(rawTrafficNodes, currentFile);
                     return rawTrafficNodes.ToLogHistory();
 
-                //                    break;
+                    //                    break;
                 case "LogStatusNode":
                 case "LogStatusNodes":
-                    IEnumerable<LogStatusNode> logStatusNode = await ParseRawLogDataAsync<LogStatusNode>(currentFile);
-                    LogStatusNodes logStatusNodes = logStatusNode.ToList().ToLogStatusNodes();
+                    var logStatusNode = await ParseRawLogDataAsync<LogStatusNode>(currentFile);
+                    var logStatusNodes = logStatusNode.ToList().ToLogStatusNodes();
 
                     SaveCacheProcess(logStatusNodes, currentFile);
                     return logStatusNodes.ToLogHistory();
-                //                    break;
+                    //                    break;
                 default:
 
-                    IEnumerable<T> parseNodes = await ParseRawLogDataAsync<T>(currentFile);
-                    List<T> rawNodes = parseNodes.ToList();
+                    var parseNodes = await ParseRawLogDataAsync<T>(currentFile);
+                    var rawNodes = parseNodes.ToList();
                     SaveCacheProcess(rawNodes, currentFile);
                     return rawNodes.ToLogHistory();
             }
@@ -328,10 +332,9 @@ namespace Foreshow.Helper.FET.Helpers
 
         private void SaveCacheProcess(Object obj, string currentFile)
         {
-            
             currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Success);
             Logger.Debug("SaveCacheProcess: Successed");
-            OperationStatus saveCacheState = SaveCacheFile(obj, _configuration.CacheFolder);
+            var saveCacheState = SaveCacheFile(obj, _configuration.CacheFolder);
             if (saveCacheState.Status)
             {
                 var cacheFile = (string) saveCacheState.Data;
@@ -342,7 +345,7 @@ namespace Foreshow.Helper.FET.Helpers
                 Logger.Debug("SaveCacheProcess: CleanCached");
             }
 
-            OperationStatus saveHistoryState = SaveCacheFile(obj, _configuration.HistoryFolder);
+            var saveHistoryState = SaveCacheFile(obj, _configuration.HistoryFolder);
             if (saveHistoryState.Status)
             {
                 var historyFile = (string) saveHistoryState.Data;
@@ -365,8 +368,8 @@ namespace Foreshow.Helper.FET.Helpers
         {
             var opStatus = new OperationStatus {Status = true};
             IFileHelper fileHelper = new FileHelper();
-            LogHistory historyData = data.ToLogHistory();
-            string fileName = Path.Combine(saveFolder, historyData.FileName);
+            var historyData = data.ToLogHistory();
+            var fileName = Path.Combine(saveFolder, historyData.FileName);
 
             try
             {

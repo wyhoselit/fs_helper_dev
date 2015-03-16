@@ -1,5 +1,9 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.ComponentModel.DataAnnotations;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {

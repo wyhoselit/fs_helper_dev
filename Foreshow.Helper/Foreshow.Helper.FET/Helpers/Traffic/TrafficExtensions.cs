@@ -1,4 +1,6 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using AutoMapper;
@@ -7,6 +9,8 @@ using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 using log4net;
+
+#endregion
 
 // ReSharper disable once CheckNamespace
 
@@ -18,7 +22,7 @@ namespace Foreshow.Helper.FET.Helpers
         private static readonly TrafficNodesMemories TrafficNodesMemories = new TrafficNodesMemories();
 
         public static List<string> GetTrafficNodeMembersFromLabel(this TrafficNodes trafficNodes
-                        , string trafficLabel)
+            , string trafficLabel)
         {
             if (trafficLabel.Match(@".*<\d+-\d+>"))
             {
@@ -26,17 +30,17 @@ namespace Foreshow.Helper.FET.Helpers
                 var fromid = trafficLabel.RegReplace(@".*<(\d+)-.*", "$1").ToInt32();
                 var toid = trafficLabel.RegReplace(@".*<.*-(.\d+)>", "$1").ToInt32();
                 Logger.Debug("GetTrafficNodeMembersFromLabel: Node: {0}  From: {1} To: {2}".FormatString(
-                    node,fromid,toid
+                    node, fromid, toid
                     ));
                 var labeledNodes = trafficNodes
                     .Where(s => s.NetworkNodeId.Contains(node) &&
-                        s.NetworkNodeId.GetTrafficNodeId() >= fromid
-                        && s.NetworkNodeId.GetTrafficNodeId() <= toid
-                        )
+                                s.NetworkNodeId.GetTrafficNodeId() >= fromid
+                                && s.NetworkNodeId.GetTrafficNodeId() <= toid
+                    )
                     .Select(s => s.NetworkNodeId)
                     .OrderBy(o => o)
                     .ToList();
-                return labeledNodes; 
+                return labeledNodes;
             }
             return new List<string>();
         }
@@ -45,13 +49,13 @@ namespace Foreshow.Helper.FET.Helpers
         {
             return trafficNodeId.RegReplace(@".*<(\d+)>", "$1").Convert<int>();
         }
-        
+
         public static List<LabeledString> LabelTrafficNodeSplit(this List<string> strList, int splitNumber = 50)
         {
             //http://stackoverflow.com/questions/21283581/how-to-group-list-and-split-every-n-records
             //http://stackoverflow.com/questions/860305/how-to-use-linq-to-group-every-n-number-of-rows
 
-            List<LabeledString> labeledList = strList.OrderBy(o => o.RegReplace(@"<(.*)>", ""))
+            var labeledList = strList.OrderBy(o => o.RegReplace(@"<(.*)>", ""))
                 .ThenBy(o => o.RegReplace(@".*?<(.*)>", "$1").ToInteger())
                 .GroupBy(g => g.RegReplace(@"<(.*)>", ""))
                 .SelectMany(sm => sm
@@ -151,7 +155,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             var analysis = new Analysis();
             //Complete only value >=0 in our case.
-            List<double> completeSet = dataset.Where(nc => nc >= 0)
+            var completeSet = dataset.Where(nc => nc >= 0)
                 .ToList();
             try
             {
@@ -266,14 +270,14 @@ namespace Foreshow.Helper.FET.Helpers
                         nodeList.GetTrafficNodeMembersFromLabel(filter.NetworkNodeId)
                         );
                 }
-                var filterNode =  nodeList
+                var filterNode = nodeList
                     .Where(n =>
                         (filter.NetworkNodeIds.Count == 0 ||
-                          filter.NetworkNodeIds.Any(f => n.NetworkNodeId.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
+                         filter.NetworkNodeIds.Any(f => n.NetworkNodeId.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
 //                         filter.NetworkNodeIds.Any(f => n.NetworkNodeId.IndexOf(f,StringComparison.OrdinalIgnoreCase) >=0 )) &&
 //                         filter.NetworkNodeIds.Any(f => n.NetworkNodeId.ToLower().Contains(f.ToLower()))) &&
                         (!filter.GroupIds.Any() ||
-                           filter.GroupIds.Any(f => n.GroupId.Contains(f , StringComparison.OrdinalIgnoreCase))) && 
+                         filter.GroupIds.Any(f => n.GroupId.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
 //                         filter.GroupIds.Any(f => n.GroupId.IndexOf(f, StringComparison.OrdinalIgnoreCase) >=0 )) &&
 //                         filter.GroupIds.Any(f => n.GroupId.ToLower().Contains(f.ToLower()))) &&
                         (filter.Group.IsEmpty() ||
@@ -355,7 +359,7 @@ namespace Foreshow.Helper.FET.Helpers
         public static TrafficNodes ToGroupByNodeId(this List<TrafficNodes> trafficNodesList)
         {
             var trafficNodes = new TrafficNodes();
-            foreach (TrafficNodes nodes in trafficNodesList)
+            foreach (var nodes in trafficNodesList)
             {
                 trafficNodes.AddRange(nodes);
             }
@@ -382,7 +386,7 @@ namespace Foreshow.Helper.FET.Helpers
 
                 if (trafficNodes.IsNotNull() && trafficNodes.Any())
                 {
-                    List<TrafficNode> groupNodes = trafficNodes
+                    var groupNodes = trafficNodes
                         .GroupBy(g => g.NetworkNodeId)
                         .Select(n => new TrafficNode
                         {
@@ -434,7 +438,7 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static double? SumNodes(this IEnumerable<double?> list)
         {
-            List<double?> vals = list.ToList();
+            var vals = list.ToList();
             if (vals.All(n => n < 0 || n.IsNull())) return -1;
 
             return vals.Where(v => v > 0)
@@ -447,7 +451,7 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 //ToDo: can Faster???
                 //var thisSpan = Stopwatch.StartNew();
-                List<TrafficNode> result = rawDataList
+                var result = rawDataList
                     .Select(raw => raw.ToTrafficNode())
                     .ToList();
                 //thisSpan.Stop();
@@ -494,7 +498,7 @@ namespace Foreshow.Helper.FET.Helpers
             //       ;
 
             Logger.Warn("ToTrafficRawNodes: We dont need to call Raw Data. use ToTrafficNodeById");
-            TrafficNodes result = rawDataList
+            var result = rawDataList
                 .Select(raw => raw.ToTrafficNode())
                 .ToList().ToTrafficNodes();
             return result;

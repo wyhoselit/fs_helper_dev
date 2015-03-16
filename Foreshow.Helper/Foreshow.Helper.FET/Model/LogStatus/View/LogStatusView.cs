@@ -1,4 +1,8 @@
-﻿using System.Collections.Generic;
+﻿#region
+
+using System.Collections.Generic;
+
+#endregion
 
 // ReSharper disable once CheckNamespace
 
@@ -25,13 +29,13 @@ namespace Foreshow.Helper.FET.Model
             get
             {
                 return "".Add(
-                "LogType: {0} Status:{1} Description2: {2}"
-                .FormatString(LogType, Status, Description2),
-                "Count: " + Count,
-                "Hostnames: " + Hostnames.Join(),
-                "LogStatusNodes: \n" + LogStatusNodes.Information
-                );
-            } 
+                    "LogType: {0} Status:{1} Description2: {2}"
+                        .FormatString(LogType, Status, Description2),
+                    "Count: " + Count,
+                    "Hostnames: " + Hostnames.Join(),
+                    "LogStatusNodes: \n" + LogStatusNodes.Information
+                    );
+            }
         }
     }
 }

@@ -1,5 +1,9 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -19,7 +23,7 @@ namespace Foreshow.Helper.FET.Model
         public List<string> Ids { get; set; }
         public string LogType { get; set; }
 
-        public List<string> LogTypes { get; set; } 
+        public List<string> LogTypes { get; set; }
         public string NetworkType { get; set; }
 
         public string HostName { get; set; }

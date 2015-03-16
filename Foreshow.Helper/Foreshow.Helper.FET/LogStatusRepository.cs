@@ -1,17 +1,20 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Model;
 using log4net;
+
+#endregion
 
 namespace Foreshow.Helper.FET
 {
-     public class LogStatusRepository : ILogStatusRepository
-     {
+    public class LogStatusRepository : ILogStatusRepository
+    {
         public LogStatusNodes GetAllLogStatusNodes()
         {
             return GetAllLogStatusNodes(new LogStatusFilter());
@@ -19,7 +22,7 @@ namespace Foreshow.Helper.FET
 
         public LogStatusNodes GetAllLogStatusNodes(LogStatusFilter filter)
         {
-            LogStatusNodes nodes = GetCacheNodes();
+            var nodes = GetCacheNodes();
             AsyncCompleted();
             return nodes.Filter(filter);
         }
@@ -31,10 +34,10 @@ namespace Foreshow.Helper.FET
 
         public List<LogStatusGroupView> GetTypeGroup(LogStatusFilter filter)
         {
-            LogStatusNodes nodes = GetCacheNodes();
+            var nodes = GetCacheNodes();
 
 
-            List<LogStatusGroupView> logTypeViews = nodes.Filter(filter)
+            var logTypeViews = nodes.Filter(filter)
                 .GroupBy(g => g.LogType)
                 .Select(g => new LogStatusGroupView
                 {
@@ -53,38 +56,40 @@ namespace Foreshow.Helper.FET
             return GetTypeStatusGroup(new LogStatusFilter());
         }
 
-         
+
         public List<LogStatusGroupView> GetTypeStatusGroup(LogStatusFilter filter)
         {
-            LogStatusNodes nodes = GetCacheNodes();
+            var nodes = GetCacheNodes();
 
             //http://stackoverflow.com/questions/3360772/linq-contains-case-insensitive
-            List<LogStatusGroupView> typeStatusViews = nodes.Filter(filter)
+            var typeStatusViews = nodes.Filter(filter)
                 .GroupBy(g => new {g.LogType, g.Status})
                 .Select(g => new LogStatusGroupView
                 {
                     LogType = g.Key.LogType,
                     Status = g.Key.Status,
                     Count = g.Count(),
-                    Hostnames = g.Select(h=>h.HostName).Distinct().ToList(),
+                    Hostnames = g.Select(h => h.HostName).Distinct().ToList(),
                     LogStatusNodes = g.ToList().ToLogStatusNodes(),
                 }
                 ).ToList();
             AsyncCompleted();
             return typeStatusViews;
         }
+
         public List<LogStatusGroupView> GetTypeDescription2Group()
         {
             return GetTypeDescription2Group(
                 new LogStatusFilter());
         }
+
         public List<LogStatusGroupView> GetTypeDescription2Group(LogStatusFilter filter)
         {
-            LogStatusNodes nodes = GetCacheNodes();
+            var nodes = GetCacheNodes();
 
             //http://stackoverflow.com/questions/3360772/linq-contains-case-insensitive
-            List<LogStatusGroupView> typeStatusViews = nodes.Filter(filter)
-                .GroupBy(g => new { g.LogType, g.Description2 })
+            var typeStatusViews = nodes.Filter(filter)
+                .GroupBy(g => new {g.LogType, g.Description2})
                 .Select(g => new LogStatusGroupView
                 {
                     LogType = g.Key.LogType,
@@ -97,6 +102,7 @@ namespace Foreshow.Helper.FET
             AsyncCompleted();
             return typeStatusViews;
         }
+
         #region Initailize
 
         private static readonly ILog Logger = LogManager.GetLogger(typeof (LogStatusRepository));
@@ -136,7 +142,7 @@ namespace Foreshow.Helper.FET
         private void SetLogStatusLogFile()
         {
             Logger.Debug("SetLogStatusLogFile: Set Log Config Location.");
-            string appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
+            var appBaseDir = AppDomain.CurrentDomain.BaseDirectory;
             _logStatusLogFile = Path.Combine(appBaseDir, _logStatusLogFile);
         }
 

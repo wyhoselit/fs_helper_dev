@@ -1,5 +1,9 @@
-﻿using System.Collections.Generic;
+﻿#region
+
+using System.Collections.Generic;
 using Foreshow.Helper.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model.LogStatus.View
 {

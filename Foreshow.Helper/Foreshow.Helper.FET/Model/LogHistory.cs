@@ -1,5 +1,9 @@
-﻿using System;
+﻿#region
+
+using System;
 using Foreshow.Helper.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -26,9 +30,9 @@ namespace Foreshow.Helper.FET.Model
                 try
                 {
                     return "LogHistory-{0}-{1}.bin".FormatString(
-                                TimeRange.Start.Value.ToString("yyyyMMddHHmm"),
-                                TimeRange.End.Value.ToString("yyyyMMddHHmm")
-                                );
+                        TimeRange.Start.Value.ToString("yyyyMMddHHmm"),
+                        TimeRange.End.Value.ToString("yyyyMMddHHmm")
+                        );
                 }
                 catch (Exception)
                 {

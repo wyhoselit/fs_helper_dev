@@ -1,4 +1,6 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -6,6 +8,8 @@ using System.Linq;
 using CsvHelper;
 using Foreshow.Helper.FET.Model;
 using log4net;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -43,7 +47,7 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static IEnumerable<T> ParseCsvRawData<T>(this RawAsyncEngine engine, string fileName)
         {
-            Stopwatch thisStopWatch = Stopwatch.StartNew();
+            var thisStopWatch = Stopwatch.StartNew();
             Logger.Debug("ParseCsvRawData: {0}".FormatString(fileName));
 
             var logRawDataList = new List<T>();
@@ -58,7 +62,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
             try
             {
-                using (FileStream stream = File.OpenRead(fileName))
+                using (var stream = File.OpenRead(fileName))
                 using (var reader = new CsvReader(new StreamReader(stream)))
                 {
                     //reader.Configuration.IgnoreReadingExceptions = true;
@@ -81,7 +85,7 @@ namespace Foreshow.Helper.FET.Helpers
                             throw new ArgumentOutOfRangeException();
                     }
 
-                    List<T> records = reader.GetRecords<T>().ToList();
+                    var records = reader.GetRecords<T>().ToList();
                     Logger.Debug("number of Record #{0} in {1}".FormatString(
                         records.Count,
                         fileName

@@ -1,5 +1,9 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.ComponentModel.DataAnnotations;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -31,7 +35,7 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                string info = "".Add(
+                var info = "".Add(
                     "GroupId: {0} \n NodeId: {1}".FormatString(GroupId, NetworkNodeId),
                     "Group: {0}".FormatString(Group),
                     " ===  ===  ===  ===  ===  ===  ===  === ",

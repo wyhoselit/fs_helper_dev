@@ -1,4 +1,8 @@
-﻿using AutoMapper;
+﻿#region
+
+using AutoMapper;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
