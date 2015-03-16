@@ -1,5 +1,9 @@
-﻿using System.Collections.Generic;
+﻿#region
+
+using System.Collections.Generic;
 using System.Linq;
+
+#endregion
 
 namespace Foreshow.Helper
 {
@@ -9,7 +13,7 @@ namespace Foreshow.Helper
         {
             //http://stackoverflow.com/questions/3773403/linq-partition-list-into-lists-of-8-members
             var toReturn = new List<T>(max);
-            foreach (T item in source)
+            foreach (var item in source)
             {
                 toReturn.Add(item);
                 if (toReturn.Count == max)

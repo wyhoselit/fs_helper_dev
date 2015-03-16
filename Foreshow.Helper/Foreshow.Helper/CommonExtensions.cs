@@ -1,7 +1,7 @@
 ﻿namespace Foreshow.Helper
 {
     /// <summary>
-    /// Common Extensions for Object
+    ///     Common Extensions for Object
     /// </summary>
     public static class CommonExtensions
     {
@@ -9,7 +9,7 @@
         public delegate bool TryParseHandler<T>(string value, out T result);
 
         /// <summary>
-        /// Determines whether the specified object is null.
+        ///     Determines whether the specified object is null.
         /// </summary>
         /// <param name="source">The source.</param>
         /// <returns></returns>
@@ -19,7 +19,7 @@
         }
 
         /// <summary>
-        /// Determines whether [is not null] [the specified object].
+        ///     Determines whether [is not null] [the specified object].
         /// </summary>
         /// <param name="source">The source.</param>
         /// <returns></returns>
@@ -31,7 +31,7 @@
         //http://stackoverflow.com/questions/2961656/generic-tryparse
 
         /// <summary>
-        /// Tries the parse.
+        ///     Tries the parse.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="value">The value.</param>

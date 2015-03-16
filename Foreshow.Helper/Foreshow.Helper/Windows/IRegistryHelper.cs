@@ -1,5 +1,9 @@
-﻿using Foreshow.Helper.Model;
+﻿#region
+
+using Foreshow.Helper.Model;
 using Microsoft.Win32;
+
+#endregion
 
 namespace Foreshow.Helper.Windows
 {

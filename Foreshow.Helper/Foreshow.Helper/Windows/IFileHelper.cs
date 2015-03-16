@@ -1,6 +1,10 @@
-﻿using System.Collections.Generic;
+﻿#region
+
+using System.Collections.Generic;
 using System.IO;
 using Foreshow.Helper.Model;
+
+#endregion
 
 namespace Foreshow.Helper.Windows
 {
@@ -22,6 +26,5 @@ namespace Foreshow.Helper.Windows
         OperationStatus DeleteFile(string filePath, int waitForUnlockTime = 0);
         bool IsFileLocked(string filePath, int retryTime = 0);
         bool TryOpenRead(string path, int timeout, out FileStream file);
-
     }
 }

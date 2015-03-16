@@ -1,10 +1,14 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Xml.Serialization;
 using Foreshow.Helper.Model;
 using log4net;
 using Newtonsoft.Json;
+
+#endregion
 
 namespace Foreshow.Helper
 {
@@ -13,9 +17,9 @@ namespace Foreshow.Helper
         private static readonly ILog Logger = LogManager.GetLogger(typeof (ObjectExtensions));
 
         /// <summary>
-        /// This method clones all of the items and serializable properties of the current collection by 
-        /// serializing the current object to memory, then deserializing it as a new object. This will 
-        /// ensure that all references are cleaned up.
+        ///     This method clones all of the items and serializable properties of the current collection by
+        ///     serializing the current object to memory, then deserializing it as a new object. This will
+        ///     ensure that all references are cleaned up.
         /// </summary>
         /// <returns></returns>
         /// <remarks></remarks>
@@ -30,16 +34,16 @@ namespace Foreshow.Helper
 
             if (!oRecordToCopy.GetType().IsSerializable)
             {
-                throw new ArgumentException(oRecordToCopy.GetType().ToString() + " is not serializable");
+                throw new ArgumentException(oRecordToCopy.GetType() + " is not serializable");
             }
 
-            BinaryFormatter oFormatter = new BinaryFormatter();
+            var oFormatter = new BinaryFormatter();
 
-            using (MemoryStream oStream = new MemoryStream())
+            using (var oStream = new MemoryStream())
             {
                 oFormatter.Serialize(oStream, oRecordToCopy);
                 oStream.Position = 0;
-                return (T)(oFormatter.Deserialize(oStream));
+                return (T) (oFormatter.Deserialize(oStream));
             }
         }
 
@@ -272,7 +276,7 @@ namespace Foreshow.Helper
             {
                 if (Directory.Exists(filePath.GetFolder()))
                 {
-                    string contentsToWriteToFile = JsonConvert.SerializeObject(objectToWrite, jsonFormat.ToFormatting());
+                    var contentsToWriteToFile = JsonConvert.SerializeObject(objectToWrite, jsonFormat.ToFormatting());
                     writer = new StreamWriter(filePath, append);
                     writer.Write(contentsToWriteToFile);
                 }
@@ -315,7 +319,7 @@ namespace Foreshow.Helper
             try
             {
                 reader = new StreamReader(filePath);
-                string fileContents = reader.ReadToEnd();
+                var fileContents = reader.ReadToEnd();
                 return JsonConvert.DeserializeObject<T>(fileContents);
             }
             finally

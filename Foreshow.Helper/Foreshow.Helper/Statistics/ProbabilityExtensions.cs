@@ -1,4 +1,8 @@
-﻿using System;
+﻿#region
+
+using System;
+
+#endregion
 
 namespace Foreshow.Helper
 {
@@ -11,7 +15,7 @@ namespace Foreshow.Helper
             // given some kind of related test. It is often called the holy grail 
             //of and statistics and is widely used whenever we need to calculate 
             //with some degree of uncertainty, like in finance and artificial intelligence.
-            double posterior = pA*pBa/(pA*pBa + (1 - pA)*(1 - pNotA));
+            var posterior = pA*pBa/(pA*pBa + (1 - pA)*(1 - pNotA));
             return posterior;
         }
 
@@ -42,12 +46,12 @@ namespace Foreshow.Helper
             // Now all what's left is to calculate the probability by applying the formula.
 
 
-            int possibilities = trials.Factorial()/
+            var possibilities = trials.Factorial()/
                                 ((trials - successes).Factorial()*successes.Factorial());
 
-            double result = possibilities*
-                            Math.Pow(successProbability, successes)*
-                            Math.Pow(1 - successProbability, (trials - successes));
+            var result = possibilities*
+                         Math.Pow(successProbability, successes)*
+                         Math.Pow(1 - successProbability, (trials - successes));
 
             return result;
         }

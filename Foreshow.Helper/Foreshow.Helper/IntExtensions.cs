@@ -1,4 +1,8 @@
-﻿using System;
+﻿#region
+
+using System;
+
+#endregion
 
 namespace Foreshow.Helper
 {
@@ -24,7 +28,7 @@ namespace Foreshow.Helper
         {
             //http://stackoverflow.com/questions/16613224/can-i-use-a-tryparse-inside-linq-comparable
             double d;
-            bool success = double.TryParse(val, out d);
+            var success = double.TryParse(val, out d);
             return success ? d : double.MinValue;
         }
 
@@ -33,7 +37,7 @@ namespace Foreshow.Helper
         {
             Int16 result;
 
-            bool success = Int16.TryParse(value, out result);
+            var success = Int16.TryParse(value, out result);
 
             return success ? result : Int16.MinValue;
         }
@@ -41,7 +45,7 @@ namespace Foreshow.Helper
         public static long ToInt32(this string value)
         {
             Int32 result;
-            bool success = Int32.TryParse(value, out result);
+            var success = Int32.TryParse(value, out result);
 
             return success ? result : Int32.MinValue;
         }
@@ -49,7 +53,7 @@ namespace Foreshow.Helper
         public static long ToInt64(this string value)
         {
             Int64 result;
-            bool success = Int64.TryParse(value, out result);
+            var success = Int64.TryParse(value, out result);
 
             return success ? result : Int64.MinValue;
         }

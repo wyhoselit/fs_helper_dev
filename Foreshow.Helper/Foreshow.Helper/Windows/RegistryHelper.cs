@@ -1,13 +1,17 @@
-﻿using System;
+﻿#region
+
+using System;
 using Foreshow.Helper.Model;
 using log4net;
 using Microsoft.Win32;
+
+#endregion
 
 namespace Foreshow.Helper.Windows
 {
     public class RegistryHelper : IRegistryHelper
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(RegistryHelper));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (RegistryHelper));
         /**
          * RegistryRead function
 
@@ -24,9 +28,9 @@ namespace Foreshow.Helper.Windows
             // Open a subKey as read-only
             try
             {
-                RegistryKey rkSubKey = rk.OpenSubKey(subKey);
+                var rkSubKey = rk.OpenSubKey(subKey);
                 // If the RegistrySubKey doesn't exist -> (null)
-                
+
                 Logger.Debug("OpensubKey: {0}".FormatString(subKey));
                 if (rkSubKey.IsNull())
                 {

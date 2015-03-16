@@ -1,23 +1,23 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 
+#endregion
+
 namespace Foreshow.Helper
 {
     public static class TimeExtensions
     {
-       
         public static TimeRange ToTimeRange(this DateRange dateRange)
         {
-            if(dateRange.Start.HasValue && dateRange.End.HasValue)
+            if (dateRange.Start.HasValue && dateRange.End.HasValue)
                 return new TimeRange(dateRange.Start.Value, dateRange.End.Value);
-            else
-            {
-                return new TimeRange();
-            }
+            return new TimeRange();
         }
 
         public static TimeRange ToTimeRange(this DateTime startTime, DateTime endTime)
@@ -60,7 +60,7 @@ namespace Foreshow.Helper
         {
             var sb = new StringBuilder();
 
-            string suffix = (value > DateTime.Now) ? " from now" : " ago";
+            var suffix = (value > DateTime.Now) ? " from now" : " ago";
 
             var timeSpan = new TimeSpan(Math.Abs(DateTime.Now.Subtract(value).Ticks));
 
@@ -107,7 +107,7 @@ namespace Foreshow.Helper
         public static string ToFriendlyDisplay(this TimeSpan timeSpan, int maxNrOfElements = 3)
         {
             maxNrOfElements = Math.Max(Math.Min(maxNrOfElements, 5), 1);
-            IEnumerable<Tuple<TimeSpanElement, int>> parts = new[]
+            var parts = new[]
             {
                 Tuple.Create(TimeSpanElement.Day, timeSpan.Days),
                 Tuple.Create(TimeSpanElement.Hour, timeSpan.Hours),
@@ -124,7 +124,7 @@ namespace Foreshow.Helper
 
         public static string ToReadableString(this TimeSpan span)
         {
-            string formatted = string.Format("{0}{1}{2}",
+            var formatted = string.Format("{0}{1}{2}",
                 (span.Days/7) > 0 ? string.Format("{0:0} weeks, ", span.Days/7) : string.Empty,
                 span.Days%7 > 0 ? string.Format("{0:0} days, ", span.Days%7) : string.Empty,
                 span.Hours > 0 ? string.Format("{0:0} hours, ", span.Hours) : string.Empty);
@@ -134,29 +134,21 @@ namespace Foreshow.Helper
             return formatted;
         }
 
-        private enum TimeSpanElement
-        {
-            Millisecond,
-            Second,
-            Minute,
-            Hour,
-            Day
-        }
-
         public static string GetReadableTimespan(this TimeSpan ts)
         {
             //http://stackoverflow.com/questions/16689468/how-to-produce-human-readable-strings-to-represent-a-timespan
             // formats and its cutoffs based on totalseconds
-            var cutoff = new SortedList<long, string> { 
-                           {60, "{3:S}" },
-                           {60*60, "{2:M}, {3:S}"},
-                           {24*60*60, "{1:H}, {2:M}"},
-                           {Int64.MaxValue , "{0:D}, {1:H}"}
-                         };
+            var cutoff = new SortedList<long, string>
+            {
+                {60, "{3:S}"},
+                {60*60, "{2:M}, {3:S}"},
+                {24*60*60, "{1:H}, {2:M}"},
+                {Int64.MaxValue, "{0:D}, {1:H}"}
+            };
 
             // find nearest best match
             var find = cutoff.Keys.ToList()
-                          .BinarySearch((long)ts.TotalSeconds);
+                .BinarySearch((long) ts.TotalSeconds);
             // negative values indicate a nearest match
             var near = find < 0 ? Math.Abs(find) - 1 : find;
             // use custom formatter to get the string
@@ -173,19 +165,17 @@ namespace Foreshow.Helper
         // seconds/hours/days
         public class HMSFormatter : ICustomFormatter, IFormatProvider
         {
-            string _plural, _singular;
+            private readonly string _plural;
+            private readonly string _singular;
 
-            public HMSFormatter() { }
+            public HMSFormatter()
+            {
+            }
 
             private HMSFormatter(string plural, string singular)
             {
                 _plural = plural;
                 _singular = singular;
-            }
-
-            public object GetFormat(Type formatType)
-            {
-                return formatType == typeof(ICustomFormatter) ? this : null;
             }
 
             public string Format(string format, object arg, IFormatProvider formatProvider)
@@ -209,14 +199,28 @@ namespace Foreshow.Helper
                             break;
                         default:
                             // plural/ singular             
-                            fmt = String.Format((int)arg > 1 ? _plural : _singular, arg);  // watch the cast to int here...
+                            fmt = String.Format((int) arg > 1 ? _plural : _singular, arg);
+                                // watch the cast to int here...
                             break;
                     }
                     return fmt;
                 }
                 return String.Format(format, arg);
             }
+
+            public object GetFormat(Type formatType)
+            {
+                return formatType == typeof (ICustomFormatter) ? this : null;
+            }
         }
 
+        private enum TimeSpanElement
+        {
+            Millisecond,
+            Second,
+            Minute,
+            Hour,
+            Day
+        }
     }
 }

@@ -1,4 +1,6 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -6,13 +8,15 @@ using System.Runtime.InteropServices;
 using System.Threading;
 using Foreshow.Helper.Model;
 using log4net;
-using log4net.Repository.Hierarchy;
+
+#endregion
 
 namespace Foreshow.Helper.Windows
 {
     public class FileHelper : IFileHelper
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(FileHelper));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (FileHelper));
+
         public bool TryOpenRead(string path, int timeout, out FileStream file)
         {
             //FileStream file;
@@ -24,8 +28,8 @@ namespace Foreshow.Helper.Windows
             //        // do something 
             //    }
             //}
-            bool isLocked = true;
-            bool condition = true;
+            var isLocked = true;
+            var condition = true;
             do
             {
                 try
@@ -50,11 +54,11 @@ namespace Foreshow.Helper.Windows
             return false;
         }
 
-        public bool IsFileLocked(string filePath, int retryTime=0)
+        public bool IsFileLocked(string filePath, int retryTime = 0)
         {
             //http://stackoverflow.com/questions/1304/how-to-check-for-file-lock
-            bool condition = true;
-            bool isLocked = true;
+            var condition = true;
+            var isLocked = true;
             do
             {
                 try
@@ -67,21 +71,21 @@ namespace Foreshow.Helper.Windows
                 }
                 catch (IOException e)
                 {
-                    int errorCode = Marshal.GetHRForException(e) & ((1 << 16) - 1);
+                    var errorCode = Marshal.GetHRForException(e) & ((1 << 16) - 1);
 
                     isLocked = errorCode == 32 || errorCode == 33;
                     condition = (isLocked && retryTime > 0);
                     if (condition)
                     {
                         OperationStatus.CreateFromException("IsFileLocked: {0} IOException. number to try: {1}  "
-                        .FormatString(filePath,retryTime), e);
+                            .FormatString(filePath, retryTime), e);
                         // we only wait if the file is locked. If the exception is of any other type, there's no point on keep trying. just return false and null;
                         retryTime--;
                         Thread.Sleep(1000);
                     }
                 }
             } while (condition);
-            
+
 
             return isLocked;
         }
@@ -105,7 +109,7 @@ namespace Foreshow.Helper.Windows
             if (directory.IsEmpty()) directory = @".\";
 
             var files = new List<string>();
-            
+
             if (Directory.Exists(directory))
             {
                 files = Directory.EnumerateFiles(directory, "*", searchOption)
@@ -118,7 +122,7 @@ namespace Foreshow.Helper.Windows
 
         public OperationStatus DeleteFile(string filePath, int waitForUnlockTime = 0)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             if (File.Exists(filePath))
             {
                 try
@@ -131,9 +135,8 @@ namespace Foreshow.Helper.Windows
                 catch (Exception exp)
                 {
                     return OperationStatus.CreateFromException("Error Delete File {0}".FormatString(filePath),
-                    exp);
+                        exp);
                 }
-                
             }
             return opStatus;
         }
@@ -153,7 +156,7 @@ namespace Foreshow.Helper.Windows
                 if (!Directory.Exists(path)) return new List<FileInfo>();
 
                 var dir = new DirectoryInfo(path);
-                IEnumerable<FileInfo> files = dir.EnumerateFiles("*", searchOption)
+                var files = dir.EnumerateFiles("*", searchOption)
                     .Where(s => searchPatterns.Any(s.Name.EndsWith));
                 return files;
             }
@@ -164,20 +167,19 @@ namespace Foreshow.Helper.Windows
             return new List<FileInfo>();
         }
 
-        public OperationStatus MoveFile(string source, string target,int waitForUnlockTime = 0)
+        public OperationStatus MoveFile(string source, string target, int waitForUnlockTime = 0)
         {
-
             var opStatus = new OperationStatus {Status = true};
-            string srcDir = source.GetFolder();
-            string srcFile = source.GetFileName();
-            string destDir = target.GetFolder();
-            string destFile = target.GetFileName();
+            var srcDir = source.GetFolder();
+            var srcFile = source.GetFileName();
+            var destDir = target.GetFolder();
+            var destFile = target.GetFileName();
             if (destFile.IsEmpty()) destFile = srcFile;
 
             try
             {
-                string sourceFile = Path.Combine(srcDir, srcFile);
-                string destinationFile = Path.Combine(destDir, destFile);
+                var sourceFile = Path.Combine(srcDir, srcFile);
+                var destinationFile = Path.Combine(destDir, destFile);
                 if (sourceFile == destinationFile)
                 {
                     Logger.Debug("MoveFile: Same File no Need to move. src:{0} = dest:{1}".FormatString(
@@ -194,7 +196,7 @@ namespace Foreshow.Helper.Windows
                 var mvStatus = new OperationStatus {Status = true};
                 if (File.Exists(destinationFile))
                 {
-                    mvStatus = MoveFile(destinationFile,destinationFile+".bk", 10);
+                    mvStatus = MoveFile(destinationFile, destinationFile + ".bk", 10);
                 }
 
                 if (!Directory.Exists(destDir))
@@ -203,7 +205,7 @@ namespace Foreshow.Helper.Windows
                 }
                 if (mvStatus.Status)
                 {
-                    if (!IsFileLocked(sourceFile,10))
+                    if (!IsFileLocked(sourceFile, 10))
                     {
                         File.Move(sourceFile, destinationFile);
                     }
@@ -211,8 +213,8 @@ namespace Foreshow.Helper.Windows
                     {
                         return OperationStatus.CreateFromException(
                             "MoveFile: Error Moving File {0} to {1}"
-                            .FormatString(sourceFile, target)
-                            ,new Exception("File is Locked")
+                                .FormatString(sourceFile, target)
+                            , new Exception("File is Locked")
                             );
                     }
                 }
@@ -221,8 +223,10 @@ namespace Foreshow.Helper.Windows
             }
             catch (Exception exp)
             {
-                return OperationStatus.CreateFromException("MoveFile: Error Moving File {0} to {1}".FormatString(source, target),
-                    exp);
+                return
+                    OperationStatus.CreateFromException(
+                        "MoveFile: Error Moving File {0} to {1}".FormatString(source, target),
+                        exp);
             }
         }
     }

@@ -1,4 +1,6 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
@@ -7,12 +9,13 @@ using Foreshow.Helper.Model;
 using Foreshow.Helper.Model.DB;
 using log4net;
 
+#endregion
+
 namespace Foreshow.Helper.DB
 {
-    
     public class SqlHelper : ISQLHelper
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(SqlHelper));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (SqlHelper));
 
         private readonly DBSetting _dbsetting;
         private SqlConnection _sqlconn;
@@ -40,16 +43,16 @@ namespace Foreshow.Helper.DB
             {
                 ConnectDataBase();
                 _sqlconn.Open();
-                string namelist = "'" + string.Join<string>("','", spNames) + "'";
+                var namelist = "'" + string.Join<string>("','", spNames) + "'";
 
-                string sqlcmd = @"SELECT Name,Type FROM sysobjects
+                var sqlcmd = @"SELECT Name,Type FROM sysobjects
                                                      WHERE
                                                         type in ('P', 'TF','FN','IF')
                                                         and name in ({0})
                                             ".FormatString(namelist);
 
                 var cmd = new SqlCommand(sqlcmd, _sqlconn);
-                using (SqlDataReader reader = cmd.ExecuteReader())
+                using (var reader = cmd.ExecuteReader())
                     while (reader.Read())
                         existingSP.Add(reader.GetOrdinal("Name").ToString());
                 _sqlconn.Close();
@@ -58,7 +61,8 @@ namespace Foreshow.Helper.DB
 
                 if (existingSP.Count != spNames.Count)
                 {
-                    Logger.Warn("CheckSPFunctionsExist: Number of search SP({0}) not match Database SP({1})".FormatString
+                    Logger.Warn("CheckSPFunctionsExist: Number of search SP({0}) not match Database SP({1})"
+                        .FormatString
                         (
                             spNames.Count
                             , existingSP.Count
@@ -101,19 +105,19 @@ namespace Foreshow.Helper.DB
                 ConnectDataBase();
                 Logger.Debug("Drop SP: DB Open.");
 
-                foreach (string spName in spNames)
+                foreach (var spName in spNames)
                 {
-                    string deleteQuery = @"IF OBJECT_ID('{0}') IS NOT NULL
+                    var deleteQuery = @"IF OBJECT_ID('{0}') IS NOT NULL
                                             DROP PROCEDURE {0}
                                         ".FormatString(spName);
                     Logger.Debug("Drop SP: Execute: {0}".FormatString(deleteQuery));
-                    OperationStatus executeNonQuery = ExecuteNonQuery(deleteQuery);
+                    var executeNonQuery = ExecuteNonQuery(deleteQuery);
                     if (!executeNonQuery.Status)
                         executeNonQuery.DebugPrint();
                 }
 
                 Logger.Debug("Drop SP: Call CheckSPFunctionsExist");
-                OperationStatus existingStoreProcedure = CheckSPFunctionsExist(spNames);
+                var existingStoreProcedure = CheckSPFunctionsExist(spNames);
 
                 if (existingStoreProcedure.OperationID.IsNotNull())
                 {
@@ -123,7 +127,7 @@ namespace Foreshow.Helper.DB
                     }
                     optStatus.Status = false;
                     Logger.Debug("Drop SP:Drop Stored Procedure Error. {0} Left in Database.".FormatString(
-                            (int) existingStoreProcedure.OperationID)); 
+                        (int) existingStoreProcedure.OperationID));
                     optStatus.Message =
                         "Drop Stored Procedure Error. {0} Left in Database.".FormatString(
                             (int) existingStoreProcedure.OperationID);
@@ -158,13 +162,13 @@ namespace Foreshow.Helper.DB
             {
                 ConnectDataBase();
                 Logger.Debug("DropFunctions: Try to Connect to Database.");
-                OperationStatus connectDataBase = ConnectDataBase();
+                var connectDataBase = ConnectDataBase();
                 //_sqlconn.Open();
                 Logger.Debug("DropFunctions: SQL Connection Open.");
 
-                foreach (string function in functionNames)
+                foreach (var function in functionNames)
                 {
-                    string deleteQuery = @"IF OBJECT_ID('{0}') IS NOT NULL
+                    var deleteQuery = @"IF OBJECT_ID('{0}') IS NOT NULL
                                             DROP FUNCTION {0}
                                         ".FormatString(function);
                     Logger.Debug("DropFunctions: Execute: {0}".FormatString(deleteQuery));
@@ -173,7 +177,7 @@ namespace Foreshow.Helper.DB
                 //_sqlconn.Close();
                 Logger.Debug("DropFunctions: SQL Connection Closed.");
                 Logger.Debug("DropFunctions: Call CheckSPFunctionsExist.");
-                OperationStatus existingFunction = CheckSPFunctionsExist(functionNames);
+                var existingFunction = CheckSPFunctionsExist(functionNames);
 
                 optStatus.DebugPrint();
                 if (existingFunction.OperationID.IsNotNull())
@@ -187,15 +191,14 @@ namespace Foreshow.Helper.DB
                         "Drop Stored Procedure Error. {0} Left in Database.".FormatString(
                             (int) existingFunction.OperationID);
                     Logger.Debug("DropFunctions: Drop Stored Procedure Error. {0} Left in Database.".FormatString(
-                            (int) existingFunction.OperationID));
+                        (int) existingFunction.OperationID));
                 }
                 else
                 {
                     optStatus = existingFunction; //pass error.
                     optStatus.Message += "\nCan't get Function list.";
                     Logger.Debug("DropFunctions: Drop Stored Procedure Error. {0} Left in Database.".FormatString(
-                            (int)existingFunction.OperationID));
-
+                        (int) existingFunction.OperationID));
                 }
             }
             catch (SqlException se)
@@ -266,8 +269,8 @@ namespace Foreshow.Helper.DB
         {
             var optStatus = new OperationStatus {Status = true};
 
-            string[] sqlCmds = Regex.Split(tsql, @"GO\r\n|GO\n|GO\s+\n|GO\s+\r\n");
-            foreach (string thiscmd in sqlCmds)
+            var sqlCmds = Regex.Split(tsql, @"GO\r\n|GO\n|GO\s+\n|GO\s+\r\n");
+            foreach (var thiscmd in sqlCmds)
             {
                 try
                 {
@@ -285,7 +288,7 @@ namespace Foreshow.Helper.DB
                 {
                     Logger.Error("ExecuteNonQuery: SQL Error {0}".FormatString(
                         tsql
-                        ),se);
+                        ), se);
                     return OperationStatus.CreateFromException("Excute Query Error", se);
                 }
                 catch (Exception e)

@@ -1,10 +1,13 @@
-﻿using System.Reflection;
-using System.Runtime.InteropServices;
+﻿#region
 
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
+using System.Reflection;
+using System.Runtime.InteropServices;
 using log4net.Config;
+
+#endregion
 
 [assembly: AssemblyTitle("Foreshow Helper")]
 [assembly: AssemblyDescription("Foreshow Helper")]
@@ -35,6 +38,5 @@ using log4net.Config;
 
 [assembly: AssemblyVersion("1.2015.2.51")]
 [assembly: AssemblyFileVersion("1.2015.2.51")]
-
 [assembly: Repository("Foreshow.Helper")]
 [assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.dll.config", Watch = true)]

@@ -1,4 +1,6 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Globalization;
@@ -8,9 +10,10 @@ using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 using Foreshow.Helper.Model;
-using Foreshow.Helper.Windows;
 using Microsoft.Win32;
 using Newtonsoft.Json;
+
+#endregion
 
 namespace Foreshow.Helper
 {
@@ -19,13 +22,13 @@ namespace Foreshow.Helper
         public static bool IsEqual(this List<string> soureList, List<string> targetList, StringComparer stringComparer)
         {
             //http://www.dotnetperls.com/sequenceequal
-            if(soureList.Count != targetList.Count) return false;
+            if (soureList.Count != targetList.Count) return false;
 
             return soureList.OrderBy(o => o).SequenceEqual(
                 targetList.OrderBy(o => o), stringComparer
                 );
         }
-        
+
         public static bool Contains(this string target, string value, StringComparison comparison)
         {
             //http://stackoverflow.com/questions/3107765/how-to-ignore-the-case-sensitivity-in-liststring
@@ -36,7 +39,7 @@ namespace Foreshow.Helper
         {
             leftPercent = leftPercent < 1 ? 1 : leftPercent;
             leftPercent = leftPercent > 100 ? 100 : leftPercent;
-            
+
             var labeledList = strList.GroupBy(
                 s => s.Left(leftPercent*s.Length/100)
                 ).Select(g => new LabeledString
@@ -46,13 +49,14 @@ namespace Foreshow.Helper
                     Members = g.ToList()
                 }).ToList();
             return labeledList;
-        } 
+        }
+
         public static List<LabeledString> LabelByLeftChar(this List<string> strList, int numleftChar)
         {
             numleftChar = numleftChar < 1 ? 1 : numleftChar;
 
             var labeledList = strList.GroupBy(
-                s => s.Length >numleftChar? s.Left(numleftChar): s
+                s => s.Length > numleftChar ? s.Left(numleftChar) : s
                 ).Select(g => new LabeledString
                 {
                     Label = g.Key,
@@ -60,17 +64,19 @@ namespace Foreshow.Helper
                     Members = g.ToList()
                 }).ToList();
             return labeledList;
-        } 
+        }
+
         public static string[] Split(this string str, string splitter)
         {
-        //http://stackoverflow.com/questions/2245442/c-sharp-split-a-string-by-another-string
-            return str.Split(new[] { splitter }, StringSplitOptions.None);
+            //http://stackoverflow.com/questions/2245442/c-sharp-split-a-string-by-another-string
+            return str.Split(new[] {splitter}, StringSplitOptions.None);
         }
 
         public static bool IsPathRooted(this string path)
         {
             return Path.IsPathRooted(path);
         }
+
         public static string GetFolder(this string value)
         {
             //http://msdn.microsoft.com/en-us/library/system.io.path.getdirectoryname(v=vs.110).aspx
@@ -94,7 +100,7 @@ namespace Foreshow.Helper
         public static T Convert<T>(this string input)
         {
             //http://stackoverflow.com/questions/2961656/generic-tryparse
-            TypeConverter converter = TypeDescriptor.GetConverter(typeof (T));
+            var converter = TypeDescriptor.GetConverter(typeof (T));
             if (converter.IsNotNull() && !input.IsEmpty())
             {
                 //Cast ConvertFromString(string text) : object to (T)
@@ -108,10 +114,10 @@ namespace Foreshow.Helper
             //http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
             var ordinals = new[] {"", "K", "M", "G", "T", "P", "E"};
             double rate;
-            bool parsed = double.TryParse(value.ToString(), out rate);
+            var parsed = double.TryParse(value.ToString(), out rate);
             if (parsed)
             {
-                int ordinal = 0;
+                var ordinal = 0;
                 while (rate > 1024)
                 {
                     rate /= 1024;
@@ -142,22 +148,22 @@ namespace Foreshow.Helper
         {
             var sb = new StringBuilder();
             sb.Append(str);
-            foreach (object add in args)
+            foreach (var add in args)
             {
                 sb.Append(add);
             }
             return sb.ToString();
         }
 
-        
-        public static string Add(this string str, params object[] args )
+
+        public static string Add(this string str, params object[] args)
         {
             var sb = new StringBuilder();
             sb.Append(str + "\n");
 
-            foreach (object add in args)
+            foreach (var add in args)
             {
-                    sb.Append(add + "\n");
+                sb.Append(add + "\n");
             }
             return sb.ToString();
         }
@@ -182,7 +188,6 @@ namespace Foreshow.Helper
                 case JsonFormatting.None:
                 default:
                     return Formatting.None;
-
             }
         }
 
@@ -190,12 +195,11 @@ namespace Foreshow.Helper
         {
             try
             {
-
                 return obj.IsNull() ? String.Empty : JsonConvert.SerializeObject(obj, format.ToFormatting());
             }
             catch (Exception ex)
             {
-                OperationStatus optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
+                var optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
                 return "Obj Type: {0}\nError: {1}\n".FormatString(
                     obj.GetType().Name
                     , optStatus.ToJson()
@@ -205,7 +209,7 @@ namespace Foreshow.Helper
 
         public static string Random(this string str, int number)
         {
-            string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
             var random = new Random();
             var result = new string(
                 Enumerable.Repeat(chars, number)
@@ -218,7 +222,7 @@ namespace Foreshow.Helper
         {
             if (!current.IsNotNull()) return null;
             var secure = new SecureString();
-            foreach (char c in current.ToCharArray()) secure.AppendChar(c);
+            foreach (var c in current) secure.AppendChar(c);
             return secure;
         }
 
@@ -241,13 +245,9 @@ namespace Foreshow.Helper
             {
                 if (!sList.IsNull())
                 {
-
                     return String.Join(joinBy, sList);
                 }
-                else
-                {
-                    return String.Empty;
-                }
+                return String.Empty;
             }
             catch (Exception)
             {
@@ -272,7 +272,7 @@ namespace Foreshow.Helper
 
         public static int ToInteger(this string s)
         {
-            int integerValue = 0;
+            var integerValue = 0;
             int.TryParse(s, out integerValue);
             return integerValue;
         }
@@ -335,7 +335,7 @@ namespace Foreshow.Helper
 
         public static string Extension(this string value)
         {
-            string extension = Path.GetExtension(value);
+            var extension = Path.GetExtension(value);
             return extension != null ? extension.ToLower() : "";
         }
 
@@ -348,10 +348,10 @@ namespace Foreshow.Helper
         {
             //http://www.csharpfriends.com/Forums/ShowPost.aspx?PostID=46068
             //http://petrocel.wordpress.com/2008/01/09/how-to-get-the-content-typemimetype-of-a-file-c/
-            string mime = "application/octetstream";
+            var mime = "application/octetstream";
 
             var ext = value.Extension();
-            RegistryKey rk = Registry.ClassesRoot.OpenSubKey(ext);
+            var rk = Registry.ClassesRoot.OpenSubKey(ext);
             if (rk != null && rk.GetValue("Content Type") != null)
                 mime = rk.GetValue("Content Type").ToString();
 
