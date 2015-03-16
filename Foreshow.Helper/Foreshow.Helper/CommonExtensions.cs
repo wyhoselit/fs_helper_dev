@@ -6,6 +6,13 @@
     public static class CommonExtensions
     {
         //http://www.dailycoding.com/Posts/top_5_small_but_must_have_extension_methods.aspx
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="value">The value.</param>
+        /// <param name="result">The result.</param>
+        /// <returns></returns>
         public delegate bool TryParseHandler<T>(string value, out T result);
 
         /// <summary>

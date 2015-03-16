@@ -12,6 +12,9 @@ using Newtonsoft.Json;
 
 namespace Foreshow.Helper
 {
+    /// <summary>
+    /// Object Extensions
+    /// </summary>
     public static class ObjectExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (ObjectExtensions));
@@ -225,24 +228,21 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        ///     Writes the given object instance to a Json file.
-        ///     <para>Object type must have a parameterless constructor.</para>
-        ///     <para>
-        ///         Only Public properties and variables will be written to the file. These can be any type though, even other
-        ///         classes.
-        ///     </para>
-        ///     <para>
-        ///         If there are public properties/variables that you do not want written to the file, decorate them with the
-        ///         [JsonIgnore] attribute.
-        ///     </para>
+        /// Writes the given object instance to a Json file.
+        /// <para>Object type must have a parameterless constructor.</para><para>
+        /// Only Public properties and variables will be written to the file. These can be any type though, even other
+        /// classes.
+        /// </para><para>
+        /// If there are public properties/variables that you do not want written to the file, decorate them with the
+        /// [JsonIgnore] attribute.
+        /// </para>
         /// </summary>
         /// <typeparam name="T">The type of object being written to the file.</typeparam>
-        /// <param name="filePath">The file path to write the object instance to.</param>
         /// <param name="objectToWrite">The object instance to write to the file.</param>
-        /// <param name="append">
-        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
-        ///     to the file.
-        /// </param>
+        /// <param name="filePath">The file path to write the object instance to.</param>
+        /// <param name="append">If false the file will be overwritten if it already exists. If true the contents will be appended
+        /// to the file.</param>
+        /// <param name="jsonFormat">The json format.</param>
         public static void WriteJsonFile<T>(this T objectToWrite, string filePath, bool append = false,
             JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
         {
@@ -250,24 +250,21 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        ///     Writes the given object instance to a Json file.
-        ///     <para>Object type must have a parameterless constructor.</para>
-        ///     <para>
-        ///         Only Public properties and variables will be written to the file. These can be any type though, even other
-        ///         classes.
-        ///     </para>
-        ///     <para>
-        ///         If there are public properties/variables that you do not want written to the file, decorate them with the
-        ///         [JsonIgnore] attribute.
-        ///     </para>
+        /// Writes the given object instance to a Json file.
+        /// <para>Object type must have a parameterless constructor.</para><para>
+        /// Only Public properties and variables will be written to the file. These can be any type though, even other
+        /// classes.
+        /// </para><para>
+        /// If there are public properties/variables that you do not want written to the file, decorate them with the
+        /// [JsonIgnore] attribute.
+        /// </para>
         /// </summary>
         /// <typeparam name="T">The type of object being written to the file.</typeparam>
         /// <param name="filePath">The file path to write the object instance to.</param>
         /// <param name="objectToWrite">The object instance to write to the file.</param>
-        /// <param name="append">
-        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
-        ///     to the file.
-        /// </param>
+        /// <param name="append">If false the file will be overwritten if it already exists. If true the contents will be appended
+        /// to the file.</param>
+        /// <param name="jsonFormat">The json format.</param>
         public static void WriteToJsonFile<T>(string filePath, T objectToWrite, bool append = false,
             JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
         {

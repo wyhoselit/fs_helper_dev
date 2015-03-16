@@ -7,8 +7,18 @@ using System.Linq;
 
 namespace Foreshow.Helper
 {
+    /// <summary>
+    /// Enumerable Extensions
+    /// </summary>
     public static class IEnumerableExtensions
     {
+        /// <summary>
+        /// Ins the sets of.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="source">The source.</param>
+        /// <param name="max">The maximum.</param>
+        /// <returns></returns>
         public static IEnumerable<List<T>> InSetsOf<T>(this IEnumerable<T> source, int max)
         {
             //http://stackoverflow.com/questions/3773403/linq-partition-list-into-lists-of-8-members

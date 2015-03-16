@@ -6,8 +6,17 @@ using System;
 
 namespace Foreshow.Helper
 {
+    /// <summary>
+    /// Integer Extensions
+    /// </summary>
     public static class IntExtensions
     {
+        /// <summary>
+        /// Percents the specified input.
+        /// </summary>
+        /// <param name="input">The input.</param>
+        /// <param name="total">The total.</param>
+        /// <returns></returns>
         public static double Percent(this int input, int total)
         {
             try
@@ -24,6 +33,11 @@ namespace Foreshow.Helper
             }
         }
 
+        /// <summary>
+        /// Tries the get double.
+        /// </summary>
+        /// <param name="val">The value.</param>
+        /// <returns></returns>
         public static double TryGetDouble(this string val)
         {
             //http://stackoverflow.com/questions/16613224/can-i-use-a-tryparse-inside-linq-comparable
@@ -33,6 +47,11 @@ namespace Foreshow.Helper
         }
 
 
+        /// <summary>
+        /// To the int16.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns></returns>
         public static long ToInt16(this string value)
         {
             Int16 result;
@@ -42,6 +61,11 @@ namespace Foreshow.Helper
             return success ? result : Int16.MinValue;
         }
 
+        /// <summary>
+        /// To the int32.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns></returns>
         public static long ToInt32(this string value)
         {
             Int32 result;
@@ -50,6 +74,11 @@ namespace Foreshow.Helper
             return success ? result : Int32.MinValue;
         }
 
+        /// <summary>
+        /// To the int64.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns></returns>
         public static long ToInt64(this string value)
         {
             Int64 result;

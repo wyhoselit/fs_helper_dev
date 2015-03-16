@@ -8,8 +8,16 @@ using System.IO;
 
 namespace Foreshow.Helper
 {
+    /// <summary>
+    /// Common Helper
+    /// </summary>
     public class CommonHelper : ICommonHelper
     {
+        /// <summary>
+        /// Runs the time.
+        /// </summary>
+        /// <param name="methondToTime">The methond to time.</param>
+        /// <returns></returns>
         public long RunTime(Action methondToTime)
         {
             //http://stackoverflow.com/questions/18119018/how-to-use-stopwatch-multiple-times-in-c
@@ -20,6 +28,11 @@ namespace Foreshow.Helper
             return stopWatch.ElapsedMilliseconds;
         }
 
+        /// <summary>
+        /// Copies the stream.
+        /// </summary>
+        /// <param name="input">The input.</param>
+        /// <param name="output">The output.</param>
         public void CopyStream(Stream input, Stream output)
         {
             //http://stackoverflow.com/questions/864140/write-file-from-assembly-resource-stream-to-disk

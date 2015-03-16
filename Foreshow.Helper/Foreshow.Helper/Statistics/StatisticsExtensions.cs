@@ -6,14 +6,23 @@ using System.Linq;
 
 #endregion
 
+// ReSharper disable once CheckNamespace
 namespace Foreshow.Helper
 {
+    /// <summary>
+    /// Statistics Extensions
+    /// </summary>
     public static class StatisticsExtensions
     {
         //http://www.remondo.net/calculate-quartiles-interquartilerange-csharp/
         //http://www.remondo.net/calculate-mean-median-mode-averages-csharp/
         //http://www.remondo.net/calculate-the-variance-and-standard-deviation-in-csharp/
 
+        /// <summary>
+        /// Firsts the quartile.
+        /// </summary>
+        /// <param name="list">The list.</param>
+        /// <returns></returns>
         public static double FirstQuartile(this IEnumerable<double> list)
         {
             if (list.Count() < 4) return default(double);
@@ -21,24 +30,45 @@ namespace Foreshow.Helper
             return GetQuartile(list, 0.25);
         }
 
+        /// <summary>
+        /// Thirds the quartile.
+        /// </summary>
+        /// <param name="list">The list.</param>
+        /// <returns></returns>
         public static double ThirdQuartile(this IEnumerable<double> list)
         {
             if (list.Count() < 4) return default(double);
             return GetQuartile(list, 0.75);
         }
 
+        /// <summary>
+        /// Middles the quartile.
+        /// </summary>
+        /// <param name="list">The list.</param>
+        /// <returns></returns>
         public static double MiddleQuartile(this IEnumerable<double> list)
         {
             if (list.Count() < 4) return default(double);
             return GetQuartile(list, 0.50);
         }
 
+        /// <summary>
+        /// Inters the quartile range.
+        /// </summary>
+        /// <param name="list">The list.</param>
+        /// <returns></returns>
         public static double InterQuartileRange(this IEnumerable<double> list)
         {
             if (list.Count() < 4) return default(double);
             return list.ThirdQuartile() - list.FirstQuartile();
         }
 
+        /// <summary>
+        /// Gets the quartile.
+        /// </summary>
+        /// <param name="list">The list.</param>
+        /// <param name="quartile">The quartile.</param>
+        /// <returns></returns>
         private static double GetQuartile(IEnumerable<double> list, double quartile)
         {
             list = list.OrderBy(n => n);
@@ -73,11 +103,23 @@ namespace Foreshow.Helper
             return result;
         }
 
+        /// <summary>
+        /// Interpolates the specified a.
+        /// </summary>
+        /// <param name="a">A.</param>
+        /// <param name="b">The b.</param>
+        /// <param name="remainder">The remainder.</param>
+        /// <returns></returns>
         private static double Interpolate(this double a, double b, double remainder)
         {
             return (b - a)*remainder;
         }
 
+        /// <summary>
+        /// Means the specified list.
+        /// </summary>
+        /// <param name="list">The list.</param>
+        /// <returns></returns>
         public static double Mean(this IEnumerable<double> list)
         {
             return list.Average();
@@ -85,6 +127,13 @@ namespace Foreshow.Helper
 
         //http://stackoverflow.com/questions/5275115/add-a-median-method-to-a-list
         //https://msdn.microsoft.com/en-us/office/office365/api/bb548647(v=vs.95)
+        /// <summary>
+        /// Means the specified list.
+        /// </summary>
+        /// <typeparam name="TSource">The type of the source.</typeparam>
+        /// <param name="list">The list.</param>
+        /// <param name="transform">The transform.</param>
+        /// <returns></returns>
         public static double Mean<TSource>(this IEnumerable<TSource> list, Func<TSource, double> transform)
         {
             // Whenever you hear someone mention the average, 
@@ -95,11 +144,23 @@ namespace Foreshow.Helper
             return list.Select(transform).Mean();
         }
 
+        /// <summary>
+        /// Medians the specified list.
+        /// </summary>
+        /// <typeparam name="TSource">The type of the source.</typeparam>
+        /// <param name="list">The list.</param>
+        /// <param name="transform">The transform.</param>
+        /// <returns></returns>
         public static double Median<TSource>(this IEnumerable<TSource> list, Func<TSource, double> transform)
         {
             return list.Select(transform).Median();
         }
 
+        /// <summary>
+        /// Medians the specified list doubles.
+        /// </summary>
+        /// <param name="listDoubles">The list doubles.</param>
+        /// <returns></returns>
         public static double Median(this IEnumerable<double> listDoubles)
         {
             //he median divides the ordered sequence of numbers in an upper 
@@ -138,11 +199,23 @@ namespace Foreshow.Helper
             return result;
         }
 
+        /// <summary>
+        /// Modeses the specified list.
+        /// </summary>
+        /// <typeparam name="TSource">The type of the source.</typeparam>
+        /// <param name="list">The list.</param>
+        /// <param name="transform">The transform.</param>
+        /// <returns></returns>
         public static IEnumerable<double> Modes<TSource>(this IEnumerable<TSource> list, Func<TSource, double> transform)
         {
             return list.Select(transform).Modes();
         }
 
+        /// <summary>
+        /// Modeses the specified list.
+        /// </summary>
+        /// <param name="list">The list.</param>
+        /// <returns></returns>
         public static IEnumerable<double> Modes(this IEnumerable<double> list)
         {
             //The mode gives us the value that is the most frequent in a given 
@@ -164,6 +237,11 @@ namespace Foreshow.Helper
                 .Select(x => x.Value);
         }
 
+        /// <summary>
+        /// Variances the specified list.
+        /// </summary>
+        /// <param name="list">The list.</param>
+        /// <returns></returns>
         public static double Variance(this IEnumerable<double> list)
         {
             var numbers = list.ToList();
@@ -180,6 +258,11 @@ namespace Foreshow.Helper
             return result/numbers.Count;
         }
 
+        /// <summary>
+        /// Standards the deviation.
+        /// </summary>
+        /// <param name="list">The list.</param>
+        /// <returns></returns>
         public static double StandardDeviation(this IEnumerable<double> list)
         {
             // From there it's one step to the standard deviation. 

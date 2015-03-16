@@ -17,8 +17,18 @@ using Newtonsoft.Json;
 
 namespace Foreshow.Helper
 {
+    /// <summary>
+    /// String Extensions
+    /// </summary>
     public static class StringExtensions
     {
+        /// <summary>
+        /// Determines whether the specified soure list is equal.
+        /// </summary>
+        /// <param name="soureList">The soure list.</param>
+        /// <param name="targetList">The target list.</param>
+        /// <param name="stringComparer">The string comparer.</param>
+        /// <returns></returns>
         public static bool IsEqual(this List<string> soureList, List<string> targetList, StringComparer stringComparer)
         {
             //http://www.dotnetperls.com/sequenceequal
@@ -29,12 +39,25 @@ namespace Foreshow.Helper
                 );
         }
 
+        /// <summary>
+        /// Determines whether [contains] [the specified target].
+        /// </summary>
+        /// <param name="target">The target.</param>
+        /// <param name="value">The value.</param>
+        /// <param name="comparison">The comparison.</param>
+        /// <returns></returns>
         public static bool Contains(this string target, string value, StringComparison comparison)
         {
             //http://stackoverflow.com/questions/3107765/how-to-ignore-the-case-sensitivity-in-liststring
             return target.IndexOf(value, comparison) >= 0;
         }
 
+        /// <summary>
+        /// Labels the by left percent.
+        /// </summary>
+        /// <param name="strList">The string list.</param>
+        /// <param name="leftPercent">The left percent.</param>
+        /// <returns></returns>
         public static List<LabeledString> LabelByLeftPercent(this List<string> strList, int leftPercent)
         {
             leftPercent = leftPercent < 1 ? 1 : leftPercent;
@@ -51,6 +74,12 @@ namespace Foreshow.Helper
             return labeledList;
         }
 
+        /// <summary>
+        /// Labels the by left character.
+        /// </summary>
+        /// <param name="strList">The string list.</param>
+        /// <param name="numleftChar">The numleft character.</param>
+        /// <returns></returns>
         public static List<LabeledString> LabelByLeftChar(this List<string> strList, int numleftChar)
         {
             numleftChar = numleftChar < 1 ? 1 : numleftChar;
@@ -66,29 +95,57 @@ namespace Foreshow.Helper
             return labeledList;
         }
 
+        /// <summary>
+        /// Splits the specified string.
+        /// </summary>
+        /// <param name="str">The string.</param>
+        /// <param name="splitter">The splitter.</param>
+        /// <returns></returns>
         public static string[] Split(this string str, string splitter)
         {
             //http://stackoverflow.com/questions/2245442/c-sharp-split-a-string-by-another-string
             return str.Split(new[] {splitter}, StringSplitOptions.None);
         }
 
+        /// <summary>
+        /// Determines whether [is path rooted] [the specified path].
+        /// </summary>
+        /// <param name="path">The path.</param>
+        /// <returns></returns>
         public static bool IsPathRooted(this string path)
         {
             return Path.IsPathRooted(path);
         }
 
+        /// <summary>
+        /// Gets the folder.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns></returns>
         public static string GetFolder(this string value)
         {
             //http://msdn.microsoft.com/en-us/library/system.io.path.getdirectoryname(v=vs.110).aspx
             return Path.GetDirectoryName(value);
         }
 
+        /// <summary>
+        /// Gets the name of the file.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <param name="splitWith">The split with.</param>
+        /// <returns></returns>
         public static string GetFileName(this string value, string splitWith = @"\")
         {
             //http://msdn.microsoft.com/en-us/library/system.io.path.getfilename.aspx
             return Path.GetFileName(value.Replace(splitWith, @"/"));
         }
 
+        /// <summary>
+        /// Ends the with.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <param name="values">The values.</param>
+        /// <returns></returns>
         public static bool EndWith(this string value, IEnumerable<string> values)
         {
             //http://stackoverflow.com/questions/1641499/how-can-i-use-linq-to-to-determine-if-this-string-endswith-a-value-from-a-colle
@@ -97,6 +154,12 @@ namespace Foreshow.Helper
         }
 
 
+        /// <summary>
+        /// Converts the specified input.
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="input">The input.</param>
+        /// <returns></returns>
         public static T Convert<T>(this string input)
         {
             //http://stackoverflow.com/questions/2961656/generic-tryparse
@@ -109,6 +172,12 @@ namespace Foreshow.Helper
             return default(T);
         }
 
+        /// <summary>
+        /// To the display bandwidth.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <param name="type">The type.</param>
+        /// <returns></returns>
         public static string ToDisplayBandwidth(this object value, string type = "b/s")
         {
             //http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
@@ -129,6 +198,11 @@ namespace Foreshow.Helper
             return "{0} {1}".FormatString(value.ToString(), type);
         }
 
+        /// <summary>
+        /// Gets the bytes.
+        /// </summary>
+        /// <param name="str">The string.</param>
+        /// <returns></returns>
         public static byte[] GetBytes(this string str)
         {
             //http://stackoverflow.com/questions/472906/converting-a-string-to-byte-array-without-using-an-encoding-byte-by-byte
@@ -137,6 +211,11 @@ namespace Foreshow.Helper
             return bytes;
         }
 
+        /// <summary>
+        /// Gets the string.
+        /// </summary>
+        /// <param name="bytes">The bytes.</param>
+        /// <returns></returns>
         public static string GetString(this byte[] bytes)
         {
             var chars = new char[bytes.Length/sizeof (char)];
@@ -144,6 +223,12 @@ namespace Foreshow.Helper
             return new String(chars);
         }
 
+        /// <summary>
+        /// Adds the string.
+        /// </summary>
+        /// <param name="str">The string.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns></returns>
         public static string AddString(this string str, params object[] args)
         {
             var sb = new StringBuilder();
@@ -156,6 +241,12 @@ namespace Foreshow.Helper
         }
 
 
+        /// <summary>
+        /// Adds the specified string.
+        /// </summary>
+        /// <param name="str">The string.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns></returns>
         public static string Add(this string str, params object[] args)
         {
             var sb = new StringBuilder();
@@ -168,17 +259,33 @@ namespace Foreshow.Helper
             return sb.ToString();
         }
 
+        /// <summary>
+        /// Repeats the specified string.
+        /// </summary>
+        /// <param name="str">The string.</param>
+        /// <param name="multiplier">The multiplier.</param>
+        /// <returns></returns>
         public static string Repeat(this string str, int multiplier)
         {
             return String.Concat(Enumerable.Repeat(str, multiplier));
         }
 
+        /// <summary>
+        /// Jsons to list.
+        /// </summary>
+        /// <param name="str">The string.</param>
+        /// <returns></returns>
         public static List<string> JsonToList(this string str)
         {
             return str.IsNull() ? new List<string>() : JsonConvert.DeserializeObject<List<string>>(str);
         }
 
 
+        /// <summary>
+        /// To the formatting.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns></returns>
         public static Formatting ToFormatting(this JsonFormatting value)
         {
             switch (value)
@@ -191,6 +298,12 @@ namespace Foreshow.Helper
             }
         }
 
+        /// <summary>
+        /// To the json.
+        /// </summary>
+        /// <param name="obj">The object.</param>
+        /// <param name="format">The format.</param>
+        /// <returns></returns>
         public static string ToJson(this Object obj, JsonFormatting format = JsonFormatting.None)
         {
             try
@@ -207,6 +320,12 @@ namespace Foreshow.Helper
             }
         }
 
+        /// <summary>
+        /// Randoms the specified string.
+        /// </summary>
+        /// <param name="str">The string.</param>
+        /// <param name="number">The number.</param>
+        /// <returns></returns>
         public static string Random(this string str, int number)
         {
             var chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
@@ -218,6 +337,11 @@ namespace Foreshow.Helper
             return str + result;
         }
 
+        /// <summary>
+        /// To the secure.
+        /// </summary>
+        /// <param name="current">The current.</param>
+        /// <returns></returns>
         public static SecureString ToSecure(this string current)
         {
             if (!current.IsNotNull()) return null;
@@ -229,16 +353,32 @@ namespace Foreshow.Helper
         // This is the extension method.
         // The first parameter takes the "this" modifier
         // and specifies the type for which the method is defined.
+        /// <summary>
+        /// Trims the and reduce.
+        /// </summary>
+        /// <param name="str">The string.</param>
+        /// <returns></returns>
         public static string TrimAndReduce(this string str)
         {
             return ConvertWhitespacesToSingleSpaces(str).Trim();
         }
 
+        /// <summary>
+        /// Converts the whitespaces to single spaces.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns></returns>
         public static string ConvertWhitespacesToSingleSpaces(this string value)
         {
             return Regex.Replace(value, @"\s+", " ");
         }
 
+        /// <summary>
+        /// Joins the specified s list.
+        /// </summary>
+        /// <param name="sList">The s list.</param>
+        /// <param name="joinBy">The join by.</param>
+        /// <returns></returns>
         public static string Join(this List<string> sList, string joinBy = ",")
         {
             try
@@ -255,21 +395,45 @@ namespace Foreshow.Helper
             }
         }
 
+        /// <summary>
+        /// Lefts the specified s.
+        /// </summary>
+        /// <param name="s">The s.</param>
+        /// <param name="count">The count.</param>
+        /// <returns></returns>
         public static string Left(this string s, int count)
         {
             return s.Substring(0, count);
         }
 
+        /// <summary>
+        /// Rights the specified s.
+        /// </summary>
+        /// <param name="s">The s.</param>
+        /// <param name="count">The count.</param>
+        /// <returns></returns>
         public static string Right(this string s, int count)
         {
             return s.Substring(s.Length - count, count);
         }
 
+        /// <summary>
+        /// Mids the specified s.
+        /// </summary>
+        /// <param name="s">The s.</param>
+        /// <param name="index">The index.</param>
+        /// <param name="count">The count.</param>
+        /// <returns></returns>
         public static string Mid(this string s, int index, int count)
         {
             return s.Substring(index, count);
         }
 
+        /// <summary>
+        /// To the integer.
+        /// </summary>
+        /// <param name="s">The s.</param>
+        /// <returns></returns>
         public static int ToInteger(this string s)
         {
             var integerValue = 0;
@@ -277,23 +441,44 @@ namespace Foreshow.Helper
             return integerValue;
         }
 
+        /// <summary>
+        /// Determines whether the specified s is integer.
+        /// </summary>
+        /// <param name="s">The s.</param>
+        /// <returns></returns>
         public static bool IsInteger(this string s)
         {
             var regularExpression = new Regex("^-[0-9]+$|^[0-9]+$");
             return regularExpression.Match(s).Success;
         }
 
+        /// <summary>
+        /// Determines whether the specified s is empty.
+        /// </summary>
+        /// <param name="s">The s.</param>
+        /// <returns></returns>
         public static bool IsEmpty(this string s)
         {
             if (s.IsNull()) return true;
             return String.IsNullOrEmpty(s.Trim());
         }
 
+        /// <summary>
+        /// Changes the new line.
+        /// </summary>
+        /// <param name="s">The s.</param>
+        /// <returns></returns>
         public static string ChangeNewLine(this string s)
         {
             return Regex.Replace(s, @"\n", Environment.NewLine);
         }
 
+        /// <summary>
+        /// Formats the string.
+        /// </summary>
+        /// <param name="format">The format.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns></returns>
         public static string FormatString(this string format, params object[] args)
         {
             try
@@ -306,44 +491,92 @@ namespace Foreshow.Helper
             }
         }
 
+        /// <summary>
+        /// Formats the specified format.
+        /// </summary>
+        /// <param name="format">The format.</param>
+        /// <param name="provider">The provider.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns></returns>
         public static string Format(this string format, IFormatProvider provider, params object[] args)
         {
             return String.Format(provider, format, args);
         }
 
+        /// <summary>
+        /// Formats the invariant.
+        /// </summary>
+        /// <param name="format">The format.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns></returns>
         public static string FormatInvariant(this string format, params object[] args)
         {
             return String.Format(CultureInfo.InvariantCulture, format, args);
         }
 
+        /// <summary>
+        /// Formats the current.
+        /// </summary>
+        /// <param name="format">The format.</param>
+        /// <param name="args">The arguments.</param>
+        /// <returns></returns>
         public static string FormatCurrent(this string format, params object[] args)
         {
             return String.Format(CultureInfo.CurrentCulture, format, args);
         }
 
+        /// <summary>
+        /// Matches the specified value.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <param name="pattern">The pattern.</param>
+        /// <returns></returns>
         public static bool Match(this string value, string pattern)
         {
             var regex = new Regex(pattern);
             return regex.IsMatch(value);
         }
 
+        /// <summary>
+        /// Regs the replace.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <param name="pattern">The pattern.</param>
+        /// <param name="replacement">The replacement.</param>
+        /// <returns></returns>
         public static string RegReplace(this string value, string pattern, string replacement)
         {
             var regex = new Regex(pattern);
             return regex.Replace(value, replacement);
         }
 
+        /// <summary>
+        /// Extensions the specified value.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns></returns>
         public static string Extension(this string value)
         {
             var extension = Path.GetExtension(value);
             return extension != null ? extension.ToLower() : "";
         }
 
+        /// <summary>
+        /// Pathes the combine.
+        /// </summary>
+        /// <param name="path">The path.</param>
+        /// <param name="path2">The path2.</param>
+        /// <returns></returns>
         public static string PathCombine(this string path, string path2)
         {
             return Path.Combine(path, path2);
         }
 
+        /// <summary>
+        /// MIMEs the type.
+        /// </summary>
+        /// <param name="value">The value.</param>
+        /// <returns></returns>
         public static string MimeType(this string value)
         {
             //http://www.csharpfriends.com/Forums/ShowPost.aspx?PostID=46068

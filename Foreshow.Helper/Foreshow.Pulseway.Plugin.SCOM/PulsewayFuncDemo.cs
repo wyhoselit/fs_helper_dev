@@ -5,8 +5,9 @@ namespace Foreshow.Pulseway.Plugin.SCOM
 {
     public class PulsewayFuncDemo : ClientPlugin
     {
-        private string stringInputValue = "string value";
+/*
         private int numericInputValue = 24;
+*/
         private Date dateInputValue = new Date(2010, 10, 4);
         private Time timeInputValue = new Time(10, 21);
         private MM.Monitor.Client.DateTime dateTimeInputValue = new MM.Monitor.Client.DateTime(2011, 10, 11, 12, 13);

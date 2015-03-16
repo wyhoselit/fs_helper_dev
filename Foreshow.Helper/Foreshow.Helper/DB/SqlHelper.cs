@@ -13,6 +13,9 @@ using log4net;
 
 namespace Foreshow.Helper.DB
 {
+    /// <summary>
+    /// Sql Helper
+    /// </summary>
     public class SqlHelper : ISQLHelper
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (SqlHelper));
@@ -20,6 +23,9 @@ namespace Foreshow.Helper.DB
         private readonly DBSetting _dbsetting;
         private SqlConnection _sqlconn;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SqlHelper"/> class.
+        /// </summary>
         public SqlHelper()
         {
             _dbsetting = new DBSetting
@@ -30,11 +36,20 @@ namespace Foreshow.Helper.DB
             };
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SqlHelper"/> class.
+        /// </summary>
+        /// <param name="dbsetting">The dbsetting.</param>
         public SqlHelper(DBSetting dbsetting)
         {
             _dbsetting = dbsetting;
         }
 
+        /// <summary>
+        /// Checks the sp functions exist.
+        /// </summary>
+        /// <param name="spNames">The sp names.</param>
+        /// <returns></returns>
         public OperationStatus CheckSPFunctionsExist(List<string> spNames)
         {
             var optStatus = new OperationStatus {Status = true};
@@ -90,12 +105,22 @@ namespace Foreshow.Helper.DB
             }
         }
 
+        /// <summary>
+        /// Creates the store procedure.
+        /// </summary>
+        /// <param name="storeProcedure">The store procedure.</param>
+        /// <returns></returns>
         public OperationStatus CreateStoreProcedure(string storeProcedure)
         {
             ConnectDataBase();
             return ExecuteNonQuery(storeProcedure);
         }
 
+        /// <summary>
+        /// Drops the store procedure.
+        /// </summary>
+        /// <param name="spNames">The sp names.</param>
+        /// <returns></returns>
         public OperationStatus DropStoreProcedure(List<string> spNames)
         {
             var optStatus = new OperationStatus {Status = true};
@@ -155,6 +180,11 @@ namespace Foreshow.Helper.DB
             return optStatus;
         }
 
+        /// <summary>
+        /// Drops the functions.
+        /// </summary>
+        /// <param name="functionNames">The function names.</param>
+        /// <returns></returns>
         public OperationStatus DropFunctions(List<string> functionNames)
         {
             var optStatus = new OperationStatus {Status = true};

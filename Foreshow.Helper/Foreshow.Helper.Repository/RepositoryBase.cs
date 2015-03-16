@@ -145,8 +145,6 @@ namespace Foreshow.Helper.Repository
 
             try
             {
-                //opStatus.RecordsAffected = DataContext.ExecuteStoreCommand(cmdText, parameters);
-                //TODO: [Papa] = Have not tested this yet.
                 opStatus.RecordsAffected = DataContext.Database.ExecuteSqlCommand(cmdText, parameters);
             }
             catch (Exception exp)

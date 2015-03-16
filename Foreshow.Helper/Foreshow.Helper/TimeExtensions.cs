@@ -11,8 +11,16 @@ using Itenso.TimePeriod;
 
 namespace Foreshow.Helper
 {
+    /// <summary>
+    /// Time Extensions
+    /// </summary>
     public static class TimeExtensions
     {
+        /// <summary>
+        /// To the time range.
+        /// </summary>
+        /// <param name="dateRange">The date range.</param>
+        /// <returns></returns>
         public static TimeRange ToTimeRange(this DateRange dateRange)
         {
             if (dateRange.Start.HasValue && dateRange.End.HasValue)
@@ -20,20 +28,39 @@ namespace Foreshow.Helper
             return new TimeRange();
         }
 
+        /// <summary>
+        /// To the time range.
+        /// </summary>
+        /// <param name="startTime">The start time.</param>
+        /// <param name="endTime">The end time.</param>
+        /// <returns></returns>
         public static TimeRange ToTimeRange(this DateTime startTime, DateTime endTime)
         {
             return new TimeRange(startTime, endTime);
         }
 
-        // http://stackoverflow.com/questions/4781611/how-to-know-if-a-datetime-is-between-a-daterange-in-c-sharp
-        //dateToCheck.InRange(startDate, endDate)
+        
+        /// <summary>
+        /// Ins the range.
+        /// </summary>
+        /// <param name="dateToCheck">The date to check.</param>
+        /// <param name="startDate">The start date.</param>
+        /// <param name="endDate">The end date.</param>
+        /// <returns></returns>
         public static bool InRange(this DateTime dateToCheck, DateTime startDate, DateTime endDate)
         {
+            // http://stackoverflow.com/questions/4781611/how-to-know-if-a-datetime-is-between-a-daterange-in-c-sharp
+            //dateToCheck.InRange(startDate, endDate)
             return dateToCheck >= startDate && dateToCheck < endDate;
         }
 
         //http://msdn.microsoft.com/en-us/library/system.diagnostics.stopwatch.elapsed(v=vs.110).aspx
 
+        /// <summary>
+        /// To the elapsed time.
+        /// </summary>
+        /// <param name="timeSpan">The time span.</param>
+        /// <returns></returns>
         public static string ToElapsedTime(this TimeSpan timeSpan)
         {
             return "{0:00} D:{1:00}:{2:00}:{3:00}.{4:00}".FormatString(
@@ -45,19 +72,18 @@ namespace Foreshow.Helper
                 );
         }
 
-        //http://stackoverflow.com/questions/11/how-do-i-calculate-relative-time?page=1&tab=votes#tab-top
         /// <summary>
-        ///     Compares a supplied date to the current date and generates a friendly English
-        ///     comparison ("5 days ago", "5 days from now")
+        /// Compares a supplied date to the current date and generates a friendly English
+        /// comparison ("5 days ago", "5 days from now")
         /// </summary>
-        /// <param name="date">The date to convert</param>
-        /// <param name="approximate">
-        ///     When off, calculate timespan down to the second.
-        ///     When on, approximate to the largest round unit of time.
-        /// </param>
+        /// <param name="value">The value.</param>
+        /// <param name="approximate">When off, calculate timespan down to the second.
+        /// When on, approximate to the largest round unit of time.</param>
         /// <returns></returns>
         public static string ToRelativeDateString(this DateTime value, bool approximate)
         {
+            //http://stackoverflow.com/questions/11/how-do-i-calculate-relative-time?page=1&tab=votes#tab-top
+        
             var sb = new StringBuilder();
 
             var suffix = (value > DateTime.Now) ? " from now" : " ago";
@@ -94,18 +120,25 @@ namespace Foreshow.Helper
             return sb.ToString();
         }
 
-        //http://nodatime.org/
-        //http://relativetime.codeplex.com
 
-        //        Example (LinqPad):
-        //new TimeSpan(1,2,3,4,5).ToFriendlyDisplay(3).Dump();
-        //new TimeSpan(0,5,3,4,5).ToFriendlyDisplay(3).Dump();
-        // Get time span elapsed since the date.
-        // TimeSpan s = DateTime.Now.Subtract(d);
-        //http://stackoverflow.com/questions/1138723/timespan-to-friendly-string-library-c
-        //
+        /// <summary>
+        /// To the friendly display.
+        /// </summary>
+        /// <param name="timeSpan">The time span.</param>
+        /// <param name="maxNrOfElements">The maximum nr of elements.</param>
+        /// <returns></returns>
         public static string ToFriendlyDisplay(this TimeSpan timeSpan, int maxNrOfElements = 3)
         {
+            //http://stackoverflow.com/questions/1138723/timespan-to-friendly-string-library-c
+            //http://nodatime.org/
+            //http://relativetime.codeplex.com
+
+            //        Example (LinqPad):
+            //new TimeSpan(1,2,3,4,5).ToFriendlyDisplay(3).Dump();
+            //new TimeSpan(0,5,3,4,5).ToFriendlyDisplay(3).Dump();
+            // Get time span elapsed since the date.
+            // TimeSpan s = DateTime.Now.Subtract(d);
+            //
             maxNrOfElements = Math.Max(Math.Min(maxNrOfElements, 5), 1);
             var parts = new[]
             {
@@ -122,6 +155,11 @@ namespace Foreshow.Helper
                 parts.Select(p => string.Format("{0} {1}{2}", p.Item2, p.Item1, p.Item2 > 1 ? "s" : string.Empty)));
         }
 
+        /// <summary>
+        /// To the readable string.
+        /// </summary>
+        /// <param name="span">The span.</param>
+        /// <returns></returns>
         public static string ToReadableString(this TimeSpan span)
         {
             var formatted = string.Format("{0}{1}{2}",
@@ -134,6 +172,11 @@ namespace Foreshow.Helper
             return formatted;
         }
 
+        /// <summary>
+        /// Gets the readable timespan.
+        /// </summary>
+        /// <param name="ts">The ts.</param>
+        /// <returns></returns>
         public static string GetReadableTimespan(this TimeSpan ts)
         {
             //http://stackoverflow.com/questions/16689468/how-to-produce-human-readable-strings-to-represent-a-timespan
@@ -161,23 +204,44 @@ namespace Foreshow.Helper
                 ts.Seconds);
         }
 
-        // formatter for plural/singular forms of
-        // seconds/hours/days
+        
+        /// <summary>
+        /// HMS Formatter
+        /// </summary>
         public class HMSFormatter : ICustomFormatter, IFormatProvider
         {
+            // formatter for plural/singular forms of
+            // seconds/hours/days
             private readonly string _plural;
             private readonly string _singular;
 
+            /// <summary>
+            /// Initializes a new instance of the <see cref="HMSFormatter"/> class.
+            /// </summary>
             public HMSFormatter()
             {
             }
 
+            /// <summary>
+            /// Initializes a new instance of the <see cref="HMSFormatter"/> class.
+            /// </summary>
+            /// <param name="plural">The plural.</param>
+            /// <param name="singular">The singular.</param>
             private HMSFormatter(string plural, string singular)
             {
                 _plural = plural;
                 _singular = singular;
             }
 
+            /// <summary>
+            /// Converts the value of a specified object to an equivalent string representation using specified format and culture-specific formatting information.
+            /// </summary>
+            /// <param name="format">A format string containing formatting specifications.</param>
+            /// <param name="arg">An object to format.</param>
+            /// <param name="formatProvider">An object that supplies format information about the current instance.</param>
+            /// <returns>
+            /// The string representation of the value of <paramref name="arg" />, formatted as specified by <paramref name="format" /> and <paramref name="formatProvider" />.
+            /// </returns>
             public string Format(string format, object arg, IFormatProvider formatProvider)
             {
                 if (arg != null)
@@ -208,12 +272,22 @@ namespace Foreshow.Helper
                 return String.Format(format, arg);
             }
 
+            /// <summary>
+            /// Returns an object that provides formatting services for the specified type.
+            /// </summary>
+            /// <param name="formatType">An object that specifies the type of format object to return.</param>
+            /// <returns>
+            /// An instance of the object specified by <paramref name="formatType" />, if the <see cref="T:System.IFormatProvider" /> implementation can supply that type of object; otherwise, null.
+            /// </returns>
             public object GetFormat(Type formatType)
             {
                 return formatType == typeof (ICustomFormatter) ? this : null;
             }
         }
 
+        /// <summary>
+        /// 
+        /// </summary>
         private enum TimeSpanElement
         {
             Millisecond,

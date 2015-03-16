@@ -6,9 +6,19 @@ using System;
 
 namespace Foreshow.Helper
 {
+    /// <summary>
+    /// Probability Extensions
+    /// </summary>
     public static class ProbabilityExtensions
     {
         //http://www.remondo.net/bayes-theorem-conditional-probability-example-csharp/
+        /// <summary>
+        /// Bayeses the theorem.
+        /// </summary>
+        /// <param name="pA">The p a.</param>
+        /// <param name="pBa">The p ba.</param>
+        /// <param name="pNotA">The p not a.</param>
+        /// <returns></returns>
         public static double BayesTheorem(this double pA, double pBa, double pNotA)
         {
             //Bayes' Theorem helps us find the probability of something happening 
@@ -19,19 +29,15 @@ namespace Foreshow.Helper
             return posterior;
         }
 
-        /**
-         * http://www.remondo.net/binomial-probability-distribution-example-csharp/
-         * A statistical binomial experiment (or Bernoulli trial) is a fixed number 
-         * of independent trials with a binary outcome. 
-         * That is a success or failure outcome with a constant probability for 
-         * each trial. 
-         * E.g. we flip a fair or loaded coin ten times and it can land on either 
-         * heads or tails. 
-         * If we want to calculate the probability that we throw heads exactly 
-         * three times out of these ten flips, we are asking for the binomial 
-         * probability of this occurrence.
-         **/
+       
 
+        /// <summary>
+        /// Binomials the probability.
+        /// </summary>
+        /// <param name="trials">The trials.</param>
+        /// <param name="successProbability">The success probability.</param>
+        /// <param name="successes">The successes.</param>
+        /// <returns></returns>
         public static double BinomialProbability(
             this int trials, double successProbability, int successes)
         {
@@ -44,7 +50,18 @@ namespace Foreshow.Helper
             // outcomes we want to calculate the probability of 
             // (e.g. three times heads in this trial). 
             // Now all what's left is to calculate the probability by applying the formula.
-
+            
+//            * http://www.remondo.net/binomial-probability-distribution-example-csharp/
+//            * A statistical binomial experiment (or Bernoulli trial) is a fixed number 
+//            * of independent trials with a binary outcome. 
+//            * That is a success or failure outcome with a constant probability for 
+//            * each trial. 
+//            * E.g. we flip a fair or loaded coin ten times and it can land on either 
+//            * heads or tails. 
+//            * If we want to calculate the probability that we throw heads exactly 
+//            * three times out of these ten flips, we are asking for the binomial 
+//            * probability of this occurrence.
+//            
 
             var possibilities = trials.Factorial()/
                                 ((trials - successes).Factorial()*successes.Factorial());
@@ -56,6 +73,11 @@ namespace Foreshow.Helper
             return result;
         }
 
+        /// <summary>
+        /// Factorials the specified x.
+        /// </summary>
+        /// <param name="x">The x.</param>
+        /// <returns></returns>
         public static int Factorial(this int x)
         {
             //We need to calculate the factorial a few times in this formula (like n!), 

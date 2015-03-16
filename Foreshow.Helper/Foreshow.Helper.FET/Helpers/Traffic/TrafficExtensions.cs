@@ -449,7 +449,6 @@ namespace Foreshow.Helper.FET.Helpers
         {
             try
             {
-                //ToDo: can Faster???
                 //var thisSpan = Stopwatch.StartNew();
                 var result = rawDataList
                     .Select(raw => raw.ToTrafficNode())
