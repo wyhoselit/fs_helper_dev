@@ -157,7 +157,7 @@ namespace SqlLiteRepoTest
             {
                 string a = target.CommandText;
             }
-            catch (SQLiteException ex) { wasException = true; }
+            catch (SQLiteException ) { wasException = true; }
 
             Assert.IsTrue(wasException);
         }
@@ -191,7 +191,7 @@ namespace SqlLiteRepoTest
             {
                 target.Insert(new object[] { "hello" }); //object.length must equal the number of parameters added
             }
-            catch (Exception ex) { didThrow = true; }
+            catch (Exception ) { didThrow = true; }
             Assert.IsTrue(didThrow);
 
             AddParameters(target);

@@ -125,7 +125,7 @@ namespace SqlLiteRepoSample
         private List<User> ReadUsers()
         {
             var results = new List<User>();
-            string sqlSelectUser = @"Select * from [Users];";
+//            string sqlSelectUser = @"Select * from [Users];";
             using (var cn = new SQLiteConnection(_connectionString))
             {
                 cn.Open();
@@ -281,7 +281,7 @@ namespace SqlLiteRepoSample
                         if (m_trans != null)
                             m_trans.Commit();
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                     }
                     finally
