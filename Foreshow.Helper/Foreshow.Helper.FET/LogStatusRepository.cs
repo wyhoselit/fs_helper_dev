@@ -127,9 +127,6 @@ namespace Foreshow.Helper.FET
                 throw new ArgumentNullException("configuration");
             }
             Logger.Debug("LogStatusRepository: Call with Configuration Setting.");
-
-            _logStatusEngine = new LogStatusEngine(_configuration);
-            Logger.Debug("LogStatusRepository: Default Call.");
             _configuration = configuration;
             _logStatusEngine = new LogStatusEngine(_configuration);
         }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -26,11 +27,11 @@ namespace Foreshow.Helper.FET.Tests
 
         [TestCategory("LogStatus.Repo.FirstTime")]
         [TestMethod]
-        [Ignore]
+//        [Ignore]
         public void FirstTimeRunTrafficRepoAndGetDataTest()
         {
             //Delete all Files in Log Folder;
-            InitTestCleanLogFolder();
+            ResetLogFolder(_logStatusRepo);
             Stopwatch thisTimer = Stopwatch.StartNew();
             LogStatusNodes logStatusNodes = _logStatusRepo.GetAllLogStatusNodes();
             Assert.AreNotEqual(0, logStatusNodes.Count);
@@ -39,23 +40,23 @@ namespace Foreshow.Helper.FET.Tests
             Console.WriteLine("Span Time: {0}", thisTimer.Elapsed.ToFriendlyDisplay());
         }
 
-        public void InitTestCleanLogFolder()
+        private void ResetLogFolder(ILogStatusRepository logstatusRepository)
         {
-            File.Delete(_logStatusRepo.Configuration.IndexFile);
-            Console.WriteLine("{0} File", _logStatusRepo.Configuration.IndexFile);
-            Assert.AreEqual(false, File.Exists(_logStatusRepo.Configuration.IndexFile));
-
-
-            Console.WriteLine("{0} Folder Delete", _logStatusRepo.Configuration.HistoryFolder);
-            Directory.Delete(_logStatusRepo.Configuration.HistoryFolder, true);
-
-            Console.WriteLine("{0} Folder Delete", _logStatusRepo.Configuration.CacheFolder);
-            Directory.Delete(_logStatusRepo.Configuration.CacheFolder, true);
-
-            Console.WriteLine("{0} Folder Delete", _logStatusRepo.Configuration.BackupFolder);
-            Directory.Delete(_logStatusRepo.Configuration.BackupFolder, true);
+            foreach (var logFileIndex in logstatusRepository.Configuration.GetIndexFile())
+            {
+                Console.WriteLine("Restore File: " + logFileIndex.FileName);
+                logstatusRepository.Configuration.LogFileProcess(logFileIndex.CurrentFileName, LogProcessState.Add);
+            }
+            Console.WriteLine("Delete Cache Folder: " + logstatusRepository.Configuration.CacheFolder);
+            Directory.Delete(logstatusRepository.Configuration.CacheFolder, true);
+            Console.WriteLine("Delete History Folder: " + logstatusRepository.Configuration.HistoryFolder); 
+            Directory.Delete(logstatusRepository.Configuration.HistoryFolder, true);
+            Console.WriteLine("Delete BackupFolder Folder: " + logstatusRepository.Configuration.BackupFolder); 
+            Directory.Delete(logstatusRepository.Configuration.BackupFolder, true);
+            Console.WriteLine("Delete index Folder: " + logstatusRepository.Configuration.LogFolder + "/.index" ); 
+            Directory.Delete(logstatusRepository.Configuration.LogFolder + "/.index", true);
         }
-
+        
         #endregion
 
         [TestMethod]
@@ -192,17 +193,6 @@ namespace Foreshow.Helper.FET.Tests
         }
 
 
-        [TestMethod]
-        public void LogStatusRepositoryTest()
-        {
-            Assert.Fail();
-        }
-
-        [TestMethod]
-        public void LogStatusRepositoryTest1()
-        {
-            Assert.Fail();
-        }
     }
 
     public static class PrintExtensionsLogStatus
