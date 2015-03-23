@@ -183,5 +183,10 @@ namespace Foreshow.Helper.FET.Model
             if (obj.GetType() != GetType()) return false;
             return Equals((TrafficFilter) obj);
         }
+
+        public override string ToString()
+        {
+            return this.ToJson(JsonFormatting.Indented);
+        }
     }
 }

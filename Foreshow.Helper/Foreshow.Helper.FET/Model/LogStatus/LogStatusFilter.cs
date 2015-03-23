@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using Foreshow.Helper.Model;
 
 #endregion
 
@@ -46,6 +47,10 @@ namespace Foreshow.Helper.FET.Model
         {
             get { return _splitBy; }
             set { _splitBy = value; }
+        }
+        public override string ToString()
+        {
+            return this.ToJson(JsonFormatting.Indented);
         }
     }
 }
