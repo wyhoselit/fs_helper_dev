@@ -27,17 +27,34 @@ namespace Foreshow.Helper.FET.Tests
 
         [TestCategory("LogStatus.Repo.FirstTime")]
         [TestMethod]
-//        [Ignore]
-        public void FirstTimeRunTrafficRepoAndGetDataTest()
+        public void FirstTimeRunLogStatusRepoAndGetDataTest()
         {
-            //Delete all Files in Log Folder;
-            ResetLogFolder(_logStatusRepo);
+            ILogStatusRepository tmpRepo = new LogStatusRepository();
+            tmpRepo.Configuration.LogFolder = Path.Combine(Path.GetTempPath(), "LogStatusTempLog");
+            TempLogFolder(_logStatusRepo, tmpRepo);
+            
             Stopwatch thisTimer = Stopwatch.StartNew();
             LogStatusNodes logStatusNodes = _logStatusRepo.GetAllLogStatusNodes();
             Assert.AreNotEqual(0, logStatusNodes.Count);
 
             thisTimer.Stop();
             Console.WriteLine("Span Time: {0}", thisTimer.Elapsed.ToFriendlyDisplay());
+            //Delete Tmp Log Folder
+            Directory.Delete(tmpRepo.Configuration.LogFolder, true);
+
+        }
+
+        private void TempLogFolder(ILogStatusRepository logStatusRepo, ILogStatusRepository tmpRepo)
+        {
+            Directory.CreateDirectory(tmpRepo.Configuration.LogFolder);
+
+            //            Copy all Log
+            foreach (var logFileIndex in logStatusRepo.Configuration.GetIndexFile())
+            {
+                var tmpLog = Path.Combine(tmpRepo.Configuration.LogFolder,
+                    Path.GetFileName(logFileIndex.FileName));
+                File.Copy(logFileIndex.CurrentFileName, tmpLog, true);
+            }
         }
 
         private void ResetLogFolder(ILogStatusRepository logstatusRepository)

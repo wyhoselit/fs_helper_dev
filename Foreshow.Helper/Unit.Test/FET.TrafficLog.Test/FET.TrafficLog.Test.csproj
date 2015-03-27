@@ -54,7 +54,6 @@
     <Compile Include="TrafficLogGroupTest.cs" />
     <Compile Include="TrafficRepositoryTest.cs" />
     <Compile Include="TrafficNodeTest.cs" />
-    <Compile Include="LogStatusRepositoryTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Foreshow.Helper.FET\Foreshow.Helper.FET.csproj">

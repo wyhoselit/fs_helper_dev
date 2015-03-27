@@ -1,7 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using Foreshow.Helper.FET;
+using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -61,6 +64,40 @@ namespace FET.TrafficLog.Test
             Console.WriteLine("Filter:\n {0}", filter.ToString());
             logStatusNodes.PrintLogStatusNode();
         }
+
+
+        [TestCategory("LogStatus.Repo.FirstTime")]
+        [TestMethod]
+        public void FirstTimeRunLogStatusRepoAndGetDataTest()
+        {
+            ILogStatusRepository tmpRepo = new LogStatusRepository();
+            tmpRepo.Configuration.LogFolder = Path.Combine(Path.GetTempPath(), "LogStatusTempLog");
+            TempLogFolder(_logStatusRepo, tmpRepo);
+
+            Stopwatch thisTimer = Stopwatch.StartNew();
+            LogStatusNodes logStatusNodes = _logStatusRepo.GetAllLogStatusNodes();
+            Assert.AreNotEqual(0, logStatusNodes.Count);
+
+            thisTimer.Stop();
+            Console.WriteLine("Span Time: {0} s", thisTimer.Elapsed.TotalSeconds);
+            //Delete Tmp Log Folder
+            Directory.Delete(tmpRepo.Configuration.LogFolder, true);
+
+        }
+
+        private void TempLogFolder(ILogStatusRepository logStatusRepo, ILogStatusRepository tmpRepo)
+        {
+            Directory.CreateDirectory(tmpRepo.Configuration.LogFolder);
+
+            //            Copy all Log
+            foreach (var logFileIndex in logStatusRepo.Configuration.GetIndexFile())
+            {
+                var tmpLog = Path.Combine(tmpRepo.Configuration.LogFolder,
+                    Path.GetFileName(logFileIndex.FileName));
+                File.Copy(logFileIndex.CurrentFileName, tmpLog, true);
+            }
+        }
+
 
     }
 

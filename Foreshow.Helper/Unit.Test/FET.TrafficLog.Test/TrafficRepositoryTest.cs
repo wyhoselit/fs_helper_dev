@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET;
+using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -25,6 +27,79 @@ namespace FET.TrafficLog.Test
         ///     The _traffic repo we call in this class.
         /// </summary>
         private readonly ITrafficRepository _trafficRepo = new TrafficRepository(CONFIG);
+
+
+
+        #region InitTest
+
+        [TestCategory("Traffic.Repo.FirstTime")]
+        [TestMethod]
+        public void FirstTimeRunTrafficRepoAndGetDataTest()
+        {
+            ITrafficRepository tmpRepo = new TrafficRepository();
+            tmpRepo.Configuration.LogFolder = Path.Combine(Path.GetTempPath(), "TrafficTempLog");
+            TempLogFolder(_trafficRepo, tmpRepo);
+
+            var thisTimer = Stopwatch.StartNew();
+            var trafficNode = tmpRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
+
+            Console.WriteLine("FKHPE.JRT001_If<13> Node Info: \n {0}",
+                trafficNode.Information);
+            thisTimer.Stop();
+            Console.WriteLine("Span Time: {0}s", thisTimer.Elapsed.TotalSeconds);
+
+            Console.WriteLine("Log Folder Information");
+            Console.WriteLine(tmpRepo.Configuration.LogFolderInformation());
+
+            //Delete Log Folder
+            Directory.Delete(tmpRepo.Configuration.LogFolder, true);
+        }
+
+        [TestCategory("Traffic.Repo.FirstTime")]
+        [TestMethod]
+        public void FirstTimeRunTrafficRepoAndGetDataMultiLogTest()
+        {
+            ITrafficRepository tmpRepo = new TrafficRepository();
+            tmpRepo.Configuration.LogFolder = Path.Combine(Path.GetTempPath(), "TrafficMultiTempLog");
+            tmpRepo.Configuration.LogFileFilter.Add(".delme");
+
+            ITrafficRepository multiLogRepo = new TrafficRepository(CONFIG);
+            multiLogRepo.Configuration.LogFolder = CONFIG.LogFolder;
+            multiLogRepo.Configuration.LogFileFilter.Add(".delme");
+            TempLogFolder(multiLogRepo, tmpRepo);
+
+            var thisTimer = Stopwatch.StartNew();
+            var trafficNode = tmpRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
+
+            Console.WriteLine("FKHPE.JRT001_If<13> Node Info: \n {0}",
+                trafficNode.Information);
+            thisTimer.Stop();
+            Console.WriteLine("Span Time: {0}s", thisTimer.Elapsed.TotalSeconds);
+
+            Console.WriteLine("Log Folder Information");
+            Console.WriteLine(tmpRepo.Configuration.LogFolderInformation());
+
+            //Delete Log Folder
+            Directory.Delete(tmpRepo.Configuration.LogFolder, true);
+        }
+
+        private void TempLogFolder(ITrafficRepository trafficRepo, ITrafficRepository tmpRepo)
+        {
+            Directory.CreateDirectory(tmpRepo.Configuration.LogFolder);
+
+            //            Copy all Log
+            foreach (var logFileIndex in trafficRepo.Configuration.GetIndexFile())
+            {
+                var tmpLog = Path.Combine(tmpRepo.Configuration.LogFolder,
+                    Path.GetFileName(logFileIndex.FileName));
+                File.Copy(logFileIndex.CurrentFileName, tmpLog, true);
+            }
+        }
+
+        #endregion
+
 
         #region Update
         [TestMethod]
