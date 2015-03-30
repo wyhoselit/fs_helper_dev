@@ -11,6 +11,20 @@ namespace Foreshow.Helper
     /// </summary>
     public static class IntExtensions
     {
+
+        /// <summary>
+        /// Nexts the double.
+        /// </summary>
+        /// <param name="random">The random.</param>
+        /// <param name="minValue">The minimum value.</param>
+        /// <param name="maxValue">The maximum value.</param>
+        /// <returns></returns>
+        public static double NextDouble(this Random random,
+            double minValue,
+            double maxValue)
+        {
+            return random.NextDouble() * (Math.Abs(maxValue - minValue)) + minValue;
+        }
         /// <summary>
         /// Percents the specified input.
         /// </summary>

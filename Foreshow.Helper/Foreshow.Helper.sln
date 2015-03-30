@@ -33,6 +33,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{50A223
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper.FET.Test", "Unit.Test\Foreshow.Helper.FET.Test\Foreshow.Helper.FET.Test.csproj", "{56A2501D-4B02-4947-A91A-EFF81F96F75B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FET.LogStatus.Test", "Unit.Test\FET.LogStatus.Test\FET.LogStatus.Test.csproj", "{70809674-2264-41BD-BC21-662E28EB2A4A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -93,6 +95,10 @@ Global
 		{56A2501D-4B02-4947-A91A-EFF81F96F75B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{56A2501D-4B02-4947-A91A-EFF81F96F75B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{56A2501D-4B02-4947-A91A-EFF81F96F75B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{70809674-2264-41BD-BC21-662E28EB2A4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{70809674-2264-41BD-BC21-662E28EB2A4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{70809674-2264-41BD-BC21-662E28EB2A4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{70809674-2264-41BD-BC21-662E28EB2A4A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

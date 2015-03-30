@@ -1,4 +1,8 @@
-﻿#region
+﻿using System.IO;
+using System.Runtime.InteropServices;
+using CsvHelper;
+
+#region
 
 using System;
 using System.Collections.Generic;
@@ -20,6 +24,83 @@ namespace Foreshow.Helper.FET.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
         private static readonly TrafficNodesMemories TrafficNodesMemories = new TrafficNodesMemories();
+
+        public static TrafficLogRawFormat ToTrafficLogRadomRaw(this TrafficNode trafficNode)
+        {
+            var rand = new Random();
+
+            return new TrafficLogRawFormat
+            {
+                Group = trafficNode.Group,
+                Id = trafficNode.NetworkNodeId,
+                Time = DateTime.Now.ToString("O"),
+                InterfaceInboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
+                InterfaceOutboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
+                UniversalInboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
+                UniversalOutboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
+                UniversalThroughputInboundBPS = rand.NextDouble(0, double.MaxValue).ToString(),
+                ResourceAPIfSpeed = trafficNode.ResourceAPIfSpeed.ToString(),
+                ResourceAPIfStatus = trafficNode.ResourceAPIfStatus,
+                ResourceAPIfType = trafficNode.ResourceAPIfType,
+                ResourceSysName = trafficNode.ResourceSysName,
+                ResourceAPIfName = trafficNode.ResourceAPIfName,
+                ResourceName = trafficNode.ResourceName,
+                ResourceLabel = trafficNode.ResourceLabel
+            };
+        }
+
+        public static void SaveToCsv(this IEnumerable<TrafficLogRawFormat> rawList,string fileName)
+        {
+            try
+            {
+                
+                Logger.Info("SaveToCsv: {0},with # rows: {1}".FormatString(
+                    fileName,
+                    rawList.Count()
+                    ));
+                var textWriter = File.CreateText(fileName);
+                var csvWriter = new CsvWriter(textWriter);
+                csvWriter.WriteRecords(rawList);
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveToCsv Error ",exp);
+            }
+
+        }
+        public static IEnumerable<TrafficLogRawFormat> ToTrafficLogRawFormats(this TrafficNodes trafficNodes)
+        {
+                    return trafficNodes.Select(raw => raw.ToTrafficLogRadomRaw());
+        } 
+
+        public static TrafficLogRawFormat GetSimulateTrafficRaw(this TrafficNodes trafficNodes)
+        {
+            var rand = new Random();
+            var trafficNode = trafficNodes.ElementAt(rand.Next(trafficNodes.Count()));
+
+//            "遠傳電信~Major Nodes~F1_Data_MPLS~FKHPE.JRT001",FKHPE.JRT001_If<13>
+//            ,2014-03-11T15:00:00.0+0800,,0.0,,0.0,,1075.370049339912,100000000,up:up,propVirtual,"""FKHPE.JRT001.RE0""","""fxp0.0""",FKHPE.JRT001_If<13>,"FKHPE_IF: 13 ""100 Mbps"" ""fxp0.0 """
+            var rawTrafficLog = new TrafficLogRawFormat
+            {
+                Group = trafficNode.Group,
+                Id = trafficNode.NetworkNodeId,
+                Time = DateTime.Now.ToString("O"),
+                InterfaceInboundPPS =rand.NextDouble(0,double.MaxValue).ToString(),
+                InterfaceOutboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
+                UniversalInboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
+                UniversalOutboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
+                UniversalThroughputInboundBPS = rand.NextDouble(0, double.MaxValue).ToString(),
+                ResourceAPIfSpeed = trafficNode.ResourceAPIfSpeed.ToString(),
+                ResourceAPIfStatus = trafficNode.ResourceAPIfStatus,
+                ResourceAPIfType = trafficNode.ResourceAPIfType,
+                ResourceSysName = trafficNode.ResourceSysName,
+                ResourceAPIfName = trafficNode.ResourceAPIfName,
+                ResourceName = trafficNode.ResourceName,
+                ResourceLabel = trafficNode.ResourceLabel
+            };
+            return rawTrafficLog;
+
+        }
 
         public static List<string> GetTrafficNodeMembersFromLabel(this TrafficNodes trafficNodes
             , string trafficLabel)

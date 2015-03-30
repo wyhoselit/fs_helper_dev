@@ -17,6 +17,24 @@ namespace Foreshow.Helper.FET.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (LogFileConfigurationExtensions));
 
+        public static void SaveLogConfig(this LogFileConfiguration config, string logFileConfig)
+        {
+            if (!logFileConfig.IsEmpty())
+            {
+                config.WriteJsonFile(logFileConfig, jsonFormat: JsonFormatting.Indented);
+            }
+                
+        }
+
+        public static LogFileConfiguration GetLogConfig(this LogFileConfiguration config, string logFileConfig)
+        {
+            if(File.Exists(logFileConfig))
+            {
+                config = logFileConfig.ReadJsonFile<LogFileConfiguration>();
+            }
+            return config;
+        }
+
         public static string CleanLogFolder(this LogFileConfiguration config)
         {
             config.CleanLogFolderIndex();

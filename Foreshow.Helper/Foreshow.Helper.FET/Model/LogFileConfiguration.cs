@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Foreshow.Helper.Model;
 
 #endregion
@@ -129,8 +130,8 @@ namespace Foreshow.Helper.FET.Model
 
         public List<string> LogFileFilter
         {
-            get { return _logFileFilter; }
-            set { _logFileFilter = value; }
+            get { return _logFileFilter.Distinct().ToList(); }
+            set { _logFileFilter = value.Distinct().ToList(); }
         }
 
         /// <summary>

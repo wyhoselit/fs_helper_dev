@@ -10,6 +10,7 @@ using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Foreshow.Helper.FET;
 
 #endregion
 
@@ -29,6 +30,25 @@ namespace Foreshow.Helper.FET.Tests
         private readonly TrafficRepository _trafficRepo = new TrafficRepository(CONFIG);
 
         #region  TrafficRepo
+
+        [TestMethod]
+        public void TimeFunctionTest()
+        {
+            DateTime date1 = DateTime.Now;
+            DateTimeOffset dateOffset = new DateTimeOffset(date1, TimeZoneInfo.Local.GetUtcOffset(date1));
+            Console.WriteLine("date1(o): {0}",date1.ToString("o"));
+            Console.WriteLine("date1(O): {0}", date1.ToString("O"));
+            Console.WriteLine("dateOffset(o), {0}",dateOffset.ToString("o"));
+            Console.WriteLine("Datetime.Now: {0}",DateTime.Now.ToString("O"));
+            var logFileName = Path.Combine(_trafficRepo.Configuration.LogFolder,
+                "A{0}-{1}_timeseriesraw.csv".FormatString(
+                DateTime.Now.AddMinutes(-5).ToString("yyyyMMdd.HHmmzzz"),
+                DateTime.Now.ToString("yyyyMMdd.HHmmzzz")
+                )
+                ).Replace(":","");
+            Console.WriteLine("logFileName: {0}",logFileName);
+
+        }
 
         [TestCategory("Traffic.Repo.FirstTime")]
         [TestMethod]
@@ -700,6 +720,25 @@ namespace Foreshow.Helper.FET.Tests
         }
 
         #endregion
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Simulation")]
+        public void SaveLogSimulationTest()
+        {
+            _trafficRepo.SaveLogSimulation();
+            Console.WriteLine("Log Folder Information");
+            Console.WriteLine(_trafficRepo.Configuration.LogFolderInformation());
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Simulation")]
+        public void SaveLogSimulationLargeTest()
+        {
+            _trafficRepo.SaveLogSimulation(10);
+            Console.WriteLine(_trafficRepo.Configuration.LogFolderInformation());
+        }
+
+
     }
 
     public static class PrintExtensionsTrafficNode

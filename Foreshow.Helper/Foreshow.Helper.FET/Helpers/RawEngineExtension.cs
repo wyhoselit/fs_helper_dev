@@ -65,7 +65,7 @@ namespace Foreshow.Helper.FET.Helpers
                 using (var stream = File.OpenRead(fileName))
                 using (var reader = new CsvReader(new StreamReader(stream)))
                 {
-                    //reader.Configuration.IgnoreReadingExceptions = true;
+                    reader.Configuration.IgnoreReadingExceptions = true;
                     //reader.Configuration.SkipEmptyRecords = false;
                     switch (typeof (T).Name)
                     {
