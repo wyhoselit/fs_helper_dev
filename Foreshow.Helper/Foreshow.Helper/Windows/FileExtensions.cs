@@ -63,13 +63,13 @@ namespace Foreshow.Helper.Windows
                     =>
                     current.Add(
                         "Ext: [{0}] (#{1}) Size: {2} Range: {3}"
-                                .FormatString(
-                                summary.Extension, 
+                            .FormatString(
+                                summary.Extension,
                                 summary.Count,
                                 summary.TotalSize.ToDisplayBandwidth("B"),
                                 summary.WriteTimeRange
-                                )
-                                )
+                            )
+                        )
                 );
             return info;
         }

@@ -8,12 +8,12 @@ using Microsoft.Win32;
 namespace Foreshow.Helper.Windows
 {
     /// <summary>
-    /// Registry Helper
+    ///     Registry Helper
     /// </summary>
     public interface IRegistryHelper
     {
         /// <summary>
-        /// Reading Registry key.
+        ///     Reading Registry key.
         /// </summary>
         /// <param name="rk">The Registry key</param>
         /// <param name="subKey">The sub key.</param>

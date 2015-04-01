@@ -9,12 +9,12 @@ using Foreshow.Helper.Model;
 namespace Foreshow.Helper.Windows
 {
     /// <summary>
-    /// File Helper
+    ///     File Helper
     /// </summary>
     public interface IFileHelper
     {
         /// <summary>
-        /// Gets all files.
+        ///     Gets all files.
         /// </summary>
         /// <param name="directory">The directory.</param>
         /// <param name="endsWithList">The ends with list.</param>
@@ -24,7 +24,7 @@ namespace Foreshow.Helper.Windows
             SearchOption searchOption = SearchOption.TopDirectoryOnly);
 
         /// <summary>
-        /// Gets all files.
+        ///     Gets all files.
         /// </summary>
         /// <param name="directory">The directory.</param>
         /// <param name="endsWithList">The ends with list.</param>
@@ -34,7 +34,7 @@ namespace Foreshow.Helper.Windows
             SearchOption searchOption = SearchOption.TopDirectoryOnly);
 
         /// <summary>
-        /// Gets the files information.
+        ///     Gets the files information.
         /// </summary>
         /// <param name="path">The path.</param>
         /// <param name="searchPattern">The search pattern.</param>
@@ -44,7 +44,7 @@ namespace Foreshow.Helper.Windows
             SearchOption searchOption = SearchOption.TopDirectoryOnly);
 
         /// <summary>
-        /// Gets the files information.
+        ///     Gets the files information.
         /// </summary>
         /// <param name="path">The path.</param>
         /// <param name="searchPatterns">The search patterns.</param>
@@ -54,29 +54,32 @@ namespace Foreshow.Helper.Windows
             SearchOption searchOption = SearchOption.TopDirectoryOnly);
 
         /// <summary>
-        /// Moves the file.
+        ///     Moves the file.
         /// </summary>
         /// <param name="source">The source.</param>
         /// <param name="target">The target.</param>
         /// <param name="waitForUnlockTime">The wait for unlock time.</param>
         /// <returns></returns>
         OperationStatus MoveFile(string source, string target, int waitForUnlockTime = 0);
+
         /// <summary>
-        /// Deletes the file.
+        ///     Deletes the file.
         /// </summary>
         /// <param name="filePath">The file path.</param>
         /// <param name="waitForUnlockTime">The wait for unlock time.</param>
         /// <returns></returns>
         OperationStatus DeleteFile(string filePath, int waitForUnlockTime = 0);
+
         /// <summary>
-        /// Determines whether [is file locked] [the specified file path].
+        ///     Determines whether [is file locked] [the specified file path].
         /// </summary>
         /// <param name="filePath">The file path.</param>
         /// <param name="retryTime">The retry time.</param>
         /// <returns></returns>
         bool IsFileLocked(string filePath, int retryTime = 0);
+
         /// <summary>
-        /// Tries the open read.
+        ///     Tries the open read.
         /// </summary>
         /// <param name="path">The path.</param>
         /// <param name="timeout">The timeout.</param>

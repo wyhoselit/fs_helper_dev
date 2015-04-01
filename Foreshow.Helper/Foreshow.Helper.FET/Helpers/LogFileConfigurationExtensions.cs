@@ -23,12 +23,11 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 config.WriteJsonFile(logFileConfig, jsonFormat: JsonFormatting.Indented);
             }
-                
         }
 
         public static LogFileConfiguration GetLogConfig(this LogFileConfiguration config, string logFileConfig)
         {
-            if(File.Exists(logFileConfig))
+            if (File.Exists(logFileConfig))
             {
                 config = logFileConfig.ReadJsonFile<LogFileConfiguration>();
             }
@@ -116,9 +115,9 @@ namespace Foreshow.Helper.FET.Helpers
         {
             //http://stackoverflow.com/questions/8964561/timespan-between-now-and-past-datetime
             IFileHelper fileHelper = new FileHelper();
-            
+
             //get all history files if creation time is greater delete it.
-           
+
             try
             {
                 var backupFiles = fileHelper.GetFilesInfo(config.BackupFolder, "");
@@ -288,7 +287,6 @@ namespace Foreshow.Helper.FET.Helpers
             return info;
         }
 
-
         #endregion
 
         #region LogIndex
@@ -303,8 +301,8 @@ namespace Foreshow.Helper.FET.Helpers
             try
             {
                 Logger.Debug("LogFileProcess: {0} with State: {1}".FormatString(
-                        currentFileName,
-                        processState.ToString()
+                    currentFileName,
+                    processState.ToString()
                     ));
                 var logIndex = config.GetIndexFile();
                 var currentIndex = logIndex.GetCurrentIndex(currentFileName);
@@ -387,7 +385,7 @@ namespace Foreshow.Helper.FET.Helpers
             catch (Exception exp)
             {
                 Logger.Info("currentFileName :" + currentFileName);
-                Logger.Info("LogProcessState :" + processState.ToString());
+                Logger.Info("LogProcessState :" + processState);
                 Logger.Error("LogFileProcess: Error", exp);
             }
 
@@ -456,7 +454,7 @@ namespace Foreshow.Helper.FET.Helpers
 //                Logger.Debug("SaveIndexFile: in LogFolder".AddString(
 //                    config.IndexFile
 //                    ));
-                Logger.Debug("SaveIndexFile: # of Log : "+ logIndex.Count);
+                Logger.Debug("SaveIndexFile: # of Log : " + logIndex.Count);
 
                 //Logger.Debug("SaveIndexFile: currentIndex \n{0}".FormatString(_logFileIndex.ToJson(JsonFormatting.Indented)));
 //                var indexSave = config.BackupSavePeriod.Add(TimeSpan.FromDays(1));
@@ -497,7 +495,7 @@ namespace Foreshow.Helper.FET.Helpers
                 w => w.State == LogProcessState.Add ||
                      w.State == LogProcessState.Error
                 ).ToList();
-            
+
             //Logger.Debug("GetIndexFileToUpdate: updateList (Add,Error) " + updateList.ToJson());
 
             //get Other Not complete state with not update for long time or file not lock??
@@ -505,7 +503,7 @@ namespace Foreshow.Helper.FET.Helpers
             notFinishState.Add(LogProcessState.Lock);
             notFinishState.Add(LogProcessState.Success);
             notFinishState.Add(LogProcessState.Cached);
-            
+
             var notFinishList = indexList.Where(
                 w => notFinishState.Contains(w.State)
                      && DateTime.Now.Subtract(w.ModifiedTime) > TimeSpan.FromMinutes(1)
@@ -513,9 +511,8 @@ namespace Foreshow.Helper.FET.Helpers
             if (notFinishList.Any())
             {
                 Logger.Debug("GetIndexFileToUpdate: notFinishList" + notFinishList.ToJson());
-  
             }
-            
+
             IFileHelper fileHelper = new FileHelper();
             //Add Not Locked Files.
             updateList.AddRange(
@@ -562,9 +559,8 @@ namespace Foreshow.Helper.FET.Helpers
                         // Get Current Log File Status.
                         logIndex = config.IndexFile.ReadJsonFile<List<LogFileIndex>>();
                         Logger.Debug("GetIndexFile: Read Index # of logIndex: "
-                            + logIndex.Count
+                                     + logIndex.Count
                             );
-
                     }
                     catch (Exception)
                     {
@@ -593,10 +589,10 @@ namespace Foreshow.Helper.FET.Helpers
                     if (inputIndex.Any())
                     {
                         Logger.Debug("GetIndexFile: After Add # of logIndex: "
-                            + logIndex.Count
+                                     + logIndex.Count
                             );
                     }
-                    
+
                     config.SaveIndexFile(logIndex);
                 }
             }

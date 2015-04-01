@@ -14,14 +14,14 @@ using log4net;
 namespace Foreshow.Helper.Windows
 {
     /// <summary>
-    /// File Helper
+    ///     File Helper
     /// </summary>
     public class FileHelper : IFileHelper
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (FileHelper));
 
         /// <summary>
-        /// Tries the open read.
+        ///     Tries the open read.
         /// </summary>
         /// <param name="path">The path.</param>
         /// <param name="timeout">The timeout.</param>
@@ -65,7 +65,7 @@ namespace Foreshow.Helper.Windows
         }
 
         /// <summary>
-        /// Determines whether [is file locked] [the specified file path].
+        ///     Determines whether [is file locked] [the specified file path].
         /// </summary>
         /// <param name="filePath">The file path.</param>
         /// <param name="retryTime">The retry time.</param>
@@ -108,7 +108,7 @@ namespace Foreshow.Helper.Windows
 
 
         /// <summary>
-        /// Gets all files.
+        ///     Gets all files.
         /// </summary>
         /// <param name="directory">The directory.</param>
         /// <param name="endsWithList">The ends with list.</param>
@@ -123,7 +123,7 @@ namespace Foreshow.Helper.Windows
         }
 
         /// <summary>
-        /// Gets all files.
+        ///     Gets all files.
         /// </summary>
         /// <param name="directory">The directory.</param>
         /// <param name="endsWithList">The ends with list.</param>
@@ -151,7 +151,7 @@ namespace Foreshow.Helper.Windows
         }
 
         /// <summary>
-        /// Deletes the file.
+        ///     Deletes the file.
         /// </summary>
         /// <param name="filePath">The file path.</param>
         /// <param name="waitForUnlockTime">The wait for unlock time.</param>
@@ -178,7 +178,7 @@ namespace Foreshow.Helper.Windows
         }
 
         /// <summary>
-        /// Gets the files information.
+        ///     Gets the files information.
         /// </summary>
         /// <param name="path">The path.</param>
         /// <param name="searchPattern">The search pattern.</param>
@@ -192,7 +192,7 @@ namespace Foreshow.Helper.Windows
         }
 
         /// <summary>
-        /// Gets the files information.
+        ///     Gets the files information.
         /// </summary>
         /// <param name="path">The path.</param>
         /// <param name="searchPatterns">The search patterns.</param>
@@ -218,7 +218,7 @@ namespace Foreshow.Helper.Windows
         }
 
         /// <summary>
-        /// Moves the file.
+        ///     Moves the file.
         /// </summary>
         /// <param name="source">The source.</param>
         /// <param name="target">The target.</param>

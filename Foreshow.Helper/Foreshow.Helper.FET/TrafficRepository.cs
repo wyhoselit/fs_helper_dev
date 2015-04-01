@@ -66,41 +66,6 @@ namespace Foreshow.Helper.FET
 
         #endregion Initialize TrafficRepository
 
-        public void SaveLogSimulation(int loop = 5)
-        {
-            SaveLogSimulation(GetCacheNodes(),loop);
-        }
-
-        public void SaveLogSimulation(TrafficNodes trafficNodes, int loop = 5)
-        {
-            var starttime = DateTime.Now;
-            var trafficRawSample = new List<TrafficLogRawFormat>();
-
-            for (int i = 0; i < loop; i++)
-            {
-                Logger.Info("SaveLogSimulation: Create Sample Raw Log.");
-                trafficRawSample.AddRange(trafficNodes.ToTrafficLogRawFormats());
-
-                Thread.Sleep(10000);
-            }
-            Logger.Info("SaveLogSimulation: # of Sample Log: " + trafficRawSample.Count);
-            
-            //A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv
-            var logFileName = Path.GetFullPath( Path.Combine(
-                this.Configuration.LogFolder,
-                "A{0}-{1}_timeseriesraw.csv".FormatString(
-                starttime.ToString("yyyyMMdd.HHmmzzz"),
-                DateTime.Now.ToString("yyyyMMdd.HHmmzzz")
-                ).Replace(":", "")
-                )
-                );
-            Logger.Info("SaveLogSimulation: save to : " + logFileName);
-                
-            trafficRawSample.SaveToCsv(logFileName);
-            Logger.Info("SaveLogSimulation: Save Done");
-             
-        }
-
         public string CleanLogFolder()
         {
             Logger.Debug("CleanLogFolder: Call");
@@ -245,6 +210,40 @@ namespace Foreshow.Helper.FET
         }
 
         #endregion Call Method TrafficGroup
+
+        public void SaveLogSimulation(int loop = 5)
+        {
+            SaveLogSimulation(GetCacheNodes(), loop);
+        }
+
+        public void SaveLogSimulation(TrafficNodes trafficNodes, int loop = 5)
+        {
+            var starttime = DateTime.Now;
+            var trafficRawSample = new List<TrafficLogRawFormat>();
+
+            for (var i = 0; i < loop; i++)
+            {
+                Logger.Info("SaveLogSimulation: Create Sample Raw Log.");
+                trafficRawSample.AddRange(trafficNodes.ToTrafficLogRawFormats());
+
+                Thread.Sleep(10000);
+            }
+            Logger.Info("SaveLogSimulation: # of Sample Log: " + trafficRawSample.Count);
+
+            //A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv
+            var logFileName = Path.GetFullPath(Path.Combine(
+                Configuration.LogFolder,
+                "A{0}-{1}_timeseriesraw.csv".FormatString(
+                    starttime.ToString("yyyyMMdd.HHmmzzz"),
+                    DateTime.Now.ToString("yyyyMMdd.HHmmzzz")
+                    ).Replace(":", "")
+                )
+                );
+            Logger.Info("SaveLogSimulation: save to : " + logFileName);
+
+            trafficRawSample.SaveToCsv(logFileName);
+            Logger.Info("SaveLogSimulation: Save Done");
+        }
 
         public TrafficNodes GetCacheNodes()
         {

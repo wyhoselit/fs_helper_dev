@@ -1,5 +1,6 @@
-﻿using System.IO;
-using System.Runtime.InteropServices;
+﻿#region
+
+using System.IO;
 using CsvHelper;
 
 #region
@@ -13,6 +14,8 @@ using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 using log4net;
+
+#endregion
 
 #endregion
 
@@ -49,11 +52,10 @@ namespace Foreshow.Helper.FET.Helpers
             };
         }
 
-        public static void SaveToCsv(this IEnumerable<TrafficLogRawFormat> rawList,string fileName)
+        public static void SaveToCsv(this IEnumerable<TrafficLogRawFormat> rawList, string fileName)
         {
             try
             {
-                
                 Logger.Info("SaveToCsv: {0},with # rows: {1}".FormatString(
                     fileName,
                     rawList.Count()
@@ -64,14 +66,14 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveToCsv Error ",exp);
+                Logger.Error("SaveToCsv Error ", exp);
             }
-
         }
+
         public static IEnumerable<TrafficLogRawFormat> ToTrafficLogRawFormats(this TrafficNodes trafficNodes)
         {
-                    return trafficNodes.Select(raw => raw.ToTrafficLogRadomRaw());
-        } 
+            return trafficNodes.Select(raw => raw.ToTrafficLogRadomRaw());
+        }
 
         public static TrafficLogRawFormat GetSimulateTrafficRaw(this TrafficNodes trafficNodes)
         {
@@ -85,7 +87,7 @@ namespace Foreshow.Helper.FET.Helpers
                 Group = trafficNode.Group,
                 Id = trafficNode.NetworkNodeId,
                 Time = DateTime.Now.ToString("O"),
-                InterfaceInboundPPS =rand.NextDouble(0,double.MaxValue).ToString(),
+                InterfaceInboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
                 InterfaceOutboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
                 UniversalInboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
                 UniversalOutboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
@@ -99,7 +101,6 @@ namespace Foreshow.Helper.FET.Helpers
                 ResourceLabel = trafficNode.ResourceLabel
             };
             return rawTrafficLog;
-
         }
 
         public static List<string> GetTrafficNodeMembersFromLabel(this TrafficNodes trafficNodes

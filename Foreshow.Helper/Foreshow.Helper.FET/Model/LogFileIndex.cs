@@ -42,6 +42,7 @@ namespace Foreshow.Helper.FET.Model
         public LogProcessState ProcessSate { get; set; }
         public string Message { get; set; }
     }
+
     [Serializable]
     public enum LogProcessState
     {
@@ -174,7 +175,7 @@ namespace Foreshow.Helper.FET.Model
         {
             if (logIndex.IsNull()) logIndex = new LogFileIndex();
             if (currentIndex.IsNull()) return logIndex;
-            
+
 
             logIndex.FileName = currentIndex.FileName;
             logIndex.CurrentFileName = currentIndex.CurrentFileName.IsEmpty()
@@ -192,7 +193,7 @@ namespace Foreshow.Helper.FET.Model
 
         public static LogFileIndex Replace(this LogFileIndex logIndex, LogFileIndex currentIndex)
         {
-            if(currentIndex.IsNull()) return new LogFileIndex();
+            if (currentIndex.IsNull()) return new LogFileIndex();
             return currentIndex;
         }
 
@@ -245,8 +246,6 @@ namespace Foreshow.Helper.FET.Model
 //                    );
 
                     //Logger.Debug("InsertOrUpdate: logIndexList: "+ logIndexList.ToJson());
-
-
                 }
                 else
                 {

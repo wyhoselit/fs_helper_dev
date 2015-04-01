@@ -360,7 +360,6 @@ namespace Foreshow.Helper.FET.Helpers
                 // may be other unknown backup files to delete??
                 _configuration.CleanLogBackup();
                 Logger.Debug("SaveCacheProcess: Clean LogBackup");
-                
             }
             else
             {
