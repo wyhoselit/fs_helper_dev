@@ -354,6 +354,13 @@ namespace Foreshow.Helper.FET.Helpers
                 Logger.Debug("SaveCacheProcess: History Saved");
                 _configuration.CleanHistory();
                 Logger.Debug("SaveCacheProcess: Clean History");
+
+                _configuration.CleanLogFolderIndex();
+                Logger.Debug("SaveCacheProcess: CleanLogFolderIndex Files");
+                // may be other unknown backup files to delete??
+                _configuration.CleanLogBackup();
+                Logger.Debug("SaveCacheProcess: Clean LogBackup");
+                
             }
             else
             {

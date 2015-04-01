@@ -11,6 +11,7 @@ using log4net;
 
 namespace Foreshow.Helper.FET.Model
 {
+    [Serializable]
     public class LogFileIndex
     {
         public LogFileIndex()
@@ -34,14 +35,14 @@ namespace Foreshow.Helper.FET.Model
         }
     }
 
-
+    [Serializable]
     public class ProcessingHistory
     {
         public DateTime Time { get; set; }
         public LogProcessState ProcessSate { get; set; }
         public string Message { get; set; }
     }
-
+    [Serializable]
     public enum LogProcessState
     {
         [XmlEnum(Name = "Uninitialized")] Uninitialized = 0,
@@ -173,6 +174,7 @@ namespace Foreshow.Helper.FET.Model
         {
             if (logIndex.IsNull()) logIndex = new LogFileIndex();
             if (currentIndex.IsNull()) return logIndex;
+            
 
             logIndex.FileName = currentIndex.FileName;
             logIndex.CurrentFileName = currentIndex.CurrentFileName.IsEmpty()
@@ -181,9 +183,17 @@ namespace Foreshow.Helper.FET.Model
             logIndex.ModifiedTime = currentIndex.ModifiedTime.IsNull() ? DateTime.Now : currentIndex.ModifiedTime;
             logIndex.State = currentIndex.State.IsNull() ? logIndex.State : currentIndex.State;
             logIndex.RetryTime = currentIndex.RetryTime.IsNull() ? logIndex.RetryTime : currentIndex.RetryTime;
-            logIndex.HistoryList.AddRange(currentIndex.HistoryList);
-            logIndex.HistoryList.Add(currentIndex.ModifiedTime, currentIndex.State);
+            logIndex.HistoryList = currentIndex.HistoryList;
+            logIndex.CacheFileName = currentIndex.CacheFileName;
+            logIndex.HistoryFileName = currentIndex.HistoryFileName;
+            //logIndex.HistoryList.Add(currentIndex.ModifiedTime, currentIndex.State);
             return logIndex;
+        }
+
+        public static LogFileIndex Replace(this LogFileIndex logIndex, LogFileIndex currentIndex)
+        {
+            if(currentIndex.IsNull()) return new LogFileIndex();
+            return currentIndex;
         }
 
         public static List<LogFileIndex> InsertOrUpdate(this List<LogFileIndex> logIndexList, LogFileIndex updateIndex)
@@ -192,24 +202,56 @@ namespace Foreshow.Helper.FET.Model
             {
                 var toUpdateIndex = logIndexList
                     .Where(f => f.FileName.Equals(updateIndex.FileName));
-                Logger.Debug("InsertOrUpdate: toUpdateIndex: " + toUpdateIndex.ToJson());
-                Logger.Debug("InsertOrUpdate: updateIndex: " + updateIndex.ToJson());
+//                Logger.Debug("InsertOrUpdate: toUpdateIndex: " + toUpdateIndex.ToJson());
+//                Logger.Debug("InsertOrUpdate: updateIndex: " + updateIndex.ToJson());
                 if (toUpdateIndex.Any())
                 {
                     //https://rajatmig29.wordpress.com/2012/09/26/search-for-item-in-list-and-update-it-using-linq/
-                    return logIndexList.Where(
+                    //https://social.msdn.microsoft.com/Forums/en-US/79c3c2b6-236b-40ca-a2e0-0f1fd11b4e67/linq-to-object-update-properties?forum=linqprojectgeneral
+//                    logIndexList = 
+//                        logIndexList.Where( o => o.FileName != updateIndex.FileName)
+//                        .Concat(
+//                            logIndexList.Where(
+//                            w => w.FileName.Equals(updateIndex.FileName)
+//                            )
+//                            .Select(i =>
+//                            {
+//                                i = updateIndex;
+//                                return i;
+//                            }
+//                            )
+//                        )
+//                        .ToList();
+                    logIndexList.Where(
                         w => w.FileName.Equals(updateIndex.FileName)
                         )
                         .Select(i =>
                         {
-                            i = updateIndex;
+                            i.Combine(updateIndex);
+                            //i.Replace(updateIndex);
                             return i;
                         }
                         ).ToList();
+//                    http://stackoverflow.com/questions/19930450/conditional-updating-a-list-using-linq
+//                    
+//                    logIndexList
+//                            .Where(w => w.FileName.Equals(updateIndex.FileName))
+//                            .ToList()
+//                            .ForEach(i =>
+//                            {
+//                                i = updateIndex;
+//                                return i;
+//                            }
+//                    );
 
-//                  Logger.Debug("InsertOrUpdate: logIndexList: "+ logIndexList.ToJson());
+                    //Logger.Debug("InsertOrUpdate: logIndexList: "+ logIndexList.ToJson());
+
+
                 }
-                logIndexList.Add(updateIndex);
+                else
+                {
+                    logIndexList.Add(updateIndex);
+                }
             }
             catch (Exception exp)
             {

@@ -59,6 +59,32 @@ namespace Foreshow.Helper.FET.Helpers.Tests
                 .ToJson(JsonFormatting.Indented));
         }
 
+        class Myclass
+        {
+            public string name { get; set; }
+            public decimal age { get; set; }
+        }
+
+//        [TestMethod]
+        public void TestUpdatelist()
+        {
+            var list = new List<Myclass> { new Myclass { name = "di", age = 0 }, new Myclass { name = "marks", age = 0 }, new Myclass { name = "grade", age = 0 } };
+            list.Where(w => w.name == "di").ToList().ForEach(i => i.age = 10);
+            list.ForEach(i => Console.WriteLine(i.name + ":" + i.age));
+
+            var updateClass = new Myclass {name = "marks", age = 5};
+            list.Where(w => w.name == updateClass.name)
+                .Select(i =>
+                {
+                    i.name = updateClass.name;
+                    i.age = updateClass.age;
+                    return i;
+                }).ToList();
+
+            list.ForEach(i => Console.WriteLine(i.name + ":" + i.age));
+
+        }
+
         [TestMethod]
         [TestCategory("Traffic.Log.Index")]
         public void LogFileProcessTest()

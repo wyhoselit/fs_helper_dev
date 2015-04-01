@@ -40,6 +40,7 @@ namespace Foreshow.Helper.FET.Helpers
             config.CleanLogFolderIndex();
             config.CleanCache();
             config.CleanHistory();
+            config.CleanLogBackup();
             config.CleanBkFiles();
             config.PurgeOlderFiles();
             return config.LogFolderInformation();
@@ -108,6 +109,44 @@ namespace Foreshow.Helper.FET.Helpers
             catch (Exception exp)
             {
                 Logger.Error("CleanHistory: Clean TrafficHistory Error", exp);
+            }
+        }
+
+        public static void CleanLogBackup(this LogFileConfiguration config)
+        {
+            //http://stackoverflow.com/questions/8964561/timespan-between-now-and-past-datetime
+            IFileHelper fileHelper = new FileHelper();
+            
+            //get all history files if creation time is greater delete it.
+           
+            try
+            {
+                var backupFiles = fileHelper.GetFilesInfo(config.BackupFolder, "");
+                var totalSize = backupFiles.Select(s => s.Length).Sum();
+                Logger.Debug("CleanLogBackup: There are {0} Files with Total {1} sizes in {2}".FormatString(
+                    backupFiles.Count(),
+                    totalSize.ToDisplayBandwidth("Bytes"),
+                    config.BackupFolder
+                    ));
+
+                var cleanLists = backupFiles
+                    .Where(c => DateTime.Now.Subtract(c.CreationTime) > config.BackupSavePeriod)
+                    .Select(s => s.FullName)
+                    .ToList();
+                Logger.Debug("CleanLogBackup: There are {0} backup files to delete.".FormatString(
+                    cleanLists.Count
+                    ));
+                foreach (var cleanList in cleanLists)
+                {
+                    fileHelper.DeleteFile(cleanList);
+                    Logger.Info("CleanLogBackup: Older Backup Files: {0} deleted.".FormatString(
+                        cleanList
+                        ));
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("CleanLogBackup: Clean Log Backup Error", exp);
             }
         }
 
@@ -222,13 +261,33 @@ namespace Foreshow.Helper.FET.Helpers
                     , SearchOption.AllDirectories).ToList();
 
             info = info.Add(
-                "Files information in {0} Folder".FormatString(config.LogFolder),
+                "Folder information in {0} Folder"
+                    .FormatString(config.LogFolder),
                 allFiles.FileInfoInformation()
                 );
 
             Logger.Debug(info);
             return info;
         }
+
+        public static string LogFolderInformationDetail(this LogFileConfiguration config)
+        {
+            var info = String.Empty;
+            IFileHelper fileHelper = new FileHelper();
+            var allFiles = fileHelper
+                .GetFilesInfo(config.LogFolder
+                    , ""
+                    , SearchOption.AllDirectories).ToList();
+
+            info = info.Add(
+                "Files information in {0} Folder".FormatString(config.LogFolder),
+                allFiles.FileInfoInformationDetail()
+                );
+
+            Logger.Debug(info);
+            return info;
+        }
+
 
         #endregion
 
@@ -243,6 +302,10 @@ namespace Foreshow.Helper.FET.Helpers
             IFileHelper fileHelper = new FileHelper();
             try
             {
+                Logger.Debug("LogFileProcess: {0} with State: {1}".FormatString(
+                        currentFileName,
+                        processState.ToString()
+                    ));
                 var logIndex = config.GetIndexFile();
                 var currentIndex = logIndex.GetCurrentIndex(currentFileName);
                 var moveFileName = String.Empty;
@@ -302,12 +365,13 @@ namespace Foreshow.Helper.FET.Helpers
                 var opStatus = fileHelper.MoveFile(currentIndex.CurrentFileName, moveFileName, 5);
                 if (opStatus.Status)
                 {
-                    currentIndex = currentIndex.UpdateCurrent(moveFileName, processState);
-                    config.AddOrUpdateLogIndex(currentIndex);
                     Logger.Debug("LogFileProcess: Move {0} to {1} ".FormatString(
                         currentIndex.CurrentFileName
                         , moveFileName
                         ));
+
+                    currentIndex = currentIndex.UpdateCurrent(moveFileName, processState);
+                    config.AddOrUpdateLogIndex(currentIndex);
                     return moveFileName;
                 }
 
@@ -322,6 +386,8 @@ namespace Foreshow.Helper.FET.Helpers
             }
             catch (Exception exp)
             {
+                Logger.Info("currentFileName :" + currentFileName);
+                Logger.Info("LogProcessState :" + processState.ToString());
                 Logger.Error("LogFileProcess: Error", exp);
             }
 
@@ -339,6 +405,7 @@ namespace Foreshow.Helper.FET.Helpers
             var opStatus = new OperationStatus {Status = true};
             try
             {
+                Logger.Debug("AddOrUpdateLogIndex: ");
                 var logIndex = config
                     .GetIndexFile()
                     .InsertOrUpdate(currentIndex);
@@ -362,7 +429,7 @@ namespace Foreshow.Helper.FET.Helpers
             try
             {
                 var logIndex = config.GetIndexFile();
-                logIndex.UpdateCurrent(currentFile, newFileName, state, message);
+                logIndex = logIndex.UpdateCurrent(currentFile, newFileName, state, message);
                 config.SaveIndexFile(logIndex);
                 return opStatus;
             }
@@ -386,15 +453,18 @@ namespace Foreshow.Helper.FET.Helpers
                     opStatus.Message = "Logfolder not found";
                     return opStatus;
                 }
-                Logger.Debug("SaveIndexFile: in LogFolder ".AddString(
-                    config.LogFolder
-                    ));
-                //Logger.Debug("UpdateIndexFile: currentIndex \n{0}".FormatString(_logFileIndex.ToJson(JsonFormatting.Indented)));
-                var indexSave = config.BackupSavePeriod.Add(TimeSpan.FromDays(1));
-                //Logger.Debug("indexSave: " + indexSave.ToFriendlyDisplay());
-                logIndex = logIndex
-                    .Where(e =>
-                        DateTime.Now.Subtract(e.ModifiedTime) <= indexSave).ToList();
+//                Logger.Debug("SaveIndexFile: in LogFolder".AddString(
+//                    config.IndexFile
+//                    ));
+                Logger.Debug("SaveIndexFile: # of Log : "+ logIndex.Count);
+
+                //Logger.Debug("SaveIndexFile: currentIndex \n{0}".FormatString(_logFileIndex.ToJson(JsonFormatting.Indented)));
+//                var indexSave = config.BackupSavePeriod.Add(TimeSpan.FromDays(1));
+//                logIndex = logIndex
+//                    .Where(e =>
+//                        DateTime.Now.Subtract(e.ModifiedTime) <= indexSave).ToList();
+//                Logger.Debug("SaveIndexFile： : " + indexSave.ToFriendlyDisplay());
+//                
                 IFileHelper fileHelper = new FileHelper();
 
                 //wait fo unLock 5 times.
@@ -421,31 +491,37 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static List<LogFileIndex> GetIndexFileToUpdate(this LogFileConfiguration config)
         {
-            Logger.Debug("GetIndexFileToUpdate: GetIndexFile");
+            //Logger.Debug("GetIndexFileToUpdate: GetIndexFile");
             var indexList = config.GetIndexFile();
             var updateList = indexList.Where(
                 w => w.State == LogProcessState.Add ||
                      w.State == LogProcessState.Error
                 ).ToList();
+            
+            //Logger.Debug("GetIndexFileToUpdate: updateList (Add,Error) " + updateList.ToJson());
+
             //get Other Not complete state with not update for long time or file not lock??
             var notFinishState = new List<LogProcessState>();
             notFinishState.Add(LogProcessState.Lock);
             notFinishState.Add(LogProcessState.Success);
             notFinishState.Add(LogProcessState.Cached);
-            notFinishState.Add(LogProcessState.Saved);
-            //_configuration.LogFileProcess(currentFile, LogProcessState.Add)
-
+            
             var notFinishList = indexList.Where(
                 w => notFinishState.Contains(w.State)
                      && DateTime.Now.Subtract(w.ModifiedTime) > TimeSpan.FromMinutes(1)
                 );
+            if (notFinishList.Any())
+            {
+                Logger.Debug("GetIndexFileToUpdate: notFinishList" + notFinishList.ToJson());
+  
+            }
+            
             IFileHelper fileHelper = new FileHelper();
             //Add Not Locked Files.
             updateList.AddRange(
                 notFinishList
                     .Where(index => !fileHelper.IsFileLocked(index.CurrentFileName)
                     ));
-
             return updateList;
         }
 
@@ -472,6 +548,9 @@ namespace Foreshow.Helper.FET.Helpers
                 }
                 if (File.Exists(config.IndexFile))
                 {
+//                    Logger.Debug("GetIndexFile: {0} exist.".FormatString(
+//                        config.IndexFile
+//                        ));
                     try
                     {
                         if (fileHelper.IsFileLocked(config.IndexFile))
@@ -482,6 +561,10 @@ namespace Foreshow.Helper.FET.Helpers
 
                         // Get Current Log File Status.
                         logIndex = config.IndexFile.ReadJsonFile<List<LogFileIndex>>();
+                        Logger.Debug("GetIndexFile: Read Index # of logIndex: "
+                            + logIndex.Count
+                            );
+
                     }
                     catch (Exception)
                     {
@@ -500,15 +583,20 @@ namespace Foreshow.Helper.FET.Helpers
                     inputIndex.AddRange(currentLogs);
                     if (inputIndex.Any())
                         Logger.Debug(
-                            "GetIndexFile: inputIndex \n{0}".FormatString(inputIndex.ToJson(JsonFormatting.Indented)));
+                            "GetIndexFile: New input Log Index \n{0}".FormatString(inputIndex.Count));
 
                     //http://stackoverflow.com/questions/8749398/how-can-i-add-elements-from-one-collection-that-do-not-exist-in-a-second-collect
 
                     logIndex.AddRange(
                         inputIndex
                         );
-
-                    //OperationStatus opStatus = 
+                    if (inputIndex.Any())
+                    {
+                        Logger.Debug("GetIndexFile: After Add # of logIndex: "
+                            + logIndex.Count
+                            );
+                    }
+                    
                     config.SaveIndexFile(logIndex);
                 }
             }

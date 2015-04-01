@@ -40,6 +40,50 @@ namespace Foreshow.Helper.Windows
             var info = String.Empty;
             var fileInfosList = fileInfos as IList<FileInfo> ?? fileInfos.ToList();
             info = info.Add(
+                "# of Files: #{0} - ({1})".FormatString(
+                    fileInfosList.Count(),
+                    fileInfosList.Sum(s => s.Length).ToDisplayBandwidth("Bytes")
+                    )
+                );
+            var extensionGroup = fileInfosList.GroupBy(
+                g => g.Extension
+                ).Select(
+                    s => new
+                    {
+                        Extension = s.Key,
+                        Count = s.Count(),
+                        TotalSize = s.Sum(x => x.Length),
+                        CreationTimeRange = s.Min(m => m.CreationTime).ToTimeRange(s.Max(m => m.CreationTime)),
+                        WriteTimeRange = s.Min(m => m.LastWriteTime).ToTimeRange(s.Max(m => m.LastWriteTime)),
+                    }
+                );
+            info = info.Add("File Ext Lists");
+            info = extensionGroup
+                .OrderByDescending(o => o.TotalSize).Aggregate(info, (current, summary)
+                    =>
+                    current.Add(
+                        "Ext: [{0}] (#{1}) Size: {2} Range: {3}"
+                                .FormatString(
+                                summary.Extension, 
+                                summary.Count,
+                                summary.TotalSize.ToDisplayBandwidth("B"),
+                                summary.WriteTimeRange
+                                )
+                                )
+                );
+            return info;
+        }
+
+        /// <summary>
+        ///     Files the information information.
+        /// </summary>
+        /// <param name="fileInfos">The file infos.</param>
+        /// <returns>System.String.</returns>
+        public static string FileInfoInformationDetail(this IEnumerable<FileInfo> fileInfos)
+        {
+            var info = String.Empty;
+            var fileInfosList = fileInfos as IList<FileInfo> ?? fileInfos.ToList();
+            info = info.Add(
                 "# of Files: {0}".FormatString(fileInfosList.Count()),
                 "Total Size: {0}".FormatString(fileInfosList.Sum(s => s.Length).ToDisplayBandwidth("Bytes"))
                 );
