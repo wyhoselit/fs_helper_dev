@@ -192,6 +192,8 @@ namespace Foreshow.Helper.FET.Helpers
                     logHistory = logStatusNodes.ToLogStatusNodes().ToLogHistory();
                     break;
             }
+            Logger.Debug("UpdateAllRawHistory: Log Folder:");
+            Logger.Debug(_configuration.LogFolderInformation());
 
             return logHistory;
         }
@@ -333,33 +335,38 @@ namespace Foreshow.Helper.FET.Helpers
         private void SaveCacheProcess(Object obj, string currentFile)
         {
             currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Success);
-            Logger.Debug("SaveCacheProcess: Successed");
+//            Logger.Debug("SaveCacheProcess: Successed");
             var saveCacheState = SaveCacheFile(obj, _configuration.CacheFolder);
             if (saveCacheState.Status)
             {
                 var cacheFile = (string) saveCacheState.Data;
                 currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Cached,
                     cacheFile);
-                Logger.Debug("SaveCacheProcess: Cached");
+//                Logger.Debug("SaveCacheProcess: Cached");
                 _configuration.CleanCache();
-                Logger.Debug("SaveCacheProcess: CleanCached");
+//                Logger.Debug("SaveCacheProcess: CleanCached");
             }
-
+            else
+            {
+                Logger.Warn("File {0} Cannot save to Cache.".FormatString(
+                    currentFile
+                    ));
+            }
             var saveHistoryState = SaveCacheFile(obj, _configuration.HistoryFolder);
             if (saveHistoryState.Status)
             {
                 var historyFile = (string) saveHistoryState.Data;
                 _configuration.LogFileProcess(currentFile, LogProcessState.Saved,
                     historyFile: historyFile);
-                Logger.Debug("SaveCacheProcess: History Saved");
+//                Logger.Debug("SaveCacheProcess: History Saved");
                 _configuration.CleanHistory();
-                Logger.Debug("SaveCacheProcess: Clean History");
+//                Logger.Debug("SaveCacheProcess: Clean History");
 
                 _configuration.CleanLogFolderIndex();
-                Logger.Debug("SaveCacheProcess: CleanLogFolderIndex Files");
+//                Logger.Debug("SaveCacheProcess: CleanLogFolderIndex Files");
                 // may be other unknown backup files to delete??
                 _configuration.CleanLogBackup();
-                Logger.Debug("SaveCacheProcess: Clean LogBackup");
+//                Logger.Debug("SaveCacheProcess: Clean LogBackup");
             }
             else
             {

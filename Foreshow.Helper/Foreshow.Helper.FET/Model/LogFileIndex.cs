@@ -80,7 +80,7 @@ namespace Foreshow.Helper.FET.Model
         {
             try
             {
-                Logger.Debug("GetCurrentIndex: for File {0}".FormatString(fileName));
+//                Logger.Debug("GetCurrentIndex: for File {0}".FormatString(fileName));
                 return indexList.FirstOrDefault(c =>
                     c.FileName.Equals(fileName) ||
                     c.CurrentFileName.Equals(fileName)
@@ -89,7 +89,8 @@ namespace Foreshow.Helper.FET.Model
             }
             catch (Exception exp)
             {
-                Logger.Debug(indexList.ToJson());
+                Logger.Debug("GetCurrentIndex: " + indexList.ToJson());
+                Logger.Debug("GetCurrentIndex: for File {0}".FormatString(fileName));
                 Logger.Error("GetCurrentIndex: Error", exp);
                 return new LogFileIndex();
             }
@@ -178,9 +179,7 @@ namespace Foreshow.Helper.FET.Model
 
 
             logIndex.FileName = currentIndex.FileName;
-            logIndex.CurrentFileName = currentIndex.CurrentFileName.IsEmpty()
-                ? logIndex.CurrentFileName
-                : currentIndex.CurrentFileName;
+            logIndex.CurrentFileName = currentIndex.CurrentFileName;
             logIndex.ModifiedTime = currentIndex.ModifiedTime.IsNull() ? DateTime.Now : currentIndex.ModifiedTime;
             logIndex.State = currentIndex.State.IsNull() ? logIndex.State : currentIndex.State;
             logIndex.RetryTime = currentIndex.RetryTime.IsNull() ? logIndex.RetryTime : currentIndex.RetryTime;

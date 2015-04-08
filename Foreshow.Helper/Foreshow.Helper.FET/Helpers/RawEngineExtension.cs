@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using CsvHelper;
 using Foreshow.Helper.FET.Model;
 using log4net;
@@ -15,7 +16,7 @@ namespace Foreshow.Helper.FET.Helpers
 {
     public static class RawEngineExtension
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
 
         public static LogHistory ToLogHistory(this Object obj)
@@ -25,9 +26,9 @@ namespace Foreshow.Helper.FET.Helpers
                 Data = obj,
                 RetrievalDateTime = DateTime.Now,
             };
-            Logger.Debug("ToLogHistory: Type{0}".FormatString(
-                obj.GetType().Name
-                ));
+//            Logger.Debug("ToLogHistory: Type{0}".FormatString(
+//                obj.GetType().Name
+//                ));
             switch (obj.GetType().Name)
             {
                 case "TrafficNodes":
@@ -48,7 +49,7 @@ namespace Foreshow.Helper.FET.Helpers
         public static IEnumerable<T> ParseCsvRawData<T>(this RawAsyncEngine engine, string fileName)
         {
             var thisStopWatch = Stopwatch.StartNew();
-            Logger.Debug("ParseCsvRawData: {0}".FormatString(fileName));
+//            Logger.Debug("ParseCsvRawData: {0}".FormatString(fileName));
 
             var logRawDataList = new List<T>();
 
@@ -86,10 +87,10 @@ namespace Foreshow.Helper.FET.Helpers
                     }
 
                     var records = reader.GetRecords<T>().ToList();
-                    Logger.Debug("number of Record #{0} in {1}".FormatString(
-                        records.Count,
-                        fileName
-                        ));
+//                    Logger.Debug("ParseCsvRawData: number of Record #{0} in {1}".FormatString(
+//                        records.Count,
+//                        fileName
+//                        ));
                     logRawDataList.AddRange(records);
                 }
             }
@@ -100,7 +101,7 @@ namespace Foreshow.Helper.FET.Helpers
                     ), exp);
             }
             thisStopWatch.Stop();
-            Logger.Debug("ParseCsvRawData: {0} files have {1} rows. Span: {2}".FormatString(fileName,
+            Logger.Debug("ParseCsvRawData: {0} files have {1} rows.({2})".FormatString(fileName,
                 logRawDataList.Count
                 , thisStopWatch.Elapsed.ToFriendlyDisplay()
                 )

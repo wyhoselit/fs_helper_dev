@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
@@ -21,7 +22,7 @@ namespace Foreshow.Helper.FET
     {
         //http://stackoverflow.com/questions/19849847/use-task-waitall-to-handle-awaited-tasks
 
-        private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficRepository));
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private readonly LogFileConfiguration _configuration;
         private readonly List<Task<LogHistory>> _runUpdateTasks = new List<Task<LogHistory>>();
