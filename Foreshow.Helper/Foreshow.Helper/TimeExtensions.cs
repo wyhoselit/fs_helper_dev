@@ -12,12 +12,12 @@ using Itenso.TimePeriod;
 namespace Foreshow.Helper
 {
     /// <summary>
-    /// Time Extensions
+    ///     Time Extensions
     /// </summary>
     public static class TimeExtensions
     {
         /// <summary>
-        /// To the time range.
+        ///     To the time range.
         /// </summary>
         /// <param name="dateRange">The date range.</param>
         /// <returns></returns>
@@ -29,7 +29,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the time range.
+        ///     To the time range.
         /// </summary>
         /// <param name="startTime">The start time.</param>
         /// <param name="endTime">The end time.</param>
@@ -39,9 +39,9 @@ namespace Foreshow.Helper
             return new TimeRange(startTime, endTime);
         }
 
-        
+
         /// <summary>
-        /// Ins the range.
+        ///     Ins the range.
         /// </summary>
         /// <param name="dateToCheck">The date to check.</param>
         /// <param name="startDate">The start date.</param>
@@ -57,7 +57,7 @@ namespace Foreshow.Helper
         //http://msdn.microsoft.com/en-us/library/system.diagnostics.stopwatch.elapsed(v=vs.110).aspx
 
         /// <summary>
-        /// To the elapsed time.
+        ///     To the elapsed time.
         /// </summary>
         /// <param name="timeSpan">The time span.</param>
         /// <returns></returns>
@@ -73,17 +73,19 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Compares a supplied date to the current date and generates a friendly English
-        /// comparison ("5 days ago", "5 days from now")
+        ///     Compares a supplied date to the current date and generates a friendly English
+        ///     comparison ("5 days ago", "5 days from now")
         /// </summary>
         /// <param name="value">The value.</param>
-        /// <param name="approximate">When off, calculate timespan down to the second.
-        /// When on, approximate to the largest round unit of time.</param>
+        /// <param name="approximate">
+        ///     When off, calculate timespan down to the second.
+        ///     When on, approximate to the largest round unit of time.
+        /// </param>
         /// <returns></returns>
         public static string ToRelativeDateString(this DateTime value, bool approximate)
         {
             //http://stackoverflow.com/questions/11/how-do-i-calculate-relative-time?page=1&tab=votes#tab-top
-        
+
             var sb = new StringBuilder();
 
             var suffix = (value > DateTime.Now) ? " from now" : " ago";
@@ -122,7 +124,7 @@ namespace Foreshow.Helper
 
 
         /// <summary>
-        /// To the friendly display.
+        ///     To the friendly display.
         /// </summary>
         /// <param name="timeSpan">The time span.</param>
         /// <param name="maxNrOfElements">The maximum nr of elements.</param>
@@ -156,7 +158,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the readable string.
+        ///     To the readable string.
         /// </summary>
         /// <param name="span">The span.</param>
         /// <returns></returns>
@@ -173,7 +175,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the readable timespan.
+        ///     Gets the readable timespan.
         /// </summary>
         /// <param name="ts">The ts.</param>
         /// <returns></returns>
@@ -204,9 +206,9 @@ namespace Foreshow.Helper
                 ts.Seconds);
         }
 
-        
+
         /// <summary>
-        /// HMS Formatter
+        ///     HMS Formatter
         /// </summary>
         public class HMSFormatter : ICustomFormatter, IFormatProvider
         {
@@ -216,14 +218,14 @@ namespace Foreshow.Helper
             private readonly string _singular;
 
             /// <summary>
-            /// Initializes a new instance of the <see cref="HMSFormatter"/> class.
+            ///     Initializes a new instance of the <see cref="HMSFormatter" /> class.
             /// </summary>
             public HMSFormatter()
             {
             }
 
             /// <summary>
-            /// Initializes a new instance of the <see cref="HMSFormatter"/> class.
+            ///     Initializes a new instance of the <see cref="HMSFormatter" /> class.
             /// </summary>
             /// <param name="plural">The plural.</param>
             /// <param name="singular">The singular.</param>
@@ -234,13 +236,15 @@ namespace Foreshow.Helper
             }
 
             /// <summary>
-            /// Converts the value of a specified object to an equivalent string representation using specified format and culture-specific formatting information.
+            ///     Converts the value of a specified object to an equivalent string representation using specified format and
+            ///     culture-specific formatting information.
             /// </summary>
             /// <param name="format">A format string containing formatting specifications.</param>
             /// <param name="arg">An object to format.</param>
             /// <param name="formatProvider">An object that supplies format information about the current instance.</param>
             /// <returns>
-            /// The string representation of the value of <paramref name="arg" />, formatted as specified by <paramref name="format" /> and <paramref name="formatProvider" />.
+            ///     The string representation of the value of <paramref name="arg" />, formatted as specified by
+            ///     <paramref name="format" /> and <paramref name="formatProvider" />.
             /// </returns>
             public string Format(string format, object arg, IFormatProvider formatProvider)
             {
@@ -264,7 +268,7 @@ namespace Foreshow.Helper
                         default:
                             // plural/ singular             
                             fmt = String.Format((int) arg > 1 ? _plural : _singular, arg);
-                                // watch the cast to int here...
+                            // watch the cast to int here...
                             break;
                     }
                     return fmt;
@@ -273,11 +277,12 @@ namespace Foreshow.Helper
             }
 
             /// <summary>
-            /// Returns an object that provides formatting services for the specified type.
+            ///     Returns an object that provides formatting services for the specified type.
             /// </summary>
             /// <param name="formatType">An object that specifies the type of format object to return.</param>
             /// <returns>
-            /// An instance of the object specified by <paramref name="formatType" />, if the <see cref="T:System.IFormatProvider" /> implementation can supply that type of object; otherwise, null.
+            ///     An instance of the object specified by <paramref name="formatType" />, if the
+            ///     <see cref="T:System.IFormatProvider" /> implementation can supply that type of object; otherwise, null.
             /// </returns>
             public object GetFormat(Type formatType)
             {
@@ -286,7 +291,6 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// 
         /// </summary>
         private enum TimeSpanElement
         {

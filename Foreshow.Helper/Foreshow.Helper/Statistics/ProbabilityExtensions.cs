@@ -7,13 +7,13 @@ using System;
 namespace Foreshow.Helper
 {
     /// <summary>
-    /// Probability Extensions
+    ///     Probability Extensions
     /// </summary>
     public static class ProbabilityExtensions
     {
         //http://www.remondo.net/bayes-theorem-conditional-probability-example-csharp/
         /// <summary>
-        /// Bayeses the theorem.
+        ///     Bayeses the theorem.
         /// </summary>
         /// <param name="pA">The p a.</param>
         /// <param name="pBa">The p ba.</param>
@@ -29,10 +29,9 @@ namespace Foreshow.Helper
             return posterior;
         }
 
-       
 
         /// <summary>
-        /// Binomials the probability.
+        ///     Binomials the probability.
         /// </summary>
         /// <param name="trials">The trials.</param>
         /// <param name="successProbability">The success probability.</param>
@@ -50,7 +49,7 @@ namespace Foreshow.Helper
             // outcomes we want to calculate the probability of 
             // (e.g. three times heads in this trial). 
             // Now all what's left is to calculate the probability by applying the formula.
-            
+
 //            * http://www.remondo.net/binomial-probability-distribution-example-csharp/
 //            * A statistical binomial experiment (or Bernoulli trial) is a fixed number 
 //            * of independent trials with a binary outcome. 
@@ -74,7 +73,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Factorials the specified x.
+        ///     Factorials the specified x.
         /// </summary>
         /// <param name="x">The x.</param>
         /// <returns></returns>

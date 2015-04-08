@@ -8,12 +8,12 @@ using System.Linq;
 namespace Foreshow.Helper
 {
     /// <summary>
-    /// Enumerable Extensions
+    ///     Enumerable Extensions
     /// </summary>
     public static class IEnumerableExtensions
     {
         /// <summary>
-        /// Ins the sets of.
+        ///     Ins the sets of.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="source">The source.</param>

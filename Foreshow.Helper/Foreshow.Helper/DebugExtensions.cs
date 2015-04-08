@@ -7,17 +7,16 @@ using log4net;
 
 namespace Foreshow.Helper
 {
-
     //http://www.c-sharpcorner.com/uploadfile/mgold/extending-the-string-class/
     /// <summary>
-    /// Debug Extension
+    ///     Debug Extension
     /// </summary>
     public static class DebugExtensions
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(DebugExtensions));
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (DebugExtensions));
 
         /// <summary>
-        /// To the logger debug.
+        ///     To the logger debug.
         /// </summary>
         /// <param name="obj">The object.</param>
         /// <param name="message">The message.</param>
@@ -27,8 +26,9 @@ namespace Foreshow.Helper
             Logger.Debug(message.FormatString(args));
             Logger.Debug(obj.ToJson());
         }
+
         /// <summary>
-        /// To the logger warn.
+        ///     To the logger warn.
         /// </summary>
         /// <param name="obj">The object.</param>
         /// <param name="message">The message.</param>
@@ -38,8 +38,9 @@ namespace Foreshow.Helper
             Logger.Warn(message.FormatString(args));
             Logger.Warn(obj.ToJson());
         }
+
         /// <summary>
-        /// To the logger error.
+        ///     To the logger error.
         /// </summary>
         /// <param name="obj">The object.</param>
         /// <param name="message">The message.</param>
@@ -49,22 +50,23 @@ namespace Foreshow.Helper
             Logger.Error(message.FormatString(args));
             Logger.Error(obj.ToJson());
         }
+
         /// <summary>
-        /// To the logger error.
+        ///     To the logger error.
         /// </summary>
         /// <param name="obj">The object.</param>
         /// <param name="exp">The exp.</param>
         /// <param name="message">The message.</param>
         /// <param name="args">The arguments.</param>
-        public static void ToLoggerError(this object obj,Exception exp, string message, params object[] args)
+        public static void ToLoggerError(this object obj, Exception exp, string message, params object[] args)
         {
             Logger.Error(message.FormatString(args));
             Logger.Error(obj.ToJson());
-            Logger.Error("Exception.",exp);
+            Logger.Error("Exception.", exp);
         }
 
         /// <summary>
-        /// Prints the console.
+        ///     Prints the console.
         /// </summary>
         /// <param name="obj">The object.</param>
         /// <param name="message">The message.</param>
@@ -72,6 +74,5 @@ namespace Foreshow.Helper
         {
             Console.WriteLine("\n{0} \nObject: {1}\nJson Value: {2}\n\n", message, obj.GetType().Name, obj.ToJson());
         }
-        
     }
 }

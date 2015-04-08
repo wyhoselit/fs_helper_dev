@@ -7,13 +7,12 @@ using System;
 namespace Foreshow.Helper
 {
     /// <summary>
-    /// Integer Extensions
+    ///     Integer Extensions
     /// </summary>
     public static class IntExtensions
     {
-
         /// <summary>
-        /// Nexts the double.
+        ///     Nexts the double.
         /// </summary>
         /// <param name="random">The random.</param>
         /// <param name="minValue">The minimum value.</param>
@@ -23,10 +22,11 @@ namespace Foreshow.Helper
             double minValue,
             double maxValue)
         {
-            return random.NextDouble() * (Math.Abs(maxValue - minValue)) + minValue;
+            return random.NextDouble()*(Math.Abs(maxValue - minValue)) + minValue;
         }
+
         /// <summary>
-        /// Percents the specified input.
+        ///     Percents the specified input.
         /// </summary>
         /// <param name="input">The input.</param>
         /// <param name="total">The total.</param>
@@ -48,7 +48,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Tries the get double.
+        ///     Tries the get double.
         /// </summary>
         /// <param name="val">The value.</param>
         /// <returns></returns>
@@ -62,7 +62,7 @@ namespace Foreshow.Helper
 
 
         /// <summary>
-        /// To the int16.
+        ///     To the int16.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <returns></returns>
@@ -76,7 +76,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the int32.
+        ///     To the int32.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <returns></returns>
@@ -89,7 +89,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the int64.
+        ///     To the int64.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <returns></returns>

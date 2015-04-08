@@ -8,33 +8,33 @@ using Foreshow.Helper.Model;
 namespace Foreshow.Helper.DB
 {
     /// <summary>
-    /// SQL Helper
+    ///     SQL Helper
     /// </summary>
     public interface ISQLHelper
     {
         /// <summary>
-        /// Creates the store procedure.
+        ///     Creates the store procedure.
         /// </summary>
         /// <param name="storeProcedure">The store procedure.</param>
         /// <returns></returns>
         OperationStatus CreateStoreProcedure(string storeProcedure);
 
         /// <summary>
-        /// Checks the sp functions exist.
+        ///     Checks the sp functions exist.
         /// </summary>
         /// <param name="spNames">The sp names.</param>
         /// <returns></returns>
         OperationStatus CheckSPFunctionsExist(List<string> spNames);
 
         /// <summary>
-        /// Drops the store procedure.
+        ///     Drops the store procedure.
         /// </summary>
         /// <param name="spNames">The sp names.</param>
         /// <returns></returns>
         OperationStatus DropStoreProcedure(List<string> spNames);
 
         /// <summary>
-        /// Drops the functions.
+        ///     Drops the functions.
         /// </summary>
         /// <param name="functionNames">The function names.</param>
         /// <returns></returns>

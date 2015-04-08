@@ -7,10 +7,11 @@ using System.Linq;
 #endregion
 
 // ReSharper disable once CheckNamespace
+
 namespace Foreshow.Helper
 {
     /// <summary>
-    /// Statistics Extensions
+    ///     Statistics Extensions
     /// </summary>
     public static class StatisticsExtensions
     {
@@ -19,7 +20,7 @@ namespace Foreshow.Helper
         //http://www.remondo.net/calculate-the-variance-and-standard-deviation-in-csharp/
 
         /// <summary>
-        /// Firsts the quartile.
+        ///     Firsts the quartile.
         /// </summary>
         /// <param name="list">The list.</param>
         /// <returns></returns>
@@ -31,7 +32,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Thirds the quartile.
+        ///     Thirds the quartile.
         /// </summary>
         /// <param name="list">The list.</param>
         /// <returns></returns>
@@ -42,7 +43,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Middles the quartile.
+        ///     Middles the quartile.
         /// </summary>
         /// <param name="list">The list.</param>
         /// <returns></returns>
@@ -53,7 +54,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Inters the quartile range.
+        ///     Inters the quartile range.
         /// </summary>
         /// <param name="list">The list.</param>
         /// <returns></returns>
@@ -64,7 +65,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the quartile.
+        ///     Gets the quartile.
         /// </summary>
         /// <param name="list">The list.</param>
         /// <param name="quartile">The quartile.</param>
@@ -95,7 +96,7 @@ namespace Foreshow.Helper
             {
                 //we need to interpolate
                 var value = list.ElementAt((int) index);
-                double interpolationValue = value
+                var interpolationValue = value
                     .Interpolate(list.ElementAt((int) (index + 1)),
                         remainder);
                 result = value + interpolationValue;
@@ -104,7 +105,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Interpolates the specified a.
+        ///     Interpolates the specified a.
         /// </summary>
         /// <param name="a">A.</param>
         /// <param name="b">The b.</param>
@@ -116,7 +117,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Means the specified list.
+        ///     Means the specified list.
         /// </summary>
         /// <param name="list">The list.</param>
         /// <returns></returns>
@@ -128,7 +129,7 @@ namespace Foreshow.Helper
         //http://stackoverflow.com/questions/5275115/add-a-median-method-to-a-list
         //https://msdn.microsoft.com/en-us/office/office365/api/bb548647(v=vs.95)
         /// <summary>
-        /// Means the specified list.
+        ///     Means the specified list.
         /// </summary>
         /// <typeparam name="TSource">The type of the source.</typeparam>
         /// <param name="list">The list.</param>
@@ -145,7 +146,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Medians the specified list.
+        ///     Medians the specified list.
         /// </summary>
         /// <typeparam name="TSource">The type of the source.</typeparam>
         /// <param name="list">The list.</param>
@@ -157,7 +158,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Medians the specified list doubles.
+        ///     Medians the specified list doubles.
         /// </summary>
         /// <param name="listDoubles">The list doubles.</param>
         /// <returns></returns>
@@ -200,7 +201,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Modeses the specified list.
+        ///     Modeses the specified list.
         /// </summary>
         /// <typeparam name="TSource">The type of the source.</typeparam>
         /// <param name="list">The list.</param>
@@ -212,7 +213,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Modeses the specified list.
+        ///     Modeses the specified list.
         /// </summary>
         /// <param name="list">The list.</param>
         /// <returns></returns>
@@ -238,7 +239,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Variances the specified list.
+        ///     Variances the specified list.
         /// </summary>
         /// <param name="list">The list.</param>
         /// <returns></returns>
@@ -246,7 +247,7 @@ namespace Foreshow.Helper
         {
             var numbers = list.ToList();
             //We first have to calculate the mean average as shown in the previous example.
-            double mean = numbers.Mean(x => x);
+            var mean = numbers.Mean(x => x);
             //Then we compute the variance, which is defined as the squared differences 
             // from the mean average. 
             // We do this by subtracting the mean of each number in the dataset 
@@ -259,7 +260,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Standards the deviation.
+        ///     Standards the deviation.
         /// </summary>
         /// <param name="list">The list.</param>
         /// <returns></returns>

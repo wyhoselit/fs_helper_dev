@@ -7,7 +7,6 @@
     {
         //http://www.dailycoding.com/Posts/top_5_small_but_must_have_extension_methods.aspx
         /// <summary>
-        /// 
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="value">The value.</param>

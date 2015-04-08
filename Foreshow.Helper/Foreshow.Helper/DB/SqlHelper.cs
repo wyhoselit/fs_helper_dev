@@ -14,7 +14,7 @@ using log4net;
 namespace Foreshow.Helper.DB
 {
     /// <summary>
-    /// Sql Helper
+    ///     Sql Helper
     /// </summary>
     public class SqlHelper : ISQLHelper
     {
@@ -24,7 +24,7 @@ namespace Foreshow.Helper.DB
         private SqlConnection _sqlconn;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SqlHelper"/> class.
+        ///     Initializes a new instance of the <see cref="SqlHelper" /> class.
         /// </summary>
         public SqlHelper()
         {
@@ -37,7 +37,7 @@ namespace Foreshow.Helper.DB
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SqlHelper"/> class.
+        ///     Initializes a new instance of the <see cref="SqlHelper" /> class.
         /// </summary>
         /// <param name="dbsetting">The dbsetting.</param>
         public SqlHelper(DBSetting dbsetting)
@@ -46,7 +46,7 @@ namespace Foreshow.Helper.DB
         }
 
         /// <summary>
-        /// Checks the sp functions exist.
+        ///     Checks the sp functions exist.
         /// </summary>
         /// <param name="spNames">The sp names.</param>
         /// <returns></returns>
@@ -106,7 +106,7 @@ namespace Foreshow.Helper.DB
         }
 
         /// <summary>
-        /// Creates the store procedure.
+        ///     Creates the store procedure.
         /// </summary>
         /// <param name="storeProcedure">The store procedure.</param>
         /// <returns></returns>
@@ -117,7 +117,7 @@ namespace Foreshow.Helper.DB
         }
 
         /// <summary>
-        /// Drops the store procedure.
+        ///     Drops the store procedure.
         /// </summary>
         /// <param name="spNames">The sp names.</param>
         /// <returns></returns>
@@ -181,7 +181,7 @@ namespace Foreshow.Helper.DB
         }
 
         /// <summary>
-        /// Drops the functions.
+        ///     Drops the functions.
         /// </summary>
         /// <param name="functionNames">The function names.</param>
         /// <returns></returns>

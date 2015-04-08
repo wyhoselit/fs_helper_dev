@@ -18,12 +18,12 @@ using Newtonsoft.Json;
 namespace Foreshow.Helper
 {
     /// <summary>
-    /// String Extensions
+    ///     String Extensions
     /// </summary>
     public static class StringExtensions
     {
         /// <summary>
-        /// Determines whether the specified soure list is equal.
+        ///     Determines whether the specified soure list is equal.
         /// </summary>
         /// <param name="soureList">The soure list.</param>
         /// <param name="targetList">The target list.</param>
@@ -40,7 +40,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Determines whether [contains] [the specified target].
+        ///     Determines whether [contains] [the specified target].
         /// </summary>
         /// <param name="target">The target.</param>
         /// <param name="value">The value.</param>
@@ -53,7 +53,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Labels the by left percent.
+        ///     Labels the by left percent.
         /// </summary>
         /// <param name="strList">The string list.</param>
         /// <param name="leftPercent">The left percent.</param>
@@ -75,7 +75,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Labels the by left character.
+        ///     Labels the by left character.
         /// </summary>
         /// <param name="strList">The string list.</param>
         /// <param name="numleftChar">The numleft character.</param>
@@ -96,7 +96,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Splits the specified string.
+        ///     Splits the specified string.
         /// </summary>
         /// <param name="str">The string.</param>
         /// <param name="splitter">The splitter.</param>
@@ -108,7 +108,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Determines whether [is path rooted] [the specified path].
+        ///     Determines whether [is path rooted] [the specified path].
         /// </summary>
         /// <param name="path">The path.</param>
         /// <returns></returns>
@@ -118,7 +118,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the folder.
+        ///     Gets the folder.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <returns></returns>
@@ -129,7 +129,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the name of the file.
+        ///     Gets the name of the file.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <param name="splitWith">The split with.</param>
@@ -141,7 +141,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Ends the with.
+        ///     Ends the with.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <param name="values">The values.</param>
@@ -155,7 +155,7 @@ namespace Foreshow.Helper
 
 
         /// <summary>
-        /// Converts the specified input.
+        ///     Converts the specified input.
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="input">The input.</param>
@@ -173,7 +173,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the display bandwidth.
+        ///     To the display bandwidth.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <param name="type">The type.</param>
@@ -199,7 +199,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the bytes.
+        ///     Gets the bytes.
         /// </summary>
         /// <param name="str">The string.</param>
         /// <returns></returns>
@@ -212,7 +212,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the string.
+        ///     Gets the string.
         /// </summary>
         /// <param name="bytes">The bytes.</param>
         /// <returns></returns>
@@ -224,7 +224,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Adds the string.
+        ///     Adds the string.
         /// </summary>
         /// <param name="str">The string.</param>
         /// <param name="args">The arguments.</param>
@@ -242,7 +242,7 @@ namespace Foreshow.Helper
 
 
         /// <summary>
-        /// Adds the specified string.
+        ///     Adds the specified string.
         /// </summary>
         /// <param name="str">The string.</param>
         /// <param name="args">The arguments.</param>
@@ -260,7 +260,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Repeats the specified string.
+        ///     Repeats the specified string.
         /// </summary>
         /// <param name="str">The string.</param>
         /// <param name="multiplier">The multiplier.</param>
@@ -271,7 +271,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Jsons to list.
+        ///     Jsons to list.
         /// </summary>
         /// <param name="str">The string.</param>
         /// <returns></returns>
@@ -282,7 +282,7 @@ namespace Foreshow.Helper
 
 
         /// <summary>
-        /// To the formatting.
+        ///     To the formatting.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <returns></returns>
@@ -299,7 +299,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the json.
+        ///     To the json.
         /// </summary>
         /// <param name="obj">The object.</param>
         /// <param name="format">The format.</param>
@@ -321,7 +321,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Randoms the specified string.
+        ///     Randoms the specified string.
         /// </summary>
         /// <param name="str">The string.</param>
         /// <param name="number">The number.</param>
@@ -338,7 +338,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the secure.
+        ///     To the secure.
         /// </summary>
         /// <param name="current">The current.</param>
         /// <returns></returns>
@@ -354,7 +354,7 @@ namespace Foreshow.Helper
         // The first parameter takes the "this" modifier
         // and specifies the type for which the method is defined.
         /// <summary>
-        /// Trims the and reduce.
+        ///     Trims the and reduce.
         /// </summary>
         /// <param name="str">The string.</param>
         /// <returns></returns>
@@ -364,7 +364,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Converts the whitespaces to single spaces.
+        ///     Converts the whitespaces to single spaces.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <returns></returns>
@@ -374,7 +374,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Joins the specified s list.
+        ///     Joins the specified s list.
         /// </summary>
         /// <param name="sList">The s list.</param>
         /// <param name="joinBy">The join by.</param>
@@ -396,7 +396,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Lefts the specified s.
+        ///     Lefts the specified s.
         /// </summary>
         /// <param name="s">The s.</param>
         /// <param name="count">The count.</param>
@@ -407,7 +407,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Rights the specified s.
+        ///     Rights the specified s.
         /// </summary>
         /// <param name="s">The s.</param>
         /// <param name="count">The count.</param>
@@ -418,7 +418,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Mids the specified s.
+        ///     Mids the specified s.
         /// </summary>
         /// <param name="s">The s.</param>
         /// <param name="index">The index.</param>
@@ -430,7 +430,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the integer.
+        ///     To the integer.
         /// </summary>
         /// <param name="s">The s.</param>
         /// <returns></returns>
@@ -442,7 +442,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Determines whether the specified s is integer.
+        ///     Determines whether the specified s is integer.
         /// </summary>
         /// <param name="s">The s.</param>
         /// <returns></returns>
@@ -453,7 +453,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Determines whether the specified s is empty.
+        ///     Determines whether the specified s is empty.
         /// </summary>
         /// <param name="s">The s.</param>
         /// <returns></returns>
@@ -464,7 +464,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Changes the new line.
+        ///     Changes the new line.
         /// </summary>
         /// <param name="s">The s.</param>
         /// <returns></returns>
@@ -474,7 +474,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Formats the string.
+        ///     Formats the string.
         /// </summary>
         /// <param name="format">The format.</param>
         /// <param name="args">The arguments.</param>
@@ -492,7 +492,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Formats the specified format.
+        ///     Formats the specified format.
         /// </summary>
         /// <param name="format">The format.</param>
         /// <param name="provider">The provider.</param>
@@ -504,7 +504,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Formats the invariant.
+        ///     Formats the invariant.
         /// </summary>
         /// <param name="format">The format.</param>
         /// <param name="args">The arguments.</param>
@@ -515,7 +515,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Formats the current.
+        ///     Formats the current.
         /// </summary>
         /// <param name="format">The format.</param>
         /// <param name="args">The arguments.</param>
@@ -526,7 +526,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Matches the specified value.
+        ///     Matches the specified value.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <param name="pattern">The pattern.</param>
@@ -538,7 +538,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Regs the replace.
+        ///     Regs the replace.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <param name="pattern">The pattern.</param>
@@ -551,7 +551,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Extensions the specified value.
+        ///     Extensions the specified value.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <returns></returns>
@@ -562,7 +562,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Pathes the combine.
+        ///     Pathes the combine.
         /// </summary>
         /// <param name="path">The path.</param>
         /// <param name="path2">The path2.</param>
@@ -573,7 +573,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// MIMEs the type.
+        ///     MIMEs the type.
         /// </summary>
         /// <param name="value">The value.</param>
         /// <returns></returns>

@@ -8,19 +8,19 @@ using System.IO;
 namespace Foreshow.Helper
 {
     /// <summary>
-    /// Common Helper
+    ///     Common Helper
     /// </summary>
     public interface ICommonHelper
     {
         /// <summary>
-        /// Runs the time.
+        ///     Runs the time.
         /// </summary>
         /// <param name="methondToTime">The methond to time.</param>
         /// <returns></returns>
         long RunTime(Action methondToTime);
 
         /// <summary>
-        /// Copies the stream.
+        ///     Copies the stream.
         /// </summary>
         /// <param name="input">The input.</param>
         /// <param name="output">The output.</param>

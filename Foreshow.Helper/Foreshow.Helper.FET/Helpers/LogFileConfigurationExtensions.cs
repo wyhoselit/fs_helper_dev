@@ -85,7 +85,6 @@ namespace Foreshow.Helper.FET.Helpers
                 var historyFiles =
                     fileHelper.GetFilesInfo(config.HistoryFolder, historyFileExtension).ToList();
 
-                
 
                 var cleanLists = historyFiles
                     .Where(c => DateTime.Now.Subtract(c.CreationTime) > config.HistorySavePeriod)
@@ -127,20 +126,21 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 var backupFiles = fileHelper.GetFilesInfo(config.BackupFolder, "");
                 var totalSize = backupFiles.Select(s => s.Length).Sum();
-                
+
 
                 var cleanLists = backupFiles
                     .Where(c => DateTime.Now.Subtract(c.CreationTime) > config.BackupSavePeriod)
                     .Select(s => s.FullName)
                     .ToList();
                 //No file to clean
-                if(!cleanLists.Any()) return;
-                
-                Logger.Debug("CleanLogBackup: There are {0} Files with Total {1} sizes in {2}. #{3} to delete".FormatString(
-                    backupFiles.Count(),
-                    totalSize.ToDisplayBandwidth("Bytes"),
-                    config.BackupFolder,
-                    cleanLists.Count
+                if (!cleanLists.Any()) return;
+
+                Logger.Debug("CleanLogBackup: There are {0} Files with Total {1} sizes in {2}. #{3} to delete"
+                    .FormatString(
+                        backupFiles.Count(),
+                        totalSize.ToDisplayBandwidth("Bytes"),
+                        config.BackupFolder,
+                        cleanLists.Count
                     ));
 
                 foreach (var cleanList in cleanLists)
@@ -167,13 +167,13 @@ namespace Foreshow.Helper.FET.Helpers
                         , "bk"
                         , SearchOption.AllDirectories)
                     .ToList();
-                
+
                 var olderBkFiles = bkFiles.Where(
                     o => DateTime.Now.Subtract(o.CreationTime) > config.HistorySavePeriod)
                     .Select(f => f.FullName)
                     ;
                 //no file to use.
-                if(!olderBkFiles.Any()) return;
+                if (!olderBkFiles.Any()) return;
 
                 Logger.Debug("CleanBkFiles: There are #{0} .bk Files".FormatString(
                     bkFiles.Count
@@ -207,23 +207,23 @@ namespace Foreshow.Helper.FET.Helpers
                     .Where(o =>
                         DateTime.Now.Subtract(o.ModifiedTime) > config.BackupSavePeriod)
                     .ToList();
-                
+
 
                 //if file is older then history need, it's useless.
                 // not saved or deleted , 
                 // Fixed for deleted multi time.
                 indexCleanList.AddRange(
                     indexList.Where(
-                        p => (int)p.State < 40)
+                        p => (int) p.State < 40)
                         .Where(o =>
                             DateTime.Now.Subtract(o.ModifiedTime) > config.HistorySavePeriod)
                     );
                 // No File to use.
-                if(!indexCleanList.Any()) return;
+                if (!indexCleanList.Any()) return;
 
                 Logger.Debug("CleanLogFolderIndex: There are #{0} Files to Clean. "
                     .FormatString(
-                    indexCleanList.Count
+                        indexCleanList.Count
                     ));
                 foreach (var logFileIndex in indexCleanList)
                 {
@@ -251,7 +251,7 @@ namespace Foreshow.Helper.FET.Helpers
                 .ToList();
 
             if (!cleanLists.Any()) return;
-            
+
             Logger.Debug("PurgeOlderFiles: There are {0} files will be delete.".FormatString(cleanLists.Count));
             Logger.Info(cleanLists.FileInfoInformation());
 
@@ -339,8 +339,6 @@ namespace Foreshow.Helper.FET.Helpers
                 var moveFileName = String.Empty;
                 if (processState == LogProcessState.Deleted)
                 {
-                    
-
                     //Delete File
                     var opDelStatus = fileHelper.DeleteFile(currentIndex.CurrentFileName, 5);
                     if (opDelStatus.Status)
@@ -473,8 +471,8 @@ namespace Foreshow.Helper.FET.Helpers
         public static OperationStatus SaveIndexFile(this LogFileConfiguration config, List<LogFileIndex> logIndex)
         {
             var opStatus = new OperationStatus {Status = true};
-            
-                IFileHelper fileHelper = new FileHelper();
+
+            IFileHelper fileHelper = new FileHelper();
             try
             {
                 if (!Directory.Exists(config.LogFolder))
@@ -498,16 +496,16 @@ namespace Foreshow.Helper.FET.Helpers
                     .Where(e =>
                         DateTime.Now.Subtract(e.ModifiedTime) > indexSave
                         && e.State != LogProcessState.Deleted
-                        ).ToList();
+                    ).ToList();
                 foreach (var logFileIndex in expiredLog)
                 {
                     fileHelper.DeleteFile(logFileIndex.CurrentFileName);
                 }
-                
+
                 logIndex = logIndex
                     .Where(e =>
                         DateTime.Now.Subtract(e.ModifiedTime) <= indexSave
-                        ).ToList();
+                    ).ToList();
 //                Logger.Debug("SaveIndexFile： : " + indexSave.ToFriendlyDisplay());
 //                
 
@@ -610,7 +608,7 @@ namespace Foreshow.Helper.FET.Helpers
                     }
                     catch (Exception exp)
                     {
-                        Logger.Error("GetIndexFile: Read Error ",exp
+                        Logger.Error("GetIndexFile: Read Error ", exp
                             );
                         return logIndex;
                     }
@@ -633,16 +631,16 @@ namespace Foreshow.Helper.FET.Helpers
                     if (inputIndex.Any())
                     {
                         Logger.Debug("GetIndexFile: logindex {0} new add # {1}"
-                                    .FormatString(
-                                    logIndex.Count,
-                                    inputIndex.Count
-                                    )
+                            .FormatString(
+                                logIndex.Count,
+                                inputIndex.Count
+                            )
                             );
                     }
                     logIndex.AddRange(
                         inputIndex
                         );
-                    
+
 
                     config.SaveIndexFile(logIndex);
                 }
