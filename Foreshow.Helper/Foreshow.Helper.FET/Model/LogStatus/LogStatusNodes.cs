@@ -22,7 +22,7 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                var timeRange = new TimeRange {Start = this.Min(s => s.StartTime), End = this.Max(s => s.StartTime)};
+                var timeRange = DateRange.ToTimeRange();
                 return "Number of LogStatusNode: {0}\n Collection Period: {1}"
                     .FormatString(
                         Count,

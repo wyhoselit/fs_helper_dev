@@ -85,6 +85,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helpers\csvMapping.cs" />
+    <Compile Include="Helpers\FetSocketTrap\FetSocketTrapCsvMapping.cs" />
+    <Compile Include="Helpers\FetSocketTrap\FetSocketTrapEngine.cs" />
     <Compile Include="Helpers\LogFileConfigurationExtensions.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusExtensions.cs" />
     <Compile Include="Helpers\RawAsyncEngine.cs" />
@@ -94,6 +96,9 @@
     <Compile Include="ILogStatusRepository.cs" />
     <Compile Include="ITrafficRepository.cs" />
     <Compile Include="LogStatusRepository.cs" />
+    <Compile Include="Model\FetSocketTrap\FetSocketTrap.cs" />
+    <Compile Include="Model\FetSocketTrap\FetSocketTrapFilter.cs" />
+    <Compile Include="Model\FetSocketTrap\FetSocketTraps.cs" />
     <Compile Include="Model\LogFileConfiguration.cs" />
     <Compile Include="Model\LogFileIndex.cs" />
     <Compile Include="Model\LogFormatType.cs" />
@@ -177,6 +182,7 @@
       <Install>true</Install>
     </BootstrapperPackage>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
