@@ -144,6 +144,8 @@ namespace Foreshow.Helper.FET.Model
             set { _delimiter = value; }
         }
 
+        public bool HasHeaderRecord { get; set; }
+
         /// <summary>
         ///     Gets or sets the identifier filter list.（NA)
         /// </summary>

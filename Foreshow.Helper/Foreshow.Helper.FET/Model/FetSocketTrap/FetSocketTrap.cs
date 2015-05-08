@@ -15,7 +15,7 @@ namespace Foreshow.Helper.FET.Model
         public string Node { get; set; }
         public string AlertGroup { get; set; }
         public string AlertKey { get; set; }
-        public string Trapname { get; set; }
+        public string TrapName { get; set; }
         public string Severity { get; set; }
 
 

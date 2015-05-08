@@ -14,18 +14,47 @@ namespace Foreshow.Helper.FET.Model
     {
         public virtual DateRange LastOccurrenceDateRange
         {
-            get { return new DateRange(this.Min(s => s.LastOccurrence), this.Max(s => s.LastOccurrence)); }
+            get
+            {
+                try
+                {
+                    return new DateRange(this.Min(s => s.LastOccurrence), this.Max(s => s.LastOccurrence));
+                }
+                catch (Exception)
+                {
+                    return new DateRange(null,null);
+                }
+                
+            }
+        }
+
+        public virtual DateRange TimeStampRange
+        {
+            get
+            {
+                try
+                {
+                    return new DateRange(this.Min(s => s.TimeStamp), this.Max(s => s.TimeStamp));
+                }
+                catch (Exception)
+                {
+                    return new DateRange(null,null);
+                }
+                
+            }
         }
 
         public string Information
         {
             get
             {
-                var timeRange = LastOccurrenceDateRange.ToTimeRange();
-                return "Number of FetSocketTrap: {0}\n Collection Period: {1}"
+                var occurenceRange = LastOccurrenceDateRange.ToTimeRange();
+                var timeRange = TimeStampRange.ToTimeRange();
+                return "Number of FetSocketTrap: {0}\n Collection Period: {1}\n Occurence Range: {2}"
                     .FormatString(
                         Count,
-                        timeRange
+                        timeRange,
+                        occurenceRange
                     );
             }
         }

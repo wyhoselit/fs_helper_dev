@@ -84,6 +84,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FetSocketTrapRepository.cs" />
     <Compile Include="Helpers\csvMapping.cs" />
     <Compile Include="Helpers\FetSocketTrap\FetSocketTrapCsvMapping.cs" />
     <Compile Include="Helpers\FetSocketTrap\FetSocketTrapEngine.cs" />
@@ -93,10 +94,12 @@
     <Compile Include="Helpers\RawEngineExtension.cs" />
     <Compile Include="Helpers\Traffic\TrafficEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficExtensions.cs" />
+    <Compile Include="IFetSocketTrapRepository.cs" />
     <Compile Include="ILogStatusRepository.cs" />
     <Compile Include="ITrafficRepository.cs" />
     <Compile Include="LogStatusRepository.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTrap.cs" />
+    <Compile Include="Model\FetSocketTrap\FetSocketTrapExtensions.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTrapFilter.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTraps.cs" />
     <Compile Include="Model\LogFileConfiguration.cs" />

@@ -191,6 +191,16 @@ namespace Foreshow.Helper.FET.Helpers
                     }
                     logHistory = logStatusNodes.ToLogStatusNodes().ToLogHistory();
                     break;
+                case "FetSocketTrap":
+                case "FetSocketTraps":
+                    var fetSocketTraps= new List<FetSocketTrap>();
+                    foreach (var history in logHistoryList)
+                    {
+                        var traps = (FetSocketTraps)history.Data;
+                        fetSocketTraps.AddRange(traps);
+                    }
+                    logHistory = fetSocketTraps.ToFetSocketTraps().ToLogHistory();
+                    break;
             }
             Logger.Debug("UpdateAllRawHistory: Log Folder:");
             Logger.Debug(_configuration.LogFolderInformation());
@@ -242,6 +252,16 @@ namespace Foreshow.Helper.FET.Helpers
                     }
                     logHistory = logStatusNodes.ToLogStatusNodes().ToLogHistory();
                     break;
+                case "FetSocketTrap":
+                case "FetSocketTraps":
+                    var fetSocketTraps = new List<FetSocketTrap>();
+                    foreach (var history in logHistoryList)
+                    {
+                        var traps = (FetSocketTraps)history.Data;
+                        fetSocketTraps.AddRange(traps);
+                    }
+                    logHistory = fetSocketTraps.ToFetSocketTraps().ToLogHistory();
+                    break;
             }
 
             return logHistory;
@@ -287,6 +307,15 @@ namespace Foreshow.Helper.FET.Helpers
                     SaveCacheProcess(logStatusNodes, currentFile);
                     return logStatusNodes.ToLogHistory();
                     //                    break;
+                case "FetSocketTrap":
+                case "FetSocketTraps":
+                    var fetSocketTrap = this.ParseCsvRawData<FetSocketTrap>(currentFile);
+                    //await ParseRawLogDataAsync<LogStatusNode>(currentFile);
+                    var fetSocketTraps = fetSocketTrap.ToList().ToFetSocketTraps();
+
+                    SaveCacheProcess(fetSocketTraps, currentFile);
+                    return fetSocketTraps.ToLogHistory();
+
                 default:
 
                     var parseNodes = this.ParseCsvRawData<T>(currentFile);

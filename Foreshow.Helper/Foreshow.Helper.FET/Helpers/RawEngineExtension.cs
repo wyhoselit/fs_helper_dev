@@ -41,6 +41,10 @@ namespace Foreshow.Helper.FET.Helpers
                     logHistory.TimeRange = logStatusNodes.DateRange;
 
                     break;
+                case "FetSocketTraps":
+                    var fetSocketTraps = (FetSocketTraps)obj;
+                    logHistory.TimeRange = fetSocketTraps.TimeStampRange;
+                    break;
             }
 
             return logHistory;
@@ -67,6 +71,11 @@ namespace Foreshow.Helper.FET.Helpers
                 using (var reader = new CsvReader(new StreamReader(stream)))
                 {
                     reader.Configuration.IgnoreReadingExceptions = true;
+                    reader.Configuration.Delimiter = engine.Configuration.Delimiter;
+                    if (engine.Configuration.HasHeaderRecord.IsNotNull())
+                    {
+                        reader.Configuration.HasHeaderRecord = engine.Configuration.HasHeaderRecord;
+                    }
                     //reader.Configuration.SkipEmptyRecords = false;
                     switch (typeof (T).Name)
                     {
@@ -81,6 +90,9 @@ namespace Foreshow.Helper.FET.Helpers
                             break;
                         case "LogStatusNode":
                             reader.Configuration.RegisterClassMap<LogStatusDataMap>();
+                            break;
+                        case "FetSocketTrap":
+                            reader.Configuration.RegisterClassMap<FetSocketTrapDataMap>();
                             break;
                         default:
                             throw new ArgumentOutOfRangeException();

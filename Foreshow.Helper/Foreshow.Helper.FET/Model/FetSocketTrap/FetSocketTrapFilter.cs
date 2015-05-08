@@ -2,6 +2,8 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
 using Foreshow.Helper.Model;
 
 #endregion
@@ -17,7 +19,7 @@ namespace Foreshow.Helper.FET.Model
             Nodes = new List<string>();
             AlertGroups = new List<string>();
             AlertKeys = new List<string>();
-            Trapnames = new List<string>();
+            TrapNames = new List<string>();
             Severities = new List<string>();
         }
 
@@ -30,18 +32,18 @@ namespace Foreshow.Helper.FET.Model
         public string AlertKey { get; set; }
         public List<string> AlertKeys { get; set; }
 
-        public string Trapname { get; set; }
-        public List<string> Trapnames { get; set; }
+        public string TrapName { get; set; }
+        public List<string> TrapNames { get; set; }
 
         public string Severity { get; set; }
         public List<string> Severities { get; set; }
 
-        public DateTime? TimeStamp { get; set; }
+        public DateRange TimeStampRange { get; set; }
         public string Initial { get; set; }
         public string Identifier { get; set; }
 
         public string Summary { get; set; }
-        public DateTime? LastOccurrence { get; set; }
+        public DateRange LastOccurrenceRange { get; set; }
 
         public string SplitBy
         {
@@ -53,5 +55,34 @@ namespace Foreshow.Helper.FET.Model
         {
             return this.ToJson(JsonFormatting.Indented);
         }
+        public bool IsEmpty()
+        {
+            return
+                Equals(new FetSocketTrapFilter())
+                ||
+                (Node.IsEmpty()
+                 && AlertGroup.IsEmpty()
+                 && AlertKey.IsEmpty()
+                 && TrapName.IsEmpty()
+                 && Severity.IsEmpty()
+                 && TimeStampRange.IsNull()
+                 && Initial.IsEmpty()
+                 && Identifier.IsEmpty()
+                 && Summary.IsEmpty()
+                 && LastOccurrenceRange.IsNull()
+                 && (Nodes.IsNull()
+                     || !Nodes.Any())
+                 && (AlertGroups.IsNull()
+                     || !AlertGroups.Any())
+                 && (AlertKeys.IsNull()
+                     || !AlertKeys.Any())
+                 && (TrapNames.IsNull()
+                     || !TrapNames.Any())
+                 && (Severities.IsNull()
+                     || !Severities.Any())
+                    )
+                ;
+        }
+
     }
 }

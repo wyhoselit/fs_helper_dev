@@ -50,6 +50,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="FetSocketTrapRepositoryTests.cs" />
     <Compile Include="Helpers\LogFileConfigurationExtensionsTests.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusEngineTests.cs" />
     <Compile Include="Helpers\RawAsyncEngineTests.cs" />
@@ -79,6 +80,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="SampleLog\FetSocketTrap\Socket1 Sample.log">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Include="SampleLog\LogStatus\dashboard.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

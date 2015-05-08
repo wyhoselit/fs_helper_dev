@@ -19,7 +19,7 @@ namespace Foreshow.Helper.FET.Helpers
             Map(m => m.Node).Index(3);
             Map(m => m.AlertGroup).Index(4);
             Map(m => m.AlertKey).Index(5);
-            Map(m => m.Trapname).Index(6);
+            Map(m => m.TrapName).Index(6);
             Map(m => m.Severity).Index(7);
             Map(m => m.Summary).Index(8);
             Map(m => m.LastOccurrence).Index(9).TypeConverter<DateTimeConverter>();
