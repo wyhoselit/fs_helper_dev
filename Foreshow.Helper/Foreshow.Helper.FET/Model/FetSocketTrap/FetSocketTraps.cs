@@ -18,13 +18,14 @@ namespace Foreshow.Helper.FET.Model
             {
                 try
                 {
-                    return new DateRange(this.Min(s => s.LastOccurrence), this.Max(s => s.LastOccurrence));
+                    return DateRange.Range(
+                        this.Min(s => s.LastOccurrence), 
+                        this.Max(s => s.LastOccurrence));
                 }
                 catch (Exception)
                 {
-                    return new DateRange(null,null);
+                    return new DateRange(null, null);
                 }
-                
             }
         }
 
@@ -34,13 +35,12 @@ namespace Foreshow.Helper.FET.Model
             {
                 try
                 {
-                    return new DateRange(this.Min(s => s.TimeStamp), this.Max(s => s.TimeStamp));
+                    return DateRange.Range(this.Min(s => s.TimeStamp), this.Max(s => s.TimeStamp));
                 }
                 catch (Exception)
                 {
-                    return new DateRange(null,null);
+                    return new DateRange(null, null);
                 }
-                
             }
         }
 
@@ -57,6 +57,11 @@ namespace Foreshow.Helper.FET.Model
                         occurenceRange
                     );
             }
+        }
+
+        public override string ToString()
+        {
+            return this.ToJson(JsonFormatting.Indented);
         }
     }
 }

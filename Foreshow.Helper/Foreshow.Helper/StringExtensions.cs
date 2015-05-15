@@ -250,6 +250,7 @@ namespace Foreshow.Helper
         public static string Add(this string str, params object[] args)
         {
             var sb = new StringBuilder();
+            if(!str.IsEmpty())
             sb.Append(str + "\n");
 
             foreach (var add in args)

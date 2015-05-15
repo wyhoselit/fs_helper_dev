@@ -92,6 +92,7 @@ namespace Foreshow.Helper.FET.Helpers
                             reader.Configuration.RegisterClassMap<LogStatusDataMap>();
                             break;
                         case "FetSocketTrap":
+                        case "FetSocketTraps":
                             reader.Configuration.RegisterClassMap<FetSocketTrapDataMap>();
                             break;
                         default:

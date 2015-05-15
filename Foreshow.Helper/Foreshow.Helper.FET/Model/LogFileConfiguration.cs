@@ -16,11 +16,11 @@ namespace Foreshow.Helper.FET.Model
     public class LogFileConfiguration
     {
         private string _backupFolder = @"Backup\";
-        private TimeSpan _backupPeriod = new TimeSpan(1, 0, 0);
+        private TimeSpan _backupPeriod = TimeSpan.FromHours(1);
         private string _cacheFolder = @"Cache\";
         private string _delimiter = ",";
         private string _historyFolder = @"History\";
-        private TimeSpan _historyPeriod = new TimeSpan(1, 0, 0, 0);
+        private TimeSpan _historyPeriod = TimeSpan.FromDays(1);
         private List<string> _idFilterList = new List<string>();
         private List<string> _logFileFilter = new List<string> {".csv"};
         private string _logFolder = @"Log\";
@@ -146,6 +146,11 @@ namespace Foreshow.Helper.FET.Model
 
         public bool HasHeaderRecord { get; set; }
 
+
+        public LogFormatType LogFormatType { get; set; }
+
+        public TimeSpan CachePeriod { get; set; }
+
         /// <summary>
         ///     Gets or sets the identifier filter list.（NA)
         /// </summary>
@@ -182,6 +187,13 @@ namespace Foreshow.Helper.FET.Model
         public override string ToString()
         {
             return this.ToJson(JsonFormatting.Indented);
+        }
+        public static LogFileConfiguration LogFolderSet(string logFolder)
+        {
+            return new LogFileConfiguration
+            {
+                LogFolder = logFolder
+            };
         }
     }
 }

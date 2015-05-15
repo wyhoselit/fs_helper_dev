@@ -1,11 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿#region
+
+using System;
 using Foreshow.Helper.FET.Model;
 using log4net;
-using log4net.Repository.Hierarchy;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -19,6 +18,7 @@ namespace Foreshow.Helper.FET.Helpers
         }
 
         #region InitialFetSocketTrapEngine
+
         private static readonly ILog Logger = LogManager.GetLogger(typeof (FetSocketTrapEngine));
         private readonly LogFileConfiguration _configuration;
 
@@ -49,5 +49,4 @@ namespace Foreshow.Helper.FET.Helpers
 
         #endregion InitialLogStatusEngine
     }
-
 }

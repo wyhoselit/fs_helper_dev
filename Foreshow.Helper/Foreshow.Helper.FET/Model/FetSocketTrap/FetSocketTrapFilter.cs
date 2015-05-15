@@ -1,9 +1,7 @@
 ﻿#region
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using Foreshow.Helper.Model;
 
 #endregion
@@ -12,7 +10,7 @@ namespace Foreshow.Helper.FET.Model
 {
     public class FetSocketTrapFilter
     {
-        private string _splitBy = " ";
+        private string _splitBy = ";";
 
         public FetSocketTrapFilter()
         {
@@ -20,7 +18,7 @@ namespace Foreshow.Helper.FET.Model
             AlertGroups = new List<string>();
             AlertKeys = new List<string>();
             TrapNames = new List<string>();
-            Severities = new List<string>();
+            Severities = new List<int>();
         }
 
         public string Node { get; set; }
@@ -36,7 +34,9 @@ namespace Foreshow.Helper.FET.Model
         public List<string> TrapNames { get; set; }
 
         public string Severity { get; set; }
-        public List<string> Severities { get; set; }
+        public List<int> Severities { get; set; }
+
+        public DoubleRange SeverityRange { get; set; }
 
         public DateRange TimeStampRange { get; set; }
         public string Initial { get; set; }
@@ -55,6 +55,7 @@ namespace Foreshow.Helper.FET.Model
         {
             return this.ToJson(JsonFormatting.Indented);
         }
+
         public bool IsEmpty()
         {
             return
@@ -64,7 +65,8 @@ namespace Foreshow.Helper.FET.Model
                  && AlertGroup.IsEmpty()
                  && AlertKey.IsEmpty()
                  && TrapName.IsEmpty()
-                 && Severity.IsEmpty()
+                 && Severity.IsNull()
+                 && SeverityRange.IsNull()
                  && TimeStampRange.IsNull()
                  && Initial.IsEmpty()
                  && Identifier.IsEmpty()
@@ -84,5 +86,6 @@ namespace Foreshow.Helper.FET.Model
                 ;
         }
 
+        
     }
 }

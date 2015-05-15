@@ -1,12 +1,14 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using log4net;
+
+#endregion
 
 namespace Foreshow.Helper.FET
 {
@@ -24,20 +26,50 @@ namespace Foreshow.Helper.FET
             return traps.Filter(filter);
         }
 
-        
+        public List<FetSocketGroupView> GetNodeAlertGroup()
+        {
+            return GetNodeAlertGroup(new FetSocketTrapFilter());
+        }
+
+        public List<FetSocketGroupView> GetNodeAlertGroup(FetSocketTrapFilter filter)
+        {
+            var traps = GetCacheNodes();
+            var fetSocketViews = traps.Filter(filter)
+                .OrderBy(o => o.TimeStamp)
+                .GroupBy(g => new
+                {
+                    g.Node,
+                    g.AlertGroup,
+                    g.AlertKey
+                })
+                .Select(g => new FetSocketGroupView
+                {
+                    Node = g.Key.Node,
+                    AlertGroup = g.Key.AlertGroup,
+                    AlertKey = g.Key.AlertKey,
+                    Count = g.Count(),
+                    FetSocketTraps = g.ToList().ToFetSocketTraps(),
+                    Severity = g.Last().Severity,
+                    TrapName = g.Last().TrapName
+                }).ToList();
+            AsyncCompleted();
+            return fetSocketViews;
+        } 
+
+
         #region Initailize
 
         private static readonly ILog Logger = LogManager.GetLogger(typeof (FetSocketTrapRepository));
         private readonly LogFileConfiguration _configuration;
-        private readonly FetSocketTrapEngine _trapEngine;
         private readonly List<Task<LogHistory>> _runUpdateTasks = new List<Task<LogHistory>>();
+        private readonly FetSocketTrapEngine _trapEngine;
         private FetSocketTraps _fetSocketNodes = new FetSocketTraps();
 
         public FetSocketTrapRepository()
             : this(new LogFileConfiguration
             {
                 LogFolder = @"FetSocketTrap",
-                LogFileFilter = new List<string> { ".log" },
+                LogFileFilter = new List<string> {".log"},
                 Delimiter = ";",
                 HasHeaderRecord = false,
             })
@@ -59,6 +91,7 @@ namespace Foreshow.Helper.FET
         {
             get { return _configuration; }
         }
+
         #endregion
 
         #region GetSocketTraps
@@ -89,7 +122,9 @@ namespace Foreshow.Helper.FET
         {
             var rawAsyncEngine = new RawAsyncEngine(_configuration);
             Logger.Debug(
-                "UpdateFetSocketTrapsRawLog: Call Update FetSocket Traps Log with {0}".FormatString(async ? "Async" : "normal"));
+                "UpdateFetSocketTrapsRawLog: Call Update FetSocket Traps Log with {0}".FormatString(async
+                    ? "Async"
+                    : "normal"));
 
             _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<FetSocketTraps>());
             if (!async)
@@ -97,6 +132,14 @@ namespace Foreshow.Helper.FET
                 //Need to wait?
                 AsyncCompleted();
             }
+        }
+
+        public void UpdateRawLog()
+        {
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
+            Logger.Debug("UpdateTrafficRawLog: Start Update Raw Log");
+            rawAsyncEngine.UpdateAllRawHistory<FetSocketTraps>();
+            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
         }
 
         private void AsyncCompleted()
@@ -108,6 +151,5 @@ namespace Foreshow.Helper.FET
         #endregion
 
         #endregion
-
     }
 }

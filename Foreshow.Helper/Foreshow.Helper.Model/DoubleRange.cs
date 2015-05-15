@@ -32,6 +32,7 @@ namespace Foreshow.Helper.Model
                 End = end;
             }
         }
+        
 
         public double? Start { get; set; }
 
@@ -81,7 +82,7 @@ namespace Foreshow.Helper.Model
         {
             if (ReferenceEquals(null, obj)) return false;
             if (ReferenceEquals(this, obj)) return true;
-            if (obj.GetType() != this.GetType()) return false;
+            if (obj.GetType() != GetType()) return false;
             return Equals((DoubleRange) obj);
         }
 
@@ -93,5 +94,18 @@ namespace Foreshow.Helper.Model
                 End - Start
                 );
         }
+        public static DoubleRange Range(double? start, double? end)
+        {
+            return new DoubleRange(start, end);
+        }
+        public static DoubleRange StartFrom(double start)
+        {
+            return new DoubleRange(start, null);
+        }
+        public static DoubleRange EndTo(double end)
+        {
+            return new DoubleRange(null, end);
+        }
     }
+
 }

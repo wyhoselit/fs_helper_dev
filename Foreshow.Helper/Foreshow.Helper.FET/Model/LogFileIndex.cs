@@ -200,6 +200,7 @@ namespace Foreshow.Helper.FET.Model
         {
             try
             {
+                
                 var toUpdateIndex = logIndexList
                     .Where(f => f.FileName.Equals(updateIndex.FileName));
 //                Logger.Debug("InsertOrUpdate: toUpdateIndex: " + toUpdateIndex.ToJson());

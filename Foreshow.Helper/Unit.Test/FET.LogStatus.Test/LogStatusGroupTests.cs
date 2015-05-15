@@ -10,15 +10,12 @@ namespace FET.LogStatus.Test
     [TestClass]
     public class LogStatusGroupTests
     {
-        private static readonly LogFileConfiguration CONFIG = new LogFileConfiguration
-        {
-            LogFolder = @"SampleLog\LogStatus"
-        };
-
         /// <summary>
         ///     The _traffic repo we call in this class.
         /// </summary>
-        private readonly LogStatusRepository _logStatusRepo = new LogStatusRepository(CONFIG);
+        private readonly LogStatusRepository _logStatusRepo = new LogStatusRepository(
+            LogFileConfiguration.LogFolderSet(@"SampleLog\LogStatus")
+            );
 
 
         [TestMethod]

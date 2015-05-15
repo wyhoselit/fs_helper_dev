@@ -80,7 +80,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="SampleLog\FetSocketTrap\Socket1 Sample.log">
+    <None Include="SampleLog\FetSocketTrap\trapSocket20150513.1223.log">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="SampleLog\LogStatus\dashboard.csv">

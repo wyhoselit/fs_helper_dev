@@ -89,9 +89,11 @@
     <Compile Include="Helpers\FetSocketTrap\FetSocketTrapCsvMapping.cs" />
     <Compile Include="Helpers\FetSocketTrap\FetSocketTrapEngine.cs" />
     <Compile Include="Helpers\LogFileConfigurationExtensions.cs" />
+    <Compile Include="Helpers\LogStatus\LogStatusCsvMapping.cs" />
     <Compile Include="Helpers\LogStatus\LogStatusExtensions.cs" />
     <Compile Include="Helpers\RawAsyncEngine.cs" />
     <Compile Include="Helpers\RawEngineExtension.cs" />
+    <Compile Include="Helpers\Traffic\TrafficCsvMapping.cs" />
     <Compile Include="Helpers\Traffic\TrafficEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficExtensions.cs" />
     <Compile Include="IFetSocketTrapRepository.cs" />
@@ -102,6 +104,7 @@
     <Compile Include="Model\FetSocketTrap\FetSocketTrapExtensions.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTrapFilter.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTraps.cs" />
+    <Compile Include="Model\FetSocketTrap\View\FetSocketGroupView.cs" />
     <Compile Include="Model\LogFileConfiguration.cs" />
     <Compile Include="Model\LogFileIndex.cs" />
     <Compile Include="Model\LogFormatType.cs" />

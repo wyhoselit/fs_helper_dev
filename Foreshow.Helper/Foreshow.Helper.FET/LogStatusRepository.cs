@@ -182,6 +182,13 @@ namespace Foreshow.Helper.FET
                 AsyncCompleted();
             }
         }
+        public void UpdateRawLog()
+        {
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
+            Logger.Debug("UpdateTrafficRawLog: Start Update Raw Log");
+            rawAsyncEngine.UpdateAllRawHistory<LogStatusNodes>();
+            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
+        }
 
         private void AsyncCompleted()
         {

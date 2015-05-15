@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿#region
+
 using CsvHelper.Configuration;
-using CsvHelper.TypeConversion;
 using Foreshow.Helper.FET.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Helpers
 {
@@ -13,7 +11,7 @@ namespace Foreshow.Helper.FET.Helpers
     {
         public FetSocketTrapDataMap()
         {
-            Map(m => m.TimeStamp).Index(0).TypeConverter<DateTimeConverter>();
+            Map(m => m.TimeStamp).Index(0).TypeConverter<DateTimeISO8601Converter>();
             Map(m => m.Initial).Index(1);
             Map(m => m.Identifier).Index(2);
             Map(m => m.Node).Index(3);
@@ -22,7 +20,7 @@ namespace Foreshow.Helper.FET.Helpers
             Map(m => m.TrapName).Index(6);
             Map(m => m.Severity).Index(7);
             Map(m => m.Summary).Index(8);
-            Map(m => m.LastOccurrence).Index(9).TypeConverter<DateTimeConverter>();
+            Map(m => m.LastOccurrence).Index(9).TypeConverter<DateTimeNullToCurrentConverter>();
         }
     }
 }

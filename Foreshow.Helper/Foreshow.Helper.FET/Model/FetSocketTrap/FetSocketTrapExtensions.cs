@@ -1,20 +1,18 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper.FET.Helpers;
 using log4net;
-using log4net.Filter;
-using log4net.Repository.Hierarchy;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
-        
     public static class FetSocketTrapExtensions
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(FetSocketTrapExtensions));
-    
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (FetSocketTrapExtensions));
+
         public static FetSocketTraps ToFetSocketTraps(this IEnumerable<FetSocketTrap> listTraps)
         {
             var fetSocketTraps = new FetSocketTraps();
@@ -62,33 +60,39 @@ namespace Foreshow.Helper.FET.Model
                 }
                 if (!filter.Severity.IsEmpty() && !filter.Severity.Trim().IsEmpty())
                 {
+                    //http://stackoverflow.com/questions/911717/split-string-convert-tolistint-in-one-line
                     filter.Severities.AddRange(
                         filter.Severity.Trim().Split(filter.SplitBy)
+                            .Select(int.Parse).ToList()
                         );
                 }
+                //if add also update filter empty.
                 return trapsList
                     .Where(t =>
                         (!filter.Nodes.Any()
-                        || filter.Nodes.Any(f => t.Node.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
+                         || filter.Nodes.Any(f => t.Node.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
                         (!filter.AlertGroups.Any()
-                        || filter.AlertGroups.Any(f => t.AlertGroup.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
+                         || filter.AlertGroups.Any(f => t.AlertGroup.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
                         (!filter.AlertKeys.Any()
-                        || filter.AlertKeys.Any(f => t.AlertKey.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
+                         || filter.AlertKeys.Any(f => t.AlertKey.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
                         (!filter.TrapNames.Any()
-                        || filter.TrapNames.Any(f => t.TrapName.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
+                         || filter.TrapNames.Any(f => t.TrapName.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
                         (!filter.Severities.Any()
-                        || filter.Severities.Any(f => t.Severity.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
+                         || filter.Severities.Contains(t.Severity)) &&
+                        (!filter.SeverityRange.IsNotNull()
+                         || filter.SeverityRange.Includes(t.Severity)) &&
                         (filter.Initial.IsEmpty() ||
-                            (t.Initial ?? string.Empty).ToLower().Contains((filter.Initial ?? string.Empty).ToLower())) &&
+                         (t.Initial ?? string.Empty).ToLower().Contains((filter.Initial ?? string.Empty).ToLower())) &&
                         (filter.Identifier.IsEmpty() ||
-                            (t.Identifier ?? string.Empty).ToLower().Contains((filter.Identifier ?? string.Empty).ToLower())) &&
+                         (t.Identifier ?? string.Empty).ToLower()
+                             .Contains((filter.Identifier ?? string.Empty).ToLower())) &&
                         (filter.Summary.IsEmpty() ||
-                            (t.Summary ?? string.Empty).ToLower().Contains((filter.Summary ?? string.Empty).ToLower())) &&
+                         (t.Summary ?? string.Empty).ToLower().Contains((filter.Summary ?? string.Empty).ToLower())) &&
                         (filter.LastOccurrenceRange.IsNull() ||
-                         (filter.LastOccurrenceRange.ToTimeRange().HasInside(t.LastOccurrence))) &&
+                         (filter.LastOccurrenceRange.ToTimeRange()
+                             .HasInside(t.LastOccurrence.Value))) &&
                         (filter.TimeStampRange.IsNull() ||
                          (filter.TimeStampRange.ToTimeRange().HasInside(t.TimeStamp)))
-
                     )
                     .ToList()
                     .ToFetSocketTraps();
@@ -104,6 +108,7 @@ namespace Foreshow.Helper.FET.Model
         {
             return fetSocketTraps.GetFetSocketTraps(new FetSocketTrapFilter());
         }
+
         public static FetSocketTraps GetFetSocketTraps(this FetSocketTraps fetSocketTraps,
             FetSocketTrapFilter filter)
         {

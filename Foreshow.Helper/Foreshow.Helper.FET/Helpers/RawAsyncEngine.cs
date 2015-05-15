@@ -166,47 +166,13 @@ namespace Foreshow.Helper.FET.Helpers
             }
 //        http://stackoverflow.com/questions/12981490/task-waitall-hanging-with-multiple-awaitable-tasks-in-asp-net
             if (!logHistoryList.Any()) return new LogHistory();
-            var logHistory = new LogHistory();
-
-            switch (typeof (T).Name)
-            {
-                case "TrafficNode":
-                case "TrafficNodes":
-                    var trafficNodes = new List<TrafficNode>();
-                    foreach (var thislogHistory in logHistoryList)
-                    {
-                        var nodes = (TrafficNodes) thislogHistory.Data; // as TrafficNodes;
-
-                        trafficNodes.AddRange(nodes);
-                    }
-                    logHistory = trafficNodes.ToGroupByNodeId().ToLogHistory();
-                    break;
-                case "LogStatusNode":
-                case "LogStatusNodes":
-                    var logStatusNodes = new List<LogStatusNode>();
-                    foreach (var history in logHistoryList)
-                    {
-                        var nodes = (LogStatusNodes) history.Data;
-                        logStatusNodes.AddRange(nodes);
-                    }
-                    logHistory = logStatusNodes.ToLogStatusNodes().ToLogHistory();
-                    break;
-                case "FetSocketTrap":
-                case "FetSocketTraps":
-                    var fetSocketTraps= new List<FetSocketTrap>();
-                    foreach (var history in logHistoryList)
-                    {
-                        var traps = (FetSocketTraps)history.Data;
-                        fetSocketTraps.AddRange(traps);
-                    }
-                    logHistory = fetSocketTraps.ToFetSocketTraps().ToLogHistory();
-                    break;
-            }
+            var logHistory = LogHistoryListToHistory<T>(logHistoryList);
             Logger.Debug("UpdateAllRawHistory: Log Folder:");
             Logger.Debug(_configuration.LogFolderInformation());
 
             return logHistory;
         }
+
 
         public async Task<LogHistory> UpdateAllRawHistoryAsync<T>()
         {
@@ -227,6 +193,13 @@ namespace Foreshow.Helper.FET.Helpers
             await Task.WhenAll(tasksNodes);
             var logHistoryList = tasksNodes.Select(task => task.Result).ToList();
             if (!logHistoryList.Any()) return new LogHistory();
+            var logHistory = LogHistoryListToHistory<T>(logHistoryList);
+
+            return logHistory;
+        }
+
+        private LogHistory LogHistoryListToHistory<T>(IEnumerable<LogHistory> logHistoryList)
+        {
             var logHistory = new LogHistory();
 
             switch (typeof (T).Name)
@@ -255,18 +228,21 @@ namespace Foreshow.Helper.FET.Helpers
                 case "FetSocketTrap":
                 case "FetSocketTraps":
                     var fetSocketTraps = new List<FetSocketTrap>();
+
                     foreach (var history in logHistoryList)
                     {
-                        var traps = (FetSocketTraps)history.Data;
+                        var traps = (FetSocketTraps) history.Data;
+
                         fetSocketTraps.AddRange(traps);
                     }
-                    logHistory = fetSocketTraps.ToFetSocketTraps().ToLogHistory();
+
+                    logHistory = fetSocketTraps
+                        .ToFetSocketTraps().ToLogHistory();
+
                     break;
             }
-
             return logHistory;
         }
-
 
         public async Task<IEnumerable<T>> ParseRawLogDataAsync<T>(string fileName)
         {
@@ -294,7 +270,7 @@ namespace Foreshow.Helper.FET.Helpers
                     var rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
 
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
-                    SaveCacheProcess(rawTrafficNodes, currentFile);
+                    SaveCacheProcess(rawTrafficNodes, rawTrafficNodes, currentFile);
                     return rawTrafficNodes.ToLogHistory();
 
                     //                    break;
@@ -304,16 +280,35 @@ namespace Foreshow.Helper.FET.Helpers
                     //await ParseRawLogDataAsync<LogStatusNode>(currentFile);
                     var logStatusNodes = logStatusNode.ToList().ToLogStatusNodes();
 
-                    SaveCacheProcess(logStatusNodes, currentFile);
+                    SaveCacheProcess(logStatusNodes, logStatusNodes, currentFile);
                     return logStatusNodes.ToLogHistory();
                     //                    break;
                 case "FetSocketTrap":
                 case "FetSocketTraps":
-                    var fetSocketTrap = this.ParseCsvRawData<FetSocketTrap>(currentFile);
-                    //await ParseRawLogDataAsync<LogStatusNode>(currentFile);
-                    var fetSocketTraps = fetSocketTrap.ToList().ToFetSocketTraps();
-
-                    SaveCacheProcess(fetSocketTraps, currentFile);
+                    var fetSocketTrap = this.ParseCsvRawData<FetSocketTrap>(currentFile).ToList();
+                    var cacheData = GetLastHistory(_configuration.CacheFolder);
+                    var socketTraps = new FetSocketTraps();
+                    if (cacheData.IsNotNull())
+                    {
+                        var traps = (FetSocketTraps) cacheData.Data;
+                        socketTraps.AddRange(traps);
+                    }
+                    socketTraps.AddRange(fetSocketTrap);
+                    if (_configuration.CachePeriod.IsNull())
+                    {
+                        //Default 10 mins
+                        _configuration.CachePeriod = TimeSpan.FromMinutes(10);
+                    }
+                    var lastTime = socketTraps
+                        .OrderBy(o => o.TimeStamp)
+                        .Last()
+                        .TimeStamp
+                        ;
+                    var fetSocketTraps = socketTraps
+                        .Where(l => lastTime.Subtract(l.TimeStamp) <=
+                                    _configuration.CachePeriod)
+                        .ToFetSocketTraps();
+                    SaveCacheProcess(fetSocketTrap.ToFetSocketTraps(), fetSocketTraps, currentFile);
                     return fetSocketTraps.ToLogHistory();
 
                 default:
@@ -321,7 +316,7 @@ namespace Foreshow.Helper.FET.Helpers
                     var parseNodes = this.ParseCsvRawData<T>(currentFile);
                     //await ParseRawLogDataAsync<T>(currentFile);
                     var rawNodes = parseNodes.ToList();
-                    SaveCacheProcess(rawNodes, currentFile);
+                    SaveCacheProcess(rawNodes, rawNodes, currentFile);
                     return rawNodes.ToLogHistory();
             }
         }
@@ -340,7 +335,7 @@ namespace Foreshow.Helper.FET.Helpers
                     var rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
 
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
-                    SaveCacheProcess(rawTrafficNodes, currentFile);
+                    SaveCacheProcess(rawTrafficNodes, rawTrafficNodes, currentFile);
                     return rawTrafficNodes.ToLogHistory();
 
                     //                    break;
@@ -349,23 +344,57 @@ namespace Foreshow.Helper.FET.Helpers
                     var logStatusNode = await ParseRawLogDataAsync<LogStatusNode>(currentFile);
                     var logStatusNodes = logStatusNode.ToList().ToLogStatusNodes();
 
-                    SaveCacheProcess(logStatusNodes, currentFile);
+                    SaveCacheProcess(logStatusNodes, logStatusNodes, currentFile);
                     return logStatusNodes.ToLogHistory();
                     //                    break;
+                case "FetSocketTrap":
+                case "FetSocketTraps":
+                    var fetSocketTrap = await ParseRawLogDataAsync<FetSocketTrap>(currentFile);
+                    fetSocketTrap = fetSocketTrap as List<FetSocketTrap> ?? fetSocketTrap.ToList();
+                    //await ParseRawLogDataAsync<LogStatusNode>(currentFile);
+                    //add current cache.
+                    var cacheData = GetLastHistory(_configuration.CacheFolder);
+
+                    var socketTraps = new FetSocketTraps();
+                    if (cacheData.IsNotNull())
+                    {
+                        var traps = (FetSocketTraps) cacheData.Data;
+                        socketTraps.AddRange(traps);
+                    }
+                    socketTraps.AddRange(fetSocketTrap);
+                    if (_configuration.CachePeriod.IsNull())
+                    {
+                        //Default 10 mins
+                        _configuration.CachePeriod = TimeSpan.FromMinutes(10);
+                    }
+                    var lastTime = socketTraps
+                        .OrderBy(o => o.TimeStamp)
+                        .Last()
+                        .TimeStamp
+                        ;
+                    var fetSocketTraps = socketTraps
+                        .Where(l => lastTime.Subtract(l.TimeStamp) <=
+                                    _configuration.CachePeriod)
+                        .ToFetSocketTraps();
+                    SaveCacheProcess(fetSocketTrap.ToFetSocketTraps(),
+                        fetSocketTraps,
+                        currentFile);
+                    return fetSocketTraps.ToLogHistory();
+
                 default:
 
                     var parseNodes = await ParseRawLogDataAsync<T>(currentFile);
                     var rawNodes = parseNodes.ToList();
-                    SaveCacheProcess(rawNodes, currentFile);
+                    SaveCacheProcess(rawNodes, rawNodes, currentFile);
                     return rawNodes.ToLogHistory();
             }
         }
 
-        private void SaveCacheProcess(Object obj, string currentFile)
+        private void SaveCacheProcess(Object obj, Object cacheObj, string currentFile)
         {
             currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Success);
 //            Logger.Debug("SaveCacheProcess: Successed");
-            var saveCacheState = SaveCacheFile(obj, _configuration.CacheFolder);
+            var saveCacheState = SaveCacheFile(cacheObj, _configuration.CacheFolder);
             if (saveCacheState.Status)
             {
                 var cacheFile = (string) saveCacheState.Data;

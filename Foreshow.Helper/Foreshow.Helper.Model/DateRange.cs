@@ -123,5 +123,17 @@ namespace Foreshow.Helper.Model
             if (obj.GetType() != this.GetType()) return false;
             return Equals((DateRange) obj);
         }
+        public static DateRange Range(DateTime? start, DateTime? end)
+        {
+            return new DateRange(start,end);
+        }
+        public static DateRange StartFrom(DateTime start)
+        {
+            return new DateRange(start, null);
+        }
+        public static DateRange EndTo(DateTime end)
+        {
+            return new DateRange(null, end);
+        }
     }
 }
