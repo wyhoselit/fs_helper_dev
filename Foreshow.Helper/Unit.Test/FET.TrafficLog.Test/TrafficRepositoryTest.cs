@@ -1,4 +1,6 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -7,8 +9,9 @@ using System.Threading.Tasks;
 using Foreshow.Helper.FET;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+#endregion
 
 namespace FET.TrafficLog.Test
 {
@@ -18,17 +21,15 @@ namespace FET.TrafficLog.Test
     [TestClass]
     public class TrafficRepositoryTest
     {
-        private static readonly LogFileConfiguration CONFIG = new LogFileConfiguration
-        {
-            LogFolder = @"SampleLog\Traffic"
-        };
-
         /// <summary>
         ///     The _traffic repo we call in this class.
         /// </summary>
-        private readonly ITrafficRepository _trafficRepo = new TrafficRepository(CONFIG);
+        private readonly ITrafficRepository _trafficRepo = new TrafficRepository(GetConfig());
 
-
+        private static LogFileConfiguration GetConfig()
+        {
+            return LogFileConfiguration.LogFolderSet(@"SampleLog\Traffic");
+        }
 
         #region InitTest
 
@@ -64,8 +65,7 @@ namespace FET.TrafficLog.Test
             tmpRepo.Configuration.LogFolder = Path.Combine(Path.GetTempPath(), "TrafficMultiTempLog");
             tmpRepo.Configuration.LogFileFilter.Add(".delme");
 
-            ITrafficRepository multiLogRepo = new TrafficRepository(CONFIG);
-            multiLogRepo.Configuration.LogFolder = CONFIG.LogFolder;
+            ITrafficRepository multiLogRepo = new TrafficRepository(GetConfig());
             multiLogRepo.Configuration.LogFileFilter.Add(".delme");
             TempLogFolder(multiLogRepo, tmpRepo);
 
@@ -100,8 +100,8 @@ namespace FET.TrafficLog.Test
 
         #endregion
 
-
         #region Update
+
         [TestMethod]
         [TestCategory("Traffic.Repo.Update")]
         public void UpdateTrafficLogsAsyncTest()
@@ -113,7 +113,7 @@ namespace FET.TrafficLog.Test
             //Do other work
 
 
-            List<TrafficGroupIdListView> trafficGroup = _trafficRepo.GetTrafficGroupIdList();
+            var trafficGroup = _trafficRepo.GetTrafficGroupIdList();
             Console.WriteLine("Number of GroupId: {0}", trafficGroup.Count);
 
 
@@ -131,7 +131,8 @@ namespace FET.TrafficLog.Test
         public void UpdateTrafficRawLogTest()
         {
             //Direct Call UpdateTrafficRawLog
-            _trafficRepo.UpdateTrafficRawLog();
+            _trafficRepo.UpdateRawLog();
+            
         }
 
         [TestMethod]
@@ -142,13 +143,11 @@ namespace FET.TrafficLog.Test
             _trafficRepo.Configuration.UpdateLogOnCall = true;
 
 
-            List<TrafficGroupIdListView> trafficGroup = _trafficRepo.GetTrafficGroupIdList();
+            var trafficGroup = _trafficRepo.GetTrafficGroupIdList();
             Console.WriteLine("Number of GroupId: {0}", trafficGroup.Count);
-
         }
 
         #endregion
-
 
         [TestMethod]
         [TestCategory("Traffic.Repo")]
@@ -161,11 +160,10 @@ namespace FET.TrafficLog.Test
             Console.WriteLine("{0} Directory exist? : {1}"
                 , trafficRepo.Configuration.LogFolder
                 , Directory.Exists(trafficRepo.Configuration.LogFolder));
-            TrafficNode trafficNode = trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            var trafficNode = trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
-
         }
-         
+
         [TestMethod]
         [TestCategory("Traffic.Repo")]
         public void CallTrafficGroupIdListChangeLogFolderTest()
@@ -179,7 +177,6 @@ namespace FET.TrafficLog.Test
             Console.WriteLine("TrafficGroupIdList Count: {0}", groupIdList.Count);
 
             Assert.AreNotEqual(0, groupIdList.Count);
-
         }
 
         [TestMethod]
@@ -193,7 +190,7 @@ namespace FET.TrafficLog.Test
             Console.WriteLine("{0} Directory exist? : {1}"
                 , trafficEmptyRepo.Configuration.LogFolder
                 , Directory.Exists(trafficEmptyRepo.Configuration.LogFolder));
-            TrafficNode trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            var trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
 
             Assert.AreEqual(false, Directory.Exists(trafficEmptyRepo.Configuration.LogFolder));
@@ -207,9 +204,8 @@ namespace FET.TrafficLog.Test
             ITrafficRepository trafficEmptyRepo = new TrafficRepository();
 
             trafficEmptyRepo.Configuration.LogFileFilter = ".wrong".Split().ToList();
-            TrafficNode trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            var trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
-
         }
     }
 }

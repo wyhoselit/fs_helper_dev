@@ -1,0 +1,123 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Foreshow.Helper.FET.Helpers;
+using Foreshow.Helper.FET.Model;
+using log4net;
+
+namespace Foreshow.Helper.FET
+{
+    public class FetSocketCountRepository : IFetSocketCountRepository
+    {
+
+        public FetSocketCounts GetAllFetSocketCounts()
+        {
+            return GetAllFetSocketCounts(new FetSocketCountFilter());
+        }
+
+        public FetSocketCounts GetAllFetSocketCounts(FetSocketCountFilter filter)
+        {
+            var counts = GetCacheNodes();
+            AsyncCompleted();
+            return counts.Filter(filter);
+        }
+        public void UpdateRawLog()
+        {
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
+            Logger.Debug("UpdateRawLog: Start Update Raw Log");
+            rawAsyncEngine.UpdateAllRawHistory<FetSocketCounts>();
+            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
+        }
+        public string CleanLogFolder()
+        {
+            Logger.Debug("CleanLogFolder: Call");
+            return _configuration.CleanLogFolder();
+        }
+
+        #region Initailize
+
+        private static readonly ILog Logger = LogManager.GetLogger(typeof (FetSocketCountRepository));
+        private readonly LogFileConfiguration _configuration;
+        private readonly List<Task<LogHistory>> _runUpdateTasks = new List<Task<LogHistory>>();
+        private readonly FetSocketCountEngine _countEngine;
+        private FetSocketCounts _fetSocketCounts = new FetSocketCounts();
+
+        public FetSocketCountRepository()
+            : this(new LogFileConfiguration
+            {
+                LogFolder = @"FetSocketCount",
+                LogFileFilter = new List<string> {".log"},
+                Delimiter = ";",
+                HasHeaderRecord = false,
+            })
+        {
+        }
+
+        public FetSocketCountRepository(LogFileConfiguration configuration)
+        {
+            if (configuration.IsNull())
+            {
+                throw new ArgumentNullException("configuration");
+            }
+            Logger.Debug("FetSocketTrapRepository: Call with Configuration Setting.");
+            _configuration = configuration;
+            _countEngine = new FetSocketCountEngine(_configuration);
+        }
+
+        public virtual LogFileConfiguration Configuration
+        {
+            get { return _configuration; }
+        }
+
+        #endregion
+
+
+        #region DataUpdate
+
+        private FetSocketCounts GetCacheNodes()
+        {
+            if (_fetSocketCounts.Any())
+            {
+                //Not First time. Already call updateLog
+                return _fetSocketCounts;
+            }
+
+            _fetSocketCounts = _countEngine.GetFetSocketCounts();
+
+            if (_configuration.UpdateLogOnCall)
+            {
+                // Need to Check any new Raw data.
+                //update or get new .
+                UpdateFetSocketCountRawLog();
+            }
+            if (_fetSocketCounts.IsNull()) _fetSocketCounts = new FetSocketCounts();
+            return _fetSocketCounts;
+        }
+
+        private void UpdateFetSocketCountRawLog(bool async = true)
+        {
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
+            Logger.Debug(
+                "UpdateFetSocketCountRawLog: Call Update FetSocket Traps Log with {0}".FormatString(async
+                    ? "Async"
+                    : "normal"));
+
+            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<FetSocketCounts>());
+            if (!async)
+            {
+                //Need to wait?
+                AsyncCompleted();
+            }
+        }
+
+        private void AsyncCompleted()
+        {
+            Logger.Debug("AsyncCompleted: waiting for task done.");
+            Task.WhenAll(_runUpdateTasks).Wait();
+        }
+
+        #endregion
+    }
+}

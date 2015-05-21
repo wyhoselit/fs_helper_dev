@@ -3,7 +3,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using Foreshow.Helper.Model;
-using Itenso.TimePeriod;
 
 #endregion
 
@@ -30,18 +29,18 @@ namespace Foreshow.Helper.FET.Model
         public virtual string Information()
         {
             return String.Empty
-                .Add("Node: "+ Node,
-                "Alert Group: "+AlertGroup,
-                "Alert Key: "+AlertKey,
-                "TrapName: " + TrapName,
-                "Severity: "+ Severity,
-                "Time Stamp/Last Occurence: {0}/{1}".FormatString(
-                   TimeStamp.ToString("yyyy-M-d HH:mm:ss")
-                    , LastOccurrence.Value.ToString("yyyy-M-d HH:mm:ss")
-                ),
-                "Initial: "+Initial,
-                "Identifier: "+ Identifier,
-                "Summary: " + Summary);
+                .Add("Node: " + Node,
+                    "Alert Group: " + AlertGroup,
+                    "Alert Key: " + AlertKey,
+                    "TrapName: " + TrapName,
+                    "Severity: " + Severity,
+                    "Time Stamp/Last Occurence: {0}/{1}".FormatString(
+                        TimeStamp.ToString("yyyy-M-d HH:mm:ss")
+                        , LastOccurrence.Value.ToString("yyyy-M-d HH:mm:ss")
+                        ),
+                    "Initial: " + Initial,
+                    "Identifier: " + Identifier,
+                    "Summary: " + Summary);
         }
 
         public override string ToString()

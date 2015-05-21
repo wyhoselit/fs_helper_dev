@@ -95,6 +95,10 @@ namespace Foreshow.Helper.FET.Helpers
                         case "FetSocketTraps":
                             reader.Configuration.RegisterClassMap<FetSocketTrapDataMap>();
                             break;
+                        case "FetSocketCount":
+                        case "FetSocketCounts":
+                            reader.Configuration.RegisterClassMap<FetSocketCountDataMap>();
+                            break;
                         default:
                             throw new ArgumentOutOfRangeException();
                     }

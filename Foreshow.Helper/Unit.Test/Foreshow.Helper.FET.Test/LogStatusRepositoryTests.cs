@@ -13,15 +13,16 @@ namespace Foreshow.Helper.FET.Tests
     [TestClass]
     public class LogStatusRepositoryTests
     {
-        private static readonly LogFileConfiguration CONFIG = new LogFileConfiguration
-        {
-            LogFolder = @"SampleLog\LogStatus"
-        };
-
+        
         /// <summary>
         ///     The _traffic repo we call in this class.
         /// </summary>
-        private readonly LogStatusRepository _logStatusRepo = new LogStatusRepository(CONFIG);
+        private readonly LogStatusRepository _logStatusRepo = new LogStatusRepository(GetConfig());
+        private static LogFileConfiguration GetConfig()
+        {
+            return LogFileConfiguration.LogFolderSet(@"SampleLog\LogStatus");
+        }
+
 
         #region LogStatusRepo
 

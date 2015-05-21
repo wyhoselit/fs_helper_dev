@@ -69,9 +69,7 @@ namespace Foreshow.Helper.FET
         /// <returns></returns>
         List<LogStatusGroupView> GetTypeDescription2Group(LogStatusFilter filter);
 
-        /// <summary>
-        /// Updates the raw log.
-        /// </summary>
+        string CleanLogFolder();
         void UpdateRawLog();
     }
 }

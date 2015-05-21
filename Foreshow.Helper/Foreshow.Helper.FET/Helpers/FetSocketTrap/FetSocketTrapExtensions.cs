@@ -3,11 +3,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Foreshow.Helper.FET.Model;
 using log4net;
 
 #endregion
 
-namespace Foreshow.Helper.FET.Model
+namespace Foreshow.Helper.FET.Helpers
 {
     public static class FetSocketTrapExtensions
     {

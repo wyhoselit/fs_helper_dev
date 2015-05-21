@@ -35,6 +35,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper.FET.Test", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FET.LogStatus.Test", "Unit.Test\FET.LogStatus.Test\FET.LogStatus.Test.csproj", "{70809674-2264-41BD-BC21-662E28EB2A4A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FET.SocketTrap.Test", "Unit.Test\FET.SocketTrap.Test\FET.SocketTrap.Test.csproj", "{6807C792-F9A7-4F7D-8AFA-FBEED3550D43}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -99,6 +101,10 @@ Global
 		{70809674-2264-41BD-BC21-662E28EB2A4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{70809674-2264-41BD-BC21-662E28EB2A4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{70809674-2264-41BD-BC21-662E28EB2A4A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6807C792-F9A7-4F7D-8AFA-FBEED3550D43}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6807C792-F9A7-4F7D-8AFA-FBEED3550D43}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6807C792-F9A7-4F7D-8AFA-FBEED3550D43}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6807C792-F9A7-4F7D-8AFA-FBEED3550D43}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

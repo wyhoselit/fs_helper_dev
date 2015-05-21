@@ -72,6 +72,17 @@ namespace Foreshow.Helper.FET
             Logger.Debug("CleanLogFolder: Call");
             return _configuration.CleanLogFolder();
         }
+        public void UpdateRawLog()
+        {
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
+            Logger.Debug("UpdateTrafficRawLog: Start Update Raw Log");
+            rawAsyncEngine.UpdateAllRawHistory<TrafficNodes>();
+            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
+        }
+        public void UpdateTrafficRawLog()
+        {
+            UpdateRawLog();
+        }
 
 
         public async Task<TrafficNodes> UpdateTrafficLogsAsync()
@@ -286,14 +297,7 @@ namespace Foreshow.Helper.FET
             }
         }
 
-        public void UpdateTrafficRawLog()
-        {
-            var rawAsyncEngine = new RawAsyncEngine(_configuration);
-            Logger.Debug("UpdateTrafficRawLog: Start Update Raw Log");
-            rawAsyncEngine.UpdateAllRawHistory<TrafficNodes>();
-            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
-        }
-
+        
         #region Call Async Method
 
         private void AsyncCompleted()

@@ -238,6 +238,21 @@ namespace Foreshow.Helper.FET.Helpers
 
                     logHistory = fetSocketTraps
                         .ToFetSocketTraps().ToLogHistory();
+                    break;
+                    
+                case "FetSocketCount":
+                case "FetSocketCounts":
+                    var fetSocketCounts = new List<FetSocketCount>();
+
+                    foreach (var history in logHistoryList)
+                    {
+                        var traps = (FetSocketCounts)history.Data;
+
+                        fetSocketCounts.AddRange(traps);
+                    }
+
+                    logHistory = fetSocketCounts
+                        .ToFetSocketCounts().ToLogHistory();
 
                     break;
             }
@@ -311,6 +326,35 @@ namespace Foreshow.Helper.FET.Helpers
                     SaveCacheProcess(fetSocketTrap.ToFetSocketTraps(), fetSocketTraps, currentFile);
                     return fetSocketTraps.ToLogHistory();
 
+                case "FetSocketCount":
+                case "FetSocketCounts":
+                    var fetSocketCount = this.ParseCsvRawData<FetSocketCount>(currentFile).ToList();
+                    var cacheCountData = GetLastHistory(_configuration.CacheFolder);
+                    var socketCounts = new FetSocketCounts();
+                    if (cacheCountData.IsNotNull())
+                    {
+                        var counts= (FetSocketCounts)cacheCountData.Data;
+                        socketCounts.AddRange(counts);
+                    }
+                    socketCounts.AddRange(fetSocketCount);
+                    if (_configuration.CachePeriod.IsNull())
+                    {
+                        //Default 10 mins
+                        _configuration.CachePeriod = TimeSpan.FromMinutes(10);
+                    }
+                    var lastCountTime = socketCounts
+                        .OrderBy(o => o.TimeStamp)
+                        .Last()
+                        .TimeStamp
+                        ;
+                    var fetSocketCounts = socketCounts
+                        .Where(l => lastCountTime.Subtract(l.TimeStamp) <=
+                                    _configuration.CachePeriod)
+                        .ToFetSocketCounts();
+                    SaveCacheProcess(socketCounts.ToFetSocketCounts()
+                        , fetSocketCounts, currentFile);
+                    return fetSocketCounts.ToLogHistory();
+
                 default:
 
                     var parseNodes = this.ParseCsvRawData<T>(currentFile);
@@ -380,6 +424,39 @@ namespace Foreshow.Helper.FET.Helpers
                         fetSocketTraps,
                         currentFile);
                     return fetSocketTraps.ToLogHistory();
+                case "FetSocketCount":
+                case "FetSocketCounts":
+                    var fetSocketCount = await ParseRawLogDataAsync<FetSocketCount>(currentFile);
+                    fetSocketCount = fetSocketCount as List<FetSocketCount> ?? fetSocketCount.ToList();
+                    //await ParseRawLogDataAsync<LogStatusNode>(currentFile);
+                    //add current cache.
+                    var cacheCountData = GetLastHistory(_configuration.CacheFolder);
+
+                    var socketCounts = new FetSocketCounts();
+                    if (cacheCountData.IsNotNull())
+                    {
+                        var counts = (FetSocketCounts)cacheCountData.Data;
+                        socketCounts.AddRange(counts);
+                    }
+                    socketCounts.AddRange(fetSocketCount);
+                    if (_configuration.CachePeriod.IsNull())
+                    {
+                        //Default 10 mins
+                        _configuration.CachePeriod = TimeSpan.FromMinutes(10);
+                    }
+                    var lastCountTime = socketCounts
+                        .OrderBy(o => o.TimeStamp)
+                        .Last()
+                        .TimeStamp
+                        ;
+                    var fetSocketCounts = socketCounts
+                        .Where(l => lastCountTime.Subtract(l.TimeStamp) <=
+                                    _configuration.CachePeriod)
+                        .ToFetSocketCounts();
+                    SaveCacheProcess(fetSocketCount.ToFetSocketCounts(),
+                        fetSocketCounts,
+                        currentFile);
+                    return fetSocketCounts.ToLogHistory();
 
                 default:
 

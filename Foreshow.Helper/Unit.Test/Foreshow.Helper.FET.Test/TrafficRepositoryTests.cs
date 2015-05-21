@@ -10,7 +10,6 @@ using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Foreshow.Helper.FET;
 
 #endregion
 
@@ -19,35 +18,51 @@ namespace Foreshow.Helper.FET.Tests
     [TestClass]
     public class TrafficRepositoryTests
     {
-        private static readonly LogFileConfiguration CONFIG = new LogFileConfiguration
-        {
-            LogFolder = @"SampleLog\Traffic"
-        };
-
         /// <summary>
         ///     The _traffic repo we call in this class.
         /// </summary>
-        private readonly TrafficRepository _trafficRepo = new TrafficRepository(CONFIG);
+        private readonly TrafficRepository _trafficRepo = new TrafficRepository(GetConfig());
+
+        private static LogFileConfiguration GetConfig()
+        {
+            return LogFileConfiguration.LogFolderSet(@"SampleLog\Traffic");
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Simulation")]
+        public void SaveLogSimulationTest()
+        {
+            _trafficRepo.SaveLogSimulation();
+            Console.WriteLine("Log Folder Information");
+            Console.WriteLine(_trafficRepo.Configuration.LogFolderInformation());
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Simulation")]
+        public void SaveLogSimulationLargeTest()
+        {
+            _trafficRepo.SaveLogSimulation(10);
+            Console.WriteLine(_trafficRepo.Configuration.LogFolderInformation());
+        }
 
         #region  TrafficRepo
 
         [TestMethod]
         public void TimeFunctionTest()
         {
-            DateTime date1 = DateTime.Now;
-            DateTimeOffset dateOffset = new DateTimeOffset(date1, TimeZoneInfo.Local.GetUtcOffset(date1));
-            Console.WriteLine("date1(o): {0}",date1.ToString("o"));
+            var date1 = DateTime.Now;
+            var dateOffset = new DateTimeOffset(date1, TimeZoneInfo.Local.GetUtcOffset(date1));
+            Console.WriteLine("date1(o): {0}", date1.ToString("o"));
             Console.WriteLine("date1(O): {0}", date1.ToString("O"));
-            Console.WriteLine("dateOffset(o), {0}",dateOffset.ToString("o"));
-            Console.WriteLine("Datetime.Now: {0}",DateTime.Now.ToString("O"));
+            Console.WriteLine("dateOffset(o), {0}", dateOffset.ToString("o"));
+            Console.WriteLine("Datetime.Now: {0}", DateTime.Now.ToString("O"));
             var logFileName = Path.Combine(_trafficRepo.Configuration.LogFolder,
                 "A{0}-{1}_timeseriesraw.csv".FormatString(
-                DateTime.Now.AddMinutes(-5).ToString("yyyyMMdd.HHmmzzz"),
-                DateTime.Now.ToString("yyyyMMdd.HHmmzzz")
-                )
-                ).Replace(":","");
-            Console.WriteLine("logFileName: {0}",logFileName);
-
+                    DateTime.Now.AddMinutes(-5).ToString("yyyyMMdd.HHmmzzz"),
+                    DateTime.Now.ToString("yyyyMMdd.HHmmzzz")
+                    )
+                ).Replace(":", "");
+            Console.WriteLine("logFileName: {0}", logFileName);
         }
 
         [TestCategory("Traffic.Repo.FirstTime")]
@@ -56,7 +71,7 @@ namespace Foreshow.Helper.FET.Tests
         public void SimulateTrafficRepoNotCompleteUpdateTest()
         {
             LogStateChangeInComplete();
-            _trafficRepo.UpdateTrafficRawLog();
+            _trafficRepo.UpdateRawLog();
             var index = _trafficRepo.Configuration.GetIndexFile();
             Console.WriteLine("index: \n {0}", index.ToJson(JsonFormatting.Indented));
         }
@@ -85,7 +100,7 @@ namespace Foreshow.Helper.FET.Tests
             //ResetLogFolder(_trafficRepo);
             ITrafficRepository tmpRepo = new TrafficRepository();
             tmpRepo.Configuration.LogFolder = Path.Combine(Path.GetTempPath(), "TrafficTempLog");
-            TempLogFolder(_trafficRepo,tmpRepo);
+            TempLogFolder(_trafficRepo, tmpRepo);
 
             var thisTimer = Stopwatch.StartNew();
             var trafficNode = tmpRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
@@ -113,8 +128,7 @@ namespace Foreshow.Helper.FET.Tests
             tmpRepo.Configuration.LogFolder = Path.Combine(Path.GetTempPath(), "TrafficMultiTempLog");
             tmpRepo.Configuration.LogFileFilter.Add(".delme");
 
-            ITrafficRepository multiLogRepo = new TrafficRepository(CONFIG);
-            multiLogRepo.Configuration.LogFolder = CONFIG.LogFolder;
+            ITrafficRepository multiLogRepo = new TrafficRepository(GetConfig());
             multiLogRepo.Configuration.LogFileFilter.Add(".delme");
             TempLogFolder(multiLogRepo, tmpRepo);
 
@@ -134,7 +148,7 @@ namespace Foreshow.Helper.FET.Tests
             Directory.Delete(tmpRepo.Configuration.LogFolder, true);
         }
 
-        private void TempLogFolder( ITrafficRepository trafficRepo, ITrafficRepository tmpRepo)
+        private void TempLogFolder(ITrafficRepository trafficRepo, ITrafficRepository tmpRepo)
         {
             Directory.CreateDirectory(tmpRepo.Configuration.LogFolder);
 
@@ -142,7 +156,7 @@ namespace Foreshow.Helper.FET.Tests
             foreach (var logFileIndex in trafficRepo.Configuration.GetIndexFile())
             {
                 var tmpLog = Path.Combine(tmpRepo.Configuration.LogFolder, logFileIndex.FileName.GetFileName());
-                File.Copy(logFileIndex.CurrentFileName, tmpLog,true);
+                File.Copy(logFileIndex.CurrentFileName, tmpLog, true);
             }
         }
 
@@ -219,7 +233,7 @@ namespace Foreshow.Helper.FET.Tests
         [TestCategory("Traffic.Repo.Update")]
         public void UpdateTrafficLogsAsyncTest()
         {
-            var trafficRepo = new TrafficRepository(CONFIG);
+            var trafficRepo = new TrafficRepository(GetConfig());
 
             trafficRepo.Configuration.LogFileFilter = "delme".Split().ToList();
 
@@ -247,7 +261,7 @@ namespace Foreshow.Helper.FET.Tests
         [TestCategory("Traffic.Repo.Update")]
         public void UpdateTrafficRawLogTest()
         {
-            _trafficRepo.UpdateTrafficRawLog();
+            _trafficRepo.UpdateRawLog();
         }
 
         #endregion
@@ -720,25 +734,6 @@ namespace Foreshow.Helper.FET.Tests
         }
 
         #endregion
-
-        [TestMethod]
-        [TestCategory("Traffic.Repo.Simulation")]
-        public void SaveLogSimulationTest()
-        {
-            _trafficRepo.SaveLogSimulation();
-            Console.WriteLine("Log Folder Information");
-            Console.WriteLine(_trafficRepo.Configuration.LogFolderInformation());
-        }
-
-        [TestMethod]
-        [TestCategory("Traffic.Repo.Simulation")]
-        public void SaveLogSimulationLargeTest()
-        {
-            _trafficRepo.SaveLogSimulation(10);
-            Console.WriteLine(_trafficRepo.Configuration.LogFolderInformation());
-        }
-
-
     }
 
     public static class PrintExtensionsTrafficNode

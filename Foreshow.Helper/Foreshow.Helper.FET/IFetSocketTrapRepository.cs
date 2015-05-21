@@ -17,9 +17,37 @@ namespace Foreshow.Helper.FET
         /// </value>
         LogFileConfiguration Configuration { get; }
 
+        /// <summary>
+        /// Gets all socket traps.
+        /// </summary>
+        /// <returns></returns>
         FetSocketTraps GetAllSocketTraps();
 
+        /// <summary>
+        /// Gets all socket traps.
+        /// </summary>
+        /// <param name="filter">The filter.</param>
+        /// <returns></returns>
         FetSocketTraps GetAllSocketTraps(FetSocketTrapFilter filter);
 
+        /// <summary>
+        /// Gets the node alert group.
+        /// </summary>
+        /// <returns></returns>
+        List<FetSocketGroupView> GetNodeAlertGroup();
+
+        /// <summary>
+        /// Gets the node alert group.
+        /// </summary>
+        /// <param name="filter">The filter.</param>
+        /// <returns></returns>
+        List<FetSocketGroupView> GetNodeAlertGroup(FetSocketTrapFilter filter);
+
+        /// <summary>
+        /// Updates the raw log.
+        /// </summary>
+        void UpdateRawLog();
+
+        string CleanLogFolder();
     }
 }

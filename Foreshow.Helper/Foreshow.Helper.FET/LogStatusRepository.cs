@@ -103,6 +103,19 @@ namespace Foreshow.Helper.FET
             return typeStatusViews;
         }
 
+        public string CleanLogFolder()
+        {
+            Logger.Debug("CleanLogFolder: Call");
+            return _configuration.CleanLogFolder();
+        }
+        public void UpdateRawLog()
+        {
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
+            Logger.Debug("UpdateTrafficRawLog: Start Update Raw Log");
+            rawAsyncEngine.UpdateAllRawHistory<LogStatusNodes>();
+            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
+        }
+
         #region Initailize
 
         private static readonly ILog Logger = LogManager.GetLogger(typeof (LogStatusRepository));
@@ -182,13 +195,7 @@ namespace Foreshow.Helper.FET
                 AsyncCompleted();
             }
         }
-        public void UpdateRawLog()
-        {
-            var rawAsyncEngine = new RawAsyncEngine(_configuration);
-            Logger.Debug("UpdateTrafficRawLog: Start Update Raw Log");
-            rawAsyncEngine.UpdateAllRawHistory<LogStatusNodes>();
-            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
-        }
+        
 
         private void AsyncCompleted()
         {

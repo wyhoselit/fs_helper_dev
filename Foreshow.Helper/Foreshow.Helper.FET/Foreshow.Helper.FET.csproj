@@ -85,7 +85,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FetSocketTrapRepository.cs" />
+    <Compile Include="FetSocketCountRepository.cs" />
     <Compile Include="Helpers\csvMapping.cs" />
+    <Compile Include="Helpers\FetSocketCount\FetSocketCountCsvMapping.cs" />
+    <Compile Include="Helpers\FetSocketCount\FetSocketCountEngine.cs" />
+    <Compile Include="Helpers\FetSocketCount\FetSocketCountExtensions.cs" />
     <Compile Include="Helpers\FetSocketTrap\FetSocketTrapCsvMapping.cs" />
     <Compile Include="Helpers\FetSocketTrap\FetSocketTrapEngine.cs" />
     <Compile Include="Helpers\LogFileConfigurationExtensions.cs" />
@@ -96,12 +100,16 @@
     <Compile Include="Helpers\Traffic\TrafficCsvMapping.cs" />
     <Compile Include="Helpers\Traffic\TrafficEngine.cs" />
     <Compile Include="Helpers\Traffic\TrafficExtensions.cs" />
+    <Compile Include="IFetSocketCountRepository.cs" />
     <Compile Include="IFetSocketTrapRepository.cs" />
     <Compile Include="ILogStatusRepository.cs" />
     <Compile Include="ITrafficRepository.cs" />
     <Compile Include="LogStatusRepository.cs" />
+    <Compile Include="Model\FetSocketCount\FetSocketCount.cs" />
+    <Compile Include="Model\FetSocketCount\FetsocketCountFilter.cs" />
+    <Compile Include="Model\FetSocketCount\FetSocketCounts.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTrap.cs" />
-    <Compile Include="Model\FetSocketTrap\FetSocketTrapExtensions.cs" />
+    <Compile Include="Helpers\FetSocketTrap\FetSocketTrapExtensions.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTrapFilter.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTraps.cs" />
     <Compile Include="Model\FetSocketTrap\View\FetSocketGroupView.cs" />

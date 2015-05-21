@@ -54,9 +54,22 @@ namespace Foreshow.Helper.FET
                 }).ToList();
             AsyncCompleted();
             return fetSocketViews;
-        } 
+        }
 
 
+        public void UpdateRawLog()
+        {
+            var rawAsyncEngine = new RawAsyncEngine(_configuration);
+            Logger.Debug("UpdateRawLog: Start Update Raw Log");
+            rawAsyncEngine.UpdateAllRawHistory<FetSocketTraps>();
+            Logger.Debug("UpdateRawLog: Finish update raw Log");
+        }
+
+        public string CleanLogFolder()
+        {
+            Logger.Debug("CleanLogFolder: Call");
+            return _configuration.CleanLogFolder();
+        }
         #region Initailize
 
         private static readonly ILog Logger = LogManager.GetLogger(typeof (FetSocketTrapRepository));
@@ -132,14 +145,6 @@ namespace Foreshow.Helper.FET
                 //Need to wait?
                 AsyncCompleted();
             }
-        }
-
-        public void UpdateRawLog()
-        {
-            var rawAsyncEngine = new RawAsyncEngine(_configuration);
-            Logger.Debug("UpdateTrafficRawLog: Start Update Raw Log");
-            rawAsyncEngine.UpdateAllRawHistory<FetSocketTraps>();
-            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
         }
 
         private void AsyncCompleted()
