@@ -29,7 +29,7 @@ namespace Foreshow.Helper.FET.Model
             }
         }
 
-        public virtual DateRange TimeStampRange
+        public virtual DateRange DateRange
         {
             get
             {
@@ -49,7 +49,7 @@ namespace Foreshow.Helper.FET.Model
             get
             {
                 var occurenceRange = LastOccurrenceDateRange.ToTimeRange();
-                var timeRange = TimeStampRange.ToTimeRange();
+                var timeRange = DateRange.ToTimeRange();
                 return "Number of FetSocketTrap: {0}\n Collection Period: {1}\n Occurence Range: {2}"
                     .FormatString(
                         Count,

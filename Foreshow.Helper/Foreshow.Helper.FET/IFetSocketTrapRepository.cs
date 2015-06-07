@@ -34,14 +34,14 @@ namespace Foreshow.Helper.FET
         /// Gets the node alert group.
         /// </summary>
         /// <returns></returns>
-        List<FetSocketGroupView> GetNodeAlertGroup();
+        List<FetSocketTrapGroupView> GetNodeAlertGroup();
 
         /// <summary>
         /// Gets the node alert group.
         /// </summary>
         /// <param name="filter">The filter.</param>
         /// <returns></returns>
-        List<FetSocketGroupView> GetNodeAlertGroup(FetSocketTrapFilter filter);
+        List<FetSocketTrapGroupView> GetNodeAlertGroup(FetSocketTrapFilter filter);
 
         /// <summary>
         /// Updates the raw log.

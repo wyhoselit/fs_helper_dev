@@ -26,12 +26,12 @@ namespace Foreshow.Helper.FET
             return traps.Filter(filter);
         }
 
-        public List<FetSocketGroupView> GetNodeAlertGroup()
+        public List<FetSocketTrapGroupView> GetNodeAlertGroup()
         {
             return GetNodeAlertGroup(new FetSocketTrapFilter());
         }
 
-        public List<FetSocketGroupView> GetNodeAlertGroup(FetSocketTrapFilter filter)
+        public List<FetSocketTrapGroupView> GetNodeAlertGroup(FetSocketTrapFilter filter)
         {
             var traps = GetCacheNodes();
             var fetSocketViews = traps.Filter(filter)
@@ -42,7 +42,7 @@ namespace Foreshow.Helper.FET
                     g.AlertGroup,
                     g.AlertKey
                 })
-                .Select(g => new FetSocketGroupView
+                .Select(g => new FetSocketTrapGroupView
                 {
                     Node = g.Key.Node,
                     AlertGroup = g.Key.AlertGroup,

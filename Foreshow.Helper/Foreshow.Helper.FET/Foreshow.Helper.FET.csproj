@@ -108,11 +108,12 @@
     <Compile Include="Model\FetSocketCount\FetSocketCount.cs" />
     <Compile Include="Model\FetSocketCount\FetsocketCountFilter.cs" />
     <Compile Include="Model\FetSocketCount\FetSocketCounts.cs" />
+    <Compile Include="Model\FetSocketCount\View\FetSocketCountGroupView.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTrap.cs" />
     <Compile Include="Helpers\FetSocketTrap\FetSocketTrapExtensions.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTrapFilter.cs" />
     <Compile Include="Model\FetSocketTrap\FetSocketTraps.cs" />
-    <Compile Include="Model\FetSocketTrap\View\FetSocketGroupView.cs" />
+    <Compile Include="Model\FetSocketTrap\View\FetSocketTrapGroupView.cs" />
     <Compile Include="Model\LogFileConfiguration.cs" />
     <Compile Include="Model\LogFileIndex.cs" />
     <Compile Include="Model\LogFormatType.cs" />

@@ -1,9 +1,9 @@
-﻿using System;
+﻿#region
+
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET
 {
@@ -15,5 +15,7 @@ namespace Foreshow.Helper.FET
         FetSocketCounts GetAllFetSocketCounts(FetSocketCountFilter filter);
         void UpdateRawLog();
         string CleanLogFolder();
+        List<FetSocketCountGroupView> GetInitialColGroup();
+        List<FetSocketCountGroupView> GetInitialColGroup(FetSocketCountFilter filter);
     }
 }

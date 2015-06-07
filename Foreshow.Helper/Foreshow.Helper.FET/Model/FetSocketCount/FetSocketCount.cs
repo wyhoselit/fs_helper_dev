@@ -1,6 +1,7 @@
 ﻿#region
 
 using System;
+using Foreshow.Helper.Model;
 
 #endregion
 
@@ -15,5 +16,12 @@ namespace Foreshow.Helper.FET.Model
         public double Col2 { get; set; }
         public double Col3 { get; set; }
         public double Col4 { get; set; }
+        public override string ToString()
+        {
+            return this.ToJson(JsonFormatting.Indented);
+        }
     }
+
+    
+
 }

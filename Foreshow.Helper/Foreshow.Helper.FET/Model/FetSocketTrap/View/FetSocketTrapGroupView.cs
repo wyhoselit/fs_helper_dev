@@ -1,12 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
+﻿#region
+
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
-    public class FetSocketGroupView
+    public class FetSocketTrapGroupView
     {
         public string Node { get; set; }
         public string AlertGroup { get; set; }
@@ -19,8 +19,9 @@ namespace Foreshow.Helper.FET.Model
 
         public virtual FetSocketTrap GetLastSocketTrap
         {
-            get { return FetSocketTraps.OrderBy(o => o.TimeStamp).Last(); }
+            get { return FetSocketTraps
+                .OrderBy(o => o.TimeStamp)
+                .Last(); }
         }
-
     }
 }

@@ -1,18 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
+﻿#region
+
+using System;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper.FET;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+#endregion
+
 namespace Foreshow.Helper.FET.Tests
 {
-    [TestClass()]
+    [TestClass]
     public class FetSocketCountRepositoryTests
     {
-        
         /// <summary>
         ///     The _traffic repo we call in this class.
         /// </summary>
@@ -32,7 +32,7 @@ namespace Foreshow.Helper.FET.Tests
 
 
         [TestCategory("SocketCount.Repo.Test")]
-        [TestMethod()]
+        [TestMethod]
         public void GetAllSocketCountsTest()
         {
             _fetSocketCountRepo.UpdateRawLog();
@@ -41,10 +41,24 @@ namespace Foreshow.Helper.FET.Tests
             Console.WriteLine(socketCounts.Count);
             Console.WriteLine(socketCounts.ToJson(JsonFormatting.Indented));
             Console.WriteLine(socketCounts.ToDelimitedString(
-                x => x.Initial+';' + x.TimeStamp
+                x => x.Initial + ';' + x.TimeStamp
                 ));
         }
 
-
+        [TestCategory("SocketCount.Group.Test")]
+        [TestMethod]
+        public void GetInitialColGroupTest()
+        {
+            var countGroups = _fetSocketCountRepo.GetInitialColGroup();
+            foreach (var fetSocketCountGroupView in countGroups)
+            {
+                Console.WriteLine("Initial: "+ fetSocketCountGroupView.Initial);
+                Console.WriteLine("Col1: "+ fetSocketCountGroupView.Col1);
+                Console.WriteLine("Count: " + fetSocketCountGroupView.Count);
+                Console.WriteLine("Last: \n");
+                Console.WriteLine(fetSocketCountGroupView.GetLastSocketCount.ToString());
+                Console.WriteLine("=============");
+            }
+        }
     }
 }

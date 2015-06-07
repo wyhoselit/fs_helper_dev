@@ -7,6 +7,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Foreshow.Helper.Test
 {
     [TestClass]
+    [Ignore]
     public class DoubleRangeTests
     {
         [TestMethod]

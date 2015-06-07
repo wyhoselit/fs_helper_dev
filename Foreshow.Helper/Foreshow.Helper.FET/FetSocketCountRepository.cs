@@ -1,17 +1,19 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using log4net;
 
+#endregion
+
 namespace Foreshow.Helper.FET
 {
     public class FetSocketCountRepository : IFetSocketCountRepository
     {
-
         public FetSocketCounts GetAllFetSocketCounts()
         {
             return GetAllFetSocketCounts(new FetSocketCountFilter());
@@ -23,6 +25,33 @@ namespace Foreshow.Helper.FET
             AsyncCompleted();
             return counts.Filter(filter);
         }
+
+        public List<FetSocketCountGroupView> GetInitialColGroup()
+        {
+            return GetInitialColGroup(new FetSocketCountFilter());
+        }
+
+        public List<FetSocketCountGroupView> GetInitialColGroup(FetSocketCountFilter filter)
+        {
+            var counts = GetCacheNodes();
+            AsyncCompleted();
+            var fetCountViews = counts.Filter(filter)
+                .OrderBy(o => o.TimeStamp)
+                .GroupBy(g => new
+                {
+                    g.Initial,
+                    g.Col1
+                }
+                ).Select(g => new FetSocketCountGroupView
+                {
+                    Initial = g.Key.Initial,
+                    Col1 = g.Key.Col1,
+                    Count = g.Count(),
+                    FetSocketCounts = g.ToList().ToFetSocketCounts(),
+                }).ToList();
+            return fetCountViews;
+        }
+
         public void UpdateRawLog()
         {
             var rawAsyncEngine = new RawAsyncEngine(_configuration);
@@ -30,6 +59,7 @@ namespace Foreshow.Helper.FET
             rawAsyncEngine.UpdateAllRawHistory<FetSocketCounts>();
             Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
         }
+
         public string CleanLogFolder()
         {
             Logger.Debug("CleanLogFolder: Call");
@@ -40,8 +70,8 @@ namespace Foreshow.Helper.FET
 
         private static readonly ILog Logger = LogManager.GetLogger(typeof (FetSocketCountRepository));
         private readonly LogFileConfiguration _configuration;
-        private readonly List<Task<LogHistory>> _runUpdateTasks = new List<Task<LogHistory>>();
         private readonly FetSocketCountEngine _countEngine;
+        private readonly List<Task<LogHistory>> _runUpdateTasks = new List<Task<LogHistory>>();
         private FetSocketCounts _fetSocketCounts = new FetSocketCounts();
 
         public FetSocketCountRepository()
@@ -72,7 +102,6 @@ namespace Foreshow.Helper.FET
         }
 
         #endregion
-
 
         #region DataUpdate
 

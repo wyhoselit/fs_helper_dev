@@ -43,7 +43,12 @@ namespace Foreshow.Helper.FET.Helpers
                     break;
                 case "FetSocketTraps":
                     var fetSocketTraps = (FetSocketTraps)obj;
-                    logHistory.TimeRange = fetSocketTraps.TimeStampRange;
+                    logHistory.TimeRange = fetSocketTraps.DateRange;
+                    break;
+                    
+               case "FetSocketCounts":
+                    var fetCounts = (FetSocketCounts) obj;
+                    logHistory.TimeRange = fetCounts.DateRange;
                     break;
             }
 

@@ -1,22 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper.Windows;
+﻿#region
+
+using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+#endregion
+
 namespace Foreshow.Helper.Windows.Tests
 {
-    [TestClass()]
+    [TestClass]
+    [Ignore]
     public class FileExtensionsTests
     {
-        [TestMethod()]
+        [TestMethod]
         [TestCategory("Helper.Files")]
         public void GetValidPathTest()
         {
+            var illegal = "\"M\"\\a/ry/ h**ad:>> a\\/:*?\"| li*tt|le|| la\"mb.?";
 
-            string illegal = "\"M\"\\a/ry/ h**ad:>> a\\/:*?\"| li*tt|le|| la\"mb.?";
-            
             Console.WriteLine(illegal.GetValidPath());
             Console.WriteLine(@"C:\Directory\Filename.ext\n".GetValidPath());
             //Assert.Fail();

@@ -12,7 +12,7 @@ namespace Foreshow.Helper.FET.Model
     [Serializable]
     public class FetSocketCounts : List<FetSocketCount>
     {
-        public virtual DateRange TimeRange
+        public virtual DateRange DateRange
         {
             get
             {

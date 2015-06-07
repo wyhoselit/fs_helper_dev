@@ -37,6 +37,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FET.LogStatus.Test", "Unit.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FET.SocketTrap.Test", "Unit.Test\FET.SocketTrap.Test\FET.SocketTrap.Test.csproj", "{6807C792-F9A7-4F7D-8AFA-FBEED3550D43}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hangouts.agsXMPP.Test", "Unit.Test\Hangouts.agsXMPP.Test\Hangouts.agsXMPP.Test.csproj", "{BB716253-93D8-4604-8B25-2A3311938FA6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hangouts.jabberNet.Test", "Unit.Test\Hangouts.jabberNet.Test\Hangouts.jabberNet.Test.csproj", "{DE0492D0-C8C1-4176-9844-0571862E7DF6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Hangouts.S22.Xmpp.Test", "Hangouts.S22.Xmpp.Test\Hangouts.S22.Xmpp.Test.csproj", "{1748E86D-80C6-492E-9652-B08F035DD210}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -105,6 +111,18 @@ Global
 		{6807C792-F9A7-4F7D-8AFA-FBEED3550D43}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6807C792-F9A7-4F7D-8AFA-FBEED3550D43}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6807C792-F9A7-4F7D-8AFA-FBEED3550D43}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BB716253-93D8-4604-8B25-2A3311938FA6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB716253-93D8-4604-8B25-2A3311938FA6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB716253-93D8-4604-8B25-2A3311938FA6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB716253-93D8-4604-8B25-2A3311938FA6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE0492D0-C8C1-4176-9844-0571862E7DF6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE0492D0-C8C1-4176-9844-0571862E7DF6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE0492D0-C8C1-4176-9844-0571862E7DF6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE0492D0-C8C1-4176-9844-0571862E7DF6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1748E86D-80C6-492E-9652-B08F035DD210}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1748E86D-80C6-492E-9652-B08F035DD210}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1748E86D-80C6-492E-9652-B08F035DD210}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1748E86D-80C6-492E-9652-B08F035DD210}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
