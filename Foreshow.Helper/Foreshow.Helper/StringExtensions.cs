@@ -9,6 +9,7 @@ using System.Linq;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
+using System.Web;
 using Foreshow.Helper.Model;
 using Microsoft.Win32;
 using Newtonsoft.Json;
@@ -251,11 +252,11 @@ namespace Foreshow.Helper
         {
             var sb = new StringBuilder();
             if(!str.IsEmpty())
-            sb.Append(str + "\n");
+                sb.AppendLine(str);
 
             foreach (var add in args)
             {
-                sb.Append(add + "\n");
+                sb.AppendLine(add.ToString());
             }
             return sb.ToString();
         }
@@ -384,11 +385,7 @@ namespace Foreshow.Helper
         {
             try
             {
-                if (!sList.IsNull())
-                {
-                    return String.Join(joinBy, sList);
-                }
-                return String.Empty;
+                return sList.Any() ? String.Join(joinBy, sList) : String.Empty;
             }
             catch (Exception)
             {
@@ -590,6 +587,11 @@ namespace Foreshow.Helper
                 mime = rk.GetValue("Content Type").ToString();
 
             return mime;
+        }
+        public static string GetMimeMapping(this string fileName)
+        {
+            var mimeType = MimeMapping.GetMimeMapping(fileName);
+            return mimeType;
         }
     }
 }
