@@ -9,6 +9,7 @@ using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.FET.Model
 {
+    //Todo: better inheredit from TrafficeNode
     [Serializable]
     public class TrafficFilter
     {
@@ -53,6 +54,9 @@ namespace Foreshow.Helper.FET.Model
 
         public DateRange TimeRange { get; set; }
 
+        public DoubleRange CpuLoading { get; set; }
+        public DoubleRange MemoryLoading { get; set; }
+
         public DoubleRange InterfaceInboundPPS { get; set; }
 
         public DoubleRange InterfaceOutboundPPS { get; set; }
@@ -89,6 +93,8 @@ namespace Foreshow.Helper.FET.Model
                    && string.Equals(ResourceLabel, other.ResourceLabel, StringComparison.OrdinalIgnoreCase)
                    && Equals(ResourceAPIfSpeed, other.ResourceAPIfSpeed)
                    && Equals(TimeRange, other.TimeRange)
+                   && Equals(CpuLoading, other.CpuLoading)
+                   && Equals(MemoryLoading, other.MemoryLoading)
                    && Equals(InterfaceInboundPPS, other.InterfaceInboundPPS)
                    && Equals(InterfaceOutboundPPS, other.InterfaceOutboundPPS)
                    && Equals(UniversalInboundErrorPDU, other.UniversalInboundErrorPDU)
@@ -122,6 +128,8 @@ namespace Foreshow.Helper.FET.Model
                 hashCode = (hashCode*397) ^ (ResourceName != null ? ResourceName.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (ResourceLabel != null ? ResourceLabel.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (TimeRange != null ? TimeRange.GetHashCode() : 0);
+                hashCode = (hashCode*397) ^ (CpuLoading != null ? CpuLoading.GetHashCode() : 0);
+                hashCode = (hashCode*397) ^ (MemoryLoading != null ? MemoryLoading.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (InterfaceInboundPPS != null ? InterfaceInboundPPS.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (InterfaceOutboundPPS != null ? InterfaceOutboundPPS.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^
@@ -161,6 +169,8 @@ namespace Foreshow.Helper.FET.Model
                  && ResourceLabel.IsEmpty()
                  && ResourceAPIfSpeed.IsNull()
                  && TimeRange.IsNull()
+                 && CpuLoading.IsNull()
+                 && MemoryLoading.IsNull()
                  && InterfaceInboundPPS.IsNull()
                  && InterfaceOutboundPPS.IsNull()
                  && UniversalInboundErrorPDU.IsNull()

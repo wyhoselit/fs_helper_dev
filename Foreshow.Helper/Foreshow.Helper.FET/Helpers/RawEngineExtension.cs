@@ -84,6 +84,7 @@ namespace Foreshow.Helper.FET.Helpers
                     //reader.Configuration.SkipEmptyRecords = false;
                     switch (typeof (T).Name)
                     {
+                        
                         case "TrafficLogRawFormat":
                             reader.Configuration.RegisterClassMap<TrafficRawDataMap>();
                             break;

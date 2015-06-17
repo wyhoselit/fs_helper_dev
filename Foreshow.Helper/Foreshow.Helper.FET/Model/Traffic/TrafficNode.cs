@@ -13,6 +13,9 @@ namespace Foreshow.Helper.FET.Model
 
         public DateTime Time { get; set; }
 
+        public double? CpuLoading { get; set; }
+        public double? MemoryLoading { get; set; }
+
         public double? InterfaceInboundPPS { get; set; }
 
         public double? InterfaceOutboundPPS { get; set; }
@@ -42,14 +45,15 @@ namespace Foreshow.Helper.FET.Model
                 var info = "";
 
                 info = info.Add(
-                    "GroupId: {0} \n NodeId: {1}\n".FormatString(GroupId, NetworkNodeId),
+                    "GroupId: {0} \n NodeId: {1}".FormatString(GroupId, NetworkNodeId),
                     " ===  ===  ===  ===  ===  ===  ===  === ",
-                    "\n\tTime: {0}\n".FormatString(Time.ToString("yyy-MM-dd HH:mm:ss")),
-                    "\tResource AP If Status: {0}\n".FormatString(ResourceAPIfStatus),
-                    "\tInterfaceIn/OutPPS: {0}/{1}\n".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
-                    "\tUniversalIn/OutboundErrorPDU: {0}/{1}\n".FormatString(UniversalInboundErrorPDU,
+                    "\n\tTime: {0}".FormatString(Time.ToString("yyy-MM-dd HH:mm:ss")),
+                    "\t CPU/MEM: {0}/{1}".FormatString(CpuLoading, MemoryLoading),
+                    "\tResource AP If Status: {0}".FormatString(ResourceAPIfStatus),
+                    "\tInterfaceIn/OutPPS: {0}/{1}".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
+                    "\tUniversalIn/OutboundErrorPDU: {0}/{1}".FormatString(UniversalInboundErrorPDU,
                         UniversalOutboundErrorPDU),
-                    "\tUniversalThroughputIn/OutboundBPS: {0}/{1}\n".FormatString(UniversalThroughputInboundBPS,
+                    "\tUniversalThroughputIn/OutboundBPS: {0}/{1}".FormatString(UniversalThroughputInboundBPS,
                         UniversalThroughputOutboundBPS),
                     " ===  ===  ===  ===  ===  ===  ===  === "
                     );

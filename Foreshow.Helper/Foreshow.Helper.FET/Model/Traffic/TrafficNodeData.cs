@@ -18,6 +18,9 @@ namespace Foreshow.Helper.FET.Model
 
         public string ResourceAPIfStatus { get; set; }
 
+        public double CpuLoading { get; set; }
+        public double MemoryLoading { get; set; }
+
         public double InterfaceInboundPPS { get; set; }
 
         public double InterfaceOutboundPPS { get; set; }

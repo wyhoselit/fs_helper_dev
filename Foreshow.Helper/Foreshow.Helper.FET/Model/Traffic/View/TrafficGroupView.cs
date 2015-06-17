@@ -16,6 +16,8 @@ namespace Foreshow.Helper.FET.Model
         public string GroupId { get; set; }
 
         public DateTime Time { get; set; }
+        public double CpuLoading { get; set; }
+        public double MemoryLoading { get; set; }
         public double InterfaceInboundPPS { get; set; }
 
         public double InterfaceOutboundPPS { get; set; }
@@ -49,6 +51,7 @@ namespace Foreshow.Helper.FET.Model
                 "GroupId: {0}".FormatString(GroupId),
                 "Number of Nodes: {0}".FormatString(NetworkNodeList.Count),
                 "Time: {0}".FormatString(Time.ToString("yyyy-MM-dd HH:mm:ss")),
+                "CPU/Memory: {0}/{1}".FormatString(CpuLoading, MemoryLoading),
                 "InterfaceIn/OutboundPPS: {0}/{1}".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
                 "UniversalIn/OutboundErrorPDU: {0}/{1}".FormatString(UniversalInboundErrorPDU, UniversalOutboundErrorPDU),
                 "UniversalThroughputIn/OutboundBPS: {0}/{1}".FormatString(UniversalThroughputInboundBPS,

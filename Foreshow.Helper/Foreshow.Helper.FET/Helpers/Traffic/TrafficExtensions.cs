@@ -37,6 +37,8 @@ namespace Foreshow.Helper.FET.Helpers
                 Group = trafficNode.Group,
                 Id = trafficNode.NetworkNodeId,
                 Time = DateTime.Now.ToString("O"),
+                CpuLoading = rand.NextDouble(0, 100).ToString(),
+                MemoryLoading = rand.NextDouble(0, 100).ToString(),
                 InterfaceInboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
                 InterfaceOutboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
                 UniversalInboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
@@ -87,6 +89,8 @@ namespace Foreshow.Helper.FET.Helpers
                 Group = trafficNode.Group,
                 Id = trafficNode.NetworkNodeId,
                 Time = DateTime.Now.ToString("O"),
+                CpuLoading = rand.NextDouble(0, 100).ToString(),
+                MemoryLoading = rand.NextDouble(0, 100).ToString(),
                 InterfaceInboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
                 InterfaceOutboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
                 UniversalInboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
@@ -178,6 +182,14 @@ namespace Foreshow.Helper.FET.Helpers
                 CompleteCase = (uint) trafficNodes.GetEmptyValue().Count,
                 TimeRange = new TimeRange(trafficNodes.Min(t => t.Time), trafficNodes.Max(t => t.Time))
             };
+            summaryAnalysis.CpuLoadingAnalysis = trafficNodes
+                .Select(n => n.CpuLoading)
+                .ToList()
+                .GetAnalysisData();
+            summaryAnalysis.MemoryLoadingAnalysis = trafficNodes
+                .Select(n => n.MemoryLoading)
+                .ToList()
+                .GetAnalysisData();
             summaryAnalysis.InterfaceInboundPPSAnalysis = trafficNodes
                 .Select(n => n.InterfaceInboundPPS)
                 .ToList()
@@ -277,6 +289,8 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     GroupId = g.Key,
                     Group = g.Last().Group,
+                    CpuLoading = g.Select(nu => nu.CpuLoading).AvgNodes() ?? -1,
+                    MemoryLoading = g.Select(nu => nu.MemoryLoading).AvgNodes() ?? -1,
                     InterfaceInboundPPS = g.Select(nu => nu.InterfaceInboundPPS)
                         .SumNodes() ?? -1,
                     InterfaceOutboundPPS = g.Select(nu => nu.InterfaceOutboundPPS)
@@ -315,6 +329,8 @@ namespace Foreshow.Helper.FET.Helpers
                     || n.UniversalOutboundErrorPDU.IsNull() || n.UniversalOutboundErrorPDU < 0
                     || n.UniversalThroughputInboundBPS.IsNull() || n.UniversalThroughputInboundBPS < 0
                     || n.UniversalThroughputOutboundBPS.IsNull() || n.UniversalThroughputOutboundBPS < 0
+                    || n.CpuLoading.IsNull() || n.CpuLoading < 0
+                    || n.MemoryLoading.IsNull() || n.MemoryLoading < 0
                 ).ToList().ToTrafficNodes();
         }
 
@@ -386,6 +402,10 @@ namespace Foreshow.Helper.FET.Helpers
                         (filter.TimeRange.IsNull() || (filter.TimeRange.ToTimeRange().HasInside(n.Time))) &&
                         (filter.RetrievalDateTime.IsNull() ||
                          (filter.RetrievalDateTime.ToTimeRange().HasInside(n.RetrievalDateTime))) &&
+                        (filter.CpuLoading.IsNull() ||
+                         filter.CpuLoading.Includes(n.CpuLoading)) &&
+                        (filter.MemoryLoading.IsNull() ||
+                         filter.MemoryLoading.Includes(n.MemoryLoading)) &&
                         (filter.InterfaceInboundPPS.IsNull() ||
                          filter.InterfaceInboundPPS.Includes(n.InterfaceInboundPPS)) &&
                         (filter.InterfaceOutboundPPS.IsNull() ||
@@ -428,6 +448,8 @@ namespace Foreshow.Helper.FET.Helpers
                 ResourceName = rawFormat.ResourceName,
                 ResourceSysName = rawFormat.ResourceSysName,
                 Time = rawFormat.Time.Convert<DateTime>(),
+                CpuLoading = rawFormat.CpuLoading.TryGetDouble(),
+                MemoryLoading = rawFormat.MemoryLoading.TryGetDouble(),
                 InterfaceInboundPPS = rawFormat.InterfaceInboundPPS.TryGetDouble(),
                 InterfaceOutboundPPS = rawFormat.InterfaceOutboundPPS.TryGetDouble(),
                 UniversalInboundErrorPDU = rawFormat.UniversalInboundErrorPDU.TryGetDouble(),
@@ -455,6 +477,7 @@ namespace Foreshow.Helper.FET.Helpers
             return trafficNodes;
         }
 
+        [Obsolete]
         public static T ToTrafficNode<T>(this IEnumerable<TrafficLogRawFormat> rawFormat)
         {
             return Mapper.Map<List<TrafficLogRawFormat>, T>(rawFormat.ToList());
@@ -475,6 +498,10 @@ namespace Foreshow.Helper.FET.Helpers
                             Group = n.Last().Group,
                             GroupId = n.Last().GroupId,
                             NetworkNodeId = n.Key,
+                            CpuLoading = n.Select(a => a.CpuLoading)
+                                .AvgNodes(),
+                            MemoryLoading = n.Select(a => a.MemoryLoading)
+                                .AvgNodes(),
                             InterfaceInboundPPS =
                                 n.Select(a => a.InterfaceInboundPPS)
                                     .SumNodes(),
@@ -518,6 +545,15 @@ namespace Foreshow.Helper.FET.Helpers
             return new TrafficNodes();
         }
 
+        public static double? AvgNodes(this IEnumerable<double?> list)
+        {
+            var vals = list.ToString();
+            if (vals.All((n => n < 0 || n.IsNull()))) return -1;
+
+            return vals.Where(v => v > 0)
+                .Average(x => x);
+        }
+
         public static double? SumNodes(this IEnumerable<double?> list)
         {
             var vals = list.ToList();
@@ -527,6 +563,7 @@ namespace Foreshow.Helper.FET.Helpers
                 .Sum(x => x) ?? -1;
         }
 
+        [Obsolete]
         public static TrafficNodes ToTrafficNodeById(this IEnumerable<TrafficLogRawFormat> rawDataList)
         {
             try
@@ -546,6 +583,7 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
+        [Obsolete]
         public static TrafficNodes ToTrafficRawNodes(this List<TrafficLogRawFormat> rawDataList)
         {
             //http://www.prowareness.com/blog/rownumber-with-partition-cool-and-powerful-feature-of-sqllinq/
@@ -585,8 +623,9 @@ namespace Foreshow.Helper.FET.Helpers
             return result;
         }
 
-        #region Obsolate
+        #region Obsolete
 
+        [Obsolete]
         public static TrafficNodeData ToTrafficNodeData(this TrafficLogRawFormat rawFormat)
         {
             var nodeData = new TrafficNodeData
@@ -603,6 +642,7 @@ namespace Foreshow.Helper.FET.Helpers
             return nodeData;
         }
 
+        [Obsolete]
         public static IEnumerable<TrafficNodeData> ToTrafficNodeDatas(this List<TrafficLogRawFormat> rawDataList)
         {
             return rawDataList.Select(raw => raw.ToTrafficNodeData());

@@ -16,6 +16,9 @@
 
         public string Time { get; set; }
 
+        public string CpuLoading { get; set; }
+        public string MemoryLoading { get; set; }
+
         public string InterfaceInboundPPS { get; set; }
 
         public string InterfaceOutboundPPS { get; set; }

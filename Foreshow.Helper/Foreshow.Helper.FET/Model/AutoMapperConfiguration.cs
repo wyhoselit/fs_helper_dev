@@ -1,11 +1,13 @@
 ﻿#region
 
+using System;
 using AutoMapper;
 
 #endregion
 
 namespace Foreshow.Helper.FET.Model
 {
+    [Obsolete]
     public static class AutoMapperConfiguration
     {
         public static void Configuration()

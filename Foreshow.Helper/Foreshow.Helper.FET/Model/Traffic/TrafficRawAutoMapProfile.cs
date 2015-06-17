@@ -7,6 +7,7 @@ using AutoMapper;
 
 namespace Foreshow.Helper.FET.Model
 {
+    [Obsolete]
     public class TrafficRawAutoMapProfile : Profile
     {
         protected override void Configure()
@@ -23,6 +24,10 @@ namespace Foreshow.Helper.FET.Model
                     m => m.MapFrom(v => v.ResourceAPIfSpeed.TryGetDouble()))
                 .ForMember(dest => dest.Time,
                     m => m.MapFrom(v => v.Time.Convert<DateTime>()))
+                .ForMember(dest => dest.CpuLoading,
+                    m => m.MapFrom(v => v.CpuLoading.TryGetDouble()))
+                .ForMember(dest => dest.MemoryLoading,
+                    m => m.MapFrom(v => v.MemoryLoading.TryGetDouble()))
                 .ForMember(dest => dest.InterfaceInboundPPS,
                     m => m.MapFrom(v => v.InterfaceInboundPPS.TryGetDouble()))
                 .ForMember(dest => dest.InterfaceOutboundPPS,
