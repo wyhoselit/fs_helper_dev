@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="Foreshow.Helper.Communication.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="Foreshow_Helper_Communication_Every8dService_SMS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://api.every8d.com/API21/SOAP/SMS.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
