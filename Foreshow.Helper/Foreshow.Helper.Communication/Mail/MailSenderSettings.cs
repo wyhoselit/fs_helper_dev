@@ -2,7 +2,9 @@
 
 using System.Collections.Specialized;
 using System.Configuration;
+using System.Reflection;
 using Foreshow.Helper.Communication.Model;
+using log4net;
 
 #endregion
 
@@ -13,6 +15,8 @@ namespace Foreshow.Helper.Communication.Mail
     /// </summary>
     public sealed class MailSenderSettings : IMailSenderSettings
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         /// <summary>
         ///     Initializes a new instance of the <see cref="MailSenderSettings" /> class.
         /// </summary>
@@ -20,19 +24,22 @@ namespace Foreshow.Helper.Communication.Mail
         /// <param name="smtpServerPort">The SMTP server port.</param>
         /// <param name="smtpUserName">Name of the SMTP user.</param>
         /// <param name="smtPassword">The SMT password.</param>
+        /// <param name="smtpPassword"></param>
         /// <param name="enableSsl">if set to <c>true</c> [enable SSL].</param>
         /// <param name="antiSpamMessagesPoolOn">if set to <c>true</c> [anti spam messages pool on].</param>
         /// <param name="antiSpamPoolMessageLifeTime">The anti spam pool message life time.</param>
         public MailSenderSettings(
             string smtpServer, int smtpServerPort
-            , string smtpUserName, string smtPassword
+            , string smtpUserName, string smtpPassword
             , bool enableSsl = false
             , bool antiSpamMessagesPoolOn = false, int antiSpamPoolMessageLifeTime = 5)
         {
+            Logger.Info("MailSenderSettings: from smtpServer:port");
+
             SmtpServer = smtpServer;
             SmtpServerPort = smtpServerPort;
             SmtpUserName = smtpUserName;
-            SmtpPassword = smtPassword;
+            SmtpPassword = smtpPassword;
             EnableSsl = enableSsl;
             AntiSpamMessagesPoolOn = antiSpamMessagesPoolOn;
             AntiSpamPoolMessageLifeTime = antiSpamPoolMessageLifeTime;
@@ -48,12 +55,15 @@ namespace Foreshow.Helper.Communication.Mail
         /// </exception>
         public MailSenderSettings(string confSectionName = "MailSenderSettings")
         {
+            Logger.Info("MailSenderSettings: get Setting From " + confSectionName);
+
             SmtpServerPort = 25;
             AntiSpamPoolMessageLifeTime = 5;
             AntiSpamMessagesPoolOn = false;
             var confSection = (NameValueCollection) ConfigurationManager.GetSection(confSectionName);
             if (confSection.IsNull())
             {
+                Logger.Error("No MailSenderSettings '" + confSectionName + "' section in config file.");
                 throw new MailSenderException("No MailSenderSettings '" + confSectionName + "' section in config file.");
             }
             LoadGeneralSetting(confSection);
@@ -82,21 +92,7 @@ namespace Foreshow.Helper.Communication.Mail
 
         private void LoadExtraSetting(NameValueCollection config)
         {
-            SmtpServer = config["SmtpServer"];
-            if (SmtpServer.IsEmpty())
-                throw new MailSenderException(
-                    "MailSenderSettings SmtpServerAddress is empty or missing from config file.");
-            var smtpServerPortString = config["SmtpServerPort"];
-            if (!smtpServerPortString.IsEmpty())
-            {
-                SmtpServerPort = int.Parse(smtpServerPortString);
-            }
-            SmtpUserName = config["SmtpUserName"];
-            SmtpPassword = config["SmtpPassword"];
-        }
-
-        private void LoadGeneralSetting(NameValueCollection config)
-        {
+            Logger.Info("LoadExtraSetting: AntiSpamPoolMessageLifeTime,AntiSpamMessagesPoolOn,EnableSsl");
             var antiSpamPoolMessageLifeTimeString = config["AntiSpamPoolMessageLifeTime"];
             if (!antiSpamPoolMessageLifeTimeString.IsEmpty())
             {
@@ -112,6 +108,29 @@ namespace Foreshow.Helper.Communication.Mail
             {
                 EnableSsl = bool.Parse(enableSslString);
             }
+        }
+
+        private void LoadGeneralSetting(NameValueCollection config)
+        {
+            Logger.Info("LoadGeneralSetting: ");
+
+            Logger.Info("LoadGeneralSetting: SmtpServer, SmtpServerPort,SmtpUserName,SmtpPassword");
+            SmtpServer = config["SmtpServer"];
+            if (SmtpServer.IsEmpty())
+            {
+                Logger.Error(
+                    "LoadGeneralSetting: MailSenderSettings SmtpServerAddress is empty or missing from config file.");
+                throw new MailSenderException(
+                    "MailSenderSettings SmtpServerAddress is empty or missing from config file.");
+            }
+
+            var smtpServerPortString = config["SmtpServerPort"];
+            if (!smtpServerPortString.IsEmpty())
+            {
+                SmtpServerPort = int.Parse(smtpServerPortString);
+            }
+            SmtpUserName = config["SmtpUserName"];
+            SmtpPassword = config["SmtpPassword"];
         }
     }
 }

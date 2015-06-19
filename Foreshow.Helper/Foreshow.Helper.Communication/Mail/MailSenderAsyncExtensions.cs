@@ -11,7 +11,7 @@ namespace Foreshow.Helper.Communication.Mail
     public static class MailSenderAsyncExtensions
     {
         /// <summary>
-        /// Sends the asynchronous.
+        ///     Sends the asynchronous.
         /// </summary>
         /// <param name="mailSender">The mail sender.</param>
         /// <param name="client">The client.</param>
@@ -37,7 +37,7 @@ namespace Foreshow.Helper.Communication.Mail
         }
 
         /// <summary>
-        /// Sends the asynchronous.
+        ///     Sends the asynchronous.
         /// </summary>
         /// <param name="mailSender">The mail sender.</param>
         /// <param name="from">From.</param>
@@ -60,8 +60,21 @@ namespace Foreshow.Helper.Communication.Mail
                 );
         }
 
+        public static Task SendAsync(this IMailSender mailSender,
+            string from, string to,
+            string subject, string body,
+            IList<string> attachments,
+            string bodyForAntiSpam = null)
+        {
+            return SendAsync(mailSender,
+                from, to,
+                subject, body, bodyForAntiSpam
+                , attachments.ToAttachments()
+                );
+        }
+
         /// <summary>
-        /// Sends the separately asynchronous.
+        ///     Sends the separately asynchronous.
         /// </summary>
         /// <param name="mailSender">The mail sender.</param>
         /// <param name="client">The client.</param>
@@ -89,8 +102,19 @@ namespace Foreshow.Helper.Communication.Mail
                     ));
         }
 
+        public static  Task SendAsync(this IMailSender mailSender,
+            string fromMailAddress, IList<string> addresses
+            , string subject, string body, IList<string> attachments,
+            string bodyForAntiSpam = null)
+        {
+            return SendAsync(mailSender,
+                fromMailAddress, addresses,
+                subject, body, bodyForAntiSpam, 
+                attachments.ToAttachments());
+        }
+
         /// <summary>
-        /// Sends the separately asynchronous.
+        ///     Sends the separately asynchronous.
         /// </summary>
         /// <param name="mailSender">The mail sender.</param>
         /// <param name="fromMailAddress">From mail address.</param>
@@ -118,7 +142,7 @@ namespace Foreshow.Helper.Communication.Mail
         }
 
         /// <summary>
-        /// Sends the asynchronous.
+        ///     Sends the asynchronous.
         /// </summary>
         /// <param name="mailSender">The mail sender.</param>
         /// <param name="client">The client.</param>
@@ -140,7 +164,7 @@ namespace Foreshow.Helper.Communication.Mail
         }
 
         /// <summary>
-        /// Sends the asynchronous.
+        ///     Sends the asynchronous.
         /// </summary>
         /// <param name="mailSender">The mail sender.</param>
         /// <param name="fromMailAddress">From mail address.</param>
@@ -158,7 +182,7 @@ namespace Foreshow.Helper.Communication.Mail
         }
 
         /// <summary>
-        /// Sends the asynchronous.
+        ///     Sends the asynchronous.
         /// </summary>
         /// <param name="mailSender">The mail sender.</param>
         /// <param name="client">The client.</param>
@@ -170,19 +194,34 @@ namespace Foreshow.Helper.Communication.Mail
         /// <param name="bodyForAntiSpam">The body for anti spam.</param>
         /// <param name="attachments">The attachments.</param>
         /// <returns></returns>
-        public static Task SendAsync(this IMailSender mailSender, SmtpClient client, string fromMailAddress,
+        public static Task SendAsync(this IMailSender mailSender, 
+            string fromMailAddress,
             IList<string> addresses, IList<string> ccAddresses, string subject, string body,
             string bodyForAntiSpam = null, params Attachment[] attachments)
         {
             return
                 Task.Run(
                     () =>
-                        mailSender.Send(client, fromMailAddress, addresses, ccAddresses, subject, body, bodyForAntiSpam,
+                        mailSender.Send(mailSender.SmtpClient, fromMailAddress, addresses, ccAddresses, subject, body, bodyForAntiSpam,
                             attachments));
         }
+        public static Task SendAync(this IMailSender mailSender,
+            string fromMailAddress
+            , IList<string> addresses
+            , IList<string> ccAddresses, string subject,
+            string body, IList<string> attachments,
+            string bodyForAntiSpam = null)
+        {
+            return SendAsync(mailSender
+                , fromMailAddress, addresses
+                , ccAddresses
+                , subject, body
+                , bodyForAntiSpam, attachments.ToAttachments());
+        }
+
 
         /// <summary>
-        /// Sends the specified mail sender.
+        ///     Sends the specified mail sender.
         /// </summary>
         /// <param name="mailSender">The mail sender.</param>
         /// <param name="fromMailAddress">From mail address.</param>
@@ -197,8 +236,22 @@ namespace Foreshow.Helper.Communication.Mail
             IList<string> ccAddresses, string subject,
             string body, string bodyForAntiSpam = null, params Attachment[] attachments)
         {
-            return SendAsync(mailSender, mailSender.SmtpClient, fromMailAddress, addresses, ccAddresses, subject, body,
+            return SendAsync(mailSender, fromMailAddress, addresses, ccAddresses, subject, body,
                 bodyForAntiSpam, attachments);
         }
+        public static Task SendSeparatelyAsync(this IMailSender mailSender,
+            string fromMailAddress, IList<string> addresses, 
+            string subject, string body,
+            IList<string> attachments,
+            string bodyForAntiSpam = null)
+        {
+            return SendSeparatelyAsync(mailSender,
+                fromMailAddress, addresses, 
+                subject, body, bodyForAntiSpam, 
+                attachments.ToAttachments()
+                );
+        }
+
+
     }
 }

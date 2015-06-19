@@ -5,7 +5,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
+using System.Reflection;
 using System.Text;
+using log4net;
 
 #endregion
 
@@ -13,6 +15,8 @@ namespace Foreshow.Helper.Communication.Mail
 {
     public class MailSender : IMailSender
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         private static IMailSender _defaultInstance;
         private readonly Dictionary<string, DateTime> _antiSpanPool = new Dictionary<string, DateTime>();
 
@@ -21,10 +25,20 @@ namespace Foreshow.Helper.Communication.Mail
 
         public MailSender(string confSectionName = "MailSenderSettings")
         {
-            if (confSectionName.IsEmpty()) throw new ArgumentNullException("confSectionName");
+            Logger.Debug("MailSender: get Setting From " + confSectionName);
+
+            if (confSectionName.IsEmpty())
+            {
+                Logger.Error("No MailSenderSettings Define");
+                throw new ArgumentNullException("confSectionName");
+            }
             Settings = new MailSenderSettings(confSectionName);
         }
 
+        public MailSender(IMailSenderSettings mailSenderSettings)
+        {
+            Settings = mailSenderSettings;
+        }
         public static IMailSender Default
         {
             get { return _defaultInstance ?? (_defaultInstance = new MailSender()); }
@@ -99,7 +113,10 @@ namespace Foreshow.Helper.Communication.Mail
                         mm.Attachments.Add(attachment);
                     }
                 }
-                //Todo: Log
+                Logger.Info("Send to: " + mm.To);
+                Logger.Info("Send Title: " + mm.Subject);
+                Logger.Info("Number of Attach: "+ attachments.Count());
+
                 client.Send(mm);
             }
         }
@@ -166,12 +183,17 @@ namespace Foreshow.Helper.Communication.Mail
                 {
                     mm.To.Add(recipients);
                 }
-                //Todo: Log
+
+                Logger.Info("Send Multi to: " + mm.To);
+                Logger.Info("Send Title: " + mm.Subject);
+                Logger.Info("Number of Attach: " + attachments.Count());
+
                 client.Send(mm);
             }
         }
 
-        public void Send(string fromMailAddress, IList<string> addresses, string subject, string body,
+        public void Send(string fromMailAddress, IList<string> addresses
+            , string subject, string body,
             string bodyForAntiSpam = null, params Attachment[] attachments)
         {
             Send(SmtpClient,
@@ -179,7 +201,8 @@ namespace Foreshow.Helper.Communication.Mail
                 subject, body, bodyForAntiSpam, attachments);
         }
 
-        public void Send(string fromMailAddress, IList<string> addresses, string subject, string body, IList<string> attachments,
+        public void Send(string fromMailAddress, IList<string> addresses
+            , string subject, string body, IList<string> attachments,
             string bodyForAntiSpam = null)
         {
             Send(SmtpClient,
@@ -226,6 +249,10 @@ namespace Foreshow.Helper.Communication.Mail
                         mm.Attachments.Add(attachment);
                     }
                 }
+                Logger.Info("Send cc to: " + mm.To);
+                Logger.Info("Send Title: " + mm.Subject);
+                Logger.Info("Number of Attach: " + attachments.Count());
+
                 client.Send(mm);
             }
         }
@@ -301,9 +328,14 @@ namespace Foreshow.Helper.Communication.Mail
                 _antiSpanPool.Remove(item);
             }
 
-            //Todo: Log
+            
+            Logger.Debug("CheckAntiSpamPool");
             if (_antiSpanPool.ContainsKey(messageBody))
+            {
+                Logger.Info("CheckAntiSpamPool: in antiSpanPool");
                 return true;
+            }
+                
             _antiSpanPool.Add(messageBody, DateTime.Now);
             return false;
         }
