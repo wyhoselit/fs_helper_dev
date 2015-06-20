@@ -52,7 +52,7 @@ namespace Foreshow.Helper.Communication.NetworkShare.Tests
             var remote_computer = "10.2.0.11";
             var domain = "Foreshow";
             var username = "slowhand_huang";
-            var password = "zj6vu.4";
+            var password = "zj6v***";
 
             var remotePath = @"TMP\test.txt".ToUncPath(remote_computer);
             Console.WriteLine(remotePath);
