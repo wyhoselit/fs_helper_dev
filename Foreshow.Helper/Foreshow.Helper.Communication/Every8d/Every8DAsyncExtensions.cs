@@ -1,8 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿#region
+
 using System.Threading.Tasks;
+
+#endregion
 
 namespace Foreshow.Helper.Communication.Every8d
 {

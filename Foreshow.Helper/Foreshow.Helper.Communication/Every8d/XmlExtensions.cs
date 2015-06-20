@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿#region
+
+using System;
 using System.Xml;
+
+#endregion
 
 namespace Foreshow.Helper.Communication.Every8d
 {
@@ -21,6 +21,7 @@ namespace Foreshow.Helper.Communication.Every8d
                 return String.Empty;
             }
         }
+
         public static int GetXmlInnerTextInt(this XmlDocument xmlDoc, string xmlId)
         {
             try
