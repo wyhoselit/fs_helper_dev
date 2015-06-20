@@ -39,6 +39,7 @@ namespace Foreshow.Helper.Communication.Mail
         {
             Settings = mailSenderSettings;
         }
+
         public static IMailSender Default
         {
             get { return _defaultInstance ?? (_defaultInstance = new MailSender()); }
@@ -115,7 +116,7 @@ namespace Foreshow.Helper.Communication.Mail
                 }
                 Logger.Info("Send to: " + mm.To);
                 Logger.Info("Send Title: " + mm.Subject);
-                Logger.Info("Number of Attach: "+ attachments.Count());
+                Logger.Info("Number of Attach: " + attachments.Count());
 
                 client.Send(mm);
             }
@@ -128,6 +129,7 @@ namespace Foreshow.Helper.Communication.Mail
         {
             Send(SmtpClient, from, to, subject, body, bodyForAntiSpam, attachments);
         }
+
         public void Send(string from, string to,
             string subject, string body,
             IList<string> attachments,
@@ -135,6 +137,7 @@ namespace Foreshow.Helper.Communication.Mail
         {
             Send(SmtpClient, from, to, subject, body, bodyForAntiSpam, attachments.ToAttachments());
         }
+
         /// <summary>
         ///     Sends e-mail to multiple recipients in an email.
         /// </summary>
@@ -273,8 +276,8 @@ namespace Foreshow.Helper.Communication.Mail
         public void Send(string fromMailAddress
             , IList<string> addresses
             , IList<string> ccAddresses, string subject,
-            string body,IList<string> attachments,
-            string bodyForAntiSpam = null )
+            string body, IList<string> attachments,
+            string bodyForAntiSpam = null)
         {
             Send(SmtpClient
                 , fromMailAddress, addresses
@@ -282,6 +285,7 @@ namespace Foreshow.Helper.Communication.Mail
                 , subject, body
                 , bodyForAntiSpam, attachments.ToAttachments());
         }
+
         public void SendSeparately(SmtpClient client
             , string fromMailAddress
             , IList<string> addresses
@@ -306,7 +310,7 @@ namespace Foreshow.Helper.Communication.Mail
         }
 
         public void SendSeparately(string fromMailAddress, IList<string> addresses, string subject, string body,
-            IList<string> attachments, 
+            IList<string> attachments,
             string bodyForAntiSpam = null)
         {
             SendSeparately(SmtpClient,
@@ -328,14 +332,14 @@ namespace Foreshow.Helper.Communication.Mail
                 _antiSpanPool.Remove(item);
             }
 
-            
+
             Logger.Debug("CheckAntiSpamPool");
             if (_antiSpanPool.ContainsKey(messageBody))
             {
                 Logger.Info("CheckAntiSpamPool: in antiSpanPool");
                 return true;
             }
-                
+
             _antiSpanPool.Add(messageBody, DateTime.Now);
             return false;
         }

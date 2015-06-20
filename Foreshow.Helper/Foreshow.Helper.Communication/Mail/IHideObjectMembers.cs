@@ -8,9 +8,9 @@ using System.ComponentModel;
 namespace Foreshow.Helper.Communication.Mail
 {
     /// <summary>
-    /// Helper interface used to hide the base <see cref="T:System.Object" />
-    /// members from the fluent API to make it much cleaner
-    /// in Visual Studio intellisense.
+    ///     Helper interface used to hide the base <see cref="T:System.Object" />
+    ///     members from the fluent API to make it much cleaner
+    ///     in Visual Studio intellisense.
     /// </summary>
     [EditorBrowsable(EditorBrowsableState.Never)]
     public interface IHideObjectMembers

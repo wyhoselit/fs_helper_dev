@@ -23,8 +23,7 @@ namespace Foreshow.Helper.Communication.Mail
         /// <param name="smtpServer">The SMTP server.</param>
         /// <param name="smtpServerPort">The SMTP server port.</param>
         /// <param name="smtpUserName">Name of the SMTP user.</param>
-        /// <param name="smtPassword">The SMT password.</param>
-        /// <param name="smtpPassword"></param>
+        /// <param name="smtpPassword">The SMTP password.</param>
         /// <param name="enableSsl">if set to <c>true</c> [enable SSL].</param>
         /// <param name="antiSpamMessagesPoolOn">if set to <c>true</c> [anti spam messages pool on].</param>
         /// <param name="antiSpamPoolMessageLifeTime">The anti spam pool message life time.</param>

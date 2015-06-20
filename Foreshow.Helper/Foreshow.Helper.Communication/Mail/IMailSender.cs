@@ -75,7 +75,8 @@ namespace Foreshow.Helper.Communication.Mail
             , string subject, string body
             , string bodyForAntiSpam = null, params Attachment[] attachments);
 
-        void Send(string fromMailAddress, IList<string> addresses, string subject, string body, IList<string> attachments,
+        void Send(string fromMailAddress, IList<string> addresses, string subject, string body,
+            IList<string> attachments,
             string bodyForAntiSpam = null);
 
         void Send(string from, string to,
@@ -86,7 +87,7 @@ namespace Foreshow.Helper.Communication.Mail
         void Send(string fromMailAddress
             , IList<string> addresses
             , IList<string> ccAddresses, string subject,
-            string body,IList<string> attachments,
-            string bodyForAntiSpam = null );
+            string body, IList<string> attachments,
+            string bodyForAntiSpam = null);
     }
 }

@@ -1,12 +1,11 @@
-﻿using System;
+﻿#region
+
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Mail;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web;
-using Foreshow.Helper.Windows;
+
+#endregion
 
 namespace Foreshow.Helper.Communication.Mail
 {
@@ -16,6 +15,7 @@ namespace Foreshow.Helper.Communication.Mail
         {
             return filePaths.ToList().ToAttachments();
         }
+
         public static Attachment[] ToAttachments(this IList<string> filePaths)
         {
             if (!filePaths.Any())
