@@ -56,6 +56,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Every8d\Every8DAccesser.cs" />
+    <Compile Include="Every8d\Every8DAsyncExtensions.cs" />
     <Compile Include="Every8d\XmlExtensions.cs" />
     <Compile Include="Mail\IHideObjectMembers.cs" />
     <Compile Include="Mail\IMailSender.cs" />

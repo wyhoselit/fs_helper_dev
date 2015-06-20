@@ -1,39 +1,63 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper.Communication.Every8d;
+﻿#region
+
+using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+#endregion
+
 namespace Foreshow.Helper.Communication.Every8d.Tests
 {
-    [TestClass()]
+    [TestClass]
     public class Every8DAccesserTests
     {
-        [TestMethod()]
+        private string _password = "pwcn";
+        private string _username = "0958189451";
+
+        [TestMethod]
         public void SendSmsTest()
         {
-            var username = "0958189451";
-            var password = "9ol.&UJM";
             var mobile = "0912439581";
             var subject = "Test Every8D";
-            var message = "測試Every8D簡訊" +DateTime.Now.ToString("yyyyMMdd HHmm");
+            var message = "測試Every8D簡訊 " + DateTime.Now.ToString("yyyyMMdd HHmm");
             try
             {
-                using (var every8DHelper = Every8DAccesser.Access(username, password))
+                using (var every8DHelper = Every8DAccesser.Access(_username, _password))
                 {
-                    
-                        var optStatus = every8DHelper.SendSms(subject, message, mobile);
-                        Assert.AreEqual(true, optStatus.Status);
-                        Console.WriteLine("Message: " + optStatus.Message);
-                    
+                    var credit = every8DHelper.GetCredit();
+                    Assert.IsTrue(credit > 0);
+                    Console.WriteLine("Credit: " + credit);
+                    var optStatus = every8DHelper.SendSms(subject, message, mobile);
+                    Assert.AreEqual(true, optStatus.Status);
+                    Console.WriteLine("Message: " + optStatus.Message);
+                    credit = every8DHelper.GetCredit();
+                    Assert.IsTrue(credit > 0, "The Credit was not greater than zero");
+                    Console.WriteLine("Credit: " + credit);
                 }
             }
             catch (Exception exp)
             {
                 Console.WriteLine(exp.Message);
             }
-            
+        }
+
+        [TestMethod]
+        public void GetCreditTest()
+        {
+            try
+            {
+                using (var every8D = Every8DAccesser.Access(_username, _password))
+                {
+                    var credit = every8D.GetCredit();
+                    Assert.IsTrue(credit > 0);
+                    Console.WriteLine("Credit: " + credit);
+                }
+            }
+            catch (Exception exp)
+            {
+                Console.WriteLine("Every8D Error");
+                Console.WriteLine(exp.Message);
+                throw;
+            }
         }
     }
 }
