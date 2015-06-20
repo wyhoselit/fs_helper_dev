@@ -1,17 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿#region
+
+using System;
 using System.Net.Mail;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper.Communication.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+#endregion
+
 namespace Foreshow.Helper.Communication.Mail.Tests
 {
-    [TestClass()]
+    [TestClass]
     public class MailSenderTests
     {
-        [TestMethod()]
+        [TestMethod]
         public void MailSenderTest()
         {
             try
@@ -43,7 +43,6 @@ namespace Foreshow.Helper.Communication.Mail.Tests
                 Console.WriteLine(exp.Message);
                 Assert.Fail();
             }
-            
         }
     }
 }

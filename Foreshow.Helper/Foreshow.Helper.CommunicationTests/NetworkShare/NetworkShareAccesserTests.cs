@@ -1,41 +1,39 @@
-﻿using System;
-using System.Collections.Generic;
+﻿#region
+
+using System;
 using System.IO;
-using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper.Communication.NetworkShare;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+#endregion
+
 namespace Foreshow.Helper.Communication.NetworkShare.Tests
 {
-    [TestClass()]
+    [TestClass]
     public class NetworkShareAccesserTests
     {
-        [TestMethod()]
+        [TestMethod]
         public void AccessTest115()
         {
             var remote_computer = "10.2.1.15";
             var domain = "Foreshow";
             var username = "slowhand_huang";
-            var password = "zj6vu.4";
+            var password = "zj*****";
 
             var remotePath = @"C:\Foreshow.Reports.Package\Tools\md5summer.exe".ToUncPath(remote_computer);
             Console.WriteLine(remotePath);
 
 
-
             try
             {
                 using (NetworkShareAccesser.Access(remote_computer,
-                                 domain,
-                                 username,
-                                 password))
+                    domain,
+                    username,
+                    password))
                 {
                     var copyFile = @"D:\Downloads\" + remotePath.GetFileName();
                     File.Copy(remotePath, copyFile);
                     Assert.AreEqual(true, File.Exists(copyFile));
-                    FileInfo file = new FileInfo(copyFile);
+                    var file = new FileInfo(copyFile);
 
                     Console.WriteLine(file.FullName);
                     Console.WriteLine(file.Length);
@@ -46,9 +44,9 @@ namespace Foreshow.Helper.Communication.NetworkShare.Tests
             {
                 Console.WriteLine("Exception : " + exp.Message);
             }
-
         }
-        [TestMethod()]
+
+        [TestMethod]
         public void AccessTestHV01()
         {
             var remote_computer = "10.2.0.11";
@@ -59,20 +57,19 @@ namespace Foreshow.Helper.Communication.NetworkShare.Tests
             var remotePath = @"TMP\test.txt".ToUncPath(remote_computer);
             Console.WriteLine(remotePath);
 
-                    
 
             try
             {
                 using (NetworkShareAccesser.Access(remote_computer,
-                                 domain,
-                                 username,
-                                 password))
+                    domain,
+                    username,
+                    password))
                 {
                     var copyFile = @"D:\Downloads\" + remotePath.GetFileName();
-                    File.Copy(remotePath, copyFile) ;
+                    File.Copy(remotePath, copyFile);
                     Assert.AreEqual(true, File.Exists(copyFile));
-                    FileInfo file = new FileInfo(copyFile);
-                    
+                    var file = new FileInfo(copyFile);
+
                     Console.WriteLine(file.FullName);
                     Console.WriteLine(file.Length);
                     Console.WriteLine(file.CreationTime);
@@ -82,8 +79,6 @@ namespace Foreshow.Helper.Communication.NetworkShare.Tests
             {
                 Console.WriteLine("Exception : " + exp.Message);
             }
-
         }
-
     }
 }
