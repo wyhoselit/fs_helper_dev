@@ -239,14 +239,14 @@ namespace Foreshow.Helper.FET.Helpers
                     logHistory = fetSocketTraps
                         .ToFetSocketTraps().ToLogHistory();
                     break;
-                    
+
                 case "FetSocketCount":
                 case "FetSocketCounts":
                     var fetSocketCounts = new List<FetSocketCount>();
 
                     foreach (var history in logHistoryList)
                     {
-                        var traps = (FetSocketCounts)history.Data;
+                        var traps = (FetSocketCounts) history.Data;
 
                         fetSocketCounts.AddRange(traps);
                     }
@@ -333,7 +333,7 @@ namespace Foreshow.Helper.FET.Helpers
                     var socketCounts = new FetSocketCounts();
                     if (cacheCountData.IsNotNull())
                     {
-                        var counts= (FetSocketCounts)cacheCountData.Data;
+                        var counts = (FetSocketCounts) cacheCountData.Data;
                         socketCounts.AddRange(counts);
                     }
                     socketCounts.AddRange(fetSocketCount);
@@ -435,7 +435,7 @@ namespace Foreshow.Helper.FET.Helpers
                     var socketCounts = new FetSocketCounts();
                     if (cacheCountData.IsNotNull())
                     {
-                        var counts = (FetSocketCounts)cacheCountData.Data;
+                        var counts = (FetSocketCounts) cacheCountData.Data;
                         socketCounts.AddRange(counts);
                     }
                     socketCounts.AddRange(fetSocketCount);

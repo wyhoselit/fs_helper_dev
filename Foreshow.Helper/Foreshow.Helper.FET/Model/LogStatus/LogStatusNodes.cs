@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Foreshow.Helper.Model;
-using Itenso.TimePeriod;
 
 #endregion
 

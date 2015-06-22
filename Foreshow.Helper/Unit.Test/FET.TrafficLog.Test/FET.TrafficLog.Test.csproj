@@ -35,6 +35,14 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Foreshow.Helper, Version=1.2015.2.51, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\FSLibs\Foreshow.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Model, Version=1.20149.15.1, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\FSLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
   </ItemGroup>
   <Choose>
@@ -59,14 +67,6 @@
     <ProjectReference Include="..\..\Foreshow.Helper.FET\Foreshow.Helper.FET.csproj">
       <Project>{8010a542-6bf9-46bd-b86d-95b8090d30b4}</Project>
       <Name>Foreshow.Helper.FET</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
-      <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
-      <Name>Foreshow.Helper.Model</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Foreshow.Helper\Foreshow.Helper.csproj">
-      <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
-      <Name>Foreshow.Helper</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

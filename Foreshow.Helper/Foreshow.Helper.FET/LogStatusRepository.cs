@@ -108,6 +108,7 @@ namespace Foreshow.Helper.FET
             Logger.Debug("CleanLogFolder: Call");
             return _configuration.CleanLogFolder();
         }
+
         public void UpdateRawLog()
         {
             var rawAsyncEngine = new RawAsyncEngine(_configuration);
@@ -195,7 +196,7 @@ namespace Foreshow.Helper.FET
                 AsyncCompleted();
             }
         }
-        
+
 
         private void AsyncCompleted()
         {

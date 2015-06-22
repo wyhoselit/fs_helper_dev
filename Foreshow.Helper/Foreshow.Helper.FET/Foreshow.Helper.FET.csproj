@@ -133,6 +133,14 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\CsvHelper.2.11.1.1\lib\net40-client\CsvHelper.dll</HintPath>
     </Reference>
+    <Reference Include="Foreshow.Helper, Version=1.2015.2.51, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\FSLibs\Foreshow.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Model, Version=1.20149.15.1, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\FSLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
     <Reference Include="Itenso.TimePeriod">
       <HintPath>..\packages\TimePeriodLibrary.NET.2.0.0\lib\net35\Desktop.Release\Itenso.TimePeriod.dll</HintPath>
     </Reference>
@@ -144,18 +152,6 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Data.Linq" />
     <Reference Include="System.XML" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
-      <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
-      <Name>Foreshow.Helper.Model</Name>
-      <Private>True</Private>
-    </ProjectReference>
-    <ProjectReference Include="..\Foreshow.Helper\Foreshow.Helper.csproj">
-      <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
-      <Name>Foreshow.Helper</Name>
-      <Private>True</Private>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.0">

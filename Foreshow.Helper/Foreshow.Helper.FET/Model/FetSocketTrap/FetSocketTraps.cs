@@ -19,7 +19,7 @@ namespace Foreshow.Helper.FET.Model
                 try
                 {
                     return DateRange.Range(
-                        this.Min(s => s.LastOccurrence), 
+                        this.Min(s => s.LastOccurrence),
                         this.Max(s => s.LastOccurrence));
                 }
                 catch (Exception)

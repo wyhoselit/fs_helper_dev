@@ -594,7 +594,7 @@ namespace Foreshow.Helper.FET.Helpers
 //                        ));
                     try
                     {
-                        if (fileHelper.IsFileLocked(config.IndexFile,3))
+                        if (fileHelper.IsFileLocked(config.IndexFile, 3))
                         {
                             Logger.Debug("GetIndexFile: Index File is lock.");
                             return logIndex; //May be other is updating Log. Skip 

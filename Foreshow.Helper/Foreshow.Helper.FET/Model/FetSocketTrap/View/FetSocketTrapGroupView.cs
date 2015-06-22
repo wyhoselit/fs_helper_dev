@@ -19,9 +19,12 @@ namespace Foreshow.Helper.FET.Model
 
         public virtual FetSocketTrap GetLastSocketTrap
         {
-            get { return FetSocketTraps
-                .OrderBy(o => o.TimeStamp)
-                .Last(); }
+            get
+            {
+                return FetSocketTraps
+                    .OrderBy(o => o.TimeStamp)
+                    .Last();
+            }
         }
     }
 }

@@ -1,10 +1,13 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Foreshow.Helper.FET;
-using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+#endregion
 
 namespace FET.TrafficLog.Test
 {
@@ -26,7 +29,7 @@ namespace FET.TrafficLog.Test
         [TestCategory("Traffic.Repo.TrafficNode")]
         public void GetTrafficNodeSingleTest()
         {
-            TrafficNode trafficNode = _trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            var trafficNode = _trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
 
             Console.WriteLine("FKHPE.JRT001_If<13> Node Info: \n {0}",
@@ -41,7 +44,7 @@ namespace FET.TrafficLog.Test
             {
                 GroupId = "FKHPE.JRT001"
             };
-            TrafficNode trafficNode = _trafficRepo.GetTrafficNodeSingle(filter);
+            var trafficNode = _trafficRepo.GetTrafficNodeSingle(filter);
             Assert.AreEqual(filter.GroupId, trafficNode.GroupId);
 
             Console.WriteLine("GroupId: {0} Filter Single Node Info: \n {1}",
@@ -58,7 +61,7 @@ namespace FET.TrafficLog.Test
                 GroupId = "FKHPE.JRT001",
                 NetworkNodeId = "NONExist"
             };
-            TrafficNode trafficNode = _trafficRepo.GetTrafficNodeSingle(filter);
+            var trafficNode = _trafficRepo.GetTrafficNodeSingle(filter);
             Assert.AreEqual(null, trafficNode.GroupId);
 
             Console.WriteLine("NotFound Single Node Info: \n {0}",
@@ -71,7 +74,7 @@ namespace FET.TrafficLog.Test
         {
             const int totalNodes = 15967;
 
-            TrafficNodes trafficNodes = _trafficRepo.GetTrafficNodes();
+            var trafficNodes = _trafficRepo.GetTrafficNodes();
             Assert.AreNotEqual(0, trafficNodes.Count);
             Assert.AreEqual(totalNodes, trafficNodes.Count);
             Console.WriteLine("TrafficNodes Info: \n {0}",
@@ -88,12 +91,11 @@ namespace FET.TrafficLog.Test
             {
                 GroupId = "FKHPE.JRT001"
             };
-            TrafficNodes trafficNodes = _trafficRepo.GetTrafficNodes(filter);
+            var trafficNodes = _trafficRepo.GetTrafficNodes(filter);
             Assert.AreNotEqual(0, trafficNodes.Count);
             Console.WriteLine("TrafficNodes Info: \n {0}",
                 trafficNodes.Information);
             trafficNodes.PrintTrafficNode("Sample In Group Filter " + filter.GroupId);
-
         }
 
         [TestMethod]
@@ -104,18 +106,18 @@ namespace FET.TrafficLog.Test
             {
                 GroupId = "FKHPE.JRT001",
                 NetworkNodeId = "NONExist"
-
             };
-            TrafficNodes trafficNodesEmpty = _trafficRepo.GetTrafficNodes(filter);
+            var trafficNodesEmpty = _trafficRepo.GetTrafficNodes(filter);
             Assert.AreEqual(0, trafficNodesEmpty.Count);
             Console.WriteLine("TrafficNodes Info: \n {0}",
                 trafficNodesEmpty.Information);
         }
     }
+
     public static class PrintExtensionsTrafficNode
     {
         /// <summary>
-        /// Prints the traffic note.
+        ///     Prints the traffic note.
         /// </summary>
         /// <param name="trafficNodes">The traffic nodes which you want to print.</param>
         /// <param name="title">The title.</param>
@@ -125,7 +127,7 @@ namespace FET.TrafficLog.Test
             if (String.Equals(title, ""))
                 Console.WriteLine(title);
             Console.WriteLine("=== === === === === === === === " + "\n\n");
-            foreach (TrafficNode trafficNode in trafficNodes
+            foreach (var trafficNode in trafficNodes
                 .Take(limit))
             {
                 Console.WriteLine(trafficNode.Information);

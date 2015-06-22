@@ -188,6 +188,7 @@ namespace Foreshow.Helper.FET.Model
         {
             return this.ToJson(JsonFormatting.Indented);
         }
+
         public static LogFileConfiguration LogFolderSet(string logFolder)
         {
             return new LogFileConfiguration

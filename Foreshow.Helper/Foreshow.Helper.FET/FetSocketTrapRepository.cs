@@ -70,6 +70,7 @@ namespace Foreshow.Helper.FET
             Logger.Debug("CleanLogFolder: Call");
             return _configuration.CleanLogFolder();
         }
+
         #region Initailize
 
         private static readonly ILog Logger = LogManager.GetLogger(typeof (FetSocketTrapRepository));

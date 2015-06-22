@@ -85,7 +85,5 @@ namespace Foreshow.Helper.FET.Model
                     )
                 ;
         }
-
-        
     }
 }

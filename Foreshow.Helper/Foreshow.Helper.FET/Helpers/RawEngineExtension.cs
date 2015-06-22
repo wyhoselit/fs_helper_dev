@@ -42,11 +42,11 @@ namespace Foreshow.Helper.FET.Helpers
 
                     break;
                 case "FetSocketTraps":
-                    var fetSocketTraps = (FetSocketTraps)obj;
+                    var fetSocketTraps = (FetSocketTraps) obj;
                     logHistory.TimeRange = fetSocketTraps.DateRange;
                     break;
-                    
-               case "FetSocketCounts":
+
+                case "FetSocketCounts":
                     var fetCounts = (FetSocketCounts) obj;
                     logHistory.TimeRange = fetCounts.DateRange;
                     break;
@@ -84,7 +84,6 @@ namespace Foreshow.Helper.FET.Helpers
                     //reader.Configuration.SkipEmptyRecords = false;
                     switch (typeof (T).Name)
                     {
-                        
                         case "TrafficLogRawFormat":
                             reader.Configuration.RegisterClassMap<TrafficRawDataMap>();
                             break;

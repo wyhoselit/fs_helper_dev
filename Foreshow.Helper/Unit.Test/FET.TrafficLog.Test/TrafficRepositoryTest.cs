@@ -31,6 +31,65 @@ namespace FET.TrafficLog.Test
             return LogFileConfiguration.LogFolderSet(@"SampleLog\Traffic");
         }
 
+        [TestMethod]
+        [TestCategory("Traffic.Repo")]
+        public void CallTrafficRepoThenChangeLogFolderTest()
+        {
+            //own Repo
+            ITrafficRepository trafficRepo = new TrafficRepository();
+
+            trafficRepo.Configuration.LogFolder = @"F:\Temp\SampleLog\Traffic";
+            Console.WriteLine("{0} Directory exist? : {1}"
+                , trafficRepo.Configuration.LogFolder
+                , Directory.Exists(trafficRepo.Configuration.LogFolder));
+            var trafficNode = trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo")]
+        public void CallTrafficGroupIdListChangeLogFolderTest()
+        {
+            //own Repo
+            ITrafficRepository trafficRepo = new TrafficRepository();
+
+            trafficRepo.Configuration.LogFolder = @"F:\Temp\SampleLog\Traffic";
+
+            var groupIdList = trafficRepo.GetTrafficGroupIdList();
+            Console.WriteLine("TrafficGroupIdList Count: {0}", groupIdList.Count);
+
+            Assert.AreNotEqual(0, groupIdList.Count);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Empty")]
+        public void ItShouldEmptyWhenNoLogFolderTest()
+        {
+            //own Repo
+            ITrafficRepository trafficEmptyRepo = new TrafficRepository();
+
+            trafficEmptyRepo.Configuration.LogFolder = @"NoLogFolder";
+            Console.WriteLine("{0} Directory exist? : {1}"
+                , trafficEmptyRepo.Configuration.LogFolder
+                , Directory.Exists(trafficEmptyRepo.Configuration.LogFolder));
+            var trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
+
+            Assert.AreEqual(false, Directory.Exists(trafficEmptyRepo.Configuration.LogFolder));
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Empty")]
+        public void ItShouldEmptyWhenNoDataAndLogFileInLogFolderTest()
+        {
+            //own Repo
+            ITrafficRepository trafficEmptyRepo = new TrafficRepository();
+
+            trafficEmptyRepo.Configuration.LogFileFilter = ".wrong".Split().ToList();
+            var trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
+            Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
+        }
+
         #region InitTest
 
         [TestCategory("Traffic.Repo.FirstTime")]
@@ -132,7 +191,6 @@ namespace FET.TrafficLog.Test
         {
             //Direct Call UpdateTrafficRawLog
             _trafficRepo.UpdateRawLog();
-            
         }
 
         [TestMethod]
@@ -148,64 +206,5 @@ namespace FET.TrafficLog.Test
         }
 
         #endregion
-
-        [TestMethod]
-        [TestCategory("Traffic.Repo")]
-        public void CallTrafficRepoThenChangeLogFolderTest()
-        {
-            //own Repo
-            ITrafficRepository trafficRepo = new TrafficRepository();
-
-            trafficRepo.Configuration.LogFolder = @"F:\Temp\SampleLog\Traffic";
-            Console.WriteLine("{0} Directory exist? : {1}"
-                , trafficRepo.Configuration.LogFolder
-                , Directory.Exists(trafficRepo.Configuration.LogFolder));
-            var trafficNode = trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
-            Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
-        }
-
-        [TestMethod]
-        [TestCategory("Traffic.Repo")]
-        public void CallTrafficGroupIdListChangeLogFolderTest()
-        {
-            //own Repo
-            ITrafficRepository trafficRepo = new TrafficRepository();
-
-            trafficRepo.Configuration.LogFolder = @"F:\Temp\SampleLog\Traffic";
-
-            var groupIdList = trafficRepo.GetTrafficGroupIdList();
-            Console.WriteLine("TrafficGroupIdList Count: {0}", groupIdList.Count);
-
-            Assert.AreNotEqual(0, groupIdList.Count);
-        }
-
-        [TestMethod]
-        [TestCategory("Traffic.Repo.Empty")]
-        public void ItShouldEmptyWhenNoLogFolderTest()
-        {
-            //own Repo
-            ITrafficRepository trafficEmptyRepo = new TrafficRepository();
-
-            trafficEmptyRepo.Configuration.LogFolder = @"NoLogFolder";
-            Console.WriteLine("{0} Directory exist? : {1}"
-                , trafficEmptyRepo.Configuration.LogFolder
-                , Directory.Exists(trafficEmptyRepo.Configuration.LogFolder));
-            var trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
-            Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
-
-            Assert.AreEqual(false, Directory.Exists(trafficEmptyRepo.Configuration.LogFolder));
-        }
-
-        [TestMethod]
-        [TestCategory("Traffic.Repo.Empty")]
-        public void ItShouldEmptyWhenNoDataAndLogFileInLogFolderTest()
-        {
-            //own Repo
-            ITrafficRepository trafficEmptyRepo = new TrafficRepository();
-
-            trafficEmptyRepo.Configuration.LogFileFilter = ".wrong".Split().ToList();
-            var trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
-            Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
-        }
     }
 }

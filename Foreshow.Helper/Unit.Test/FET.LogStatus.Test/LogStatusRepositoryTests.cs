@@ -1,4 +1,6 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -7,6 +9,8 @@ using Foreshow.Helper.FET;
 using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+#endregion
 
 namespace FET.TrafficLog.Test
 {
@@ -28,7 +32,7 @@ namespace FET.TrafficLog.Test
         [TestCategory("LogStatus.Repo.Raw")]
         public void GetAllLogStatusNodesAllTest()
         {
-            LogStatusNodes logStatusNodes = _logStatusRepo.GetAllLogStatusNodes();
+            var logStatusNodes = _logStatusRepo.GetAllLogStatusNodes();
             Assert.AreNotEqual(0, logStatusNodes.Count);
             Console.WriteLine("Number of Raw Log: {0}", logStatusNodes.Count);
             logStatusNodes.PrintLogStatusNode();
@@ -43,10 +47,10 @@ namespace FET.TrafficLog.Test
                 LogType = "T.T",
                 HostName = "APAU00051 APCH00096 G0085-AAR-E01"
             };
-            LogStatusNodes logStatusNodes = _logStatusRepo.GetAllLogStatusNodes(filter);
+            var logStatusNodes = _logStatusRepo.GetAllLogStatusNodes(filter);
             Assert.AreNotEqual(0, logStatusNodes.Count);
-            Console.WriteLine("Number of Raw Log: {0}",logStatusNodes.Count);
-            Console.WriteLine("Filter:\n {0}", filter.ToString());
+            Console.WriteLine("Number of Raw Log: {0}", logStatusNodes.Count);
+            Console.WriteLine("Filter:\n {0}", filter);
             logStatusNodes.PrintLogStatusNode();
         }
 
@@ -58,10 +62,10 @@ namespace FET.TrafficLog.Test
             {
                 LogType = "NA"
             };
-            LogStatusNodes logStatusNodes = _logStatusRepo.GetAllLogStatusNodes(filter);
+            var logStatusNodes = _logStatusRepo.GetAllLogStatusNodes(filter);
             Assert.AreEqual(0, logStatusNodes.Count);
             Console.WriteLine("Number of Raw Log: {0}", logStatusNodes.Count);
-            Console.WriteLine("Filter:\n {0}", filter.ToString());
+            Console.WriteLine("Filter:\n {0}", filter);
             logStatusNodes.PrintLogStatusNode();
         }
 
@@ -74,15 +78,14 @@ namespace FET.TrafficLog.Test
             tmpRepo.Configuration.LogFolder = Path.Combine(Path.GetTempPath(), "LogStatusTempLog");
             TempLogFolder(_logStatusRepo, tmpRepo);
 
-            Stopwatch thisTimer = Stopwatch.StartNew();
-            LogStatusNodes logStatusNodes = _logStatusRepo.GetAllLogStatusNodes();
+            var thisTimer = Stopwatch.StartNew();
+            var logStatusNodes = _logStatusRepo.GetAllLogStatusNodes();
             Assert.AreNotEqual(0, logStatusNodes.Count);
 
             thisTimer.Stop();
             Console.WriteLine("Span Time: {0} s", thisTimer.Elapsed.TotalSeconds);
             //Delete Tmp Log Folder
             Directory.Delete(tmpRepo.Configuration.LogFolder, true);
-
         }
 
         private void TempLogFolder(ILogStatusRepository logStatusRepo, ILogStatusRepository tmpRepo)
@@ -97,11 +100,9 @@ namespace FET.TrafficLog.Test
                 File.Copy(logFileIndex.CurrentFileName, tmpLog, true);
             }
         }
-
-
     }
 
-    
+
     public static class PrintExtensionsLogStatus
     {
         public static void PrintLogStatusNode(this IEnumerable<LogStatusNode> logStatusNodes, string title = "",
@@ -110,7 +111,7 @@ namespace FET.TrafficLog.Test
             if (String.Equals(title, ""))
                 Console.WriteLine(title);
             Console.WriteLine("=== === === === === === === === " + "\n\n");
-            foreach (LogStatusNode logStatusNode in logStatusNodes
+            foreach (var logStatusNode in logStatusNodes
                 .Take(limit))
             {
                 Console.WriteLine(logStatusNode.Information);
@@ -129,7 +130,7 @@ namespace FET.TrafficLog.Test
             if (String.Equals(title, ""))
                 Console.WriteLine(title);
             Console.WriteLine("=== === === === === === === === " + "\n\n");
-            foreach (LogStatusGroupView groupView in groupViews
+            foreach (var groupView in groupViews
                 .Take(limit))
             {
                 Console.WriteLine(groupView.Information);
@@ -138,5 +139,4 @@ namespace FET.TrafficLog.Test
             Console.WriteLine("  =====    =====    =====    =====  " + "\n\n");
         }
     }
-
 }

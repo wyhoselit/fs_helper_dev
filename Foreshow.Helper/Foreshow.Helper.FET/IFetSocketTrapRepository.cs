@@ -1,9 +1,9 @@
-﻿using System;
+﻿#region
+
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
+
+#endregion
 
 namespace Foreshow.Helper.FET
 {
@@ -18,33 +18,33 @@ namespace Foreshow.Helper.FET
         LogFileConfiguration Configuration { get; }
 
         /// <summary>
-        /// Gets all socket traps.
+        ///     Gets all socket traps.
         /// </summary>
         /// <returns></returns>
         FetSocketTraps GetAllSocketTraps();
 
         /// <summary>
-        /// Gets all socket traps.
+        ///     Gets all socket traps.
         /// </summary>
         /// <param name="filter">The filter.</param>
         /// <returns></returns>
         FetSocketTraps GetAllSocketTraps(FetSocketTrapFilter filter);
 
         /// <summary>
-        /// Gets the node alert group.
+        ///     Gets the node alert group.
         /// </summary>
         /// <returns></returns>
         List<FetSocketTrapGroupView> GetNodeAlertGroup();
 
         /// <summary>
-        /// Gets the node alert group.
+        ///     Gets the node alert group.
         /// </summary>
         /// <param name="filter">The filter.</param>
         /// <returns></returns>
         List<FetSocketTrapGroupView> GetNodeAlertGroup(FetSocketTrapFilter filter);
 
         /// <summary>
-        /// Updates the raw log.
+        ///     Updates the raw log.
         /// </summary>
         void UpdateRawLog();
 
