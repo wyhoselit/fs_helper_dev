@@ -18,11 +18,11 @@ namespace Foreshow.Helper.Communication.Mail
 
         public static Attachment[] ToAttachments(this IList<string> filePaths)
         {
+            var attachments = new List<Attachment>();
             if (!filePaths.Any())
             {
-                return null;
+                return attachments.ToArray();
             }
-            var attachments = new List<Attachment>();
 
             foreach (var filePath in filePaths)
             {

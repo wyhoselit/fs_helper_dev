@@ -66,6 +66,7 @@ namespace Foreshow.Helper.Communication.Mail
             IList<string> attachments,
             string bodyForAntiSpam = null)
         {
+            attachments = attachments.IsNull() ? new List<string>() : attachments;
             return SendAsync(mailSender,
                 from, to,
                 subject, body, bodyForAntiSpam
@@ -107,6 +108,7 @@ namespace Foreshow.Helper.Communication.Mail
             , string subject, string body, IList<string> attachments,
             string bodyForAntiSpam = null)
         {
+            attachments = attachments.IsNull() ? new List<string>() : attachments;
             return SendAsync(mailSender,
                 fromMailAddress, addresses,
                 subject, body, bodyForAntiSpam,
@@ -214,6 +216,7 @@ namespace Foreshow.Helper.Communication.Mail
             string body, IList<string> attachments,
             string bodyForAntiSpam = null)
         {
+            attachments = attachments.IsNull() ? new List<string>() : attachments;
             return SendAsync(mailSender
                 , fromMailAddress, addresses
                 , ccAddresses
@@ -248,6 +251,7 @@ namespace Foreshow.Helper.Communication.Mail
             IList<string> attachments,
             string bodyForAntiSpam = null)
         {
+            attachments = attachments.IsNull() ? new List<string>() : attachments;
             return SendSeparatelyAsync(mailSender,
                 fromMailAddress, addresses,
                 subject, body, bodyForAntiSpam,

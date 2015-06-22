@@ -1,6 +1,7 @@
 ﻿#region
 
 using System;
+using System.Linq;
 using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -44,5 +45,38 @@ namespace Foreshow.Helper.Communication.Mail.Tests
                 Assert.Fail();
             }
         }
+        [TestMethod]
+        public void MailSenderAttachTest()
+        {
+            try
+            {
+                var smtpServer = "foreshow.com.tw";
+                var username = "";
+                var password = "";
+
+                var mailSenderSettings = new MailSenderSettings(smtpServer, 25
+                    , username, password);
+                IMailSender mailSender = new MailSender(mailSenderSettings);
+                //var attachList = null;
+                var mailFrom = "slowhand_huang@foreshow.com.tw";
+                var mailTo = "slowhand_huang@foreshow.com.tw";
+                var subject = "Test from Test";
+                var body = "Body";
+                mailSender.Send(
+                    mailFrom,
+                    mailTo.Split(';').ToList(),
+                    subject,
+                    body + "\n" + DateTime.Now.ToString("MMMM/dd HH:mm:ss"),
+                     "".Split(';').ToList()
+                    );
+            
+            }
+            catch (Exception exp)
+            {
+                Console.WriteLine(exp.Message);
+                Assert.Fail();
+            }
+        }
+
     }
 }

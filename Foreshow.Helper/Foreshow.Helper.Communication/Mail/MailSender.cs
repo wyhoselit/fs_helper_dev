@@ -135,6 +135,7 @@ namespace Foreshow.Helper.Communication.Mail
             IList<string> attachments,
             string bodyForAntiSpam = null)
         {
+            attachments = attachments.IsNull() ? new List<string>() : attachments;
             Send(SmtpClient, from, to, subject, body, bodyForAntiSpam, attachments.ToAttachments());
         }
 
@@ -174,7 +175,7 @@ namespace Foreshow.Helper.Communication.Mail
                     DeliveryNotificationOptions = DeliveryNotificationOptions.OnFailure
                 };
 
-                if (attachments.Any())
+                if (attachments.IsNotNull() && attachments.Any())
                 {
                     foreach (var attachment in attachments)
                     {
@@ -208,6 +209,7 @@ namespace Foreshow.Helper.Communication.Mail
             , string subject, string body, IList<string> attachments,
             string bodyForAntiSpam = null)
         {
+            attachments = attachments.IsNull() ? new List<string>() : attachments;
             Send(SmtpClient,
                 fromMailAddress, addresses,
                 subject, body, bodyForAntiSpam, attachments.ToAttachments());
@@ -279,6 +281,7 @@ namespace Foreshow.Helper.Communication.Mail
             string body, IList<string> attachments,
             string bodyForAntiSpam = null)
         {
+            attachments = attachments.IsNull() ? new List<string>() : attachments;
             Send(SmtpClient
                 , fromMailAddress, addresses
                 , ccAddresses
@@ -313,6 +316,7 @@ namespace Foreshow.Helper.Communication.Mail
             IList<string> attachments,
             string bodyForAntiSpam = null)
         {
+            attachments = attachments.IsNull() ? new List<string>() : attachments;
             SendSeparately(SmtpClient,
                 fromMailAddress, addresses, subject, body, bodyForAntiSpam, attachments.ToAttachments()
                 );
