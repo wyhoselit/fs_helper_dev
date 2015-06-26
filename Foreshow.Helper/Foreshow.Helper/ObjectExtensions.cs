@@ -1,6 +1,7 @@
 ﻿#region
 
 using System;
+using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Xml.Serialization;
@@ -66,9 +67,9 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-        public static void WriteBinaryFile<T>(this T objectToWrite, string filePath, bool append = false)
+        public static OperationStatus WriteBinaryFile<T>(this T objectToWrite, string filePath, bool append = false)
         {
-            WriteToBinaryFile(filePath, objectToWrite, append);
+            return WriteToBinaryFile(filePath, objectToWrite, append);
         }
 
         /// <summary>
@@ -98,13 +99,23 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-        public static void WriteToBinaryFile<T>(string filePath, T objectToWrite, bool append = false)
+        public static OperationStatus WriteToBinaryFile<T>(string filePath, T objectToWrite, bool append = false)
         {
-            using (Stream stream = File.Open(filePath, append ? FileMode.Append : FileMode.Create))
+            var opStatus = new OperationStatus {Status = true};
+            try
             {
-                var binaryFormatter = new BinaryFormatter();
-                binaryFormatter.Serialize(stream, objectToWrite);
+                using (Stream stream = File.Open(filePath, append ? FileMode.Append : FileMode.Create))
+                {
+                    var binaryFormatter = new BinaryFormatter();
+                    binaryFormatter.Serialize(stream, objectToWrite);
+                }
             }
+            catch (Exception exp)
+            {
+                opStatus = OperationStatus.CreateFromException("save Binary File Exception for " + filePath, exp);
+            }
+            return opStatus;
+
         }
 
 
@@ -152,9 +163,9 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-        public static void WriteXmlFile<T>(this T objectToWrite, string filePath, bool append = false) where T : new()
+        public static OperationStatus WriteXmlFile<T>(this T objectToWrite, string filePath, bool append = false) where T : new()
         {
-            WriteToXmlFile(filePath, objectToWrite, append);
+           return WriteToXmlFile(filePath, objectToWrite, append);
         }
 
         /// <summary>
@@ -176,20 +187,28 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-        public static void WriteToXmlFile<T>(string filePath, T objectToWrite, bool append = false) where T : new()
+        public static OperationStatus WriteToXmlFile<T>(string filePath, T objectToWrite, bool append = false) where T : new()
         {
+            var optStatus = new OperationStatus {Status = true};
             TextWriter writer = null;
             try
             {
+                if (!Directory.Exists(filePath.GetFolder())) Directory.CreateDirectory(filePath.GetFolder());
+
                 var serializer = new XmlSerializer(typeof (T));
                 writer = new StreamWriter(filePath, append);
                 serializer.Serialize(writer, objectToWrite);
+            }
+            catch (Exception exp)
+            {
+                optStatus = OperationStatus.CreateFromException("save XML Exception for " + filePath, exp);
             }
             finally
             {
                 if (writer != null)
                     writer.Close();
             }
+            return optStatus;
         }
 
         /// <summary>
@@ -247,10 +266,10 @@ namespace Foreshow.Helper
         ///     to the file.
         /// </param>
         /// <param name="jsonFormat">The json format.</param>
-        public static void WriteJsonFile<T>(this T objectToWrite, string filePath, bool append = false,
+        public static OperationStatus WriteJsonFile<T>(this T objectToWrite, string filePath, bool append = false,
             JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
         {
-            WriteToJsonFile(filePath, objectToWrite, append, jsonFormat);
+           return WriteToJsonFile(filePath, objectToWrite, append, jsonFormat);
         }
 
         /// <summary>
@@ -273,12 +292,16 @@ namespace Foreshow.Helper
         ///     to the file.
         /// </param>
         /// <param name="jsonFormat">The json format.</param>
-        public static void WriteToJsonFile<T>(string filePath, T objectToWrite, bool append = false,
+        public static OperationStatus WriteToJsonFile<T>(string filePath, T objectToWrite, bool append = false,
             JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
         {
+            var optStatus = new OperationStatus {Status = true};
+
             TextWriter writer = null;
             try
             {
+                if (!Directory.Exists(filePath.GetFolder())) Directory.CreateDirectory(filePath.GetFolder());
+
                 if (Directory.Exists(filePath.GetFolder()))
                 {
                     var contentsToWriteToFile = JsonConvert.SerializeObject(objectToWrite, jsonFormat.ToFormatting());
@@ -287,16 +310,25 @@ namespace Foreshow.Helper
                 }
                 else
                 {
+                    optStatus.Message = "WriteToJsonFile: No Directory Found. " + filePath;
+                    optStatus.Status = false;
                     Logger.Warn("WriteToJsonFile: No Directory Found. ".AddString(
                         filePath
                         ));
                 }
             }
+            catch (Exception exp)
+            {
+                optStatus = OperationStatus.CreateFromException("save Json Exception for " + filePath, exp);
+            }
             finally
             {
+                
                 if (writer != null)
                     writer.Close();
+                //((IDisposable)writer).Dispose();
             }
+            return optStatus;
         }
 
         /// <summary>

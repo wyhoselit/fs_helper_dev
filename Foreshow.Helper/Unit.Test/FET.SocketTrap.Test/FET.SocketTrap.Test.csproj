@@ -36,10 +36,10 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Foreshow.Helper">
-      <HintPath>..\..\FSLibs\Foreshow.Helper.dll</HintPath>
+      <HintPath>..\..\Foreshow.Helper\bin\Release\FSLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Model">
-      <HintPath>..\..\FSLibs\Foreshow.Helper.Model.dll</HintPath>
+      <HintPath>..\..\Foreshow.Helper.Model\bin\Release\FSLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
     <Reference Include="System" />
   </ItemGroup>

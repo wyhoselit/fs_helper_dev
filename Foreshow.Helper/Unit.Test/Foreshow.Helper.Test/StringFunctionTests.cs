@@ -1,6 +1,7 @@
 ﻿using System;
 using System.CodeDom;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -9,6 +10,19 @@ namespace Foreshow.Helper.Test
     [TestClass]
     public class StringFunctionTests
     {
+        [TestMethod]
+        public void TestFileNameReplace()
+        {
+            var fileName = @"\\scom-1\c$\mis\WBIS\WBIS\WBIS.LOG";
+            Console.WriteLine(fileName.GetFileName());
+            Console.WriteLine(fileName.Extension());
+            var newFileName = fileName.GetFileName().ToUpper().Replace(fileName.Extension().ToUpper()
+                , "_" + DateTime.Now.ToString("yyyyMMddHHmmss") + fileName.Extension().ToUpper()
+                );
+            Console.WriteLine(newFileName);
+            
+            Console.WriteLine(@"C\n".Replace(@"\n" , "<BR/>") );
+        }
         [TestMethod]
         public void argToValueTests()
         {

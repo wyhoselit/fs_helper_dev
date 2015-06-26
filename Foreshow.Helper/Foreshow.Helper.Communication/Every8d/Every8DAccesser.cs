@@ -164,17 +164,11 @@ namespace Foreshow.Helper.Communication.Every8d
                 var result = _every8DService.sendSMS(SessionKey, subject, content, mobile, sendTime);
                 if (!result.StartsWith("-"))
                 {
-                    /* 
-					 * 傳送成功 回傳字串內容格式為：CREDIT,SENDED,COST,UNSEND,BATCH_ID，各值中間以逗號分隔。
-					 * CREDIT：發送後剩餘點數。負值代表發送失敗，系統無法處理該命令
-					 * SENDED：發送通數。
-					 * COST：本次發送扣除點數
-					 * UNSEND：無額度時發送的通數，當該值大於0而剩餘點數等於0時表示有部份的簡訊因無額度而無法被發送。
-					 * BATCH_ID：批次識別代碼。為一唯一識別碼，可藉由本識別碼查詢發送狀態。格式範例：220478cc-8506-49b2-93b7-2505f651c12e
-					 */
-                    var resultList = result.Split(',').ToList();
-                    Credit = Convert.ToDouble(resultList[0]);
-                    BatchId = resultList[4];
+                    var e8DSentDetail = new E8DSentDetail(result);
+                    optStatus.Data = e8DSentDetail;
+
+                    Credit = e8DSentDetail.Credit;
+                    BatchId = e8DSentDetail.BatchId;
                     optStatus.Status = true;
                 }
                 else

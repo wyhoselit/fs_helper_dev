@@ -55,6 +55,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Every8d\E8DSentDetail.cs" />
     <Compile Include="Every8d\Every8DAccesser.cs" />
     <Compile Include="Every8d\Every8DAsyncExtensions.cs" />
     <Compile Include="Every8d\XmlExtensions.cs" />

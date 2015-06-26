@@ -66,15 +66,15 @@ namespace Foreshow.Helper.Model
 
         public void DebugPrint()
         {
-            Debug.Print(Message);
-            Debug.Print(ExceptionStackTrace);
-            Debug.Print(ExceptionMessage);
-            Debug.Print(ExceptionInnerMessage);
-            Debug.Print(ExceptionInnerStackTrace);
+//            Debug.Print(Message);
+//            Debug.Print(ExceptionStackTrace);
+//            Debug.Print(ExceptionMessage);
+//            Debug.Print(ExceptionInnerMessage);
+//            Debug.Print(ExceptionInnerStackTrace);
             foreach (string message in Messages)
             {
                 Logger.Debug("OperationStatus: " + message);
-                Debug.Print(message);
+//                Debug.Print(message);
             }
         }
 

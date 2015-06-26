@@ -492,6 +492,27 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
+        /// Simple text to HTML format.
+        /// </summary>
+        /// <param name="s">The sting to convert.</param>
+        /// <returns>html coded string.</returns>
+        public static string ToHtml(this string s)
+        {
+            s = HttpUtility.HtmlEncode(s);
+            s = s.Replace(@"\n", Environment.NewLine);
+            
+//            var html = String.Empty;
+//
+//            foreach (var l in s.Split(Environment.NewLine))
+//            {
+//                    html.Add("<p>{0}</p>".FormatString(l));
+//            }
+            
+            s = s.Replace(Environment.NewLine, "<BR />"+ Environment.NewLine);
+            s = s.Replace("  ", " &nbsp;");
+            return s;
+        }
+        /// <summary>
         ///     Formats the specified format.
         /// </summary>
         /// <param name="format">The format.</param>
