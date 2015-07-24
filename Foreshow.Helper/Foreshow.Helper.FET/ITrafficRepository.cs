@@ -1,5 +1,6 @@
 ﻿#region
 
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
@@ -83,6 +84,9 @@ namespace Foreshow.Helper.FET
         /// <returns>TrafficNodes.</returns>
         TrafficNodes GetTrafficNodes(TrafficFilter trafficFilter);
 
+        TrafficNodes GetInCompleteNodes();
+        TrafficNodes GetInCompleteNodes(TrafficFilter trafficFilter);
+
         /// <summary>
         ///     Gets the traffic single node.
         /// </summary>
@@ -99,17 +103,20 @@ namespace Foreshow.Helper.FET
 
         string CleanLogFolder();
 
+        [Obsolete]
         Task<TrafficNodes> UpdateTrafficLogsAsync();
         void UpdateTrafficRawLog(bool async = true);
 
         /// <summary>
         ///     Please Use UpdateRawLog Updates the traffic raw log.
         /// </summary>
+        [Obsolete]
         void UpdateTrafficRawLog();
 
         /// <summary>
         ///     Updates the raw log.
         /// </summary>
         void UpdateRawLog();
+
     }
 }

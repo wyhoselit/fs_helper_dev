@@ -38,7 +38,7 @@ namespace Foreshow.Helper.FET.Model
 
         //public virtual List<TrafficNodeData> TrafficNodeDatas { get; set; }
 
-        public string Information
+        public virtual string Information
         {
             get
             {

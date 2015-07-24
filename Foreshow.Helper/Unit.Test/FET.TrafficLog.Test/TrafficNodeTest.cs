@@ -31,7 +31,7 @@ namespace FET.TrafficLog.Test
         {
             var trafficNode = _trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
             Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
-
+            
             Console.WriteLine("FKHPE.JRT001_If<13> Node Info: \n {0}",
                 trafficNode.Information);
         }

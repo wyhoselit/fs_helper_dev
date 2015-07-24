@@ -30,6 +30,11 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper.Test", "Unit.Test\Foreshow.Helper.Test\Foreshow.Helper.Test.csproj", "{4E58CD19-7632-4D87-884F-07F430368971}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{50A22324-A7DA-46D1-A649-B9485C324C0E}"
+	ProjectSection(SolutionItems) = preProject
+		.nuget\NuGet.Config = .nuget\NuGet.Config
+		.nuget\NuGet.exe = .nuget\NuGet.exe
+		.nuget\NuGet.targets = .nuget\NuGet.targets
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper.FET.Test", "Unit.Test\Foreshow.Helper.FET.Test\Foreshow.Helper.FET.Test.csproj", "{56A2501D-4B02-4947-A91A-EFF81F96F75B}"
 EndProject
@@ -60,6 +65,12 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FET", "FET", "{FFA219FA-AFA8-47DA-B18C-FF96F874F3C0}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FSHelper", "FSHelper", "{E795395A-B25C-4694-BEB4-68F67448136F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Resources", "Resources", "{F2D34EA1-6659-4BE0-B68A-726EA69F6CFA}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "csvHelper", "csvHelper", "{D9145952-9407-4133-BF7D-A16A39242982}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CsvHelper", "Resources\csvhelper\src\CsvHelper\CsvHelper.csproj", "{968A4E7C-B1E9-457E-B1F9-A774E68926C6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -149,6 +160,10 @@ Global
 		{228EEC61-B037-43C6-A956-16C77F592BA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{228EEC61-B037-43C6-A956-16C77F592BA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{228EEC61-B037-43C6-A956-16C77F592BA5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{968A4E7C-B1E9-457E-B1F9-A774E68926C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{968A4E7C-B1E9-457E-B1F9-A774E68926C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{968A4E7C-B1E9-457E-B1F9-A774E68926C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{968A4E7C-B1E9-457E-B1F9-A774E68926C6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -175,6 +190,8 @@ Global
 		{1748E86D-80C6-492E-9652-B08F035DD210} = {08BEC2FA-8D52-44A6-A70E-FF63FAE61505}
 		{EF3247AC-26F4-439D-A4D5-936B7ADD28B0} = {E795395A-B25C-4694-BEB4-68F67448136F}
 		{228EEC61-B037-43C6-A956-16C77F592BA5} = {08BEC2FA-8D52-44A6-A70E-FF63FAE61505}
+		{D9145952-9407-4133-BF7D-A16A39242982} = {F2D34EA1-6659-4BE0-B68A-726EA69F6CFA}
+		{968A4E7C-B1E9-457E-B1F9-A774E68926C6} = {D9145952-9407-4133-BF7D-A16A39242982}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.2\lib\NET35

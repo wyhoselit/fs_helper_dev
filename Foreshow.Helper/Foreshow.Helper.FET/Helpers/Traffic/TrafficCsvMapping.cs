@@ -81,4 +81,5 @@ namespace Foreshow.Helper.FET.Helpers
             Map(m => m.ResourceLabel).Index(i);
         }
     }
+
 }

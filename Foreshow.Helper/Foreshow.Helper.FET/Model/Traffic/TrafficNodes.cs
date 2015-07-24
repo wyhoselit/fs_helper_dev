@@ -24,7 +24,7 @@ namespace Foreshow.Helper.FET.Model
             AddRange(nodes);
         }
 
-        public string Information
+        public virtual string Information
         {
             get
             {
@@ -49,7 +49,7 @@ namespace Foreshow.Helper.FET.Model
             get { return new DateRange(this.Min(s => s.Time), this.Max(s => s.Time)); }
         }
 
-        public SummaryAnalysis SummaryAnalysis
+        public virtual SummaryAnalysis SummaryAnalysis
         {
             get { return this.GetSummaryAnalysis(); }
         }

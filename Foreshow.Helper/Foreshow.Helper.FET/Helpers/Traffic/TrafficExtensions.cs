@@ -28,6 +28,103 @@ namespace Foreshow.Helper.FET.Helpers
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
         private static readonly TrafficNodesMemories TrafficNodesMemories = new TrafficNodesMemories();
 
+        public static TrafficInComplete ToTrafficLogInComplete(this TrafficNode trafficNode)
+        {
+            return new TrafficInComplete
+            {
+                Id = trafficNode.NetworkNodeId,
+                Time = trafficNode.Time.ToString("O"),
+                CpuLoading = trafficNode.CpuLoading.ToString(),
+                MemoryLoading = trafficNode.MemoryLoading.ToString(),
+                InterfaceInboundPPS = trafficNode.InterfaceInboundPPS.ToString(),
+                InterfaceOutboundPPS = trafficNode.InterfaceOutboundPPS.ToString(),
+                UniversalInboundErrorPDU = trafficNode.UniversalInboundErrorPDU.ToString(),
+                UniversalOutboundErrorPDU = trafficNode.UniversalOutboundErrorPDU.ToString(),
+                UniversalThroughputInboundBPS = trafficNode.UniversalThroughputInboundBPS.ToString(),
+                UniversalThroughputOutboundBPS = trafficNode.UniversalThroughputOutboundBPS.ToString(),
+                ResourceAPIfStatus = trafficNode.ResourceAPIfStatus,
+           };
+        }
+        public static void SaveInCompleteCsv(this TrafficNodes trafficNodes, string fileName)
+        {
+            try
+            {
+                var emptyList = trafficNodes.GetEmptyValue();
+                if (!emptyList.Any())
+                {
+                    Logger.Debug("No empty List.");
+                    return;
+                }
+
+                Logger.Info("SaveUnCompleteCsv: {0},with # rows: {1}".FormatString(
+                    fileName,
+                    emptyList.Count()
+                    ));
+                var unComplete = emptyList.ToTrafficLogInComplete();
+
+                unComplete.WriteJsonFile(fileName+".json");
+
+                using (var writer = new CsvWriter(File.CreateText(fileName + "_TrafficLogRaw.csv")))
+                {
+                    writer.WriteRecords(emptyList.ToTrafficLogRawFormats());
+                }
+
+
+                using (var writer = new CsvWriter(File.CreateText(fileName + "_inComplete.csv")))
+                {
+                    writer.Configuration.HasHeaderRecord = false;
+
+                    writer.WriteRecords(unComplete);
+                }
+                
+                
+                using (var writer = new CsvWriter(File.CreateText(fileName + "_Custom.csv")))
+                {
+
+                    foreach (var trafficUnComplete in unComplete)
+                    {
+                        writer.WriteField(trafficUnComplete.Id);
+                        writer.WriteField(trafficUnComplete.Time);
+                        writer.NextRecord();
+                    }
+                }
+
+              
+
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveUnCompleteCsv Error ", exp);
+            }
+        }
+        public static List<TrafficInComplete> ToTrafficLogInComplete(this TrafficNodes trafficNodes)
+        {
+            return trafficNodes.Select(raw => raw.ToTrafficLogInComplete()).ToList();
+        }
+        public static TrafficLogRawFormat ToTrafficLogRawFormat(this TrafficNode trafficNode)
+        {
+            return new TrafficLogRawFormat
+            {
+                Group = trafficNode.Group,
+                Id = trafficNode.NetworkNodeId,
+                Time = trafficNode.Time.ToString("O"),
+                CpuLoading = trafficNode.CpuLoading.ToString(),
+                MemoryLoading = trafficNode.MemoryLoading.ToString(),
+                InterfaceInboundPPS = trafficNode.InterfaceInboundPPS.ToString(),
+                InterfaceOutboundPPS = trafficNode.InterfaceOutboundPPS.ToString(),
+                UniversalInboundErrorPDU = trafficNode.UniversalInboundErrorPDU.ToString(),
+                UniversalOutboundErrorPDU = trafficNode.UniversalOutboundErrorPDU.ToString(),
+                UniversalThroughputInboundBPS = trafficNode.UniversalThroughputInboundBPS.ToString(),
+                UniversalThroughputOutboundBPS = trafficNode.UniversalThroughputOutboundBPS.ToString(),
+                ResourceAPIfSpeed = trafficNode.ResourceAPIfSpeed.ToString(),
+                ResourceAPIfStatus = trafficNode.ResourceAPIfStatus,
+                ResourceAPIfType = trafficNode.ResourceAPIfType,
+                ResourceSysName = trafficNode.ResourceSysName,
+                ResourceAPIfName = trafficNode.ResourceAPIfName,
+                ResourceName = trafficNode.ResourceName,
+                ResourceLabel = trafficNode.ResourceLabel
+            };
+        }
         public static TrafficLogRawFormat ToTrafficLogRadomRaw(this TrafficNode trafficNode)
         {
             var rand = new Random();
@@ -54,7 +151,7 @@ namespace Foreshow.Helper.FET.Helpers
             };
         }
 
-        public static void SaveToCsv(this IEnumerable<TrafficLogRawFormat> rawList, string fileName)
+        public static void SaveToCsv(this List<TrafficLogRawFormat> rawList, string fileName)
         {
             try
             {
@@ -71,10 +168,13 @@ namespace Foreshow.Helper.FET.Helpers
                 Logger.Error("SaveToCsv Error ", exp);
             }
         }
-
-        public static IEnumerable<TrafficLogRawFormat> ToTrafficLogRawFormats(this TrafficNodes trafficNodes)
+        public static List<TrafficLogRawFormat> ToTrafficLogRawFormats(this TrafficNodes trafficNodes)
         {
-            return trafficNodes.Select(raw => raw.ToTrafficLogRadomRaw());
+            return trafficNodes.Select(raw => raw.ToTrafficLogRawFormat()).ToList();
+        }
+        public static List<TrafficLogRawFormat> ToTrafficLogRawRandomFormats(this TrafficNodes trafficNodes)
+        {
+            return trafficNodes.Select(raw => raw.ToTrafficLogRadomRaw()).ToList();
         }
 
         public static TrafficLogRawFormat GetSimulateTrafficRaw(this TrafficNodes trafficNodes)
@@ -329,8 +429,8 @@ namespace Foreshow.Helper.FET.Helpers
                     || n.UniversalOutboundErrorPDU.IsNull() || n.UniversalOutboundErrorPDU < 0
                     || n.UniversalThroughputInboundBPS.IsNull() || n.UniversalThroughputInboundBPS < 0
                     || n.UniversalThroughputOutboundBPS.IsNull() || n.UniversalThroughputOutboundBPS < 0
-                    || n.CpuLoading.IsNull() || n.CpuLoading < 0
-                    || n.MemoryLoading.IsNull() || n.MemoryLoading < 0
+//                    || n.CpuLoading.IsNull() || n.CpuLoading < 0
+//                    || n.MemoryLoading.IsNull() || n.MemoryLoading < 0
                 ).ToList().ToTrafficNodes();
         }
 
@@ -547,7 +647,7 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static double? AvgNodes(this IEnumerable<double?> list)
         {
-            var vals = list.ToString();
+            var vals = list.ToList();
             if (vals.All((n => n < 0 || n.IsNull()))) return -1;
 
             return vals.Where(v => v > 0)

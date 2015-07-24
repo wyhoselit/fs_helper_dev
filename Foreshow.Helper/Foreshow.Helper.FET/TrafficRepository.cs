@@ -137,6 +137,19 @@ namespace Foreshow.Helper.FET
             return trafficNodes.Filter(filter);
         }
 
+        public TrafficNodes GetInCompleteNodes()
+        {
+            return GetInCompleteNodes(new TrafficFilter());
+        }
+
+        public TrafficNodes GetInCompleteNodes(TrafficFilter trafficFilter)
+        {
+            var trafficNodes = GetCacheNodes();
+            Logger.Debug("GetInCompleteNodes: ");
+            if(! trafficNodes.Any()) return  new TrafficNodes();
+            AsyncCompleted();
+            return trafficNodes.GetEmptyValue();
+        }
         #endregion Call Method TrafficNode
 
         #region Call Method TrafficGroup
@@ -238,7 +251,7 @@ namespace Foreshow.Helper.FET
             for (var i = 0; i < loop; i++)
             {
                 Logger.Info("SaveLogSimulation: Create Sample Raw Log.");
-                trafficRawSample.AddRange(trafficNodes.ToTrafficLogRawFormats());
+                trafficRawSample.AddRange(trafficNodes.ToTrafficLogRawRandomFormats());
 
                 Thread.Sleep(10000);
             }
@@ -268,7 +281,7 @@ namespace Foreshow.Helper.FET
             }
 
             _trafficNodes = _trafficEngine.GetTrafficNodes();
-
+            
             if (_configuration.UpdateLogOnCall)
             {
                 // Need to Check any new Raw data.
@@ -310,5 +323,8 @@ namespace Foreshow.Helper.FET
         #endregion Call Async Method
 
         #endregion UpdateTrafficLog
+
+
+
     }
 }

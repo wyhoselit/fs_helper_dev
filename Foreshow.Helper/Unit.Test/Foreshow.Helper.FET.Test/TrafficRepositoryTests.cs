@@ -10,6 +10,7 @@ using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Foreshow.Helper.FET;
 
 #endregion
 
@@ -268,7 +269,17 @@ namespace Foreshow.Helper.FET.Tests
         #endregion
 
         #region TrafficNode
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNode.InComplete")]
+        public void GetInCompleteNodesTest()
+        {
+            var trafficNodes = _trafficRepo.GetInCompleteNodes(); 
+            Assert.AreNotEqual(0, trafficNodes.Count);
 
+            trafficNodes.SaveInCompleteCsv(@"D:\FET\Incompletelist");
+
+            trafficNodes.PrintTrafficNode("Sample of InComplete Nodes");
+        }
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNode")]
         public void GetTrafficNodeSingleTest()
@@ -736,6 +747,8 @@ namespace Foreshow.Helper.FET.Tests
         }
 
         #endregion
+
+
     }
 
     public static class PrintExtensionsTrafficNode
