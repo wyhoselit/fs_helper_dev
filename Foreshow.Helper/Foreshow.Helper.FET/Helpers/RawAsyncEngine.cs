@@ -244,12 +244,17 @@ namespace Foreshow.Helper.FET.Helpers
                 case "TrafficNode":
                 case "TrafficNodes":
                     var trafficNodes = new List<TrafficNode>();
-                    foreach (var thislogHistory in logHistoryList)
-                    {
-                        var nodes = (TrafficNodes) thislogHistory.Data; // as TrafficNodes;
+//                    only get last file, dont combile it.
 
-                        trafficNodes.AddRange(nodes);
-                    }
+                    var lastData = (TrafficNodes)
+                        logHistoryList
+                            .OrderBy(o => o.TimeRange.End)
+                            .Last()
+                            .Data;
+
+                    trafficNodes.AddRange(
+                        lastData
+                        );
                     logHistory = trafficNodes.ToGroupByNodeId().ToLogHistory();
                     break;
                 case "LogStatusNode":
