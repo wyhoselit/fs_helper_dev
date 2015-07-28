@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.Model;
 
 #endregion
@@ -183,6 +184,17 @@ namespace Foreshow.Helper.FET.Model
                 return Path.Combine(indexFolder, @"Index");
             }
         }
+
+        public virtual string IndexFileLock
+        {
+            get { return IndexFile + ".lock"; }
+        }
+
+        
+
+        public virtual List<string> CurrentLogs { get; set; }
+
+        public virtual List<LogFileIndex> LogIndex { get; set; }
 
         public override string ToString()
         {

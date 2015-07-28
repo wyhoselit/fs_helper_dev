@@ -15,12 +15,16 @@ namespace Foreshow.Helper.FET.Tests
     {
         
         /// <summary>
-        ///     The _traffic repo we call in this class.
+        ///     The _logStatus repo that we call in this class.
         /// </summary>
         private readonly LogStatusRepository _logStatusRepo = new LogStatusRepository(GetConfig());
         private static LogFileConfiguration GetConfig()
         {
-            return LogFileConfiguration.LogFolderSet(@"SampleLog\LogStatus");
+            return new LogFileConfiguration
+            {
+                LogFolder = @"SampleLog\LogStatus",
+                LogFormatType = LogFormatType.Overwrite
+            };
         }
 
 
@@ -211,6 +215,12 @@ namespace Foreshow.Helper.FET.Tests
         }
 
 
+        [TestMethod]
+        [TestCategory("LogStatus.Repo.Update")]
+        public void UpdateLogStatusRawLogTest()
+        {
+            _logStatusRepo.UpdateRawLog();
+        }
     }
 
     public static class PrintExtensionsLogStatus

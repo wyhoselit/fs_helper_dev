@@ -134,7 +134,8 @@ namespace Foreshow.Helper.FET.Helpers.Tests
         public void SaveIndexFileTest()
         {
             var emptyEngine = new RawAsyncEngine();
-            emptyEngine.Configuration.SaveIndexFile(new List<LogFileIndex>());
+            emptyEngine.Configuration.LogIndex = new List<LogFileIndex>();
+            emptyEngine.Configuration.SaveIndexFile();
 
         }
 

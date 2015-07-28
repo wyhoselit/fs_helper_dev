@@ -28,7 +28,8 @@ namespace Foreshow.Helper.FET.Helpers
         public LogStatusEngine()
             : this(new LogFileConfiguration
             {
-                LogFolder = "LogStatus"
+                LogFolder = "LogStatus",
+                LogFormatType = LogFormatType.Overwrite
             })
         {
         }

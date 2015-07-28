@@ -146,10 +146,26 @@ namespace Foreshow.Helper.FET
         {
             var trafficNodes = GetCacheNodes();
             Logger.Debug("GetInCompleteNodes: ");
-            if(! trafficNodes.Any()) return  new TrafficNodes();
+            if (! trafficNodes.Any()) return new TrafficNodes();
             AsyncCompleted();
             return trafficNodes.GetEmptyValue();
         }
+
+        public List<TrafficNode> GetTrafficHistoryNodes(TrafficFilter filter)
+        {
+            var historyNodes = GetAllLogHistory();
+            var trafficNodeList = new List<TrafficNode>();
+            Logger.Debug("GetTrafficHistoryNodes: Call GetTrafficHistoryNodes ");
+            foreach (var historyNode in historyNodes)
+            {
+                var trafficNodes = historyNode.Data as TrafficNodes;
+                trafficNodeList.AddRange(
+                    trafficNodes.Filter(filter)
+                    );
+            }
+            return trafficNodeList;
+        }
+
         #endregion Call Method TrafficNode
 
         #region Call Method TrafficGroup
@@ -238,6 +254,12 @@ namespace Foreshow.Helper.FET
 
         #endregion Call Method TrafficGroup
 
+        public List<LogHistory> GetAllLogHistory()
+        {
+            var rawEngine = new RawAsyncEngine(_configuration);
+            return rawEngine.GetAllLogHistory();
+        }
+
         public void SaveLogSimulation(int loop = 5)
         {
             SaveLogSimulation(GetCacheNodes(), loop);
@@ -281,7 +303,7 @@ namespace Foreshow.Helper.FET
             }
 
             _trafficNodes = _trafficEngine.GetTrafficNodes();
-            
+
             if (_configuration.UpdateLogOnCall)
             {
                 // Need to Check any new Raw data.
@@ -298,6 +320,7 @@ namespace Foreshow.Helper.FET
         ///     Updates the traffic raw log.
         /// </summary>
         /// <param name="async">if set to <c>true</c> [asynchronous].</param>
+        [Obsolete]
         public void UpdateTrafficRawLog(bool async = true)
         {
             var rawAsyncEngine = new RawAsyncEngine(_configuration);
@@ -323,8 +346,5 @@ namespace Foreshow.Helper.FET
         #endregion Call Async Method
 
         #endregion UpdateTrafficLog
-
-
-
     }
 }

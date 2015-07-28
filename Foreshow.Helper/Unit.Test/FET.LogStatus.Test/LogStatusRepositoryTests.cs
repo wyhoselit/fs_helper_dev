@@ -17,16 +17,18 @@ namespace FET.TrafficLog.Test
     [TestClass]
     public class LogStatusRepositoryTests
     {
-        private static readonly LogFileConfiguration CONFIG = new LogFileConfiguration
-        {
-            LogFolder = @"SampleLog\LogStatus"
-        };
-
         /// <summary>
-        ///     The _traffic repo we call in this class.
+        /// The _log status repo that we call in this class.
         /// </summary>
-        private readonly LogStatusRepository _logStatusRepo = new LogStatusRepository(CONFIG);
-
+        private readonly LogStatusRepository _logStatusRepo = new LogStatusRepository(GetConfig());
+        private static LogFileConfiguration GetConfig()
+        {
+            return new LogFileConfiguration
+            {
+                LogFolder = @"SampleLog\LogStatus",
+                LogFormatType = LogFormatType.Overwrite
+            };
+        }
 
         [TestMethod]
         [TestCategory("LogStatus.Repo.Raw")]
@@ -100,6 +102,14 @@ namespace FET.TrafficLog.Test
                 File.Copy(logFileIndex.CurrentFileName, tmpLog, true);
             }
         }
+
+        [TestMethod]
+        [TestCategory("LogStatus.Repo.Update")]
+        public void UpdateLogStatusRawLogTest()
+        {
+            _logStatusRepo.UpdateRawLog();
+        }
+
     }
 
 

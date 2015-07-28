@@ -73,6 +73,8 @@ namespace Foreshow.Helper.FET.Helpers
             //return tasks.First().Result;
         }
 
+        
+
         private LogHistory GetLastHistoryData() //class can return null
         {
             //http://stackoverflow.com/questions/302096/how-can-i-return-null-from-a-generic-method-in-c
@@ -94,6 +96,41 @@ namespace Foreshow.Helper.FET.Helpers
                     _configuration.LogFolderInformation()
                 );
             Logger.Info(message);
+            return null;
+        }
+
+        public List<LogHistory> GetAllLogHistory()
+        {
+            IFileHelper fileHelper = new FileHelper();
+            var logHistoryList = new List<LogHistory>();
+            try
+            {
+                //No file Folder return null
+                if (!Directory.Exists(_configuration.HistoryFolder)) return logHistoryList;
+
+                IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder, ".bin").ToList();
+                if (!historyFiles.Any())
+                {
+                    Logger.Info("GetAllLogHistory: No Cache File in {0}.".FormatString(
+                        _configuration.HistoryFolder
+                        ));
+                    return logHistoryList;
+                }
+                Logger.Debug("GetAllLogHistory: There are {0} cache Files in {1}".FormatString(
+                    historyFiles.Count(),
+                    _configuration.HistoryFolder
+                    ));
+
+                return historyFiles
+                    .Select(s => s.FullName)
+                    .Select(GetLogHistory)
+                    .Where(nodeHistroy => nodeHistroy.Data.IsNotNull()).ToList();
+
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllLogHistory: GetAllLogHistory Error", exp);
+            }
             return null;
         }
 
@@ -502,6 +539,13 @@ namespace Foreshow.Helper.FET.Helpers
                 // may be other unknown backup files to delete??
                 _configuration.CleanLogBackup();
 //                Logger.Debug("SaveCacheProcess: Clean LogBackup");
+                _configuration.CleanBkFiles();
+
+//                purge older file.
+//                _configuration.PurgeOlderFiles();
+
+//                all update. delete lock
+                File.Delete(_configuration.IndexFileLock);
             }
             else
             {

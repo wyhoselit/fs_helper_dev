@@ -10,7 +10,6 @@ using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Foreshow.Helper.FET;
 
 #endregion
 
@@ -44,6 +43,20 @@ namespace Foreshow.Helper.FET.Tests
         {
             _trafficRepo.SaveLogSimulation(10);
             Console.WriteLine(_trafficRepo.Configuration.LogFolderInformation());
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.History.All")]
+        public void GetTrafficHistoryNodesTest()
+        {
+            var filter = new TrafficFilter
+            {
+//                GroupId = "FKHPE.JRT",
+                NetworkNodeId = "FKHPE.JRT004_If<509>"
+            };
+            var trafficHistoryNodes = _trafficRepo.GetTrafficHistoryNodes(filter);
+            Assert.AreNotEqual(0, trafficHistoryNodes.Count);
+            trafficHistoryNodes.PrintTrafficNode();
         }
 
         #region  TrafficRepo
@@ -263,23 +276,26 @@ namespace Foreshow.Helper.FET.Tests
         [TestCategory("Traffic.Repo.Update")]
         public void UpdateTrafficRawLogTest()
         {
+//            _trafficRepo.Configuration.LogFormatType = LogFormatType.Overwrite;
             _trafficRepo.UpdateRawLog();
         }
 
         #endregion
 
         #region TrafficNode
+
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNode.InComplete")]
         public void GetInCompleteNodesTest()
         {
-            var trafficNodes = _trafficRepo.GetInCompleteNodes(); 
+            var trafficNodes = _trafficRepo.GetInCompleteNodes();
             Assert.AreNotEqual(0, trafficNodes.Count);
 
             trafficNodes.SaveInCompleteCsv(@"D:\FET\Incompletelist");
 
             trafficNodes.PrintTrafficNode("Sample of InComplete Nodes");
         }
+
         [TestMethod]
         [TestCategory("Traffic.Repo.TrafficNode")]
         public void GetTrafficNodeSingleTest()
@@ -747,8 +763,6 @@ namespace Foreshow.Helper.FET.Tests
         }
 
         #endregion
-
-
     }
 
     public static class PrintExtensionsTrafficNode
