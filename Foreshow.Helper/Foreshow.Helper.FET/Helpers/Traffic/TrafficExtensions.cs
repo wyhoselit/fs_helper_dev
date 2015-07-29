@@ -61,36 +61,12 @@ namespace Foreshow.Helper.FET.Helpers
                     emptyList.Count()
                     ));
                 var unComplete = emptyList.ToTrafficLogInComplete();
-
-                unComplete.WriteJsonFile(fileName+".json");
-
-                using (var writer = new CsvWriter(File.CreateText(fileName + "_TrafficLogRaw.csv")))
+                
+                using (var writer = new CsvWriter(File.CreateText(fileName + ".inComplete")))
                 {
-                    writer.WriteRecords(emptyList.ToTrafficLogRawFormats());
-                }
-
-
-                using (var writer = new CsvWriter(File.CreateText(fileName + "_inComplete.csv")))
-                {
-                    writer.Configuration.HasHeaderRecord = false;
-
                     writer.WriteRecords(unComplete);
                 }
                 
-                
-                using (var writer = new CsvWriter(File.CreateText(fileName + "_Custom.csv")))
-                {
-
-                    foreach (var trafficUnComplete in unComplete)
-                    {
-                        writer.WriteField(trafficUnComplete.Id);
-                        writer.WriteField(trafficUnComplete.Time);
-                        writer.NextRecord();
-                    }
-                }
-
-              
-
             }
             catch (Exception exp)
             {

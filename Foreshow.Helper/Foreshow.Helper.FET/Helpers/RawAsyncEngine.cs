@@ -211,6 +211,8 @@ namespace Foreshow.Helper.FET.Helpers
         }
 
 
+        [Obsolete]
+        //Todo: async have problem
         public async Task<LogHistory> UpdateAllRawHistoryAsync<T>()
         {
             var indexList = _configuration.GetIndexFileToUpdate();
@@ -327,6 +329,14 @@ namespace Foreshow.Helper.FET.Helpers
                     var rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
 
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
+                    //if inComplete save inComplete file.
+                    var emptyList = rawTrafficNodes.GetEmptyValue();
+                    if (emptyList.Any())
+                    {
+                        //save incomplete list;
+                        var inCompleteFile = Path.Combine(_configuration.InCompleteFolder, Path.GetFileNameWithoutExtension(logFile));
+                        emptyList.SaveInCompleteCsv(inCompleteFile);
+                    }
                     SaveCacheProcess(rawTrafficNodes, rawTrafficNodes, currentFile);
                     return rawTrafficNodes.ToLogHistory();
 
@@ -407,7 +417,8 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
-
+        [Obsolete]
+        //Todo: problem
         public async Task<LogHistory> ParseLogSaveHistoryAsync<T>(string logFile)
         {
             var currentFile = _configuration.LogFileProcess(logFile, LogProcessState.Lock);
@@ -421,6 +432,14 @@ namespace Foreshow.Helper.FET.Helpers
                     var rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
 
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
+                    //if inComplete save inComplete file.
+                    var emptyList = rawTrafficNodes.GetEmptyValue();
+                    if (emptyList.Any())
+                    {
+                        //save incomplete list;
+                        var inCompleteFile = Path.Combine(_configuration.InCompleteFolder, currentFile.GetFileName());
+                        emptyList.SaveInCompleteCsv(inCompleteFile);
+                    }
                     SaveCacheProcess(rawTrafficNodes, rawTrafficNodes, currentFile);
                     return rawTrafficNodes.ToLogHistory();
 

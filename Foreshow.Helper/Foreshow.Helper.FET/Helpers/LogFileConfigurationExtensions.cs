@@ -369,7 +369,7 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     case LogProcessState.Saved:
                         //Move to backup Folder;
-                        var backFile = currentIndex.CurrentFileName.GetFileName();
+                        var backFile = currentIndex.FileName.GetFileNameWithoutExtension();
                         backFile += "." + processState;
                         moveFileName = Path.Combine(config.BackupFolder, backFile);
                         break;

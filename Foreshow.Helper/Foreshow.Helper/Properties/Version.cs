@@ -6,7 +6,7 @@ namespace Foreshow.Helper
 {
     internal static class AssemblyInfo
     {
-        public const string VersionString = "1.0.60728.404";
+        public const string VersionString = "1.0.60728.528";
         public static readonly System.Version Version = new System.Version(VersionString);
     }
 }

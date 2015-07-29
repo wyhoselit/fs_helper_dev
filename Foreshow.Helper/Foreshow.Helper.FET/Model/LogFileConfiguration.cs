@@ -19,6 +19,7 @@ namespace Foreshow.Helper.FET.Model
         private string _backupFolder = @"Backup\";
         private TimeSpan _backupPeriod = TimeSpan.FromHours(1);
         private string _cacheFolder = @"Cache\";
+        private string _inCompleteFolder = @"InComplete\";
         private string _delimiter = ",";
         private string _historyFolder = @"History\";
         private TimeSpan _historyPeriod = TimeSpan.FromDays(1);
@@ -62,6 +63,25 @@ namespace Foreshow.Helper.FET.Model
                 return cacheFolder;
             }
             set { _cacheFolder = value; }
+        }
+
+        public string InCompleteFolder
+        {
+            get
+            {
+                //no Log folder; do nothing
+                if (!Directory.Exists(LogFolder)) return null;
+
+                var inCompleteFolder = _inCompleteFolder;
+                if (!inCompleteFolder.IsPathRooted())
+                    inCompleteFolder = Path.Combine(_logFolder, _inCompleteFolder);
+                if (!Directory.Exists(inCompleteFolder))
+                {
+                    Directory.CreateDirectory(inCompleteFolder);
+                }
+                return inCompleteFolder;
+            }
+            set { _inCompleteFolder = value; }
         }
 
         /// <summary>
@@ -118,7 +138,6 @@ namespace Foreshow.Helper.FET.Model
             }
             set { _backupFolder = value; }
         }
-
         /// <summary>
         ///     Gets or sets the backup save period.
         /// </summary>

@@ -143,6 +143,12 @@ namespace Foreshow.Helper
             return Path.GetFileName(value.Replace(splitWith, @"/"));
         }
 
+        public static string GetFileNameWithoutExtension(this string value, string splitWith = @"\")
+        {
+            //http://msdn.microsoft.com/en-us/library/system.io.path.getfilename.aspx
+            return Path.GetFileNameWithoutExtension(value.Replace(splitWith, @"/"));
+        }
+
         /// <summary>
         ///     Ends the with.
         /// </summary>
