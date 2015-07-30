@@ -642,7 +642,7 @@ namespace Foreshow.Helper.FET.Tests
         public void GetTrafficGroupIdListTest()
         {
             //arrange
-            var totalGroup = 112;
+//            var totalGroup = 112;
 
             var groupIdViewLists = _trafficRepo.GetTrafficGroupIdList();
             Debug.WriteLine("Number of GroupIdList {0}", groupIdViewLists.Count);

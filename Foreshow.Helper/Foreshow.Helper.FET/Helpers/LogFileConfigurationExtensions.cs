@@ -39,6 +39,7 @@ namespace Foreshow.Helper.FET.Helpers
             config.CleanLogFolderIndex();
             config.CleanCache();
             config.CleanHistory();
+            config.CleanInCompleteFolder();
             config.CleanLogBackup();
             config.CleanBkFiles();
             config.PurgeOlderFiles();
@@ -124,12 +125,16 @@ namespace Foreshow.Helper.FET.Helpers
 
             try
             {
-                var backupFiles = fileHelper.GetFilesInfo(config.BackupFolder, "");
+                var backupFiles = fileHelper
+                                .GetFilesInfo(config.BackupFolder, "")
+                                .ToList();
                 var totalSize = backupFiles.Select(s => s.Length).Sum();
 
 
                 var cleanLists = backupFiles
-                    .Where(c => DateTime.Now.Subtract(c.CreationTime) > config.BackupSavePeriod)
+                    .Where(c => 
+                        DateTime.Now.Subtract(c.CreationTime) 
+                        > config.BackupSavePeriod)
                     .Select(s => s.FullName)
                     .ToList();
                 //No file to clean
@@ -154,6 +159,51 @@ namespace Foreshow.Helper.FET.Helpers
             catch (Exception exp)
             {
                 Logger.Error("CleanLogBackup: Clean Log Backup Error", exp);
+            }
+        }
+
+        /// <summary>
+        /// Cleans the in complete folder older than history save. 
+        /// </summary>
+        /// <param name="config">The Logconfiguration.</param>
+        public static void CleanInCompleteFolder(this LogFileConfiguration config)
+        {
+            IFileHelper fileHelper = new FileHelper();
+
+            try
+            {
+                var inCompleteFiles = fileHelper
+                    .GetFilesInfo(config.InCompleteFolder, "")
+                    .ToList();
+                var totalSize = inCompleteFiles.Select(s => s.Length).Sum();
+
+
+                var cleanLists = inCompleteFiles
+                    .Where(c => DateTime.Now.Subtract(c.CreationTime) > config.HistorySavePeriod)
+                    .Select(s => s.FullName)
+                    .ToList();
+                //No file to clean
+                if (!cleanLists.Any()) return;
+
+                Logger.Debug("CleanInCompleteFolder: There are {0} Files with Total {1} sizes in {2}. #{3} to delete"
+                    .FormatString(
+                        inCompleteFiles.Count(),
+                        totalSize.ToDisplayBandwidth("Bytes"),
+                        config.InCompleteFolder,
+                        cleanLists.Count
+                    ));
+
+                foreach (var cleanList in cleanLists)
+                {
+                    fileHelper.DeleteFile(cleanList);
+                    Logger.Info("CleanInCompleteFolder: Older Backup Files: {0} deleted.".FormatString(
+                        cleanList
+                        ));
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("CleanInCompleteFolder: Clean Log Backup Error", exp);
             }
         }
 
@@ -242,8 +292,8 @@ namespace Foreshow.Helper.FET.Helpers
         {
             //Dangerous ???
             IFileHelper fileHelper = new FileHelper();
-            var olderThenSpan = config.HistorySavePeriod + new TimeSpan(7, 0, 0, 0);
-
+            var olderThenSpan = config.HistorySavePeriod + TimeSpan.FromDays(3);
+            
             var cleanLists = fileHelper.GetFilesInfo(
                 config.LogFolder, ""
                 )

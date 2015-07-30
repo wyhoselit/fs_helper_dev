@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
@@ -209,6 +210,7 @@ namespace Foreshow.Helper.FET.Helpers
 
             return logHistory;
         }
+
 
 
         [Obsolete]
@@ -556,6 +558,8 @@ namespace Foreshow.Helper.FET.Helpers
                     historyFile: historyFile);
 //                Logger.Debug("SaveCacheProcess: History Saved");
                 _configuration.CleanHistory();
+//                Clean inComplete Folder greater than history save.
+                _configuration.CleanInCompleteFolder();
 //                Logger.Debug("SaveCacheProcess: Clean History");
 
                 _configuration.CleanLogFolderIndex();
