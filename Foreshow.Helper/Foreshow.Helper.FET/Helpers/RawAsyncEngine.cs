@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
@@ -74,7 +73,6 @@ namespace Foreshow.Helper.FET.Helpers
             //return tasks.First().Result;
         }
 
-        
 
         private LogHistory GetLastHistoryData() //class can return null
         {
@@ -109,7 +107,8 @@ namespace Foreshow.Helper.FET.Helpers
                 //No file Folder return null
                 if (!Directory.Exists(_configuration.HistoryFolder)) return logHistoryList;
 
-                IEnumerable<FileInfo> historyFiles = fileHelper.GetFilesInfo(_configuration.HistoryFolder, ".bin").ToList();
+                IEnumerable<FileInfo> historyFiles =
+                    fileHelper.GetFilesInfo(_configuration.HistoryFolder, ".bin").ToList();
                 if (!historyFiles.Any())
                 {
                     Logger.Info("GetAllLogHistory: No Cache File in {0}.".FormatString(
@@ -126,7 +125,6 @@ namespace Foreshow.Helper.FET.Helpers
                     .Select(s => s.FullName)
                     .Select(GetLogHistory)
                     .Where(nodeHistroy => nodeHistroy.Data.IsNotNull()).ToList();
-
             }
             catch (Exception exp)
             {
@@ -188,10 +186,35 @@ namespace Foreshow.Helper.FET.Helpers
             return logHistory;
         }
 
+        public void UnLockIndex()
+        {
+            
+            //reset memory log
+            _configuration.LogIndex = null;
+            _configuration.CurrentLogs = null;
+
+            try
+            {
+                if (File.Exists(_configuration.IndexFileLock))
+                    File.Delete(_configuration.IndexFileLock);
+                Logger.Debug("UnLockIndex: Clean Memory & delete IndexLock");
+
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UnLockIndex: IndexLock delete error", exp);
+            }
+            
+        }
+
         public LogHistory UpdateAllRawHistory<T>()
         {
             var indexList = _configuration.GetIndexFileToUpdate();
-            if (!indexList.Any()) return new LogHistory();
+            if (!indexList.Any())
+            {
+                UnLockIndex();
+                return new LogHistory();
+            }
             Logger.Info("UpdateAllRawHistory: There are #{0} in {1}".FormatString(
                 indexList.Count,
                 _configuration.LogFolder
@@ -207,10 +230,9 @@ namespace Foreshow.Helper.FET.Helpers
             var logHistory = LogHistoryListToHistory<T>(logHistoryList);
             Logger.Debug("UpdateAllRawHistory: Log Folder:");
             Logger.Debug(_configuration.LogFolderInformation());
-
+            UnLockIndex();
             return logHistory;
         }
-
 
 
         [Obsolete]
@@ -331,12 +353,19 @@ namespace Foreshow.Helper.FET.Helpers
                     var rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
 
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
+                    var inCompleteFile = Path.Combine(_configuration.InCompleteFolder,
+                            Path.GetFileNameWithoutExtension(logFile) 
+                            + ".inComplete");
+                    //Clean InCompleteFile if exists
+                    if (File.Exists(inCompleteFile))
+                    {
+                        File.Delete(inCompleteFile);
+                    }
                     //if inComplete save inComplete file.
                     var emptyList = rawTrafficNodes.GetEmptyValue();
                     if (emptyList.Any())
                     {
                         //save incomplete list;
-                        var inCompleteFile = Path.Combine(_configuration.InCompleteFolder, Path.GetFileNameWithoutExtension(logFile));
                         emptyList.SaveInCompleteCsv(inCompleteFile);
                     }
                     SaveCacheProcess(rawTrafficNodes, rawTrafficNodes, currentFile);
@@ -572,8 +601,8 @@ namespace Foreshow.Helper.FET.Helpers
 //                purge older file.
 //                _configuration.PurgeOlderFiles();
 
-//                all update. delete lock
-                File.Delete(_configuration.IndexFileLock);
+//                all update. unlock index.
+                //UnLockIndex();
             }
             else
             {
@@ -603,9 +632,9 @@ namespace Foreshow.Helper.FET.Helpers
                 historyData.WriteBinaryFile(fileName);
                 opStatus.Data = fileName;
 
-                Logger.Debug("SaveCacheFile: {0} Cache Saved.".FormatString(
-                    fileName
-                    ));
+//                Logger.Debug("SaveCacheFile: {0} Cache Saved.".FormatString(
+//                    fileName
+//                    ));
             }
             catch (Exception exp)
             {

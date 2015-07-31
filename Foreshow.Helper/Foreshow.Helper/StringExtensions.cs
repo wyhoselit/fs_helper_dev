@@ -258,9 +258,9 @@ namespace Foreshow.Helper
         /// <returns></returns>
         public static string Add(this string str, params object[] args)
         {
-            var sb = new StringBuilder();
-            if(!str.IsEmpty())
-                sb.AppendLine(str);
+            var sb = new StringBuilder(str);
+//            if(!str.IsEmpty())
+//                sb.AppendLine(str);
 
             foreach (var add in args)
             {

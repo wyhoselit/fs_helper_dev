@@ -56,13 +56,13 @@ namespace Foreshow.Helper.FET.Helpers
                     return;
                 }
 
-                Logger.Info("SaveUnCompleteCsv: {0},with # rows: {1}".FormatString(
+                Logger.Debug("SaveUnCompleteCsv: {0},with # rows: {1}".FormatString(
                     fileName,
                     emptyList.Count()
                     ));
                 var unComplete = emptyList.ToTrafficLogInComplete();
                 
-                using (var writer = new CsvWriter(File.CreateText(fileName + ".inComplete")))
+                using (var writer = new CsvWriter(File.CreateText(fileName )))
                 {
                     writer.WriteRecords(unComplete);
                 }
@@ -416,7 +416,7 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 if (filter.IsEmpty())
                 {
-                    Logger.Debug("Filter: No Filter return All.");
+//                    Logger.Debug("Filter: No Filter return All.");
                     //no filter Return all.
                     return nodeList;
                 }
@@ -496,7 +496,7 @@ namespace Foreshow.Helper.FET.Helpers
                          filter.UniversalThroughputOutboundBPS.Includes(n.UniversalThroughputOutboundBPS))
                     ).ToList().ToTrafficNodes();
 
-                Logger.Debug("Filter: Save to Memory Filter");
+//                Logger.Debug("Filter: Save to Memory Filter");
                 TrafficNodesMemories.SaveMemory(searchFilter, filterNode);
                 return filterNode;
             }

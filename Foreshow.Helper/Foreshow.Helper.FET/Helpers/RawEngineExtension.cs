@@ -77,7 +77,7 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     reader.Configuration.IgnoreReadingExceptions = true;
                     reader.Configuration.Delimiter = engine.Configuration.Delimiter;
-                    if (engine.Configuration.HasHeaderRecord.IsNotNull())
+                    if (engine.Configuration.HasHeaderRecord.IsNotNull() )
                     {
                         reader.Configuration.HasHeaderRecord = engine.Configuration.HasHeaderRecord;
                     }

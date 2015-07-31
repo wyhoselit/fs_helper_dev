@@ -224,7 +224,8 @@ namespace Foreshow.Helper.FET.Model
         {
             return new LogFileConfiguration
             {
-                LogFolder = logFolder
+                LogFolder = logFolder,
+                HasHeaderRecord = true
             };
         }
     }

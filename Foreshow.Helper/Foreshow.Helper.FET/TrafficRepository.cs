@@ -73,12 +73,15 @@ namespace Foreshow.Helper.FET
             return _configuration.CleanLogFolder();
         }
 
+        /// <summary>
+        ///     Updates the raw log.
+        /// </summary>
         public void UpdateRawLog()
         {
             var rawAsyncEngine = new RawAsyncEngine(_configuration);
-            Logger.Debug("UpdateTrafficRawLog: Start Update Raw Log");
+            Logger.Debug("UpdateRawLog: Start Update Raw Log");
             rawAsyncEngine.UpdateAllRawHistory<TrafficNodes>();
-            Logger.Debug("UpdateTrafficRawLog: Finish update raw Log");
+            Logger.Debug("UpdateRawLog: Finish update raw Log");
         }
 
         [Obsolete("Please use UpdateRawLog()")]
@@ -115,8 +118,8 @@ namespace Foreshow.Helper.FET
         public TrafficNode GetTrafficNodeSingle(TrafficFilter filter)
         {
             var trafficNodes = GetCacheNodes();
-            Logger.Debug("GetTrafficSingleNode: {0}".FormatString(
-                filter.ToString()));
+//            Logger.Debug("GetTrafficSingleNode: {0}".FormatString(
+//                filter.ToString()));
             if (!trafficNodes.Any()) return new TrafficNode();
             AsyncCompleted();
             return trafficNodes.Filter(filter)
@@ -299,6 +302,7 @@ namespace Foreshow.Helper.FET
         {
             if (_trafficNodes.Any())
             {
+                Logger.Debug("GetCacheNodes: Return Memory Nodes");
                 //Not First time. Already call updateLog
                 return _trafficNodes;
             }
@@ -309,7 +313,8 @@ namespace Foreshow.Helper.FET
             {
                 // Need to Check any new Raw data.
                 //update or get new .
-                UpdateTrafficRawLog(true);
+//                UpdateTrafficRawLog(true);
+                UpdateRawLog();
             }
             if (_trafficNodes.IsNull()) _trafficNodes = new TrafficNodes();
             return _trafficNodes;
@@ -340,7 +345,7 @@ namespace Foreshow.Helper.FET
 
         private void AsyncCompleted()
         {
-            Logger.Debug("AsyncCompleted: waiting for task done.");
+//            Logger.Debug("AsyncCompleted: waiting for task done.");
             Task.WhenAll(_runUpdateTasks).Wait();
         }
 

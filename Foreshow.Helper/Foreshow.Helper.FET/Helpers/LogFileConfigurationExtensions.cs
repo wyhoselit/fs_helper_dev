@@ -126,14 +126,14 @@ namespace Foreshow.Helper.FET.Helpers
             try
             {
                 var backupFiles = fileHelper
-                                .GetFilesInfo(config.BackupFolder, "")
-                                .ToList();
+                    .GetFilesInfo(config.BackupFolder, "")
+                    .ToList();
                 var totalSize = backupFiles.Select(s => s.Length).Sum();
 
 
                 var cleanLists = backupFiles
-                    .Where(c => 
-                        DateTime.Now.Subtract(c.CreationTime) 
+                    .Where(c =>
+                        DateTime.Now.Subtract(c.CreationTime)
                         > config.BackupSavePeriod)
                     .Select(s => s.FullName)
                     .ToList();
@@ -163,7 +163,7 @@ namespace Foreshow.Helper.FET.Helpers
         }
 
         /// <summary>
-        /// Cleans the in complete folder older than history save. 
+        ///     Cleans the in complete folder older than history save.
         /// </summary>
         /// <param name="config">The Logconfiguration.</param>
         public static void CleanInCompleteFolder(this LogFileConfiguration config)
@@ -293,7 +293,7 @@ namespace Foreshow.Helper.FET.Helpers
             //Dangerous ???
             IFileHelper fileHelper = new FileHelper();
             var olderThenSpan = config.HistorySavePeriod + TimeSpan.FromDays(3);
-            
+
             var cleanLists = fileHelper.GetFilesInfo(
                 config.LogFolder, ""
                 )
@@ -444,10 +444,10 @@ namespace Foreshow.Helper.FET.Helpers
                 var opStatus = fileHelper.MoveFile(currentIndex.CurrentFileName, moveFileName, 5);
                 if (opStatus.Status)
                 {
-                    Logger.Debug("LogFileProcess: Move {0} to {1} ".FormatString(
-                        currentIndex.CurrentFileName
-                        , moveFileName
-                        ));
+//                    Logger.Debug("LogFileProcess: Move {0} to {1} ".FormatString(
+//                        currentIndex.CurrentFileName
+//                        , moveFileName
+//                        ));
 
                     currentIndex = currentIndex.UpdateCurrent(moveFileName, processState);
                     config.AddOrUpdateLogIndex(currentIndex);
@@ -506,7 +506,6 @@ namespace Foreshow.Helper.FET.Helpers
             var opStatus = new OperationStatus {Status = true};
             try
             {
-                
                 config.LogIndex = config.LogIndex.UpdateCurrent(currentFile, newFileName, state, message);
                 config.SaveIndexFile();
                 return opStatus;
@@ -570,7 +569,10 @@ namespace Foreshow.Helper.FET.Helpers
                     .WriteJsonFile(config.IndexFile);
                 try
                 {
-                    File.SetLastWriteTime(config.IndexFileLock, DateTime.Now);
+                    if (File.Exists(config.IndexFileLock) && !fileHelper.IsFileLocked(config.IndexFileLock))
+                    {
+                        File.SetLastWriteTime(config.IndexFileLock, DateTime.Now);
+                    }
                 }
                 catch (Exception)
                 {
@@ -628,29 +630,41 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static bool CheckIndexLock(this LogFileConfiguration logConfiguration)
         {
-            if (!File.Exists(logConfiguration.IndexFileLock)) return false;
+            if (!File.Exists(logConfiguration.IndexFileLock))
+                return false;
             var lastModified = File.GetLastWriteTime(logConfiguration.IndexFileLock);
             var expired = TimeSpan.FromSeconds(30);
             if (DateTime.Now.Subtract(lastModified) <= expired) return true;
             try
             {
+                Logger.Debug("CheckIndexLock: Index File Exist. last update @ " + lastModified.ToString("O"));
                 File.Delete(logConfiguration.IndexFileLock);
                 return false;
             }
-            catch (Exception)
+            catch (Exception exp)
             {
+                Logger.Error("CheckIndexLock: Delete Index Error", exp);
                 return true;
             }
         }
 
         public static List<LogFileIndex> GetIndexFile(this LogFileConfiguration config)
         {
+            if (config.LogIndex.IsNotNull()
+                && config.LogIndex.Any())
+            {
+                Logger.Debug("GetIndexFile: From Memory");
+                return config.LogIndex;
+            }
 
-            if (config.LogIndex.IsNotNull() && config.LogIndex.Any()) return config.LogIndex;
 
             IFileHelper fileHelper = new FileHelper();
 
-            if (config.CheckIndexLock()) return null;
+            if (config.CheckIndexLock())
+            {
+                Logger.Debug("GetIndexFile: Index Files is Locked.");
+                return null;
+            }
 
             try
             {
@@ -704,11 +718,20 @@ namespace Foreshow.Helper.FET.Helpers
                     {
                         config.CurrentLogs = fileHelper.GetAllFiles(config.LogFolder,
                             config.LogFileFilter);
+                        // add InComplete for update.
+                        config.CurrentLogs.AddRange(
+                            fileHelper.GetAllFiles(config.InCompleteFolder,
+                                config.LogFileFilter)
+                            );
+                        //Todo: may be incomplete file need overwirte.
+//                        config.LogIndex = config.LogIndex.Where(o =>
+//                            !config.CurrentLogs.Contains(o.FileName)
+//                            ).ToList();
                     }
                     if (config.LogFormatType == LogFormatType.Overwrite)
                     {
-                        Logger.Debug("GetIndexFile: remove older record.");
-                        config.LogIndex = config.LogIndex.Where(o => 
+                        Logger.Debug("GetIndexFile: remove older file in Index.");
+                        config.LogIndex = config.LogIndex.Where(o =>
                             !config.CurrentLogs.Contains(o.FileName)
                             ).ToList();
                     }

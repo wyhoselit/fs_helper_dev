@@ -17,6 +17,7 @@ namespace Foreshow.Helper.FET.Model
         public LogFileIndex()
         {
             HistoryList = new List<ProcessingHistory>();
+            UpdateToDb = false;
         }
 
         public string FileName { get; set; }
@@ -24,6 +25,8 @@ namespace Foreshow.Helper.FET.Model
         public string CacheFileName { get; set; }
         public string HistoryFileName { get; set; }
         public LogProcessState State { get; set; }
+        public bool UpdateToDb { get; set; }
+
         public DateTime ModifiedTime { get; set; }
         public int RetryTime { get; set; }
 
@@ -149,6 +152,7 @@ namespace Foreshow.Helper.FET.Model
         {
             updateIndex.CurrentFileName = newFileName.IsEmpty() ? updateIndex.CurrentFileName : newFileName;
             updateIndex.State = state;
+            updateIndex.ModifiedTime = DateTime.Now;
             updateIndex.HistoryList.Add(
                 DateTime.Now, state, message);
             return updateIndex;
