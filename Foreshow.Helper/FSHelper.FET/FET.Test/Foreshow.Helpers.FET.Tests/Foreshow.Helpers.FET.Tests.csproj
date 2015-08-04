@@ -3,11 +3,11 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{998131A2-A734-4195-B5AD-9A3A45F1AF10}</ProjectGuid>
+    <ProjectGuid>{42FDC8D3-F6E4-43CE-B97E-476E0C747541}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>FET.TrafficLog.Test</RootNamespace>
-    <AssemblyName>FET.TrafficLog.Test</AssemblyName>
+    <RootNamespace>Foreshow.Helpers.FET.Tests</RootNamespace>
+    <AssemblyName>Foreshow.Helpers.FET.Tests</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
@@ -16,9 +16,6 @@
     <ReferencePath>$(ProgramFiles)\Common Files\microsoft shared\VSTT\$(VisualStudioVersion)\UITestExtensionPackages</ReferencePath>
     <IsCodedUITest>False</IsCodedUITest>
     <TestProjectType>UnitTest</TestProjectType>
-    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\</SolutionDir>
-    <RestorePackages>true</RestorePackages>
-    <NuGetPackageImportStamp>4c852e6c</NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -38,14 +35,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Foreshow.Helper, Version=1.2015.2.51, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\FSLibs\Foreshow.Helper.dll</HintPath>
-    </Reference>
-    <Reference Include="Foreshow.Helper.Model, Version=1.20149.15.1, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\FSLibs\Foreshow.Helper.Model.dll</HintPath>
-    </Reference>
     <Reference Include="System" />
   </ItemGroup>
   <Choose>
@@ -61,42 +50,47 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="FetSocketCountRepositoryTests.cs" />
+    <Compile Include="FetSocketTrapRepositoryTests.cs" />
+    <Compile Include="Helpers\LogFileConfigurationExtensionsTests.cs" />
+    <Compile Include="Helpers\LogStatus\LogStatusEngineTests.cs" />
+    <Compile Include="Helpers\RawAsyncEngineTests.cs" />
+    <Compile Include="Helpers\Traffic\TrafficEngineTests.cs" />
+    <Compile Include="Helpers\Traffic\TrafficExtensionsTests.cs" />
+    <Compile Include="LogStatusRepositoryTests.cs" />
+    <Compile Include="Model\LogFileConfigurationTests.cs" />
+    <Compile Include="Model\Traffic\TrafficFilterTests.cs" />
+    <Compile Include="TrafficRepositoryTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="TrafficLogGroupTest.cs" />
-    <Compile Include="TrafficRepositoryTest.cs" />
-    <Compile Include="TrafficNodeTest.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="SampleLog\FetSocketCount\countSocket20150513.1222.log">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleLog\FetSocketTrap\trapSocket20150513.1223.log">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="SampleLog\LogStatus\dashboard.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
+      <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
+      <Name>Foreshow.Helper.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\..\Foreshow.Helper\Foreshow.Helper.csproj">
+      <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
+      <Name>Foreshow.Helper</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Foreshow.Helper.FET\Foreshow.Helper.FET.csproj">
       <Project>{8010a542-6bf9-46bd-b86d-95b8090d30b4}</Project>
       <Name>Foreshow.Helper.FET</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
-    <None Include="SampleLog\LogStatus\dashboard.csv">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="SampleLog\Traffic\A20140311.1500+0800-20140311.1505+0800_timeseriesraw.csv">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="SampleLog\Traffic\A20140311.1505+0800-20140311.1510+0800_timeseriesraw.csv.delme">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="SampleLog\Traffic\A20140311.1510+0800-20140311.1515+0800_timeseriesraw.csv.delme">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="SampleLog\Traffic\A20140311.1515+0800-20140311.1520+0800_timeseriesraw.csv.delme">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="SampleLog\Traffic\A20140311.1520+0800-20140311.1525+0800_timeseriesraw.csv.delme">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="SampleLog\Traffic\A20140311.1525+0800-20140311.1530+0800_timeseriesraw.csv.delme">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
+    <Folder Include="SampleLog\Traffic\" />
   </ItemGroup>
-  <ItemGroup />
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
       <ItemGroup>
@@ -117,15 +111,6 @@
   </Choose>
   <Import Project="$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets" Condition="Exists('$(VSToolsPath)\TeamTest\Microsoft.TestTools.targets')" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
-  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
-    <PropertyGroup>
-      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
-    </PropertyGroup>
-    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
-    <Error Condition="!Exists('..\..\packages\time-based-version.1.1.0.26862\build\time-based-version.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\time-based-version.1.1.0.26862\build\time-based-version.targets'))" />
-  </Target>
-  <Import Project="..\..\packages\time-based-version.1.1.0.26862\build\time-based-version.targets" Condition="Exists('..\..\packages\time-based-version.1.1.0.26862\build\time-based-version.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

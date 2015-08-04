@@ -5,13 +5,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-//using log4net.Config;
-
-[assembly: AssemblyTitle("Foreshow.Helper.FET.Test")]
+[assembly: AssemblyTitle("FET.TrafficLog.Tests")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("Foreshow.Helper.FET.Test")]
+[assembly: AssemblyProduct("FET.TrafficLog.Tests")]
 [assembly: AssemblyCopyright("Copyright ©  2015")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
@@ -22,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("d72d394a-7e88-4274-9d93-a0c996ccce54")]
+[assembly: Guid("31ad59d6-ea98-42ed-b4ea-ddf421b6780b")]
 
 // Version information for an assembly consists of the following four values:
 //
@@ -34,5 +32,5 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2015.15212.0938")]
-[assembly: AssemblyFileVersion("1.2015.15212.0938")]
+[assembly: AssemblyVersion("1.2015.15216.0858")]
+[assembly: AssemblyFileVersion("1.2015.15216.0858")]

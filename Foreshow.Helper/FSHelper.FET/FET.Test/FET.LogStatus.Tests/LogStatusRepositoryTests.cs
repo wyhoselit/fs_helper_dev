@@ -18,9 +18,10 @@ namespace FET.TrafficLog.Test
     public class LogStatusRepositoryTests
     {
         /// <summary>
-        /// The _log status repo that we call in this class.
+        ///     The _log status repo that we call in this class.
         /// </summary>
         private readonly LogStatusRepository _logStatusRepo = new LogStatusRepository(GetConfig());
+
         private static LogFileConfiguration GetConfig()
         {
             return new LogFileConfiguration
@@ -109,7 +110,6 @@ namespace FET.TrafficLog.Test
         {
             _logStatusRepo.UpdateRawLog();
         }
-
     }
 
 
