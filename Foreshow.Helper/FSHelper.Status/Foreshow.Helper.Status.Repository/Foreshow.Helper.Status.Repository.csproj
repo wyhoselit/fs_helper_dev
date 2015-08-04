@@ -50,21 +50,24 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="IStatusRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RepositoryBase.cs" />
+    <Compile Include="StatusDbContext.cs" />
+    <Compile Include="StatusRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
       <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
       <Name>Foreshow.Helper.Model</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Foreshow.Helper.Status.Model\Foreshow.Helper.Status.Model.csproj">
-      <Project>{6db939e2-560a-4d13-8cba-88d36372a3a0}</Project>
-      <Name>Foreshow.Helper.Status.Model</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\Foreshow.Helper\Foreshow.Helper.csproj">
       <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
       <Name>Foreshow.Helper</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Foreshow.Helper.Status.Model\Foreshow.Helper.Status.Model.csproj">
+      <Project>{6db939e2-560a-4d13-8cba-88d36372a3a0}</Project>
+      <Name>Foreshow.Helper.Status.Model</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

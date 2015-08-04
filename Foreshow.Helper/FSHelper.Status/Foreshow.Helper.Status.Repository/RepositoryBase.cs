@@ -61,7 +61,7 @@ namespace Foreshow.Helper.Status.Repository
             {
                     return DataContext.Set<T>().Where(predicate);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //Log error
             }
@@ -75,7 +75,7 @@ namespace Foreshow.Helper.Status.Repository
             {
                 return GetList(predicate).OrderBy(orderBy);
             }
-            catch (Exception ex)
+            catch (Exception )
             {
                 //Log error
             }
@@ -88,7 +88,7 @@ namespace Foreshow.Helper.Status.Repository
             {
                 return GetList<T>().OrderBy(orderBy);
             }
-            catch (Exception ex)
+            catch (Exception )
             {
                 //Log error
             }
@@ -101,7 +101,7 @@ namespace Foreshow.Helper.Status.Repository
             {
                 return DataContext.Set<T>();
             }
-            catch (Exception ex)
+            catch (Exception )
             {
                 //Log error
             }
