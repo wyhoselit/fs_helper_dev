@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Web.Configuration;
 using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 
@@ -82,7 +83,7 @@ namespace Foreshow.Helper
         ///     When on, approximate to the largest round unit of time.
         /// </param>
         /// <returns></returns>
-        public static string ToRelativeDateString(this DateTime value, bool approximate)
+        public static string ToRelativeDateString(this DateTime value, bool approximate = true)
         {
             //http://stackoverflow.com/questions/11/how-do-i-calculate-relative-time?page=1&tab=votes#tab-top
 

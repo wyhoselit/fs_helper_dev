@@ -10,8 +10,12 @@ namespace Foreshow.Helper.Status.Repository
     public class StatusDbContext : DbContext
     {
         public StatusDbContext()
-            : base("name=StatusDbContext")
+            : base(StatusRepository.GetSqlConnectionString())
         {
+            Database.SetInitializer<StatusDbContext>(null);
+//            https://social.msdn.microsoft.com/Forums/en-US/dc5f5082-3fb8-45e6-b912-141235527f8a/invalid-object-name-dboedmmetadata-and-dbomigrationhistory?forum=adodotnetentityframework
+//            http://stackoverflow.com/questions/27669850/setting-the-connection-string-of-a-dbcontext-in-my-repository-class-using-ninjec
+
         }
 
         public virtual DbSet<DataEntry> DataEntries { get; set; }
@@ -26,6 +30,11 @@ namespace Foreshow.Helper.Status.Repository
             modelBuilder.Entity<DataEntry>()
                 .Property(e => e.Value)
                 .IsUnicode(false);
+
+            modelBuilder.Entity<DataEntry>()
+                .HasOptional<QualityType>(q => q.QualityType)
+                .WithMany(d => d.DataEntries)
+                .HasForeignKey(q => q.Quality);
 
             modelBuilder.Entity<DataEntry>()
                 .Property(e => e.ItemPath)

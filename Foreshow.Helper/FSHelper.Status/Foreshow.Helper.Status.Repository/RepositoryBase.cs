@@ -19,6 +19,8 @@ namespace Foreshow.Helper.Status.Repository
                 if (_DataContext == null)
                 {
                     _DataContext = new C();
+//                    _DataContext.Database.Connection.ConnectionString = "";
+
                     this.AllowSerialization = true;
                     //Disable ProxyCreationDisabled to prevent the "In order to serialize the parameter, add the type to the known types collection for the operation using ServiceKnownTypeAttribute" error
                 }

@@ -37,8 +37,8 @@ using log4net.Config;
 //      Revision
 //
 
-[assembly: AssemblyVersion("1.2015.15216.0938")]
-[assembly: AssemblyFileVersion("1.2015.15216.0938")]
+[assembly: AssemblyVersion("1.2015.15217.0438")]
+[assembly: AssemblyFileVersion("1.2015.15217.0438")]
 
 // Log4Net configuration file location
 //http://stackoverflow.com/questions/1028375/how-do-you-configure-and-enable-log4net-for-a-stand-alone-class-library-assembly

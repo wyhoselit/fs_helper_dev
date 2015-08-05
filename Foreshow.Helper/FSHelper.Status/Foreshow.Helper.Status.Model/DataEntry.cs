@@ -34,5 +34,7 @@ namespace Foreshow.Helper.Status.Model
 
         [StringLength(100)]
         public string DataSourceName { get; set; }
+
+        public virtual QualityType QualityType { get; set; }
     }
 }

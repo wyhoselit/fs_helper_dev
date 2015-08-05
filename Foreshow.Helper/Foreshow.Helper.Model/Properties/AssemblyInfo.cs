@@ -11,7 +11,7 @@ using log4net.Config;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Foreshow")]
 [assembly: AssemblyProduct("Foreshow.Helper.Model.Properties")]
-[assembly: AssemblyCopyright("Copyright ©  2014")]
+[assembly: AssemblyCopyright("Copyright ©  2015")]
 [assembly: AssemblyTrademark("Foreshow")]
 [assembly: AssemblyCulture("")]
 
@@ -30,8 +30,8 @@ using log4net.Config;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("1.2015.15216.0938")]
-[assembly: AssemblyFileVersion("1.2015.15216.0938")]
+[assembly: AssemblyVersion("1.2015.15217.0438")]
+[assembly: AssemblyFileVersion("1.2015.15217.0438")]
 
 [assembly: Repository("Foreshow.Helper.Model")]
 [assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.dll.config", Watch = true)]

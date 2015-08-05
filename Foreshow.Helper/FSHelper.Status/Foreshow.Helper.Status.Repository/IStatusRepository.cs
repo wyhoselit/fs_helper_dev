@@ -1,13 +1,16 @@
-﻿using System;
+﻿#region
+
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Foreshow.Helper.Status.Model;
+
+#endregion
 
 namespace Foreshow.Helper.Status.Repository
 {
     public interface IStatusRepository
     {
-        DataEntry GetDataEntry(int id);
+        DataEntry GetDataEntryById(int id);
+
+        List<DataEntry> GetDataEntriesByPath(string path);
     }
 }
