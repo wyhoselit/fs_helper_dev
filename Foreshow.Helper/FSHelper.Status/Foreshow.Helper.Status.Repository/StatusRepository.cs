@@ -1,5 +1,6 @@
 ﻿#region
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -14,14 +15,36 @@ namespace Foreshow.Helper.Status.Repository
 {
     public class StatusRepository : RepositoryBase<StatusDbContext>, IStatusRepository
     {
-        private static DbSetting _dbSetting;
+        private static StatusServerConfiguration _statusConfiguration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public StatusRepository(DbSetting dbSetting)
+        public StatusRepository()
+            :this (new StatusServerConfiguration(
+                @"CalculationConfig\CalculationProfile.xml",
+                ".",
+                "StatusActivityLogger"))
         {
-            _dbSetting = dbSetting;
+            
+        }
+        public StatusRepository(StatusServerConfiguration statusConfiguration)
+        {
+            if (statusConfiguration.IsNull())
+            {
+                Logger.Error("StatusRepository: configuration is null?");
+                throw new ArgumentException("Configuration not defined");
+            }
+            _statusConfiguration = statusConfiguration;
+            if (_statusConfiguration.ProfileDefinitions.IsNull())
+            {
+                Logger.Error("StatusRepository: ProfileDefinition not Defined");
+            }
+            
         }
 
+        public StatusServerConfiguration StatusServerConfiguration
+        {
+            get { return _statusConfiguration; }
+        }
         public DataEntry GetDataEntryById(int id)
         {
             Logger.Debug("GetDataEntry: Get Id: " + id);
@@ -52,7 +75,7 @@ namespace Foreshow.Helper.Status.Repository
 
         public static string GetSqlConnectionString()
         {
-            return _dbSetting.ToSqlConnectionString();
+            return _statusConfiguration.DbSetting.ToSqlConnectionString();
         }
     }
 }

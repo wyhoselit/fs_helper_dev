@@ -1,0 +1,82 @@
+﻿#region
+
+using System.IO;
+using System.Reflection;
+using Foreshow.Helper.Repository.Model;
+
+#endregion
+
+namespace Foreshow.Helper.Status.Model
+{
+    public class StatusServerConfiguration
+    {
+        private ArrayOfProfileDefinition _profileDefinition;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StatusServerConfiguration"/> class.
+        /// </summary>
+        /// <param name="calculationProfile">The calculation profile.</param>
+        /// <param name="dbSetting">The database setting.</param>
+        public StatusServerConfiguration(
+            string calculationProfile,
+            DbSetting dbSetting)
+        {
+            DbSetting = dbSetting;
+            CalculationProfile = calculationProfile;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StatusServerConfiguration"/> class.
+        /// </summary>
+        /// <param name="calculationProfile">The calculation profile.</param>
+        /// <param name="dataSource">The data source.</param>
+        /// <param name="database">The database.</param>
+        /// <param name="integratedSecurity">if set to <c>true</c> [integrated security].</param>
+        /// <param name="username">The username.</param>
+        /// <param name="password">The password.</param>
+        public StatusServerConfiguration(
+            string calculationProfile,
+            string dataSource,
+            string database,
+            bool integratedSecurity = true,
+            string username = "",
+            string password = ""
+            )
+        {
+            DbSetting = new DbSetting
+            {
+                DataSource = dataSource,
+                Database = database,
+                IntegratedSecuity = integratedSecurity,
+                UserName = username,
+                Password = password
+            };
+            CalculationProfile = calculationProfile;
+        }
+
+        public DbSetting DbSetting { get; set; }
+        public string CalculationProfile { get; set; }
+
+        public ArrayOfProfileDefinition ProfileDefinitions
+        {
+            get
+            {
+                if (_profileDefinition.IsNotNull()) return _profileDefinition;
+
+                if (!File.Exists(CalculationProfile))
+                {
+                    if (!CalculationProfile.IsPathRooted())
+                        CalculationProfile = Path.Combine(
+                            Assembly.GetExecutingAssembly().Location.GetFolder()
+                            , CalculationProfile);
+                    if(!File.Exists(CalculationProfile))
+                        return null;
+                }
+
+                _profileDefinition = CalculationProfile.ReadXmlFile<ArrayOfProfileDefinition>();
+
+                return _profileDefinition;
+            }
+        }
+    }
+}

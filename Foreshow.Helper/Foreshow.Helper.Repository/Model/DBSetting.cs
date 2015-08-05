@@ -2,6 +2,11 @@
 {
     public class DbSetting
     {
+        public DbSetting()
+        {
+            DataSource = ".";
+            IntegratedSecuity = true;
+        }
         public string DataSource { get; set; }
 
         public string Database { get; set; }
