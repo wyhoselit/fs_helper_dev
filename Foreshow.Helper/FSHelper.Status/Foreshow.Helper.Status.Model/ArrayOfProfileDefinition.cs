@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Xml.Serialization;
 
 #endregion
@@ -15,6 +16,11 @@ namespace Foreshow.Helper.Status.Model
         public ArrayOfProfileDefinition()
         {
 //            ProfileDefinition = new List<ProfileDefinition>();
+        }
+
+        public ArrayOfProfileDefinition(params ProfileDefinition[] profileDefinition)
+        {
+            ProfileDefinition = profileDefinition.ToList();
         }
 //       [XmlArrayItem("ProfileDefinition", typeof(ProfileDefinition))]
         //http://stackoverflow.com/questions/364253/how-to-deserialize-xml-document

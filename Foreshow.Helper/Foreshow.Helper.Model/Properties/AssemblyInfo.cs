@@ -30,8 +30,8 @@ using log4net.Config;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("1.2015.15217.0738")]
-[assembly: AssemblyFileVersion("1.2015.15217.0738")]
+[assembly: AssemblyVersion("1.2015.15224.0315")]
+[assembly: AssemblyFileVersion("1.2015.15224.0315")]
 
 [assembly: Repository("Foreshow.Helper.Model")]
 [assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.dll.config", Watch = true)]

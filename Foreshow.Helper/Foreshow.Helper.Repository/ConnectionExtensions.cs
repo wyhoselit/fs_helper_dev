@@ -23,23 +23,23 @@ namespace Foreshow.Helper.Repository
         {
             var sqlConn = new SqlConnectionStringBuilder()
             {
-                InitialCatalog = dbSetting.Database,
+//                InitialCatalog = dbSetting.Database,
                 DataSource = dbSetting.DataSource,
-                UserID = dbSetting.UserName,
-                Password = dbSetting.Password,
+//                UserID = dbSetting.UserName,
+//                Password = dbSetting.Password,
                 IntegratedSecurity = dbSetting.IntegratedSecuity
             };
-//
-//            if (!dbSetting.Database.IsEmpty())
-//                sqlConn.InitialCatalog = dbSetting.Database;
-//            if (!dbSetting.DataSource.IsEmpty())
-//                sqlConn.DataSource = dbSetting.DataSource;
-//            if (!dbSetting.UserName.IsEmpty())
-//                sqlConn.UserID = dbSetting.UserName;
-//            if (!dbSetting.Password.IsEmpty())
-//                sqlConn.Password = dbSetting.Password;
-//
-//            sqlConn.IntegratedSecurity = dbSetting.IntegratedSecuity;
+
+            if (!dbSetting.Database.IsEmpty())
+                sqlConn.InitialCatalog = dbSetting.Database;
+            if (!dbSetting.DataSource.IsEmpty())
+                sqlConn.DataSource = dbSetting.DataSource;
+            if (!dbSetting.UserName.IsEmpty())
+                sqlConn.UserID = dbSetting.UserName;
+            if (!dbSetting.Password.IsEmpty())
+                sqlConn.Password = dbSetting.Password;
+
+            sqlConn.IntegratedSecurity = dbSetting.IntegratedSecuity;
 
             return sqlConn.ToString();
         }

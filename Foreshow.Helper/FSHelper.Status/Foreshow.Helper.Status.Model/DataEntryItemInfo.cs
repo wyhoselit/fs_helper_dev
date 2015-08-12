@@ -11,6 +11,7 @@ namespace Foreshow.Helper.Status.Model
         public string ItemName { get; set; }
         public string MethodName { get; set; }
         public string DataSource { get; set; }
+        public string ProfileName { get; set; }
         public string DataValue { get; set; }
 
         public virtual string[] DataValueArray

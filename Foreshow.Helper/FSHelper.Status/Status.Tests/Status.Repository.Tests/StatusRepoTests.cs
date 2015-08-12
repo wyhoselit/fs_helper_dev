@@ -27,7 +27,7 @@ namespace Status.Repository.Tests
                 new DbSetting
                 {
                     DataSource = ".",
-                    Database = ""
+                    Database = "StatusActivityLoggerDev"
                 }
                 );
         }
@@ -58,11 +58,48 @@ namespace Status.Repository.Tests
 
             foreach (var dataEntry in test)
             {
-                Console.WriteLine("{0} = {1} @ {2} ",
+                Console.WriteLine("{0} = {1} @ {2} ({3}) ",
                     dataEntry.ItemPath
                     , dataEntry.Value
+                    , dataEntry.TimeStamp.Value
                     , dataEntry.TimeStamp.Value.ToRelativeDateString(false));
             }
+        }
+
+        [TestMethod]
+        public void GetDataEntriesByPathTimeExit()
+        {
+            _statusRepo = new StatusRepository(GetStatusSetting());
+            //            _StatusRepo.ChangeDatabase();
+            var path = "Aggregation1.Value";
+            var time = Convert.ToDateTime("08/03/2015 05:53");
+            var test = _statusRepo.GetDataEntriesByPathTime(path, time);
+            Assert.AreNotEqual(0, test.Count);
+            Console.WriteLine(test.Count);
+
+            foreach (var dataEntry in test)
+            {
+                Console.WriteLine("{0} = {1} @ {2} ({3}) ",
+                    dataEntry.ItemPath
+                    , dataEntry.Value
+                    , dataEntry.TimeStamp.Value,
+                    time.Subtract(dataEntry.TimeStamp.Value).TotalMinutes
+                    );
+            }
+        }
+
+
+        [TestMethod]
+        public void DataEntryDeleteTest()
+        {
+            _statusRepo = new StatusRepository(GetStatusSetting());
+            //            _StatusRepo.ChangeDatabase();
+            var path = "Aggregation1.Value";
+            var time = Convert.ToDateTime("08/03/2015 05:52:05");
+            Console.WriteLine("Time: " + time);
+            var opState = _statusRepo.DataEntryDeleteByPathTime(path, time);
+            Assert.AreEqual(true, opState.Status);
+            Console.WriteLine(opState.Message);
         }
 
         [TestMethod]
@@ -85,7 +122,7 @@ namespace Status.Repository.Tests
         [TestMethod]
         public void TestToDataEntryItemInfo()
         {
-            var dataEntryItemInfo =  _statusRepo.StatusServerConfiguration.ProfileDefinitions.ToDataEntryItemInfo();
+            var dataEntryItemInfo = _statusRepo.StatusServerConfiguration.ProfileDefinitions.ToDataEntryItemInfo();
 
             Console.WriteLine(dataEntryItemInfo.Count);
 
@@ -96,6 +133,117 @@ namespace Status.Repository.Tests
         }
 
         [TestMethod]
+        public void TestToDataEntryItemValueSimulation()
+        {
+            var filter = new DataEntryItemInfo
+            {
+                MethodName = "AddParams"
+            };
+
+            var dataEntryItemValues = _statusRepo.StatusServerConfiguration
+                .ProfileDefinitions
+                .SimulateDataEntryItemValues();
+
+            Console.WriteLine(dataEntryItemValues.Count);
+
+            foreach (var entryItemInfo in dataEntryItemValues.Take(10))
+            {
+                Console.WriteLine(entryItemInfo.ToJson(JsonFormatting.Indented));
+            }
+        }
+
+        [TestMethod]
+        public void TestToDataEntryTest()
+        {
+            var filter = new DataEntryItemInfo
+            {
+                MethodName = "AddParams"
+            };
+            var dataEntryValues = _statusRepo.StatusServerConfiguration
+                .ProfileDefinitions
+                .SimulateDataEntryItemValues();
+
+            var dataEntryList = dataEntryValues
+                                .ToDataEntryList();
+
+            Console.WriteLine(dataEntryList.Count);
+
+            foreach (var entryItemInfo in dataEntryList.Take(10))
+            {
+                Console.WriteLine(entryItemInfo.ToJson(JsonFormatting.Indented));
+            }
+        }
+         [TestMethod]
+        public void TestDataEntryInsertTest()
+        {
+            var filter = new DataEntryItemInfo
+            {
+                MethodName = "AddParams"
+            };
+
+            var dataEntryList = _statusRepo.StatusServerConfiguration
+                .ProfileDefinitions
+                .ToDataEntryItemInfo()
+                .Filter(filter)
+                .SimulateDataEntryItemValues()
+                .ToDataEntryList();
+
+            Console.WriteLine(dataEntryList.Count);
+
+            foreach (var entryItemInfo in dataEntryList.Take(10))
+            {
+                Console.WriteLine(entryItemInfo.ToJson(JsonFormatting.Indented));
+            }
+
+             var optStatus = _statusRepo.DataEntryInsert(dataEntryList);
+             Assert.AreEqual(true,optStatus.Status);
+
+        }
+        
+        [TestMethod]
+        public void TestToDataEntryItemInfoFilter()
+        {
+            var filter = new DataEntryItemInfo
+            {
+                MethodName = "AddParams"
+            };
+
+            var dataEntryItemInfo = _statusRepo.StatusServerConfiguration
+                .ProfileDefinitions
+                .ToDataEntryItemInfo()
+                .Filter(filter);
+
+            Console.WriteLine(dataEntryItemInfo.Count);
+
+            foreach (var entryItemInfo in dataEntryItemInfo.Take(10))
+            {
+                Console.WriteLine(entryItemInfo.ToJson(JsonFormatting.Indented));
+            }
+        }
+
+        [TestMethod]
+        public void TestDataEntryItemInfoFilterAllNodeId()
+        {
+            var filter = new DataEntryItemInfo
+            {
+                MethodName = "AddParams"
+            };
+
+            var allNodeIds = _statusRepo.StatusServerConfiguration
+                .ProfileDefinitions
+                .ToDataEntryItemInfo()
+                .Filter(filter)
+                .GetAllNodeIds();
+
+            Console.WriteLine(allNodeIds.Count);
+            Console.WriteLine(allNodeIds.ToJson(JsonFormatting.Indented));
+//            foreach (var nodeId in allNodeIds.Take(10))
+//            {
+//                Console.WriteLine(nodeId);
+//            }
+        }
+
+        [TestMethod]
         public void TestCalculationProfileToObject()
         {
             Console.WriteLine(Assembly.GetExecutingAssembly().Location);
@@ -103,7 +251,7 @@ namespace Status.Repository.Tests
             Console.WriteLine(Assembly.GetExecutingAssembly().Location.GetFolder());
 
             var config = GetStatusSetting();
-            
+
             Console.WriteLine(config.ProfileDefinitions.ProfileDefinition.Count);
 
             foreach (var profileDefinition in config.ProfileDefinitions.ProfileDefinition)

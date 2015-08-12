@@ -57,6 +57,8 @@
     <Compile Include="ArrayOfProfileDefinition.cs" />
     <Compile Include="DataEntry.cs" />
     <Compile Include="DataEntryItemInfo.cs" />
+    <Compile Include="DataEntryItemValue.cs" />
+    <Compile Include="DataEntryItemValues.cs" />
     <Compile Include="DataItemInfo.cs" />
     <Compile Include="EventEntry.cs" />
     <Compile Include="EventType.cs" />

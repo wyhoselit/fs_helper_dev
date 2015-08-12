@@ -18,6 +18,67 @@ namespace Foreshow.Helper
     public static class TimeExtensions
     {
         /// <summary>
+        /// Rounds up div.
+        /// var dt1 = RoundUp(DateTime.Parse("2011-08-11 16:59"), TimeSpan.FromMinutes(15));
+        // dt1 == {11/08/2011 17:00:00}
+        /// </summary>
+        /// <param name="dt">DateTime </param>
+        /// <param name="d">TimeSpan</param>
+        /// <returns>RoundUp DateTime</returns>
+        public static DateTime RoundUpDiv(this DateTime dt, TimeSpan d)
+        {
+            return new DateTime(((dt.Ticks + d.Ticks - 1) / d.Ticks) * d.Ticks);
+        }
+
+        /// <summary>
+        /// Usage: var roundedUp = date.RoundUp(TimeSpan.FromMinutes(15));
+        /// </summary>
+        /// <param name="dt">DateTime </param>
+        /// <param name="d">TimeSpan</param>
+        /// <returns>RoundUp DateTime</returns>
+        public static DateTime RoundUp(this DateTime dt, TimeSpan d)
+        {
+//        http://stackoverflow.com/questions/7029353/how-can-i-round-up-the-time-to-the-nearest-x-minutes
+            var delta = (d.Ticks - (dt.Ticks % d.Ticks)) % d.Ticks;
+            return new DateTime(dt.Ticks + delta, dt.Kind);
+        }
+
+        /// <summary>
+        /// var roundedDown = date.RoundDown(TimeSpan.FromMinutes(15)); // 2010/02/05 10:30:00
+        /// </summary>
+        /// <param name="dt">DateTime </param>
+        /// <param name="d">TimeSpan</param>
+        /// <returns>RoundUp DateTime</returns>
+        public static DateTime RoundDown(this DateTime dt, TimeSpan d)
+        {
+            var delta = dt.Ticks % d.Ticks;
+            return new DateTime(dt.Ticks - delta, dt.Kind);
+        }
+
+        /// <summary>
+        /// Rounds to nearest.
+        /// Usage: var roundedToNearest = date.RoundToNearest(TimeSpan.FromMinutes(15)); // 2010/02/05 10:30:00
+        /// </summary>
+        /// <param name="dt">DateTime </param>
+        /// <param name="d">TimeSpan</param>
+        /// <returns>RoundUp DateTime</returns>
+        public static DateTime RoundToNearest(this DateTime dt, TimeSpan d)
+        {
+            var delta = dt.Ticks % d.Ticks;
+            bool roundUp = delta > d.Ticks / 2;
+
+            return roundUp ? dt.RoundUp(d) : dt.RoundDown(d);
+        }
+
+        public static DateTime RoundToMinute(this DateTime time)
+        {
+            //http://stackoverflow.com/questions/1256460/determine-equality-of-datetime-values-with-minute-precision-within-linq
+
+            return new DateTime(time.Year, time.Month, time.Day,
+                                time.Hour, time.Minute, 0, time.Kind);
+        }
+
+        /// <summary>
         ///     To the time range.
         /// </summary>
         /// <param name="dateRange">The date range.</param>
