@@ -82,7 +82,8 @@ namespace Foreshow.Helper.Status.Repository.Helper
             }
             catch (Exception exp)
             {
-                Logger.Error("ToDataEntryList Exception:", exp);
+                Logger.Error("ToDataEntryList Exception:".TraceError()
+                    , exp);
                 throw new Exception("ToDataEntryList Exception:");
             }
             

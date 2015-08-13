@@ -65,7 +65,7 @@ namespace Foreshow.Helper.Status.Repository
 
         public OperationStatus DataEntryInsert(List<DataEntry> dataEntries)
         {
-            Logger.Debug("DataEntryInsert: #" + dataEntries.Count);
+            Logger.Debug("".TraceMethod() + "#" + dataEntries.Count);
             IStatusRepository statusRepository = new StatusRepository(StatusServerConfiguration);
             statusRepository.DataEntryDeleteDuplicate(dataEntries);
             var optState = new OperationStatus {Status = true};
@@ -89,14 +89,14 @@ namespace Foreshow.Helper.Status.Repository
             }
             catch (Exception exp)
             {
-                Logger.Error("DataEntryInsert Execption", exp);
+                Logger.Error("Exception".TraceError(), exp);
                 return OperationStatus.CreateFromException("DataEntryInsert Execption", exp);
             }
         }
 
         public OperationStatus DataEntryDeleteByPathTime(string path, DateTime dateTime)
         {
-            Logger.Debug("DataEntryDelete: Path: {0} Time: {1}"
+            Logger.Debug("".TraceMethod() + ": Path: {0} Time: {1}"
                 .FormatString(
                     path,
                     dateTime)
@@ -122,7 +122,8 @@ namespace Foreshow.Helper.Status.Repository
                     context.DataEntries.RemoveRange(dataDelete);
 //                        context.Entry(dataDelete).State = EntityState.Deleted;
                     context.SaveChanges(); 
-                    Logger.Debug("DataEntryDelete: #{0} have been deleted.".FormatString(
+                    Logger.Debug("".TraceMethod() + 
+                        " #{0} have been deleted.".FormatString(
                          dataDelete.Count()
                          ));
                     return optState;
@@ -130,7 +131,7 @@ namespace Foreshow.Helper.Status.Repository
             }
             catch (Exception exp)
             {
-                Logger.Error("DataEntryDelete: Delete Error.", exp);
+                Logger.Error("Delete Error.".TraceError(), exp);
                 return OperationStatus.CreateFromException("DataEntryDelete: Delete Error.", exp);
             }
         }
@@ -138,7 +139,8 @@ namespace Foreshow.Helper.Status.Repository
 
         public List<DataEntry> GetDataEntriesByPath(string path)
         {
-            Logger.Debug("GetDataEntiriesByPath: " + path);
+            Logger.Debug("".TraceMethod() + 
+                ": " + path);
             using (var context = DataContext)
             {
                 context.Database.Connection.Open();
@@ -151,7 +153,8 @@ namespace Foreshow.Helper.Status.Repository
 
         public List<DataEntry> GetDataEntriesByPathTime(string path, DateTime dateTime)
         {
-            Logger.Debug("GetDataEntiriesByPathTime: {0}: {1}".FormatString(
+            Logger.Debug("".TraceMethod() +
+                ": {0}: {1}".FormatString(
                 path, dateTime));
             using (var context = DataContext)
             {
@@ -168,7 +171,8 @@ namespace Foreshow.Helper.Status.Repository
         {
             try
             {
-                Logger.Debug("DataEntryDeleteDuplicate: # " + dataEntries.Count);
+                Logger.Debug("".TraceMethod()+
+                    ": # " + dataEntries.Count);
                 var optState = new OperationStatus { Status = true };
                 using (var context = DataContext)
                 {
@@ -199,7 +203,8 @@ namespace Foreshow.Helper.Status.Repository
                                                where dataDelete.Any()
                                                select dataDelete)
                     {
-                        Logger.Debug("DataEntryDelete: {0} will be deleted.".FormatString(
+                        Logger.Debug("".TraceMethod() +
+                                     ": {0} will be deleted.".FormatString(
                             dataDelete.Count()
                             ));
                         //                    http://stackoverflow.com/questions/2519866/how-do-i-delete-multiple-rows-in-entity-framework-without-foreach
@@ -213,7 +218,8 @@ namespace Foreshow.Helper.Status.Repository
             }
             catch (Exception exp)
             {
-                Logger.Error("DataEntryDeleteDuplicate: exception",exp);
+                Logger.Error("".TraceError() +
+                             ": exception",exp);
                 return OperationStatus.CreateFromException("DataEntryDeleteDuplicate: exception",exp);
             }
         }

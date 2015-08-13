@@ -80,6 +80,10 @@ namespace Foreshow.Helper.Model
 
         public static OperationStatus CreateFromException(string message, Exception ex)
         {
+            var callStack = new StackFrame(1, true);
+            message += " Method: " + callStack.GetMethod()+
+                " File: " + callStack.GetFileName()+
+                " Line: " + callStack.GetFileLineNumber();
             var opStatus = new OperationStatus
             {
                 Status = false,
@@ -88,26 +92,25 @@ namespace Foreshow.Helper.Model
             };
             Logger.Error("OperationStatus: " + message);
 
-            if (ex != null)
+            if (ex == null) return opStatus;
+
+            Logger.Error("OperationStatus: Exception\n " + ex.Message);
+            opStatus.ExceptionMessage = ex.Message;
+
+            Logger.Error("OperationStatus: StackTrace\n " + ex.StackTrace);
+
+            opStatus.ExceptionStackTrace = ex.StackTrace;
+            opStatus.ExceptionInnerMessage = (ex.InnerException == null) ? null : ex.InnerException.Message;
+            if (opStatus.ExceptionInnerMessage != null)
             {
-                Logger.Error("OperationStatus: Exception\n " + ex.Message);
-                opStatus.ExceptionMessage = ex.Message;
-
-                Logger.Error("OperationStatus: StackTrace\n " + ex.StackTrace);
-
-                opStatus.ExceptionStackTrace = ex.StackTrace;
-                opStatus.ExceptionInnerMessage = (ex.InnerException == null) ? null : ex.InnerException.Message;
-                if (opStatus.ExceptionInnerMessage != null)
-                {
-                    Logger.Error("OperationStatus: ExceptionInnerMessage\n " + opStatus.ExceptionInnerMessage);
-                }
+                Logger.Error("OperationStatus: ExceptionInnerMessage\n " + opStatus.ExceptionInnerMessage);
+            }
 
 
-                opStatus.ExceptionInnerStackTrace = (ex.InnerException == null) ? null : ex.InnerException.StackTrace;
-                if (opStatus.ExceptionInnerStackTrace != null)
-                {
-                    Logger.Error("OperationStatus: ExceptionInnerStackTrace\n " + opStatus.ExceptionInnerStackTrace);
-                }
+            opStatus.ExceptionInnerStackTrace = (ex.InnerException == null) ? null : ex.InnerException.StackTrace;
+            if (opStatus.ExceptionInnerStackTrace != null)
+            {
+                Logger.Error("OperationStatus: ExceptionInnerStackTrace\n " + opStatus.ExceptionInnerStackTrace);
             }
             return opStatus;
         }
