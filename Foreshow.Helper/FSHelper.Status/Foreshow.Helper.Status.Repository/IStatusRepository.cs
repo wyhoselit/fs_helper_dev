@@ -21,5 +21,6 @@ namespace Foreshow.Helper.Status.Repository
         List<DataEntry> GetDataEntriesByPathTime(string path, DateTime dateTime);
 
         OperationStatus DataEntryInsert(List<DataEntry> dataEntries);
+        OperationStatus DataEntryDeleteDuplicate(List<DataEntry> dataEntries);
     }
 }

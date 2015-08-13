@@ -64,6 +64,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="App.config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="SampleLog\FetSocketCount\countSocket20150513.1222.log">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

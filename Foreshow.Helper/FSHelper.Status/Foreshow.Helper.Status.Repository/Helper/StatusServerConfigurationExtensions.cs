@@ -73,6 +73,7 @@ namespace Foreshow.Helper.Status.Repository.Helper
         {
             return dataInfos
                 .Select(n => n.GetNodeId)
+                .Where(w => !w.IsEmpty())
                 .Distinct()
                 .ToList();
         } 

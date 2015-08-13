@@ -14,6 +14,14 @@ namespace Foreshow.Helper
     /// </summary>
     public static class IEnumerableExtensions
     {
+        public static string ToString<T>(this IList<T> list, string splitBy)
+        {
+            return string.Join(splitBy, list);
+        }
+        public static string ToString<T>(this IList<T> list, string splitBy, int limitLength)
+        {
+            return string.Join(splitBy, list).Left(limitLength);
+        }
         /// <summary>
         ///     Ins the sets of.
         /// </summary>

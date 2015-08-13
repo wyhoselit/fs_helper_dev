@@ -6,14 +6,15 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.Remoting;
 using System.Security;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web;
 using Foreshow.Helper.Model;
 using Microsoft.Win32;
 using Newtonsoft.Json;
+
 #endregion
 
 namespace Foreshow.Helper
@@ -23,8 +24,6 @@ namespace Foreshow.Helper
     /// </summary>
     public static class StringExtensions
     {
-
-        
         /// <summary>
         ///     Determines whether the specified soure list is equal.
         /// </summary>
@@ -189,22 +188,37 @@ namespace Foreshow.Helper
         /// <returns></returns>
         public static string ToDisplayBandwidth(this object value, string type = "b/s")
         {
-            //http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
-            var ordinals = new[] {"", "K", "M", "G", "T", "P", "E"};
-            double rate;
-            var parsed = double.TryParse(value.ToString(), out rate);
-            if (parsed)
+            return value.IsNull() ? string.Empty : value.ToDisplayNumber(type);
+        }
+
+        public static string ToDisplayNumber(this object value,  string type = "b/s",double rateBy = 1024)
+        {
+            try
             {
-                var ordinal = 0;
-                while (rate > 1024)
+                if (value.IsNull()) return string.Empty;
+
+                //http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
+                var ordinals = new[] { "", "K", "M", "G", "T", "P", "E" };
+                double rate;
+                var parsed = double.TryParse(value.ToString(), out rate);
+                if (parsed)
                 {
-                    rate /= 1024;
-                    ordinal++;
+                    var ordinal = 0;
+                    while (rate > rateBy)
+                    {
+                        rate /= rateBy;
+                        ordinal++;
+                    }
+                    return "{0} {1}{2}".FormatString(Math.Round(rate, 2, MidpointRounding.AwayFromZero), ordinals[ordinal],
+                        type);
                 }
-                return "{0} {1}{2}".FormatString(Math.Round(rate, 2, MidpointRounding.AwayFromZero), ordinals[ordinal],
-                    type);
+                return "{0}{1}".FormatString(value.ToString(), type);
             }
-            return "{0} {1}".FormatString(value.ToString(), type);
+            catch (Exception)
+            {
+                return value.ToString();
+            }
+
         }
 
         /// <summary>
@@ -409,7 +423,7 @@ namespace Foreshow.Helper
         /// <returns></returns>
         public static string Left(this string s, int count)
         {
-            return s.Substring(0, count);
+            return s.Length > count ? s.Substring(0, count) : s;
         }
 
         /// <summary>
@@ -420,7 +434,15 @@ namespace Foreshow.Helper
         /// <returns></returns>
         public static string Right(this string s, int count)
         {
-            return s.Substring(s.Length - count, count);
+            try
+            {
+                return s.Substring(s.Length - count, count);
+            }
+            catch (Exception)
+            {
+                return s;
+            }
+            
         }
 
         /// <summary>
@@ -432,7 +454,15 @@ namespace Foreshow.Helper
         /// <returns></returns>
         public static string Mid(this string s, int index, int count)
         {
-            return s.Substring(index, count);
+            try
+            {
+                return s.Substring(index, count);
+            }
+            catch (Exception)
+            {
+                return s;
+            }
+            
         }
 
         /// <summary>
@@ -498,7 +528,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Simple text to HTML format.
+        ///     Simple text to HTML format.
         /// </summary>
         /// <param name="s">The sting to convert.</param>
         /// <returns>html coded string.</returns>
@@ -506,18 +536,19 @@ namespace Foreshow.Helper
         {
             s = HttpUtility.HtmlEncode(s);
             s = s.Replace(@"\n", Environment.NewLine);
-            
+
 //            var html = String.Empty;
 //
 //            foreach (var l in s.Split(Environment.NewLine))
 //            {
 //                    html.Add("<p>{0}</p>".FormatString(l));
 //            }
-            
-            s = s.Replace(Environment.NewLine, "<BR />"+ Environment.NewLine);
+
+            s = s.Replace(Environment.NewLine, "<BR />" + Environment.NewLine);
             s = s.Replace("  ", " &nbsp;");
             return s;
         }
+
         /// <summary>
         ///     Formats the specified format.
         /// </summary>
@@ -617,6 +648,7 @@ namespace Foreshow.Helper
 
             return mime;
         }
+
         public static string GetMimeMapping(this string fileName)
         {
             var mimeType = MimeMapping.GetMimeMapping(fileName);

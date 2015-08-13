@@ -40,7 +40,7 @@ namespace Foreshow.Helper.Repository
                 sqlConn.Password = dbSetting.Password;
 
             sqlConn.IntegratedSecurity = dbSetting.IntegratedSecuity;
-
+            
             return sqlConn.ToString();
         }
 

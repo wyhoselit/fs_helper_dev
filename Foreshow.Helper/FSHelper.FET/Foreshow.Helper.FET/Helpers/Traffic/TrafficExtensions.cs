@@ -26,7 +26,18 @@ namespace Foreshow.Helper.FET.Helpers
     public static class TrafficExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
-        private static readonly TrafficNodesMemories TrafficNodesMemories = new TrafficNodesMemories();
+//        private static readonly TrafficNodesMemories TrafficNodesMemories = new TrafficNodesMemories();
+
+        public static TrafficNode GetTrafficNodeByNodeId(this TrafficNodes trafficNodes,string nodeId)
+        {
+            var filter = new TrafficFilter
+            {
+                NetworkNodeId = nodeId
+            };
+            return trafficNodes.Filter(filter)
+                .DefaultIfEmpty(new TrafficNode())
+                .First();
+        }
 
         public static TrafficInComplete ToTrafficLogInComplete(this TrafficNode trafficNode)
         {
@@ -420,13 +431,13 @@ namespace Foreshow.Helper.FET.Helpers
                     //no filter Return all.
                     return nodeList;
                 }
-                var searchFilter = filter.Clone();
-                var memoryNodes = TrafficNodesMemories.GetNodes(searchFilter);
-                if (memoryNodes.Any())
-                {
-                    Logger.Debug("Filter: Return from Memory Filter");
-                    return memoryNodes;
-                }
+//                var searchFilter = filter.Clone();
+//                var memoryNodes = TrafficNodesMemories.GetNodes(searchFilter);
+//                if (memoryNodes.Any())
+//                {
+//                    Logger.Debug("Filter: Return from Memory Filter");
+//                    return memoryNodes;
+//                }
 
                 if (!filter.GroupId.IsEmpty() && !filter.GroupId.Trim().IsEmpty())
                 {
@@ -497,7 +508,7 @@ namespace Foreshow.Helper.FET.Helpers
                     ).ToList().ToTrafficNodes();
 
 //                Logger.Debug("Filter: Save to Memory Filter");
-                TrafficNodesMemories.SaveMemory(searchFilter, filterNode);
+//                TrafficNodesMemories.SaveMemory(searchFilter, filterNode);
                 return filterNode;
             }
             catch (Exception exp)

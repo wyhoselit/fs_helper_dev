@@ -4,7 +4,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Foreshow.Helper.FET.Helpers;
 using Foreshow.Helper.Model;
 
 #endregion
@@ -19,11 +18,11 @@ namespace Foreshow.Helper.FET.Model
         private string _backupFolder = @"Backup\";
         private TimeSpan _backupPeriod = TimeSpan.FromHours(1);
         private string _cacheFolder = @"Cache\";
-        private string _inCompleteFolder = @"InComplete\";
         private string _delimiter = ",";
         private string _historyFolder = @"History\";
         private TimeSpan _historyPeriod = TimeSpan.FromDays(1);
         private List<string> _idFilterList = new List<string>();
+        private string _inCompleteFolder = @"InComplete\";
         private List<string> _logFileFilter = new List<string> {".csv"};
         private string _logFolder = @"Log\";
 
@@ -138,6 +137,7 @@ namespace Foreshow.Helper.FET.Model
             }
             set { _backupFolder = value; }
         }
+
         /// <summary>
         ///     Gets or sets the backup save period.
         /// </summary>
@@ -188,6 +188,16 @@ namespace Foreshow.Helper.FET.Model
         /// <value><c>true</c> if [update log on call]; otherwise, <c>false (Default)</c>.</value>
         public bool UpdateLogOnCall { get; set; }
 
+        public string StatusDbServer { get; set; }
+        public string StatusDatabase { get; set; }
+        public bool StatusDbIntegratedSecurity { get; set; }
+
+        public string StatusDbUsername { get; set; }
+        public string StatusDbPassword { get; set; }
+
+        public string StatusCalcProfilePath { get; set; }
+
+
         public string IndexFile
         {
             get
@@ -209,7 +219,6 @@ namespace Foreshow.Helper.FET.Model
             get { return IndexFile + ".lock"; }
         }
 
-        
 
         public virtual List<string> CurrentLogs { get; set; }
 

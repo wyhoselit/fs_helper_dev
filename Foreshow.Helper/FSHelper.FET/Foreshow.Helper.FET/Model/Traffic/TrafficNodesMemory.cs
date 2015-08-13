@@ -15,6 +15,7 @@ namespace Foreshow.Helper.FET.Model.Traffic
 
     public class TrafficNodesMemories : List<TrafficNodesMemory>
     {
+        //todo: we need save origin traffic for difference trafficNode.
         public TrafficNodesMemories()
         {
         }

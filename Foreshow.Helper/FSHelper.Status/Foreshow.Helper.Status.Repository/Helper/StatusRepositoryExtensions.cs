@@ -54,11 +54,15 @@ namespace Foreshow.Helper.Status.Repository.Helper
 
         public static List<DataEntry> ToDataEntryList(this List<DataEntryItemValue> dataEntryItemValues)
         {
-            return dataEntryItemValues
+            try
+            {
+                return dataEntryItemValues
                 .GroupBy(g => new
                 {
-                    DataSourceName = g.DataSource, g.ProfileName,
-                    ItemPath = g.ItemName, g.MethodName,
+                    DataSourceName = g.DataSource,
+                    g.ProfileName,
+                    ItemPath = g.ItemName,
+                    g.MethodName,
                 })
                 .Select(d => new DataEntry
                 {
@@ -66,7 +70,8 @@ namespace Foreshow.Helper.Status.Repository.Helper
                     Name = d.Key.ItemPath,
                     ProfileName = d.Key.ProfileName,
                     DataSourceName = d.Key.DataSourceName,
-                    TimeStamp = d.Select(t =>t.TimeStamp).Max(),
+                    Area = d.Select(v => v.Value.ToDisplayNumber("",1000)).ToList().ToString("+", 100),
+                    TimeStamp = d.Select(t => t.TimeStamp).Max(),
                     Value = d.Select(v => v.Value)
                                 .ToList()
                                 .CalcValueByMethodName(d.Key.MethodName),
@@ -74,6 +79,13 @@ namespace Foreshow.Helper.Status.Repository.Helper
                             .ToList()
                             .GetValueQuailty()
                 }).ToList();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ToDataEntryList Exception:", exp);
+                throw new Exception("ToDataEntryList Exception:");
+            }
+            
         }
 
         public static string CalcValueByMethodName(this IList<string> values, string methodName)
@@ -81,11 +93,17 @@ namespace Foreshow.Helper.Status.Repository.Helper
             switch (methodName)
             {
                 case "AddParams":
-                    return values
-                            .Select(s => s.TryGetDouble())
-                            .Where(w => w >= 0)     //Dont Sum <0
+                    var dbValue = values
+                        .Select(s => s.TryGetDouble())
+                        .ToList();
+                    if (dbValue.Any(s => s >= 0))
+                    {
+                        return dbValue.Where(w => w >= 0)     //Dont Sum <0
                             .Sum()
                             .ToString(CultureInfo.InvariantCulture);
+                    }
+                    return "NaN";
+                            
                     break;
                 default:
                     return "NaN";

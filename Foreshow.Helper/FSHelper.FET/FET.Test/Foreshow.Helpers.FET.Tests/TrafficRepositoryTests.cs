@@ -281,6 +281,19 @@ namespace Foreshow.Helper.FET.Tests
             _trafficRepo.UpdateRawLog();
         }
 
+        [TestMethod]
+        [TestCategory("Traffic.Repo.Update")]
+        public void UpdateTrafficRawLogDbUpdateTest()
+        {
+            //            _trafficRepo.Configuration.LogFormatType = LogFormatType.Overwrite;
+            _trafficRepo.Configuration.LogFolder = @"D:\FET\RSTNdebug\RSTN";
+            _trafficRepo.Configuration.StatusDbServer = ".";
+            _trafficRepo.Configuration.StatusDatabase = "StatusActivityLoggerDev";
+            _trafficRepo.Configuration.StatusDbIntegratedSecurity = true;
+            _trafficRepo.Configuration.StatusCalcProfilePath = @"D:\FET\RSTNdebug\CalculationProfile.xml";
+            _trafficRepo.UpdateRawLog();
+        }
+
         #endregion
 
         #region TrafficNode

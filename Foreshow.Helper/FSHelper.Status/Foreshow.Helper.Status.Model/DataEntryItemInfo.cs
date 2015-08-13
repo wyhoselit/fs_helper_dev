@@ -8,6 +8,7 @@ namespace Foreshow.Helper.Status.Model
 {
     public class DataEntryItemInfo
     {
+
         public string ItemName { get; set; }
         public string MethodName { get; set; }
         public string DataSource { get; set; }
@@ -21,7 +22,10 @@ namespace Foreshow.Helper.Status.Model
 
         public virtual string GetDataType
         {
-            get { return GetDataValue(DataValueArray.Length-1); }
+            get
+            {
+                return GetDataValue(DataValueArray.Length-1);
+            }
         }
 
         public virtual string GetNodeId
@@ -33,12 +37,14 @@ namespace Foreshow.Helper.Status.Model
         {
             try
             {
-                return index > DataValueArray.Length ? 
+                index = index < 0 ? 0: index;
+                return index >= DataValueArray.Length ? 
                     DataValueArray[DataValueArray.Length] 
                     : DataValueArray[index];
             }
             catch (Exception)
             {
+                
                 return null;
             }
         }

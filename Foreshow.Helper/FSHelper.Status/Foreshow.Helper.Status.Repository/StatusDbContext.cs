@@ -7,6 +7,7 @@ using Foreshow.Helper.Status.Model;
 
 namespace Foreshow.Helper.Status.Repository
 {
+//    [DbConfigurationType(typeof (StatusDataConfiguration))]
     public class StatusDbContext : DbContext
     {
         public StatusDbContext()
@@ -15,7 +16,6 @@ namespace Foreshow.Helper.Status.Repository
             Database.SetInitializer<StatusDbContext>(null);
 //            https://social.msdn.microsoft.com/Forums/en-US/dc5f5082-3fb8-45e6-b912-141235527f8a/invalid-object-name-dboedmmetadata-and-dbomigrationhistory?forum=adodotnetentityframework
 //            http://stackoverflow.com/questions/27669850/setting-the-connection-string-of-a-dbcontext-in-my-repository-class-using-ninjec
-
         }
 
         public virtual DbSet<DataEntry> DataEntries { get; set; }

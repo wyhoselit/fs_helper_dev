@@ -3,16 +3,12 @@
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
-using System.Data.Entity.Core.Objects;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.InteropServices;
-using System.Text.RegularExpressions;
 using System.Transactions;
 using EntityFramework.BulkInsert.Extensions;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Repository;
-using Foreshow.Helper.Repository.Model;
 using Foreshow.Helper.Status.Model;
 using log4net;
 
@@ -26,13 +22,13 @@ namespace Foreshow.Helper.Status.Repository
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         public StatusRepository()
-            :this (new StatusServerConfiguration(
+            : this(new StatusServerConfiguration(
                 @"CalculationConfig\CalculationProfile.xml",
                 ".",
                 "StatusActivityLogger"))
         {
-            
         }
+
         public StatusRepository(StatusServerConfiguration statusConfiguration)
         {
             if (statusConfiguration.IsNull())
@@ -45,13 +41,13 @@ namespace Foreshow.Helper.Status.Repository
             {
                 Logger.Error("StatusRepository: ProfileDefinition not Defined");
             }
-            
         }
 
         public StatusServerConfiguration StatusServerConfiguration
         {
             get { return _statusConfiguration; }
         }
+
         public DataEntry GetDataEntryById(int id)
         {
             Logger.Debug("GetDataEntry: Get Id: " + id);
@@ -70,32 +66,30 @@ namespace Foreshow.Helper.Status.Repository
         public OperationStatus DataEntryInsert(List<DataEntry> dataEntries)
         {
             Logger.Debug("DataEntryInsert: #" + dataEntries.Count);
-            foreach (var dataEntry in dataEntries)
-            {
-                IStatusRepository statusRepository = new StatusRepository(this.StatusServerConfiguration);
-                statusRepository.DataEntryDeleteByPathTime(dataEntry.ItemPath, Convert.ToDateTime(dataEntry.TimeStamp));
-            }
-            var optState = new OperationStatus() {Status = true};
+            IStatusRepository statusRepository = new StatusRepository(StatusServerConfiguration);
+            statusRepository.DataEntryDeleteDuplicate(dataEntries);
+            var optState = new OperationStatus {Status = true};
             try
             {
                 using (var context = DataContext)
                 {
                     context.Database.Connection.Open();
-                    Logger.Debug("DataEntryInsert: DbConnected.");
+//                    Logger.Debug("DataEntryInsert: DbConnected.");
                     using (var transactionScope = new TransactionScope())
                     {
                         // some stuff in dbcontext
-                        Logger.Debug("DataEntryInsert: BulkInsert.");
                         context.BulkInsert(dataEntries);
 
                         context.SaveChanges();
                         transactionScope.Complete();
+                        Logger.Debug("DataEntryInsert: BulkInsert. #" + dataEntries.Count);
                     }
                 }
                 return optState;
             }
             catch (Exception exp)
             {
+                Logger.Error("DataEntryInsert Execption", exp);
                 return OperationStatus.CreateFromException("DataEntryInsert Execption", exp);
             }
         }
@@ -104,10 +98,10 @@ namespace Foreshow.Helper.Status.Repository
         {
             Logger.Debug("DataEntryDelete: Path: {0} Time: {1}"
                 .FormatString(
-                        path,
-                        dateTime)
+                    path,
+                    dateTime)
                 );
-            var optState = new OperationStatus() {Status = true};
+            var optState = new OperationStatus {Status = true};
 
             try
             {
@@ -118,28 +112,27 @@ namespace Foreshow.Helper.Status.Repository
                     //http://www.c-sharpcorner.com/UploadFile/ff2f08/delete-an-object-without-retrieving-it-in-entity-framework-6/
 //                http://stackoverflow.com/questions/9820401/dbarithmeticexpression-arguments-must-have-a-numeric-common-type
                     var dataDelete = context.DataEntries
-                                .Where(p => p.ItemPath == path
-                                && Math.Abs(DbFunctions.DiffMinutes(p.TimeStamp, dateTime) ?? 10) < 1)
-                                ;
+                        .Where(p => p.ItemPath == path
+                                    && Math.Abs(DbFunctions.DiffMinutes(p.TimeStamp, dateTime) ?? 10) < 1)
+                        ;
                     if (!dataDelete.Any()) return optState;
 
-                    Logger.Debug("DataEntryDelete: {0} will be deleted.".FormatString(
-                        dataDelete.Count()
-                        ));
+                    
 //                    http://stackoverflow.com/questions/2519866/how-do-i-delete-multiple-rows-in-entity-framework-without-foreach
                     context.DataEntries.RemoveRange(dataDelete);
 //                        context.Entry(dataDelete).State = EntityState.Deleted;
-                    context.SaveChanges();
-                  return optState;
+                    context.SaveChanges(); 
+                    Logger.Debug("DataEntryDelete: #{0} have been deleted.".FormatString(
+                         dataDelete.Count()
+                         ));
+                    return optState;
                 }
             }
             catch (Exception exp)
             {
                 Logger.Error("DataEntryDelete: Delete Error.", exp);
                 return OperationStatus.CreateFromException("DataEntryDelete: Delete Error.", exp);
-                
             }
-            
         }
 
 
@@ -156,19 +149,72 @@ namespace Foreshow.Helper.Status.Repository
             }
         }
 
-        public List<DataEntry> GetDataEntriesByPathTime(string path,DateTime dateTime)
+        public List<DataEntry> GetDataEntriesByPathTime(string path, DateTime dateTime)
         {
             Logger.Debug("GetDataEntiriesByPathTime: {0}: {1}".FormatString(
-                path,dateTime));
+                path, dateTime));
             using (var context = DataContext)
             {
                 context.Database.Connection.Open();
 
                 return context.DataEntries
                     .Where(p => p.ItemPath == path
-                    
-                    && Math.Abs( DbFunctions.DiffMinutes(p.TimeStamp,dateTime) ?? 10 ) < 1)
+                                && Math.Abs(DbFunctions.DiffMinutes(p.TimeStamp, dateTime) ?? 10) < 1)
                     .ToList();
+            }
+        }
+
+        public OperationStatus DataEntryDeleteDuplicate(List<DataEntry> dataEntries)
+        {
+            try
+            {
+                Logger.Debug("DataEntryDeleteDuplicate: # " + dataEntries.Count);
+                var optState = new OperationStatus { Status = true };
+                using (var context = DataContext)
+                {
+                    //https://msdn.microsoft.com/en-us/data/dn456849#open6
+                    context.Database.Connection.Open();
+                    //http://www.c-sharpcorner.com/UploadFile/ff2f08/delete-an-object-without-retrieving-it-in-entity-framework-6/
+                    //                http://stackoverflow.com/questions/9820401/dbarithmeticexpression-arguments-must-have-a-numeric-common-type
+                    foreach (var dataDelete in from timeStamp in dataEntries
+                        .Select(t => t.TimeStamp)
+                        .Distinct()
+                                               let timedEntry = dataEntries
+                                       .Where(w => w.TimeStamp == timeStamp)
+                                       .ToList()
+                                               let pathList = timedEntry.Select(p => p.ItemPath)
+                                         .Distinct()
+                                         .ToList()
+                                               let dsList = timedEntry.Select(s => s.DataSourceName)
+                                         .Distinct().ToList()
+                                               let pfList = timedEntry.Select(s => s.ProfileName)
+                              .Distinct().ToList()
+                                               let stamp = timeStamp
+                                               select context.DataEntries
+                                                   .Where(p =>
+                                                   pathList.Contains(p.ItemPath)
+                                                   && dsList.Contains(p.DataSourceName)
+                                                   && pfList.Contains(p.ProfileName)
+                                                   && Math.Abs(DbFunctions.DiffMinutes(p.TimeStamp, stamp) ?? 10) < 1) into dataDelete
+                                               where dataDelete.Any()
+                                               select dataDelete)
+                    {
+                        Logger.Debug("DataEntryDelete: {0} will be deleted.".FormatString(
+                            dataDelete.Count()
+                            ));
+                        //                    http://stackoverflow.com/questions/2519866/how-do-i-delete-multiple-rows-in-entity-framework-without-foreach
+                        context.DataEntries.RemoveRange(dataDelete);
+                        //                        context.Entry(dataDelete).State = EntityState.Deleted;
+                        context.SaveChanges();
+                    }
+
+                    return optState;
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("DataEntryDeleteDuplicate: exception",exp);
+                return OperationStatus.CreateFromException("DataEntryDeleteDuplicate: exception",exp);
             }
         }
 

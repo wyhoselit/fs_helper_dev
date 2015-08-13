@@ -75,6 +75,7 @@
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RepositoryBase.cs" />
+    <Compile Include="StatusDataConfiguration.cs" />
     <Compile Include="StatusDbContext.cs" />
     <Compile Include="StatusRepository.cs" />
   </ItemGroup>

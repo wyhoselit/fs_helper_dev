@@ -4,9 +4,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.Remoting;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
+using Foreshow.Helper.Status.Model;
+using Foreshow.Helper.Status.Repository;
+using Foreshow.Helper.Status.Repository.Helper;
 using Foreshow.Helper.Windows;
 using log4net;
 
@@ -188,7 +192,6 @@ namespace Foreshow.Helper.FET.Helpers
 
         public void UnLockIndex()
         {
-            
             //reset memory log
             _configuration.LogIndex = null;
             _configuration.CurrentLogs = null;
@@ -198,13 +201,11 @@ namespace Foreshow.Helper.FET.Helpers
                 if (File.Exists(_configuration.IndexFileLock))
                     File.Delete(_configuration.IndexFileLock);
                 Logger.Debug("UnLockIndex: Clean Memory & delete IndexLock");
-
             }
             catch (Exception exp)
             {
                 Logger.Error("UnLockIndex: IndexLock delete error", exp);
             }
-            
         }
 
         public LogHistory UpdateAllRawHistory<T>()
@@ -341,7 +342,11 @@ namespace Foreshow.Helper.FET.Helpers
         public LogHistory ParseLogSaveHistory<T>(string logFile)
         {
             var currentFile = _configuration.LogFileProcess(logFile, LogProcessState.Lock);
-
+            if (!currentFile.Any())
+            {
+                Logger.Error("ParseLogSaveHistory: Empty currentFileName: "+ logFile);
+                return new LogHistory();
+            }
 
             switch (typeof (T).Name)
             {
@@ -351,23 +356,17 @@ namespace Foreshow.Helper.FET.Helpers
 
                     var trafficNodes = this.ParseCsvRawData<TrafficNode>(currentFile);
                     var rawTrafficNodes = trafficNodes.ToList().ToGroupByNodeId();
-
+                    if (!rawTrafficNodes.Any())
+                    {
+                        Logger.Error("ParseLogSaveHistory: Nothing in " + logFile);
+                        return new LogHistory();
+                    }
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
-                    var inCompleteFile = Path.Combine(_configuration.InCompleteFolder,
-                            Path.GetFileNameWithoutExtension(logFile) 
-                            + ".inComplete");
-                    //Clean InCompleteFile if exists
-                    if (File.Exists(inCompleteFile))
-                    {
-                        File.Delete(inCompleteFile);
-                    }
-                    //if inComplete save inComplete file.
-                    var emptyList = rawTrafficNodes.GetEmptyValue();
-                    if (emptyList.Any())
-                    {
-                        //save incomplete list;
-                        emptyList.SaveInCompleteCsv(inCompleteFile);
-                    }
+                    SaveInCompleteList<T>(logFile, rawTrafficNodes);
+                    //todo: save to db.
+                    var saveDbState = SaveToStatusDb(rawTrafficNodes);
+                    //todo: change index for db status
+
                     SaveCacheProcess(rawTrafficNodes, rawTrafficNodes, currentFile);
                     return rawTrafficNodes.ToLogHistory();
 
@@ -445,6 +444,120 @@ namespace Foreshow.Helper.FET.Helpers
                     var rawNodes = parseNodes.ToList();
                     SaveCacheProcess(rawNodes, rawNodes, currentFile);
                     return rawNodes.ToLogHistory();
+            }
+        }
+
+        private OperationStatus SaveToStatusDb(TrafficNodes trafficNodes)
+        {
+            var optStatus = new OperationStatus {Status = true};
+            if (_configuration.StatusDbServer.IsEmpty()
+                || _configuration.StatusCalcProfilePath.IsEmpty()
+                ) return optStatus;
+            var filter = new DataEntryItemInfo
+            {
+                MethodName = "AddParams"
+            };
+            IStatusRepository statusRepo = new StatusRepository(GetStatusServerConfiguration());
+            var dataEntryInfos = statusRepo.StatusServerConfiguration
+                .ProfileDefinitions
+                .ToDataEntryItemInfo()
+                .Filter(filter);
+            var dataEntryValues = ToDataEntryItemValues(dataEntryInfos, trafficNodes);
+            if (!dataEntryValues.Any())
+            {
+                optStatus.Status = false;
+                optStatus.Message = "Convert to DataEntryValues have problem. # of Info {0} return nothing."
+                    .FormatString(dataEntryInfos.Count);
+                Logger.Error("SaveToStatusDb: " +optStatus.Message);
+                return optStatus;
+            }
+               optStatus = statusRepo.DataEntryInsert(dataEntryValues.ToDataEntryList());
+            return optStatus;
+
+        }
+
+        private List<DataEntryItemValue> ToDataEntryItemValues(
+            IList<DataEntryItemInfo> dataEntryInfos,
+            TrafficNodes trafficNodes)
+        {
+            var filter = new TrafficFilter
+            {
+                NetworkNodeIds = dataEntryInfos.GetAllNodeIds()
+            };
+            // filter out other 
+            var trafficNodesFilter = trafficNodes.Filter(filter);
+
+            if (!trafficNodesFilter.Any())
+            {
+                Logger.Error("ToDataEntryItemValues: TrafficNodes Filter empty??");
+                
+            }
+            var dataValues = new List<DataEntryItemValue>();
+
+            foreach (var dataInfo in dataEntryInfos)
+            {
+                var dataValue = new DataEntryItemValue(dataInfo);
+                var nodeData = trafficNodesFilter.GetTrafficNodeByNodeId(dataValue.GetNodeId);
+
+                if (nodeData.NetworkNodeId != dataValue.GetNodeId)
+                {
+                    
+                    dataValue.TimeStamp = trafficNodesFilter.Max(m => m.Time);
+                    Logger.Info("ToDataEntryItemValues: Cant found value for Path: "+ dataValue.DataValue);
+                    dataValues.Add(dataValue); // add for incomplete check;
+                    continue;
+                }
+
+                var propertyInfo = nodeData.GetType().GetProperty(dataValue.GetDataType);
+                if (propertyInfo.IsNotNull())
+                {
+                    dataValue.Value = (propertyInfo.GetValue(nodeData, null) ?? string.Empty).ToString();
+                }
+                else
+                {
+                    Logger.Debug("ToDataEntryItemValues: Incomplete Path");
+                    Logger.Debug(dataValue.Value);
+                }
+
+                dataValue.TimeStamp = nodeData.Time;
+                if (nodeData.Time < DateTime.Now.AddDays(-300))
+                {
+                    Logger.Debug("ToDataEntryItemValues: Incomplete Data");
+                    Logger.Debug(nodeData.ToJson());
+                }
+                dataValues.Add(dataValue);
+            }
+
+            return dataValues;
+        }
+
+        private StatusServerConfiguration GetStatusServerConfiguration()
+        {
+            return new StatusServerConfiguration(
+                _configuration.StatusCalcProfilePath,
+                _configuration.StatusDbServer,
+                _configuration.StatusDatabase,
+                _configuration.StatusDbIntegratedSecurity,
+                _configuration.StatusDbUsername,
+                _configuration.StatusDbPassword);
+        }
+
+        private void SaveInCompleteList<T>(string logFile, TrafficNodes rawTrafficNodes)
+        {
+            var inCompleteFile = Path.Combine(_configuration.InCompleteFolder,
+                Path.GetFileNameWithoutExtension(logFile)
+                + ".inComplete");
+            //Clean InCompleteFile if exists
+            if (File.Exists(inCompleteFile))
+            {
+                File.Delete(inCompleteFile);
+            }
+            //if inComplete save inComplete file.
+            var emptyList = rawTrafficNodes.GetEmptyValue();
+            if (emptyList.Any())
+            {
+                //save incomplete list;
+                emptyList.SaveInCompleteCsv(inCompleteFile);
             }
         }
 
