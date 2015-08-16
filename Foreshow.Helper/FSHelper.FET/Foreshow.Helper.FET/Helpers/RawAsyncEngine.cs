@@ -676,6 +676,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Success);
 //            Logger.Debug("SaveCacheProcess: Successed");
+            //todo: check is newer than current cache.
             var saveCacheState = SaveCacheFile(cacheObj, _configuration.CacheFolder);
             if (saveCacheState.Status)
             {

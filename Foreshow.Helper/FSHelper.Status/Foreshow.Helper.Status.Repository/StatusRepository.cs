@@ -68,6 +68,8 @@ namespace Foreshow.Helper.Status.Repository
             Logger.Debug("".TraceMethod() + "#" + dataEntries.Count);
             IStatusRepository statusRepository = new StatusRepository(StatusServerConfiguration);
             statusRepository.DataEntryDeleteDuplicate(dataEntries);
+
+            //todo : delete purge old data 
             var optState = new OperationStatus {Status = true};
             try
             {

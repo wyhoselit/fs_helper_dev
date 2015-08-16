@@ -106,7 +106,8 @@ namespace Foreshow.Helper
         public static string[] Split(this string str, string splitter)
         {
             //http://stackoverflow.com/questions/2245442/c-sharp-split-a-string-by-another-string
-            return str.Split(new[] {splitter}, StringSplitOptions.None);
+
+            return (str.IsNull())? "".Split() : str.Split(new[] {splitter}, StringSplitOptions.None);
         }
 
         /// <summary>
