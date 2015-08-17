@@ -157,12 +157,9 @@ namespace Foreshow.Helper.FET.Helpers
                     historyFiles.Count(),
                     fileFolder
                     ));
-                var lastHistory = historyFiles
-                    .OrderByDescending(o => o.CreationTime)
-                    .Select(s => s.FullName);
-
-                foreach (var nodeHistroy in lastHistory
-                    .Select(GetLogHistory)
+                
+                foreach (var nodeHistroy in historyFiles
+                    .Select(f => GetLogHistory(f.FullName))
                     .Where(nodeHistroy => nodeHistroy.Data.IsNotNull())
                     .OrderByDescending(o => o.TimeRange.End)
                     )

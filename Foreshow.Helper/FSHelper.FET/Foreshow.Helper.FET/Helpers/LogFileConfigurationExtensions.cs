@@ -65,14 +65,13 @@ namespace Foreshow.Helper.FET.Helpers
             if (!allCacheToDelete.Any() || allCacheToDelete.Count == 1) return;
 
             var rawEngine = new RawAsyncEngine(config);
-            var cacheList = allCacheToDelete
-                .Select(s => s.FullName);
 
-            foreach (var fullName in cacheList
-                .Select(s => new {FullName = s, LogHistory = rawEngine.GetLogHistory(s)})
+            foreach (var fullName in allCacheToDelete
+                .Select(s => new { s.FullName, LogHistory = rawEngine.GetLogHistory(s.FullName)})
                 .OrderByDescending(o => o.LogHistory.TimeRange.End)
                 .Select(s => s.FullName)
-                .Skip(1))
+                .Skip(1)        // Keep newest file.
+                ) 
             {
                 try
                 {
@@ -85,50 +84,7 @@ namespace Foreshow.Helper.FET.Helpers
                         ).TraceMethod() , exp);
                 }
             }
-//
-//            //so, caches have more than one.
-//            //http://stackoverflow.com/questions/15749445/is-there-a-trick-in-creating-a-generic-list-of-anonymous-type
-//            var cacheList = Enumerable.Empty<object>()
-//             .Select(r => new { FullName = "", Time = DateTime.Now.AddYears(-100) }) // prototype of anonymous type
-//             .ToList();
-//
-//            foreach (var fileInfo in allCacheToDelete)
-//            {
-//                //get all history Time to list.
-//                //
-//                var histLog = fileInfo.FullName.ReadBinaryFile<LogHistory>();
-//
-//                if (histLog.TimeRange.End != null)
-//                {
-//                    Logger.Debug("[{0}] Time: {1}".FormatString(
-//                        fileInfo.FullName,
-//                        histLog.TimeRange.End.Value
-//                        ).TraceMethod());
-//
-//                    cacheList.Add(
-//                        new
-//                        {
-//                            fileInfo.FullName,
-//                            Time = histLog.TimeRange.End.Value
-//                        }
-//                        );
-//                }
-//            }
-//           foreach(var delList in cacheList
-//               .OrderByDescending(o => o.Time)
-//               .Skip(1)) 
-//           {
-//               try
-//                {
-//                    fileHelper.DeleteFile(delList.FullName);
-//                }
-//                catch (Exception exp)
-//                {
-//                    Logger.Error("{0} Cache delete Error".FormatString(
-//                        delList.FullName
-//                        ).TraceMethod() , exp);
-//                }
-//            }
+
         }
 
         public static void CleanHistory(this LogFileConfiguration config)
