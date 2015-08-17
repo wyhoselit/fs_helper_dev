@@ -8,6 +8,9 @@ using System.Linq;
 using System.Reflection;
 using CsvHelper;
 using Foreshow.Helper.FET.Model;
+using Foreshow.Helper.Status.Model;
+using Foreshow.Helper.Status.Repository;
+using Foreshow.Helper.Status.Repository.Helper;
 using log4net;
 
 #endregion
@@ -17,6 +20,81 @@ namespace Foreshow.Helper.FET.Helpers
     public static class RawEngineExtension
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static List<DataEntryItemValue> ConvertToDataEntryItemValues(this TrafficNodes trafficNodes, StatusServerConfiguration config, string methodFilter ="")
+        {
+            var filter = new DataEntryItemInfo
+            {
+                MethodName = methodFilter //"AddParams"
+            };
+            IStatusRepository statusRepo = new StatusRepository(config);
+            var dataEntryInfos = statusRepo.StatusServerConfiguration
+                .ProfileDefinitions
+                .ToDataEntryItemInfo()
+                .Filter(filter);
+            var dataEntryValues = dataEntryInfos.ToDataEntryItemValues(trafficNodes);
+
+            return dataEntryValues;
+        } 
+
+        public static List<DataEntryItemValue> ToDataEntryItemValues(this IList<DataEntryItemInfo> dataEntryInfos,
+            TrafficNodes trafficNodes)
+        {
+            var filter = new TrafficFilter
+            {
+                NetworkNodeIds = dataEntryInfos.GetAllNodeIds()
+            };
+            // filter out other 
+            var trafficNodesFilter = trafficNodes.Filter(filter);
+
+            if (!trafficNodesFilter.Any())
+            {
+                Logger.Error("ToDataEntryItemValues: TrafficNodes Filter empty??");
+
+            }
+            var dataValues = new List<DataEntryItemValue>();
+
+            foreach (var dataInfo in dataEntryInfos)
+            {
+                var dataValue = new DataEntryItemValue(dataInfo);
+                var nodeData = trafficNodesFilter.GetTrafficNodeByNodeId(dataValue.GetNodeId);
+
+                if (nodeData.NetworkNodeId != dataValue.GetNodeId)
+                {
+
+                    dataValue.TimeStamp = trafficNodesFilter.Max(m => m.Time);
+                    Logger.Info("ToDataEntryItemValues: Cant found value for Path: " + dataValue.DataValue);
+                    dataValues.Add(dataValue); // add for incomplete check;
+                    continue;
+                }
+
+                var propertyInfo = nodeData.GetType().GetProperty(dataValue.GetDataType);
+                if (propertyInfo.IsNotNull())
+                {
+                    dataValue.Value = (propertyInfo.GetValue(nodeData, null) ?? string.Empty).ToString();
+                }
+                else
+                {
+                    Logger.Debug("ToDataEntryItemValues: Incomplete Path");
+                    Logger.Debug(dataValue.Value);
+                }
+
+                dataValue.TimeStamp = nodeData.Time;
+                if (nodeData.Time < DateTime.Now.AddDays(-300))
+                {
+                    Logger.Debug("ToDataEntryItemValues: Incomplete Data");
+                    Logger.Debug(nodeData.ToJson());
+                }
+                dataValues.Add(dataValue);
+            }
+            if (!dataValues.Any())
+            {
+                Logger.Error("".TraceMethod());
+                Logger.Error(" have problem. # of Info {0} return nothing."
+                    .FormatString(dataEntryInfos.Count));
+            }
+            return dataValues;
+        }
 
 
         public static LogHistory ToLogHistory(this Object obj)

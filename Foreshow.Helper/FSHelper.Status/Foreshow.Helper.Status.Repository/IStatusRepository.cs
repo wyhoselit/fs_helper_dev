@@ -22,5 +22,6 @@ namespace Foreshow.Helper.Status.Repository
 
         OperationStatus DataEntryInsert(List<DataEntry> dataEntries);
         OperationStatus DataEntryDeleteDuplicate(List<DataEntry> dataEntries);
+        OperationStatus DatabaseGrooming();
     }
 }

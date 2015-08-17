@@ -363,7 +363,7 @@ namespace Foreshow.Helper.FET.Helpers
                     }
                     rawTrafficNodes = rawTrafficNodes.ToGroupByNodeId();
                     SaveInCompleteList<T>(logFile, rawTrafficNodes);
-                    //todo: save to db.
+                    //SaveToStatusDb
                     var saveDbState = SaveToStatusDb(rawTrafficNodes);
                     //todo: change index for db status
 
@@ -447,100 +447,25 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
+        
+
         private OperationStatus SaveToStatusDb(TrafficNodes trafficNodes)
         {
             var optStatus = new OperationStatus {Status = true};
             if (_configuration.StatusDbServer.IsEmpty()
                 || _configuration.StatusCalcProfilePath.IsEmpty()
                 ) return optStatus;
-            var filter = new DataEntryItemInfo
-            {
-                MethodName = "AddParams"
-            };
-            IStatusRepository statusRepo = new StatusRepository(GetStatusServerConfiguration());
-            var dataEntryInfos = statusRepo.StatusServerConfiguration
-                .ProfileDefinitions
-                .ToDataEntryItemInfo()
-                .Filter(filter);
-            var dataEntryValues = ToDataEntryItemValues(dataEntryInfos, trafficNodes);
-            if (!dataEntryValues.Any())
-            {
-                optStatus.Status = false;
-                optStatus.Message = "Convert to DataEntryValues have problem. # of Info {0} return nothing."
-                    .FormatString(dataEntryInfos.Count);
-                Logger.Error("SaveToStatusDb: " +optStatus.Message);
-                return optStatus;
-            }
+            var dataEntryValues = trafficNodes.ConvertToDataEntryItemValues(
+                _configuration.GetStatusServerConfiguration
+                ,"AddParams");
+            IStatusRepository statusRepo = new StatusRepository(
+                _configuration.GetStatusServerConfiguration
+                );
                optStatus = statusRepo.DataEntryInsert(dataEntryValues.ToDataEntryList());
             return optStatus;
 
         }
 
-        private List<DataEntryItemValue> ToDataEntryItemValues(
-            IList<DataEntryItemInfo> dataEntryInfos,
-            TrafficNodes trafficNodes)
-        {
-            var filter = new TrafficFilter
-            {
-                NetworkNodeIds = dataEntryInfos.GetAllNodeIds()
-            };
-            // filter out other 
-            var trafficNodesFilter = trafficNodes.Filter(filter);
-
-            if (!trafficNodesFilter.Any())
-            {
-                Logger.Error("ToDataEntryItemValues: TrafficNodes Filter empty??");
-                
-            }
-            var dataValues = new List<DataEntryItemValue>();
-
-            foreach (var dataInfo in dataEntryInfos)
-            {
-                var dataValue = new DataEntryItemValue(dataInfo);
-                var nodeData = trafficNodesFilter.GetTrafficNodeByNodeId(dataValue.GetNodeId);
-
-                if (nodeData.NetworkNodeId != dataValue.GetNodeId)
-                {
-                    
-                    dataValue.TimeStamp = trafficNodesFilter.Max(m => m.Time);
-                    Logger.Info("ToDataEntryItemValues: Cant found value for Path: "+ dataValue.DataValue);
-                    dataValues.Add(dataValue); // add for incomplete check;
-                    continue;
-                }
-
-                var propertyInfo = nodeData.GetType().GetProperty(dataValue.GetDataType);
-                if (propertyInfo.IsNotNull())
-                {
-                    dataValue.Value = (propertyInfo.GetValue(nodeData, null) ?? string.Empty).ToString();
-                }
-                else
-                {
-                    Logger.Debug("ToDataEntryItemValues: Incomplete Path");
-                    Logger.Debug(dataValue.Value);
-                }
-
-                dataValue.TimeStamp = nodeData.Time;
-                if (nodeData.Time < DateTime.Now.AddDays(-300))
-                {
-                    Logger.Debug("ToDataEntryItemValues: Incomplete Data");
-                    Logger.Debug(nodeData.ToJson());
-                }
-                dataValues.Add(dataValue);
-            }
-
-            return dataValues;
-        }
-
-        private StatusServerConfiguration GetStatusServerConfiguration()
-        {
-            return new StatusServerConfiguration(
-                _configuration.StatusCalcProfilePath,
-                _configuration.StatusDbServer,
-                _configuration.StatusDatabase,
-                _configuration.StatusDbIntegratedSecurity,
-                _configuration.StatusDbUsername,
-                _configuration.StatusDbPassword);
-        }
 
         private void SaveInCompleteList<T>(string logFile, TrafficNodes rawTrafficNodes)
         {
@@ -676,7 +601,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Success);
 //            Logger.Debug("SaveCacheProcess: Successed");
-            //todo: check is newer than current cache.
+            
             var saveCacheState = SaveCacheFile(cacheObj, _configuration.CacheFolder);
             if (saveCacheState.Status)
             {
@@ -684,6 +609,7 @@ namespace Foreshow.Helper.FET.Helpers
                 currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Cached,
                     cacheFile);
 //                Logger.Debug("SaveCacheProcess: Cached");
+                //todo: check is newer than current cache.
                 _configuration.CleanCache();
 //                Logger.Debug("SaveCacheProcess: CleanCached");
             }

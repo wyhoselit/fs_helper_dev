@@ -69,7 +69,7 @@ namespace Foreshow.Helper.Status.Repository
             IStatusRepository statusRepository = new StatusRepository(StatusServerConfiguration);
             statusRepository.DataEntryDeleteDuplicate(dataEntries);
 
-            //todo : delete purge old data 
+            
             var optState = new OperationStatus {Status = true};
             try
             {
@@ -86,6 +86,10 @@ namespace Foreshow.Helper.Status.Repository
                         transactionScope.Complete();
                         Logger.Debug("DataEntryInsert: BulkInsert. #" + dataEntries.Count);
                     }
+                    //delete purge old data 
+                    IStatusRepository statusRepo = new StatusRepository(StatusServerConfiguration);
+                    statusRepo.DatabaseGrooming();
+
                 }
                 return optState;
             }
@@ -167,6 +171,48 @@ namespace Foreshow.Helper.Status.Repository
                                 && Math.Abs(DbFunctions.DiffMinutes(p.TimeStamp, dateTime) ?? 10) < 1)
                     .ToList();
             }
+        }
+
+        public OperationStatus DatabaseGrooming()
+        {
+            var optStatus = new OperationStatus() {Status = true};
+            try
+            {
+                if (_statusConfiguration.DbGroomingPeriod.IsNull()
+                    || _statusConfiguration.DbGroomingPeriod.TotalSeconds <= 0)
+                {
+                    optStatus.Message = "No DbGrooming Setting.";
+                    return optStatus;
+                }
+                    
+                using (var context = DataContext)
+                {
+                    context.Database.Connection.Open();
+                    var dataDelete = context.DataEntries.Where(
+                        w =>
+                            w.TimeStamp.HasValue &&
+                            DateTime.Now.Subtract(w.TimeStamp.Value)
+                            > _statusConfiguration.DbGroomingPeriod
+                        );
+                    if (!dataDelete.Any()) return optStatus;
+
+                    context.DataEntries.RemoveRange(dataDelete);
+                    //                        context.Entry(dataDelete).State = EntityState.Deleted;
+                    context.SaveChanges();
+                    optStatus.Message = dataDelete.Count() + " of data have been deleted.";
+
+                }
+                return optStatus;
+
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("".TraceMethod());
+                Logger.Error("Grooming Exception", exp);
+                return OperationStatus.CreateFromException("Gromming Exception", exp);
+            }
+
+            return null;
         }
 
         public OperationStatus DataEntryDeleteDuplicate(List<DataEntry> dataEntries)

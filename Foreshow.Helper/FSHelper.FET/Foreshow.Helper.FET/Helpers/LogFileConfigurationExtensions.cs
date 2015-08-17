@@ -51,12 +51,17 @@ namespace Foreshow.Helper.FET.Helpers
         public static void CleanCache(this LogFileConfiguration config)
         {
             IFileHelper fileHelper = new FileHelper();
+
+            //Need to order by Log Time Stamp.
+            //Todo: not by CreationTime.
+
             var allCacheToDelete = fileHelper
                 .GetFilesInfo(config.CacheFolder, ".bin")
                 .OrderByDescending(o => o.CreationTime)
                 .Skip(1);
             if (!allCacheToDelete.Any()) return;
 
+            
             foreach (var fileInfo in allCacheToDelete)
             {
                 Logger.Debug("CleanCache: [{0}] File will be deleted.".FormatString(

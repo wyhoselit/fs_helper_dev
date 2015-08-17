@@ -23,7 +23,7 @@ namespace Status.Repository.Tests
         private static StatusServerConfiguration GetStatusSetting()
         {
             return new StatusServerConfiguration(
-                @"CalculationProfile.xml",
+                @"D:\FET\CalculationProfile.xml",
                 new DbSetting
                 {
                     DataSource = ".",
@@ -124,11 +124,24 @@ namespace Status.Repository.Tests
         {
             var dataEntryItemInfo = _statusRepo.StatusServerConfiguration.ProfileDefinitions.ToDataEntryItemInfo();
 
+            Assert.AreNotEqual(0, dataEntryItemInfo.Count);
             Console.WriteLine(dataEntryItemInfo.Count);
 
-            foreach (var entryItemInfo in dataEntryItemInfo.Take(10))
+//            foreach (var entryItemInfo in dataEntryItemInfo.Take(10))
+//            {
+//                Console.WriteLine(entryItemInfo.ToJson(JsonFormatting.Indented));
+//            }
+            Console.WriteLine("ItemPath, Profile, Method,Value,Node,Type");
+            foreach (var entryItemInfo in dataEntryItemInfo)
             {
-                Console.WriteLine(entryItemInfo.ToJson(JsonFormatting.Indented));
+                Console.WriteLine("{0}, {1}, {2}, {3}, {4},{5}",
+                    entryItemInfo.ItemName,
+                entryItemInfo.ProfileName,
+                entryItemInfo.MethodName,
+                entryItemInfo.DataValue,
+                entryItemInfo.GetNodeId,
+                entryItemInfo.GetDataType
+                );
             }
         }
 

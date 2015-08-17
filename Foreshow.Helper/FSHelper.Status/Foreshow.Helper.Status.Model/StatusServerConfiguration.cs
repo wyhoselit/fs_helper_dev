@@ -1,5 +1,6 @@
 ﻿#region
 
+using System;
 using System.IO;
 using System.Reflection;
 using Foreshow.Helper.Repository.Model;
@@ -56,6 +57,8 @@ namespace Foreshow.Helper.Status.Model
 
         public DbSetting DbSetting { get; set; }
         public string CalculationProfile { get; set; }
+
+        public TimeSpan DbGroomingPeriod { get; set; }
 
         public ArrayOfProfileDefinition ProfileDefinitions
         {

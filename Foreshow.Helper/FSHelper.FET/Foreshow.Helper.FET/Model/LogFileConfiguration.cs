@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Foreshow.Helper.Model;
+using Foreshow.Helper.Status.Model;
 
 #endregion
 
@@ -197,6 +198,21 @@ namespace Foreshow.Helper.FET.Model
 
         public string StatusCalcProfilePath { get; set; }
 
+        public virtual StatusServerConfiguration GetStatusServerConfiguration
+        {
+            get
+            {
+                if (StatusCalcProfilePath.IsEmpty() ||
+                    StatusDbServer.IsEmpty()) return null;
+                return new StatusServerConfiguration(
+                    StatusCalcProfilePath,
+                    StatusDbServer,
+                    StatusDatabase,
+                    StatusDbIntegratedSecurity,
+                    StatusDbUsername,
+                    StatusDbPassword);
+            }
+        }
 
         public string IndexFile
         {

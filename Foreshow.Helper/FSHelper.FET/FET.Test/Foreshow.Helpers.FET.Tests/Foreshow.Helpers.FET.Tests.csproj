@@ -86,6 +86,10 @@
       <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
       <Name>Foreshow.Helper</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\FSHelper.Status\Foreshow.Helper.Status.Model\Foreshow.Helper.Status.Model.csproj">
+      <Project>{6DB939E2-560A-4D13-8CBA-88D36372A3A0}</Project>
+      <Name>Foreshow.Helper.Status.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Foreshow.Helper.FET\Foreshow.Helper.FET.csproj">
       <Project>{8010a542-6bf9-46bd-b86d-95b8090d30b4}</Project>
       <Name>Foreshow.Helper.FET</Name>

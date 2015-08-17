@@ -286,13 +286,47 @@ namespace Foreshow.Helper.FET.Tests
         public void UpdateTrafficRawLogDbUpdateTest()
         {
             //            _trafficRepo.Configuration.LogFormatType = LogFormatType.Overwrite;
-            _trafficRepo.Configuration.LogFolder = @"D:\FET\RSTNdebug\RSTN";
+            _trafficRepo.Configuration.LogFolder = @"D:\FET\RSTNLog";
             _trafficRepo.Configuration.StatusDbServer = ".";
             _trafficRepo.Configuration.StatusDatabase = "StatusActivityLoggerDev";
             _trafficRepo.Configuration.StatusDbIntegratedSecurity = true;
-            _trafficRepo.Configuration.StatusCalcProfilePath = @"D:\FET\RSTNdebug\CalculationProfile.xml";
+            _trafficRepo.Configuration.StatusCalcProfilePath = @"D:\FET\CalculationProfile.xml";
             _trafficRepo.UpdateRawLog();
         }
+
+        [TestMethod]
+        [TestCategory("Traffic.Status")]
+        public void ConvertToDataEntryItemValuesTest()
+        {
+            _trafficRepo.Configuration.LogFolder = @"D:\FET\RSTNLog";
+            _trafficRepo.Configuration.StatusDbServer = ".";
+            _trafficRepo.Configuration.StatusDatabase = "StatusActivityLoggerDev";
+            _trafficRepo.Configuration.StatusDbIntegratedSecurity = true;
+            _trafficRepo.Configuration.StatusCalcProfilePath = @"D:\FET\CalculationProfile.xml";
+
+            var dataEntryValues = _trafficRepo.GetTrafficNodes().ConvertToDataEntryItemValues(
+                _trafficRepo.Configuration.GetStatusServerConfiguration
+                // "AddParams"
+                );
+
+            Console.WriteLine("Profile,DataSource,Method,ItemName,DataValue,DataType,NodeId,Value");
+            foreach (var dataEntryItemValue in dataEntryValues)
+            {
+                Console.WriteLine("{0},{1},{2},{3},{4},{5},{6},{7}",
+
+                    dataEntryItemValue.ProfileName,
+                    dataEntryItemValue.DataSource,
+                    dataEntryItemValue.MethodName,
+                    dataEntryItemValue.ItemName,
+                    dataEntryItemValue.DataValue,
+                    dataEntryItemValue.GetDataType,
+                    dataEntryItemValue.GetNodeId,
+                    dataEntryItemValue.Value
+                    );
+
+            }
+        }
+
 
         #endregion
 
