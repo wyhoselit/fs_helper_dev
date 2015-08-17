@@ -58,6 +58,12 @@ namespace Foreshow.Helper.Status.Model
         public DbSetting DbSetting { get; set; }
         public string CalculationProfile { get; set; }
 
+        /// <summary>
+        /// Gets or sets the database grooming period.
+        /// </summary>
+        /// <value>
+        /// The database grooming period.
+        /// </value>
         public TimeSpan DbGroomingPeriod { get; set; }
 
         public ArrayOfProfileDefinition ProfileDefinitions

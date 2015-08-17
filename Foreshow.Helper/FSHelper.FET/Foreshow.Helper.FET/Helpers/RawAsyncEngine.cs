@@ -163,7 +163,9 @@ namespace Foreshow.Helper.FET.Helpers
 
                 foreach (var nodeHistroy in lastHistory
                     .Select(GetLogHistory)
-                    .Where(nodeHistroy => nodeHistroy.Data.IsNotNull()))
+                    .Where(nodeHistroy => nodeHistroy.Data.IsNotNull())
+                    .OrderByDescending(o => o.TimeRange.End)
+                    )
                 {
                     return nodeHistroy;
                 }
@@ -609,7 +611,7 @@ namespace Foreshow.Helper.FET.Helpers
                 currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Cached,
                     cacheFile);
 //                Logger.Debug("SaveCacheProcess: Cached");
-                //todo: check is newer than current cache.
+                
                 _configuration.CleanCache();
 //                Logger.Debug("SaveCacheProcess: CleanCached");
             }

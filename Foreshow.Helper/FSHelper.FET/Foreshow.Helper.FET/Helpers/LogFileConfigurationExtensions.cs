@@ -1,9 +1,12 @@
 ﻿#region
 
 using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
@@ -54,30 +57,78 @@ namespace Foreshow.Helper.FET.Helpers
 
             //Need to order by Log Time Stamp.
             //Todo: not by CreationTime.
+            //todo: check is newer than current cache.
 
             var allCacheToDelete = fileHelper
                 .GetFilesInfo(config.CacheFolder, ".bin")
-                .OrderByDescending(o => o.CreationTime)
-                .Skip(1);
-            if (!allCacheToDelete.Any()) return;
+                .ToList();
+            if (!allCacheToDelete.Any() || allCacheToDelete.Count == 1) return;
 
-            
-            foreach (var fileInfo in allCacheToDelete)
+            var rawEngine = new RawAsyncEngine(config);
+            var cacheList = allCacheToDelete
+                .Select(s => s.FullName);
+
+            foreach (var fullName in cacheList
+                .Select(s => new {FullName = s, LogHistory = rawEngine.GetLogHistory(s)})
+                .OrderByDescending(o => o.LogHistory.TimeRange.End)
+                .Select(s => s.FullName)
+                .Skip(1))
             {
-                Logger.Debug("CleanCache: [{0}] File will be deleted.".FormatString(
-                    fileInfo.FullName
-                    ));
                 try
                 {
-                    fileHelper.DeleteFile(fileInfo.FullName);
+                    fileHelper.DeleteFile(fullName);
                 }
                 catch (Exception exp)
                 {
-                    Logger.Error("CleanCache: {0} Cache delete Error".FormatString(
-                        fileInfo.FullName
-                        ), exp);
+                    Logger.Error("{0} Cache delete Error".FormatString(
+                        fullName
+                        ).TraceMethod() , exp);
                 }
             }
+//
+//            //so, caches have more than one.
+//            //http://stackoverflow.com/questions/15749445/is-there-a-trick-in-creating-a-generic-list-of-anonymous-type
+//            var cacheList = Enumerable.Empty<object>()
+//             .Select(r => new { FullName = "", Time = DateTime.Now.AddYears(-100) }) // prototype of anonymous type
+//             .ToList();
+//
+//            foreach (var fileInfo in allCacheToDelete)
+//            {
+//                //get all history Time to list.
+//                //
+//                var histLog = fileInfo.FullName.ReadBinaryFile<LogHistory>();
+//
+//                if (histLog.TimeRange.End != null)
+//                {
+//                    Logger.Debug("[{0}] Time: {1}".FormatString(
+//                        fileInfo.FullName,
+//                        histLog.TimeRange.End.Value
+//                        ).TraceMethod());
+//
+//                    cacheList.Add(
+//                        new
+//                        {
+//                            fileInfo.FullName,
+//                            Time = histLog.TimeRange.End.Value
+//                        }
+//                        );
+//                }
+//            }
+//           foreach(var delList in cacheList
+//               .OrderByDescending(o => o.Time)
+//               .Skip(1)) 
+//           {
+//               try
+//                {
+//                    fileHelper.DeleteFile(delList.FullName);
+//                }
+//                catch (Exception exp)
+//                {
+//                    Logger.Error("{0} Cache delete Error".FormatString(
+//                        delList.FullName
+//                        ).TraceMethod() , exp);
+//                }
+//            }
         }
 
         public static void CleanHistory(this LogFileConfiguration config)

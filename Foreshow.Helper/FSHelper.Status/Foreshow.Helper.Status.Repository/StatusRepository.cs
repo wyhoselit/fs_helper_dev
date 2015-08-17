@@ -86,7 +86,7 @@ namespace Foreshow.Helper.Status.Repository
                         transactionScope.Complete();
                         Logger.Debug("DataEntryInsert: BulkInsert. #" + dataEntries.Count);
                     }
-                    //delete purge old data 
+                    //delete purge old data, DbGrooming.
                     IStatusRepository statusRepo = new StatusRepository(StatusServerConfiguration);
                     statusRepo.DatabaseGrooming();
 
