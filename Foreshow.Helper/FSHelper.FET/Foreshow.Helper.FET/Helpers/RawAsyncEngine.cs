@@ -451,8 +451,7 @@ namespace Foreshow.Helper.FET.Helpers
         private OperationStatus SaveToStatusDb(TrafficNodes trafficNodes)
         {
             var optStatus = new OperationStatus {Status = true};
-            if (_configuration.StatusDbServer.IsEmpty()
-                || _configuration.StatusCalcProfilePath.IsEmpty()
+            if (_configuration.GetStatusServerConfiguration.IsNull()
                 ) return optStatus;
             var dataEntryValues = trafficNodes.ConvertToDataEntryItemValues(
                 _configuration.GetStatusServerConfiguration

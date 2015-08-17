@@ -291,6 +291,7 @@ namespace Foreshow.Helper.FET.Tests
             _trafficRepo.Configuration.StatusDatabase = "StatusActivityLoggerDev";
             _trafficRepo.Configuration.StatusDbIntegratedSecurity = true;
             _trafficRepo.Configuration.StatusCalcProfilePath = @"D:\FET\CalculationProfile.xml";
+            
             _trafficRepo.UpdateRawLog();
         }
 

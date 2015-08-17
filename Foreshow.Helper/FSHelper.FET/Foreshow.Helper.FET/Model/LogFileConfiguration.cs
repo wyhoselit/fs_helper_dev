@@ -210,7 +210,10 @@ namespace Foreshow.Helper.FET.Model
                     StatusDatabase,
                     StatusDbIntegratedSecurity,
                     StatusDbUsername,
-                    StatusDbPassword);
+                    StatusDbPassword)
+                {
+                    DbGroomingPeriod = HistorySavePeriod
+                };
             }
         }
 
