@@ -69,9 +69,9 @@ namespace Foreshow.Helper.Communication.Xmpp
 
         public string SenderPassword { get; private set; }
 
-        public int Port { get; private set; }
+        public int Port { get; set; }
 
-        public bool Tls { get; private set; }
+        public bool Tls { get; set; }
 
         public string Hostname { get; private set; }
     }

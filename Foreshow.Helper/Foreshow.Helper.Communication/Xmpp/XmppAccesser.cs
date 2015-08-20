@@ -14,7 +14,7 @@ using S22.Xmpp.Im;
 
 namespace Foreshow.Helper.Communication.Xmpp
 {
-    public class XmppAccesser :IDisposable
+    public class XmppAccesser : IDisposable
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly XmppClient _xmppClient;
@@ -24,15 +24,42 @@ namespace Foreshow.Helper.Communication.Xmpp
             var xmppSetting = new XmppSetting(username, password);
             _xmppClient = xmppSetting.XmppClient;
         }
+
         public XmppAccesser(string hostname, string username, string password)
         {
             var xmppSetting = new XmppSetting(hostname, username, password);
             _xmppClient = xmppSetting.XmppClient;
         }
 
+        public XmppAccesser(string hostname, int port, string username, string password)
+        {
+            var xmppSetting = new XmppSetting(hostname, username, password)
+                                {
+                                    Port = port
+                                };
+            _xmppClient = xmppSetting.XmppClient;
+        }
+
         public XmppAccesser(IXmppSetting xmppSetting)
         {
             _xmppClient = xmppSetting.XmppClient;
+        }
+
+        public List<Contact> Contacts
+        {
+            get
+            {
+                _xmppClient.Connect();
+                return _xmppClient
+                    .GetRoster()
+                    .ToContacts();
+            }
+        }
+
+        public void Dispose()
+        {
+            if (_xmppClient.Connected)
+                _xmppClient.Close();
         }
 
         public OperationStatus SendMessage(string recipients, string message)
@@ -52,7 +79,6 @@ namespace Foreshow.Helper.Communication.Xmpp
             {
                 using (var xmpp = _xmppClient)
                 {
-                    
                     xmpp.Connect();
                     Logger.Debug("Connected as " + xmpp.Jid);
 
@@ -60,8 +86,8 @@ namespace Foreshow.Helper.Communication.Xmpp
                         recipient => new Jid(recipient)
                         ))
                     {
-                        optStatus.Message += "\t Send to: " + to;
-                        xmpp.SendMessage(to, message, type: MessageType.Chat);
+                        optStatus.Message += "\n\t Send to: " + to;
+                        xmpp.SendMessage(to, message, type: MessageType.Groupchat); //,
                     }
                 }
 
@@ -82,13 +108,6 @@ namespace Foreshow.Helper.Communication.Xmpp
                 Logger.Error("".TraceMethod(), exp);
                 return OperationStatus.CreateFromException("".TraceMethod(), exp);
             }
-        }
-
-        public void Dispose()
-        {
-            if(_xmppClient.Connected)
-                _xmppClient.Close();
-
         }
     }
 }

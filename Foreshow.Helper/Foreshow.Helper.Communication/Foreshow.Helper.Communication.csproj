@@ -83,8 +83,10 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
+    <Compile Include="Xmpp\Contact.cs" />
     <Compile Include="Xmpp\IXmppSetting.cs" />
     <Compile Include="Xmpp\XmppAccesser.cs" />
+    <Compile Include="Xmpp\XmppExtension.cs" />
     <Compile Include="Xmpp\XmppSetting.cs" />
   </ItemGroup>
   <ItemGroup>
