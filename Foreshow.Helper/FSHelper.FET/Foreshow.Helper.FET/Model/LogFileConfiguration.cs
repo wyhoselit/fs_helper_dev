@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Status.Model;
+using Newtonsoft.Json;
 
 #endregion
 
@@ -176,6 +177,8 @@ namespace Foreshow.Helper.FET.Model
         ///     Gets or sets the identifier filter list.（NA)
         /// </summary>
         /// <value>The identifier filter list.</value>
+        /// Todo:
+        [JsonIgnore]
         public List<string> IdFilterList
         {
             get { return _idFilterList; }
@@ -187,6 +190,9 @@ namespace Foreshow.Helper.FET.Model
         ///     If you want to update raw log files in every method call set to true.
         /// </summary>
         /// <value><c>true</c> if [update log on call]; otherwise, <c>false (Default)</c>.</value>
+        /// Todo:
+        
+        [JsonIgnore]
         public bool UpdateLogOnCall { get; set; }
 
         public string StatusDbServer { get; set; }
@@ -198,6 +204,8 @@ namespace Foreshow.Helper.FET.Model
 
         public string StatusCalcProfilePath { get; set; }
 
+        public TimeSpan StatusDbGroomingPeriod { get; set; }
+        [JsonIgnore]
         public virtual StatusServerConfiguration GetStatusServerConfiguration
         {
             get
@@ -212,11 +220,11 @@ namespace Foreshow.Helper.FET.Model
                     StatusDbUsername,
                     StatusDbPassword)
                 {
-                    DbGroomingPeriod = HistorySavePeriod
+                    DbGroomingPeriod = StatusDbGroomingPeriod
                 };
             }
         }
-
+        [JsonIgnore]
         public string IndexFile
         {
             get
@@ -232,15 +240,15 @@ namespace Foreshow.Helper.FET.Model
                 return Path.Combine(indexFolder, @"Index");
             }
         }
-
+        [JsonIgnore]
         public virtual string IndexFileLock
         {
             get { return IndexFile + ".lock"; }
         }
 
-
+        [JsonIgnore]
         public virtual List<string> CurrentLogs { get; set; }
-
+        [JsonIgnore]
         public virtual List<LogFileIndex> LogIndex { get; set; }
 
         public override string ToString()

@@ -291,7 +291,8 @@ namespace Foreshow.Helper.FET.Tests
             _trafficRepo.Configuration.StatusDatabase = "StatusActivityLoggerDev";
             _trafficRepo.Configuration.StatusDbIntegratedSecurity = true;
             _trafficRepo.Configuration.StatusCalcProfilePath = @"D:\FET\CalculationProfile.xml";
-            
+            _trafficRepo.Configuration.StatusDbGroomingPeriod = TimeSpan.FromDays(10);
+            _trafficRepo.Configuration.WriteJsonFile(@"D:\FET\Config.Sample.conf",jsonFormat:JsonFormatting.Indented);
             _trafficRepo.UpdateRawLog();
         }
 

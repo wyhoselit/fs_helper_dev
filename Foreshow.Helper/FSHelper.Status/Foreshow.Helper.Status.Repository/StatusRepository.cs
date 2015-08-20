@@ -188,18 +188,20 @@ namespace Foreshow.Helper.Status.Repository
                 using (var context = DataContext)
                 {
                     context.Database.Connection.Open();
+//                http://stackoverflow.com/questions/25365572/how-to-compare-minutes-portion-only-of-a-timespan-in-linq-to-entities
                     var dataDelete = context.DataEntries.Where(
                         w =>
                             w.TimeStamp.HasValue &&
-                            DateTime.Now.Subtract(w.TimeStamp.Value)
-                            > _statusConfiguration.DbGroomingPeriod
+                            DbFunctions.DiffMinutes(w.TimeStamp.Value,DateTime.Now)
+                            > _statusConfiguration.DbGroomingPeriod.TotalMinutes
                         );
                     if (!dataDelete.Any()) return optStatus;
 
+                    optStatus.Message = dataDelete.Count() + " of data to delete.";
                     context.DataEntries.RemoveRange(dataDelete);
                     //                        context.Entry(dataDelete).State = EntityState.Deleted;
                     context.SaveChanges();
-                    optStatus.Message = dataDelete.Count() + " of data have been deleted.";
+                    
 
                 }
                 return optStatus;

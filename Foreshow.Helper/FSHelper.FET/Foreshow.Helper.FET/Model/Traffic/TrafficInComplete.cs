@@ -1,5 +1,8 @@
-﻿using System;
-using CsvHelper.Configuration;
+﻿#region
+
+using System;
+
+#endregion
 
 namespace Foreshow.Helper.FET.Model
 {
@@ -14,7 +17,8 @@ namespace Foreshow.Helper.FET.Model
         //resource[AP_ifSpeed],resource[AP_ifStatus],resource[AP_ifType],
         //resource[sysName],resource[AP.ifName],resourceName,resourceLabel
 
-        
+
+        public string Group { get; set; }
         public string Id { get; set; }
 
         public string Time { get; set; }
@@ -33,8 +37,18 @@ namespace Foreshow.Helper.FET.Model
         public string UniversalThroughputInboundBPS { get; set; }
 
         public string UniversalThroughputOutboundBPS { get; set; }
+        public string ResoureAPIfSpeed { get; set; }
 
         public string ResourceAPIfStatus { get; set; }
 
+        public string ResourceAPIfType { get; set; }
+
+        public string ResourceSysName { get; set; }
+
+        public string ResourceAPIfName { get; set; }
+
+        public string ResourceName { get; set; }
+
+        public string ResourceLabel { get; set; }
     }
 }

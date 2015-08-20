@@ -53,7 +53,14 @@ namespace Foreshow.Helper.FET.Helpers
                 UniversalOutboundErrorPDU = trafficNode.UniversalOutboundErrorPDU.ToString(),
                 UniversalThroughputInboundBPS = trafficNode.UniversalThroughputInboundBPS.ToString(),
                 UniversalThroughputOutboundBPS = trafficNode.UniversalThroughputOutboundBPS.ToString(),
+                ResoureAPIfSpeed = trafficNode.ResourceAPIfSpeed.ToString(),
                 ResourceAPIfStatus = trafficNode.ResourceAPIfStatus,
+                Group = trafficNode.Group,
+                ResourceAPIfType = trafficNode.ResourceAPIfType,
+                ResourceSysName = trafficNode.ResourceSysName,
+                ResourceAPIfName = trafficNode.ResourceAPIfName,
+                ResourceName = trafficNode.ResourceName,
+                ResourceLabel = trafficNode.ResourceLabel
            };
         }
         public static void SaveInCompleteCsv(this TrafficNodes trafficNodes, string fileName)
@@ -416,8 +423,17 @@ namespace Foreshow.Helper.FET.Helpers
                     || n.UniversalOutboundErrorPDU.IsNull() || n.UniversalOutboundErrorPDU < 0
                     || n.UniversalThroughputInboundBPS.IsNull() || n.UniversalThroughputInboundBPS < 0
                     || n.UniversalThroughputOutboundBPS.IsNull() || n.UniversalThroughputOutboundBPS < 0
-//                    || n.CpuLoading.IsNull() || n.CpuLoading < 0
-//                    || n.MemoryLoading.IsNull() || n.MemoryLoading < 0
+                    || n.CpuLoading.IsNull() || n.CpuLoading < 0
+                    || n.MemoryLoading.IsNull() || n.MemoryLoading < 0
+                    || n.Group.IsEmpty()
+                    || n.ResourceAPIfSpeed.IsNull() || n.ResourceAPIfSpeed < 0
+                    || n.ResourceAPIfStatus.IsEmpty()
+                    || n.ResourceAPIfType.IsEmpty()
+                    || n.ResourceSysName.IsEmpty()
+                    || n.ResourceAPIfName.IsEmpty()
+                    || n.ResourceName.IsEmpty()
+                    || n.ResourceLabel.IsEmpty()
+
                 ).ToList().ToTrafficNodes();
         }
 

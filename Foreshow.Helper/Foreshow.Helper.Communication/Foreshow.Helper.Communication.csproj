@@ -83,6 +83,9 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.map</DependentUpon>
     </Compile>
+    <Compile Include="Xmpp\IXmppSetting.cs" />
+    <Compile Include="Xmpp\XmppAccesser.cs" />
+    <Compile Include="Xmpp\XmppSetting.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
@@ -92,6 +95,10 @@
     <ProjectReference Include="..\Foreshow.Helper\Foreshow.Helper.csproj">
       <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
       <Name>Foreshow.Helper</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Resources\S22.Xmpp\S22.Xmpp.csproj">
+      <Project>{9ea99e39-8c5c-4f69-9f3f-8e3074c518fa}</Project>
+      <Name>S22.Xmpp</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -134,9 +141,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Web References\Every8dService\SMS.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
