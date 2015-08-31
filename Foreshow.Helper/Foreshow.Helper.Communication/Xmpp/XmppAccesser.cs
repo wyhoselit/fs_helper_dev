@@ -2,13 +2,15 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Security.Authentication;
 using Foreshow.Helper.Model;
 using log4net;
-using S22.Xmpp;
-using S22.Xmpp.Client;
-using S22.Xmpp.Im;
+using Sharp.Xmpp;
+using Sharp.Xmpp.Client;
+using Sharp.Xmpp.Im;
 
 #endregion
 
@@ -17,42 +19,85 @@ namespace Foreshow.Helper.Communication.Xmpp
     public class XmppAccesser : IDisposable
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private readonly XmppClient _xmppClient;
+        private XmppClient _xmppClient;
 
         public XmppAccesser(string username, string password)
         {
-            var xmppSetting = new XmppSetting(username, password);
-            _xmppClient = xmppSetting.XmppClient;
+            SetXmppSetting(new XmppSetting(username, password));
         }
 
         public XmppAccesser(string hostname, string username, string password)
         {
-            var xmppSetting = new XmppSetting(hostname, username, password);
-            _xmppClient = xmppSetting.XmppClient;
+            SetXmppSetting(new XmppSetting(hostname, username, password));
         }
 
         public XmppAccesser(string hostname, int port, string username, string password)
         {
-            var xmppSetting = new XmppSetting(hostname, username, password)
-                                {
-                                    Port = port
-                                };
-            _xmppClient = xmppSetting.XmppClient;
+            SetXmppSetting(new XmppSetting(hostname, username, password)
+            {
+                Port = port
+            });
+        }
+
+        public XmppAccesser(string hostname, int port, string username, string password, bool tls)
+        {
+            SetXmppSetting(new XmppSetting(hostname, username, password)
+            {
+                Port = port,
+                Tls = tls
+            });
         }
 
         public XmppAccesser(IXmppSetting xmppSetting)
         {
-            _xmppClient = xmppSetting.XmppClient;
+            SetXmppSetting(xmppSetting);
         }
 
         public List<Contact> Contacts
         {
             get
             {
-                _xmppClient.Connect();
-                return _xmppClient
-                    .GetRoster()
-                    .ToContacts();
+                if (Connected.Status)
+                    return _xmppClient
+                        .GetRoster()
+                        .ToContacts();
+                return new List<Contact>();
+            }
+        }
+
+        public OperationStatus Connected
+        {
+            get
+            {
+                var optStatus = new OperationStatus {Status = true};
+
+                if (_xmppClient.Connected)
+                {
+                    optStatus.Message = "Connected as " + _xmppClient.Jid;
+                    return optStatus;
+                }
+                Logger.Info("xmpp Client not connected. Try Connect Aagin");
+                return Connect();
+            }
+        }
+
+        private string GetServerInfo
+        {
+            get
+            {
+                return "Server/Port: " + _xmppClient.Hostname + "/" + _xmppClient.Port +
+                       "Username: " + _xmppClient.Username +
+                       "Password: " + _xmppClient.Password.Left(3);
+            }
+        }
+
+        public string Sender
+        {
+            get
+            {
+                return Connected.Status
+                    ? _xmppClient.Jid.ToString()
+                    : Connected.Message;
             }
         }
 
@@ -60,6 +105,12 @@ namespace Foreshow.Helper.Communication.Xmpp
         {
             if (_xmppClient.Connected)
                 _xmppClient.Close();
+        }
+
+        private OperationStatus SetXmppSetting(IXmppSetting xmppSetting)
+        {
+            _xmppClient = xmppSetting.XmppClient;
+            return Connect();
         }
 
         public OperationStatus SendMessage(string recipients, string message)
@@ -72,41 +123,96 @@ namespace Foreshow.Helper.Communication.Xmpp
             return SendMessage(recipients.Split(split).ToList(), message);
         }
 
-        public OperationStatus SendMessage(List<string> recipients, string message)
+        public OperationStatus Connect()
         {
             var optStatus = new OperationStatus {Status = true};
+            optStatus.Status = _xmppClient.Connected;
+
+            if (_xmppClient.Connected)
+            {
+                return optStatus;
+            }
             try
             {
-                using (var xmpp = _xmppClient)
-                {
-                    xmpp.Connect();
-                    Logger.Debug("Connected as " + xmpp.Jid);
+                _xmppClient.Connect();
+                optStatus.Message = "Connected as " + _xmppClient.Jid;
+                optStatus.Status = _xmppClient.Connected;
 
-                    foreach (var to in recipients.Select(
-                        recipient => new Jid(recipient)
-                        ))
-                    {
-                        optStatus.Message += "\n\t Send to: " + to;
-                        xmpp.SendMessage(to, message, type: MessageType.Groupchat); //,
-                    }
+                return optStatus;
+            }
+            catch (AuthenticationException exp)
+            {
+                Logger.Info(GetServerInfo);
+
+                Logger.Error(exp.Message.TraceMethod(), exp);
+                return OperationStatus.CreateFromException(exp.Message, exp);
+            }
+            catch (IOException exp)
+            {
+                Logger.Warn("Xmpp Server Connect Error");
+                Logger.Info(GetServerInfo);
+                Logger.Error(exp.Message.TraceMethod(), exp);
+                return OperationStatus.CreateFromException("Connect xmpp server error.\n " +
+                                                           exp.Message, exp);
+            }
+            catch (ObjectDisposedException exp)
+            {
+                Logger.Warn("Xmpp Server Connect Error");
+                Logger.Info(GetServerInfo);
+
+                Logger.Error(exp.Message.TraceMethod(), exp);
+                return OperationStatus.CreateFromException("Connect xmpp server error.\n " +
+                                                           exp.Message, exp);
+            }
+            catch (XmppException exp)
+            {
+                Logger.Warn("Xmpp Server Connect Error");
+                Logger.Info(GetServerInfo);
+
+                Logger.Error(exp.Message.TraceMethod(), exp);
+                return OperationStatus.CreateFromException("Connect xmpp server error.\n " +
+                                                           exp.Message, exp);
+            }
+            catch (Exception exp)
+            {
+                Logger.Warn("Xmpp Server Connect Error");
+                Logger.Info(GetServerInfo);
+                return OperationStatus.CreateFromException("Connect xmpp server error.\n " + GetServerInfo
+                    , exp);
+            }
+        }
+
+        public OperationStatus SendMessage(List<string> recipients, string message)
+        {
+            try
+            {
+                var optStatus = Connected;
+
+                Logger.Info("SendMessage: " + optStatus.Message);
+                optStatus.Message = "Message: " + message;
+                optStatus.Message = "Send to: ";
+                foreach (var to in recipients.Select(
+                    recipient => new Jid(recipient)
+                    ))
+                {
+                    optStatus.Message = to.ToString();
+                    _xmppClient.SendMessage(to, message, type: MessageType.Chat); //,
                 }
 
                 return optStatus;
             }
-            catch (XmppErrorException xmpErr)
+            catch (XmppException exp)
             {
-                Logger.Error("".TraceMethod(), xmpErr);
-                return OperationStatus.CreateFromException("".TraceMethod(), xmpErr);
-            }
-            catch (XmppException xmpExp)
-            {
-                Logger.Error("".TraceMethod(), xmpExp);
-                return OperationStatus.CreateFromException("".TraceMethod(), xmpExp);
+                Logger.Info(GetServerInfo);
+
+                Logger.Error(exp.Message.TraceMethod(), exp);
+                return OperationStatus.CreateFromException(exp.Message, exp);
             }
             catch (Exception exp)
             {
-                Logger.Error("".TraceMethod(), exp);
-                return OperationStatus.CreateFromException("".TraceMethod(), exp);
+                Logger.Info(GetServerInfo);
+                Logger.Error(exp.Message.TraceMethod(), exp);
+                return OperationStatus.CreateFromException(exp.Message, exp);
             }
         }
     }

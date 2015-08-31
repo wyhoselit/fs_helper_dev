@@ -36,7 +36,7 @@ using log4net.Config;
 //      Revision
 //
 //
-[assembly: AssemblyVersion("1.2015.15232.0441")]
-[assembly: AssemblyFileVersion("1.2015.15232.0441")]
+[assembly: AssemblyVersion("1.2015.15243.0644")]
+[assembly: AssemblyFileVersion("1.2015.15243.0644")]
 [assembly: Repository("Foreshow.Helper")]
 [assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.Debug.config", Watch = true)]

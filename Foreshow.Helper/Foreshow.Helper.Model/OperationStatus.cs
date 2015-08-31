@@ -1,14 +1,21 @@
-﻿using System;
+﻿#region
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
+using System.Reflection;
 using log4net;
+
+#endregion
 
 namespace Foreshow.Helper.Model
 {
     [DebuggerDisplay("Status: {Status}")]
     public class OperationStatus
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(OperationStatus));
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
 
         private readonly IList<string> _messages = new List<string>();
         private string _message = string.Empty;
@@ -26,7 +33,7 @@ namespace Foreshow.Helper.Model
                     return String.Format("{0} @ Runtime: {1}s", _message, Stopwatch.ElapsedMilliseconds/1000);
                 return _message;
             }
-            set { _message += ((_message.Length > 0) ? ";" : "") + value; }
+            set { _message += ((_message.Any()) ? ";\n" : "") + value; }
         }
 
         public Stopwatch Stopwatch
@@ -71,7 +78,7 @@ namespace Foreshow.Helper.Model
 //            Debug.Print(ExceptionMessage);
 //            Debug.Print(ExceptionInnerMessage);
 //            Debug.Print(ExceptionInnerStackTrace);
-            foreach (string message in Messages)
+            foreach (var message in Messages)
             {
                 Logger.Debug("OperationStatus: " + message);
 //                Debug.Print(message);
@@ -81,9 +88,9 @@ namespace Foreshow.Helper.Model
         public static OperationStatus CreateFromException(string message, Exception ex)
         {
             var callStack = new StackFrame(1, true);
-            message += " Method: " + callStack.GetMethod()+
-                " File: " + callStack.GetFileName()+
-                " Line: " + callStack.GetFileLineNumber();
+            message += " Method: " + callStack.GetMethod() +
+                       " File: " + callStack.GetFileName() +
+                       " Line: " + callStack.GetFileLineNumber();
             var opStatus = new OperationStatus
             {
                 Status = false,

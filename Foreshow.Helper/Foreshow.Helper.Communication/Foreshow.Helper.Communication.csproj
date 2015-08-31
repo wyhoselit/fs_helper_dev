@@ -27,7 +27,7 @@
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
+    <OutputPath>Package\FSLibs\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -98,9 +98,9 @@
       <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
       <Name>Foreshow.Helper</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Resources\S22.Xmpp\S22.Xmpp.csproj">
+    <ProjectReference Include="..\Resources\Sharp.Xmpp\Sharp.Xmpp.csproj">
       <Project>{9ea99e39-8c5c-4f69-9f3f-8e3074c518fa}</Project>
-      <Name>S22.Xmpp</Name>
+      <Name>Sharp.Xmpp</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

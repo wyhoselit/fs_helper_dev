@@ -1,9 +1,10 @@
-﻿using System;
+﻿#region
+
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using S22.Xmpp.Im;
+using Sharp.Xmpp.Im;
+
+#endregion
 
 namespace Foreshow.Helper.Communication.Xmpp
 {
@@ -13,11 +14,12 @@ namespace Foreshow.Helper.Communication.Xmpp
         {
             return roster.Select(rosterItem => new Contact
             {
-                Groups = rosterItem.Groups.ToList(), 
-                Name = rosterItem.Name, 
-                Jid = rosterItem.Jid.ToString()
+                Groups = rosterItem.Groups.ToList(),
+                Name = rosterItem.Name,
+                Jid = rosterItem.Jid.ToString(),
+                SubscriptionState = rosterItem.SubscriptionState.ToString()
             })
-            .ToList();
-        } 
+                .ToList();
+        }
     }
 }

@@ -1,20 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿#region
+
+using System;
 using System.Net.Mail;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 using log4net;
-using S22.Xmpp.Client;
+using Sharp.Xmpp.Client;
+
+#endregion
 
 namespace Foreshow.Helper.Communication.Xmpp
 {
-    public class XmppSetting :IXmppSetting
+    public class XmppSetting : IXmppSetting
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public XmppSetting( string hostname,
+        public XmppSetting(string hostname,
             string senderMail, string senderPassword)
         {
             Hostname = hostname;
@@ -23,6 +23,7 @@ namespace Foreshow.Helper.Communication.Xmpp
             Port = 5222;
             Tls = true;
         }
+
         public XmppSetting(
             string senderMail, string senderPassword)
         {
@@ -32,7 +33,7 @@ namespace Foreshow.Helper.Communication.Xmpp
             Tls = true;
         }
 
-        
+
         public XmppClient XmppClient
         {
             get
@@ -44,24 +45,23 @@ namespace Foreshow.Helper.Communication.Xmpp
                         var sender = new MailAddress(SenderMail);
                         Hostname = sender.Host;
                     }
-                    
+
                     return new XmppClient(Hostname
-                        ,SenderMail
-                        ,SenderPassword
-                        ,Port
-                        ,Tls
+                        , SenderMail
+                        , SenderPassword
+                        , Port
+                        , Tls
                         );
                 }
                 catch (Exception exp)
                 {
                     Logger.Error("XmppClient Create Error.", exp);
                     Logger.Info("Sender: {0}, Port: {1}, Tls: {2}"
-                                .FormatString(
-                                SenderMail,Port,Tls
-                                ));
+                        .FormatString(
+                            SenderMail, Port, Tls
+                        ));
                     return null;
                 }
-                
             }
         }
 

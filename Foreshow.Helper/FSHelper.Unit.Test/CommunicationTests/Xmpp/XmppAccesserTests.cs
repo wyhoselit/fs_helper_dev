@@ -10,7 +10,7 @@ namespace Foreshow.Helper.Communication.Xmpp.Tests
     [TestClass]
     public class XmppAccesserTests
     {
-        private string hostname = "xmpp-server.l.google.com";
+        private string hostname = "xmpp.l.google.com";
         private int port = 5222;
         private string password = "F9741S7849";
         private string username = "foreshow.support@gmail.com";
@@ -35,8 +35,16 @@ namespace Foreshow.Helper.Communication.Xmpp.Tests
         public void SendMessageSingleTest()
         {
             var xmp = new XmppAccesser(hostname, username, password);
+            Console.WriteLine("Connected as " + xmp.Sender);
+
+            foreach (var contact in xmp.Contacts)
+            {
+                Console.WriteLine(contact.Name);
+            }
+
             var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
-            var optStatus = xmp.SendMessage("1ivgt4iywpg3415z2ng6ylvuc5@public.talk.google.com ",
+            var mailTo = "slowhand.fs@gmail.com";
+            var optStatus = xmp.SendMessage(mailTo,
                 message
                 );
             Console.WriteLine(message);
@@ -55,13 +63,129 @@ namespace Foreshow.Helper.Communication.Xmpp.Tests
             Console.WriteLine(optStatus.Message);
             Assert.AreEqual(true, optStatus.Status);
         }
+        [TestMethod]
+        public void SendMessageAccountFSJabberTest()
+        {
+            username = "fs.jabber@gmail.com";
+            password = "(&$!7849";
+//            hostname = "talk.google.com";
+//            port = 5223;
+            var xmp = new XmppAccesser(hostname, username, password);
+            Console.WriteLine("Connected as " + xmp.Sender);
 
+            foreach (var contact in xmp.Contacts)
+            {
+                Console.WriteLine("Name/Jid: {0}/{1}({2})",
+                    contact.Name
+                    ,contact.Jid
+                    ,contact.SubscriptionState);
+            }
+
+//            var xmp = new XmppAccesser(hostname, username, password);
+            var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
+            var optStatus = xmp.SendMessage("slowhand.fs@gmail.com",
+                message
+                );
+            Console.WriteLine(message);
+            Console.WriteLine(optStatus.Message);
+            Assert.AreEqual(true, optStatus.Status);
+        }
+
+        [TestMethod]
+        public void AccountInfoTsStartTelTest()
+        {
+            username = "monitortstartel@gmail.com";
+            password = "0973@star";
+            //            hostname = "talk.google.com";
+            //            port = 5223;
+            var xmp = new XmppAccesser(hostname, username, password);
+            Console.WriteLine("Connected as " + xmp.Sender);
+
+            foreach (var contact in xmp.Contacts)
+            {
+                Console.WriteLine("Name/Jid: {0}/{1}({2})",
+                    contact.Name
+                    , contact.Jid
+                    , contact.SubscriptionState);
+            }
+            var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
+            var sendTo = String.Empty;
+            sendTo = "34e2fr9s1lebr0vfy5fg9a6llm@public.talk.google.com";
+            sendTo = "Slowhand Huang";
+            sendTo = "1f6zuyo8zabqn2ttikwn30s7v0@public.talk.google.com";
+
+            var optStatus = xmp.SendMessage(sendTo,
+                message
+                );
+            Console.WriteLine(message);
+            Console.WriteLine(optStatus.Message);
+            Assert.AreEqual(true, optStatus.Status);
+
+        }
+
+        [TestMethod]
+        public void SendMessageAccountTstarTelTest()
+        {
+            username = "monitortstartel@gmail.com";
+            password = "0973@star";
+            //            hostname = "talk.google.com";
+            //            port = 5223;
+            var xmp = new XmppAccesser(hostname, username, password);
+            Console.WriteLine("Connected as " + xmp.Sender);
+
+            foreach (var contact in xmp.Contacts)
+            {
+                Console.WriteLine("Name/Jid: {0}/{1}({2})",
+                    contact.Name
+                    , contact.Jid
+                    , contact.SubscriptionState);
+            }
+            var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
+            var sendTo = String.Empty;
+            
+            sendTo = "weichichen0118@gmail.com,slowhand.fs@gmail.com,m751009@gmail.com";
+            sendTo = "34e2fr9s1lebr0vfy5fg9a6llm@public.talk.google.com";
+            
+            var optStatus = xmp.SendMessage(sendTo,
+                message
+                );
+            Console.WriteLine(message);
+            Console.WriteLine(optStatus.Message);
+            Assert.AreEqual(true, optStatus.Status);
+
+        }
+        [TestMethod]
+        public void SendMessageAccountErrorTest()
+        {
+            username = "error";
+            var xmp = new XmppAccesser(hostname, username, password);
+            var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
+            var optStatus = xmp.SendMessage("weichichen0118@gmail.com",
+                message
+                );
+            Console.WriteLine(message);
+            Console.WriteLine(optStatus.Message);
+            Assert.AreEqual(false, optStatus.Status);
+        }
+        [TestMethod]
+        public void SendMessageServerErrorTest()
+        {
+            hostname = "xmpp.gmail.com";
+            var xmp = new XmppAccesser(hostname, username, password);
+            var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
+            var optStatus = xmp.SendMessage("slowhand.fs@gmail.com",
+                message
+                );
+            Console.WriteLine(message);
+            Console.WriteLine(optStatus.Message);
+            Assert.AreEqual(false, optStatus.Status);
+        }
                 
         [TestMethod]
         public void RosterListTest()
         {
-//            username = "foreshow.pub@gmail.com";
-//            password = "97417849";
+            username = "foreshow.pub@gmail.com";
+            password = "97417849";
             var xmp = new XmppAccesser(hostname, username, password);
             var contacts = xmp.Contacts;
 

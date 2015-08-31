@@ -21,14 +21,18 @@ namespace Foreshow.Helper
         private const int keysize = 256;
         private static readonly byte[] initVectorBytes = Encoding.ASCII.GetBytes("f9o7r4e1s7h8o4w9");
 
-        public static string Encrypt(this string plainText, string passPhrase)
+        public static string Encrypt(this string plainText, string passPhrase = null)
         {
             try
             {
                 var plainTextBytes = Encoding.UTF8.GetBytes(plainText);
+                if (passPhrase.IsNull())
+                {
+                    passPhrase = Environment.MachineName+"@FS";
+                }
                 using (var password = new PasswordDeriveBytes(passPhrase, null))
                 {
-                    var keyBytes = password.GetBytes(keysize / 8);
+                    var keyBytes = password.GetBytes(keysize/8);
                     using (var symmetricKey = new RijndaelManaged())
                     {
                         symmetricKey.Mode = CipherMode.CBC;
@@ -36,7 +40,9 @@ namespace Foreshow.Helper
                         {
                             using (var memoryStream = new MemoryStream())
                             {
-                                using (var cryptoStream = new CryptoStream(memoryStream, encryptor, CryptoStreamMode.Write))
+                                using (
+                                    var cryptoStream = new CryptoStream(memoryStream, encryptor, CryptoStreamMode.Write)
+                                    )
                                 {
                                     cryptoStream.Write(plainTextBytes, 0, plainTextBytes.Length);
                                     cryptoStream.FlushFinalBlock();
@@ -52,17 +58,20 @@ namespace Foreshow.Helper
             {
                 return String.Empty;
             }
-            
         }
 
-        public static string Decrypt(this string cipherText, string passPhrase)
+        public static string Decrypt(this string cipherText, string passPhrase = null)
         {
             try
             {
                 var cipherTextBytes = Convert.FromBase64String(cipherText);
+                if (passPhrase.IsNull())
+                {
+                    passPhrase = Environment.MachineName + "@FS";
+                }
                 using (var password = new PasswordDeriveBytes(passPhrase, null))
                 {
-                    var keyBytes = password.GetBytes(keysize / 8);
+                    var keyBytes = password.GetBytes(keysize/8);
                     using (var symmetricKey = new RijndaelManaged())
                     {
                         symmetricKey.Mode = CipherMode.CBC;
@@ -70,7 +79,8 @@ namespace Foreshow.Helper
                         {
                             using (var memoryStream = new MemoryStream(cipherTextBytes))
                             {
-                                using (var cryptoStream = new CryptoStream(memoryStream, decryptor, CryptoStreamMode.Read))
+                                using (
+                                    var cryptoStream = new CryptoStream(memoryStream, decryptor, CryptoStreamMode.Read))
                                 {
                                     var plainTextBytes = new byte[cipherTextBytes.Length];
                                     var decryptedByteCount = cryptoStream.Read(plainTextBytes, 0, plainTextBytes.Length);
@@ -85,7 +95,6 @@ namespace Foreshow.Helper
             {
                 return String.Empty;
             }
-            
         }
     }
 }

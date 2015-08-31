@@ -1,8 +1,8 @@
-﻿using System;
+﻿#region
+
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
+#endregion
 
 namespace Foreshow.Helper.Communication.Xmpp
 {
@@ -10,7 +10,7 @@ namespace Foreshow.Helper.Communication.Xmpp
     {
         public string Jid { get; set; }
         public string Name { get; set; }
-
-        public IList<string> Groups { get; set; } 
+        public string SubscriptionState { get; set; }
+        public IList<string> Groups { get; set; }
     }
 }

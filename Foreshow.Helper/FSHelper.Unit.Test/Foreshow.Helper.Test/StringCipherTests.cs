@@ -23,5 +23,19 @@ namespace Foreshow.Helper.Tests
             Console.WriteLine(encrypt.Decrypt(passcode));
             
         }
+
+        [TestMethod()]
+        public void EncryptWithoutPasscodeTest()
+        {
+            var password = "foreshow97417849";
+            
+
+            var encrypt = password.Encrypt();
+            Assert.AreEqual(password, encrypt.Decrypt());
+
+            Console.WriteLine(password.Encrypt());
+            Console.WriteLine(encrypt.Decrypt());
+
+        }
     }
 }
