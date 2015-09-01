@@ -81,13 +81,13 @@ namespace Foreshow.Helper.Communication.Xmpp
             }
         }
 
-        private string GetServerInfo
+        public string GetServerInfo
         {
             get
             {
-                return "Server/Port: " + _xmppClient.Hostname + "/" + _xmppClient.Port +
-                       "Username: " + _xmppClient.Username +
-                       "Password: " + _xmppClient.Password.Left(3);
+                return "Server/Port: " + _xmppClient.Hostname + "/" + _xmppClient.Port + Environment.NewLine +
+                       "Username: " + _xmppClient.Username + Environment.NewLine +
+                       "Password: " + _xmppClient.Password.Left(3)+ Environment.NewLine ;
             }
         }
 
@@ -126,6 +126,12 @@ namespace Foreshow.Helper.Communication.Xmpp
         public OperationStatus Connect()
         {
             var optStatus = new OperationStatus {Status = true};
+            if (_xmppClient.IsNull())
+            {
+                optStatus.Message = "No setting.";
+                optStatus.Status = false;
+                return optStatus;
+            }
             optStatus.Status = _xmppClient.Connected;
 
             if (_xmppClient.Connected)

@@ -33,7 +33,7 @@ namespace Foreshow.Helper.Model
                     return String.Format("{0} @ Runtime: {1}s", _message, Stopwatch.ElapsedMilliseconds/1000);
                 return _message;
             }
-            set { _message += ((_message.Any()) ? ";\n" : "") + value; }
+            set { _message += ((_message.Any()) ?  Environment.NewLine  : "") + value; }
         }
 
         public Stopwatch Stopwatch

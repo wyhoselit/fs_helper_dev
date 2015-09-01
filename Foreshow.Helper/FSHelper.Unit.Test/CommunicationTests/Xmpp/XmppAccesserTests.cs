@@ -101,25 +101,27 @@ namespace Foreshow.Helper.Communication.Xmpp.Tests
             var xmp = new XmppAccesser(hostname, username, password);
             Console.WriteLine("Connected as " + xmp.Sender);
 
-            foreach (var contact in xmp.Contacts)
-            {
-                Console.WriteLine("Name/Jid: {0}/{1}({2})",
-                    contact.Name
-                    , contact.Jid
-                    , contact.SubscriptionState);
-            }
-            var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
-            var sendTo = String.Empty;
-            sendTo = "34e2fr9s1lebr0vfy5fg9a6llm@public.talk.google.com";
-            sendTo = "Slowhand Huang";
-            sendTo = "1f6zuyo8zabqn2ttikwn30s7v0@public.talk.google.com";
+            Console.WriteLine(xmp.Contacts.ToString("\n"));
 
-            var optStatus = xmp.SendMessage(sendTo,
-                message
-                );
-            Console.WriteLine(message);
-            Console.WriteLine(optStatus.Message);
-            Assert.AreEqual(true, optStatus.Status);
+//            foreach (var contact in xmp.Contacts)
+//            {
+//                Console.WriteLine("Name/Jid: {0}/{1}({2})",
+//                    contact.Name
+//                    , contact.Jid
+//                    , contact.SubscriptionState);
+//            }
+//            var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
+//            var sendTo = String.Empty;
+//            sendTo = "34e2fr9s1lebr0vfy5fg9a6llm@public.talk.google.com";
+//            sendTo = "Slowhand Huang";
+//            sendTo = "1f6zuyo8zabqn2ttikwn30s7v0@public.talk.google.com";
+//
+//            var optStatus = xmp.SendMessage(sendTo,
+//                message
+//                );
+//            Console.WriteLine(message);
+//            Console.WriteLine(optStatus.Message);
+//            Assert.AreEqual(true, optStatus.Status);
 
         }
 

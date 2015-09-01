@@ -11,7 +11,7 @@ namespace Foreshow.Helper.Repository
     public class ConnectionHelper
     {
         private static DbSetting _dbSetting;
-        private string _connectionString = null;
+//        private string _connectionString = null;
 
         public ConnectionHelper()
         {
