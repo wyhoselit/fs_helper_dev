@@ -1,6 +1,8 @@
 ﻿#region
 
 using System.Collections.Generic;
+using Foreshow.Helper.Communication.Every8dService;
+using Sharp.Xmpp;
 
 #endregion
 
@@ -17,6 +19,11 @@ namespace Foreshow.Helper.Communication.Xmpp
         {
             return "Name(id)<State>: {0}({1})<{2}>".FormatString(
                 Name, Jid, SubscriptionState);
+        }
+
+        public virtual Jid GetJid
+        {
+            get { return new Jid(Jid);}
         }
     }
 }

@@ -2,6 +2,7 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using Sharp.Xmpp;
 using Sharp.Xmpp.Im;
 
 #endregion
@@ -20,6 +21,15 @@ namespace Foreshow.Helper.Communication.Xmpp
                 SubscriptionState = rosterItem.SubscriptionState.ToString()
             })
                 .ToList();
+        }
+
+        public static Contact ToContact(this Jid jid, string name)
+        {
+            return new Contact
+            {
+                Jid = jid.ToString(),
+                Name = name
+            };
         }
     }
 }

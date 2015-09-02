@@ -65,6 +65,21 @@ namespace Foreshow.Helper.Communication.Xmpp
             }
         }
 
+        public Contact GetJid(string searchId)
+        {
+            searchId = searchId.Trim();
+            var thisJid =
+                _xmppClient.GetRoster()
+                    .Where(w => w.Name.Equals(searchId,StringComparison.InvariantCultureIgnoreCase)
+                        || w.Jid.ToString().Equals(searchId,StringComparison.InvariantCultureIgnoreCase))
+                    .Select(s => s.Jid)
+                    .FirstOrDefault()
+                    ?? new Jid(searchId)
+                    ;
+
+            return thisJid.ToContact(searchId);
+        }
+
         public OperationStatus Connected
         {
             get
@@ -198,11 +213,11 @@ namespace Foreshow.Helper.Communication.Xmpp
                 optStatus.Message = "Message: " + message;
                 optStatus.Message = "Send to: ";
                 foreach (var to in recipients.Select(
-                    recipient => new Jid(recipient)
+                    GetJid
                     ))
                 {
                     optStatus.Message = to.ToString();
-                    _xmppClient.SendMessage(to, message, type: MessageType.Chat); //,
+                    _xmppClient.SendMessage(to.GetJid, message, type: MessageType.Chat); //,
                 }
 
                 return optStatus;

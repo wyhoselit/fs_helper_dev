@@ -83,7 +83,7 @@ namespace Foreshow.Helper.Communication.Xmpp.Tests
 
 //            var xmp = new XmppAccesser(hostname, username, password);
             var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
-            var optStatus = xmp.SendMessage("slowhand.fs@gmail.com",
+            var optStatus = xmp.SendMessage("Slowhand,slowhand.fs@gmail.com",
                 message
                 );
             Console.WriteLine(message);
