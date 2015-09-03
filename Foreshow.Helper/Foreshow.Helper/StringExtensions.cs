@@ -6,7 +6,6 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Runtime.Remoting;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -24,6 +23,16 @@ namespace Foreshow.Helper
     /// </summary>
     public static class StringExtensions
     {
+        public static string[] ToNotEmptyLines(this string value)
+        {
+            return value.Split(new[] {Environment.NewLine}, StringSplitOptions.RemoveEmptyEntries);
+        }
+
+        public static string[] TrimStringArray(this IEnumerable<string> array)
+        {
+            return array.Select(item => item.Trim()).ToArray();
+        }
+
         /// <summary>
         ///     Determines whether the specified soure list is equal.
         /// </summary>
@@ -107,7 +116,7 @@ namespace Foreshow.Helper
         {
             //http://stackoverflow.com/questions/2245442/c-sharp-split-a-string-by-another-string
 
-            return (str.IsNull())? "".Split() : str.Split(new[] {splitter}, StringSplitOptions.None);
+            return (str.IsNull()) ? "".Split() : str.Split(new[] {splitter}, StringSplitOptions.None);
         }
 
         /// <summary>
@@ -192,14 +201,14 @@ namespace Foreshow.Helper
             return value.IsNull() ? string.Empty : value.ToDisplayNumber(type);
         }
 
-        public static string ToDisplayNumber(this object value,  string type = "b/s",double rateBy = 1024)
+        public static string ToDisplayNumber(this object value, string type = "b/s", double rateBy = 1024)
         {
             try
             {
                 if (value.IsNull()) return string.Empty;
 
                 //http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
-                var ordinals = new[] { "", "K", "M", "G", "T", "P", "E" };
+                var ordinals = new[] {"", "K", "M", "G", "T", "P", "E"};
                 double rate;
                 var parsed = double.TryParse(value.ToString(), out rate);
                 if (parsed)
@@ -210,7 +219,8 @@ namespace Foreshow.Helper
                         rate /= rateBy;
                         ordinal++;
                     }
-                    return "{0} {1}{2}".FormatString(Math.Round(rate, 2, MidpointRounding.AwayFromZero), ordinals[ordinal],
+                    return "{0} {1}{2}".FormatString(Math.Round(rate, 2, MidpointRounding.AwayFromZero),
+                        ordinals[ordinal],
                         type);
                 }
                 return "{0}{1}".FormatString(value.ToString(), type);
@@ -219,7 +229,6 @@ namespace Foreshow.Helper
             {
                 return value.ToString();
             }
-
         }
 
         /// <summary>
@@ -443,7 +452,6 @@ namespace Foreshow.Helper
             {
                 return s;
             }
-            
         }
 
         /// <summary>
@@ -463,7 +471,6 @@ namespace Foreshow.Helper
             {
                 return s;
             }
-            
         }
 
         /// <summary>
