@@ -17,10 +17,60 @@
     {
         //http://msdn.microsoft.com/en-us/library/ms219750.aspx
         //Microsoft.SqlServer.Smo
-        WindowsUser,
+        WindowsUser =10,
 
-        SqlLogin,
-        WebForm,
-        None
+        SqlLogin= 20,
+        WebForm = 30 ,
+        None = 40
+    }
+
+    public struct LoginTypeName
+    {
+        public LoginType AuthType;
+        public string Caption;
+
+        public LoginTypeName(LoginType authType, string caption)
+        {
+            AuthType = authType;
+            Caption = caption;
+        }
+
+        public LoginType GetNumber()
+        {
+            return AuthType;
+        }
+
+        public override string ToString()
+        {
+            return Caption;
+        }
+    }
+
+    public enum SqlAuthType
+    {
+        WindowsAccountAuth,
+        SqlAccountAuth
+    }
+
+    public struct SqlAuthTypeName
+    {
+        public SqlAuthType AuthType;
+        public string Caption;
+
+        public SqlAuthTypeName(SqlAuthType authType, string caption)
+        {
+            AuthType = authType;
+            Caption = caption;
+        }
+
+        public SqlAuthType GetNumber()
+        {
+            return AuthType;
+        }
+
+        public override string ToString()
+        {
+            return Caption;
+        }
     }
 }

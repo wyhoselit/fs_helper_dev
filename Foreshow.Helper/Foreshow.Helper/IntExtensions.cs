@@ -1,6 +1,8 @@
 ﻿#region
 
 using System;
+using System.Reflection;
+using log4net;
 
 #endregion
 
@@ -11,6 +13,8 @@ namespace Foreshow.Helper
     /// </summary>
     public static class IntExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         /// <summary>
         ///     Nexts the double.
         /// </summary>

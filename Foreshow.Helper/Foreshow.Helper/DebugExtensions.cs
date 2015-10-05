@@ -1,6 +1,7 @@
 ﻿#region
 
 using System;
+using System.Reflection;
 using log4net;
 
 #endregion
@@ -13,7 +14,7 @@ namespace Foreshow.Helper
     /// </summary>
     public static class DebugExtensions
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof (DebugExtensions));
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
         ///     To the logger debug.

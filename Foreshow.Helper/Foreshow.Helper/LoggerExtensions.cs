@@ -1,17 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
+﻿#region
+
 using System.Diagnostics;
-using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 using log4net;
-using log4net.Core;
+
+#endregion
 
 namespace Foreshow.Helper
 {
     public static class LoggerExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         public static string TraceError(this string message)
         {
 //        http://www.hanselman.com/blog/GettingTheLineNumberAndFileNameFromC.aspx
@@ -28,10 +28,9 @@ namespace Foreshow.Helper
             //        http://www.hanselman.com/blog/GettingTheLineNumberAndFileNameFromC.aspx
             var callStack = new StackFrame(1, true);
             return message.Add(
-                " <" + callStack.GetMethod() +">",
+                " <" + callStack.GetMethod() + ">",
                 " @ " + callStack.GetFileLineNumber()
                 );
         }
-
     }
 }

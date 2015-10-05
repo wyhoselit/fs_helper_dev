@@ -208,7 +208,9 @@ namespace Foreshow.Helper.Communication.Xmpp
             try
             {
                 var optStatus = Connected;
-
+                message = message
+                            .RegReplace("\n", Environment.NewLine)
+                            .RegReplace(@"\\n",Environment.NewLine);
                 Logger.Info("SendMessage: " + optStatus.Message);
                 optStatus.Message = "Message: " + message;
                 optStatus.Message = "Send to: ";

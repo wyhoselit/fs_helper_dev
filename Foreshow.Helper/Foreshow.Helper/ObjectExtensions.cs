@@ -1,8 +1,8 @@
 ﻿#region
 
 using System;
-using System.Diagnostics.Eventing.Reader;
 using System.IO;
+using System.Reflection;
 using System.Runtime.Serialization.Formatters.Binary;
 using System.Xml.Serialization;
 using Foreshow.Helper.Model;
@@ -18,7 +18,7 @@ namespace Foreshow.Helper
     /// </summary>
     public static class ObjectExtensions
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof (ObjectExtensions));
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
         ///     This method clones all of the items and serializable properties of the current collection by
@@ -115,7 +115,6 @@ namespace Foreshow.Helper
                 opStatus = OperationStatus.CreateFromException("save Binary File Exception for " + filePath, exp);
             }
             return opStatus;
-
         }
 
 
@@ -163,9 +162,10 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-        public static OperationStatus WriteXmlFile<T>(this T objectToWrite, string filePath, bool append = false) where T : new()
+        public static OperationStatus WriteXmlFile<T>(this T objectToWrite, string filePath, bool append = false)
+            where T : new()
         {
-           return WriteToXmlFile(filePath, objectToWrite, append);
+            return WriteToXmlFile(filePath, objectToWrite, append);
         }
 
         /// <summary>
@@ -187,7 +187,8 @@ namespace Foreshow.Helper
         ///     If false the file will be overwritten if it already exists. If true the contents will be appended
         ///     to the file.
         /// </param>
-        public static OperationStatus WriteToXmlFile<T>(string filePath, T objectToWrite, bool append = false) where T : new()
+        public static OperationStatus WriteToXmlFile<T>(string filePath, T objectToWrite, bool append = false)
+            where T : new()
         {
             var optStatus = new OperationStatus {Status = true};
             TextWriter writer = null;
@@ -269,7 +270,7 @@ namespace Foreshow.Helper
         public static OperationStatus WriteJsonFile<T>(this T objectToWrite, string filePath, bool append = false,
             JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
         {
-           return WriteToJsonFile(filePath, objectToWrite, append, jsonFormat);
+            return WriteToJsonFile(filePath, objectToWrite, append, jsonFormat);
         }
 
         /// <summary>
@@ -323,7 +324,6 @@ namespace Foreshow.Helper
             }
             finally
             {
-                
                 if (writer != null)
                     writer.Close();
                 //((IDisposable)writer).Dispose();

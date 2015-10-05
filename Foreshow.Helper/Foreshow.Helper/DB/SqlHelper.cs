@@ -4,6 +4,8 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Model.DB;
@@ -18,7 +20,7 @@ namespace Foreshow.Helper.DB
     /// </summary>
     public class SqlHelper : ISQLHelper
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof (SqlHelper));
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private readonly DBSetting _dbsetting;
         private SqlConnection _sqlconn;
@@ -112,7 +114,7 @@ namespace Foreshow.Helper.DB
         /// <returns></returns>
         public OperationStatus CreateStoreProcedure(string storeProcedure)
         {
-            ConnectDataBase();
+//            ConnectDataBase();
             return ExecuteNonQuery(storeProcedure);
         }
 
@@ -126,9 +128,9 @@ namespace Foreshow.Helper.DB
             var optStatus = new OperationStatus {Status = true};
             try
             {
-                Logger.Debug("Drop SP: Call Connect Database.");
-                ConnectDataBase();
-                Logger.Debug("Drop SP: DB Open.");
+//                Logger.Debug("Drop SP: Call Connect Database.");
+//                var connectDataBase = ConnectDataBase();
+//                Logger.Debug("Drop SP: DB Open." + connectDataBase.Message);
 
                 foreach (var spName in spNames)
                 {
@@ -190,9 +192,11 @@ namespace Foreshow.Helper.DB
             var optStatus = new OperationStatus {Status = true};
             try
             {
-                ConnectDataBase();
-                Logger.Debug("DropFunctions: Try to Connect to Database.");
+//                ConnectDataBase();
+//                Logger.Debug("DropFunctions: Try to Connect to Database.");
                 var connectDataBase = ConnectDataBase();
+                if (!connectDataBase.Status) return connectDataBase;
+
                 //_sqlconn.Open();
                 Logger.Debug("DropFunctions: SQL Connection Open.");
 
@@ -295,23 +299,28 @@ namespace Foreshow.Helper.DB
             return optStatus;
         }
 
-        private OperationStatus ExecuteNonQuery(string tsql)
+        public OperationStatus ExecuteNonQuery(string tsql)
         {
             var optStatus = new OperationStatus {Status = true};
+            var connectDataBase = ConnectDataBase();
+
+            if (!connectDataBase.Status) return connectDataBase;
+            if (_sqlconn.State != ConnectionState.Open) _sqlconn.Open();
 
             var sqlCmds = Regex.Split(tsql, @"GO\r\n|GO\n|GO\s+\n|GO\s+\r\n");
             foreach (var thiscmd in sqlCmds)
             {
                 try
                 {
-                    if (thiscmd.Trim().Length > 0)
+                    
+                    if (thiscmd.Trim().Any())
                     {
-                        if (_sqlconn.State != ConnectionState.Open) _sqlconn.Open();
+                        
                         var sqlcmd = new SqlCommand();
                         sqlcmd.CommandText = thiscmd;
                         sqlcmd.Connection = _sqlconn;
-                        sqlcmd.ExecuteNonQuery();
-                        if (_sqlconn.State != ConnectionState.Closed) _sqlconn.Close();
+                        var numAffect =  sqlcmd.ExecuteNonQuery();
+                        optStatus.Message = thiscmd + "(" + numAffect + ")";
                     }
                 }
                 catch (SqlException se)
@@ -319,17 +328,17 @@ namespace Foreshow.Helper.DB
                     Logger.Error("ExecuteNonQuery: SQL Error {0}".FormatString(
                         tsql
                         ), se);
-                    return OperationStatus.CreateFromException("Excute Query Error", se);
+                    return OperationStatus.CreateFromException("Excute Non Query Error "+ se.Message , se);
                 }
                 catch (Exception e)
                 {
                     Logger.Error("ExecuteNonQuery: Error {0}".FormatString(
                         tsql
                         ), e);
-                    return OperationStatus.CreateFromException("Excute Non Query Error", e);
+                    return OperationStatus.CreateFromException("Excute Non Query Error "+e.Message, e);
                 }
             }
-
+            if (_sqlconn.State != ConnectionState.Closed) _sqlconn.Close();
             return optStatus;
         }
     }

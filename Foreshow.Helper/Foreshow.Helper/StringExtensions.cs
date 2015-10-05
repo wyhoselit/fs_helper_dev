@@ -6,11 +6,13 @@ using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Security;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Web;
 using Foreshow.Helper.Model;
+using log4net;
 using Microsoft.Win32;
 using Newtonsoft.Json;
 
@@ -23,6 +25,50 @@ namespace Foreshow.Helper
     /// </summary>
     public static class StringExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+
+        public static string JoinFormat<T>(this IEnumerable<T> list, string separator,
+                                   string formatString)
+        {
+            //http://stackoverflow.com/questions/10347455/string-format-with-string-join
+            formatString = string.IsNullOrWhiteSpace(formatString) ? "{0}" : formatString;
+            return string.Join(separator, 
+                list.Select(item => string.Format(formatString, item)));
+        }
+
+        public static string AddSpacesToSentenceReg(this string text)
+        {
+            return Regex.Replace(text,
+                @"((?<=\p{Ll})\p{Lu})|((?!\A)\p{Lu}(?>\p{Ll}))",
+                " $0");
+        }
+
+        public static string AddSpacesTosentenceLinq(this string text)
+        {
+            return string.Concat(
+                text.Select(
+                    x => Char.IsUpper(x) ? " " + x : x.ToString()
+                    ))
+                .TrimStart(' ');
+        }
+
+        public static string AddSpacesToSentence(this string text)
+        {
+            //http://stackoverflow.com/questions/272633/add-spaces-before-capital-letters
+            if (string.IsNullOrWhiteSpace(text))
+                return "";
+            var newText = new StringBuilder(text.Length*2);
+            newText.Append(text[0]);
+            for (var i = 1; i < text.Length; i++)
+            {
+                if (char.IsUpper(text[i]) && text[i - 1] != ' ')
+                    newText.Append(' ');
+                newText.Append(text[i]);
+            }
+            return newText.ToString();
+        }
+
         public static string[] ToNotEmptyLines(this string value)
         {
             return value.Split(new[] {Environment.NewLine}, StringSplitOptions.RemoveEmptyEntries);
@@ -615,7 +661,10 @@ namespace Foreshow.Helper
             var regex = new Regex(pattern);
             return regex.Replace(value, replacement);
         }
-
+        public static string RegReplace(this string value, string pattern, string replacement, RegexOptions regOptions = RegexOptions.IgnoreCase)
+        {
+            return Regex.Replace(value, pattern, replacement, regOptions);
+        }
         /// <summary>
         ///     Extensions the specified value.
         /// </summary>

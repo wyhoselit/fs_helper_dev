@@ -67,7 +67,7 @@ namespace Foreshow.Helper.Communication.Xmpp.Tests
         public void SendMessageAccountFSJabberTest()
         {
             username = "fs.jabber@gmail.com";
-            password = "(&$!7849";
+            password = "F9741s7849";
 //            hostname = "talk.google.com";
 //            port = 5223;
             var xmp = new XmppAccesser(hostname, username, password);
@@ -82,8 +82,8 @@ namespace Foreshow.Helper.Communication.Xmpp.Tests
             }
 
 //            var xmp = new XmppAccesser(hostname, username, password);
-            var message = "Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
-            var optStatus = xmp.SendMessage("Slowhand,slowhand.fs@gmail.com",
+            var message = "Test New line \n Send from XmppAccesser @ " + DateTime.Now.ToString("M/d H:m:s");
+            var optStatus = xmp.SendMessage("slowhand.fs@gmail.com",
                 message
                 );
             Console.WriteLine(message);

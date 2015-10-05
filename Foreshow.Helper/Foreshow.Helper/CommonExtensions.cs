@@ -1,10 +1,15 @@
-﻿namespace Foreshow.Helper
+﻿using System.Reflection;
+using log4net;
+
+namespace Foreshow.Helper
 {
     /// <summary>
     ///     Common Extensions for Object
     /// </summary>
     public static class CommonExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         //http://www.dailycoding.com/Posts/top_5_small_but_must_have_extension_methods.aspx
         /// <summary>
         /// </summary>

@@ -26,7 +26,7 @@ namespace FET.TrafficLog.Test
         {
             return new LogFileConfiguration
             {
-                LogFolder = @"SampleLog\LogStatus",
+                LogFolder =  @"SampleLog\LogStatus",
                 LogFormatType = LogFormatType.Overwrite
             };
         }
@@ -108,6 +108,7 @@ namespace FET.TrafficLog.Test
         [TestCategory("LogStatus.Repo.Update")]
         public void UpdateLogStatusRawLogTest()
         {
+            _logStatusRepo.Configuration.LogFolder = @"D:\FET\LogStatus";
             _logStatusRepo.UpdateRawLog();
         }
     }

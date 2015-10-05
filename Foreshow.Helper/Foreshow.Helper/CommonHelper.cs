@@ -3,6 +3,8 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
+using log4net;
 
 #endregion
 
@@ -13,6 +15,8 @@ namespace Foreshow.Helper
     /// </summary>
     public class CommonHelper : ICommonHelper
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         /// <summary>
         ///     Runs the time.
         /// </summary>

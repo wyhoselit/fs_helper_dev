@@ -2,8 +2,10 @@
 
 using System;
 using System.IO;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
+using log4net;
 
 #endregion
 
@@ -11,6 +13,8 @@ namespace Foreshow.Helper
 {
     public static class StringCipher
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         //http://stackoverflow.com/questions/10168240/encrypting-decrypting-a-string-in-c-sharp
         // This constant string is used as a "salt" value for the PasswordDeriveBytes function calls.
         // This size of the IV (in bytes) must = (keysize / 8).  Default keysize is 256, so the IV must be

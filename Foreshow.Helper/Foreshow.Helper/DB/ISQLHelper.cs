@@ -39,5 +39,12 @@ namespace Foreshow.Helper.DB
         /// <param name="functionNames">The function names.</param>
         /// <returns></returns>
         OperationStatus DropFunctions(List<string> functionNames);
+
+        /// <summary>
+        /// Executes the non query.
+        /// </summary>
+        /// <param name="tsql">TSql for execute.</param>
+        /// <returns></returns>
+        OperationStatus ExecuteNonQuery(string tsql);
     }
 }
