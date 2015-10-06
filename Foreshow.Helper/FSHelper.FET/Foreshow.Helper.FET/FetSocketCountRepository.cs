@@ -125,18 +125,20 @@ namespace Foreshow.Helper.FET
             return _fetSocketCounts;
         }
 
-        private void UpdateFetSocketCountRawLog(bool async = true)
+        private void UpdateFetSocketCountRawLog(bool async = false)
         {
             var rawAsyncEngine = new RawAsyncEngine(_configuration);
             Logger.Debug(
                 "UpdateFetSocketCountRawLog: Call Update FetSocket Traps Log with {0}".FormatString(async
                     ? "Async"
                     : "normal"));
-
-            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<FetSocketCounts>());
-            if (!async)
+            if (async)
             {
-                //Need to wait?
+                _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<FetSocketCounts>());
+            }
+            else
+            {
+                rawAsyncEngine.UpdateAllRawHistory<FetSocketCounts>();
                 AsyncCompleted();
             }
         }

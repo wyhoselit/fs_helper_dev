@@ -327,17 +327,19 @@ namespace Foreshow.Helper.FET
         /// </summary>
         /// <param name="async">if set to <c>true</c> [asynchronous].</param>
         [Obsolete("Please use UpdateRawLog()")]
-        public void UpdateTrafficRawLog(bool async = true)
+        public void UpdateTrafficRawLog(bool async = false)
         {
             var rawAsyncEngine = new RawAsyncEngine(_configuration);
             Logger.Debug("UpdateTrafficLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
 
-            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<TrafficNodes>());
-            if (!async)
+            if (async)
             {
-                //Need to wait?
+                _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<TrafficNodes>());
+            }
+            else
+            {
+                rawAsyncEngine.UpdateAllRawHistory<TrafficNodes>();
                 AsyncCompleted();
-                //_trafficNodes = (TrafficNodes)_runUpdateTasks.First().Result.Data;
             }
         }
 

@@ -17,6 +17,7 @@ namespace Foreshow.Helper.FET.Model
             Ids = new List<string>();
             HostNames = new List<string>();
             LogTypes = new List<string>();
+            Description2s = new List<string>();
         }
 
         public string Id { get; set; }
@@ -38,6 +39,8 @@ namespace Foreshow.Helper.FET.Model
         public DateTime? EndTime { get; set; }
 
         public string Description2 { get; set; }
+
+        public List<string> Description2s { get; set; }
 
         public string Status { get; set; }
 

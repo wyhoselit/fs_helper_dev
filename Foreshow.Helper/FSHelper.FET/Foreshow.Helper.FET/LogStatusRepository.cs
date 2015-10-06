@@ -184,16 +184,18 @@ namespace Foreshow.Helper.FET
             return _logStatusNodes;
         }
 
-        private void UpdateLogStatusRawLog(bool async = true)
+        private void UpdateLogStatusRawLog(bool async = false)
         {
             var rawAsyncEngine = new RawAsyncEngine(_configuration);
             Logger.Debug(
-                "UpdateLogStatusRawLog: Call Update Traffic Log with {0}".FormatString(async ? "Async" : "normal"));
-
-            _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<LogStatusNodes>());
-            if (!async)
+                "UpdateLogStatusRawLog: Call Update LogStatus Log with {0}".FormatString(async ? "Async" : "normal"));
+            if (async)
             {
-                //Need to wait?
+                _runUpdateTasks.Add(rawAsyncEngine.UpdateAllRawHistoryAsync<LogStatusNodes>());
+            }
+            else
+            {
+                rawAsyncEngine.UpdateAllRawHistory<LogStatusNodes>();
                 AsyncCompleted();
             }
         }

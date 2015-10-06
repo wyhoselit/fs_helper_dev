@@ -42,6 +42,12 @@ namespace Foreshow.Helper.FET.Helpers
                     filter.LogType.Trim().Split(filter.SplitBy)
                     );
             }
+            if (!filter.Description2.IsEmpty() && !filter.Description2.Trim().IsEmpty())
+            {
+                filter.Description2s.AddRange(
+                    filter.Description2.Trim().Split(filter.SplitBy)
+                    );
+            }
             return nodeList
                 .Where(n =>
                     (!filter.Ids.Any() ||
@@ -54,9 +60,8 @@ namespace Foreshow.Helper.FET.Helpers
                      filter.HostNames.Any(f => n.HostName.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
                     (filter.Description.IsEmpty() ||
                      (n.Description ?? string.Empty).ToLower().Contains((filter.Description ?? string.Empty).ToLower())) &&
-                    (filter.Description2.IsEmpty() ||
-                     (n.Description2 ?? string.Empty).ToLower()
-                         .Contains((filter.Description2 ?? string.Empty).ToLower())) &&
+                    (!filter.Description2s.Any() ||
+                     filter.Description2s.Any(f => n.Description2.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
                     (!filter.StartTime.HasValue || (n.StartTime >= filter.StartTime)) &&
                     (!filter.EndTime.HasValue || (n.EndTime <= filter.EndTime)) &&
                     (filter.Status.IsEmpty() ||

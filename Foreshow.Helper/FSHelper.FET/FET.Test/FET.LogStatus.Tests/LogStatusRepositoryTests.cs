@@ -59,6 +59,23 @@ namespace FET.TrafficLog.Test
 
         [TestMethod]
         [TestCategory("LogStatus.Repo.Raw")]
+        public void GetAllLogStatusNodesD2MultiFilterTest()
+        {
+            var filter = new LogStatusFilter
+            {
+                Description2 = "CLASS01|NOI&NOR",
+                SplitBy = "|" 
+                
+            };
+            var logStatusNodes = _logStatusRepo.GetAllLogStatusNodes(filter);
+            Assert.AreNotEqual(0, logStatusNodes.Count);
+            Console.WriteLine("Number of Raw Log: {0}", logStatusNodes.Count);
+            Console.WriteLine("Filter:\n {0}", filter);
+            logStatusNodes.PrintLogStatusNode();
+        }
+
+        [TestMethod]
+        [TestCategory("LogStatus.Repo.Raw")]
         public void GetAllLogStatusNodesFilterEmptyWhenNotFoundTest()
         {
             var filter = new LogStatusFilter
