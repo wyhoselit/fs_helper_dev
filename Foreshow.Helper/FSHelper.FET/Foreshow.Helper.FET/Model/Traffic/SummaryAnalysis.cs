@@ -11,5 +11,9 @@
         public Analysis UniversalOutboundErrorPDUAnalysis { get; set; }
         public Analysis UniversalThroughputInboundBPSAnalysis { get; set; }
         public Analysis UniversalThroughputOutboundBPSAnalysis { get; set; }
+
+        public Analysis JuniperUtilCpuAnalysis { get; set; }
+        public Analysis JuniperUtilMemAnalysis { get; set; }
+        public Analysis JuniperFlowsCurrentAnalysis { get; set; }
     }
 }

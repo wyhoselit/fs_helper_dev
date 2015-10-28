@@ -38,7 +38,7 @@ namespace Foreshow.Helper.FET.Model
             set { _groupIds = value; }
         }
 
-        public DoubleRange ResourceAPIfSpeed { get; set; }
+        public string ResourceDisplaySpeed { get; set; }
 
         public string ResourceAPIfStatus { get; set; }
 
@@ -69,6 +69,12 @@ namespace Foreshow.Helper.FET.Model
 
         public DoubleRange UniversalThroughputOutboundBPS { get; set; }
 
+        public DoubleRange JuniperUtilAvgCpu { get; set; }
+
+        public DoubleRange JuniperUtilAvgMem { get; set; }
+
+        public DoubleRange JuniperFlowsAvgCurrent { get; set; }
+
         public DateRange RetrievalDateTime { get; set; }
 
         public string SplitBy
@@ -91,7 +97,7 @@ namespace Foreshow.Helper.FET.Model
                    && string.Equals(ResourceAPIfName, other.ResourceAPIfName, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(ResourceName, other.ResourceName, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(ResourceLabel, other.ResourceLabel, StringComparison.OrdinalIgnoreCase)
-                   && Equals(ResourceAPIfSpeed, other.ResourceAPIfSpeed)
+                   && Equals(ResourceDisplaySpeed, other.ResourceDisplaySpeed)
                    && Equals(TimeRange, other.TimeRange)
                    && Equals(CpuLoading, other.CpuLoading)
                    && Equals(MemoryLoading, other.MemoryLoading)
@@ -101,6 +107,9 @@ namespace Foreshow.Helper.FET.Model
                    && Equals(UniversalOutboundErrorPDU, other.UniversalOutboundErrorPDU)
                    && Equals(UniversalThroughputInboundBPS, other.UniversalThroughputInboundBPS)
                    && Equals(UniversalThroughputOutboundBPS, other.UniversalThroughputOutboundBPS)
+                   && Equals(JuniperUtilAvgCpu, other.JuniperUtilAvgCpu)
+                   && Equals(JuniperUtilAvgMem, other.JuniperUtilAvgMem)
+                   && Equals(JuniperFlowsAvgCurrent, other.JuniperFlowsAvgCurrent)
                    && Equals(RetrievalDateTime, other.RetrievalDateTime)
                    && GroupIds.IsEqual(other.GroupIds, StringComparer.OrdinalIgnoreCase)
                    && NetworkNodeIds.IsEqual(other.NetworkNodeIds, StringComparer.OrdinalIgnoreCase)
@@ -120,7 +129,7 @@ namespace Foreshow.Helper.FET.Model
                 hashCode = (hashCode*397) ^ (NetworkNodeId != null ? NetworkNodeId.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (Group != null ? Group.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (GroupId != null ? GroupId.GetHashCode() : 0);
-                hashCode = (hashCode*397) ^ (ResourceAPIfSpeed != null ? ResourceAPIfSpeed.GetHashCode() : 0);
+                hashCode = (hashCode*397) ^ (ResourceDisplaySpeed != null ? ResourceDisplaySpeed.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (ResourceAPIfStatus != null ? ResourceAPIfStatus.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (ResourceAPIfType != null ? ResourceAPIfType.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (ResourceSysName != null ? ResourceSysName.GetHashCode() : 0);
@@ -140,6 +149,12 @@ namespace Foreshow.Helper.FET.Model
                            (UniversalThroughputInboundBPS != null ? UniversalThroughputInboundBPS.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^
                            (UniversalThroughputOutboundBPS != null ? UniversalThroughputOutboundBPS.GetHashCode() : 0);
+                hashCode = (hashCode*397) ^
+                           (JuniperUtilAvgCpu != null ? JuniperUtilAvgCpu.GetHashCode() : 0);
+                hashCode = (hashCode*397) ^
+                           (JuniperUtilAvgMem != null ? JuniperUtilAvgMem.GetHashCode() : 0);
+                hashCode = (hashCode*397) ^
+                           (JuniperFlowsAvgCurrent != null ? JuniperFlowsAvgCurrent.GetHashCode() : 0);
                 hashCode = (hashCode*397) ^ (RetrievalDateTime != null ? RetrievalDateTime.GetHashCode() : 0);
                 return hashCode;
             }
@@ -167,7 +182,7 @@ namespace Foreshow.Helper.FET.Model
                  && ResourceAPIfName.IsEmpty()
                  && ResourceName.IsEmpty()
                  && ResourceLabel.IsEmpty()
-                 && ResourceAPIfSpeed.IsNull()
+                 && ResourceDisplaySpeed.IsNull()
                  && TimeRange.IsNull()
                  && CpuLoading.IsNull()
                  && MemoryLoading.IsNull()
@@ -177,6 +192,9 @@ namespace Foreshow.Helper.FET.Model
                  && UniversalOutboundErrorPDU.IsNull()
                  && UniversalThroughputInboundBPS.IsNull()
                  && UniversalThroughputOutboundBPS.IsNull()
+                 && JuniperUtilAvgCpu.IsNull()
+                 && JuniperUtilAvgMem.IsNull()
+                 && JuniperFlowsAvgCurrent.IsNull()
                  && RetrievalDateTime.IsNull()
                  && (GroupIds.IsNull()
                      || !GroupIds.Any())

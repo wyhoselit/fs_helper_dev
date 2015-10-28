@@ -20,8 +20,8 @@ namespace Foreshow.Helper.FET.Model
                     m => m.MapFrom(v => v.Id))
                 .ForMember(dest => dest.GroupId,
                     m => m.MapFrom(v => v.Group.GetFileName("~")))
-                .ForMember(dest => dest.ResourceAPIfSpeed,
-                    m => m.MapFrom(v => v.ResourceAPIfSpeed.TryGetDouble()))
+                .ForMember(dest => dest.ResourceDisplaySpeed,
+                    m => m.MapFrom(v => v.ResourceDisplaySpeed))
                 .ForMember(dest => dest.Time,
                     m => m.MapFrom(v => v.Time.Convert<DateTime>()))
                 .ForMember(dest => dest.CpuLoading,
@@ -40,6 +40,12 @@ namespace Foreshow.Helper.FET.Model
                     m => m.MapFrom(v => v.UniversalThroughputInboundBPS.TryGetDouble()))
                 .ForMember(dest => dest.UniversalThroughputOutboundBPS,
                     m => m.MapFrom(v => v.UniversalThroughputOutboundBPS.TryGetDouble()))
+                .ForMember(dest => dest.JuniperUtilAvgCpu,
+                    m => m.MapFrom(v => v.JuniperUtilAvgCpu.TryGetDouble()))
+                .ForMember(dest => dest.JuniperUtilAvgMem,
+                    m => m.MapFrom(v => v.JuniperUtilAvgMem.TryGetDouble()))
+                .ForMember(dest => dest.JuniperFlowsAvgCurrent,
+                    m => m.MapFrom(v => v.JuniperFlowsAvgCurrent.TryGetDouble()))
                 ;
         }
     }

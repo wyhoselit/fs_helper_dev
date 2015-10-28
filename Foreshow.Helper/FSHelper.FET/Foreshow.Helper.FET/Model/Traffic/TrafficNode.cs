@@ -16,6 +16,7 @@ namespace Foreshow.Helper.FET.Model
         public double? CpuLoading { get; set; }
         public double? MemoryLoading { get; set; }
 
+
         public double? InterfaceInboundPPS { get; set; }
 
         public double? InterfaceOutboundPPS { get; set; }
@@ -27,6 +28,12 @@ namespace Foreshow.Helper.FET.Model
         public double? UniversalThroughputInboundBPS { get; set; }
 
         public double? UniversalThroughputOutboundBPS { get; set; }
+
+        public double? JuniperUtilAvgCpu { get; set; }
+
+        public double? JuniperUtilAvgMem { get; set; }
+
+        public double? JuniperFlowsAvgCurrent { get; set; }
 
         public DateTime RetrievalDateTime
         {
@@ -42,12 +49,8 @@ namespace Foreshow.Helper.FET.Model
         {
             get
             {
-                var info = "";
-
-                info = info.Add(
-                    "GroupId: {0} \n NodeId: {1}".FormatString(GroupId, NetworkNodeId),
-                    " ===  ===  ===  ===  ===  ===  ===  === ",
-                    "\n\tTime: {0}".FormatString(Time.ToString("yyy-MM-dd HH:mm:ss")),
+                var info = NodeInfo.Add(
+                    "\tTime: {0}".FormatString(Time.ToString("yyy-MM-dd HH:mm:ss")),
                     "\t CPU/MEM: {0}/{1}".FormatString(CpuLoading, MemoryLoading),
                     "\tResource AP If Status: {0}".FormatString(ResourceAPIfStatus),
                     "\tInterfaceIn/OutPPS: {0}/{1}".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
@@ -55,6 +58,9 @@ namespace Foreshow.Helper.FET.Model
                         UniversalOutboundErrorPDU),
                     "\tUniversalThroughputIn/OutboundBPS: {0}/{1}".FormatString(UniversalThroughputInboundBPS,
                         UniversalThroughputOutboundBPS),
+                    "\t Juniper Util Avg Cpu/MEM: {0}/{1}".FormatString(JuniperUtilAvgCpu,
+                        JuniperUtilAvgMem),
+                    "\t Juniper Flow Current Avg: {0}".FormatString(JuniperFlowsAvgCurrent),
                     " ===  ===  ===  ===  ===  ===  ===  === "
                     );
                 return info;

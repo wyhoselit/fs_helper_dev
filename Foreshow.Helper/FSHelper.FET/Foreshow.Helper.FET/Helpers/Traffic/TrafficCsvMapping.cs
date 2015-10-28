@@ -26,7 +26,7 @@ namespace Foreshow.Helper.FET.Helpers
             Map(m => m.UniversalOutboundErrorPDU).Index(8);
             Map(m => m.UniversalThroughputInboundBPS).Index(9);
             Map(m => m.UniversalThroughputOutboundBPS).Index(10);
-            Map(m => m.ResourceAPIfSpeed).Index(11);
+            Map(m => m.ResourceDisplaySpeed).Index(11);
             Map(m => m.ResourceAPIfStatus).Index(12);
             Map(m => m.ResourceAPIfType).Index(13);
             Map(m => m.ResourceSysName).Index(14);
@@ -66,7 +66,13 @@ namespace Foreshow.Helper.FET.Helpers
             i++;
             Map(m => m.UniversalThroughputOutboundBPS).Index(i).TypeConverter<MyDoubleConverter>();
             i++;
-            Map(m => m.ResourceAPIfSpeed).Index(i).TypeConverter<MyDoubleConverter>();
+            Map(m => m.JuniperUtilAvgCpu).Index(i).TypeConverter<MyDoubleConverter>();
+            i++;
+            Map(m => m.JuniperUtilAvgMem).Index(i).TypeConverter<MyDoubleConverter>();
+            i++;
+            Map(m => m.JuniperFlowsAvgCurrent).Index(i).TypeConverter<MyDoubleConverter>();
+            i++;
+            Map(m => m.ResourceDisplaySpeed).Index(i);
             i++;
             Map(m => m.ResourceAPIfStatus).Index(i);
             i++;
@@ -81,5 +87,4 @@ namespace Foreshow.Helper.FET.Helpers
             Map(m => m.ResourceLabel).Index(i);
         }
     }
-
 }

@@ -29,10 +29,13 @@ namespace FET.TrafficLog.Test
         [TestCategory("Traffic.Repo.TrafficNode")]
         public void GetTrafficNodeSingleTest()
         {
-            var trafficNode = _trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
-            Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
+            var sampleNode =  _trafficRepo.GetTrafficNodes().First().NetworkNodeId;
+
+            var trafficNode = _trafficRepo.GetTrafficNodeSingle(sampleNode);
+            Assert.AreEqual(sampleNode, trafficNode.NetworkNodeId);
             
-            Console.WriteLine("FKHPE.JRT001_If<13> Node Info: \n {0}",
+            Console.WriteLine("{0} Node Info: \n {1}",
+                sampleNode,
                 trafficNode.Information);
         }
 
@@ -40,9 +43,11 @@ namespace FET.TrafficLog.Test
         [TestCategory("Traffic.Repo.TrafficNode")]
         public void GetTrafficNodeSingleFilterTest()
         {
+            var sampleGroupId = _trafficRepo.GetTrafficNodes().First().GroupId;
+            
             var filter = new TrafficFilter
             {
-                GroupId = "FKHPE.JRT001"
+                GroupId = sampleGroupId
             };
             var trafficNode = _trafficRepo.GetTrafficNodeSingle(filter);
             Assert.AreEqual(filter.GroupId, trafficNode.GroupId);
@@ -72,11 +77,11 @@ namespace FET.TrafficLog.Test
         [TestCategory("Traffic.Repo.TrafficNode")]
         public void GetTrafficNodesAllTest()
         {
-            const int totalNodes = 15967;
+//            const int totalNodes = 15967;
 
             var trafficNodes = _trafficRepo.GetTrafficNodes();
             Assert.AreNotEqual(0, trafficNodes.Count);
-            Assert.AreEqual(totalNodes, trafficNodes.Count);
+//            Assert.AreEqual(totalNodes, trafficNodes.Count);
             Console.WriteLine("TrafficNodes Info: \n {0}",
                 trafficNodes.Information);
 
@@ -87,9 +92,10 @@ namespace FET.TrafficLog.Test
         [TestCategory("Traffic.Repo.TrafficNode")]
         public void GetTrafficNodesFilterTest()
         {
+            var sampleGroupId = _trafficRepo.GetTrafficNodes().First().GroupId;
             var filter = new TrafficFilter
             {
-                GroupId = "FKHPE.JRT001"
+                GroupId = sampleGroupId
             };
             var trafficNodes = _trafficRepo.GetTrafficNodes(filter);
             Assert.AreNotEqual(0, trafficNodes.Count);

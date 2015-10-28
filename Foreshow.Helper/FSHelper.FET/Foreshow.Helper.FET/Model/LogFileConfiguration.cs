@@ -191,7 +191,6 @@ namespace Foreshow.Helper.FET.Model
         /// </summary>
         /// <value><c>true</c> if [update log on call]; otherwise, <c>false (Default)</c>.</value>
         /// Todo:
-        
         [JsonIgnore]
         public bool UpdateLogOnCall { get; set; }
 
@@ -205,6 +204,7 @@ namespace Foreshow.Helper.FET.Model
         public string StatusCalcProfilePath { get; set; }
 
         public TimeSpan StatusDbGroomingPeriod { get; set; }
+
         [JsonIgnore]
         public virtual StatusServerConfiguration GetStatusServerConfiguration
         {
@@ -224,6 +224,7 @@ namespace Foreshow.Helper.FET.Model
                 };
             }
         }
+
         [JsonIgnore]
         public string IndexFile
         {
@@ -240,6 +241,7 @@ namespace Foreshow.Helper.FET.Model
                 return Path.Combine(indexFolder, @"Index");
             }
         }
+
         [JsonIgnore]
         public virtual string IndexFileLock
         {
@@ -248,6 +250,7 @@ namespace Foreshow.Helper.FET.Model
 
         [JsonIgnore]
         public virtual List<string> CurrentLogs { get; set; }
+
         [JsonIgnore]
         public virtual List<LogFileIndex> LogIndex { get; set; }
 

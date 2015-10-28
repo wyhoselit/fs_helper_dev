@@ -42,8 +42,10 @@ namespace FET.TrafficLog.Test
             Console.WriteLine("{0} Directory exist? : {1}"
                 , trafficRepo.Configuration.LogFolder
                 , Directory.Exists(trafficRepo.Configuration.LogFolder));
-            var trafficNode = trafficRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
-            Assert.AreEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
+            var trafficAll = trafficRepo.GetTrafficNodes();
+
+            Assert.AreNotEqual(0, trafficAll.Count);
+            Console.WriteLine("Number of Traffic Node: " + trafficAll.Count);
         }
 
         [TestMethod]
@@ -86,8 +88,12 @@ namespace FET.TrafficLog.Test
             ITrafficRepository trafficEmptyRepo = new TrafficRepository();
 
             trafficEmptyRepo.Configuration.LogFileFilter = ".wrong".Split().ToList();
-            var trafficNode = trafficEmptyRepo.GetTrafficNodeSingle("FKHPE.JRT001_If<13>");
-            Assert.AreNotEqual("FKHPE.JRT001_If<13>", trafficNode.NetworkNodeId);
+
+            var trafficAll = trafficEmptyRepo.GetTrafficNodes();
+
+            Assert.AreEqual(0, trafficAll.Count);
+            Console.WriteLine("Number of Traffic Node: " + trafficAll.Count);
+
         }
 
         #region InitTest

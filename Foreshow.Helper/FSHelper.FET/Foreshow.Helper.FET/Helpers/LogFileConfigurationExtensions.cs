@@ -1,12 +1,9 @@
 ﻿#region
 
 using System;
-using System.CodeDom;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.InteropServices;
-using System.Text;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
@@ -67,11 +64,11 @@ namespace Foreshow.Helper.FET.Helpers
             var rawEngine = new RawAsyncEngine(config);
 
             foreach (var fullName in allCacheToDelete
-                .Select(s => new { s.FullName, LogHistory = rawEngine.GetLogHistory(s.FullName)})
+                .Select(s => new {s.FullName, LogHistory = rawEngine.GetLogHistory(s.FullName)})
                 .OrderByDescending(o => o.LogHistory.TimeRange.End)
                 .Select(s => s.FullName)
-                .Skip(1)        // Keep newest file.
-                ) 
+                .Skip(1) // Keep newest file.
+                )
             {
                 try
                 {
@@ -81,10 +78,9 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     Logger.Error("{0} Cache delete Error".FormatString(
                         fullName
-                        ).TraceMethod() , exp);
+                        ).TraceMethod(), exp);
                 }
             }
-
         }
 
         public static void CleanHistory(this LogFileConfiguration config)
@@ -632,19 +628,18 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 //Add Not Locked Files.
                 foreach (var logFileIndex in 
-                    notFinishList.Where(logFileIndex => 
-                        File.Exists(logFileIndex.CurrentFileName) 
+                    notFinishList.Where(logFileIndex =>
+                        File.Exists(logFileIndex.CurrentFileName)
                         && !fileHelper.IsFileLocked(logFileIndex.CurrentFileName)))
                 {
-                     config.LogFileProcess(logFileIndex.CurrentFileName, LogProcessState.Add);
+                    config.LogFileProcess(logFileIndex.CurrentFileName, LogProcessState.Add);
                     updateList.Add(logFileIndex);
                     Logger.Debug("GetIndexFileToUpdate: add Not Finish File: " + logFileIndex.FileName);
-
                 }
 //                Logger.Debug("GetIndexFileToUpdate: notFinishList" + notFinishList.ToJson());
             }
 
-            
+
 //            updateList.AddRange(
 //                notFinishList
 //                    .Where(index => !fileHelper.IsFileLocked(index.CurrentFileName)

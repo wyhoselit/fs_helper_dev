@@ -7,7 +7,8 @@
         //"raw(AP~Generic~Universal~Errors~Inbound Errors (PDUs))","raw(AP~Generic~Universal~Errors~Outbound Errors (PDUs))",
         //"raw(AP~Generic~Universal~Throughput~Inbound Throughput (bps))",
         //"raw(AP~Generic~Universal~Throughput~Outbound Throughput (bps))",
-        //resource[AP_ifSpeed],resource[AP_ifStatus],resource[AP_ifType],
+        //avg(AP~Generic~Universal~FET~Specific~Juniper_UTIL_CPU)	avg(AP~Generic~Universal~FET~Specific~Juniper_UTIL_MEM)	avg(AP~Generic~Universal~FET~Specific~Juniper_FLOWS_CURRENT)
+        //resource[DisplaySpeed]/resource[AP_ifSpeed],resource[AP_ifStatus],resource[AP_ifType],
         //resource[sysName],resource[AP.ifName],resourceName,resourceLabel
 
         public string Group { get; set; }
@@ -31,7 +32,13 @@
 
         public string UniversalThroughputOutboundBPS { get; set; }
 
-        public string ResourceAPIfSpeed { get; set; }
+        public string JuniperUtilAvgCpu { get; set; }
+
+        public string JuniperUtilAvgMem { get; set; }
+
+        public string JuniperFlowsAvgCurrent { get; set; }
+
+        public string ResourceDisplaySpeed { get; set; }
 
         public string ResourceAPIfStatus { get; set; }
 

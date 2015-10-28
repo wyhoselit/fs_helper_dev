@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.Linq;
 using AutoMapper;
 using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.FET.Model.Traffic;
 using Foreshow.Helper.Model;
 using Itenso.TimePeriod;
 using log4net;
@@ -27,8 +26,9 @@ namespace Foreshow.Helper.FET.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (TrafficEngine));
 //        private static readonly TrafficNodesMemories TrafficNodesMemories = new TrafficNodesMemories();
+        private static readonly Random Rand = new Random();
 
-        public static TrafficNode GetTrafficNodeByNodeId(this TrafficNodes trafficNodes,string nodeId)
+        public static TrafficNode GetTrafficNodeByNodeId(this TrafficNodes trafficNodes, string nodeId)
         {
             var filter = new TrafficFilter
             {
@@ -53,7 +53,10 @@ namespace Foreshow.Helper.FET.Helpers
                 UniversalOutboundErrorPDU = trafficNode.UniversalOutboundErrorPDU.ToString(),
                 UniversalThroughputInboundBPS = trafficNode.UniversalThroughputInboundBPS.ToString(),
                 UniversalThroughputOutboundBPS = trafficNode.UniversalThroughputOutboundBPS.ToString(),
-                ResoureAPIfSpeed = trafficNode.ResourceAPIfSpeed.ToString(),
+                JuniperUtilAvgCpu = trafficNode.JuniperUtilAvgCpu.ToString(),
+                JuniperUtilAvgMem = trafficNode.JuniperUtilAvgMem.ToString(),
+                JuniperFlowsAvgCurrent = trafficNode.JuniperFlowsAvgCurrent.ToString(),
+                ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed,
                 ResourceAPIfStatus = trafficNode.ResourceAPIfStatus,
                 Group = trafficNode.Group,
                 ResourceAPIfType = trafficNode.ResourceAPIfType,
@@ -61,8 +64,9 @@ namespace Foreshow.Helper.FET.Helpers
                 ResourceAPIfName = trafficNode.ResourceAPIfName,
                 ResourceName = trafficNode.ResourceName,
                 ResourceLabel = trafficNode.ResourceLabel
-           };
+            };
         }
+
         public static void SaveInCompleteCsv(this TrafficNodes trafficNodes, string fileName)
         {
             try
@@ -79,22 +83,23 @@ namespace Foreshow.Helper.FET.Helpers
                     emptyList.Count()
                     ));
                 var unComplete = emptyList.ToTrafficLogInComplete();
-                
-                using (var writer = new CsvWriter(File.CreateText(fileName )))
+
+                using (var writer = new CsvWriter(File.CreateText(fileName)))
                 {
                     writer.WriteRecords(unComplete);
                 }
-                
             }
             catch (Exception exp)
             {
                 Logger.Error("SaveUnCompleteCsv Error ", exp);
             }
         }
+
         public static List<TrafficInComplete> ToTrafficLogInComplete(this TrafficNodes trafficNodes)
         {
             return trafficNodes.Select(raw => raw.ToTrafficLogInComplete()).ToList();
         }
+
         public static TrafficLogRawFormat ToTrafficLogRawFormat(this TrafficNode trafficNode)
         {
             return new TrafficLogRawFormat
@@ -110,7 +115,10 @@ namespace Foreshow.Helper.FET.Helpers
                 UniversalOutboundErrorPDU = trafficNode.UniversalOutboundErrorPDU.ToString(),
                 UniversalThroughputInboundBPS = trafficNode.UniversalThroughputInboundBPS.ToString(),
                 UniversalThroughputOutboundBPS = trafficNode.UniversalThroughputOutboundBPS.ToString(),
-                ResourceAPIfSpeed = trafficNode.ResourceAPIfSpeed.ToString(),
+                JuniperUtilAvgCpu = trafficNode.JuniperUtilAvgCpu.ToString(),
+                JuniperUtilAvgMem = trafficNode.JuniperUtilAvgMem.ToString(),
+                JuniperFlowsAvgCurrent = trafficNode.JuniperFlowsAvgCurrent.ToString(),
+                ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed,
                 ResourceAPIfStatus = trafficNode.ResourceAPIfStatus,
                 ResourceAPIfType = trafficNode.ResourceAPIfType,
                 ResourceSysName = trafficNode.ResourceSysName,
@@ -119,23 +127,26 @@ namespace Foreshow.Helper.FET.Helpers
                 ResourceLabel = trafficNode.ResourceLabel
             };
         }
+
         public static TrafficLogRawFormat ToTrafficLogRadomRaw(this TrafficNode trafficNode)
         {
-            var rand = new Random();
-
             return new TrafficLogRawFormat
             {
                 Group = trafficNode.Group,
                 Id = trafficNode.NetworkNodeId,
                 Time = DateTime.Now.ToString("O"),
-                CpuLoading = rand.NextDouble(0, 100).ToString(),
-                MemoryLoading = rand.NextDouble(0, 100).ToString(),
-                InterfaceInboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
-                InterfaceOutboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
-                UniversalInboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
-                UniversalOutboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
-                UniversalThroughputInboundBPS = rand.NextDouble(0, double.MaxValue).ToString(),
-                ResourceAPIfSpeed = trafficNode.ResourceAPIfSpeed.ToString(),
+                CpuLoading = Rand.NextDouble(0, 100).ToString(),
+                MemoryLoading = Rand.NextDouble(0, 100).ToString(),
+                InterfaceInboundPPS = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                InterfaceOutboundPPS = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                UniversalInboundErrorPDU = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                UniversalOutboundErrorPDU = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                UniversalThroughputInboundBPS = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                UniversalThroughputOutboundBPS = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                JuniperUtilAvgCpu = Rand.NextDouble(0, 100).ToString(),
+                JuniperUtilAvgMem = Rand.NextDouble(0, 100).ToString(),
+                JuniperFlowsAvgCurrent = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed,
                 ResourceAPIfStatus = trafficNode.ResourceAPIfStatus,
                 ResourceAPIfType = trafficNode.ResourceAPIfType,
                 ResourceSysName = trafficNode.ResourceSysName,
@@ -162,10 +173,12 @@ namespace Foreshow.Helper.FET.Helpers
                 Logger.Error("SaveToCsv Error ", exp);
             }
         }
+
         public static List<TrafficLogRawFormat> ToTrafficLogRawFormats(this TrafficNodes trafficNodes)
         {
             return trafficNodes.Select(raw => raw.ToTrafficLogRawFormat()).ToList();
         }
+
         public static List<TrafficLogRawFormat> ToTrafficLogRawRandomFormats(this TrafficNodes trafficNodes)
         {
             return trafficNodes.Select(raw => raw.ToTrafficLogRadomRaw()).ToList();
@@ -173,8 +186,7 @@ namespace Foreshow.Helper.FET.Helpers
 
         public static TrafficLogRawFormat GetSimulateTrafficRaw(this TrafficNodes trafficNodes)
         {
-            var rand = new Random();
-            var trafficNode = trafficNodes.ElementAt(rand.Next(trafficNodes.Count()));
+            var trafficNode = trafficNodes.ElementAt(Rand.Next(trafficNodes.Count()));
 
 //            "遠傳電信~Major Nodes~F1_Data_MPLS~FKHPE.JRT001",FKHPE.JRT001_If<13>
 //            ,2014-03-11T15:00:00.0+0800,,0.0,,0.0,,1075.370049339912,100000000,up:up,propVirtual,"""FKHPE.JRT001.RE0""","""fxp0.0""",FKHPE.JRT001_If<13>,"FKHPE_IF: 13 ""100 Mbps"" ""fxp0.0 """
@@ -183,14 +195,18 @@ namespace Foreshow.Helper.FET.Helpers
                 Group = trafficNode.Group,
                 Id = trafficNode.NetworkNodeId,
                 Time = DateTime.Now.ToString("O"),
-                CpuLoading = rand.NextDouble(0, 100).ToString(),
-                MemoryLoading = rand.NextDouble(0, 100).ToString(),
-                InterfaceInboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
-                InterfaceOutboundPPS = rand.NextDouble(0, double.MaxValue).ToString(),
-                UniversalInboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
-                UniversalOutboundErrorPDU = rand.NextDouble(0, double.MaxValue).ToString(),
-                UniversalThroughputInboundBPS = rand.NextDouble(0, double.MaxValue).ToString(),
-                ResourceAPIfSpeed = trafficNode.ResourceAPIfSpeed.ToString(),
+                CpuLoading = Rand.NextDouble(0, 100).ToString(),
+                MemoryLoading = Rand.NextDouble(0, 100).ToString(),
+                InterfaceInboundPPS = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                InterfaceOutboundPPS = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                UniversalInboundErrorPDU = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                UniversalOutboundErrorPDU = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                UniversalThroughputInboundBPS = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                UniversalThroughputOutboundBPS = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                JuniperUtilAvgCpu = Rand.NextDouble(0, 100).ToString(),
+                JuniperUtilAvgMem = Rand.NextDouble(0, 100).ToString(),
+                JuniperFlowsAvgCurrent = Rand.NextDouble(0, int.MaxValue/2).ToString(),
+                ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed,
                 ResourceAPIfStatus = trafficNode.ResourceAPIfStatus,
                 ResourceAPIfType = trafficNode.ResourceAPIfType,
                 ResourceSysName = trafficNode.ResourceSysName,
@@ -234,6 +250,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             //http://stackoverflow.com/questions/21283581/how-to-group-list-and-split-every-n-records
             //http://stackoverflow.com/questions/860305/how-to-use-linq-to-group-every-n-number-of-rows
+            if (strList.IsNull()) return new List<LabeledString>();
 
             var labeledList = strList.OrderBy(o => o.RegReplace(@"<(.*)>", ""))
                 .ThenBy(o => o.RegReplace(@".*?<(.*)>", "$1").ToInteger())
@@ -328,6 +345,28 @@ namespace Foreshow.Helper.FET.Helpers
             summaryAnalysis.UniversalThroughputOutboundBPSAnalysis.TimeRange =
                 summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
+            summaryAnalysis.JuniperUtilCpuAnalysis = trafficNodes
+                .Select(n => n.JuniperUtilAvgCpu)
+                .ToList()
+                .GetAnalysisData();
+            summaryAnalysis.JuniperUtilCpuAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.JuniperUtilCpuAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
+
+            summaryAnalysis.JuniperUtilMemAnalysis = trafficNodes
+                .Select(n => n.JuniperUtilAvgMem)
+                .ToList()
+                .GetAnalysisData();
+            summaryAnalysis.JuniperUtilMemAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.JuniperUtilMemAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
+
+            summaryAnalysis.JuniperFlowsCurrentAnalysis = trafficNodes
+                .Select(n => n.JuniperFlowsAvgCurrent)
+                .ToList()
+                .GetAnalysisData();
+            summaryAnalysis.JuniperFlowsCurrentAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.JuniperFlowsCurrentAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
+
+
             return summaryAnalysis;
         }
 
@@ -395,6 +434,9 @@ namespace Foreshow.Helper.FET.Helpers
                         .SumNodes() ?? -1,
                     UniversalThroughputOutboundBPS = g.Select(nu => nu.UniversalThroughputOutboundBPS)
                         .SumNodes() ?? -1,
+                    JuniperUtilAvgCpu = g.Select(nu => nu.JuniperUtilAvgCpu).AvgNodes() ?? -1,
+                    JuniperUtilAvgMem = g.Select(nu => nu.JuniperUtilAvgMem).AvgNodes() ?? -1,
+                    JuniperFlowsAvgCurrent = g.Select(nu => nu.JuniperFlowsAvgCurrent).SumNodes() ?? -1,
                     Time = g.Last().Time,
                     SummaryAnalysis = g.Select(n => n).ToList().GetSummaryAnalysis(),
                     NetworkNodeList = g.Select(s => s.NetworkNodeId).ToList()
@@ -426,14 +468,13 @@ namespace Foreshow.Helper.FET.Helpers
                     || n.CpuLoading.IsNull() || n.CpuLoading < 0
                     || n.MemoryLoading.IsNull() || n.MemoryLoading < 0
                     || n.Group.IsEmpty()
-                    || n.ResourceAPIfSpeed.IsNull() || n.ResourceAPIfSpeed < 0
+                    || n.ResourceDisplaySpeed.IsEmpty()
                     || n.ResourceAPIfStatus.IsEmpty()
                     || n.ResourceAPIfType.IsEmpty()
                     || n.ResourceSysName.IsEmpty()
                     || n.ResourceAPIfName.IsEmpty()
                     || n.ResourceName.IsEmpty()
                     || n.ResourceLabel.IsEmpty()
-
                 ).ToList().ToTrafficNodes();
         }
 
@@ -483,7 +524,9 @@ namespace Foreshow.Helper.FET.Helpers
 //                         filter.GroupIds.Any(f => n.GroupId.ToLower().Contains(f.ToLower()))) &&
                         (filter.Group.IsEmpty() ||
                          (n.Group ?? string.Empty).ToLower().Contains((filter.Group ?? string.Empty).ToLower())) &&
-                        (filter.ResourceAPIfSpeed.IsNull() || filter.ResourceAPIfSpeed.Includes(n.ResourceAPIfSpeed)) &&
+                        (filter.ResourceDisplaySpeed.IsEmpty() ||
+                         (n.ResourceDisplaySpeed ?? string.Empty).ToLower()
+                             .Contains((filter.ResourceDisplaySpeed ?? string.Empty).ToLower())) &&
                         (filter.ResourceAPIfStatus.IsEmpty() ||
                          (n.ResourceAPIfStatus ?? string.Empty).ToLower()
                              .Contains((filter.ResourceAPIfStatus ?? string.Empty).ToLower())) &&
@@ -520,7 +563,13 @@ namespace Foreshow.Helper.FET.Helpers
                         (filter.UniversalThroughputInboundBPS.IsNull() ||
                          filter.UniversalThroughputInboundBPS.Includes(n.UniversalThroughputInboundBPS)) &&
                         (filter.UniversalThroughputOutboundBPS.IsNull() ||
-                         filter.UniversalThroughputOutboundBPS.Includes(n.UniversalThroughputOutboundBPS))
+                         filter.UniversalThroughputOutboundBPS.Includes(n.UniversalThroughputOutboundBPS)) &&
+                        (filter.JuniperUtilAvgCpu.IsNull() ||
+                         filter.JuniperUtilAvgCpu.Includes(n.JuniperUtilAvgCpu)) &&
+                        (filter.JuniperUtilAvgMem.IsNull() ||
+                         filter.JuniperUtilAvgMem.Includes(n.JuniperUtilAvgMem)) &&
+                        (filter.JuniperFlowsAvgCurrent.IsNull() ||
+                         filter.JuniperFlowsAvgCurrent.Includes(n.JuniperFlowsAvgCurrent))
                     ).ToList().ToTrafficNodes();
 
 //                Logger.Debug("Filter: Save to Memory Filter");
@@ -544,7 +593,7 @@ namespace Foreshow.Helper.FET.Helpers
                 Group = rawFormat.Group,
                 GroupId = rawFormat.Group.GetFileName("~"),
                 ResourceAPIfName = rawFormat.ResourceAPIfName,
-                ResourceAPIfSpeed = rawFormat.ResourceAPIfSpeed.TryGetDouble(),
+                ResourceDisplaySpeed = rawFormat.ResourceDisplaySpeed,
                 ResourceAPIfStatus = rawFormat.ResourceAPIfStatus,
                 ResourceAPIfType = rawFormat.ResourceAPIfType,
                 ResourceLabel = rawFormat.ResourceLabel,
@@ -559,6 +608,9 @@ namespace Foreshow.Helper.FET.Helpers
                 UniversalOutboundErrorPDU = rawFormat.UniversalOutboundErrorPDU.TryGetDouble(),
                 UniversalThroughputInboundBPS = rawFormat.UniversalThroughputInboundBPS.TryGetDouble(),
                 UniversalThroughputOutboundBPS = rawFormat.UniversalThroughputOutboundBPS.TryGetDouble(),
+                JuniperUtilAvgCpu = rawFormat.JuniperUtilAvgCpu.TryGetDouble(),
+                JuniperUtilAvgMem = rawFormat.JuniperUtilAvgMem.TryGetDouble(),
+                JuniperFlowsAvgCurrent = rawFormat.JuniperFlowsAvgCurrent.TryGetDouble(),
                 RetrievalDateTime = DateTime.Now
             };
         }
@@ -623,8 +675,17 @@ namespace Foreshow.Helper.FET.Helpers
                             UniversalThroughputOutboundBPS =
                                 n.Select(a => a.UniversalThroughputOutboundBPS)
                                     .SumNodes(),
+                            JuniperUtilAvgCpu =
+                                n.Select(a => a.JuniperUtilAvgCpu)
+                                    .AvgNodes(),
+                            JuniperUtilAvgMem =
+                                n.Select(a => a.JuniperUtilAvgMem)
+                                    .AvgNodes(),
+                            JuniperFlowsAvgCurrent =
+                                n.Select(a => a.JuniperFlowsAvgCurrent)
+                                    .SumNodes(),
                             Time = n.Last().Time,
-                            ResourceAPIfSpeed = n.Last().ResourceAPIfSpeed,
+                            ResourceDisplaySpeed = n.Last().ResourceDisplaySpeed,
                             ResourceAPIfStatus = n.Last().ResourceAPIfStatus,
                             ResourceAPIfType = n.Last().ResourceAPIfType,
                             ResourceSysName = n.Last().ResourceSysName,
@@ -735,12 +796,17 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 NetworkNodeId = rawFormat.Id,
                 Time = rawFormat.Time.Convert<DateTime>(),
+                CpuLoading = rawFormat.CpuLoading.TryGetDouble(),
+                MemoryLoading = rawFormat.MemoryLoading.TryGetDouble(),
                 InterfaceInboundPPS = rawFormat.InterfaceInboundPPS.TryGetDouble(),
                 InterfaceOutboundPPS = rawFormat.InterfaceOutboundPPS.TryGetDouble(),
                 UniversalInboundErrorPDU = rawFormat.UniversalInboundErrorPDU.TryGetDouble(),
                 UniversalOutboundErrorPDU = rawFormat.UniversalOutboundErrorPDU.TryGetDouble(),
                 UniversalThroughputInboundBPS = rawFormat.UniversalThroughputInboundBPS.TryGetDouble(),
-                UniversalThroughputOutboundBPS = rawFormat.UniversalThroughputOutboundBPS.TryGetDouble()
+                UniversalThroughputOutboundBPS = rawFormat.UniversalThroughputOutboundBPS.TryGetDouble(),
+                JuniperUtilAvgCpu = rawFormat.JuniperUtilAvgCpu.TryGetDouble(),
+                JuniperUtilAvgMem = rawFormat.JuniperUtilAvgMem.TryGetDouble(),
+                JuniperFlowsAvgCurrent = rawFormat.JuniperFlowsAvgCurrent.TryGetDouble()
             };
             return nodeData;
         }

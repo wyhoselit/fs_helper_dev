@@ -30,6 +30,12 @@ namespace Foreshow.Helper.FET.Model
 
         public double UniversalThroughputOutboundBPS { get; set; }
 
+        public double JuniperUtilAvgCpu { get; set; }
+
+        public double JuniperUtilAvgMem { get; set; }
+
+        public double JuniperFlowsAvgCurrent { get; set; }
+
         public SummaryAnalysis SummaryAnalysis { get; set; }
 
         public List<string> NetworkNodeList
@@ -55,7 +61,9 @@ namespace Foreshow.Helper.FET.Model
                 "InterfaceIn/OutboundPPS: {0}/{1}".FormatString(InterfaceInboundPPS, InterfaceOutboundPPS),
                 "UniversalIn/OutboundErrorPDU: {0}/{1}".FormatString(UniversalInboundErrorPDU, UniversalOutboundErrorPDU),
                 "UniversalThroughputIn/OutboundBPS: {0}/{1}".FormatString(UniversalThroughputInboundBPS,
-                    UniversalThroughputOutboundBPS)
+                    UniversalThroughputOutboundBPS),
+                "Juniper Util CPU/Memory: {0}/{1}".FormatString(JuniperUtilAvgCpu, JuniperUtilAvgMem),
+                "Juniper Flows Current Avg: " + JuniperFlowsAvgCurrent
                 );
             return info;
         }

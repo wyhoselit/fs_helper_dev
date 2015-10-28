@@ -32,5 +32,10 @@ namespace Foreshow.Helper.FET.Model
         public double UniversalThroughputInboundBPS { get; set; }
 
         public double UniversalThroughputOutboundBPS { get; set; }
+        public double JuniperUtilAvgCpu { get; set; }
+
+        public double JuniperUtilAvgMem { get; set; }
+
+        public double JuniperFlowsAvgCurrent { get; set; }
     }
 }

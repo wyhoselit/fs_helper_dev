@@ -21,7 +21,8 @@ namespace Foreshow.Helper.FET.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static List<DataEntryItemValue> ConvertToDataEntryItemValues(this TrafficNodes trafficNodes, StatusServerConfiguration config, string methodFilter ="")
+        public static List<DataEntryItemValue> ConvertToDataEntryItemValues(this TrafficNodes trafficNodes,
+            StatusServerConfiguration config, string methodFilter = "")
         {
             var filter = new DataEntryItemInfo
             {
@@ -35,7 +36,7 @@ namespace Foreshow.Helper.FET.Helpers
             var dataEntryValues = dataEntryInfos.ToDataEntryItemValues(trafficNodes);
 
             return dataEntryValues;
-        } 
+        }
 
         public static List<DataEntryItemValue> ToDataEntryItemValues(this IList<DataEntryItemInfo> dataEntryInfos,
             TrafficNodes trafficNodes)
@@ -50,7 +51,6 @@ namespace Foreshow.Helper.FET.Helpers
             if (!trafficNodesFilter.Any())
             {
                 Logger.Error("ToDataEntryItemValues: TrafficNodes Filter empty??");
-
             }
             var dataValues = new List<DataEntryItemValue>();
 
@@ -61,7 +61,6 @@ namespace Foreshow.Helper.FET.Helpers
 
                 if (nodeData.NetworkNodeId != dataValue.GetNodeId)
                 {
-
                     dataValue.TimeStamp = trafficNodesFilter.Max(m => m.Time);
                     Logger.Info("ToDataEntryItemValues: Cant found value for Path: " + dataValue.DataValue);
                     dataValues.Add(dataValue); // add for incomplete check;
@@ -155,7 +154,7 @@ namespace Foreshow.Helper.FET.Helpers
                 {
                     reader.Configuration.IgnoreReadingExceptions = true;
                     reader.Configuration.Delimiter = engine.Configuration.Delimiter;
-                    if (engine.Configuration.HasHeaderRecord.IsNotNull() )
+                    if (engine.Configuration.HasHeaderRecord.IsNotNull())
                     {
                         reader.Configuration.HasHeaderRecord = engine.Configuration.HasHeaderRecord;
                     }

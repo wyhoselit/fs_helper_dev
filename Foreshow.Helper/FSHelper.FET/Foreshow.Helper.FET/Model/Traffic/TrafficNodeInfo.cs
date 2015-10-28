@@ -17,7 +17,7 @@ namespace Foreshow.Helper.FET.Model
 
         public string GroupId { get; set; }
 
-        public double ResourceAPIfSpeed { get; set; }
+        public string ResourceDisplaySpeed { get; set; }
 
         public string ResourceAPIfStatus { get; set; }
 
@@ -37,14 +37,14 @@ namespace Foreshow.Helper.FET.Model
             {
                 var info = "".Add(
                     "GroupId: {0} \n NodeId: {1}".FormatString(GroupId, NetworkNodeId),
-                    "Group: {0}".FormatString(Group),
+                    "Group: " + Group,
                     " ===  ===  ===  ===  ===  ===  ===  === ",
-                    "\tResourceAPIfSpeed: {0}".FormatString(ResourceAPIfSpeed),
-                    "\tResourceAPIfStatus: {0}".FormatString(ResourceAPIfStatus),
-                    "\tResourceAPIfType: {0}/{1}".FormatString(ResourceAPIfType),
-                    "\tResourceSysName: {0}/{1}".FormatString(ResourceSysName),
-                    "\tResourceAPIfName: {0}/{1}".FormatString(ResourceAPIfName),
-                    "\tResourceLabel: {0}/{1}".FormatString(ResourceLabel),
+                    "\tResourceDisplaySpeed: " + ResourceDisplaySpeed,
+                    "\tResourceAPIfStatus: " + ResourceAPIfStatus,
+                    "\tResourceAPIfType: " + ResourceAPIfType,
+                    "\tResourceSysName: " + ResourceSysName,
+                    "\tResourceAPIfName: " + ResourceAPIfName,
+                    "\tResourceLabel: " + ResourceLabel,
                     " ===  ===  ===  ===  ===  ===  ===  === "
                     );
                 return info;

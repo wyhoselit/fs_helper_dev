@@ -37,7 +37,13 @@ namespace Foreshow.Helper.FET.Model
         public string UniversalThroughputInboundBPS { get; set; }
 
         public string UniversalThroughputOutboundBPS { get; set; }
-        public string ResoureAPIfSpeed { get; set; }
+        public string JuniperUtilAvgCpu { get; set; }
+
+        public string JuniperUtilAvgMem { get; set; }
+
+        public string JuniperFlowsAvgCurrent { get; set; }
+
+        public string ResourceDisplaySpeed { get; set; }
 
         public string ResourceAPIfStatus { get; set; }
 

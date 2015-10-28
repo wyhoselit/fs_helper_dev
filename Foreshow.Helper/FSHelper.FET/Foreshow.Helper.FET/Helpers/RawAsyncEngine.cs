@@ -4,11 +4,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Runtime.Remoting;
 using System.Threading.Tasks;
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
-using Foreshow.Helper.Status.Model;
 using Foreshow.Helper.Status.Repository;
 using Foreshow.Helper.Status.Repository.Helper;
 using Foreshow.Helper.Windows;
@@ -157,7 +155,7 @@ namespace Foreshow.Helper.FET.Helpers
                     historyFiles.Count(),
                     fileFolder
                     ));
-                
+
                 foreach (var nodeHistroy in historyFiles
                     .Select(f => GetLogHistory(f.FullName))
                     .Where(nodeHistroy => nodeHistroy.Data.IsNotNull())
@@ -343,7 +341,7 @@ namespace Foreshow.Helper.FET.Helpers
             var currentFile = _configuration.LogFileProcess(logFile, LogProcessState.Lock);
             if (!currentFile.Any())
             {
-                Logger.Error("ParseLogSaveHistory: Empty currentFileName: "+ logFile);
+                Logger.Error("ParseLogSaveHistory: Empty currentFileName: " + logFile);
                 return new LogHistory();
             }
 
@@ -446,7 +444,6 @@ namespace Foreshow.Helper.FET.Helpers
             }
         }
 
-        
 
         private OperationStatus SaveToStatusDb(TrafficNodes trafficNodes)
         {
@@ -455,13 +452,12 @@ namespace Foreshow.Helper.FET.Helpers
                 ) return optStatus;
             var dataEntryValues = trafficNodes.ConvertToDataEntryItemValues(
                 _configuration.GetStatusServerConfiguration
-                ,"AddParams");
+                , "AddParams");
             IStatusRepository statusRepo = new StatusRepository(
                 _configuration.GetStatusServerConfiguration
                 );
-               optStatus = statusRepo.DataEntryInsert(dataEntryValues.ToDataEntryList());
+            optStatus = statusRepo.DataEntryInsert(dataEntryValues.ToDataEntryList());
             return optStatus;
-
         }
 
 
@@ -599,7 +595,7 @@ namespace Foreshow.Helper.FET.Helpers
         {
             currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Success);
 //            Logger.Debug("SaveCacheProcess: Successed");
-            
+
             var saveCacheState = SaveCacheFile(cacheObj, _configuration.CacheFolder);
             if (saveCacheState.Status)
             {
@@ -607,7 +603,7 @@ namespace Foreshow.Helper.FET.Helpers
                 currentFile = _configuration.LogFileProcess(currentFile, LogProcessState.Cached,
                     cacheFile);
 //                Logger.Debug("SaveCacheProcess: Cached");
-                
+
                 _configuration.CleanCache();
 //                Logger.Debug("SaveCacheProcess: CleanCached");
             }
