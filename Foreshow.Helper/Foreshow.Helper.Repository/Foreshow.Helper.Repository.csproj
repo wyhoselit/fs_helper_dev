@@ -43,10 +43,11 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.pfx</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="FSDeveloperSigned.pfx" />
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
   </ItemGroup>

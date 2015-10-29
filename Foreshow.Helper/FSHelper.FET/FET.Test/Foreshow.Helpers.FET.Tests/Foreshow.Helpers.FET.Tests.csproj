@@ -67,15 +67,6 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="SampleLog\FetSocketCount\countSocket20150513.1222.log">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="SampleLog\FetSocketTrap\trapSocket20150513.1223.log">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="SampleLog\LogStatus\dashboard.csv">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
@@ -96,6 +87,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="SampleLog\FetSocketCount\" />
+    <Folder Include="SampleLog\FetSocketTrap\" />
+    <Folder Include="SampleLog\LogStatus\" />
     <Folder Include="SampleLog\Traffic\" />
   </ItemGroup>
   <Choose>
