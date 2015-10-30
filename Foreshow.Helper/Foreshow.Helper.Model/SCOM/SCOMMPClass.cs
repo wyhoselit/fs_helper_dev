@@ -1,1500 +1,853 @@
-﻿namespace Foreshow.Helper.Model.SCOM
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="SCOMMPClass.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The scommp class.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Foreshow.Helper.Model.SCOM
 {
+    /// <summary>
+    ///     The scommp class.
+    /// </summary>
     public class SCOMMPClass
     {
-        public static string SystemEntity { get { return "System.Entity"; } }
-
-        public static string SystemDatabase { get { return "System.Database"; } }
-
-        public static string SystemDevice { get { return "System.Device"; } }
-
-        public static string SystemComputer { get { return "System.Computer"; } }
-
-        public static string SystemEnvironment { get { return "System.Environment"; } }
-
-        public static string SystemFTPSite { get { return "System.FTPSite"; } }
-
-        public static string SystemGroup { get { return "System.Group"; } }
-
-        public static string SystemLocalApplication { get { return "System.LocalApplication"; } }
-
-        public static string SystemMobileDevice { get { return "System.MobileDevice"; } }
-
-        public static string SystemNetworkAdapter { get { return "System.NetworkAdapter"; } }
-
-        public static string SystemDeviceNetworkAdapter { get { return "System.Device.NetworkAdapter"; } }
-
-        public static string SystemGenericNetworkAdapter { get { return "System.GenericNetworkAdapter"; } }
-
-        public static string SystemNetworkDevice { get { return "System.NetworkDevice"; } }
-
-        public static string SystemOperatingSystem { get { return "System.OperatingSystem"; } }
-
-        public static string SystemOperatingSystemMobile { get { return "System.OperatingSystem.Mobile"; } }
-
-        public static string SystemService { get { return "System.Service"; } }
-
-        public static string SystemSoftwareInstallation { get { return "System.SoftwareInstallation"; } }
-
-        public static string SystemUser { get { return "System.User"; } }
-
-        public static string SystemDomainUser { get { return "System.Domain.User"; } }
-
-        public static string SystemWebSite { get { return "System.WebSite"; } }
-
-        public static string SystemSoftwareUpdate { get { return "System.SoftwareUpdate"; } }
-
-        public static string MicrosoftADGroup { get { return "Microsoft.AD.Group"; } }
-
-        public static string MicrosoftADUser { get { return "Microsoft.AD.User"; } }
-
-        public static string MicrosoftWindowsApplicationComponent { get { return "Microsoft.Windows.ApplicationComponent"; } }
-
-        public static string MicrosoftWindowsComputer { get { return "Microsoft.Windows.Computer"; } }
-
-        public static string MicrosoftWindowsClientComputer { get { return "Microsoft.Windows.Client.Computer"; } }
-
-        public static string MicrosoftWindowsComputerNetworkAdapter { get { return "Microsoft.Windows.ComputerNetworkAdapter"; } }
-
-        public static string MicrosoftWindowsComputerRole { get { return "Microsoft.Windows.ComputerRole"; } }
-
-        public static string MicrosoftWindowsLocalApplication { get { return "Microsoft.Windows.LocalApplication"; } }
-
-        public static string MicrosoftWindowsUserApplication { get { return "Microsoft.Windows.UserApplication"; } }
-
-        public static string MicrosoftWindowsLogicalDisk { get { return "Microsoft.Windows.LogicalDisk"; } }
-
-        public static string MicrosoftWindowsPhysicalDisk { get { return "Microsoft.Windows.PhysicalDisk"; } }
-
-        public static string MicrosoftWindowsServerComputer { get { return "Microsoft.Windows.Server.Computer"; } }
-
-        public static string MicrosoftWindowsServerDCComputer { get { return "Microsoft.Windows.Server.DC.Computer"; } }
-
-        public static string MicrosoftWindowsServerOperatingSystem { get { return "Microsoft.Windows.Server.OperatingSystem"; } }
-
-        public static string MicrosoftSystemCenterDatabaseAppMonitoring { get { return "Microsoft.SystemCenter.Database.AppMonitoring"; } }
-
-        public static string MicrosoftSystemCenterHealthService { get { return "Microsoft.SystemCenter.HealthService"; } }
-
-        public static string MicrosoftSystemCenterAgent { get { return "Microsoft.SystemCenter.Agent"; } }
-
-        public static string MicrosoftSystemCenterRootManagementServerComputersGroup { get { return "Microsoft.SystemCenter.RootManagementServerComputersGroup"; } }
-
-        public static string MicrosoftSystemCenterDataWarehouse { get { return "Microsoft.SystemCenter.DataWarehouse"; } }
-
-        public static string SystemPhysicalDisk { get { return "System.PhysicalDisk"; } }
-
-        public static string MicrosoftWindowsServer2008Computer { get { return "Microsoft.Windows.Server.2008.Computer"; } }
-
-        public static string MicrosoftWindowsHyperVServerRole { get { return "Microsoft.Windows.HyperV.ServerRole"; } }
-
-        public static string MicrosoftWindowsHyperVVirtualMachine { get { return "Microsoft.Windows.HyperV.VirtualMachine"; } }
-
-        public static string MicrosoftWindowsServer2003Computer { get { return "Microsoft.Windows.Server.2003.Computer"; } }
-
-        public static string MicrosoftWindowsServerADDomain { get { return "Microsoft.Windows.Server.AD.Domain"; } }
-
-        public static string MicrosoftWindowsServerADSite { get { return "Microsoft.Windows.Server.AD.Site"; } }
-
-        public static string MicrosoftWindowsServerADSiteLink { get { return "Microsoft.Windows.Server.AD.SiteLink"; } }
-
-        public static string MicrosoftSQLServerDBFile { get { return "Microsoft.SQLServer.DBFile"; } }
-
-        public static string MicrosoftSQLServerAgent { get { return "Microsoft.SQLServer.Agent"; } }
-
-        public static string MicrosoftSQLServerAgentJob { get { return "Microsoft.SQLServer.AgentJob"; } }
-
-        public static string MicrosoftSQLServerAnalysisServices { get { return "Microsoft.SQLServer.AnalysisServices"; } }
-
-        public static string MicrosoftSQLServerDBEngine { get { return "Microsoft.SQLServer.DBEngine"; } }
-
-        public static string MicrosoftSQLServerDatabase { get { return "Microsoft.SQLServer.Database"; } }
-
-        public static string MicrosoftSQLServerReportingServices { get { return "Microsoft.SQLServer.ReportingServices"; } }
-
-        public static string MicrosoftSystemCenterACSCollector { get { return "Microsoft.SystemCenter.ACS.Collector"; } }
-
-        public static string MicrosoftSystemCenterACSForwarder { get { return "Microsoft.SystemCenter.ACS.Forwarder"; } }
-
-        public static string MicrosoftWindowsServer62Computer { get { return "Microsoft.Windows.Server.6.2.Computer"; } }
-
-        public static string MicrosoftWindowsServer2008R2Computer { get { return "Microsoft.Windows.Server.2008.R2.Computer"; } }
-
-        public static string MicrosoftWindowsServerADForest { get { return "Microsoft.Windows.Server.AD.Forest"; } }
-
-        public static string MicrosoftWindowsServerNetworkAdapter { get { return "Microsoft.Windows.Server.NetworkAdapter"; } }
-
-        public static string MicrosoftWindowsServerPhysicalDisk { get { return "Microsoft.Windows.Server.PhysicalDisk"; } }
-
-        public static string MicrosoftWindowsServerProcessor { get { return "Microsoft.Windows.Server.Processor"; } }
-
-        public static string MicrosoftWindowsCluster { get { return "Microsoft.Windows.Cluster"; } }
-
-        public static string MicrosoftWindowsClusterVirtualServer { get { return "Microsoft.Windows.Cluster.VirtualServer"; } }
-
-        public static string SystemVirtualMachine { get { return "System.VirtualMachine"; } }
-
-        public static string MicrosoftUnixComputer { get { return "Microsoft.Unix.Computer"; } }
-
-        public static string MicrosoftWindowsInternetInformationServicesFTPServer { get { return "Microsoft.Windows.InternetInformationServices.FTPServer"; } }
-
-        public static string MicrosoftWindowsInternetInformationServicesFTPSite { get { return "Microsoft.Windows.InternetInformationServices.FTPSite"; } }
-
-        public static string MicrosoftWindowsInternetInformationServicesServerRole { get { return "Microsoft.Windows.InternetInformationServices.ServerRole"; } }
-
-        public static string MicrosoftWindowsInternetInformationServicesWebServer { get { return "Microsoft.Windows.InternetInformationServices.WebServer"; } }
-
-        public static string MicrosoftWindowsInternetInformationServicesWebSite { get { return "Microsoft.Windows.InternetInformationServices.WebSite"; } }
-
-        public static string MicrosoftWindowsServerDNSDNSDomain { get { return "Microsoft.Windows.Server.DNS.DNSDomain"; } }
-
-        public static string MicrosoftWindowsServerDNSZoneGlobal { get { return "Microsoft.Windows.Server.DNS.Zone.Global"; } }
-
-        public static string MicrosoftWindowsServerDNSServerIPAddress { get { return "Microsoft.Windows.Server.DNS.Server.IPAddress"; } }
-
-        public static string MicrosoftWindowsClusters { get { return "Microsoft.Windows.Clusters"; } }
-
-        /*
-public static string System.Collections { get { return "System.Collections"; } }
-public static string System.ConfigItem { get { return "System.ConfigItem"; } }
-public static string System.Extension { get { return "System.Extension"; } }
-public static string System.ExtensionType { get { return "System.ExtensionType"; } }
-public static string System.LogicalEntity { get { return "System.LogicalEntity"; } }
-public static string System.ApplicationComponent { get { return "System.ApplicationComponent"; } }
-public static string System.Build { get { return "System.Build"; } }
-public static string System.ComputerRole { get { return "System.ComputerRole"; } }
-public static string System.Location { get { return "System.Location"; } }
-public static string System.GeoLocation { get { return "System.GeoLocation"; } }
-public static string System.LogicalHardware { get { return "System.LogicalHardware"; } }
-public static string System.ManagementPackElement { get { return "System.ManagementPackElement"; } }
-public static string System.ManagementPackAccessibleElement { get { return "System.ManagementPackAccessibleElement"; } }
-public static string System.ManagementPackSubElement { get { return "System.ManagementPackSubElement"; } }
-public static string System.Perspective { get { return "System.Perspective"; } }
-public static string System.PhysicalEntity { get { return "System.PhysicalEntity"; } }
-public static string System.Printer { get { return "System.Printer"; } }
-public static string System.Service { get { return "System.Service"; } }
-public static string System.AdminItem { get { return "System.AdminItem"; } }
-public static string System.Announcement.Item { get { return "System.Announcement.Item"; } }
-public static string System.GlobalSetting { get { return "System.GlobalSetting"; } }
-public static string System.Announcement.Config { get { return "System.Announcement.Config"; } }
-public static string System.SolutionSettings { get { return "System.SolutionSettings"; } }
-public static string System.GroomingConfiguration { get { return "System.GroomingConfiguration"; } }
-public static string System.SoftwareItem { get { return "System.SoftwareItem"; } }
-public static string Microsoft.AD.Printer { get { return "Microsoft.AD.Printer"; } }
-public static string Microsoft.AD.UserBase { get { return "Microsoft.AD.UserBase"; } }
-public static string Microsoft.Windows.LocalService { get { return "Microsoft.Windows.LocalService"; } }
-public static string Microsoft.Windows.LogicalDevice { get { return "Microsoft.Windows.LogicalDevice"; } }
-public static string Microsoft.Windows.DiskPartition { get { return "Microsoft.Windows.DiskPartition"; } }
-public static string Microsoft.Windows.NetworkAdapter { get { return "Microsoft.Windows.NetworkAdapter"; } }
-public static string Microsoft.Windows.OperatingSystem { get { return "Microsoft.Windows.OperatingSystem"; } }
-public static string Microsoft.Windows.Client.OperatingSystem { get { return "Microsoft.Windows.Client.OperatingSystem"; } }
-public static string Microsoft.Windows.Processor { get { return "Microsoft.Windows.Processor"; } }
-public static string Microsoft.Windows.SoftwareInstallation { get { return "Microsoft.Windows.SoftwareInstallation"; } }
-public static string Microsoft.Windows.SoftwareUpdate { get { return "Microsoft.Windows.SoftwareUpdate"; } }
-public static string Microsoft.SystemCenter.ComputerGroup { get { return "Microsoft.SystemCenter.ComputerGroup"; } }
-public static string Microsoft.SystemCenter.Connector { get { return "Microsoft.SystemCenter.Connector"; } }
-public static string Microsoft.SystemCenter.DataBaseGroup { get { return "Microsoft.SystemCenter.DataBaseGroup"; } }
-public static string Microsoft.SystemCenter.FunctionalInstanceContainer { get { return "Microsoft.SystemCenter.FunctionalInstanceContainer"; } }
-public static string Microsoft.SystemCenter.GatewayManagementServerComputersGroup { get { return "Microsoft.SystemCenter.GatewayManagementServerComputersGroup"; } }
-public static string Microsoft.SystemCenter.GatewayServerGroup { get { return "Microsoft.SystemCenter.GatewayServerGroup"; } }
-public static string Microsoft.SystemCenter.HealthServicesGroup { get { return "Microsoft.SystemCenter.HealthServicesGroup"; } }
-public static string Microsoft.SystemCenter.HealthServiceWatchersGroup { get { return "Microsoft.SystemCenter.HealthServiceWatchersGroup"; } }
-public static string Microsoft.SystemCenter.CollectionManagementServerWatchersGroup { get { return "Microsoft.SystemCenter.CollectionManagementServerWatchersGroup"; } }
-public static string Microsoft.SystemCenter.GatewayManagementServerWatchersGroup { get { return "Microsoft.SystemCenter.GatewayManagementServerWatchersGroup"; } }
-public static string Microsoft.SystemCenter.HealthServiceWatcher { get { return "Microsoft.SystemCenter.HealthServiceWatcher"; } }
-public static string Microsoft.SystemCenter.Infrastructure.Group { get { return "Microsoft.SystemCenter.Infrastructure.Group"; } }
-public static string Microsoft.SystemCenter.InternalWorkflowTarget { get { return "Microsoft.SystemCenter.InternalWorkflowTarget"; } }
-public static string Microsoft.SystemCenter.License { get { return "Microsoft.SystemCenter.License"; } }
-public static string Microsoft.SystemCenter.ADAssignmentResourcePoolWatchersGroup { get { return "Microsoft.SystemCenter.ADAssignmentResourcePoolWatchersGroup"; } }
-public static string Microsoft.SystemCenter.ADAssignmentResourcePoolWatcher { get { return "Microsoft.SystemCenter.ADAssignmentResourcePoolWatcher"; } }
-public static string Microsoft.SystemCenter.Agent.ManagementServer { get { return "Microsoft.SystemCenter.Agent.ManagementServer"; } }
-public static string Microsoft.SystemCenter.AgentManagedGroup { get { return "Microsoft.SystemCenter.AgentManagedGroup"; } }
-public static string Microsoft.SystemCenter.AgentWatcher { get { return "Microsoft.SystemCenter.AgentWatcher"; } }
-public static string Microsoft.SystemCenter.AllComputersGroup { get { return "Microsoft.SystemCenter.AllComputersGroup"; } }
-public static string Microsoft.SystemCenter.AgentWatchersGroup { get { return "Microsoft.SystemCenter.AgentWatchersGroup"; } }
-public static string Microsoft.SystemCenter.CollectionManagementServerComputersGroup { get { return "Microsoft.SystemCenter.CollectionManagementServerComputersGroup"; } }
-public static string Microsoft.SystemCenter.License.Enterprise { get { return "Microsoft.SystemCenter.License.Enterprise"; } }
-public static string Microsoft.SystemCenter.License.Standard { get { return "Microsoft.SystemCenter.License.Standard"; } }
-public static string Microsoft.SystemCenter.ManagedComputer { get { return "Microsoft.SystemCenter.ManagedComputer"; } }
-public static string Microsoft.SystemCenter.ManagedComputerClient { get { return "Microsoft.SystemCenter.ManagedComputerClient"; } }
-public static string Microsoft.SystemCenter.ManagedComputerClientHealthServiceWatcherGroup { get { return "Microsoft.SystemCenter.ManagedComputerClientHealthServiceWatcherGroup"; } }
-public static string Microsoft.SystemCenter.ManagedComputerServer { get { return "Microsoft.SystemCenter.ManagedComputerServer"; } }
-public static string Microsoft.SystemCenter.ManagementActionPoint { get { return "Microsoft.SystemCenter.ManagementActionPoint"; } }
-public static string Microsoft.SystemCenter.AgentCapabilities { get { return "Microsoft.SystemCenter.AgentCapabilities"; } }
-public static string Microsoft.SystemCenter.ManagementGroup { get { return "Microsoft.SystemCenter.ManagementGroup"; } }
-public static string Microsoft.SystemCenter.ManagementServer { get { return "Microsoft.SystemCenter.ManagementServer"; } }
-public static string Microsoft.SystemCenter.GatewayManagementServer { get { return "Microsoft.SystemCenter.GatewayManagementServer"; } }
-public static string Microsoft.SystemCenter.CollectionManagementServer { get { return "Microsoft.SystemCenter.CollectionManagementServer"; } }
-public static string Microsoft.SystemCenter.ManagementServerComputersGroup { get { return "Microsoft.SystemCenter.ManagementServerComputersGroup"; } }
-public static string Microsoft.SystemCenter.ManagementServersGroup { get { return "Microsoft.SystemCenter.ManagementServersGroup"; } }
-public static string Microsoft.SystemCenter.ManagementServerWatcher { get { return "Microsoft.SystemCenter.ManagementServerWatcher"; } }
-public static string Microsoft.SystemCenter.GatewayManagementServerWatcher { get { return "Microsoft.SystemCenter.GatewayManagementServerWatcher"; } }
-public static string Microsoft.SystemCenter.SystemCenterManagedComputerGroup { get { return "Microsoft.SystemCenter.SystemCenterManagedComputerGroup"; } }
-public static string Microsoft.SystemCenter.UserActionManager { get { return "Microsoft.SystemCenter.UserActionManager"; } }
-public static string Microsoft.SystemCenter.AgentManager { get { return "Microsoft.SystemCenter.AgentManager"; } }
-public static string Microsoft.SystemCenter.CollectionManagementServerWatcher { get { return "Microsoft.SystemCenter.CollectionManagementServerWatcher"; } }
-public static string Microsoft.SystemCenter.ManagementService { get { return "Microsoft.SystemCenter.ManagementService"; } }
-public static string Microsoft.SystemCenter.ManagementServiceCapabilities { get { return "Microsoft.SystemCenter.ManagementServiceCapabilities"; } }
-public static string Microsoft.SystemCenter.ManagementServicePool { get { return "Microsoft.SystemCenter.ManagementServicePool"; } }
-public static string Microsoft.SystemCenter.ADAssignmentResourcePool { get { return "Microsoft.SystemCenter.ADAssignmentResourcePool"; } }
-public static string Microsoft.SystemCenter.AllManagementServersPool { get { return "Microsoft.SystemCenter.AllManagementServersPool"; } }
-public static string Microsoft.SystemCenter.ManagementServicePoolWatchersGroup { get { return "Microsoft.SystemCenter.ManagementServicePoolWatchersGroup"; } }
-public static string Microsoft.SystemCenter.ManagementServicePoolWatcher { get { return "Microsoft.SystemCenter.ManagementServicePoolWatcher"; } }
-public static string Microsoft.SystemCenter.ManagementServiceRuntimePool { get { return "Microsoft.SystemCenter.ManagementServiceRuntimePool"; } }
-public static string Microsoft.SystemCenter.ManagementServiceRuntimePoolCapabilities { get { return "Microsoft.SystemCenter.ManagementServiceRuntimePoolCapabilities"; } }
-public static string Microsoft.SystemCenter.OpsMgrDB.AppMonitoring { get { return "Microsoft.SystemCenter.OpsMgrDB.AppMonitoring"; } }
-public static string Microsoft.SystemCenter.OpsMgrDBWatcher { get { return "Microsoft.SystemCenter.OpsMgrDBWatcher"; } }
-public static string Microsoft.SystemCenter.OpsMgrDBWatchersGroup { get { return "Microsoft.SystemCenter.OpsMgrDBWatchersGroup"; } }
-public static string Microsoft.SystemCenter.OpsMgrDWWatcher { get { return "Microsoft.SystemCenter.OpsMgrDWWatcher"; } }
-public static string Microsoft.SystemCenter.OpsMgrDWWatchersGroup { get { return "Microsoft.SystemCenter.OpsMgrDWWatchersGroup"; } }
-public static string Microsoft.SystemCenter.ReportConsoleWatcher { get { return "Microsoft.SystemCenter.ReportConsoleWatcher"; } }
-public static string Microsoft.SystemCenter.RootManagementServer { get { return "Microsoft.SystemCenter.RootManagementServer"; } }
-public static string Microsoft.SystemCenter.Site { get { return "Microsoft.SystemCenter.Site"; } }
-public static string Microsoft.SystemCenter.SiteManagementServer { get { return "Microsoft.SystemCenter.SiteManagementServer"; } }
-public static string Microsoft.SystemCenter.SiteManagementServerWatcher { get { return "Microsoft.SystemCenter.SiteManagementServerWatcher"; } }
-public static string Microsoft.SystemCenter.AgentlessManagedComputerGroup { get { return "Microsoft.SystemCenter.AgentlessManagedComputerGroup"; } }
-public static string Microsoft.SystemCenter.AgentManagedComputerGroup { get { return "Microsoft.SystemCenter.AgentManagedComputerGroup"; } }
-public static string Microsoft.SystemCenter.TieredManagementGroup { get { return "Microsoft.SystemCenter.TieredManagementGroup"; } }
-public static string Microsoft.SystemCenter.WebConsoleWatcher { get { return "Microsoft.SystemCenter.WebConsoleWatcher"; } }
-public static string Microsoft.SystemCenter.WebUserInterfaces.Group { get { return "Microsoft.SystemCenter.WebUserInterfaces.Group"; } }
-public static string Microsoft.SystemCenter.WorkflowTarget { get { return "Microsoft.SystemCenter.WorkflowTarget"; } }
-public static string Microsoft.SystemCenter.ConfigureWorkflowTarget { get { return "Microsoft.SystemCenter.ConfigureWorkflowTarget"; } }
-public static string Microsoft.SystemCenter.SubscriptionWorkflowTarget { get { return "Microsoft.SystemCenter.SubscriptionWorkflowTarget"; } }
-public static string Microsoft.SystemCenter.InstanceGroup { get { return "Microsoft.SystemCenter.InstanceGroup"; } }
-public static string Microsoft.SystemCenter.ConfigItemGroup { get { return "Microsoft.SystemCenter.ConfigItemGroup"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.Service { get { return "Microsoft.SystemCenter.ServiceDesigner.Service"; } }
-public static string Microsoft.SystemCenter.BusinessService { get { return "Microsoft.SystemCenter.BusinessService"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.GenericService { get { return "Microsoft.SystemCenter.ServiceDesigner.GenericService"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.Messaging { get { return "Microsoft.SystemCenter.ServiceDesigner.Messaging"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.ServiceComponentGroup { get { return "Microsoft.SystemCenter.ServiceDesigner.ServiceComponentGroup"; } }
-public static string Microsoft.SystemCenter.ApplicationComponentsGroup { get { return "Microsoft.SystemCenter.ApplicationComponentsGroup"; } }
-public static string Microsoft.SystemCenter.DataBaseComponentsGroup { get { return "Microsoft.SystemCenter.DataBaseComponentsGroup"; } }
-public static string Microsoft.SystemCenter.NetworkDevicesGroup { get { return "Microsoft.SystemCenter.NetworkDevicesGroup"; } }
-public static string Microsoft.SystemCenter.OtherComponentsGroup { get { return "Microsoft.SystemCenter.OtherComponentsGroup"; } }
-public static string Microsoft.SystemCenter.PhysicalObjectsGroup { get { return "Microsoft.SystemCenter.PhysicalObjectsGroup"; } }
-public static string System.NetworkManagement.Cable { get { return "System.NetworkManagement.Cable"; } }
-public static string Microsoft.SystemCenter.Service.ComputersGroup { get { return "Microsoft.SystemCenter.Service.ComputersGroup"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.Messaging.DirectoryServices { get { return "Microsoft.SystemCenter.ServiceDesigner.Messaging.DirectoryServices"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.Messaging.MessagingClients { get { return "Microsoft.SystemCenter.ServiceDesigner.Messaging.MessagingClients"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.Messaging.MessagingComponents { get { return "Microsoft.SystemCenter.ServiceDesigner.Messaging.MessagingComponents"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.Messaging.NetworkServices { get { return "Microsoft.SystemCenter.ServiceDesigner.Messaging.NetworkServices"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.Messaging.PhysicalNetwork { get { return "Microsoft.SystemCenter.ServiceDesigner.Messaging.PhysicalNetwork"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.Messaging.Storage { get { return "Microsoft.SystemCenter.ServiceDesigner.Messaging.Storage"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.WebApplication { get { return "Microsoft.SystemCenter.ServiceDesigner.WebApplication"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.WebApplication.DatabaseGroup { get { return "Microsoft.SystemCenter.ServiceDesigner.WebApplication.DatabaseGroup"; } }
-public static string Microsoft.SystemCenter.ServiceDesigner.WebApplication.WebSiteGroup { get { return "Microsoft.SystemCenter.ServiceDesigner.WebApplication.WebSiteGroup"; } }
-public static string Microsoft.SystemCenter.StorageDevicesGroup { get { return "Microsoft.SystemCenter.StorageDevicesGroup"; } }
-public static string Microsoft.SystemCenter.WebsiteComponentsGroup { get { return "Microsoft.SystemCenter.WebsiteComponentsGroup"; } }
-public static string Microsoft.SystemCenter.DataWarehouse.AppMonitoring { get { return "Microsoft.SystemCenter.DataWarehouse.AppMonitoring"; } }
-public static string Microsoft.SystemCenter.DataWarehouse.DataSet { get { return "Microsoft.SystemCenter.DataWarehouse.DataSet"; } }
-public static string Microsoft.SystemCenter.DataWarehouse.StandardDataSet { get { return "Microsoft.SystemCenter.DataWarehouse.StandardDataSet"; } }
-public static string Microsoft.SystemCenter.DataWarehouseConnectorServer { get { return "Microsoft.SystemCenter.DataWarehouseConnectorServer"; } }
-public static string Microsoft.SystemCenter.Process.BaseMonitoredProcess { get { return "Microsoft.SystemCenter.Process.BaseMonitoredProcess"; } }
-public static string Microsoft.SystemCenter.NTService { get { return "Microsoft.SystemCenter.NTService"; } }
-public static string Microsoft.SystemCenter.OwnProcessNTService { get { return "Microsoft.SystemCenter.OwnProcessNTService"; } }
-public static string Microsoft.SystemCenter.SharedProcessNTService { get { return "Microsoft.SystemCenter.SharedProcessNTService"; } }
-public static string Microsoft.SystemCenter.CM.ClientMonitoringEntity { get { return "Microsoft.SystemCenter.CM.ClientMonitoringEntity"; } }
-public static string Microsoft.SystemCenter.CM.AEM.AEMEntity { get { return "Microsoft.SystemCenter.CM.AEM.AEMEntity"; } }
-public static string Microsoft.SystemCenter.CM.AEM.Application { get { return "Microsoft.SystemCenter.CM.AEM.Application"; } }
-public static string Microsoft.SystemCenter.CM.AEM.CrashListener { get { return "Microsoft.SystemCenter.CM.AEM.CrashListener"; } }
-public static string Microsoft.SystemCenter.CM.AEM.Machine { get { return "Microsoft.SystemCenter.CM.AEM.Machine"; } }
-public static string Microsoft.SystemCenter.AgentlessExceptionMonitoring.Group { get { return "Microsoft.SystemCenter.AgentlessExceptionMonitoring.Group"; } }
-public static string Microsoft.SystemCenter.CM.AEM.MapperType { get { return "Microsoft.SystemCenter.CM.AEM.MapperType"; } }
-public static string Microsoft.SystemCenter.CM.AEM.MonitorOverride { get { return "Microsoft.SystemCenter.CM.AEM.MonitorOverride"; } }
-public static string Microsoft.SystemCenter.CM.AEM.SystemBucket { get { return "Microsoft.SystemCenter.CM.AEM.SystemBucket"; } }
-public static string Microsoft.SystemCenter.CM.AEM.User { get { return "Microsoft.SystemCenter.CM.AEM.User"; } }
-public static string Microsoft.SystemCenter.CM.AEM.WatsonBucket { get { return "Microsoft.SystemCenter.CM.AEM.WatsonBucket"; } }
-public static string Microsoft.SystemCenter.CM.ClientMonitoringGroup { get { return "Microsoft.SystemCenter.CM.ClientMonitoringGroup"; } }
-public static string Microsoft.SystemCenter.CM.SQM.SQMEntity { get { return "Microsoft.SystemCenter.CM.SQM.SQMEntity"; } }
-public static string Microsoft.SystemCenter.CM.SQM.SQMListener { get { return "Microsoft.SystemCenter.CM.SQM.SQMListener"; } }
-public static string Microsoft.SystemCenter.OperationManager.UnmanagedCredentialReference { get { return "Microsoft.SystemCenter.OperationManager.UnmanagedCredentialReference"; } }
-public static string System.HardwareComponent { get { return "System.HardwareComponent"; } }
-public static string System.Fan { get { return "System.Fan"; } }
-public static string System.HardwareEnclosure { get { return "System.HardwareEnclosure"; } }
-public static string System.Blade { get { return "System.Blade"; } }
-public static string System.Blade.ComputerBlade { get { return "System.Blade.ComputerBlade"; } }
-public static string System.Blade.NetworkBlade { get { return "System.Blade.NetworkBlade"; } }
-public static string System.Chassis { get { return "System.Chassis"; } }
-public static string System.Chassis.BladeEnclosure { get { return "System.Chassis.BladeEnclosure"; } }
-public static string System.Chassis.NetworkBladeEnclosure { get { return "System.Chassis.NetworkBladeEnclosure"; } }
-public static string System.Chassis.Rackable { get { return "System.Chassis.Rackable"; } }
-public static string System.Chassis.ServerBladeEnclosure { get { return "System.Chassis.ServerBladeEnclosure"; } }
-public static string System.Chassis.Standalone { get { return "System.Chassis.Standalone"; } }
-public static string System.Chassis.Storage { get { return "System.Chassis.Storage"; } }
-public static string System.ComputerHardware { get { return "System.ComputerHardware"; } }
-public static string System.Modem { get { return "System.Modem"; } }
-public static string System.PhysicalNetworkInterfaceCard { get { return "System.PhysicalNetworkInterfaceCard"; } }
-public static string System.Port { get { return "System.Port"; } }
-public static string System.PowerSupply { get { return "System.PowerSupply"; } }
-public static string System.Processor { get { return "System.Processor"; } }
-public static string System.Rack { get { return "System.Rack"; } }
-public static string System.StorageArrayController { get { return "System.StorageArrayController"; } }
-public static string System.VideoCard { get { return "System.VideoCard"; } }
-public static string System.NetworkManagement.NetworkConnection { get { return "System.NetworkManagement.NetworkConnection"; } }
-public static string Microsoft.Windows.Server.6.2.Core.ComputerGroup { get { return "Microsoft.Windows.Server.6.2.Core.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.6.2.Full.Computer { get { return "Microsoft.Windows.Server.6.2.Full.Computer"; } }
-public static string Microsoft.Windows.Server.6.2.Full.ComputerGroup { get { return "Microsoft.Windows.Server.6.2.Full.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.6.2.OperatingSystem { get { return "Microsoft.Windows.Server.6.2.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.6.2.Core.OperatingSystem { get { return "Microsoft.Windows.Server.6.2.Core.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.6.2.Full.OperatingSystem { get { return "Microsoft.Windows.Server.6.2.Full.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.6.2.DiskPartition { get { return "Microsoft.Windows.Server.6.2.DiskPartition"; } }
-public static string Microsoft.Windows.Server.6.2.LogicalDisk { get { return "Microsoft.Windows.Server.6.2.LogicalDisk"; } }
-public static string Microsoft.Windows.Server.6.2.NetworkAdapter { get { return "Microsoft.Windows.Server.6.2.NetworkAdapter"; } }
-public static string Microsoft.Windows.Server.6.2.PhysicalDisk { get { return "Microsoft.Windows.Server.6.2.PhysicalDisk"; } }
-public static string Microsoft.Windows.Server.6.2.Processor { get { return "Microsoft.Windows.Server.6.2.Processor"; } }
-public static string Microsoft.Windows.Server.2008.ComputerGroup { get { return "Microsoft.Windows.Server.2008.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.2008.Core.Computer { get { return "Microsoft.Windows.Server.2008.Core.Computer"; } }
-public static string Microsoft.Windows.Server.2008.Core.ComputerGroup { get { return "Microsoft.Windows.Server.2008.Core.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.2008.DiskPartition { get { return "Microsoft.Windows.Server.2008.DiskPartition"; } }
-public static string Microsoft.Windows.Server.2008.Full.Computer { get { return "Microsoft.Windows.Server.2008.Full.Computer"; } }
-public static string Microsoft.Windows.Server.2008.LogicalDisk { get { return "Microsoft.Windows.Server.2008.LogicalDisk"; } }
-public static string Microsoft.Windows.Server.2008.OperatingSystem { get { return "Microsoft.Windows.Server.2008.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.2008.PhysicalDisk { get { return "Microsoft.Windows.Server.2008.PhysicalDisk"; } }
-public static string Microsoft.Windows.Server.2008.Full.ComputerGroup { get { return "Microsoft.Windows.Server.2008.Full.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.2008.NetworkAdapter { get { return "Microsoft.Windows.Server.2008.NetworkAdapter"; } }
-public static string Microsoft.Windows.Server.2008.Core.OperatingSystem { get { return "Microsoft.Windows.Server.2008.Core.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.2008.Full.OperatingSystem { get { return "Microsoft.Windows.Server.2008.Full.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.2008.Processor { get { return "Microsoft.Windows.Server.2008.Processor"; } }
-public static string Microsoft.Windows.Server.2008.R2.ComputerGroup { get { return "Microsoft.Windows.Server.2008.R2.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.2008.R2.Core.ComputerGroup { get { return "Microsoft.Windows.Server.2008.R2.Core.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.2008.R2.Full.ComputerGroup { get { return "Microsoft.Windows.Server.2008.R2.Full.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.2008.R2.Core.OperatingSystem { get { return "Microsoft.Windows.Server.2008.R2.Core.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.2008.R2.Full.OperatingSystem { get { return "Microsoft.Windows.Server.2008.R2.Full.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.ClusterDisksMonitoring.ClusterDisk { get { return "Microsoft.Windows.Server.ClusterDisksMonitoring.ClusterDisk"; } }
-public static string Microsoft.Windows.Server.ClusterSharedVolumeMonitoring.Cluster { get { return "Microsoft.Windows.Server.ClusterSharedVolumeMonitoring.Cluster"; } }
-public static string Microsoft.Windows.Server.ClusterSharedVolumeMonitoring.ClusterSharedVolume { get { return "Microsoft.Windows.Server.ClusterSharedVolumeMonitoring.ClusterSharedVolume"; } }
-public static string Microsoft.Windows.Server.2012.R2.ComputerGroup { get { return "Microsoft.Windows.Server.2012.R2.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.2012.R2.Core.ComputerGroup { get { return "Microsoft.Windows.Server.2012.R2.Core.ComputerGroup"; } }
-public static string Microsoft.Windows.HyperV.VirtualHardwareComponent { get { return "Microsoft.Windows.HyperV.VirtualHardwareComponent"; } }
-public static string Microsoft.Windows.HyperV.VirtualDrive { get { return "Microsoft.Windows.HyperV.VirtualDrive"; } }
-public static string Microsoft.Windows.Server.2012.R2.Full.ComputerGroup { get { return "Microsoft.Windows.Server.2012.R2.Full.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.2012.R2.OperatingSystem { get { return "Microsoft.Windows.Server.2012.R2.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.2012.R2.Core.OperatingSystem { get { return "Microsoft.Windows.Server.2012.R2.Core.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.2012.R2.Full.OperatingSystem { get { return "Microsoft.Windows.Server.2012.R2.Full.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.2003.ComputerGroup { get { return "Microsoft.Windows.Server.2003.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.2003.DiskPartition { get { return "Microsoft.Windows.Server.2003.DiskPartition"; } }
-public static string Microsoft.Windows.Server.2003.LogicalDisk { get { return "Microsoft.Windows.Server.2003.LogicalDisk"; } }
-public static string Microsoft.Windows.Server.2003.NetworkAdapter { get { return "Microsoft.Windows.Server.2003.NetworkAdapter"; } }
-public static string Microsoft.Windows.Server.2003.OperatingSystem { get { return "Microsoft.Windows.Server.2003.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.2003.PhysicalDisk { get { return "Microsoft.Windows.Server.2003.PhysicalDisk"; } }
-public static string Microsoft.Windows.Server.2003.Processor { get { return "Microsoft.Windows.Server.2003.Processor"; } }
-public static string Microsoft.Windows.Server.AD.ApplicationComponent { get { return "Microsoft.Windows.Server.AD.ApplicationComponent"; } }
-public static string Microsoft.Windows.Server.AD.ClientComputerGroup { get { return "Microsoft.Windows.Server.AD.ClientComputerGroup"; } }
-public static string Microsoft.Windows.Server.AD.ClientPerspective { get { return "Microsoft.Windows.Server.AD.ClientPerspective"; } }
-public static string Microsoft.Windows.Server.AD.Container { get { return "Microsoft.Windows.Server.AD.Container"; } }
-public static string Microsoft.Windows.Server.AD.DC.KDC { get { return "Microsoft.Windows.Server.AD.DC.KDC"; } }
-public static string Microsoft.Windows.Server.AD.DC.Netlogon { get { return "Microsoft.Windows.Server.AD.DC.Netlogon"; } }
-public static string Microsoft.Windows.Server.AD.DC.NtFrs { get { return "Microsoft.Windows.Server.AD.DC.NtFrs"; } }
-public static string Microsoft.Windows.Server.AD.DC.W32Time { get { return "Microsoft.Windows.Server.AD.DC.W32Time"; } }
-public static string Microsoft.Windows.Server.AD.DomainControllerRole { get { return "Microsoft.Windows.Server.AD.DomainControllerRole"; } }
-public static string Microsoft.Windows.Server.AD.ServiceComponent { get { return "Microsoft.Windows.Server.AD.ServiceComponent"; } }
-public static string Microsoft.Windows.Server.AD.ConnectionObject { get { return "Microsoft.Windows.Server.AD.ConnectionObject"; } }
-public static string Microsoft.Windows.Server.ReadOnlyDC.Computer { get { return "Microsoft.Windows.Server.ReadOnlyDC.Computer"; } }
-public static string Microsoft.Windows.Server.2000.AD.DomainControllerComputerGroup { get { return "Microsoft.Windows.Server.2000.AD.DomainControllerComputerGroup"; } }
-public static string Microsoft.Windows.Server.2000.AD.DomainControllerRole { get { return "Microsoft.Windows.Server.2000.AD.DomainControllerRole"; } }
-public static string Microsoft.Windows.Server.2000.AD.DC.KDC { get { return "Microsoft.Windows.Server.2000.AD.DC.KDC"; } }
-public static string Microsoft.Windows.Server.2000.AD.DC.Netlogon { get { return "Microsoft.Windows.Server.2000.AD.DC.Netlogon"; } }
-public static string Microsoft.Windows.Server.2000.AD.DC.NtFrs { get { return "Microsoft.Windows.Server.2000.AD.DC.NtFrs"; } }
-public static string Microsoft.Windows.Server.2000.AD.DC.W32Time { get { return "Microsoft.Windows.Server.2000.AD.DC.W32Time"; } }
-public static string Microsoft.Windows.Server.2000.AD.EssentialService { get { return "Microsoft.Windows.Server.2000.AD.EssentialService"; } }
-public static string Microsoft.Windows.Server.2000.AD.EssentialService.ISM { get { return "Microsoft.Windows.Server.2000.AD.EssentialService.ISM"; } }
-public static string Microsoft.Windows.Server.2000.AD.EssentialService.KDC { get { return "Microsoft.Windows.Server.2000.AD.EssentialService.KDC"; } }
-public static string Microsoft.Windows.Server.2000.AD.EssentialService.NetLogon { get { return "Microsoft.Windows.Server.2000.AD.EssentialService.NetLogon"; } }
-public static string Microsoft.Windows.Server.2000.AD.EssentialService.NTFRS { get { return "Microsoft.Windows.Server.2000.AD.EssentialService.NTFRS"; } }
-public static string Microsoft.Windows.Server.2000.AD.EssentialService.SysVol { get { return "Microsoft.Windows.Server.2000.AD.EssentialService.SysVol"; } }
-public static string Microsoft.Windows.Server.2003.AD.DC.KDC { get { return "Microsoft.Windows.Server.2003.AD.DC.KDC"; } }
-public static string Microsoft.Windows.Server.2003.AD.DC.NtFrs { get { return "Microsoft.Windows.Server.2003.AD.DC.NtFrs"; } }
-public static string Microsoft.Windows.Server.2003.AD.DC.W32Time { get { return "Microsoft.Windows.Server.2003.AD.DC.W32Time"; } }
-public static string Microsoft.Windows.Server.2000.AD.EssentialService.W32Time { get { return "Microsoft.Windows.Server.2000.AD.EssentialService.W32Time"; } }
-public static string Microsoft.Windows.Server.2000.AD.GlobalCatalogServerRole { get { return "Microsoft.Windows.Server.2000.AD.GlobalCatalogServerRole"; } }
-public static string Microsoft.Windows.Server.2003.AD.DomainControllerComputerGroup { get { return "Microsoft.Windows.Server.2003.AD.DomainControllerComputerGroup"; } }
-public static string Microsoft.Windows.Server.2003.AD.DomainControllerRole { get { return "Microsoft.Windows.Server.2003.AD.DomainControllerRole"; } }
-public static string Microsoft.Windows.Server.2003.AD.DC.Netlogon { get { return "Microsoft.Windows.Server.2003.AD.DC.Netlogon"; } }
-public static string Microsoft.Windows.Server.2003.AD.EssentialService { get { return "Microsoft.Windows.Server.2003.AD.EssentialService"; } }
-public static string Microsoft.Windows.Server.2003.AD.EssentialService.DFSR { get { return "Microsoft.Windows.Server.2003.AD.EssentialService.DFSR"; } }
-public static string Microsoft.Windows.Server.2003.AD.EssentialService.ISM { get { return "Microsoft.Windows.Server.2003.AD.EssentialService.ISM"; } }
-public static string Microsoft.Windows.Server.2003.AD.EssentialService.KDC { get { return "Microsoft.Windows.Server.2003.AD.EssentialService.KDC"; } }
-public static string Microsoft.Windows.Server.2003.AD.EssentialService.NetLogon { get { return "Microsoft.Windows.Server.2003.AD.EssentialService.NetLogon"; } }
-public static string Microsoft.Windows.Server.2003.AD.EssentialService.NTFRS { get { return "Microsoft.Windows.Server.2003.AD.EssentialService.NTFRS"; } }
-public static string Microsoft.Windows.Server.2003.AD.EssentialService.SysVol { get { return "Microsoft.Windows.Server.2003.AD.EssentialService.SysVol"; } }
-public static string Microsoft.Windows.Server.2003.AD.EssentialService.W32Time { get { return "Microsoft.Windows.Server.2003.AD.EssentialService.W32Time"; } }
-public static string Microsoft.Windows.Server.2003.AD.GlobalCatalogServerRole { get { return "Microsoft.Windows.Server.2003.AD.GlobalCatalogServerRole"; } }
-public static string Microsoft.SQLServer.ComponentsGroup { get { return "Microsoft.SQLServer.ComponentsGroup"; } }
-public static string Microsoft.SQLServer.ComputerGroup { get { return "Microsoft.SQLServer.ComputerGroup"; } }
-public static string Microsoft.SQLServer.DBFileGroup { get { return "Microsoft.SQLServer.DBFileGroup"; } }
-public static string Microsoft.SQLServer.DBPerspective { get { return "Microsoft.SQLServer.DBPerspective"; } }
-public static string Microsoft.Windows.Server.2008.AD.DomainControllerComputerGroup { get { return "Microsoft.Windows.Server.2008.AD.DomainControllerComputerGroup"; } }
-public static string Microsoft.Windows.Server.2008.AD.DomainControllerRole { get { return "Microsoft.Windows.Server.2008.AD.DomainControllerRole"; } }
-public static string Microsoft.Windows.Server.2008.AD.DC.KDC { get { return "Microsoft.Windows.Server.2008.AD.DC.KDC"; } }
-public static string Microsoft.Windows.Server.2008.AD.DC.Netlogon { get { return "Microsoft.Windows.Server.2008.AD.DC.Netlogon"; } }
-public static string Microsoft.Windows.Server.2008.AD.DC.NtFrs { get { return "Microsoft.Windows.Server.2008.AD.DC.NtFrs"; } }
-public static string Microsoft.Windows.Server.2008.AD.DC.W32Time { get { return "Microsoft.Windows.Server.2008.AD.DC.W32Time"; } }
-public static string Microsoft.Windows.Server.2008.AD.EssentialService { get { return "Microsoft.Windows.Server.2008.AD.EssentialService"; } }
-public static string Microsoft.Windows.Server.2008.AD.EssentialService.DFSR { get { return "Microsoft.Windows.Server.2008.AD.EssentialService.DFSR"; } }
-public static string Microsoft.Windows.Server.2008.AD.EssentialService.ISM { get { return "Microsoft.Windows.Server.2008.AD.EssentialService.ISM"; } }
-public static string Microsoft.Windows.Server.2008.AD.EssentialService.KDC { get { return "Microsoft.Windows.Server.2008.AD.EssentialService.KDC"; } }
-public static string Microsoft.Windows.Server.2008.AD.EssentialService.NetLogon { get { return "Microsoft.Windows.Server.2008.AD.EssentialService.NetLogon"; } }
-public static string Microsoft.Windows.Server.2008.AD.EssentialService.NTDS { get { return "Microsoft.Windows.Server.2008.AD.EssentialService.NTDS"; } }
-public static string Microsoft.Windows.Server.2008.AD.EssentialService.NTFRS { get { return "Microsoft.Windows.Server.2008.AD.EssentialService.NTFRS"; } }
-public static string Microsoft.Windows.Server.2008.AD.EssentialService.SysVol { get { return "Microsoft.Windows.Server.2008.AD.EssentialService.SysVol"; } }
-public static string Microsoft.Windows.Server.2008.AD.EssentialService.W32Time { get { return "Microsoft.Windows.Server.2008.AD.EssentialService.W32Time"; } }
-public static string Microsoft.Windows.Server.2008.AD.RODCGroup { get { return "Microsoft.Windows.Server.2008.AD.RODCGroup"; } }
-public static string Microsoft.SQLServer.Component { get { return "Microsoft.SQLServer.Component"; } }
-public static string Microsoft.Windows.Server.2008.AD.GlobalCatalogServerRole { get { return "Microsoft.Windows.Server.2008.AD.GlobalCatalogServerRole"; } }
-public static string Microsoft.SQLServer.Distributor { get { return "Microsoft.SQLServer.Distributor"; } }
-public static string Microsoft.SQLServer.InstanceGroup { get { return "Microsoft.SQLServer.InstanceGroup"; } }
-public static string Microsoft.SQLServer.Publication { get { return "Microsoft.SQLServer.Publication"; } }
-public static string Microsoft.SQLServer.Publisher { get { return "Microsoft.SQLServer.Publisher"; } }
-public static string Microsoft.SQLServer.ServerRole { get { return "Microsoft.SQLServer.ServerRole"; } }
-public static string Microsoft.SQLServer.IntegrationServices { get { return "Microsoft.SQLServer.IntegrationServices"; } }
-public static string Microsoft.SQLServer.Subscriber { get { return "Microsoft.SQLServer.Subscriber"; } }
-public static string Microsoft.SQLServer.Subscription { get { return "Microsoft.SQLServer.Subscription"; } }
-public static string Microsoft.SQLServer.2005.AnalysisServices { get { return "Microsoft.SQLServer.2005.AnalysisServices"; } }
-public static string Microsoft.SQLServer.2005.ComputerGroup { get { return "Microsoft.SQLServer.2005.ComputerGroup"; } }
-public static string Microsoft.SQLServer.2005.Database { get { return "Microsoft.SQLServer.2005.Database"; } }
-public static string Microsoft.SQLServer.2005.DBEngine { get { return "Microsoft.SQLServer.2005.DBEngine"; } }
-public static string Microsoft.SQLServer.2005.Agent { get { return "Microsoft.SQLServer.2005.Agent"; } }
-public static string Microsoft.SQLServer.2005.AgentJob { get { return "Microsoft.SQLServer.2005.AgentJob"; } }
-public static string Microsoft.SQLServer.2005.DBFileGroup { get { return "Microsoft.SQLServer.2005.DBFileGroup"; } }
-public static string Microsoft.SQLServer.2005.DBFile { get { return "Microsoft.SQLServer.2005.DBFile"; } }
-public static string Microsoft.SQLServer.2005.DBLogFile { get { return "Microsoft.SQLServer.2005.DBLogFile"; } }
-public static string Microsoft.SQLServer.2005.Distributor { get { return "Microsoft.SQLServer.2005.Distributor"; } }
-public static string Microsoft.SQLServer.2005.InstanceGroup { get { return "Microsoft.SQLServer.2005.InstanceGroup"; } }
-public static string Microsoft.SQLServer.2012.Distributor { get { return "Microsoft.SQLServer.2012.Distributor"; } }
-public static string Microsoft.SQLServer.2012.InstanceGroup { get { return "Microsoft.SQLServer.2012.InstanceGroup"; } }
-public static string Microsoft.SQLServer.2005.IntegrationServices { get { return "Microsoft.SQLServer.2005.IntegrationServices"; } }
-public static string Microsoft.SQLServer.2005.Publication { get { return "Microsoft.SQLServer.2005.Publication"; } }
-public static string Microsoft.SQLServer.2005.Publisher { get { return "Microsoft.SQLServer.2005.Publisher"; } }
-public static string Microsoft.SQLServer.2005.ReplicationComputerGroup { get { return "Microsoft.SQLServer.2005.ReplicationComputerGroup"; } }
-public static string Microsoft.SQLServer.2005.ReportingServices { get { return "Microsoft.SQLServer.2005.ReportingServices"; } }
-public static string Microsoft.SQLServer.2005.Seed { get { return "Microsoft.SQLServer.2005.Seed"; } }
-public static string Microsoft.SQLServer.2005.Subscriber { get { return "Microsoft.SQLServer.2005.Subscriber"; } }
-public static string Microsoft.SQLServer.2005.Subscription { get { return "Microsoft.SQLServer.2005.Subscription"; } }
-public static string Microsoft.SQLServer.2008.AnalysisServices { get { return "Microsoft.SQLServer.2008.AnalysisServices"; } }
-public static string Microsoft.SQLServer.2008.ComputerGroup { get { return "Microsoft.SQLServer.2008.ComputerGroup"; } }
-public static string Microsoft.SQLServer.2008.Database { get { return "Microsoft.SQLServer.2008.Database"; } }
-public static string Microsoft.SQLServer.2008.DBEngine { get { return "Microsoft.SQLServer.2008.DBEngine"; } }
-public static string Microsoft.SQLServer.2008.Agent { get { return "Microsoft.SQLServer.2008.Agent"; } }
-public static string Microsoft.SQLServer.2008.AgentJob { get { return "Microsoft.SQLServer.2008.AgentJob"; } }
-public static string Microsoft.SQLServer.2008.DBFileGroup { get { return "Microsoft.SQLServer.2008.DBFileGroup"; } }
-public static string Microsoft.SQLServer.2008.DBFile { get { return "Microsoft.SQLServer.2008.DBFile"; } }
-public static string Microsoft.SQLServer.2008.DBLogFile { get { return "Microsoft.SQLServer.2008.DBLogFile"; } }
-public static string Microsoft.SQLServer.2008.Distributor { get { return "Microsoft.SQLServer.2008.Distributor"; } }
-public static string Microsoft.SQLServer.2008.InstanceGroup { get { return "Microsoft.SQLServer.2008.InstanceGroup"; } }
-public static string Microsoft.SQLServer.2008.Publication { get { return "Microsoft.SQLServer.2008.Publication"; } }
-public static string Microsoft.SQLServer.2008.Publisher { get { return "Microsoft.SQLServer.2008.Publisher"; } }
-public static string Microsoft.SQLServer.2008.ReportingServices { get { return "Microsoft.SQLServer.2008.ReportingServices"; } }
-public static string Microsoft.SystemCenter.Warehouse.CubeExtension { get { return "Microsoft.SystemCenter.Warehouse.CubeExtension"; } }
-public static string Microsoft.SystemCenter.Warehouse.Dimension { get { return "Microsoft.SystemCenter.Warehouse.Dimension"; } }
-public static string Microsoft.SystemCenter.Warehouse.Dimension.ProcessingInterval { get { return "Microsoft.SystemCenter.Warehouse.Dimension.ProcessingInterval"; } }
-public static string Microsoft.SystemCenter.Warehouse.SystemCenterCube { get { return "Microsoft.SystemCenter.Warehouse.SystemCenterCube"; } }
-public static string Microsoft.SystemCenter.Warehouse.Cube.CubeMetadata { get { return "Microsoft.SystemCenter.Warehouse.Cube.CubeMetadata"; } }
-public static string Microsoft.SystemCenter.AgentGroup { get { return "Microsoft.SystemCenter.AgentGroup"; } }
-public static string Microsoft.SystemCenter.ManagementServerGroup { get { return "Microsoft.SystemCenter.ManagementServerGroup"; } }
-public static string Microsoft.SystemCenter.UserSettingsStore { get { return "Microsoft.SystemCenter.UserSettingsStore"; } }
-public static string Microsoft.SystemCenter.AuditCollectionService.Group { get { return "Microsoft.SystemCenter.AuditCollectionService.Group"; } }
-public static string Microsoft.SystemCenter.AllOperationsManagerObjectsGroup { get { return "Microsoft.SystemCenter.AllOperationsManagerObjectsGroup"; } }
-public static string System.NetworkManagement.AllNetworkConnection.Group { get { return "System.NetworkManagement.AllNetworkConnection.Group"; } }
-public static string System.NetworkManagement.AllNetworkMonitoring.Group { get { return "System.NetworkManagement.AllNetworkMonitoring.Group"; } }
-public static string System.NetworkManagement.IcmpOnlyGroup { get { return "System.NetworkManagement.IcmpOnlyGroup"; } }
-public static string System.NetworkManagement.Connection { get { return "System.NetworkManagement.Connection"; } }
-public static string System.NetworkManagement.LogicalDevice { get { return "System.NetworkManagement.LogicalDevice"; } }
-public static string System.NetworkManagement.CoolingDevice { get { return "System.NetworkManagement.CoolingDevice"; } }
-public static string System.NetworkManagement.LogicalLink { get { return "System.NetworkManagement.LogicalLink"; } }
-public static string System.NetworkManagement.LogicalNetwork { get { return "System.NetworkManagement.LogicalNetwork"; } }
-public static string System.NetworkManagement.IPNetwork { get { return "System.NetworkManagement.IPNetwork"; } }
-public static string System.NetworkManagement.IPv6Network { get { return "System.NetworkManagement.IPv6Network"; } }
-public static string System.NetworkManagement.MonitoredNetworkAdapterGroup { get { return "System.NetworkManagement.MonitoredNetworkAdapterGroup"; } }
-public static string System.NetworkManagement.MonitoredAdapters.Group { get { return "System.NetworkManagement.MonitoredAdapters.Group"; } }
-public static string System.NetworkManagement.AdvancedNetworkAdapterGroup { get { return "System.NetworkManagement.AdvancedNetworkAdapterGroup"; } }
-public static string System.NetworkManagement.CriticalNetworkAdapterGroup { get { return "System.NetworkManagement.CriticalNetworkAdapterGroup"; } }
-public static string System.NetworkManagement.GNACable { get { return "System.NetworkManagement.GNACable"; } }
-public static string System.NetworkManagement.NetworkDiscoveryServer { get { return "System.NetworkManagement.NetworkDiscoveryServer"; } }
-public static string System.NetworkManagement.NetworkMonitoring.Group { get { return "System.NetworkManagement.NetworkMonitoring.Group"; } }
-public static string System.NetworkManagement.Node { get { return "System.NetworkManagement.Node"; } }
-public static string System.NetworkManagement.3Com_Node { get { return "System.NetworkManagement.3Com_Node"; } }
-public static string System.NetworkManagement.ApplicationService { get { return "System.NetworkManagement.ApplicationService"; } }
-public static string System.NetworkManagement.Cisco_Node { get { return "System.NetworkManagement.Cisco_Node"; } }
-public static string System.NetworkManagement.Disk { get { return "System.NetworkManagement.Disk"; } }
-public static string System.NetworkManagement.BluecoatRsc_Fault_Disk { get { return "System.NetworkManagement.BluecoatRsc_Fault_Disk"; } }
-public static string System.NetworkManagement.Fan { get { return "System.NetworkManagement.Fan"; } }
-public static string System.NetworkManagement.A3Com_Fault_Fan { get { return "System.NetworkManagement.A3Com_Fault_Fan"; } }
-public static string System.NetworkManagement.Accelar_Fault_Fan { get { return "System.NetworkManagement.Accelar_Fault_Fan"; } }
-public static string System.NetworkManagement.AcmeEnvMon_Fault_Fan { get { return "System.NetworkManagement.AcmeEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.AflEnvMon_Fault_Fan { get { return "System.NetworkManagement.AflEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.Alaxala_Fault_Fan { get { return "System.NetworkManagement.Alaxala_Fault_Fan"; } }
-public static string System.NetworkManagement.Alaxala3630_Fault_Fan { get { return "System.NetworkManagement.Alaxala3630_Fault_Fan"; } }
-public static string System.NetworkManagement.Alaxala5404_Fault_Fan { get { return "System.NetworkManagement.Alaxala5404_Fault_Fan"; } }
-public static string System.NetworkManagement.AlcatelOmni_Fault_Fan { get { return "System.NetworkManagement.AlcatelOmni_Fault_Fan"; } }
-public static string System.NetworkManagement.AlcatelOmniswitch_Fault_Fan { get { return "System.NetworkManagement.AlcatelOmniswitch_Fault_Fan"; } }
-public static string System.NetworkManagement.AlcatelTimex_Fault_Fan { get { return "System.NetworkManagement.AlcatelTimex_Fault_Fan"; } }
-public static string System.NetworkManagement.AlliedTelesynEnvMon_Fault_Fan { get { return "System.NetworkManagement.AlliedTelesynEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.AlteonEnv_Fault_Fan { get { return "System.NetworkManagement.AlteonEnv_Fault_Fan"; } }
-public static string System.NetworkManagement.ArubaSysExt_Fault_Fan { get { return "System.NetworkManagement.ArubaSysExt_Fault_Fan"; } }
-public static string System.NetworkManagement.AvayaEnvMon_Fault_Fan { get { return "System.NetworkManagement.AvayaEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.Blade8124_Fault_Fan { get { return "System.NetworkManagement.Blade8124_Fault_Fan"; } }
-public static string System.NetworkManagement.Blade8264_Fault_Fan { get { return "System.NetworkManagement.Blade8264_Fault_Fan"; } }
-public static string System.NetworkManagement.BladecenterEnvMon_Fault_Fan { get { return "System.NetworkManagement.BladecenterEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.BluecoatEnvMon_Fault_Fan { get { return "System.NetworkManagement.BluecoatEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.BrixEnvMon_Fault_Fan { get { return "System.NetworkManagement.BrixEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.BrocadeEnvMon_Fault_Fan { get { return "System.NetworkManagement.BrocadeEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.C100_Fault_Fan { get { return "System.NetworkManagement.C100_Fault_Fan"; } }
-public static string System.NetworkManagement.CabletronEnvMon_Fault_Fan { get { return "System.NetworkManagement.CabletronEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.Ciena2000_Fault_Fan { get { return "System.NetworkManagement.Ciena2000_Fault_Fan"; } }
-public static string System.NetworkManagement.Ciena4200RS_Fault_Fan { get { return "System.NetworkManagement.Ciena4200RS_Fault_Fan"; } }
-public static string System.NetworkManagement.Ciena5305_Fault_Fan { get { return "System.NetworkManagement.Ciena5305_Fault_Fan"; } }
-public static string System.NetworkManagement.CienaEnvMon_Fault_Fan { get { return "System.NetworkManagement.CienaEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.Cisco2955_Fault_Fan { get { return "System.NetworkManagement.Cisco2955_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoASR_Fault_Fan { get { return "System.NetworkManagement.CiscoASR_Fault_Fan"; } }
-public static string System.NetworkManagement.CienaLEOSChassis_Fault_Fan { get { return "System.NetworkManagement.CienaLEOSChassis_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoEntityFRU_Fault_Fan { get { return "System.NetworkManagement.CiscoEntityFRU_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoEntitySensor_Fault_Fan { get { return "System.NetworkManagement.CiscoEntitySensor_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoEnvMon_Fault_Fan { get { return "System.NetworkManagement.CiscoEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoLS1010_Fault_Fan { get { return "System.NetworkManagement.CiscoLS1010_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoONS_Fault_Fan { get { return "System.NetworkManagement.CiscoONS_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoStack_Fault_Fan { get { return "System.NetworkManagement.CiscoStack_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoVPN3000_1_Fault_Fan { get { return "System.NetworkManagement.CiscoVPN3000_1_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoVPN3000_2_Fault_Fan { get { return "System.NetworkManagement.CiscoVPN3000_2_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoVPN3000_3_Fault_Fan { get { return "System.NetworkManagement.CiscoVPN3000_3_Fault_Fan"; } }
-public static string System.NetworkManagement.CNT_Ultranet_Fault_Fan { get { return "System.NetworkManagement.CNT_Ultranet_Fault_Fan"; } }
-public static string System.NetworkManagement.Crossbeam_Fault_Fan { get { return "System.NetworkManagement.Crossbeam_Fault_Fan"; } }
-public static string System.NetworkManagement.DataDomain_Fault_Fan { get { return "System.NetworkManagement.DataDomain_Fault_Fan"; } }
-public static string System.NetworkManagement.DellEnvMon_Fault_Fan { get { return "System.NetworkManagement.DellEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.DellPowerConnect3009EnvMon_Fault_Fan { get { return "System.NetworkManagement.DellPowerConnect3009EnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.DellPowerConnect5000EnvMon_Fault_Fan { get { return "System.NetworkManagement.DellPowerConnect5000EnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.ECI_Fault_Fan { get { return "System.NetworkManagement.ECI_Fault_Fan"; } }
-public static string System.NetworkManagement.EdgeCore3528_Fault_Fan { get { return "System.NetworkManagement.EdgeCore3528_Fault_Fan"; } }
-public static string System.NetworkManagement.EntityState_Fault_Fan { get { return "System.NetworkManagement.EntityState_Fault_Fan"; } }
-public static string System.NetworkManagement.ExtremeAlpine_Fault_Fan { get { return "System.NetworkManagement.ExtremeAlpine_Fault_Fan"; } }
-public static string System.NetworkManagement.F5LBEnvMon_Fault_Fan { get { return "System.NetworkManagement.F5LBEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.FileSystem { get { return "System.NetworkManagement.FileSystem"; } }
-public static string System.NetworkManagement.Force10_SSeries_Fault_Fan { get { return "System.NetworkManagement.Force10_SSeries_Fault_Fan"; } }
-public static string System.NetworkManagement.Force10CSeries_Fault_Fan { get { return "System.NetworkManagement.Force10CSeries_Fault_Fan"; } }
-public static string System.NetworkManagement.Force10EnvMon_Fault_Fan { get { return "System.NetworkManagement.Force10EnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.ForeATMEnv_Fault_Fan { get { return "System.NetworkManagement.ForeATMEnv_Fault_Fan"; } }
-public static string System.NetworkManagement.FoundryEnvMon_Fault_Fan { get { return "System.NetworkManagement.FoundryEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.HeartbeatProvider { get { return "System.NetworkManagement.HeartbeatProvider"; } }
-public static string System.NetworkManagement.Host { get { return "System.NetworkManagement.Host"; } }
-public static string System.NetworkManagement.CallServer { get { return "System.NetworkManagement.CallServer"; } }
-public static string System.NetworkManagement.HostResources_Fault_Disk { get { return "System.NetworkManagement.HostResources_Fault_Disk"; } }
-public static string System.NetworkManagement.HostResources_Performance_FileSystem { get { return "System.NetworkManagement.HostResources_Performance_FileSystem"; } }
-public static string System.NetworkManagement.HPOnboardAdmin_Fault_Fan { get { return "System.NetworkManagement.HPOnboardAdmin_Fault_Fan"; } }
-public static string System.NetworkManagement.HPProCurveJ4SeriesEnvMon_Fault_Fan { get { return "System.NetworkManagement.HPProCurveJ4SeriesEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.HuaweiAseriesRouterEnvMon_Fault_Fan { get { return "System.NetworkManagement.HuaweiAseriesRouterEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.HuaweiEntity_Fault_Fan { get { return "System.NetworkManagement.HuaweiEntity_Fault_Fan"; } }
-public static string System.NetworkManagement.HuaweiEnvComm_Fault_Fan { get { return "System.NetworkManagement.HuaweiEnvComm_Fault_Fan"; } }
-public static string System.NetworkManagement.HuaweiH3C_Fault_Fan { get { return "System.NetworkManagement.HuaweiH3C_Fault_Fan"; } }
-public static string System.NetworkManagement.HuaweiH3CS3100_Fault_Fan { get { return "System.NetworkManagement.HuaweiH3CS3100_Fault_Fan"; } }
-public static string System.NetworkManagement.JuniperEnvMon_Fault_Fan { get { return "System.NetworkManagement.JuniperEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.HuaweiSwitchEnvMon_Fault_Fan { get { return "System.NetworkManagement.HuaweiSwitchEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.McdataEnvMon_Fault_Fan { get { return "System.NetworkManagement.McdataEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.Memory { get { return "System.NetworkManagement.Memory"; } }
-public static string System.NetworkManagement.A3Com_Performance_Memory { get { return "System.NetworkManagement.A3Com_Performance_Memory"; } }
-public static string System.NetworkManagement.Accelar_Performance_Memory { get { return "System.NetworkManagement.Accelar_Performance_Memory"; } }
-public static string System.NetworkManagement.Acmepacket_Performance_Memory { get { return "System.NetworkManagement.Acmepacket_Performance_Memory"; } }
-public static string System.NetworkManagement.Adtran_Performance_Memory { get { return "System.NetworkManagement.Adtran_Performance_Memory"; } }
-public static string System.NetworkManagement.Alaxala_Performance_Memory { get { return "System.NetworkManagement.Alaxala_Performance_Memory"; } }
-public static string System.NetworkManagement.Alaxala3630_Performance_Memory { get { return "System.NetworkManagement.Alaxala3630_Performance_Memory"; } }
-public static string System.NetworkManagement.Alaxala5404_Performance_Memory { get { return "System.NetworkManagement.Alaxala5404_Performance_Memory"; } }
-public static string System.NetworkManagement.AlcatelOmni_Performance_Memory { get { return "System.NetworkManagement.AlcatelOmni_Performance_Memory"; } }
-public static string System.NetworkManagement.AlcatelTimex_Performance_Memory { get { return "System.NetworkManagement.AlcatelTimex_Performance_Memory"; } }
-public static string System.NetworkManagement.Alteon_Performance_Memory { get { return "System.NetworkManagement.Alteon_Performance_Memory"; } }
-public static string System.NetworkManagement.AlteonSpMemory_Performance_Memory { get { return "System.NetworkManagement.AlteonSpMemory_Performance_Memory"; } }
-public static string System.NetworkManagement.ArrowPoint_368_Performance_Memory { get { return "System.NetworkManagement.ArrowPoint_368_Performance_Memory"; } }
-public static string System.NetworkManagement.ArrowPoint_Performance_Memory { get { return "System.NetworkManagement.ArrowPoint_Performance_Memory"; } }
-public static string System.NetworkManagement.Aruba_Performance_Memory { get { return "System.NetworkManagement.Aruba_Performance_Memory"; } }
-public static string System.NetworkManagement.MgmtAgent { get { return "System.NetworkManagement.MgmtAgent"; } }
-public static string System.NetworkManagement.MrvEnvMon_Fault_Fan { get { return "System.NetworkManagement.MrvEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.ArubaController_Performance_Memory { get { return "System.NetworkManagement.ArubaController_Performance_Memory"; } }
-public static string System.NetworkManagement.ASeriesRouter_Performance_Memory { get { return "System.NetworkManagement.ASeriesRouter_Performance_Memory"; } }
-public static string System.NetworkManagement.AvayaVPNetEnvMon_Performance_Memory { get { return "System.NetworkManagement.AvayaVPNetEnvMon_Performance_Memory"; } }
-public static string System.NetworkManagement.BayStack_Performance_Memory { get { return "System.NetworkManagement.BayStack_Performance_Memory"; } }
-public static string System.NetworkManagement.Blade8124_Performance_Memory { get { return "System.NetworkManagement.Blade8124_Performance_Memory"; } }
-public static string System.NetworkManagement.Blade8264_Performance_Memory { get { return "System.NetworkManagement.Blade8264_Performance_Memory"; } }
-public static string System.NetworkManagement.BluecoatRsc_Performance_Memory { get { return "System.NetworkManagement.BluecoatRsc_Performance_Memory"; } }
-public static string System.NetworkManagement.BrixVerifier_Performance_Memory { get { return "System.NetworkManagement.BrixVerifier_Performance_Memory"; } }
-public static string System.NetworkManagement.ByteMobileRAM_Performance_Memory { get { return "System.NetworkManagement.ByteMobileRAM_Performance_Memory"; } }
-public static string System.NetworkManagement.ByteMobileSWAP_Performance_Memory { get { return "System.NetworkManagement.ByteMobileSWAP_Performance_Memory"; } }
-public static string System.NetworkManagement.CienaLEOSChassis_Performance_Memory { get { return "System.NetworkManagement.CienaLEOSChassis_Performance_Memory"; } }
-public static string System.NetworkManagement.Cisco_Performance_Memory { get { return "System.NetworkManagement.Cisco_Performance_Memory"; } }
-public static string System.NetworkManagement.CiscoEnchancedMemPool_Performance_Memory { get { return "System.NetworkManagement.CiscoEnchancedMemPool_Performance_Memory"; } }
-public static string System.NetworkManagement.CiscoNexus_Performance_Memory { get { return "System.NetworkManagement.CiscoNexus_Performance_Memory"; } }
-public static string System.NetworkManagement.CiscoSystem_Performance_Memory { get { return "System.NetworkManagement.CiscoSystem_Performance_Memory"; } }
-public static string System.NetworkManagement.F5Rsc_Performance_Memory { get { return "System.NetworkManagement.F5Rsc_Performance_Memory"; } }
-public static string System.NetworkManagement.IOSXR_Performance_Memory { get { return "System.NetworkManagement.IOSXR_Performance_Memory"; } }
-public static string System.NetworkManagement.MgmtService { get { return "System.NetworkManagement.MgmtService"; } }
-public static string System.NetworkManagement.CiscoWLAN4402_Performance_Memory { get { return "System.NetworkManagement.CiscoWLAN4402_Performance_Memory"; } }
-public static string System.NetworkManagement.Citrix_Performance_Memory { get { return "System.NetworkManagement.Citrix_Performance_Memory"; } }
-public static string System.NetworkManagement.CN5305_Performance_Memory { get { return "System.NetworkManagement.CN5305_Performance_Memory"; } }
-public static string System.NetworkManagement.CNT_Ultranet_Global_Performance_Memory { get { return "System.NetworkManagement.CNT_Ultranet_Global_Performance_Memory"; } }
-public static string System.NetworkManagement.CNT_Ultranet_Local_Performance_Memory { get { return "System.NetworkManagement.CNT_Ultranet_Local_Performance_Memory"; } }
-public static string System.NetworkManagement.Cosine_Performance_Memory { get { return "System.NetworkManagement.Cosine_Performance_Memory"; } }
-public static string System.NetworkManagement.Crossbeam_Performance_Memory { get { return "System.NetworkManagement.Crossbeam_Performance_Memory"; } }
-public static string System.NetworkManagement.DellPowerConnect5000_Performance_Memory { get { return "System.NetworkManagement.DellPowerConnect5000_Performance_Memory"; } }
-public static string System.NetworkManagement.EdgeCore3528_Performance_Memory { get { return "System.NetworkManagement.EdgeCore3528_Performance_Memory"; } }
-public static string System.NetworkManagement.FnSystem_Performance_Memory { get { return "System.NetworkManagement.FnSystem_Performance_Memory"; } }
-public static string System.NetworkManagement.Force10_SSeries_Performance_Memory { get { return "System.NetworkManagement.Force10_SSeries_Performance_Memory"; } }
-public static string System.NetworkManagement.Force10CSeries_Performance_Memory { get { return "System.NetworkManagement.Force10CSeries_Performance_Memory"; } }
-public static string System.NetworkManagement.Force10Rsc_Performance_Memory { get { return "System.NetworkManagement.Force10Rsc_Performance_Memory"; } }
-public static string System.NetworkManagement.FortiAnalyzer_Performance_Memory { get { return "System.NetworkManagement.FortiAnalyzer_Performance_Memory"; } }
-public static string System.NetworkManagement.Fortigate_Performance_Memory { get { return "System.NetworkManagement.Fortigate_Performance_Memory"; } }
-public static string System.NetworkManagement.NecEnvMon_Fault_Fan { get { return "System.NetworkManagement.NecEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.Netapp_Fault_Disk { get { return "System.NetworkManagement.Netapp_Fault_Disk"; } }
-public static string System.NetworkManagement.NetscreenEnvMon_Fault_Fan { get { return "System.NetworkManagement.NetscreenEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.NetworkAdapter { get { return "System.NetworkManagement.NetworkAdapter"; } }
-public static string Microsoft.Windows.2008.R2.Cluster.NetworkInterface { get { return "Microsoft.Windows.2008.R2.Cluster.NetworkInterface"; } }
-public static string Microsoft.Windows.2008.R2.Cluster.Node { get { return "Microsoft.Windows.2008.R2.Cluster.Node"; } }
-public static string Microsoft.Windows.6.2.Cluster.Group { get { return "Microsoft.Windows.6.2.Cluster.Group"; } }
-public static string Microsoft.Windows.6.2.Cluster.AvailableStorageGroup { get { return "Microsoft.Windows.6.2.Cluster.AvailableStorageGroup"; } }
-public static string Microsoft.Windows.6.2.Cluster.CoreClusterGroup { get { return "Microsoft.Windows.6.2.Cluster.CoreClusterGroup"; } }
-public static string Microsoft.Windows.6.2.Cluster.Monitoring.Service { get { return "Microsoft.Windows.6.2.Cluster.Monitoring.Service"; } }
-public static string Microsoft.Windows.6.2.Cluster.NetworkInterface { get { return "Microsoft.Windows.6.2.Cluster.NetworkInterface"; } }
-public static string Microsoft.Windows.6.2.Cluster.Node { get { return "Microsoft.Windows.6.2.Cluster.Node"; } }
-public static string Microsoft.Windows.6.3.Cluster.Group { get { return "Microsoft.Windows.6.3.Cluster.Group"; } }
-public static string Microsoft.Windows.6.3.Cluster.AvailableStorageGroup { get { return "Microsoft.Windows.6.3.Cluster.AvailableStorageGroup"; } }
-public static string Microsoft.Windows.6.3.Cluster.CoreClusterGroup { get { return "Microsoft.Windows.6.3.Cluster.CoreClusterGroup"; } }
-public static string Microsoft.Windows.6.3.Cluster.Monitoring.Service { get { return "Microsoft.Windows.6.3.Cluster.Monitoring.Service"; } }
-public static string Microsoft.Windows.6.3.Cluster.NetworkInterface { get { return "Microsoft.Windows.6.3.Cluster.NetworkInterface"; } }
-public static string Microsoft.Windows.6.3.Cluster.Node { get { return "Microsoft.Windows.6.3.Cluster.Node"; } }
-public static string Microsoft.Windows.HyperV.2012.ServerRole { get { return "Microsoft.Windows.HyperV.2012.ServerRole"; } }
-public static string Microsoft.Windows.HyperV.2012.VirtualDrive { get { return "Microsoft.Windows.HyperV.2012.VirtualDrive"; } }
-public static string Microsoft.Windows.HyperV.2012.VirtualMachine { get { return "Microsoft.Windows.HyperV.2012.VirtualMachine"; } }
-public static string Microsoft.Windows.HyperV.2012.VirtualNetworkAdapter { get { return "Microsoft.Windows.HyperV.2012.VirtualNetworkAdapter"; } }
-public static string Microsoft.Windows.HyperV.2012.R2.ServerRole { get { return "Microsoft.Windows.HyperV.2012.R2.ServerRole"; } }
-public static string Microsoft.Windows.HyperV.2012.R2.VirtualDrive { get { return "Microsoft.Windows.HyperV.2012.R2.VirtualDrive"; } }
-public static string Microsoft.Windows.HyperV.2012.R2.VirtualMachine { get { return "Microsoft.Windows.HyperV.2012.R2.VirtualMachine"; } }
-public static string Microsoft.Windows.HyperV.2012.R2.VirtualNetworkAdapter { get { return "Microsoft.Windows.HyperV.2012.R2.VirtualNetworkAdapter"; } }
-public static string Microsoft.SystemCenter.WebApplicationSolutions.SingleUrlUiTemplate.1ed3c47a5f3045fe890f889cc202a228 { get { return "Microsoft.SystemCenter.WebApplicationSolutions.SingleUrlUiTemplate.1ed3c47a5f3045fe890f889cc202a228"; } }
-public static string WebApplication_885667720b4f458dbef21195e883fbf3 { get { return "WebApplication_885667720b4f458dbef21195e883fbf3"; } }
-public static string WebApplication_885667720b4f458dbef21195e883fbf3WatcherComputersGroup { get { return "WebApplication_885667720b4f458dbef21195e883fbf3WatcherComputersGroup"; } }
-public static string System.NetworkManagement.Fortimail_Performance_Memory { get { return "System.NetworkManagement.Fortimail_Performance_Memory"; } }
-public static string System.NetworkManagement.Foundry_Performance_Memory { get { return "System.NetworkManagement.Foundry_Performance_Memory"; } }
-public static string System.NetworkManagement.HostResources_Performance_Memory { get { return "System.NetworkManagement.HostResources_Performance_Memory"; } }
-public static string System.NetworkManagement.HuaweiAseriesRouter_Performance_Memory { get { return "System.NetworkManagement.HuaweiAseriesRouter_Performance_Memory"; } }
-public static string System.NetworkManagement.HuaweiH3C_Performance_Memory { get { return "System.NetworkManagement.HuaweiH3C_Performance_Memory"; } }
-public static string System.NetworkManagement.HuaweiH3CS3100_Performance_Memory { get { return "System.NetworkManagement.HuaweiH3CS3100_Performance_Memory"; } }
-public static string System.NetworkManagement.HuaweiMA56XX_Performance_Memory { get { return "System.NetworkManagement.HuaweiMA56XX_Performance_Memory"; } }
-public static string System.NetworkManagement.HuaweiRouter_Performance_Memory { get { return "System.NetworkManagement.HuaweiRouter_Performance_Memory"; } }
-public static string System.NetworkManagement.HuaweiSwitch_Performance_Memory { get { return "System.NetworkManagement.HuaweiSwitch_Performance_Memory"; } }
-public static string System.NetworkManagement.Ironport_Performance_Memory { get { return "System.NetworkManagement.Ironport_Performance_Memory"; } }
-public static string System.NetworkManagement.JuniperRouter_Performance_Memory { get { return "System.NetworkManagement.JuniperRouter_Performance_Memory"; } }
-public static string System.NetworkManagement.MaxTNT_Performance_Memory { get { return "System.NetworkManagement.MaxTNT_Performance_Memory"; } }
-public static string System.NetworkManagement.Netapp_Performance_FileSystem { get { return "System.NetworkManagement.Netapp_Performance_FileSystem"; } }
-public static string System.NetworkManagement.NetscreenRscISG1000_Performance_Memory { get { return "System.NetworkManagement.NetscreenRscISG1000_Performance_Memory"; } }
-public static string System.NetworkManagement.ifMIB_Base_NetworkAdapter { get { return "System.NetworkManagement.ifMIB_Base_NetworkAdapter"; } }
-public static string System.NetworkManagement.ifMIB_dot3Ethernet_Performance_Port { get { return "System.NetworkManagement.ifMIB_dot3Ethernet_Performance_Port"; } }
-public static string System.NetworkManagement.CiscoEntity_Fault_Card { get { return "System.NetworkManagement.CiscoEntity_Fault_Card"; } }
-public static string System.NetworkManagement.CiscoEntityFRU_Fault_Card { get { return "System.NetworkManagement.CiscoEntityFRU_Fault_Card"; } }
-public static string System.NetworkManagement.ifMIB_etherStat_Performance_Port { get { return "System.NetworkManagement.ifMIB_etherStat_Performance_Port"; } }
-public static string System.NetworkManagement.ifMIB_MIB2SNMP_Performance_Interface { get { return "System.NetworkManagement.ifMIB_MIB2SNMP_Performance_Interface"; } }
-public static string System.NetworkManagement.ifMIB_NetworkAdapter { get { return "System.NetworkManagement.ifMIB_NetworkAdapter"; } }
-public static string System.NetworkManagement.ifMIB_Cisco_NetworkAdapter { get { return "System.NetworkManagement.ifMIB_Cisco_NetworkAdapter"; } }
-public static string System.NetworkManagement.ifMIB_CiscoRouter_Performance_Interface { get { return "System.NetworkManagement.ifMIB_CiscoRouter_Performance_Interface"; } }
-public static string System.NetworkManagement.ifMIB_CiscoRouterEthernet_Performance_Interface { get { return "System.NetworkManagement.ifMIB_CiscoRouterEthernet_Performance_Interface"; } }
-public static string System.NetworkManagement.ifMIB_Performance_NetworkAdapter { get { return "System.NetworkManagement.ifMIB_Performance_NetworkAdapter"; } }
-public static string System.NetworkManagement.Interface { get { return "System.NetworkManagement.Interface"; } }
-public static string System.NetworkManagement.Broadcom_Fault_Interface { get { return "System.NetworkManagement.Broadcom_Fault_Interface"; } }
-public static string System.NetworkManagement.CiscoGSR_Fault_Interface { get { return "System.NetworkManagement.CiscoGSR_Fault_Interface"; } }
-public static string System.NetworkManagement.CiscoIKE_Fault_Interface { get { return "System.NetworkManagement.CiscoIKE_Fault_Interface"; } }
-public static string System.NetworkManagement.CiscoIPSec_Fault_Interface { get { return "System.NetworkManagement.CiscoIPSec_Fault_Interface"; } }
-public static string System.NetworkManagement.CiscoRouter_Performance_Interface { get { return "System.NetworkManagement.CiscoRouter_Performance_Interface"; } }
-public static string System.NetworkManagement.CiscoSRP_Sub_Fault_Interface { get { return "System.NetworkManagement.CiscoSRP_Sub_Fault_Interface"; } }
-public static string System.NetworkManagement.Cosine_EthSubIf_Fault_Interface { get { return "System.NetworkManagement.Cosine_EthSubIf_Fault_Interface"; } }
-public static string System.NetworkManagement.FDDI_Fault_Interface { get { return "System.NetworkManagement.FDDI_Fault_Interface"; } }
-public static string System.NetworkManagement.LAPD_Fault_Interface { get { return "System.NetworkManagement.LAPD_Fault_Interface"; } }
-public static string System.NetworkManagement.MIB2_NetworkAdapter { get { return "System.NetworkManagement.MIB2_NetworkAdapter"; } }
-public static string System.NetworkManagement.Cosine_VIf_Fault_Interface { get { return "System.NetworkManagement.Cosine_VIf_Fault_Interface"; } }
-public static string System.NetworkManagement.DLCI_MIB2_Fault_Interface { get { return "System.NetworkManagement.DLCI_MIB2_Fault_Interface"; } }
-public static string System.NetworkManagement.Juniper_MPLS_Fault_Interface { get { return "System.NetworkManagement.Juniper_MPLS_Fault_Interface"; } }
-public static string System.NetworkManagement.LAPD_L1active_Fault_Interface { get { return "System.NetworkManagement.LAPD_L1active_Fault_Interface"; } }
-public static string System.NetworkManagement.Larscom_DS1_Fault_Interface { get { return "System.NetworkManagement.Larscom_DS1_Fault_Interface"; } }
-public static string System.NetworkManagement.Larscom_DS3_Fault_Interface { get { return "System.NetworkManagement.Larscom_DS3_Fault_Interface"; } }
-public static string System.NetworkManagement.MIB2_Base_NetworkAdapter { get { return "System.NetworkManagement.MIB2_Base_NetworkAdapter"; } }
-public static string System.NetworkManagement.MIB2_dot3_NetworkAdapter { get { return "System.NetworkManagement.MIB2_dot3_NetworkAdapter"; } }
-public static string System.NetworkManagement.MIB2_dot3Ethernet_Performance_Port { get { return "System.NetworkManagement.MIB2_dot3Ethernet_Performance_Port"; } }
-public static string System.NetworkManagement.MIB2_etherStat_NetworkAdapter { get { return "System.NetworkManagement.MIB2_etherStat_NetworkAdapter"; } }
-public static string System.NetworkManagement.MIB2_etherStat_Performance_Port { get { return "System.NetworkManagement.MIB2_etherStat_Performance_Port"; } }
-public static string System.NetworkManagement.MIB2_ifMIB_dot3Ethernet_Performance_Port { get { return "System.NetworkManagement.MIB2_ifMIB_dot3Ethernet_Performance_Port"; } }
-public static string System.NetworkManagement.MIB2_ifMIB_etherStat_Performance_Port { get { return "System.NetworkManagement.MIB2_ifMIB_etherStat_Performance_Port"; } }
-public static string System.NetworkManagement.MIB2_Cisco_NetworkAdapter { get { return "System.NetworkManagement.MIB2_Cisco_NetworkAdapter"; } }
-public static string System.NetworkManagement.MIB2_CiscoEthernet_NetworkAdapter { get { return "System.NetworkManagement.MIB2_CiscoEthernet_NetworkAdapter"; } }
-public static string System.NetworkManagement.NumericSensor { get { return "System.NetworkManagement.NumericSensor"; } }
-public static string System.NetworkManagement.Overture_Fault_Fan { get { return "System.NetworkManagement.Overture_Fault_Fan"; } }
-public static string System.NetworkManagement.PhysicalPackage { get { return "System.NetworkManagement.PhysicalPackage"; } }
-public static string System.NetworkManagement.Card { get { return "System.NetworkManagement.Card"; } }
-public static string System.NetworkManagement.MIB2_CiscoRouter_Performance_Interface { get { return "System.NetworkManagement.MIB2_CiscoRouter_Performance_Interface"; } }
-public static string System.NetworkManagement.MIB2_CiscoRouterEthernet_Performance_Interface { get { return "System.NetworkManagement.MIB2_CiscoRouterEthernet_Performance_Interface"; } }
-public static string System.NetworkManagement.MIB2_ifMIB_CiscoRouter_Performance_Interface { get { return "System.NetworkManagement.MIB2_ifMIB_CiscoRouter_Performance_Interface"; } }
-public static string System.NetworkManagement.MIB2_ifMIB_CiscoRouterEthernet_Performance_Interface { get { return "System.NetworkManagement.MIB2_ifMIB_CiscoRouterEthernet_Performance_Interface"; } }
-public static string System.NetworkManagement.MIB2_ifMIB_Performance_NetworkAdapter { get { return "System.NetworkManagement.MIB2_ifMIB_Performance_NetworkAdapter"; } }
-public static string System.NetworkManagement.MIB2_Performance_NetworkAdapter { get { return "System.NetworkManagement.MIB2_Performance_NetworkAdapter"; } }
-public static string System.NetworkManagement.MIB2Common_Fault_NetworkAdapter { get { return "System.NetworkManagement.MIB2Common_Fault_NetworkAdapter"; } }
-public static string System.NetworkManagement.MIB2SNMP_NetworkAdapter { get { return "System.NetworkManagement.MIB2SNMP_NetworkAdapter"; } }
-public static string System.NetworkManagement.MIB2_ifMIB_MIB2SNMP_Performance_Interface { get { return "System.NetworkManagement.MIB2_ifMIB_MIB2SNMP_Performance_Interface"; } }
-public static string System.NetworkManagement.MIB2_MIB2SNMP_Performance_Interface { get { return "System.NetworkManagement.MIB2_MIB2SNMP_Performance_Interface"; } }
-public static string System.NetworkManagement.NetScreen_Fault_Interface { get { return "System.NetworkManagement.NetScreen_Fault_Interface"; } }
-public static string System.NetworkManagement.NetScreen_NSRP_Active_Fault_Interface { get { return "System.NetworkManagement.NetScreen_NSRP_Active_Fault_Interface"; } }
-public static string System.NetworkManagement.NetScreen_NSRP_Inactive_Fault_Interface { get { return "System.NetworkManagement.NetScreen_NSRP_Inactive_Fault_Interface"; } }
-public static string System.NetworkManagement.NetScreenLoopBack_Fault_Interface { get { return "System.NetworkManagement.NetScreenLoopBack_Fault_Interface"; } }
-public static string System.NetworkManagement.NetworkService { get { return "System.NetworkManagement.NetworkService"; } }
-public static string System.NetworkManagement.NokiaEnvMon_Fault_Fan { get { return "System.NetworkManagement.NokiaEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.NortelEnvMon_Fault_Fan { get { return "System.NetworkManagement.NortelEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.NetScreenTunnel_Fault_Interface { get { return "System.NetworkManagement.NetScreenTunnel_Fault_Interface"; } }
-public static string System.NetworkManagement.NortelBayStackEnvMon_Fault_Fan { get { return "System.NetworkManagement.NortelBayStackEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.Overture_Performance_Memory { get { return "System.NetworkManagement.Overture_Performance_Memory"; } }
-public static string System.NetworkManagement.PendingNetworkDevice { get { return "System.NetworkManagement.PendingNetworkDevice"; } }
-public static string System.NetworkManagement.3COM_CB9000_Fault_Card { get { return "System.NetworkManagement.3COM_CB9000_Fault_Card"; } }
-public static string System.NetworkManagement.Accelar_Fault_Card { get { return "System.NetworkManagement.Accelar_Fault_Card"; } }
-public static string System.NetworkManagement.Acmepacket_Fault_Card { get { return "System.NetworkManagement.Acmepacket_Fault_Card"; } }
-public static string System.NetworkManagement.AI_Fault_Card { get { return "System.NetworkManagement.AI_Fault_Card"; } }
-public static string System.NetworkManagement.AlcatelOmni_Card_Redundancy_Fault_Card { get { return "System.NetworkManagement.AlcatelOmni_Card_Redundancy_Fault_Card"; } }
-public static string System.NetworkManagement.AlcatelOmni_Fault_Card { get { return "System.NetworkManagement.AlcatelOmni_Fault_Card"; } }
-public static string System.NetworkManagement.AlcatelTimex_Card_Redundency_Fault_Card { get { return "System.NetworkManagement.AlcatelTimex_Card_Redundency_Fault_Card"; } }
-public static string System.NetworkManagement.AlcatelTimex_Fault_Card { get { return "System.NetworkManagement.AlcatelTimex_Fault_Card"; } }
-public static string System.NetworkManagement.ArrowPoint_368_Fault_Card { get { return "System.NetworkManagement.ArrowPoint_368_Fault_Card"; } }
-public static string System.NetworkManagement.ArrowPoint_Fault_Card { get { return "System.NetworkManagement.ArrowPoint_Fault_Card"; } }
-public static string System.NetworkManagement.ArubaController_Fault_Card { get { return "System.NetworkManagement.ArubaController_Fault_Card"; } }
-public static string System.NetworkManagement.C100_Fault_Card { get { return "System.NetworkManagement.C100_Fault_Card"; } }
-public static string System.NetworkManagement.Ciena_Fault_Card { get { return "System.NetworkManagement.Ciena_Fault_Card"; } }
-public static string System.NetworkManagement.Ciena2000_Fault_Card { get { return "System.NetworkManagement.Ciena2000_Fault_Card"; } }
-public static string System.NetworkManagement.Ciena4200RS_Fault_Card { get { return "System.NetworkManagement.Ciena4200RS_Fault_Card"; } }
-public static string System.NetworkManagement.CienaEdge_Fault_Card { get { return "System.NetworkManagement.CienaEdge_Fault_Card"; } }
-public static string System.NetworkManagement.CiscoLS1010_Fault_Card { get { return "System.NetworkManagement.CiscoLS1010_Fault_Card"; } }
-public static string System.NetworkManagement.CiscoNexus_Fault_Card { get { return "System.NetworkManagement.CiscoNexus_Fault_Card"; } }
-public static string System.NetworkManagement.CiscoRF_Fault_Card { get { return "System.NetworkManagement.CiscoRF_Fault_Card"; } }
-public static string System.NetworkManagement.CiscoStack_Fault_Card { get { return "System.NetworkManagement.CiscoStack_Fault_Card"; } }
-public static string System.NetworkManagement.CiscoVPN3000_1_Fault_Card { get { return "System.NetworkManagement.CiscoVPN3000_1_Fault_Card"; } }
-public static string System.NetworkManagement.CiscoVPN3000_2_Fault_Card { get { return "System.NetworkManagement.CiscoVPN3000_2_Fault_Card"; } }
-public static string System.NetworkManagement.CiscoVPN3000_3_Fault_Card { get { return "System.NetworkManagement.CiscoVPN3000_3_Fault_Card"; } }
-public static string System.NetworkManagement.CiscoVPN3000_4_Fault_Card { get { return "System.NetworkManagement.CiscoVPN3000_4_Fault_Card"; } }
-public static string System.NetworkManagement.CNT_Ultranet_Fault_Card { get { return "System.NetworkManagement.CNT_Ultranet_Fault_Card"; } }
-public static string System.NetworkManagement.Cosine_Fault_Card { get { return "System.NetworkManagement.Cosine_Fault_Card"; } }
-public static string System.NetworkManagement.Crossbeam_Fault_Card { get { return "System.NetworkManagement.Crossbeam_Fault_Card"; } }
-public static string System.NetworkManagement.Default_Fault_Card { get { return "System.NetworkManagement.Default_Fault_Card"; } }
-public static string System.NetworkManagement.EntityState_Fault_Card { get { return "System.NetworkManagement.EntityState_Fault_Card"; } }
-public static string System.NetworkManagement.ExtremeAlpine_Fault_Card { get { return "System.NetworkManagement.ExtremeAlpine_Fault_Card"; } }
-public static string System.NetworkManagement.FibreChannelMGMT_8888_Fault_Card { get { return "System.NetworkManagement.FibreChannelMGMT_8888_Fault_Card"; } }
-public static string System.NetworkManagement.FibreChannelMGMT_Fault_Card { get { return "System.NetworkManagement.FibreChannelMGMT_Fault_Card"; } }
-public static string System.NetworkManagement.Force10_Fault_Card { get { return "System.NetworkManagement.Force10_Fault_Card"; } }
-public static string System.NetworkManagement.Force10CSeries_Fault_Card { get { return "System.NetworkManagement.Force10CSeries_Fault_Card"; } }
-public static string System.NetworkManagement.Force10ESeries_Fault_Card { get { return "System.NetworkManagement.Force10ESeries_Fault_Card"; } }
-public static string System.NetworkManagement.ForeATM_Fault_Card { get { return "System.NetworkManagement.ForeATM_Fault_Card"; } }
-public static string System.NetworkManagement.Force10_SSeries_Fault_Card { get { return "System.NetworkManagement.Force10_SSeries_Fault_Card"; } }
-public static string System.NetworkManagement.Foundry_Fault_Card { get { return "System.NetworkManagement.Foundry_Fault_Card"; } }
-public static string System.NetworkManagement.GDC_Fault_Card { get { return "System.NetworkManagement.GDC_Fault_Card"; } }
-public static string System.NetworkManagement.Huawei_Fault_Card { get { return "System.NetworkManagement.Huawei_Fault_Card"; } }
-public static string System.NetworkManagement.HuaweiCX380_Fault_Card { get { return "System.NetworkManagement.HuaweiCX380_Fault_Card"; } }
-public static string System.NetworkManagement.HuaweiEntity_Fault_Card { get { return "System.NetworkManagement.HuaweiEntity_Fault_Card"; } }
-public static string System.NetworkManagement.HuaweiH3C_Fault_Card { get { return "System.NetworkManagement.HuaweiH3C_Fault_Card"; } }
-public static string System.NetworkManagement.HuaweiMA56XX_Fault_Card { get { return "System.NetworkManagement.HuaweiMA56XX_Fault_Card"; } }
-public static string System.NetworkManagement.Juniper_Fault_Card { get { return "System.NetworkManagement.Juniper_Fault_Card"; } }
-public static string System.NetworkManagement.Juniper_Redundancy_Fault_Card { get { return "System.NetworkManagement.Juniper_Redundancy_Fault_Card"; } }
-public static string System.NetworkManagement.KENTROX_AAC2_Fault_Card { get { return "System.NetworkManagement.KENTROX_AAC2_Fault_Card"; } }
-public static string System.NetworkManagement.LeosBlade_Fault_Card { get { return "System.NetworkManagement.LeosBlade_Fault_Card"; } }
-public static string System.NetworkManagement.LineCardTellabs_Fault_Card { get { return "System.NetworkManagement.LineCardTellabs_Fault_Card"; } }
-public static string System.NetworkManagement.MaxTNT_Fault_Card { get { return "System.NetworkManagement.MaxTNT_Fault_Card"; } }
-public static string System.NetworkManagement.Mrv_Fault_Card { get { return "System.NetworkManagement.Mrv_Fault_Card"; } }
-public static string System.NetworkManagement.Nec_CX_Fault_Card { get { return "System.NetworkManagement.Nec_CX_Fault_Card"; } }
-public static string System.NetworkManagement.Nokia_Fault_Card { get { return "System.NetworkManagement.Nokia_Fault_Card"; } }
-public static string System.NetworkManagement.Nortel_CVX_Fault_Card { get { return "System.NetworkManagement.Nortel_CVX_Fault_Card"; } }
-public static string System.NetworkManagement.Nortel_SSG5000_Fault_Card { get { return "System.NetworkManagement.Nortel_SSG5000_Fault_Card"; } }
-public static string System.NetworkManagement.Old_Juniper_Fault_Card { get { return "System.NetworkManagement.Old_Juniper_Fault_Card"; } }
-public static string System.NetworkManagement.OldCiscoChassis_Fault_Card { get { return "System.NetworkManagement.OldCiscoChassis_Fault_Card"; } }
-public static string System.NetworkManagement.PhysicalFrame { get { return "System.NetworkManagement.PhysicalFrame"; } }
-public static string System.NetworkManagement.Chassis { get { return "System.NetworkManagement.Chassis"; } }
-public static string System.NetworkManagement.Accelar_Performance_Chassis { get { return "System.NetworkManagement.Accelar_Performance_Chassis"; } }
-public static string System.NetworkManagement.CiscoStack_Fault_Chassis { get { return "System.NetworkManagement.CiscoStack_Fault_Chassis"; } }
-public static string System.NetworkManagement.CiscoStack_Performance_Chassis { get { return "System.NetworkManagement.CiscoStack_Performance_Chassis"; } }
-public static string System.NetworkManagement.Port { get { return "System.NetworkManagement.Port"; } }
-public static string System.NetworkManagement.Adtran_Fault_Port { get { return "System.NetworkManagement.Adtran_Fault_Port"; } }
-public static string System.NetworkManagement.AIHub_Fault_Port { get { return "System.NetworkManagement.AIHub_Fault_Port"; } }
-public static string System.NetworkManagement.AlcatelTimex_Fault_Port { get { return "System.NetworkManagement.AlcatelTimex_Fault_Port"; } }
-public static string System.NetworkManagement.Blade8124_Fault_Port { get { return "System.NetworkManagement.Blade8124_Fault_Port"; } }
-public static string System.NetworkManagement.Blade8264_Fault_Port { get { return "System.NetworkManagement.Blade8264_Fault_Port"; } }
-public static string System.NetworkManagement.Brocade_Fault_Port { get { return "System.NetworkManagement.Brocade_Fault_Port"; } }
-public static string System.NetworkManagement.Cabletron_MMAC_Fault_Port { get { return "System.NetworkManagement.Cabletron_MMAC_Fault_Port"; } }
-public static string System.NetworkManagement.CiscoBPX_Fault_Port { get { return "System.NetworkManagement.CiscoBPX_Fault_Port"; } }
-public static string System.NetworkManagement.dot3_Ethernet_Performance_Port { get { return "System.NetworkManagement.dot3_Ethernet_Performance_Port"; } }
-public static string System.NetworkManagement.ECI_DSL_Fault_Port { get { return "System.NetworkManagement.ECI_DSL_Fault_Port"; } }
-public static string System.NetworkManagement.ECI_NI_Fault_Port { get { return "System.NetworkManagement.ECI_NI_Fault_Port"; } }
-public static string System.NetworkManagement.ForeATM_Fault_Port { get { return "System.NetworkManagement.ForeATM_Fault_Port"; } }
-public static string System.NetworkManagement.PowerSupply { get { return "System.NetworkManagement.PowerSupply"; } }
-public static string System.NetworkManagement.FibreChannelMGMT_8888_Fault_Port { get { return "System.NetworkManagement.FibreChannelMGMT_8888_Fault_Port"; } }
-public static string System.NetworkManagement.FibreChannelMGMT_Fault_Port { get { return "System.NetworkManagement.FibreChannelMGMT_Fault_Port"; } }
-public static string System.NetworkManagement.HuaweiMA56XX_Fault_Port { get { return "System.NetworkManagement.HuaweiMA56XX_Fault_Port"; } }
-public static string System.NetworkManagement.KENTROX_AAC2_Fault_Port { get { return "System.NetworkManagement.KENTROX_AAC2_Fault_Port"; } }
-public static string System.NetworkManagement.LucentLannet_Fault_Port { get { return "System.NetworkManagement.LucentLannet_Fault_Port"; } }
-public static string System.NetworkManagement.LucentP550_Fault_Port { get { return "System.NetworkManagement.LucentP550_Fault_Port"; } }
-public static string System.NetworkManagement.A3Com_Fault_PowerSupply { get { return "System.NetworkManagement.A3Com_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Accelar_Fault_PowerSupply { get { return "System.NetworkManagement.Accelar_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.AcmeEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.AcmeEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.AdvaEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.AdvaEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.AflEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.AflEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Alaxala_Fault_PowerSupply { get { return "System.NetworkManagement.Alaxala_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Alaxala3630_Fault_PowerSupply { get { return "System.NetworkManagement.Alaxala3630_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Alaxala5404_Fault_PowerSupply { get { return "System.NetworkManagement.Alaxala5404_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.AlcatelOmni_Fault_PowerSupply { get { return "System.NetworkManagement.AlcatelOmni_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.AlcatelTimex_Fault_PowerSupply { get { return "System.NetworkManagement.AlcatelTimex_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.RadwareAlteon_Fault_Card { get { return "System.NetworkManagement.RadwareAlteon_Fault_Card"; } }
-public static string System.NetworkManagement.RadwareAlteon_Fault_Fan { get { return "System.NetworkManagement.RadwareAlteon_Fault_Fan"; } }
-public static string System.NetworkManagement.RedBackEnvMon_Fault_Fan { get { return "System.NetworkManagement.RedBackEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.ArubaSysExt_Fault_PowerSupply { get { return "System.NetworkManagement.ArubaSysExt_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.AvayaEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.AvayaEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.AvocentEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.AvocentEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Blade8124_Fault_PowerSupply { get { return "System.NetworkManagement.Blade8124_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Blade8264_Fault_PowerSupply { get { return "System.NetworkManagement.Blade8264_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.BladecenterEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.BladecenterEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.BluecoatEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.BluecoatEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.BrixEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.BrixEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.BrocadeEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.BrocadeEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CabletronEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.CabletronEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Ciena2000_Fault_PowerSupply { get { return "System.NetworkManagement.Ciena2000_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Ciena4200RS_Fault_PowerSupply { get { return "System.NetworkManagement.Ciena4200RS_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Ciena5305_Fault_PowerSupply { get { return "System.NetworkManagement.Ciena5305_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CienaEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.CienaEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CienaLEOSChassis_Fault_PowerSupply { get { return "System.NetworkManagement.CienaLEOSChassis_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Prim_IPSI_Fault_Card { get { return "System.NetworkManagement.Prim_IPSI_Fault_Card"; } }
-public static string System.NetworkManagement.Probe { get { return "System.NetworkManagement.Probe"; } }
-public static string System.NetworkManagement.Processor { get { return "System.NetworkManagement.Processor"; } }
-public static string System.NetworkManagement.Rack { get { return "System.NetworkManagement.Rack"; } }
-public static string System.NetworkManagement.Cisco_GrandJunctionEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.Cisco_GrandJunctionEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Cisco_GrandJunctionEnvMon_Internal_Fault_PowerSupply { get { return "System.NetworkManagement.Cisco_GrandJunctionEnvMon_Internal_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Cisco_GrandJunctionEnvMon_Redundant_Fault_PowerSupply { get { return "System.NetworkManagement.Cisco_GrandJunctionEnvMon_Redundant_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Cisco2955_Fault_PowerSupply { get { return "System.NetworkManagement.Cisco2955_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoEntityFRU_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoEntityFRU_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoEntitySensor_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoEntitySensor_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoLS1010_0_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoLS1010_0_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoLS1010_1_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoLS1010_1_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoStack_1_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoStack_1_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoStack_2_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoStack_2_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoStack_3_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoStack_3_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoWLAN4402_1_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoWLAN4402_1_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CiscoWLAN4402_2_Fault_PowerSupply { get { return "System.NetworkManagement.CiscoWLAN4402_2_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.CNT_Ultranet_Fault_PowerSupply { get { return "System.NetworkManagement.CNT_Ultranet_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Redundancy_Fault_Card { get { return "System.NetworkManagement.Redundancy_Fault_Card"; } }
-public static string System.NetworkManagement.RedundancyGroup { get { return "System.NetworkManagement.RedundancyGroup"; } }
-public static string System.NetworkManagement.CardRedundancyGroup { get { return "System.NetworkManagement.CardRedundancyGroup"; } }
-public static string System.NetworkManagement.Crossbeam_Fault_PowerSupply { get { return "System.NetworkManagement.Crossbeam_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.DellEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.DellEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.DellEnvMon3248_Fault_PowerSupply { get { return "System.NetworkManagement.DellEnvMon3248_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.DellEnvMon3248OID3_Fault_PowerSupply { get { return "System.NetworkManagement.DellEnvMon3248OID3_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.DellPowerConnect3009EnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.DellPowerConnect3009EnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.DellPowerConnect5000EnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.DellPowerConnect5000EnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.DLinkEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.DLinkEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.EdgeCore3528_Fault_PowerSupply { get { return "System.NetworkManagement.EdgeCore3528_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.EntityState_Fault_PowerSupply { get { return "System.NetworkManagement.EntityState_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.ExtremeAlpine_Fault_PowerSupply { get { return "System.NetworkManagement.ExtremeAlpine_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.F5LBEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.F5LBEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.FibroLanEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.FibroLanEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Force10_SSeries_Fault_PowerSupply { get { return "System.NetworkManagement.Force10_SSeries_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Force10CSeries_Fault_PowerSupply { get { return "System.NetworkManagement.Force10CSeries_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Force10EnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.Force10EnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.HSRPGroup { get { return "System.NetworkManagement.HSRPGroup"; } }
-public static string System.NetworkManagement.RelayDevice { get { return "System.NetworkManagement.RelayDevice"; } }
-public static string System.NetworkManagement.Hub { get { return "System.NetworkManagement.Hub"; } }
-public static string System.NetworkManagement.ForeATMEnv_Fault_PowerSupply { get { return "System.NetworkManagement.ForeATMEnv_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.FoundryEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.FoundryEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.FujitsuSRS_Fault_PowerSupply { get { return "System.NetworkManagement.FujitsuSRS_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.HPOnboardAdmin_Fault_PowerSupply { get { return "System.NetworkManagement.HPOnboardAdmin_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.HPProCurveJ4SeriesEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.HPProCurveJ4SeriesEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.HuaweiAseriesRouterEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.HuaweiAseriesRouterEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.HuaweiEntity_Fault_PowerSupply { get { return "System.NetworkManagement.HuaweiEntity_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.HuaweiH3C_Fault_PowerSupply { get { return "System.NetworkManagement.HuaweiH3C_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.HuaweiH3CS3100_Fault_PowerSupply { get { return "System.NetworkManagement.HuaweiH3CS3100_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.HuaweiSwitchEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.HuaweiSwitchEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Ironport_Fault_PowerSupply { get { return "System.NetworkManagement.Ironport_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.JuniperEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.JuniperEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.MaxTNT_Fault_PowerSupply { get { return "System.NetworkManagement.MaxTNT_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.McdataEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.McdataEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.MotorolaApexEnv_Fault_PowerSupply { get { return "System.NetworkManagement.MotorolaApexEnv_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Bridge { get { return "System.NetworkManagement.Bridge"; } }
-public static string Microsoft.Windows.Server.6.2.ComputerGroup { get { return "Microsoft.Windows.Server.6.2.ComputerGroup"; } }
-public static string System.NetworkManagement.MrvEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.MrvEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.NecEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.NecEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.NetscreenEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.NetscreenEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.NokiaEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.NokiaEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.NortelBayStackEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.NortelBayStackEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.NortelEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.NortelEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.ONS15501_1_Fault_PowerSupply { get { return "System.NetworkManagement.ONS15501_1_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.ONS15501_2_Fault_PowerSupply { get { return "System.NetworkManagement.ONS15501_2_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Overture_Fault_PowerSupply { get { return "System.NetworkManagement.Overture_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.A3Com_Performance_Processor { get { return "System.NetworkManagement.A3Com_Performance_Processor"; } }
-public static string System.NetworkManagement.Accelar_Performance_Processor { get { return "System.NetworkManagement.Accelar_Performance_Processor"; } }
-public static string System.NetworkManagement.Acmepacket_Performance_Processor { get { return "System.NetworkManagement.Acmepacket_Performance_Processor"; } }
-public static string System.NetworkManagement.Adtran_Performance_Processor { get { return "System.NetworkManagement.Adtran_Performance_Processor"; } }
-public static string System.NetworkManagement.Alaxala_Performance_Processor { get { return "System.NetworkManagement.Alaxala_Performance_Processor"; } }
-public static string System.NetworkManagement.Alaxala3630_Performance_Processor { get { return "System.NetworkManagement.Alaxala3630_Performance_Processor"; } }
-public static string Microsoft.Windows.Server.6.2.Core.Computer { get { return "Microsoft.Windows.Server.6.2.Core.Computer"; } }
-public static string Microsoft.Windows.Server.2008.R2.Core.Computer { get { return "Microsoft.Windows.Server.2008.R2.Core.Computer"; } }
-public static string Microsoft.Windows.Server.2008.R2.Full.Computer { get { return "Microsoft.Windows.Server.2008.R2.Full.Computer"; } }
-public static string System.NetworkManagement.AlcatelOmni_Performance_Processor { get { return "System.NetworkManagement.AlcatelOmni_Performance_Processor"; } }
-public static string System.NetworkManagement.AlcatelOmniModule_Performance_Processor { get { return "System.NetworkManagement.AlcatelOmniModule_Performance_Processor"; } }
-public static string System.NetworkManagement.AlcatelTimex_Performance_Processor { get { return "System.NetworkManagement.AlcatelTimex_Performance_Processor"; } }
-public static string System.NetworkManagement.AlliedTelesyn_Performance_Processor { get { return "System.NetworkManagement.AlliedTelesyn_Performance_Processor"; } }
-public static string System.NetworkManagement.Alteon_Performance_Processor { get { return "System.NetworkManagement.Alteon_Performance_Processor"; } }
-public static string System.NetworkManagement.AlteonRsc_Performance_Processor { get { return "System.NetworkManagement.AlteonRsc_Performance_Processor"; } }
-public static string System.NetworkManagement.AlteonSpCpu_Performance_Processor { get { return "System.NetworkManagement.AlteonSpCpu_Performance_Processor"; } }
-public static string System.NetworkManagement.ArrowPoint_368_Performance_Processor { get { return "System.NetworkManagement.ArrowPoint_368_Performance_Processor"; } }
-public static string System.NetworkManagement.ArrowPoint_Performance_Processor { get { return "System.NetworkManagement.ArrowPoint_Performance_Processor"; } }
-public static string System.NetworkManagement.Aruba_Performance_Processor { get { return "System.NetworkManagement.Aruba_Performance_Processor"; } }
-public static string System.NetworkManagement.ArubaController_Performance_Processor { get { return "System.NetworkManagement.ArubaController_Performance_Processor"; } }
-public static string System.NetworkManagement.ASeriesRouter_Performance_Processor { get { return "System.NetworkManagement.ASeriesRouter_Performance_Processor"; } }
-public static string System.NetworkManagement.AvayaHost_Performance_Processor { get { return "System.NetworkManagement.AvayaHost_Performance_Processor"; } }
-public static string System.NetworkManagement.BayStack_Performance_Processor { get { return "System.NetworkManagement.BayStack_Performance_Processor"; } }
-public static string System.NetworkManagement.Blade8124_Performance_Processor { get { return "System.NetworkManagement.Blade8124_Performance_Processor"; } }
-public static string Microsoft.Windows.Server.2008.R2.OperatingSystem { get { return "Microsoft.Windows.Server.2008.R2.OperatingSystem"; } }
-public static string Microsoft.Windows.Server.2012.R2.Computer { get { return "Microsoft.Windows.Server.2012.R2.Computer"; } }
-public static string Microsoft.Windows.Server.2012.R2.Core.Computer { get { return "Microsoft.Windows.Server.2012.R2.Core.Computer"; } }
-public static string System.NetworkManagement.Blade8264_Performance_Processor { get { return "System.NetworkManagement.Blade8264_Performance_Processor"; } }
-public static string System.NetworkManagement.BluecoatRsc_Performance_Processor { get { return "System.NetworkManagement.BluecoatRsc_Performance_Processor"; } }
-public static string System.NetworkManagement.BrixVerifier_Performance_Processor { get { return "System.NetworkManagement.BrixVerifier_Performance_Processor"; } }
-public static string System.NetworkManagement.ByteMobileCPU_Performance_Processor { get { return "System.NetworkManagement.ByteMobileCPU_Performance_Processor"; } }
-public static string System.NetworkManagement.ByteMobileCPUIO_Performance_Processor { get { return "System.NetworkManagement.ByteMobileCPUIO_Performance_Processor"; } }
-public static string System.NetworkManagement.CienaLEOSChassis_Performance_Processor { get { return "System.NetworkManagement.CienaLEOSChassis_Performance_Processor"; } }
-public static string System.NetworkManagement.Cisco_Performance_Processor { get { return "System.NetworkManagement.Cisco_Performance_Processor"; } }
-public static string System.NetworkManagement.CiscoNexus_Performance_Processor { get { return "System.NetworkManagement.CiscoNexus_Performance_Processor"; } }
-public static string System.NetworkManagement.CiscoSystem_Performance_Processor { get { return "System.NetworkManagement.CiscoSystem_Performance_Processor"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Performance_Processor { get { return "System.NetworkManagement.CiscoVPN3000_Performance_Processor"; } }
-public static string System.NetworkManagement.CiscoWLAN4402_Performance_Processor { get { return "System.NetworkManagement.CiscoWLAN4402_Performance_Processor"; } }
-public static string System.NetworkManagement.Citrix_Performance_Processor { get { return "System.NetworkManagement.Citrix_Performance_Processor"; } }
-public static string System.NetworkManagement.CN5305_Performance_Processor { get { return "System.NetworkManagement.CN5305_Performance_Processor"; } }
-public static string System.NetworkManagement.CNT_Ultranet_Performance_Processor { get { return "System.NetworkManagement.CNT_Ultranet_Performance_Processor"; } }
-public static string System.NetworkManagement.Cosine_Performance_Processor { get { return "System.NetworkManagement.Cosine_Performance_Processor"; } }
-public static string Microsoft.Windows.Server.2012.R2.Full.Computer { get { return "Microsoft.Windows.Server.2012.R2.Full.Computer"; } }
-public static string Microsoft.Windows.HyperV.VirtualNetwork { get { return "Microsoft.Windows.HyperV.VirtualNetwork"; } }
-public static string System.NetworkManagement.cpmCPUTotal5min_Performance_Processor { get { return "System.NetworkManagement.cpmCPUTotal5min_Performance_Processor"; } }
-public static string System.NetworkManagement.Crossbeam_Performance_Processor { get { return "System.NetworkManagement.Crossbeam_Performance_Processor"; } }
-public static string System.NetworkManagement.Digi_Performance_Processor { get { return "System.NetworkManagement.Digi_Performance_Processor"; } }
-public static string System.NetworkManagement.EdgeCore3528_Performance_Processor { get { return "System.NetworkManagement.EdgeCore3528_Performance_Processor"; } }
-public static string System.NetworkManagement.Empire_Performance_Processor { get { return "System.NetworkManagement.Empire_Performance_Processor"; } }
-public static string System.NetworkManagement.ExpandRsc_Performance_Processor { get { return "System.NetworkManagement.ExpandRsc_Performance_Processor"; } }
-public static string System.NetworkManagement.F5Rsc_Performance_Processor { get { return "System.NetworkManagement.F5Rsc_Performance_Processor"; } }
-public static string System.NetworkManagement.FnSystem_Performance_Processor { get { return "System.NetworkManagement.FnSystem_Performance_Processor"; } }
-public static string System.NetworkManagement.Force10_SSeries_Performance_Processor { get { return "System.NetworkManagement.Force10_SSeries_Performance_Processor"; } }
-public static string System.NetworkManagement.Force10CSeries_Performance_Processor { get { return "System.NetworkManagement.Force10CSeries_Performance_Processor"; } }
-public static string System.NetworkManagement.Force10Rsc_Performance_Processor { get { return "System.NetworkManagement.Force10Rsc_Performance_Processor"; } }
-public static string System.NetworkManagement.Fore_Performance_Processor { get { return "System.NetworkManagement.Fore_Performance_Processor"; } }
-public static string System.NetworkManagement.ForeATMEnv_Performance_Processor { get { return "System.NetworkManagement.ForeATMEnv_Performance_Processor"; } }
-public static string System.NetworkManagement.FortiAnalyzer_Performance_Processor { get { return "System.NetworkManagement.FortiAnalyzer_Performance_Processor"; } }
-public static string System.NetworkManagement.Fortigate_Performance_Processor { get { return "System.NetworkManagement.Fortigate_Performance_Processor"; } }
-public static string Microsoft.Windows.Cluster.Monitoring.Service { get { return "Microsoft.Windows.Cluster.Monitoring.Service"; } }
-public static string Microsoft.Windows.Cluster.Network { get { return "Microsoft.Windows.Cluster.Network"; } }
-public static string Microsoft.Windows.Cluster.Node { get { return "Microsoft.Windows.Cluster.Node"; } }
-public static string Microsoft.Windows.Cluster.HostedGroup { get { return "Microsoft.Windows.Cluster.HostedGroup"; } }
-public static string System.NetworkManagement.Fortimail_Performance_Processor { get { return "System.NetworkManagement.Fortimail_Performance_Processor"; } }
-public static string System.NetworkManagement.Foundry_1MinUtil_Performance_Processor { get { return "System.NetworkManagement.Foundry_1MinUtil_Performance_Processor"; } }
-public static string System.NetworkManagement.Foundry_Performance_Processor { get { return "System.NetworkManagement.Foundry_Performance_Processor"; } }
-public static string System.NetworkManagement.FoundryRouter_Performance_Processor { get { return "System.NetworkManagement.FoundryRouter_Performance_Processor"; } }
-public static string System.NetworkManagement.FwdEngine_Performance_Processor { get { return "System.NetworkManagement.FwdEngine_Performance_Processor"; } }
-public static string System.NetworkManagement.HostResources_Performance_Processor { get { return "System.NetworkManagement.HostResources_Performance_Processor"; } }
-public static string System.NetworkManagement.HuaweiAseriesRouter_Performance_Processor { get { return "System.NetworkManagement.HuaweiAseriesRouter_Performance_Processor"; } }
-public static string System.NetworkManagement.HuaweiH3C_Performance_Processor { get { return "System.NetworkManagement.HuaweiH3C_Performance_Processor"; } }
-public static string System.NetworkManagement.HuaweiH3CS3100_Performance_Processor { get { return "System.NetworkManagement.HuaweiH3CS3100_Performance_Processor"; } }
-public static string System.NetworkManagement.HuaweiMA56XX_Performance_Processor { get { return "System.NetworkManagement.HuaweiMA56XX_Performance_Processor"; } }
-public static string System.NetworkManagement.HuaweiRouter_Performance_Processor { get { return "System.NetworkManagement.HuaweiRouter_Performance_Processor"; } }
-public static string System.NetworkManagement.HuaweiSwitch_Performance_Processor { get { return "System.NetworkManagement.HuaweiSwitch_Performance_Processor"; } }
-public static string System.NetworkManagement.Ironport_Performance_Processor { get { return "System.NetworkManagement.Ironport_Performance_Processor"; } }
-public static string System.NetworkManagement.JuniperRouter_Performance_Processor { get { return "System.NetworkManagement.JuniperRouter_Performance_Processor"; } }
-public static string System.NetworkManagement.LucentRouter_Performance_Processor { get { return "System.NetworkManagement.LucentRouter_Performance_Processor"; } }
-public static string System.NetworkManagement.Netapp_Performance_Processor { get { return "System.NetworkManagement.Netapp_Performance_Processor"; } }
-public static string System.NetworkManagement.NetscreenRsc_Performance_Processor { get { return "System.NetworkManagement.NetscreenRsc_Performance_Processor"; } }
-public static string System.NetworkManagement.NokiaRsc_Performance_Processor { get { return "System.NetworkManagement.NokiaRsc_Performance_Processor"; } }
-public static string System.NetworkManagement.Overture_Performance_Processor { get { return "System.NetworkManagement.Overture_Performance_Processor"; } }
-public static string System.NetworkManagement.ProbeSCE2000_Performance_Processor { get { return "System.NetworkManagement.ProbeSCE2000_Performance_Processor"; } }
-public static string System.NetworkManagement.Radware_Performance_Memory { get { return "System.NetworkManagement.Radware_Performance_Memory"; } }
-public static string System.NetworkManagement.Radware_Performance_Processor { get { return "System.NetworkManagement.Radware_Performance_Processor"; } }
-public static string System.NetworkManagement.RadwareAlteon_Fault_PowerSupply { get { return "System.NetworkManagement.RadwareAlteon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.RedBack_Performance_Memory { get { return "System.NetworkManagement.RedBack_Performance_Memory"; } }
-public static string System.NetworkManagement.RedBack_Performance_Processor { get { return "System.NetworkManagement.RedBack_Performance_Processor"; } }
-public static string System.NetworkManagement.RedBackEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.RedBackEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.RedBackEnvMonAOSSE800_Fault_Fan { get { return "System.NetworkManagement.RedBackEnvMonAOSSE800_Fault_Fan"; } }
-public static string System.NetworkManagement.RedBackEnvMonAOSSE800_Fault_PowerSupply { get { return "System.NetworkManagement.RedBackEnvMonAOSSE800_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.ProtocolEndpointRedundancyGroup { get { return "System.NetworkManagement.ProtocolEndpointRedundancyGroup"; } }
-public static string System.NetworkManagement.RelayNetworkAdapterGroup { get { return "System.NetworkManagement.RelayNetworkAdapterGroup"; } }
-public static string System.NetworkManagement.RiverbedRouter_Performance_Processor { get { return "System.NetworkManagement.RiverbedRouter_Performance_Processor"; } }
-public static string System.NetworkManagement.RiverbedSteelhead_Performance_Processor { get { return "System.NetworkManagement.RiverbedSteelhead_Performance_Processor"; } }
-public static string System.NetworkManagement.Riverstone_Fault_Card { get { return "System.NetworkManagement.Riverstone_Fault_Card"; } }
-public static string System.NetworkManagement.RiverstoneEnvMon_Fault_Fan { get { return "System.NetworkManagement.RiverstoneEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.RiverstoneEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.RiverstoneEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.RiverstoneSwitch_Performance_Processor { get { return "System.NetworkManagement.RiverstoneSwitch_Performance_Processor"; } }
-public static string System.NetworkManagement.Router { get { return "System.NetworkManagement.Router"; } }
-public static string System.NetworkManagement.Firewall { get { return "System.NetworkManagement.Firewall"; } }
-public static string System.NetworkManagement.LoadBalancer { get { return "System.NetworkManagement.LoadBalancer"; } }
-public static string System.NetworkManagement.MSFC { get { return "System.NetworkManagement.MSFC"; } }
-public static string System.NetworkManagement.RSFC { get { return "System.NetworkManagement.RSFC"; } }
-public static string System.NetworkManagement.RSM { get { return "System.NetworkManagement.RSM"; } }
-public static string System.NetworkManagement.Rugged_Fault_PowerSupply { get { return "System.NetworkManagement.Rugged_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Rugged_Performance_Memory { get { return "System.NetworkManagement.Rugged_Performance_Memory"; } }
-public static string System.NetworkManagement.Rugged_Performance_Processor { get { return "System.NetworkManagement.Rugged_Performance_Processor"; } }
-public static string System.NetworkManagement.Sec_IPSI_Fault_Card { get { return "System.NetworkManagement.Sec_IPSI_Fault_Card"; } }
-public static string System.NetworkManagement.ServiceAccessPoint { get { return "System.NetworkManagement.ServiceAccessPoint"; } }
-public static string System.NetworkManagement.ProtocolEndpoint { get { return "System.NetworkManagement.ProtocolEndpoint"; } }
-public static string System.NetworkManagement.HSRPEndpoint { get { return "System.NetworkManagement.HSRPEndpoint"; } }
-public static string System.NetworkManagement.IPEndpoint { get { return "System.NetworkManagement.IPEndpoint"; } }
-public static string System.NetworkManagement.IP { get { return "System.NetworkManagement.IP"; } }
-public static string System.NetworkManagement.ICMP_IP { get { return "System.NetworkManagement.ICMP_IP"; } }
-public static string System.NetworkManagement.Cisco_Fault_HSRPEndpoint { get { return "System.NetworkManagement.Cisco_Fault_HSRPEndpoint"; } }
-public static string System.NetworkManagement.DuplicateIP { get { return "System.NetworkManagement.DuplicateIP"; } }
-public static string System.NetworkManagement.IPv6 { get { return "System.NetworkManagement.IPv6"; } }
-public static string System.NetworkManagement.ICMPv6_IPv6 { get { return "System.NetworkManagement.ICMPv6_IPv6"; } }
-public static string System.NetworkManagement.DuplicateIPv6 { get { return "System.NetworkManagement.DuplicateIPv6"; } }
-public static string System.NetworkManagement.SNMPAgent { get { return "System.NetworkManagement.SNMPAgent"; } }
-public static string System.NetworkManagement.MIB2_Fault_SNMPAgent { get { return "System.NetworkManagement.MIB2_Fault_SNMPAgent"; } }
-public static string System.NetworkManagement.SNMPCommunity { get { return "System.NetworkManagement.SNMPCommunity"; } }
-public static string System.NetworkManagement.SNMPOnlyGroup { get { return "System.NetworkManagement.SNMPOnlyGroup"; } }
-public static string System.NetworkManagement.SonicWall_Performance_Processor { get { return "System.NetworkManagement.SonicWall_Performance_Processor"; } }
-public static string System.NetworkManagement.Sonus_Performance_Memory { get { return "System.NetworkManagement.Sonus_Performance_Memory"; } }
-public static string System.NetworkManagement.Sonus_Performance_Processor { get { return "System.NetworkManagement.Sonus_Performance_Processor"; } }
-public static string System.NetworkManagement.SonusEnvMon_Fault_Fan { get { return "System.NetworkManagement.SonusEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.SonusEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.SonusEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.SonusInterface_Dsx1_Fault_Interface { get { return "System.NetworkManagement.SonusInterface_Dsx1_Fault_Interface"; } }
-public static string System.NetworkManagement.SonusInterface_Dsx3_Fault_Interface { get { return "System.NetworkManagement.SonusInterface_Dsx3_Fault_Interface"; } }
-public static string System.NetworkManagement.SonusNif_Fault_Interface { get { return "System.NetworkManagement.SonusNif_Fault_Interface"; } }
-public static string System.NetworkManagement.TemperatureSensor { get { return "System.NetworkManagement.TemperatureSensor"; } }
-public static string System.NetworkManagement.VRInterface { get { return "System.NetworkManagement.VRInterface"; } }
-public static string System.NetworkManagement.Wellfleet_Fault_Fan { get { return "System.NetworkManagement.Wellfleet_Fault_Fan"; } }
-public static string System.NetworkManagement.SonusNrsMgmtIf_Fault_Interface { get { return "System.NetworkManagement.SonusNrsMgmtIf_Fault_Interface"; } }
-public static string System.NetworkManagement.SonusNrsSubIf_Fault_Interface { get { return "System.NetworkManagement.SonusNrsSubIf_Fault_Interface"; } }
-public static string System.NetworkManagement.Starent_Fault_Card { get { return "System.NetworkManagement.Starent_Fault_Card"; } }
-public static string System.NetworkManagement.Starent_Fault_Fan { get { return "System.NetworkManagement.Starent_Fault_Fan"; } }
-public static string System.NetworkManagement.Starent_Performance_Processor { get { return "System.NetworkManagement.Starent_Performance_Processor"; } }
-public static string System.NetworkManagement.Startek_Fault_Card { get { return "System.NetworkManagement.Startek_Fault_Card"; } }
-public static string System.NetworkManagement.Switch { get { return "System.NetworkManagement.Switch"; } }
-public static string System.NetworkManagement.MediaGateway { get { return "System.NetworkManagement.MediaGateway"; } }
-public static string System.NetworkManagement.SwitchCardTellabs_Fault_Card { get { return "System.NetworkManagement.SwitchCardTellabs_Fault_Card"; } }
-public static string System.NetworkManagement.SYMBOL_Fault_Interface { get { return "System.NetworkManagement.SYMBOL_Fault_Interface"; } }
-public static string System.NetworkManagement.SynOptics3000_Fault_Port { get { return "System.NetworkManagement.SynOptics3000_Fault_Port"; } }
-public static string System.NetworkManagement.SynOptics3000TokenRing_Fault_Port { get { return "System.NetworkManagement.SynOptics3000TokenRing_Fault_Port"; } }
-public static string System.NetworkManagement.SynOptics5000_Fault_Port { get { return "System.NetworkManagement.SynOptics5000_Fault_Port"; } }
-public static string System.NetworkManagement.SynOptics5000TokenRing_Fault_Port { get { return "System.NetworkManagement.SynOptics5000TokenRing_Fault_Port"; } }
-public static string System.NetworkManagement.SynOpticsLS_Fault_Port { get { return "System.NetworkManagement.SynOpticsLS_Fault_Port"; } }
-public static string System.NetworkManagement.TasmanEnvMon_Fault_Fan { get { return "System.NetworkManagement.TasmanEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.Tellabs_1_Fault_Fan { get { return "System.NetworkManagement.Tellabs_1_Fault_Fan"; } }
-public static string System.NetworkManagement.Tellabs_2_Fault_Fan { get { return "System.NetworkManagement.Tellabs_2_Fault_Fan"; } }
-public static string System.NetworkManagement.Tellabs_3_Fault_Fan { get { return "System.NetworkManagement.Tellabs_3_Fault_Fan"; } }
-public static string System.NetworkManagement.Tellabs_Fault_Card { get { return "System.NetworkManagement.Tellabs_Fault_Card"; } }
-public static string System.NetworkManagement.TasmanEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.TasmanEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Tellabs_A_Fault_PowerSupply { get { return "System.NetworkManagement.Tellabs_A_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Tellabs_B_Fault_PowerSupply { get { return "System.NetworkManagement.Tellabs_B_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Tellabs_Performance_Memory { get { return "System.NetworkManagement.Tellabs_Performance_Memory"; } }
-public static string System.NetworkManagement.Tellabs_Performance_Processor { get { return "System.NetworkManagement.Tellabs_Performance_Processor"; } }
-public static string System.NetworkManagement.AcmeEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.AcmeEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Alaxala_Fault_TemperatureSensor { get { return "System.NetworkManagement.Alaxala_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Alaxala3630_Fault_TemperatureSensor { get { return "System.NetworkManagement.Alaxala3630_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Alaxala5404_Fault_TemperatureSensor { get { return "System.NetworkManagement.Alaxala5404_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.AlcatelOmni_Fault_TemperatureSensor { get { return "System.NetworkManagement.AlcatelOmni_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.AlcatelTimex_Fault_TemperatureSensor { get { return "System.NetworkManagement.AlcatelTimex_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.AlliedTelesynEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.AlliedTelesynEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.AlteonEnv_Fault_TemperatureSensor { get { return "System.NetworkManagement.AlteonEnv_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Blade8124_Fault_TemperatureSensor { get { return "System.NetworkManagement.Blade8124_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Blade8264_Fault_TemperatureSensor { get { return "System.NetworkManagement.Blade8264_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.BladecenterEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.BladecenterEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.BluecoatEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.BluecoatEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.BrixEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.BrixEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.BrocadeEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.BrocadeEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Ciena5305_Fault_TemperatureSensor { get { return "System.NetworkManagement.Ciena5305_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CienaLEOSChassis_Fault_TemperatureSensor { get { return "System.NetworkManagement.CienaLEOSChassis_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Cisco2955_Fault_TemperatureSensor { get { return "System.NetworkManagement.Cisco2955_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CiscoEntityFRU_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoEntityFRU_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CiscoEntitySensor_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoEntitySensor_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CiscoEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CiscoLS1010_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoLS1010_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CiscoLS1010_Inlet_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoLS1010_Inlet_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CiscoONS_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoONS_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CiscoStack_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoStack_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.TerminalServer { get { return "System.NetworkManagement.TerminalServer"; } }
-public static string System.NetworkManagement.Topspin_Fault_Card { get { return "System.NetworkManagement.Topspin_Fault_Card"; } }
-public static string System.NetworkManagement.TopspinEnvMon_Fault_Fan { get { return "System.NetworkManagement.TopspinEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Cage_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoVPN3000_Cage_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Cpu_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoVPN3000_Cpu_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CiscoWLAN4402_Fault_TemperatureSensor { get { return "System.NetworkManagement.CiscoWLAN4402_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CN5305Fan_Fault_TemperatureSensor { get { return "System.NetworkManagement.CN5305Fan_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.CN5305PS_Fault_TemperatureSensor { get { return "System.NetworkManagement.CN5305PS_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.DataDomain_Fault_TemperatureSensor { get { return "System.NetworkManagement.DataDomain_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.DellEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.DellEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.DellPowerConnect5000EnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.DellPowerConnect5000EnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.ECI_Fault_TemperatureSensor { get { return "System.NetworkManagement.ECI_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.EdgeCore3528_Fault_TemperatureSensor { get { return "System.NetworkManagement.EdgeCore3528_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.EntityState_Fault_TemperatureSensor { get { return "System.NetworkManagement.EntityState_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.ExtremeAlpine_Fault_TemperatureSensor { get { return "System.NetworkManagement.ExtremeAlpine_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.F5LBEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.F5LBEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Force10_SSeries_Fault_TemperatureSensor { get { return "System.NetworkManagement.Force10_SSeries_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.ForeATMEnv_Fault_TemperatureSensor { get { return "System.NetworkManagement.ForeATMEnv_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.FoundryEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.FoundryEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.FujitsuSRS_Fault_TemperatureSensor { get { return "System.NetworkManagement.FujitsuSRS_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.HPProCurveJ4SeriesEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.HPProCurveJ4SeriesEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.HuaweiAseriesRouterEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.HuaweiAseriesRouterEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.HuaweiEntity_Fault_TemperatureSensor { get { return "System.NetworkManagement.HuaweiEntity_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.HuaweiH3C_Fault_TemperatureSensor { get { return "System.NetworkManagement.HuaweiH3C_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.HuaweiH3CS3100_Fault_TemperatureSensor { get { return "System.NetworkManagement.HuaweiH3CS3100_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.HuaweiRouterEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.HuaweiRouterEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.HuaweiSwitchEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.HuaweiSwitchEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Ironport_Fault_TemperatureSensor { get { return "System.NetworkManagement.Ironport_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.JuniperEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.JuniperEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.MotorolaApexEnv_Fault_TemperatureSensor { get { return "System.NetworkManagement.MotorolaApexEnv_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.NetscreenEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.NetscreenEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.NokiaEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.NokiaEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.NortelEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.NortelEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.ONS15501_Fault_TemperatureSensor { get { return "System.NetworkManagement.ONS15501_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Overture_Fault_TemperatureSensor { get { return "System.NetworkManagement.Overture_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.RadwareAlteon_Fault_TemperatureSensor { get { return "System.NetworkManagement.RadwareAlteon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.RedBackEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.RedBackEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Rugged_Fault_TemperatureSensor { get { return "System.NetworkManagement.Rugged_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.TasmanEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.TasmanEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Tellabs_Fault_TemperatureSensor { get { return "System.NetworkManagement.Tellabs_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.TopspinEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.TopspinEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.TopspinEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.TopspinEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.TopspinInterfaceETH_Fault_Interface { get { return "System.NetworkManagement.TopspinInterfaceETH_Fault_Interface"; } }
-public static string System.NetworkManagement.TopspinInterfaceIB_Fault_Interface { get { return "System.NetworkManagement.TopspinInterfaceIB_Fault_Interface"; } }
-public static string System.NetworkManagement.Transmission_DS1_Fault_Interface { get { return "System.NetworkManagement.Transmission_DS1_Fault_Interface"; } }
-public static string System.NetworkManagement.Transmission_DS3_Fault_Interface { get { return "System.NetworkManagement.Transmission_DS3_Fault_Interface"; } }
-public static string System.NetworkManagement.TrunkCable { get { return "System.NetworkManagement.TrunkCable"; } }
-public static string System.NetworkManagement.Tut_ExpressoGS_Fault_Card { get { return "System.NetworkManagement.Tut_ExpressoGS_Fault_Card"; } }
-public static string System.NetworkManagement.TutEnvMon_Fault_Fan { get { return "System.NetworkManagement.TutEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.TutEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.TutEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.UCD_Real_Performance_Memory { get { return "System.NetworkManagement.UCD_Real_Performance_Memory"; } }
-public static string System.NetworkManagement.UCD_SNMP_Performance_Memory { get { return "System.NetworkManagement.UCD_SNMP_Performance_Memory"; } }
-public static string System.NetworkManagement.UCD_SNMP_Performance_Processor { get { return "System.NetworkManagement.UCD_SNMP_Performance_Processor"; } }
-public static string System.NetworkManagement.UCD_Swap_Performance_Memory { get { return "System.NetworkManagement.UCD_Swap_Performance_Memory"; } }
-public static string System.NetworkManagement.Unisphere_FIOA_Fault_Card { get { return "System.NetworkManagement.Unisphere_FIOA_Fault_Card"; } }
-public static string System.NetworkManagement.Unisphere_Old_Fault_Card { get { return "System.NetworkManagement.Unisphere_Old_Fault_Card"; } }
-public static string System.NetworkManagement.Unisphere_SRP_Redundancy_Fault_Card { get { return "System.NetworkManagement.Unisphere_SRP_Redundancy_Fault_Card"; } }
-public static string System.NetworkManagement.UnisphereEnvMon_Fault_Fan { get { return "System.NetworkManagement.UnisphereEnvMon_Fault_Fan"; } }
-public static string System.NetworkManagement.UnisphereEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.UnisphereEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.UnisphereEnvMon_Fault_TemperatureSensor { get { return "System.NetworkManagement.UnisphereEnvMon_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.UnisphereRouter_Performance_Memory { get { return "System.NetworkManagement.UnisphereRouter_Performance_Memory"; } }
-public static string System.NetworkManagement.VLAN { get { return "System.NetworkManagement.VLAN"; } }
-public static string System.NetworkManagement.VoltageSensor { get { return "System.NetworkManagement.VoltageSensor"; } }
-public static string System.NetworkManagement.VRAgent { get { return "System.NetworkManagement.VRAgent"; } }
-public static string System.NetworkManagement.UnisphereRouter_Performance_Processor { get { return "System.NetworkManagement.UnisphereRouter_Performance_Processor"; } }
-public static string System.NetworkManagement.UserNetworkAdapterGroup { get { return "System.NetworkManagement.UserNetworkAdapterGroup"; } }
-public static string System.NetworkManagement.AcmeEnvMon_Fault_VoltageSensor { get { return "System.NetworkManagement.AcmeEnvMon_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.BladecenterEnvMon_Fault_VoltageSensor { get { return "System.NetworkManagement.BladecenterEnvMon_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.BluecoatEnvMon_Fault_VoltageSensor { get { return "System.NetworkManagement.BluecoatEnvMon_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.Cisco2955_Fault_VoltageSensor { get { return "System.NetworkManagement.Cisco2955_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoEntityFRU_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoEntityFRU_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoEntitySensor_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoEntitySensor_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoEnvMon_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoEnvMon_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoLS1010_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoLS1010_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Board_3v_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoVPN3000_Board_3v_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Board_5v_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoVPN3000_Board_5v_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Cpu_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoVPN3000_Cpu_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Ps1_3v_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoVPN3000_Ps1_3v_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Ps1_5v_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoVPN3000_Ps1_5v_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Ps2_3v_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoVPN3000_Ps2_3v_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.CiscoVPN3000_Ps2_5v_Fault_VoltageSensor { get { return "System.NetworkManagement.CiscoVPN3000_Ps2_5v_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.EntityState_Fault_VoltageSensor { get { return "System.NetworkManagement.EntityState_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.ExtremeAlpine_Fault_VoltageSensor { get { return "System.NetworkManagement.ExtremeAlpine_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.HuaweiRouterEnvMon_Fault_VoltageSensor { get { return "System.NetworkManagement.HuaweiRouterEnvMon_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.Overture_Fault_VoltageSensor { get { return "System.NetworkManagement.Overture_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.RedBackEnvMon_Fault_VoltageSensor { get { return "System.NetworkManagement.RedBackEnvMon_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.Tellabs_Fault_VoltageSensor { get { return "System.NetworkManagement.Tellabs_Fault_VoltageSensor"; } }
-public static string System.NetworkManagement.Voltaire_Performance_Memory { get { return "System.NetworkManagement.Voltaire_Performance_Memory"; } }
-public static string System.NetworkManagement.Wellfleet_Fault_TemperatureSensor { get { return "System.NetworkManagement.Wellfleet_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.Wellfleet_Performance_Memory { get { return "System.NetworkManagement.Wellfleet_Performance_Memory"; } }
-public static string System.NetworkManagement.Wellfleet_Performance_Processor { get { return "System.NetworkManagement.Wellfleet_Performance_Processor"; } }
-public static string System.NetworkManagement.Wellfleet1_Fault_PowerSupply { get { return "System.NetworkManagement.Wellfleet1_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Wellfleet2_Fault_PowerSupply { get { return "System.NetworkManagement.Wellfleet2_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.Wellfleet3_Fault_PowerSupply { get { return "System.NetworkManagement.Wellfleet3_Fault_PowerSupply"; } }
-public static string Microsoft.SystemCenter.DataWarehouseSynchronizationServer { get { return "Microsoft.SystemCenter.DataWarehouseSynchronizationServer"; } }
-public static string Microsoft.SystemCenter.Apm.BaseAgent { get { return "Microsoft.SystemCenter.Apm.BaseAgent"; } }
-public static string Microsoft.SystemCenter.Apm.ApmAgent { get { return "Microsoft.SystemCenter.Apm.ApmAgent"; } }
-public static string Microsoft.SystemCenter.Apm.CsmBaseAgent { get { return "Microsoft.SystemCenter.Apm.CsmBaseAgent"; } }
-public static string System.NetworkManagement.Wellfleet4_Fault_PowerSupply { get { return "System.NetworkManagement.Wellfleet4_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.WellfleetRouter_Fault_Interface { get { return "System.NetworkManagement.WellfleetRouter_Fault_Interface"; } }
-public static string System.NetworkManagement.WesternMultiplexTsunami100_Fault_Fan { get { return "System.NetworkManagement.WesternMultiplexTsunami100_Fault_Fan"; } }
-public static string System.NetworkManagement.WesternMultiplexTsunami100Fan2_Fault_Fan { get { return "System.NetworkManagement.WesternMultiplexTsunami100Fan2_Fault_Fan"; } }
-public static string System.NetworkManagement.WesternMultiplexTsunami480_Fault_Fan { get { return "System.NetworkManagement.WesternMultiplexTsunami480_Fault_Fan"; } }
-public static string System.NetworkManagement.WesternMultiplexTsunami480Fan2_Fault_Fan { get { return "System.NetworkManagement.WesternMultiplexTsunami480Fan2_Fault_Fan"; } }
-public static string System.NetworkManagement.WesternMultiplexTsunami480Fan3_Fault_Fan { get { return "System.NetworkManagement.WesternMultiplexTsunami480Fan3_Fault_Fan"; } }
-public static string System.NetworkManagement.Widebank_Fault_Card { get { return "System.NetworkManagement.Widebank_Fault_Card"; } }
-public static string System.NetworkManagement.WidebankDS3_Fault_Card { get { return "System.NetworkManagement.WidebankDS3_Fault_Card"; } }
-public static string System.NetworkManagement.WidebankEnvMon_Fault_PowerSupply { get { return "System.NetworkManagement.WidebankEnvMon_Fault_PowerSupply"; } }
-public static string System.NetworkManagement.XylanOmni_Fault_Card { get { return "System.NetworkManagement.XylanOmni_Fault_Card"; } }
-public static string System.NetworkManagement.YamahaRT_Fault_TemperatureSensor { get { return "System.NetworkManagement.YamahaRT_Fault_TemperatureSensor"; } }
-public static string System.NetworkManagement.YamahaRT_Performance_Memory { get { return "System.NetworkManagement.YamahaRT_Performance_Memory"; } }
-public static string System.NetworkManagement.YamahaRT_Performance_Processor { get { return "System.NetworkManagement.YamahaRT_Performance_Processor"; } }
-public static string Microsoft.SystemCenter.NetworkDevice { get { return "Microsoft.SystemCenter.NetworkDevice"; } }
-public static string Microsoft.SystemCenter.NetworkDeviceGroup { get { return "Microsoft.SystemCenter.NetworkDeviceGroup"; } }
-public static string Microsoft.SystemCenter.WebApplication.Perspective { get { return "Microsoft.SystemCenter.WebApplication.Perspective"; } }
-public static string Microsoft.SystemCenter.WebApplication.PerspectiveGroup { get { return "Microsoft.SystemCenter.WebApplication.PerspectiveGroup"; } }
-public static string Microsoft.Windows.Cluster.Service { get { return "Microsoft.Windows.Cluster.Service"; } }
-public static string Microsoft.SystemCenter.WebApplication.WebURLWatchersComputerGroup { get { return "Microsoft.SystemCenter.WebApplication.WebURLWatchersComputerGroup"; } }
-public static string Microsoft.Windows.Cluster.Service.ForVirtualServer { get { return "Microsoft.Windows.Cluster.Service.ForVirtualServer"; } }
-public static string Microsoft.SystemCenter.SyntheticTransactions.OleDbCheckPerspective { get { return "Microsoft.SystemCenter.SyntheticTransactions.OleDbCheckPerspective"; } }
-public static string Microsoft.SystemCenter.SyntheticTransactions.OleDbCheckPerspectiveGroup { get { return "Microsoft.SystemCenter.SyntheticTransactions.OleDbCheckPerspectiveGroup"; } }
-public static string Microsoft.SystemCenter.SyntheticTransactions.TCPPortCheckPerspective { get { return "Microsoft.SystemCenter.SyntheticTransactions.TCPPortCheckPerspective"; } }
-public static string Microsoft.SystemCenter.SyntheticTransactions.TCPPortCheckPerspectiveGroup { get { return "Microsoft.SystemCenter.SyntheticTransactions.TCPPortCheckPerspectiveGroup"; } }
-public static string Microsoft.SystemCenter.AlertNotificationSubscriptionServer { get { return "Microsoft.SystemCenter.AlertNotificationSubscriptionServer"; } }
-public static string Microsoft.SystemCenter.NotificationServer { get { return "Microsoft.SystemCenter.NotificationServer"; } }
-public static string Microsoft.SystemCenter.NotificationsResourcePool { get { return "Microsoft.SystemCenter.NotificationsResourcePool"; } }
-public static string Microsoft.SystemCenter.NotificationSubscriptionServer { get { return "Microsoft.SystemCenter.NotificationSubscriptionServer"; } }
-public static string System.VirtualHardwareComponent { get { return "System.VirtualHardwareComponent"; } }
-public static string System.VirtualNetworkAdapter { get { return "System.VirtualNetworkAdapter"; } }
-public static string System.VirtualNetworkDevice { get { return "System.VirtualNetworkDevice"; } }
-public static string Microsoft.SystemCenter.WorkflowFoundation.WorkflowTarget { get { return "Microsoft.SystemCenter.WorkflowFoundation.WorkflowTarget"; } }
-public static string Microsoft.SystemCenter.WebApplicationTest.WebTestBase { get { return "Microsoft.SystemCenter.WebApplicationTest.WebTestBase"; } }
-public static string Microsoft.SystemCenter.WebApplicationTest.WebTest { get { return "Microsoft.SystemCenter.WebApplicationTest.WebTest"; } }
-public static string Microsoft.SystemCenter.WebApplicationTest.NoAlerts.WebTest { get { return "Microsoft.SystemCenter.WebApplicationTest.NoAlerts.WebTest"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.ApplicationComponent { get { return "Microsoft.SystemCenter.ApplicationMonitoring.ApplicationComponent"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.ApplicationComponentGroup { get { return "Microsoft.SystemCenter.ApplicationMonitoring.ApplicationComponentGroup"; } }
-public static string Microsoft.SystemCenter.MonitoredUnixProcess { get { return "Microsoft.SystemCenter.MonitoredUnixProcess"; } }
-public static string Microsoft.SystemCenter.UnixProcess { get { return "Microsoft.SystemCenter.UnixProcess"; } }
-public static string Microsoft.Windows.Server.LogicalDisk { get { return "Microsoft.Windows.Server.LogicalDisk"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.Net.ApplicationComponentGroup { get { return "Microsoft.SystemCenter.ApplicationMonitoring.Net.ApplicationComponentGroup"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.Net.ApplicationComponent { get { return "Microsoft.SystemCenter.ApplicationMonitoring.Net.ApplicationComponent"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.Net.AbstractWCFWebServiceComponent { get { return "Microsoft.SystemCenter.ApplicationMonitoring.Net.AbstractWCFWebServiceComponent"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.Net.IIS.2008.WCFWebServiceComponent { get { return "Microsoft.SystemCenter.ApplicationMonitoring.Net.IIS.2008.WCFWebServiceComponent"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.Net.NTServiceComponent { get { return "Microsoft.SystemCenter.ApplicationMonitoring.Net.NTServiceComponent"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.Net.WebApplicationComponent { get { return "Microsoft.SystemCenter.ApplicationMonitoring.Net.WebApplicationComponent"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.Net.WebServiceComponent { get { return "Microsoft.SystemCenter.ApplicationMonitoring.Net.WebServiceComponent"; } }
-public static string Microsoft.Unix.ApplicationComponent { get { return "Microsoft.Unix.ApplicationComponent"; } }
-public static string Microsoft.Unix.ComputerGroup { get { return "Microsoft.Unix.ComputerGroup"; } }
-public static string Microsoft.Unix.ComputerNetworkAdapter { get { return "Microsoft.Unix.ComputerNetworkAdapter"; } }
-public static string Microsoft.Unix.ComputerRole { get { return "Microsoft.Unix.ComputerRole"; } }
-public static string Microsoft.Unix.CredentialRef { get { return "Microsoft.Unix.CredentialRef"; } }
-public static string Microsoft.Unix.HeartbeatProvider { get { return "Microsoft.Unix.HeartbeatProvider"; } }
-public static string Microsoft.Unix.LocalApplication { get { return "Microsoft.Unix.LocalApplication"; } }
-public static string Microsoft.Unix.LocalService { get { return "Microsoft.Unix.LocalService"; } }
-public static string Microsoft.Unix.LogicalDevice { get { return "Microsoft.Unix.LogicalDevice"; } }
-public static string Microsoft.Unix.DiskPartition { get { return "Microsoft.Unix.DiskPartition"; } }
-public static string Microsoft.Unix.LogicalDisk { get { return "Microsoft.Unix.LogicalDisk"; } }
-public static string Microsoft.Unix.NetworkAdapter { get { return "Microsoft.Unix.NetworkAdapter"; } }
-public static string Microsoft.Unix.OperatingSystem { get { return "Microsoft.Unix.OperatingSystem"; } }
-public static string Microsoft.Unix.PhysicalDisk { get { return "Microsoft.Unix.PhysicalDisk"; } }
-public static string Microsoft.Unix.Processor { get { return "Microsoft.Unix.Processor"; } }
-public static string Microsoft.Unix.SoftwareInstallation { get { return "Microsoft.Unix.SoftwareInstallation"; } }
-public static string Microsoft.Unix.SupportedAgent { get { return "Microsoft.Unix.SupportedAgent"; } }
-public static string Microsoft.Unix.UserApplication { get { return "Microsoft.Unix.UserApplication"; } }
-public static string Microsoft.SystemCenter.WebApplicationSolutions.SingleUrlTest { get { return "Microsoft.SystemCenter.WebApplicationSolutions.SingleUrlTest"; } }
-public static string Microsoft.SystemCenter.WebApplicationSolutions.NoAlerts.SingleUrlTest { get { return "Microsoft.SystemCenter.WebApplicationSolutions.NoAlerts.SingleUrlTest"; } }
-public static string Microsoft.SystemCenter.WebApplicationSolutions.SingleUrlUiTemplate { get { return "Microsoft.SystemCenter.WebApplicationSolutions.SingleUrlUiTemplate"; } }
-public static string Microsoft.SystemCenter.WebApplicationSolutions.WebTestGrouperByLocation { get { return "Microsoft.SystemCenter.WebApplicationSolutions.WebTestGrouperByLocation"; } }
-public static string Microsoft.SystemCenter.WebApplicationSolutions.WebTestGroupByLocation { get { return "Microsoft.SystemCenter.WebApplicationSolutions.WebTestGroupByLocation"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication { get { return "Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication.BusinessTier.Component { get { return "Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication.BusinessTier.Component"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication.ClientPerspective.Component { get { return "Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication.ClientPerspective.Component"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication.DataTier.Component { get { return "Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication.DataTier.Component"; } }
-public static string Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication.PresentationTier.Component { get { return "Microsoft.SystemCenter.ApplicationMonitoring.360.Template.3TierApplication.PresentationTier.Component"; } }
-public static string Microsoft.SystemCenter.ManagementDataAccessService { get { return "Microsoft.SystemCenter.ManagementDataAccessService"; } }
-public static string Microsoft.SystemCenter.ManagementDataAccessServiceGroup { get { return "Microsoft.SystemCenter.ManagementDataAccessServiceGroup"; } }
-public static string Microsoft.SystemCenter.ManagementConfigurationService { get { return "Microsoft.SystemCenter.ManagementConfigurationService"; } }
-public static string Microsoft.SystemCenter.ManagementConfigurationServiceGroup { get { return "Microsoft.SystemCenter.ManagementConfigurationServiceGroup"; } }
-public static string Microsoft.SystemCenter.AgentConfiguration { get { return "Microsoft.SystemCenter.AgentConfiguration"; } }
-public static string Microsoft.SystemCenter.AgentVersions { get { return "Microsoft.SystemCenter.AgentVersions"; } }
-public static string Microsoft.Windows.Server.ComputerGroup { get { return "Microsoft.Windows.Server.ComputerGroup"; } }
-public static string Microsoft.Windows.Server.DiskPartition { get { return "Microsoft.Windows.Server.DiskPartition"; } }
-public static string Microsoft.Windows.Server.InstanceGroup { get { return "Microsoft.Windows.Server.InstanceGroup"; } }
-public static string Microsoft.Windows.Server.InstanceGroupOnly { get { return "Microsoft.Windows.Server.InstanceGroupOnly"; } }
-public static string Microsoft.Windows.Client.BusinessCriticalClient.ComputerGroup { get { return "Microsoft.Windows.Client.BusinessCriticalClient.ComputerGroup"; } }
-public static string Microsoft.Windows.Client.ComputerGroup { get { return "Microsoft.Windows.Client.ComputerGroup"; } }
-public static string Microsoft.Windows.Client.DiskPartition { get { return "Microsoft.Windows.Client.DiskPartition"; } }
-public static string Microsoft.Windows.Client.InstanceGroup { get { return "Microsoft.Windows.Client.InstanceGroup"; } }
-public static string Microsoft.Windows.Client.LogicalDisk { get { return "Microsoft.Windows.Client.LogicalDisk"; } }
-public static string Microsoft.Windows.Client.NetworkAdapter { get { return "Microsoft.Windows.Client.NetworkAdapter"; } }
-public static string Microsoft.Windows.Client.PhysicalDisk { get { return "Microsoft.Windows.Client.PhysicalDisk"; } }
-public static string Microsoft.Windows.Client.Processor { get { return "Microsoft.Windows.Client.Processor"; } }
-public static string Microsoft.SystemCenter.Advisor.Internal.AdvisorConnector { get { return "Microsoft.SystemCenter.Advisor.Internal.AdvisorConnector"; } }
-public static string Microsoft.SystemCenter.Advisor.Internal.Advisor_Lync { get { return "Microsoft.SystemCenter.Advisor.Internal.Advisor_Lync"; } }
-public static string Microsoft.SystemCenter.Advisor.Internal.Advisor_Sharepoint { get { return "Microsoft.SystemCenter.Advisor.Internal.Advisor_Sharepoint"; } }
-public static string Microsoft.SystemCenter.Advisor.Library.ServerOptInOutGroup { get { return "Microsoft.SystemCenter.Advisor.Library.ServerOptInOutGroup"; } }
-public static string Microsoft.SystemCenter.Advisor.Settings { get { return "Microsoft.SystemCenter.Advisor.Settings"; } }
-public static string Microsoft.SystemCenter.DataWarehouseSynchronizationService { get { return "Microsoft.SystemCenter.DataWarehouseSynchronizationService"; } }
-public static string Microsoft.SystemCenter.Apm.CsmAgent { get { return "Microsoft.SystemCenter.Apm.CsmAgent"; } }
-public static string Microsoft.SystemCenter.Apm.DataTransferService { get { return "Microsoft.SystemCenter.Apm.DataTransferService"; } }
-public static string Microsoft.SystemCenter.Apm.TransactionBase { get { return "Microsoft.SystemCenter.Apm.TransactionBase"; } }
-public static string Microsoft.SystemCenter.Apm.TransactionRoleBase { get { return "Microsoft.SystemCenter.Apm.TransactionRoleBase"; } }
-public static string Microsoft.SystemCenter.Apm.AlertAppFailureAspectRule.Group { get { return "Microsoft.SystemCenter.Apm.AlertAppFailureAspectRule.Group"; } }
-public static string Microsoft.SystemCenter.Apm.AlertConnectivityAspectRule.Group { get { return "Microsoft.SystemCenter.Apm.AlertConnectivityAspectRule.Group"; } }
-public static string Microsoft.SystemCenter.Apm.AlertPerformanceAspectRule.Group { get { return "Microsoft.SystemCenter.Apm.AlertPerformanceAspectRule.Group"; } }
-public static string Microsoft.SystemCenter.Apm.AlertSecurityAspectRule.Group { get { return "Microsoft.SystemCenter.Apm.AlertSecurityAspectRule.Group"; } }
-public static string Microsoft.SystemCenter.Apm.ApplicationComponentBase { get { return "Microsoft.SystemCenter.Apm.ApplicationComponentBase"; } }
-public static string Microsoft.SystemCenter.Apm.ApplicationComponent { get { return "Microsoft.SystemCenter.Apm.ApplicationComponent"; } }
-public static string Microsoft.SystemCenter.Apm.TransactionRole { get { return "Microsoft.SystemCenter.Apm.TransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WcfTransactionRole { get { return "Microsoft.SystemCenter.Apm.WcfTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.ApplicationInstanceBase { get { return "Microsoft.SystemCenter.Apm.ApplicationInstanceBase"; } }
-public static string Microsoft.SystemCenter.Apm.ApplicationInstance { get { return "Microsoft.SystemCenter.Apm.ApplicationInstance"; } }
-public static string Microsoft.SystemCenter.Apm.Transaction { get { return "Microsoft.SystemCenter.Apm.Transaction"; } }
-public static string Microsoft.SystemCenter.Apm.WcfTransaction { get { return "Microsoft.SystemCenter.Apm.WcfTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.ApplicationTemplate { get { return "Microsoft.SystemCenter.Apm.ApplicationTemplate"; } }
-public static string Microsoft.SystemCenter.Apm.AvgRequestTimeMonitor.Group { get { return "Microsoft.SystemCenter.Apm.AvgRequestTimeMonitor.Group"; } }
-public static string Microsoft.SystemCenter.Apm.ExceptionRateMonitor.Group { get { return "Microsoft.SystemCenter.Apm.ExceptionRateMonitor.Group"; } }
-public static string Microsoft.SystemCenter.Apm.FunctionTransaction { get { return "Microsoft.SystemCenter.Apm.FunctionTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.FunctionTransactionRole { get { return "Microsoft.SystemCenter.Apm.FunctionTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.MethodTransactionRole { get { return "Microsoft.SystemCenter.Apm.MethodTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.MvcTransactionRole { get { return "Microsoft.SystemCenter.Apm.MvcTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.PageTransactionRole { get { return "Microsoft.SystemCenter.Apm.PageTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.PerformanceRateMonitor.Group { get { return "Microsoft.SystemCenter.Apm.PerformanceRateMonitor.Group"; } }
-public static string Microsoft.SystemCenter.Apm.ActivatedApmAgent { get { return "Microsoft.SystemCenter.Apm.ActivatedApmAgent"; } }
-public static string Microsoft.SystemCenter.Apm.AbstractWebApplicationComponent { get { return "Microsoft.SystemCenter.Apm.AbstractWebApplicationComponent"; } }
-public static string Microsoft.SystemCenter.Apm.CsmApplicationComponent { get { return "Microsoft.SystemCenter.Apm.CsmApplicationComponent"; } }
-public static string Microsoft.SystemCenter.Apm.CsmApplicationInstance { get { return "Microsoft.SystemCenter.Apm.CsmApplicationInstance"; } }
-public static string Microsoft.SystemCenter.Apm.CsmTransaction { get { return "Microsoft.SystemCenter.Apm.CsmTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.CsmTransactionRole { get { return "Microsoft.SystemCenter.Apm.CsmTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.MvcTransaction { get { return "Microsoft.SystemCenter.Apm.MvcTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.WebServiceApplicationComponent { get { return "Microsoft.SystemCenter.Apm.WebServiceApplicationComponent"; } }
-public static string Microsoft.SystemCenter.Apm.WebServiceFunctionTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebServiceFunctionTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebServiceMethodTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebServiceMethodTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebServiceMvcTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebServiceMvcTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebServicePageTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebServicePageTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebServiceWcfTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebServiceWcfTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.CsmWebApplicationComponent { get { return "Microsoft.SystemCenter.Apm.CsmWebApplicationComponent"; } }
-public static string Microsoft.SystemCenter.Apm.CsmWebApplicationInstance { get { return "Microsoft.SystemCenter.Apm.CsmWebApplicationInstance"; } }
-public static string Microsoft.SystemCenter.Apm.CsmWebPageTransaction { get { return "Microsoft.SystemCenter.Apm.CsmWebPageTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.CsmWebPageTransactionRole { get { return "Microsoft.SystemCenter.Apm.CsmWebPageTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebApplicationComponent { get { return "Microsoft.SystemCenter.Apm.WebApplicationComponent"; } }
-public static string Microsoft.SystemCenter.Apm.WebPageTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebPageTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebWcfTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebWcfTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebApplicationInstance { get { return "Microsoft.SystemCenter.Apm.WebApplicationInstance"; } }
-public static string Microsoft.SystemCenter.Apm.AbstractWCFServiceApplication { get { return "Microsoft.SystemCenter.Apm.AbstractWCFServiceApplication"; } }
-public static string Microsoft.SystemCenter.Apm.AbstractWCFWebServiceApplicationComponent { get { return "Microsoft.SystemCenter.Apm.AbstractWCFWebServiceApplicationComponent"; } }
-public static string Microsoft.SystemCenter.Apm.WebServiceTransaction { get { return "Microsoft.SystemCenter.Apm.WebServiceTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.WebWcfTransaction { get { return "Microsoft.SystemCenter.Apm.WebWcfTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.WebApplicationMvcTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebApplicationMvcTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebFunctionTransaction { get { return "Microsoft.SystemCenter.Apm.WebFunctionTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.WebFunctionTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebFunctionTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebMethodTransactionRole { get { return "Microsoft.SystemCenter.Apm.WebMethodTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WebPageTransaction { get { return "Microsoft.SystemCenter.Apm.WebPageTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.IIS.2008.WCFServiceApplication { get { return "Microsoft.SystemCenter.Apm.IIS.2008.WCFServiceApplication"; } }
-public static string Microsoft.SystemCenter.Apm.IIS.2008.WCFWebServiceApplicationComponent { get { return "Microsoft.SystemCenter.Apm.IIS.2008.WCFWebServiceApplicationComponent"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationFunctionTransaction { get { return "Microsoft.SystemCenter.Apm.WcfApplicationFunctionTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationFunctionTransactionRole { get { return "Microsoft.SystemCenter.Apm.WcfApplicationFunctionTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationMethodTransactionRole { get { return "Microsoft.SystemCenter.Apm.WcfApplicationMethodTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationMvcTransaction { get { return "Microsoft.SystemCenter.Apm.WcfApplicationMvcTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationMvcTransactionRole { get { return "Microsoft.SystemCenter.Apm.WcfApplicationMvcTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationPageTransaction { get { return "Microsoft.SystemCenter.Apm.WcfApplicationPageTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationPageTransactionRole { get { return "Microsoft.SystemCenter.Apm.WcfApplicationPageTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationWcfTransaction { get { return "Microsoft.SystemCenter.Apm.WcfApplicationWcfTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationWcfTransactionRole { get { return "Microsoft.SystemCenter.Apm.WcfApplicationWcfTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.WcfApplicationWebServiceTransaction { get { return "Microsoft.SystemCenter.Apm.WcfApplicationWebServiceTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.NTServiceComponent { get { return "Microsoft.SystemCenter.Apm.NTServiceComponent"; } }
-public static string Microsoft.SystemCenter.Apm.NTServiceEndpoint { get { return "Microsoft.SystemCenter.Apm.NTServiceEndpoint"; } }
-public static string Microsoft.SystemCenter.Apm.NTServiceFunctionTransactionRole { get { return "Microsoft.SystemCenter.Apm.NTServiceFunctionTransactionRole"; } }
-public static string Microsoft.SystemCenter.Apm.NTServiceInstance { get { return "Microsoft.SystemCenter.Apm.NTServiceInstance"; } }
-public static string Microsoft.SystemCenter.Apm.NTServiceFunctionTransaction { get { return "Microsoft.SystemCenter.Apm.NTServiceFunctionTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.NTServiceWcfTransaction { get { return "Microsoft.SystemCenter.Apm.NTServiceWcfTransaction"; } }
-public static string Microsoft.SystemCenter.Apm.NTServiceWcfTransactionRole { get { return "Microsoft.SystemCenter.Apm.NTServiceWcfTransactionRole"; } }
-public static string Microsoft.SQLServer.2008.IntegrationServices { get { return "Microsoft.SQLServer.2008.IntegrationServices"; } }
-public static string Microsoft.SQLServer.2008.ReplicationComputerGroup { get { return "Microsoft.SQLServer.2008.ReplicationComputerGroup"; } }
-public static string Microsoft.SQLServer.2008.Seed { get { return "Microsoft.SQLServer.2008.Seed"; } }
-public static string Microsoft.SQLServer.2008.Subscriber { get { return "Microsoft.SQLServer.2008.Subscriber"; } }
-public static string Microsoft.SQLServer.2008.Subscription { get { return "Microsoft.SQLServer.2008.Subscription"; } }
-public static string Microsoft.SQLServer.2008R2.InstanceGroup { get { return "Microsoft.SQLServer.2008R2.InstanceGroup"; } }
-public static string Microsoft.SQLServer.2008.Mirroring.Database { get { return "Microsoft.SQLServer.2008.Mirroring.Database"; } }
-public static string Microsoft.SQLServer.2008.Mirroring.Group { get { return "Microsoft.SQLServer.2008.Mirroring.Group"; } }
-public static string Microsoft.SQLServer.2008.Mirroring.Service { get { return "Microsoft.SQLServer.2008.Mirroring.Service"; } }
-public static string Microsoft.SQLServer.2008.Mirroring.WitnessRole { get { return "Microsoft.SQLServer.2008.Mirroring.WitnessRole"; } }
-public static string Microsoft.SQLServer.2008.Mirroring.Witness { get { return "Microsoft.SQLServer.2008.Mirroring.Witness"; } }
-public static string Microsoft.SQLServer.2012.AnalysisServices { get { return "Microsoft.SQLServer.2012.AnalysisServices"; } }
-public static string Microsoft.SQLServer.2012.ComputerGroup { get { return "Microsoft.SQLServer.2012.ComputerGroup"; } }
-public static string Microsoft.SQLServer.2012.Database { get { return "Microsoft.SQLServer.2012.Database"; } }
-public static string Microsoft.SQLServer.2012.Subscription { get { return "Microsoft.SQLServer.2012.Subscription"; } }
-public static string Microsoft.SQLServer.2012.DBEngine { get { return "Microsoft.SQLServer.2012.DBEngine"; } }
-public static string Microsoft.SQLServer.2012.Agent { get { return "Microsoft.SQLServer.2012.Agent"; } }
-public static string Microsoft.SQLServer.2012.AgentJob { get { return "Microsoft.SQLServer.2012.AgentJob"; } }
-public static string Microsoft.SQLServer.2012.DBFileGroup { get { return "Microsoft.SQLServer.2012.DBFileGroup"; } }
-public static string Microsoft.SQLServer.2012.DBFile { get { return "Microsoft.SQLServer.2012.DBFile"; } }
-public static string Microsoft.SQLServer.2012.DBLogFile { get { return "Microsoft.SQLServer.2012.DBLogFile"; } }
-public static string Microsoft.SQLServer.2012.IntegrationServices { get { return "Microsoft.SQLServer.2012.IntegrationServices"; } }
-public static string Microsoft.SQLServer.2012.Policy { get { return "Microsoft.SQLServer.2012.Policy"; } }
-public static string Microsoft.SQLServer.2012.DatabaseErrorUserPolicy { get { return "Microsoft.SQLServer.2012.DatabaseErrorUserPolicy"; } }
-public static string Microsoft.SQLServer.2012.DatabaseWarningUserPolicy { get { return "Microsoft.SQLServer.2012.DatabaseWarningUserPolicy"; } }
-public static string Microsoft.SQLServer.2012.Publication { get { return "Microsoft.SQLServer.2012.Publication"; } }
-public static string Microsoft.SQLServer.2012.Publisher { get { return "Microsoft.SQLServer.2012.Publisher"; } }
-public static string Microsoft.SQLServer.2012.ReplicationComputerGroup { get { return "Microsoft.SQLServer.2012.ReplicationComputerGroup"; } }
-public static string Microsoft.SQLServer.2012.ReportingServices { get { return "Microsoft.SQLServer.2012.ReportingServices"; } }
-public static string Microsoft.SQLServer.2012.Seed { get { return "Microsoft.SQLServer.2012.Seed"; } }
-public static string Microsoft.SQLServer.2012.Subscriber { get { return "Microsoft.SQLServer.2012.Subscriber"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.AlwaysOnSeed { get { return "Microsoft.SQLServer.2012.AlwaysOn.AlwaysOnSeed"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.AvailabilityGroup { get { return "Microsoft.SQLServer.2012.AlwaysOn.AvailabilityGroup"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.AvailabilityGroupHealth { get { return "Microsoft.SQLServer.2012.AlwaysOn.AvailabilityGroupHealth"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.AvailabilityReplica { get { return "Microsoft.SQLServer.2012.AlwaysOn.AvailabilityReplica"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.DatabaseReplica { get { return "Microsoft.SQLServer.2012.AlwaysOn.DatabaseReplica"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.Policy { get { return "Microsoft.SQLServer.2012.AlwaysOn.Policy"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.AvailabilityGroupErrorUserPolicy { get { return "Microsoft.SQLServer.2012.AlwaysOn.AvailabilityGroupErrorUserPolicy"; } }
-public static string Microsoft.Windows.InternetInformationServices.ApplicationComponent { get { return "Microsoft.Windows.InternetInformationServices.ApplicationComponent"; } }
-public static string Microsoft.Windows.InternetInformationServices.ApplicationPool { get { return "Microsoft.Windows.InternetInformationServices.ApplicationPool"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.AvailabilityGroupWarningUserPolicy { get { return "Microsoft.SQLServer.2012.AlwaysOn.AvailabilityGroupWarningUserPolicy"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.AvailabilityReplicaErrorUserPolicy { get { return "Microsoft.SQLServer.2012.AlwaysOn.AvailabilityReplicaErrorUserPolicy"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.AvailabilityReplicaWarningUserPolicy { get { return "Microsoft.SQLServer.2012.AlwaysOn.AvailabilityReplicaWarningUserPolicy"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.DatabaseReplicaErrorUserPolicy { get { return "Microsoft.SQLServer.2012.AlwaysOn.DatabaseReplicaErrorUserPolicy"; } }
-public static string Microsoft.SQLServer.2012.AlwaysOn.DatabaseReplicaWarningUserPolicy { get { return "Microsoft.SQLServer.2012.AlwaysOn.DatabaseReplicaWarningUserPolicy"; } }
-public static string Microsoft.Windows.InternetInformationServices.ComputerGroup { get { return "Microsoft.Windows.InternetInformationServices.ComputerGroup"; } }
-public static string Microsoft.Windows.InternetInformationServices.InstanceGroup { get { return "Microsoft.Windows.InternetInformationServices.InstanceGroup"; } }
-public static string Microsoft.Windows.InternetInformationServices.NetApplicationComponent { get { return "Microsoft.Windows.InternetInformationServices.NetApplicationComponent"; } }
-public static string Microsoft.Windows.InternetInformationServices.AspNetWebApplicationEndpoint { get { return "Microsoft.Windows.InternetInformationServices.AspNetWebApplicationEndpoint"; } }
-public static string Microsoft.Windows.InternetInformationServices.AspNetWebServiceEndpoint { get { return "Microsoft.Windows.InternetInformationServices.AspNetWebServiceEndpoint"; } }
-public static string Microsoft.Windows.InternetInformationServices.NNTPServer { get { return "Microsoft.Windows.InternetInformationServices.NNTPServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.NNTPVirtualServer { get { return "Microsoft.Windows.InternetInformationServices.NNTPVirtualServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.ServerRoleGroup { get { return "Microsoft.Windows.InternetInformationServices.ServerRoleGroup"; } }
-public static string Microsoft.Windows.InternetInformationServices.SMTPServer { get { return "Microsoft.Windows.InternetInformationServices.SMTPServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.SMTPVirtualServer { get { return "Microsoft.Windows.InternetInformationServices.SMTPVirtualServer"; } }
-public static string Microsoft.Windows.Server.DNS.HostedComponent { get { return "Microsoft.Windows.Server.DNS.HostedComponent"; } }
-public static string Microsoft.Windows.Server.DNS.TrustPoint { get { return "Microsoft.Windows.Server.DNS.TrustPoint"; } }
-public static string Microsoft.Windows.Server.DNS.Zone { get { return "Microsoft.Windows.Server.DNS.Zone"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.ComputerGroup { get { return "Microsoft.Windows.InternetInformationServices.2008.ComputerGroup"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.ServerRole { get { return "Microsoft.Windows.InternetInformationServices.2008.ServerRole"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.FTPServer { get { return "Microsoft.Windows.InternetInformationServices.2008.FTPServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.FTPSite { get { return "Microsoft.Windows.InternetInformationServices.2008.FTPSite"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.LegacyFTPServer { get { return "Microsoft.Windows.InternetInformationServices.2008.LegacyFTPServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.LegacyFTPSite { get { return "Microsoft.Windows.InternetInformationServices.2008.LegacyFTPSite"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.LegacySMTPServer { get { return "Microsoft.Windows.InternetInformationServices.2008.LegacySMTPServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.LegacySMTPVirtualServer { get { return "Microsoft.Windows.InternetInformationServices.2008.LegacySMTPVirtualServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.ServerRoleGroup { get { return "Microsoft.Windows.InternetInformationServices.2008.ServerRoleGroup"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.WebServer { get { return "Microsoft.Windows.InternetInformationServices.2008.WebServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.ApplicationPool { get { return "Microsoft.Windows.InternetInformationServices.2008.ApplicationPool"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.WebSite { get { return "Microsoft.Windows.InternetInformationServices.2008.WebSite"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.AspNetWebApplicationEndpoint { get { return "Microsoft.Windows.InternetInformationServices.2008.AspNetWebApplicationEndpoint"; } }
-public static string Microsoft.Windows.Server.DNS.Forwarder.IPAddress { get { return "Microsoft.Windows.Server.DNS.Forwarder.IPAddress"; } }
-public static string Microsoft.Windows.Server.DNS.Server { get { return "Microsoft.Windows.Server.DNS.Server"; } }
-public static string Microsoft.Windows.InternetInformationServices.2008.AspNetWebServiceEndpoint { get { return "Microsoft.Windows.InternetInformationServices.2008.AspNetWebServiceEndpoint"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.ComputerGroup { get { return "Microsoft.Windows.InternetInformationServices.6.2.ComputerGroup"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.ServerRole { get { return "Microsoft.Windows.InternetInformationServices.6.2.ServerRole"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.FTPServer { get { return "Microsoft.Windows.InternetInformationServices.6.2.FTPServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.FTPSite { get { return "Microsoft.Windows.InternetInformationServices.6.2.FTPSite"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.LegacySMTPServer { get { return "Microsoft.Windows.InternetInformationServices.6.2.LegacySMTPServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.LegacySMTPVirtualServer { get { return "Microsoft.Windows.InternetInformationServices.6.2.LegacySMTPVirtualServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.ServerRoleGroup { get { return "Microsoft.Windows.InternetInformationServices.6.2.ServerRoleGroup"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.WebServer { get { return "Microsoft.Windows.InternetInformationServices.6.2.WebServer"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.ApplicationPool { get { return "Microsoft.Windows.InternetInformationServices.6.2.ApplicationPool"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.WebSite { get { return "Microsoft.Windows.InternetInformationServices.6.2.WebSite"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.AspNetWebApplicationEndpoint { get { return "Microsoft.Windows.InternetInformationServices.6.2.AspNetWebApplicationEndpoint"; } }
-public static string Microsoft.Windows.InternetInformationServices.6.2.AspNetWebServiceEndpoint { get { return "Microsoft.Windows.InternetInformationServices.6.2.AspNetWebServiceEndpoint"; } }
-public static string Microsoft.Windows.Server.DNS.Zone.WINS.Abstract { get { return "Microsoft.Windows.Server.DNS.Zone.WINS.Abstract"; } }
-public static string Microsoft.Windows.Server.DNS.Forwarder { get { return "Microsoft.Windows.Server.DNS.Forwarder"; } }
-public static string Microsoft.Windows.Server.DNS.SignedZone.Group { get { return "Microsoft.Windows.Server.DNS.SignedZone.Group"; } }
-public static string Microsoft.Windows.Server.DNS.Zone.WINSConnector { get { return "Microsoft.Windows.Server.DNS.Zone.WINSConnector"; } }
-public static string Microsoft.Windows.Server.DNS.Zone.WINSRConnector { get { return "Microsoft.Windows.Server.DNS.Zone.WINSRConnector"; } }
-public static string Microsoft.Windows.Server.DNS.Forwarder.Conditional.Forward { get { return "Microsoft.Windows.Server.DNS.Forwarder.Conditional.Forward"; } }
-public static string Microsoft.Windows.Server.DNS.Forwarder.Conditional.Reverse { get { return "Microsoft.Windows.Server.DNS.Forwarder.Conditional.Reverse"; } }
-public static string Microsoft.Windows.Server.DNS.Forwarder.IPAddress.Conditional.Forward { get { return "Microsoft.Windows.Server.DNS.Forwarder.IPAddress.Conditional.Forward"; } }
-public static string Microsoft.Windows.Server.DNS.Forwarder.IPAddress.Conditional.Reverse { get { return "Microsoft.Windows.Server.DNS.Forwarder.IPAddress.Conditional.Reverse"; } }
-public static string Microsoft.Windows.Server.DNS.Forwarder.Unconditional { get { return "Microsoft.Windows.Server.DNS.Forwarder.Unconditional"; } }
-public static string Microsoft.Windows.Server.DNS.Forwarder.IPAddress.Unconditional { get { return "Microsoft.Windows.Server.DNS.Forwarder.IPAddress.Unconditional"; } }
-public static string Microsoft.Windows.Server.DNS.Server.2003.Group { get { return "Microsoft.Windows.Server.DNS.Server.2003.Group"; } }
-public static string Microsoft.Windows.Server.DNS.Server.2008.Group { get { return "Microsoft.Windows.Server.DNS.Server.2008.Group"; } }
-public static string Microsoft.Windows.Server.DNS.Server.2008R2.Group { get { return "Microsoft.Windows.Server.DNS.Server.2008R2.Group"; } }
-public static string Microsoft.Windows.Server.DNS.Server.2012.Group { get { return "Microsoft.Windows.Server.DNS.Server.2012.Group"; } }
-public static string Microsoft.Windows.Server.DNS.Server.2012R2.Group { get { return "Microsoft.Windows.Server.DNS.Server.2012R2.Group"; } }
-public static string Microsoft.Windows.HyperV.2008.ServerRole { get { return "Microsoft.Windows.HyperV.2008.ServerRole"; } }
-public static string Microsoft.Windows.HyperV.2008.VirtualMachine { get { return "Microsoft.Windows.HyperV.2008.VirtualMachine"; } }
-public static string Microsoft.Windows.Cluster.Component { get { return "Microsoft.Windows.Cluster.Component"; } }
-public static string Microsoft.Windows.Cluster.Group { get { return "Microsoft.Windows.Cluster.Group"; } }
-public static string SC_905e916f9e174dbcb3d2f6aaf3d671db_Service_4f65b721f40b41cc846773d97f31dcdc { get { return "SC_905e916f9e174dbcb3d2f6aaf3d671db_Service_4f65b721f40b41cc846773d97f31dcdc"; } }
-public static string Service_4f65b721f40b41cc846773d97f31dcdc { get { return "Service_4f65b721f40b41cc846773d97f31dcdc"; } }
-public static string Microsoft.Windows.HyperV.VirtualExternalNetwork { get { return "Microsoft.Windows.HyperV.VirtualExternalNetwork"; } }
-public static string Microsoft.Windows.HyperV.VirtualInternalNetwork { get { return "Microsoft.Windows.HyperV.VirtualInternalNetwork"; } }
-public static string Microsoft.Windows.HyperV.VirtualNetworkAdapter { get { return "Microsoft.Windows.HyperV.VirtualNetworkAdapter"; } }
-public static string Microsoft.Windows.Cluster.NodeRole { get { return "Microsoft.Windows.Cluster.NodeRole"; } }
-public static string Microsoft.Windows.Cluster.NodeRole.Group { get { return "Microsoft.Windows.Cluster.NodeRole.Group"; } }
-public static string Microsoft.Windows.Cluster.Resource { get { return "Microsoft.Windows.Cluster.Resource"; } }
-public static string Microsoft.Windows.2008.Cluster.Group { get { return "Microsoft.Windows.2008.Cluster.Group"; } }
-public static string Microsoft.Windows.2008.Cluster.AvailableStorageGroup { get { return "Microsoft.Windows.2008.Cluster.AvailableStorageGroup"; } }
-public static string Microsoft.Windows.2008.Cluster.CoreClusterGroup { get { return "Microsoft.Windows.2008.Cluster.CoreClusterGroup"; } }
-public static string Microsoft.Windows.2008.Cluster.Monitoring.Service { get { return "Microsoft.Windows.2008.Cluster.Monitoring.Service"; } }
-public static string Microsoft.Windows.2008.Cluster.NetworkInterface { get { return "Microsoft.Windows.2008.Cluster.NetworkInterface"; } }
-public static string Microsoft.Windows.2008.Cluster.Node { get { return "Microsoft.Windows.2008.Cluster.Node"; } }
-public static string Microsoft.Windows.2008.R2.Cluster.Monitoring.Service { get { return "Microsoft.Windows.2008.R2.Cluster.Monitoring.Service"; } }             */
+        /// <summary>
+        ///     Gets the system entity.
+        /// </summary>
+        public static string SystemEntity
+        {
+            get
+            {
+                return "System.Entity";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system database.
+        /// </summary>
+        public static string SystemDatabase
+        {
+            get
+            {
+                return "System.Database";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system device.
+        /// </summary>
+        public static string SystemDevice
+        {
+            get
+            {
+                return "System.Device";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system computer.
+        /// </summary>
+        public static string SystemComputer
+        {
+            get
+            {
+                return "System.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system environment.
+        /// </summary>
+        public static string SystemEnvironment
+        {
+            get
+            {
+                return "System.Environment";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system ftp site.
+        /// </summary>
+        public static string SystemFTPSite
+        {
+            get
+            {
+                return "System.FTPSite";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system group.
+        /// </summary>
+        public static string SystemGroup
+        {
+            get
+            {
+                return "System.Group";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system local application.
+        /// </summary>
+        public static string SystemLocalApplication
+        {
+            get
+            {
+                return "System.LocalApplication";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system mobile device.
+        /// </summary>
+        public static string SystemMobileDevice
+        {
+            get
+            {
+                return "System.MobileDevice";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system network adapter.
+        /// </summary>
+        public static string SystemNetworkAdapter
+        {
+            get
+            {
+                return "System.NetworkAdapter";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system device network adapter.
+        /// </summary>
+        public static string SystemDeviceNetworkAdapter
+        {
+            get
+            {
+                return "System.Device.NetworkAdapter";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system generic network adapter.
+        /// </summary>
+        public static string SystemGenericNetworkAdapter
+        {
+            get
+            {
+                return "System.GenericNetworkAdapter";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system network device.
+        /// </summary>
+        public static string SystemNetworkDevice
+        {
+            get
+            {
+                return "System.NetworkDevice";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system operating system.
+        /// </summary>
+        public static string SystemOperatingSystem
+        {
+            get
+            {
+                return "System.OperatingSystem";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system operating system mobile.
+        /// </summary>
+        public static string SystemOperatingSystemMobile
+        {
+            get
+            {
+                return "System.OperatingSystem.Mobile";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system service.
+        /// </summary>
+        public static string SystemService
+        {
+            get
+            {
+                return "System.Service";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system software installation.
+        /// </summary>
+        public static string SystemSoftwareInstallation
+        {
+            get
+            {
+                return "System.SoftwareInstallation";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system user.
+        /// </summary>
+        public static string SystemUser
+        {
+            get
+            {
+                return "System.User";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system domain user.
+        /// </summary>
+        public static string SystemDomainUser
+        {
+            get
+            {
+                return "System.Domain.User";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system web site.
+        /// </summary>
+        public static string SystemWebSite
+        {
+            get
+            {
+                return "System.WebSite";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system software update.
+        /// </summary>
+        public static string SystemSoftwareUpdate
+        {
+            get
+            {
+                return "System.SoftwareUpdate";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft ad group.
+        /// </summary>
+        public static string MicrosoftADGroup
+        {
+            get
+            {
+                return "Microsoft.AD.Group";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft ad user.
+        /// </summary>
+        public static string MicrosoftADUser
+        {
+            get
+            {
+                return "Microsoft.AD.User";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows application component.
+        /// </summary>
+        public static string MicrosoftWindowsApplicationComponent
+        {
+            get
+            {
+                return "Microsoft.Windows.ApplicationComponent";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows computer.
+        /// </summary>
+        public static string MicrosoftWindowsComputer
+        {
+            get
+            {
+                return "Microsoft.Windows.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows client computer.
+        /// </summary>
+        public static string MicrosoftWindowsClientComputer
+        {
+            get
+            {
+                return "Microsoft.Windows.Client.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows computer network adapter.
+        /// </summary>
+        public static string MicrosoftWindowsComputerNetworkAdapter
+        {
+            get
+            {
+                return "Microsoft.Windows.ComputerNetworkAdapter";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows computer role.
+        /// </summary>
+        public static string MicrosoftWindowsComputerRole
+        {
+            get
+            {
+                return "Microsoft.Windows.ComputerRole";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows local application.
+        /// </summary>
+        public static string MicrosoftWindowsLocalApplication
+        {
+            get
+            {
+                return "Microsoft.Windows.LocalApplication";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows user application.
+        /// </summary>
+        public static string MicrosoftWindowsUserApplication
+        {
+            get
+            {
+                return "Microsoft.Windows.UserApplication";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows logical disk.
+        /// </summary>
+        public static string MicrosoftWindowsLogicalDisk
+        {
+            get
+            {
+                return "Microsoft.Windows.LogicalDisk";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows physical disk.
+        /// </summary>
+        public static string MicrosoftWindowsPhysicalDisk
+        {
+            get
+            {
+                return "Microsoft.Windows.PhysicalDisk";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server computer.
+        /// </summary>
+        public static string MicrosoftWindowsServerComputer
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server dc computer.
+        /// </summary>
+        public static string MicrosoftWindowsServerDCComputer
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.DC.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server operating system.
+        /// </summary>
+        public static string MicrosoftWindowsServerOperatingSystem
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.OperatingSystem";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft system center database app monitoring.
+        /// </summary>
+        public static string MicrosoftSystemCenterDatabaseAppMonitoring
+        {
+            get
+            {
+                return "Microsoft.SystemCenter.Database.AppMonitoring";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft system center health service.
+        /// </summary>
+        public static string MicrosoftSystemCenterHealthService
+        {
+            get
+            {
+                return "Microsoft.SystemCenter.HealthService";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft system center agent.
+        /// </summary>
+        public static string MicrosoftSystemCenterAgent
+        {
+            get
+            {
+                return "Microsoft.SystemCenter.Agent";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft system center root management server computers group.
+        /// </summary>
+        public static string MicrosoftSystemCenterRootManagementServerComputersGroup
+        {
+            get
+            {
+                return "Microsoft.SystemCenter.RootManagementServerComputersGroup";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft system center data warehouse.
+        /// </summary>
+        public static string MicrosoftSystemCenterDataWarehouse
+        {
+            get
+            {
+                return "Microsoft.SystemCenter.DataWarehouse";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system physical disk.
+        /// </summary>
+        public static string SystemPhysicalDisk
+        {
+            get
+            {
+                return "System.PhysicalDisk";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server 2008 computer.
+        /// </summary>
+        public static string MicrosoftWindowsServer2008Computer
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.2008.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows hyper v server role.
+        /// </summary>
+        public static string MicrosoftWindowsHyperVServerRole
+        {
+            get
+            {
+                return "Microsoft.Windows.HyperV.ServerRole";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows hyper v virtual machine.
+        /// </summary>
+        public static string MicrosoftWindowsHyperVVirtualMachine
+        {
+            get
+            {
+                return "Microsoft.Windows.HyperV.VirtualMachine";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server 2003 computer.
+        /// </summary>
+        public static string MicrosoftWindowsServer2003Computer
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.2003.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server ad domain.
+        /// </summary>
+        public static string MicrosoftWindowsServerADDomain
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.AD.Domain";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server ad site.
+        /// </summary>
+        public static string MicrosoftWindowsServerADSite
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.AD.Site";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server ad site link.
+        /// </summary>
+        public static string MicrosoftWindowsServerADSiteLink
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.AD.SiteLink";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft sql server db file.
+        /// </summary>
+        public static string MicrosoftSQLServerDBFile
+        {
+            get
+            {
+                return "Microsoft.SQLServer.DBFile";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft sql server agent.
+        /// </summary>
+        public static string MicrosoftSQLServerAgent
+        {
+            get
+            {
+                return "Microsoft.SQLServer.Agent";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft sql server agent job.
+        /// </summary>
+        public static string MicrosoftSQLServerAgentJob
+        {
+            get
+            {
+                return "Microsoft.SQLServer.AgentJob";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft sql server analysis services.
+        /// </summary>
+        public static string MicrosoftSQLServerAnalysisServices
+        {
+            get
+            {
+                return "Microsoft.SQLServer.AnalysisServices";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft sql server db engine.
+        /// </summary>
+        public static string MicrosoftSQLServerDBEngine
+        {
+            get
+            {
+                return "Microsoft.SQLServer.DBEngine";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft sql server database.
+        /// </summary>
+        public static string MicrosoftSQLServerDatabase
+        {
+            get
+            {
+                return "Microsoft.SQLServer.Database";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft sql server reporting services.
+        /// </summary>
+        public static string MicrosoftSQLServerReportingServices
+        {
+            get
+            {
+                return "Microsoft.SQLServer.ReportingServices";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft system center acs collector.
+        /// </summary>
+        public static string MicrosoftSystemCenterACSCollector
+        {
+            get
+            {
+                return "Microsoft.SystemCenter.ACS.Collector";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft system center acs forwarder.
+        /// </summary>
+        public static string MicrosoftSystemCenterACSForwarder
+        {
+            get
+            {
+                return "Microsoft.SystemCenter.ACS.Forwarder";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server 62 computer.
+        /// </summary>
+        public static string MicrosoftWindowsServer62Computer
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.6.2.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server 2008 r 2 computer.
+        /// </summary>
+        public static string MicrosoftWindowsServer2008R2Computer
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.2008.R2.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server ad forest.
+        /// </summary>
+        public static string MicrosoftWindowsServerADForest
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.AD.Forest";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server network adapter.
+        /// </summary>
+        public static string MicrosoftWindowsServerNetworkAdapter
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.NetworkAdapter";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server physical disk.
+        /// </summary>
+        public static string MicrosoftWindowsServerPhysicalDisk
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.PhysicalDisk";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server processor.
+        /// </summary>
+        public static string MicrosoftWindowsServerProcessor
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.Processor";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows cluster.
+        /// </summary>
+        public static string MicrosoftWindowsCluster
+        {
+            get
+            {
+                return "Microsoft.Windows.Cluster";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows cluster virtual server.
+        /// </summary>
+        public static string MicrosoftWindowsClusterVirtualServer
+        {
+            get
+            {
+                return "Microsoft.Windows.Cluster.VirtualServer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the system virtual machine.
+        /// </summary>
+        public static string SystemVirtualMachine
+        {
+            get
+            {
+                return "System.VirtualMachine";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft unix computer.
+        /// </summary>
+        public static string MicrosoftUnixComputer
+        {
+            get
+            {
+                return "Microsoft.Unix.Computer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows internet information services ftp server.
+        /// </summary>
+        public static string MicrosoftWindowsInternetInformationServicesFTPServer
+        {
+            get
+            {
+                return "Microsoft.Windows.InternetInformationServices.FTPServer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows internet information services ftp site.
+        /// </summary>
+        public static string MicrosoftWindowsInternetInformationServicesFTPSite
+        {
+            get
+            {
+                return "Microsoft.Windows.InternetInformationServices.FTPSite";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows internet information services server role.
+        /// </summary>
+        public static string MicrosoftWindowsInternetInformationServicesServerRole
+        {
+            get
+            {
+                return "Microsoft.Windows.InternetInformationServices.ServerRole";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows internet information services web server.
+        /// </summary>
+        public static string MicrosoftWindowsInternetInformationServicesWebServer
+        {
+            get
+            {
+                return "Microsoft.Windows.InternetInformationServices.WebServer";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows internet information services web site.
+        /// </summary>
+        public static string MicrosoftWindowsInternetInformationServicesWebSite
+        {
+            get
+            {
+                return "Microsoft.Windows.InternetInformationServices.WebSite";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server dnsdns domain.
+        /// </summary>
+        public static string MicrosoftWindowsServerDNSDNSDomain
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.DNS.DNSDomain";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server dns zone global.
+        /// </summary>
+        public static string MicrosoftWindowsServerDNSZoneGlobal
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.DNS.Zone.Global";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows server dns server ip address.
+        /// </summary>
+        public static string MicrosoftWindowsServerDNSServerIPAddress
+        {
+            get
+            {
+                return "Microsoft.Windows.Server.DNS.Server.IPAddress";
+            }
+        }
+
+        /// <summary>
+        ///     Gets the microsoft windows clusters.
+        /// </summary>
+        public static string MicrosoftWindowsClusters
+        {
+            get
+            {
+                return "Microsoft.Windows.Clusters";
+            }
+        }
     }
 }

@@ -1,28 +1,49 @@
-﻿#region
-
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Data.SqlClient;
-using System.Linq;
-using System.Reflection;
-using System.Text.RegularExpressions;
-using Foreshow.Helper.Model;
-using Foreshow.Helper.Model.DB;
-using log4net;
-
-#endregion
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="SqlHelper.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   Sql Helper
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 
 namespace Foreshow.Helper.DB
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
+    using System.Data;
+    using System.Data.SqlClient;
+    using System.Linq;
+    using System.Reflection;
+    using System.Text.RegularExpressions;
+
+    using Foreshow.Helper.Model;
+    using Foreshow.Helper.Model.DB;
+
+    using log4net;
+
+    #endregion
+
     /// <summary>
     ///     Sql Helper
     /// </summary>
     public class SqlHelper : ISQLHelper
     {
+        /// <summary>
+        ///     The logger.
+        /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        /// <summary>
+        ///     The _dbsetting.
+        /// </summary>
         private readonly DBSetting _dbsetting;
+
+        /// <summary>
+        ///     The _sqlconn.
+        /// </summary>
         private SqlConnection _sqlconn;
 
         /// <summary>
@@ -30,31 +51,32 @@ namespace Foreshow.Helper.DB
         /// </summary>
         public SqlHelper()
         {
-            _dbsetting = new DBSetting
-            {
-                Database = "master",
-                DataSource = "localhost",
-                Auth = LoginType.WindowsUser
-            };
+            _dbsetting = new DBSetting { Database = "master", DataSource = "localhost", Auth = LoginType.WindowsUser };
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SqlHelper" /> class.
+        /// Initializes a new instance of the <see cref="SqlHelper"/> class.
         /// </summary>
-        /// <param name="dbsetting">The dbsetting.</param>
+        /// <param name="dbsetting">
+        /// The dbsetting.
+        /// </param>
         public SqlHelper(DBSetting dbsetting)
         {
             _dbsetting = dbsetting;
         }
 
         /// <summary>
-        ///     Checks the sp functions exist.
+        /// Checks the sp functions exist.
         /// </summary>
-        /// <param name="spNames">The sp names.</param>
-        /// <returns></returns>
+        /// <param name="spNames">
+        /// The sp names.
+        /// </param>
+        /// <returns>
+        /// The <see cref="OperationStatus"/>.
+        /// </returns>
         public OperationStatus CheckSPFunctionsExist(List<string> spNames)
         {
-            var optStatus = new OperationStatus {Status = true};
+            var optStatus = new OperationStatus { Status = true };
             var existingSP = new List<string>();
             try
             {
@@ -71,26 +93,26 @@ namespace Foreshow.Helper.DB
                 var cmd = new SqlCommand(sqlcmd, _sqlconn);
                 using (var reader = cmd.ExecuteReader())
                     while (reader.Read())
+                    {
                         existingSP.Add(reader.GetOrdinal("Name").ToString());
-                _sqlconn.Close();
-                //IEnumerable<string> difference = spNames.Except(existingSP);
-                //if (!difference.Any()) { }
+                    }
 
+                _sqlconn.Close();
+
+                // IEnumerable<string> difference = spNames.Except(existingSP);
+                // if (!difference.Any()) { }
                 if (existingSP.Count != spNames.Count)
                 {
-                    Logger.Warn("CheckSPFunctionsExist: Number of search SP({0}) not match Database SP({1})"
-                        .FormatString
-                        (
-                            spNames.Count
-                            , existingSP.Count
-                        ));
+                    Logger.Warn(
+                        "CheckSPFunctionsExist: Number of search SP({0}) not match Database SP({1})".FormatString(
+                            spNames.Count, 
+                            existingSP.Count));
                     optStatus.Status = false;
-                    optStatus.Message = "Number of search SP({0}) not match Database SP({1})".FormatString
-                        (
-                            spNames.Count
-                            , existingSP.Count
-                        );
+                    optStatus.Message = "Number of search SP({0}) not match Database SP({1})".FormatString(
+                        spNames.Count, 
+                        existingSP.Count);
                 }
+
                 optStatus.OperationID = existingSP.Count;
 
                 return optStatus;
@@ -108,30 +130,37 @@ namespace Foreshow.Helper.DB
         }
 
         /// <summary>
-        ///     Creates the store procedure.
+        /// Creates the store procedure.
         /// </summary>
-        /// <param name="storeProcedure">The store procedure.</param>
-        /// <returns></returns>
+        /// <param name="storeProcedure">
+        /// The store procedure.
+        /// </param>
+        /// <returns>
+        /// The <see cref="OperationStatus"/>.
+        /// </returns>
         public OperationStatus CreateStoreProcedure(string storeProcedure)
         {
-//            ConnectDataBase();
+            // ConnectDataBase();
             return ExecuteNonQuery(storeProcedure);
         }
 
         /// <summary>
-        ///     Drops the store procedure.
+        /// Drops the store procedure.
         /// </summary>
-        /// <param name="spNames">The sp names.</param>
-        /// <returns></returns>
+        /// <param name="spNames">
+        /// The sp names.
+        /// </param>
+        /// <returns>
+        /// The <see cref="OperationStatus"/>.
+        /// </returns>
         public OperationStatus DropStoreProcedure(List<string> spNames)
         {
-            var optStatus = new OperationStatus {Status = true};
+            var optStatus = new OperationStatus { Status = true };
             try
             {
-//                Logger.Debug("Drop SP: Call Connect Database.");
-//                var connectDataBase = ConnectDataBase();
-//                Logger.Debug("Drop SP: DB Open." + connectDataBase.Message);
-
+                // Logger.Debug("Drop SP: Call Connect Database.");
+                // var connectDataBase = ConnectDataBase();
+                // Logger.Debug("Drop SP: DB Open." + connectDataBase.Message);
                 foreach (var spName in spNames)
                 {
                     var deleteQuery = @"IF OBJECT_ID('{0}') IS NOT NULL
@@ -140,7 +169,9 @@ namespace Foreshow.Helper.DB
                     Logger.Debug("Drop SP: Execute: {0}".FormatString(deleteQuery));
                     var executeNonQuery = ExecuteNonQuery(deleteQuery);
                     if (!executeNonQuery.Status)
+                    {
                         executeNonQuery.DebugPrint();
+                    }
                 }
 
                 Logger.Debug("Drop SP: Call CheckSPFunctionsExist");
@@ -148,23 +179,24 @@ namespace Foreshow.Helper.DB
 
                 if (existingStoreProcedure.OperationID.IsNotNull())
                 {
-                    if ((int) existingStoreProcedure.OperationID == 0)
+                    if ((int)existingStoreProcedure.OperationID == 0)
                     {
                         return optStatus;
                     }
+
                     optStatus.Status = false;
-                    Logger.Debug("Drop SP:Drop Stored Procedure Error. {0} Left in Database.".FormatString(
-                        (int) existingStoreProcedure.OperationID));
+                    Logger.Debug(
+                        "Drop SP:Drop Stored Procedure Error. {0} Left in Database.".FormatString(
+                            (int)existingStoreProcedure.OperationID));
                     optStatus.Message =
                         "Drop Stored Procedure Error. {0} Left in Database.".FormatString(
-                            (int) existingStoreProcedure.OperationID);
+                            (int)existingStoreProcedure.OperationID);
                 }
                 else
                 {
-                    optStatus = existingStoreProcedure; //pass error.
+                    optStatus = existingStoreProcedure; // pass error.
                     optStatus.Status = false;
-                    optStatus.Message =
-                        "Can't get Store Procedure Information.";
+                    optStatus.Message = "Can't get Store Procedure Information.";
                     Logger.Debug("Drop SP: Can't get Store Procedure Information.");
                 }
             }
@@ -183,21 +215,28 @@ namespace Foreshow.Helper.DB
         }
 
         /// <summary>
-        ///     Drops the functions.
+        /// Drops the functions.
         /// </summary>
-        /// <param name="functionNames">The function names.</param>
-        /// <returns></returns>
+        /// <param name="functionNames">
+        /// The function names.
+        /// </param>
+        /// <returns>
+        /// The <see cref="OperationStatus"/>.
+        /// </returns>
         public OperationStatus DropFunctions(List<string> functionNames)
         {
-            var optStatus = new OperationStatus {Status = true};
+            var optStatus = new OperationStatus { Status = true };
             try
             {
-//                ConnectDataBase();
-//                Logger.Debug("DropFunctions: Try to Connect to Database.");
+                // ConnectDataBase();
+                // Logger.Debug("DropFunctions: Try to Connect to Database.");
                 var connectDataBase = ConnectDataBase();
-                if (!connectDataBase.Status) return connectDataBase;
+                if (!connectDataBase.Status)
+                {
+                    return connectDataBase;
+                }
 
-                //_sqlconn.Open();
+                // _sqlconn.Open();
                 Logger.Debug("DropFunctions: SQL Connection Open.");
 
                 foreach (var function in functionNames)
@@ -208,7 +247,8 @@ namespace Foreshow.Helper.DB
                     Logger.Debug("DropFunctions: Execute: {0}".FormatString(deleteQuery));
                     ExecuteNonQuery(deleteQuery);
                 }
-                //_sqlconn.Close();
+
+                // _sqlconn.Close();
                 Logger.Debug("DropFunctions: SQL Connection Closed.");
                 Logger.Debug("DropFunctions: Call CheckSPFunctionsExist.");
                 var existingFunction = CheckSPFunctionsExist(functionNames);
@@ -216,23 +256,26 @@ namespace Foreshow.Helper.DB
                 optStatus.DebugPrint();
                 if (existingFunction.OperationID.IsNotNull())
                 {
-                    if ((int) existingFunction.OperationID == 0)
+                    if ((int)existingFunction.OperationID == 0)
                     {
                         return optStatus;
                     }
+
                     optStatus.Status = false;
                     optStatus.Message =
                         "Drop Stored Procedure Error. {0} Left in Database.".FormatString(
-                            (int) existingFunction.OperationID);
-                    Logger.Debug("DropFunctions: Drop Stored Procedure Error. {0} Left in Database.".FormatString(
-                        (int) existingFunction.OperationID));
+                            (int)existingFunction.OperationID);
+                    Logger.Debug(
+                        "DropFunctions: Drop Stored Procedure Error. {0} Left in Database.".FormatString(
+                            (int)existingFunction.OperationID));
                 }
                 else
                 {
-                    optStatus = existingFunction; //pass error.
+                    optStatus = existingFunction; // pass error.
                     optStatus.Message += "\nCan't get Function list.";
-                    Logger.Debug("DropFunctions: Drop Stored Procedure Error. {0} Left in Database.".FormatString(
-                        (int) existingFunction.OperationID));
+                    Logger.Debug(
+                        "DropFunctions: Drop Stored Procedure Error. {0} Left in Database.".FormatString(
+                            (int)existingFunction.OperationID));
                 }
             }
             catch (SqlException se)
@@ -249,9 +292,73 @@ namespace Foreshow.Helper.DB
             return optStatus;
         }
 
+        /// <summary>
+        /// The execute non query.
+        /// </summary>
+        /// <param name="tsql">
+        /// The tsql.
+        /// </param>
+        /// <returns>
+        /// The <see cref="OperationStatus"/>.
+        /// </returns>
+        public OperationStatus ExecuteNonQuery(string tsql)
+        {
+            var optStatus = new OperationStatus { Status = true };
+            var connectDataBase = ConnectDataBase();
+
+            if (!connectDataBase.Status)
+            {
+                return connectDataBase;
+            }
+
+            if (_sqlconn.State != ConnectionState.Open)
+            {
+                _sqlconn.Open();
+            }
+
+            var sqlCmds = Regex.Split(tsql, @"GO\r\n|GO\n|GO\s+\n|GO\s+\r\n");
+            foreach (var thiscmd in sqlCmds)
+            {
+                try
+                {
+                    if (thiscmd.Trim().Any())
+                    {
+                        var sqlcmd = new SqlCommand();
+                        sqlcmd.CommandText = thiscmd;
+                        sqlcmd.Connection = _sqlconn;
+                        var numAffect = sqlcmd.ExecuteNonQuery();
+                        optStatus.Message = thiscmd + "(" + numAffect + ")";
+                    }
+                }
+                catch (SqlException se)
+                {
+                    Logger.Error("ExecuteNonQuery: SQL Error {0}".FormatString(tsql), se);
+                    return OperationStatus.CreateFromException("Excute Non Query Error " + se.Message, se);
+                }
+                catch (Exception e)
+                {
+                    Logger.Error("ExecuteNonQuery: Error {0}".FormatString(tsql), e);
+                    return OperationStatus.CreateFromException("Excute Non Query Error " + e.Message, e);
+                }
+            }
+
+            if (_sqlconn.State != ConnectionState.Closed)
+            {
+                _sqlconn.Close();
+            }
+
+            return optStatus;
+        }
+
+        /// <summary>
+        ///     The connect data base.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="OperationStatus" />.
+        /// </returns>
         private OperationStatus ConnectDataBase()
         {
-            var optStatus = new OperationStatus {Status = true};
+            var optStatus = new OperationStatus { Status = true };
 
             try
             {
@@ -261,8 +368,8 @@ namespace Foreshow.Helper.DB
                     return optStatus;
                 }
 
-                //Compose and use a connection string
-                //http://blogs.msdn.com/b/cbowen/archive/2007/03/05/sqlconnectionstringbuilder.aspx
+                // Compose and use a connection string
+                // http://blogs.msdn.com/b/cbowen/archive/2007/03/05/sqlconnectionstringbuilder.aspx
                 var csb = new SqlConnectionStringBuilder();
 
                 csb.DataSource = _dbsetting.DataSource;
@@ -276,69 +383,21 @@ namespace Foreshow.Helper.DB
                     csb.UserID = _dbsetting.UserName;
                     csb.Password = _dbsetting.Password;
                 }
+
                 Logger.Debug("ConnectDatabase: Create New Sql Connection: {0}".FormatString(csb.ConnectionString));
                 _sqlconn = new SqlConnection(csb.ConnectionString);
             }
             catch (SqlException se)
             {
-                Logger.Error("ConnectDatabase: SQl Connection Error",
-                    se);
-                return OperationStatus.CreateFromException(
-                    "SQl Connection Error",
-                    se);
+                Logger.Error("ConnectDatabase: SQl Connection Error", se);
+                return OperationStatus.CreateFromException("SQl Connection Error", se);
             }
             catch (Exception ex)
             {
-                Logger.Error("ConnectDatabase: SQl Connection Error",
-                    ex);
-                return OperationStatus.CreateFromException(
-                    "SQl Connection Error",
-                    ex);
+                Logger.Error("ConnectDatabase: SQl Connection Error", ex);
+                return OperationStatus.CreateFromException("SQl Connection Error", ex);
             }
 
-            return optStatus;
-        }
-
-        public OperationStatus ExecuteNonQuery(string tsql)
-        {
-            var optStatus = new OperationStatus {Status = true};
-            var connectDataBase = ConnectDataBase();
-
-            if (!connectDataBase.Status) return connectDataBase;
-            if (_sqlconn.State != ConnectionState.Open) _sqlconn.Open();
-
-            var sqlCmds = Regex.Split(tsql, @"GO\r\n|GO\n|GO\s+\n|GO\s+\r\n");
-            foreach (var thiscmd in sqlCmds)
-            {
-                try
-                {
-                    
-                    if (thiscmd.Trim().Any())
-                    {
-                        
-                        var sqlcmd = new SqlCommand();
-                        sqlcmd.CommandText = thiscmd;
-                        sqlcmd.Connection = _sqlconn;
-                        var numAffect =  sqlcmd.ExecuteNonQuery();
-                        optStatus.Message = thiscmd + "(" + numAffect + ")";
-                    }
-                }
-                catch (SqlException se)
-                {
-                    Logger.Error("ExecuteNonQuery: SQL Error {0}".FormatString(
-                        tsql
-                        ), se);
-                    return OperationStatus.CreateFromException("Excute Non Query Error "+ se.Message , se);
-                }
-                catch (Exception e)
-                {
-                    Logger.Error("ExecuteNonQuery: Error {0}".FormatString(
-                        tsql
-                        ), e);
-                    return OperationStatus.CreateFromException("Excute Non Query Error "+e.Message, e);
-                }
-            }
-            if (_sqlconn.State != ConnectionState.Closed) _sqlconn.Close();
             return optStatus;
         }
     }

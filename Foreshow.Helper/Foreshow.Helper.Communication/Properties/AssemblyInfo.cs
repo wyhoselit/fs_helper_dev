@@ -1,11 +1,25 @@
-﻿using System.Reflection;
-using System.Runtime.CompilerServices;
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="AssemblyInfo.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   AssemblyInfo.cs
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+#region
+
+using System.Reflection;
 using System.Runtime.InteropServices;
 
-// General Information about an assembly is controlled through the following 
-// set of attributes. Change these attribute values to modify the information
-// associated with an assembly.
 using log4net.Config;
+
+// General Information about an assembly is controlled through the following 
+
+// set of attributes. Change these attribute values to modify the information
+
+// associated with an assembly.
+#endregion
 
 [assembly: AssemblyTitle("Foreshow.Helper.Communication")]
 [assembly: AssemblyDescription("")]
@@ -25,17 +39,14 @@ using log4net.Config;
 [assembly: Guid("7f181991-e163-4a00-8aa0-0999488ccded")]
 
 // Version information for an assembly consists of the following four values:
-//
 //      Major Version
 //      Minor Version 
 //      Build Number
 //      Revision
-//
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
 //[assembly: AssemblyVersion("1.2015.06.*")]
 //[assembly: AssemblyFileVersion("1.2015.06.0001")]
-
 [assembly: Repository("Foreshow.Helper.Communication")]
 [assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.Communication.Debug.config", Watch = true)]

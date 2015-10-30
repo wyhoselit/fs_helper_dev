@@ -1,18 +1,41 @@
-﻿#region
-
-using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-#endregion
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="Every8DAccesserTests.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The every 8 d accesser tests.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 
 namespace Foreshow.Helper.Communication.Every8d.Tests
 {
+    #region
+
+    using System;
+
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    #endregion
+
+    /// <summary>
+    /// The every 8 d accesser tests.
+    /// </summary>
     [TestClass]
     public class Every8DAccesserTests
     {
+        /// <summary>
+        /// The _password.
+        /// </summary>
         private string _password = "pwcn";
+
+        /// <summary>
+        /// The _username.
+        /// </summary>
         private string _username = "0958189451";
 
+        /// <summary>
+        /// The send sms test.
+        /// </summary>
         [TestMethod]
         public void SendSmsTest()
         {
@@ -40,6 +63,9 @@ namespace Foreshow.Helper.Communication.Every8d.Tests
             }
         }
 
+        /// <summary>
+        /// The get credit test.
+        /// </summary>
         [TestMethod]
         public void GetCreditTest()
         {

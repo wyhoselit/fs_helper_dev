@@ -1,4 +1,13 @@
-﻿namespace Foreshow.Helper.Communication.Mail
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IMailSenderSettings.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   Mail Server Setting Represent
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace Foreshow.Helper.Communication.Mail
 {
     /// <summary>
     ///     Mail Server Setting Represent

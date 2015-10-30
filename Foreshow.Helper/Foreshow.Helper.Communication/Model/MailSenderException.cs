@@ -1,24 +1,35 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="MailSenderException.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The exception class using for MailSender exceptions
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 
 namespace Foreshow.Helper.Communication.Model
 {
+    #region
+
+    using System;
+
+    #endregion
+
     /// <summary>
-    /// The exception class using for MailSender exceptions
+    ///     The exception class using for MailSender exceptions
     /// </summary>
     [Serializable]
-    public sealed class MailSenderException :Exception
+    public sealed class MailSenderException : Exception
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="MailSenderException"/> class.
         /// </summary>
-        /// <param name="message">The message that describes the error.</param>
-        public MailSenderException(string message):base(message)
+        /// <param name="message">
+        /// The message that describes the error.
+        /// </param>
+        public MailSenderException(string message)
+            : base(message)
         {
-            
         }
     }
 }

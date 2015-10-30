@@ -1,14 +1,30 @@
-﻿#region
-
-using CsvHelper.Configuration;
-using Foreshow.Helper.FET.Model;
-
-#endregion
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="FetSocketTrapCsvMapping.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The fet socket trap data map.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 
 namespace Foreshow.Helper.FET.Helpers
 {
+    #region
+
+    using CsvHelper.Configuration;
+
+    using Foreshow.Helper.FET.Model;
+
+    #endregion
+
+    /// <summary>
+    /// The fet socket trap data map.
+    /// </summary>
     public sealed class FetSocketTrapDataMap : CsvClassMap<FetSocketTrap>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FetSocketTrapDataMap"/> class.
+        /// </summary>
         public FetSocketTrapDataMap()
         {
             Map(m => m.TimeStamp).Index(0).TypeConverter<DateTimeISO8601Converter>();

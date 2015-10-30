@@ -1,10 +1,25 @@
-﻿using System.Reflection;
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="AssemblyInfo.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   AssemblyInfo.cs
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+#region
+
+using System.Reflection;
 using System.Runtime.InteropServices;
 
-// General Information about an assembly is controlled through the following
-// set of attributes. Change these attribute values to modify the information
-// associated with an assembly.
 using log4net.Config;
+
+// General Information about an assembly is controlled through the following
+
+// set of attributes. Change these attribute values to modify the information
+
+// associated with an assembly.
+#endregion
 
 [assembly: AssemblyTitle("Foreshow Helper Model")]
 [assembly: AssemblyDescription("Foreshow Helper Model")]
@@ -24,15 +39,11 @@ using log4net.Config;
 [assembly: Guid("8748a953-ff07-4d43-88d8-4851d0fd64c4")]
 
 // Version information for an assembly consists of the following four values:
-//
 //      Major Version
 //      Minor Version
 //      Build Number
 //      Revision
-//
-[assembly: AssemblyVersion("1.2015.15301.0755")]
-[assembly: AssemblyFileVersion("1.2015.15301.0755")]
-
+[assembly: AssemblyVersion("1.2015.15303.0815")]
+[assembly: AssemblyFileVersion("1.2015.15303.0815")]
 [assembly: Repository("Foreshow.Helper.Model")]
 [assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.dll.config", Watch = true)]
-

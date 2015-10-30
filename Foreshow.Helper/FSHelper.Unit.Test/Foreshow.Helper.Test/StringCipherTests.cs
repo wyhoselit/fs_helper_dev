@@ -1,15 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="StringCipherTests.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The string cipher tests.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
 namespace Foreshow.Helper.Tests
 {
+    #region
+
+    using System;
+
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    #endregion
+
+    /// <summary>
+    /// The string cipher tests.
+    /// </summary>
     [TestClass()]
     public class StringCipherTests
     {
+        /// <summary>
+        /// The encrypt test.
+        /// </summary>
         [TestMethod()]
         public void EncryptTest()
         {
@@ -21,21 +37,21 @@ namespace Foreshow.Helper.Tests
 
             Console.WriteLine(password.Encrypt(passcode));
             Console.WriteLine(encrypt.Decrypt(passcode));
-            
         }
 
+        /// <summary>
+        /// The encrypt without passcode test.
+        /// </summary>
         [TestMethod()]
         public void EncryptWithoutPasscodeTest()
         {
             var password = "foreshow97417849";
-            
 
             var encrypt = password.Encrypt();
             Assert.AreEqual(password, encrypt.Decrypt());
 
             Console.WriteLine(password.Encrypt());
             Console.WriteLine(encrypt.Decrypt());
-
         }
     }
 }

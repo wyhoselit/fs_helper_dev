@@ -1,24 +1,51 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper.FET.Helpers;
-using Foreshow.Helper.FET.Model;
-using Foreshow.Helper.Model;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="LogFileConfigurationExtensionsTests.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The log file configuration extensions tests.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
 namespace Foreshow.Helper.FET.Helpers.Tests
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
+
+    using Foreshow.Helper.FET.Model;
+    using Foreshow.Helper.Model;
+
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    #endregion
+
+    /// <summary>
+    /// The log file configuration extensions tests.
+    /// </summary>
     [TestClass]
     public class LogFileConfigurationExtensionsTests
     {
+        /// <summary>
+        /// The config.
+        /// </summary>
         private static readonly LogFileConfiguration CONFIG = new LogFileConfiguration
-        {
-            LogFolder = @"SampleLog\Traffic"
-        };
-        RawAsyncEngine rawEngine = new RawAsyncEngine(CONFIG);
+                                                                  {
+                                                                      LogFolder =
+                                                                          @"SampleLog\Traffic"
+                                                                  };
 
+        /// <summary>
+        /// The raw engine.
+        /// </summary>
+        private RawAsyncEngine rawEngine = new RawAsyncEngine(CONFIG);
+
+        /// <summary>
+        /// The add or update current file test.
+        /// </summary>
         [TestMethod()]
         [TestCategory("Traffic.Log.Index")]
         public void AddOrUpdateCurrentFileTest()
@@ -29,20 +56,19 @@ namespace Foreshow.Helper.FET.Helpers.Tests
             var currentLog = getIndex.GetCurrentIndex(logFileName);
 
             CONFIG.AddOrUpdateCurrentFile(
-                currentLog.CurrentFileName,
-                logFileName + "." +LogProcessState.Lock.ToString(),
-                LogProcessState.Lock,
-                "Test"
-                );
-            
+                currentLog.CurrentFileName, 
+                logFileName + "." + LogProcessState.Lock.ToString(), 
+                LogProcessState.Lock, 
+                "Test");
 
             getIndex = CONFIG.GetIndexFile();
-            Console.WriteLine("{0} : Info",logFileName);
-            Console.WriteLine(getIndex
-                .GetCurrentIndex(logFileName)
-                .ToJson(JsonFormatting.Indented));
+            Console.WriteLine("{0} : Info", logFileName);
+            Console.WriteLine(getIndex.GetCurrentIndex(logFileName).ToJson(JsonFormatting.Indented));
         }
 
+        /// <summary>
+        /// The update index file test.
+        /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Log.Index")]
         public void UpdateIndexFileTest()
@@ -54,53 +80,55 @@ namespace Foreshow.Helper.FET.Helpers.Tests
 
             Console.WriteLine("Current Index Context");
             Console.WriteLine(
-                rawEngine.Configuration.IndexFile
-                .ReadJsonFile<List<LogFileIndex>>()
-                .ToJson(JsonFormatting.Indented));
+                rawEngine.Configuration.IndexFile.ReadJsonFile<List<LogFileIndex>>().ToJson(JsonFormatting.Indented));
         }
 
-        class Myclass
-        {
-            public string name { get; set; }
-            public decimal age { get; set; }
-        }
-
-//        [TestMethod]
+        // [TestMethod]
+        /// <summary>
+        /// The test updatelist.
+        /// </summary>
         public void TestUpdatelist()
         {
-            var list = new List<Myclass> { new Myclass { name = "di", age = 0 }, new Myclass { name = "marks", age = 0 }, new Myclass { name = "grade", age = 0 } };
+            var list = new List<Myclass>
+                           {
+                               new Myclass { name = "di", age = 0 }, 
+                               new Myclass { name = "marks", age = 0 }, 
+                               new Myclass { name = "grade", age = 0 }
+                           };
             list.Where(w => w.name == "di").ToList().ForEach(i => i.age = 10);
             list.ForEach(i => Console.WriteLine(i.name + ":" + i.age));
 
-            var updateClass = new Myclass {name = "marks", age = 5};
-            list.Where(w => w.name == updateClass.name)
-                .Select(i =>
-                {
-                    i.name = updateClass.name;
-                    i.age = updateClass.age;
-                    return i;
-                }).ToList();
+            var updateClass = new Myclass { name = "marks", age = 5 };
+            list.Where(w => w.name == updateClass.name).Select(
+                i =>
+                    {
+                        i.name = updateClass.name;
+                        i.age = updateClass.age;
+                        return i;
+                    }).ToList();
 
             list.ForEach(i => Console.WriteLine(i.name + ":" + i.age));
-
         }
 
+        /// <summary>
+        /// The log file process test.
+        /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Log.Index")]
         public void LogFileProcessTest()
         {
             var indexFiles = rawEngine.Configuration.GetIndexFile();
-            
-            Console.WriteLine("Number of index: #{0}",indexFiles.Count);
+
+            Console.WriteLine("Number of index: #{0}", indexFiles.Count);
 
             var currentFile = indexFiles[0].CurrentFileName;
-            Console.WriteLine("current file name: {0}",indexFiles[0].FileName);
+            Console.WriteLine("current file name: {0}", indexFiles[0].FileName);
 
             var processFile = rawEngine.Configuration.LogFileProcess(currentFile, LogProcessState.Lock);
 
-            Console.WriteLine("LockFile: {0}",processFile);
-            
-            Assert.AreEqual(true,File.Exists(processFile));
+            Console.WriteLine("LockFile: {0}", processFile);
+
+            Assert.AreEqual(true, File.Exists(processFile));
 
             processFile = rawEngine.Configuration.LogFileProcess(processFile, LogProcessState.Success);
 
@@ -119,25 +147,45 @@ namespace Foreshow.Helper.FET.Helpers.Tests
             Console.WriteLine("Add File: {0}", processFile);
 
             Assert.AreEqual(true, File.Exists(processFile));
-            //Assert.Fail();
+
+            // Assert.Fail();
         }
 
+        /// <summary>
+        /// The clean history test.
+        /// </summary>
         [TestMethod()]
         public void CleanHistoryTest()
         {
-            
             rawEngine.Configuration.CleanHistory();
             rawEngine.Configuration.LogFolderInformation();
         }
 
+        /// <summary>
+        /// The save index file test.
+        /// </summary>
         [TestMethod()]
         public void SaveIndexFileTest()
         {
             var emptyEngine = new RawAsyncEngine();
             emptyEngine.Configuration.LogIndex = new List<LogFileIndex>();
             emptyEngine.Configuration.SaveIndexFile();
-
         }
 
+        /// <summary>
+        /// The myclass.
+        /// </summary>
+        private class Myclass
+        {
+            /// <summary>
+            /// Gets or sets the name.
+            /// </summary>
+            public string name { get; set; }
+
+            /// <summary>
+            /// Gets or sets the age.
+            /// </summary>
+            public decimal age { get; set; }
+        }
     }
 }

@@ -1,45 +1,70 @@
-﻿#region
-
-using System;
-using System.Reflection;
-using log4net;
-
-#endregion
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="IntExtensions.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   Integer Extensions
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 
 namespace Foreshow.Helper
 {
+    #region
+
+    using System;
+    using System.Reflection;
+
+    using log4net;
+
+    #endregion
+
     /// <summary>
     ///     Integer Extensions
     /// </summary>
     public static class IntExtensions
     {
+        /// <summary>
+        ///     The logger.
+        /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
-        ///     Nexts the double.
+        /// Nexts the double.
         /// </summary>
-        /// <param name="random">The random.</param>
-        /// <param name="minValue">The minimum value.</param>
-        /// <param name="maxValue">The maximum value.</param>
-        /// <returns></returns>
-        public static double NextDouble(this Random random,
-            double minValue,
-            double maxValue)
+        /// <param name="random">
+        /// The random.
+        /// </param>
+        /// <param name="minValue">
+        /// The minimum value.
+        /// </param>
+        /// <param name="maxValue">
+        /// The maximum value.
+        /// </param>
+        /// <returns>
+        /// The <see cref="double"/>.
+        /// </returns>
+        public static double NextDouble(this Random random, double minValue, double maxValue)
         {
-            return random.NextDouble()*(Math.Abs(maxValue - minValue)) + minValue;
+            return random.NextDouble() * Math.Abs(maxValue - minValue) + minValue;
         }
 
         /// <summary>
-        ///     Percents the specified input.
+        /// Percents the specified input.
         /// </summary>
-        /// <param name="input">The input.</param>
-        /// <param name="total">The total.</param>
-        /// <returns></returns>
+        /// <param name="input">
+        /// The input.
+        /// </param>
+        /// <param name="total">
+        /// The total.
+        /// </param>
+        /// <returns>
+        /// The <see cref="double"/>.
+        /// </returns>
         public static double Percent(this int input, int total)
         {
             try
             {
-                return (double) (input)/total;
+                return (double)input / total;
             }
             catch (DivideByZeroException)
             {
@@ -52,57 +77,72 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        ///     Tries the get double.
+        /// Tries the get double.
         /// </summary>
-        /// <param name="val">The value.</param>
-        /// <returns></returns>
+        /// <param name="val">
+        /// The value.
+        /// </param>
+        /// <returns>
+        /// The <see cref="double"/>.
+        /// </returns>
         public static double TryGetDouble(this string val)
         {
-            //http://stackoverflow.com/questions/16613224/can-i-use-a-tryparse-inside-linq-comparable
+            // http://stackoverflow.com/questions/16613224/can-i-use-a-tryparse-inside-linq-comparable
             double d;
             var success = double.TryParse(val, out d);
             return success ? d : double.MinValue;
         }
 
-
         /// <summary>
-        ///     To the int16.
+        /// To the int16.
         /// </summary>
-        /// <param name="value">The value.</param>
-        /// <returns></returns>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <returns>
+        /// The <see cref="long"/>.
+        /// </returns>
         public static long ToInt16(this string value)
         {
-            Int16 result;
+            short result;
 
-            var success = Int16.TryParse(value, out result);
+            var success = short.TryParse(value, out result);
 
-            return success ? result : Int16.MinValue;
+            return success ? result : short.MinValue;
         }
 
         /// <summary>
-        ///     To the int32.
+        /// To the int32.
         /// </summary>
-        /// <param name="value">The value.</param>
-        /// <returns></returns>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <returns>
+        /// The <see cref="long"/>.
+        /// </returns>
         public static long ToInt32(this string value)
         {
-            Int32 result;
-            var success = Int32.TryParse(value, out result);
+            int result;
+            var success = int.TryParse(value, out result);
 
-            return success ? result : Int32.MinValue;
+            return success ? result : int.MinValue;
         }
 
         /// <summary>
-        ///     To the int64.
+        /// To the int64.
         /// </summary>
-        /// <param name="value">The value.</param>
-        /// <returns></returns>
+        /// <param name="value">
+        /// The value.
+        /// </param>
+        /// <returns>
+        /// The <see cref="long"/>.
+        /// </returns>
         public static long ToInt64(this string value)
         {
-            Int64 result;
-            var success = Int64.TryParse(value, out result);
+            long result;
+            var success = long.TryParse(value, out result);
 
-            return success ? result : Int64.MinValue;
+            return success ? result : long.MinValue;
         }
     }
 }

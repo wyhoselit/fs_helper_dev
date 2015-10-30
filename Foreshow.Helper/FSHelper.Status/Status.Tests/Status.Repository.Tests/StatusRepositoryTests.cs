@@ -1,12 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="StatusRepositoryTests.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The status repository tests.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 
 namespace Status.Repository.Tests
 {
-    class StatusRepositoryTests
+    /// <summary>
+    /// The status repository tests.
+    /// </summary>
+    internal class StatusRepositoryTests
     {
     }
 }

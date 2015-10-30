@@ -1,13 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="LevelIndicatorHelper.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The level indicator helper.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 
 namespace Foreshow.Helper.Status
 {
+    /// <summary>
+    /// The level indicator helper.
+    /// </summary>
     public class LevelIndicatorHelper
     {
-
     }
 }

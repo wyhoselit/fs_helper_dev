@@ -1,39 +1,61 @@
-﻿#region
-
-using System;
-using Foreshow.Helper.Model;
-using log4net;
-using Microsoft.Win32;
-
-#endregion
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="RegistryHelper.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   Registry Helper
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 
 namespace Foreshow.Helper.Windows
 {
+    #region
+
+    using System;
+
+    using Foreshow.Helper.Model;
+
+    using log4net;
+
+    using Microsoft.Win32;
+
+    #endregion
+
     /// <summary>
     ///     Registry Helper
     /// </summary>
     public class RegistryHelper : IRegistryHelper
     {
-        private static readonly ILog Logger = LogManager.GetLogger(typeof (RegistryHelper));
-
+        /// <summary>
+        ///     The logger.
+        /// </summary>
+        private static readonly ILog Logger = LogManager.GetLogger(typeof(RegistryHelper));
 
         /// <summary>
-        ///     Reading Registry key.
+        /// Reading Registry key.
         /// </summary>
-        /// <param name="rk">The Registry key</param>
-        /// <param name="subKey">The sub key.</param>
-        /// <param name="keyName">Name of the key.</param>
-        /// <returns></returns>
+        /// <param name="rk">
+        /// The Registry key
+        /// </param>
+        /// <param name="subKey">
+        /// The sub key.
+        /// </param>
+        /// <param name="keyName">
+        /// Name of the key.
+        /// </param>
+        /// <returns>
+        /// The <see cref="OperationStatus"/>.
+        /// </returns>
         public OperationStatus RegistryRead(RegistryKey rk, string subKey, string keyName)
         {
-            var optStatus = new OperationStatus {Status = true};
+            var optStatus = new OperationStatus { Status = true };
 
             // Open a subKey as read-only
             try
             {
                 var rkSubKey = rk.OpenSubKey(subKey);
-                // If the RegistrySubKey doesn't exist -> (null)
 
+                // If the RegistrySubKey doesn't exist -> (null)
                 Logger.Debug("OpensubKey: {0}".FormatString(subKey));
                 if (rkSubKey.IsNull())
                 {
@@ -41,6 +63,7 @@ namespace Foreshow.Helper.Windows
                     optStatus.Status = false;
                     return optStatus;
                 }
+
                 // If the RegistryKey exists I get its value
                 if (rkSubKey.GetValue(keyName.ToUpper()).IsNull())
                 {
@@ -57,12 +80,10 @@ namespace Foreshow.Helper.Windows
             }
             catch (Exception e)
             {
-                Logger.Error(
-                    "Reading registry Fail: {0}".FormatString(keyName.ToUpper())
-                    , e);
+                Logger.Error("Reading registry Fail: {0}".FormatString(keyName.ToUpper()), e);
                 return OperationStatus.CreateFromException(
-                    "Reading registry Fail: {0}".FormatString(keyName.ToUpper())
-                    , e);
+                    "Reading registry Fail: {0}".FormatString(keyName.ToUpper()), 
+                    e);
             }
         }
     }

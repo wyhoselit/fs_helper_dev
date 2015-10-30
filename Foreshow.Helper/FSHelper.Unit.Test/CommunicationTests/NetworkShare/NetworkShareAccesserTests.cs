@@ -1,16 +1,32 @@
-﻿#region
-
-using System;
-using System.IO;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-#endregion
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="NetworkShareAccesserTests.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The network share accesser tests.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
 
 namespace Foreshow.Helper.Communication.NetworkShare.Tests
 {
+    #region
+
+    using System;
+    using System.IO;
+
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    #endregion
+
+    /// <summary>
+    /// The network share accesser tests.
+    /// </summary>
     [TestClass]
     public class NetworkShareAccesserTests
     {
+        /// <summary>
+        /// The access test 115.
+        /// </summary>
         [TestMethod]
         public void AccessTest115()
         {
@@ -22,13 +38,9 @@ namespace Foreshow.Helper.Communication.NetworkShare.Tests
             var remotePath = @"C:\Foreshow.Reports.Package\Tools\md5summer.exe".ToUncPath(remote_computer);
             Console.WriteLine(remotePath);
 
-
             try
             {
-                using (NetworkShareAccesser.Access(remote_computer,
-                    domain,
-                    username,
-                    password))
+                using (NetworkShareAccesser.Access(remote_computer, domain, username, password))
                 {
                     var copyFile = @"D:\Downloads\" + remotePath.GetFileName();
                     File.Copy(remotePath, copyFile);
@@ -46,6 +58,9 @@ namespace Foreshow.Helper.Communication.NetworkShare.Tests
             }
         }
 
+        /// <summary>
+        /// The access test h v 01.
+        /// </summary>
         [TestMethod]
         public void AccessTestHV01()
         {
@@ -57,13 +72,9 @@ namespace Foreshow.Helper.Communication.NetworkShare.Tests
             var remotePath = @"TMP\test.txt".ToUncPath(remote_computer);
             Console.WriteLine(remotePath);
 
-
             try
             {
-                using (NetworkShareAccesser.Access(remote_computer,
-                    domain,
-                    username,
-                    password))
+                using (NetworkShareAccesser.Access(remote_computer, domain, username, password))
                 {
                     var copyFile = @"D:\Downloads\" + remotePath.GetFileName();
                     File.Copy(remotePath, copyFile);
