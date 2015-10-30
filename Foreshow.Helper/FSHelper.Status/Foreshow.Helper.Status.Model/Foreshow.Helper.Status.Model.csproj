@@ -48,7 +48,6 @@
     <Reference Include="System.Security" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
   </ItemGroup>
@@ -74,10 +73,6 @@
     <None Include="FSDeveloperSigned.pfx" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
-      <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
-      <Name>Foreshow.Helper.Model</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\Foreshow.Helper.Repository\Foreshow.Helper.Repository.csproj">
       <Project>{4b4f9f05-a4b9-4807-b34f-ad233c7efe83}</Project>
       <Name>Foreshow.Helper.Repository</Name>

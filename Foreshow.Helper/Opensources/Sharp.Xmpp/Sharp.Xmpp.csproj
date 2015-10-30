@@ -57,7 +57,7 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.pfx</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="ARSoft.Tools.Net, Version=2.1.0.0, Culture=neutral, PublicKeyToken=1940454cd762ec57, processorArchitecture=MSIL">
@@ -239,6 +239,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <None Include="FSDeveloperSigned.pfx" />
     <None Include="Sharp.Xmpp.Debug.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

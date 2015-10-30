@@ -10,29 +10,17 @@ namespace Foreshow.Helper.FET.Model
     public class TrafficNode : TrafficNodeInfo
     {
         private DateTime _retrievalDateTime = DateTime.Now;
-
         public DateTime Time { get; set; }
-
         public double? CpuLoading { get; set; }
         public double? MemoryLoading { get; set; }
-
-
         public double? InterfaceInboundPPS { get; set; }
-
         public double? InterfaceOutboundPPS { get; set; }
-
         public double? UniversalInboundErrorPDU { get; set; }
-
         public double? UniversalOutboundErrorPDU { get; set; }
-
         public double? UniversalThroughputInboundBPS { get; set; }
-
         public double? UniversalThroughputOutboundBPS { get; set; }
-
         public double? JuniperUtilAvgCpu { get; set; }
-
         public double? JuniperUtilAvgMem { get; set; }
-
         public double? JuniperFlowsAvgCurrent { get; set; }
 
         public DateTime RetrievalDateTime
@@ -42,7 +30,6 @@ namespace Foreshow.Helper.FET.Model
         }
 
         public bool ReadyToDelete { get; set; }
-
         //public virtual List<TrafficNodeData> TrafficNodeDatas { get; set; }
 
         public virtual string Information
