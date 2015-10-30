@@ -98,8 +98,8 @@
       <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
       <Name>Foreshow.Helper</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Resources\Sharp.Xmpp\Sharp.Xmpp.csproj">
-      <Project>{9ea99e39-8c5c-4f69-9f3f-8e3074c518fa}</Project>
+    <ProjectReference Include="..\Opensources\Sharp.Xmpp\Sharp.Xmpp.csproj">
+      <Project>{49f0e3cd-8970-4daf-b2f9-0bdec34d8904}</Project>
       <Name>Sharp.Xmpp</Name>
     </ProjectReference>
   </ItemGroup>
