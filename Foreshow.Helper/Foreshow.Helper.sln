@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.23107.0
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper", "Foreshow.Helper\Foreshow.Helper.csproj", "{61A9AC6C-6464-4435-A98F-983E5D4D53DD}"
 EndProject
@@ -81,6 +81,12 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Opensources", "Opensources", "{554F79B2-36CC-4B34-BD9F-D27770092EBB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sharp.Xmpp", "Opensources\Sharp.Xmpp\Sharp.Xmpp.csproj", "{49F0E3CD-8970-4DAF-B2F9-0BDEC34D8904}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FSHelper.Nagios", "FSHelper.Nagios", "{B48A314F-AECE-4C39-9C19-6E44E4D160D6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Nagios.Repository", "FSHelper.Nagios\FSHelper.Nagios.Repository\FSHelper.Nagios.Repository.csproj", "{9B0DD1AD-7DBC-49D2-B395-E1E32F5FC266}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Nagios.Model", "FSHelper.Nagios.Model\FSHelper.Nagios.Model.csproj", "{7DF59AA5-1188-4F5A-BF74-797588DD8357}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -218,6 +224,18 @@ Global
 		{49F0E3CD-8970-4DAF-B2F9-0BDEC34D8904}.Release|Any CPU.Build.0 = Release|Any CPU
 		{49F0E3CD-8970-4DAF-B2F9-0BDEC34D8904}.Release|x86.ActiveCfg = Release|x86
 		{49F0E3CD-8970-4DAF-B2F9-0BDEC34D8904}.Release|x86.Build.0 = Release|x86
+		{9B0DD1AD-7DBC-49D2-B395-E1E32F5FC266}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9B0DD1AD-7DBC-49D2-B395-E1E32F5FC266}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9B0DD1AD-7DBC-49D2-B395-E1E32F5FC266}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{9B0DD1AD-7DBC-49D2-B395-E1E32F5FC266}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9B0DD1AD-7DBC-49D2-B395-E1E32F5FC266}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9B0DD1AD-7DBC-49D2-B395-E1E32F5FC266}.Release|x86.ActiveCfg = Release|Any CPU
+		{7DF59AA5-1188-4F5A-BF74-797588DD8357}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7DF59AA5-1188-4F5A-BF74-797588DD8357}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7DF59AA5-1188-4F5A-BF74-797588DD8357}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7DF59AA5-1188-4F5A-BF74-797588DD8357}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7DF59AA5-1188-4F5A-BF74-797588DD8357}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7DF59AA5-1188-4F5A-BF74-797588DD8357}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -250,6 +268,8 @@ Global
 		{8CA088BD-83E4-4A31-B9ED-128D8D71E938} = {08BEC2FA-8D52-44A6-A70E-FF63FAE61505}
 		{F70CB54D-2E8E-4F1E-902F-1B3BC0E52E25} = {08BEC2FA-8D52-44A6-A70E-FF63FAE61505}
 		{49F0E3CD-8970-4DAF-B2F9-0BDEC34D8904} = {554F79B2-36CC-4B34-BD9F-D27770092EBB}
+		{9B0DD1AD-7DBC-49D2-B395-E1E32F5FC266} = {B48A314F-AECE-4C39-9C19-6E44E4D160D6}
+		{7DF59AA5-1188-4F5A-BF74-797588DD8357} = {B48A314F-AECE-4C39-9C19-6E44E4D160D6}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.2\lib\NET35
