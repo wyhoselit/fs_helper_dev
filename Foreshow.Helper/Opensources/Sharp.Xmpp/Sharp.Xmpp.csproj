@@ -243,7 +243,6 @@
     <None Include="Sharp.Xmpp.Debug.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="FSDeveloperSigned.snk" />
     <None Include="License.md" />
     <None Include="packages.config" />
     <None Include="Readme.md" />

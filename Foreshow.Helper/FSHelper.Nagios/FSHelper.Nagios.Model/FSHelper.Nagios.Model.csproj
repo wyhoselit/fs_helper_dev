@@ -45,8 +45,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="MySqlDbSetting.cs" />
     <Compile Include="NagiosService.cs" />
     <Compile Include="NagiosServices.cs" />
+    <Compile Include="NagiosServicesCache.cs" />
     <Compile Include="NagoisConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -15,11 +15,14 @@ namespace FSHelper.Nagios.Repository.Tests
         public void GetServiceDataTest()
         {
             var nagiosConfig = new NagiosConfiguration(
-                "localhost", "nagios", "nagios", "nagios"
+                "localhost", 3306, "nagios", "nagios", "nagios"
                 );
             var nagiosRepo = new NagiosRepository(nagiosConfig);
-
             var data = nagiosRepo.GetServiceData();
+            Console.WriteLine("# of data: " + data.Count);
+
+            data = nagiosRepo.GetServiceData();
+            Console.WriteLine("# of data: " + data.Count);
 
         }
     }
