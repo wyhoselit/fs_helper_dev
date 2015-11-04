@@ -103,7 +103,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="FSDeveloperSigned.pfx" />
-    <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup />
