@@ -57,7 +57,21 @@ namespace Foreshow.Helper.FET.Model
                 .ForMember(dest => dest.JuniperUtilAvgMem, m => m.MapFrom(v => v.JuniperUtilAvgMem.TryGetDouble()))
                 .ForMember(
                     dest => dest.JuniperFlowsAvgCurrent, 
-                    m => m.MapFrom(v => v.JuniperFlowsAvgCurrent.TryGetDouble()));
+                    m => m.MapFrom(v => v.JuniperFlowsAvgCurrent.TryGetDouble()))
+                .ForMember(
+                    dest => dest.GenericUptime,
+                    m => m.MapFrom(v => v.GenericUptime))
+                .ForMember(
+                    dest => dest.GenericAdminStatus,
+                    m => m.MapFrom(v => v.GenericAdminStatus))
+                .ForMember(
+                    dest => dest.SpecificOperStatus,
+                    m => m.MapFrom(v => v.SpecificOperStatus))
+                .ForMember(
+                    dest => dest.SpecificJuniperReRole,
+                    m => m.MapFrom(v => v.SpecificJuniperReRole))
+
+                    ;
         }
     }
 }

@@ -1,0 +1,62 @@
+﻿
+
+
+namespace Foreshow.Helper.Repository
+{
+    using System;
+    using System.Runtime.Caching;
+    using Newtonsoft.Json;
+    /// <summary>
+    /// Usage:
+    /// var order = _cache.GetOrSet(
+    ///   () => _session.Set<Order>().SingleOrDefault(o => o.Id == orderId)
+    /// , new { id = orderId }
+    /// , TimeSpan.Minute(10)
+    /// );
+
+    /// cacheProvider.GetOrSet("cache key", (delegate method if cache is empty));
+    /// var products=cacheService.GetOrSet("catalog.products", ()=>productRepository.GetAll())
+    /// </summary>
+    public class InMemoryCache : ICache
+    {
+        //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
+
+        private static readonly object CacheLockObject = new object();
+
+        public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration) where T : class
+        {
+            string cacheKey = GetCacheKey(getItemCallback, dependsOn);
+            T item = MemoryCache.Default.Get(cacheKey) as T;
+            if (item == null)
+            {
+                lock (CacheLockObject)
+                {
+                    item = getItemCallback();
+                    MemoryCache.Default.Add(cacheKey, item, DateTime.Now.Add(duration));
+                }
+            }
+            return item;
+        }
+
+        private string GetCacheKey<T>(Func<T> itemCallback, object dependsOn) where T : class
+        {
+            var serializedDependants = JsonConvert.SerializeObject(dependsOn);
+            var methodType = itemCallback.GetType();
+            return methodType.FullName + serializedDependants;
+        }
+
+
+        public T GetOrSet<T>(string cacheKey, Func<T> getItemCallback, TimeSpan duration) where T : class
+        {
+            T item = MemoryCache.Default.Get(cacheKey) as T;
+            if (item == null)
+            {
+                item = getItemCallback();
+                MemoryCache.Default.Add(cacheKey, item, DateTime.Now.Add(duration));
+            }
+            return item;
+        }
+    }
+
+
+}

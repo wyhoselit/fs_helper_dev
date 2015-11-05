@@ -33,8 +33,8 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2015.15308.1223")]
-[assembly: AssemblyFileVersion("1.2015.15308.1223")]
+[assembly: AssemblyVersion("1.2015.15309.0434")]
+[assembly: AssemblyFileVersion("1.2015.15309.0434")]
 
 [assembly: Repository("FSHelper.Status.Repository")]
 [assembly: XmlConfigurator(ConfigFile = @"FS.Helper.Nagios.Repository.Debug.config", Watch = true)]

@@ -18,10 +18,10 @@ namespace FSHelper.Nagios.Repository.Tests
                 "localhost", 3306, "nagios", "nagios", "nagios"
                 );
             var nagiosRepo = new NagiosRepository(nagiosConfig);
-            var data = nagiosRepo.GetServiceData();
+            var data = nagiosRepo.GetAllServiceData();
             Console.WriteLine("# of data: " + data.Count);
 
-            data = nagiosRepo.GetServiceData();
+            data = nagiosRepo.GetAllServiceData();
             Console.WriteLine("# of data: " + data.Count);
 
         }

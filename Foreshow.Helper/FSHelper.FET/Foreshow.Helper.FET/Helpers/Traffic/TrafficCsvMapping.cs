@@ -64,6 +64,20 @@ namespace Foreshow.Helper.FET.Helpers
         /// </summary>
         public TrafficNodeDataMap()
         {
+            /// group	id	time	
+            /// avg(AP~Generic~Universal~FET~Generic~Common CPU Utilization Loading)	
+            /// avg(AP~Generic~Universal~FET~Generic~Common MEMORY Utilization Loading)	
+            /// avg(AP~Generic~Interface~Inbound Unicast (pps))	avg(AP~Generic~Interface~Outbound Unicast (pps))	
+            /// avg(AP~Generic~Universal~Errors~Inbound Errors (PDUs))	avg(AP~Generic~Universal~Errors~Outbound Errors (PDUs))	
+            /// avg(AP~Generic~Universal~Throughput~Inbound Throughput (bps))	
+            /// avg(AP~Generic~Universal~Throughput~Outbound Throughput (bps))	
+            /// avg(AP~Generic~Universal~FET~Specific~Juniper_UTIL_CPU)	avg(AP~Generic~Universal~FET~Specific~Juniper_UTIL_MEM)	
+            /// avg(AP~Generic~Universal~FET~Specific~Juniper_FLOWS_CURRENT)	
+            /// avg(AP~Generic~Universal~FET~Generic~Uptime)	avg(AP~Generic~Universal~FET~Generic~adminStatus)	
+            /// avg(AP~Generic~Universal~FET~Specific~operStatus)	avg(AP~Generic~Universal~FET~Specific~Juniper_RE_Role)	
+            /// resource[DisplaySpeed]	resource[AP_ifStatus]	resource[AP_ifType]	resource[sysName]	
+            /// resource[AP_ifName]	resourceName	resourceLabel
+
             var i = 0;
 
             this.Map(m => m.Group).Index(i);
@@ -94,6 +108,14 @@ namespace Foreshow.Helper.FET.Helpers
             this.Map(m => m.JuniperUtilAvgMem).Index(i).TypeConverter<MyDoubleConverter>();
             i++;
             this.Map(m => m.JuniperFlowsAvgCurrent).Index(i).TypeConverter<MyDoubleConverter>();
+            i++;
+            this.Map(m => m.GenericUptime).Index(i);
+            i++;
+            this.Map(m => m.GenericAdminStatus).Index(i);
+            i++;
+            this.Map(m => m.SpecificOperStatus).Index(i);
+            i++;
+            this.Map(m => m.SpecificJuniperReRole).Index(i);
             i++;
             this.Map(m => m.ResourceDisplaySpeed).Index(i);
             i++;

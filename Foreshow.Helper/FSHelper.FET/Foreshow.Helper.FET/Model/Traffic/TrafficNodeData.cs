@@ -96,5 +96,10 @@ namespace Foreshow.Helper.FET.Model
         /// Gets or sets the juniper flows avg current.
         /// </summary>
         public double JuniperFlowsAvgCurrent { get; set; }
+        public string GenericUptime { get; set; }
+
+        public string GenericAdminStatus { get; set; }
+        public string SpecificOperStatus { get; set; }
+        public string SpecificJuniperReRole { get; set; }
     }
 }

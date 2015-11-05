@@ -193,6 +193,11 @@ namespace Foreshow.Helper.FET.Model
         /// </summary>
         public DoubleRange JuniperFlowsAvgCurrent { get; set; }
 
+        public string GenericUptime { get; set; }
+        public string GenericAdminStatus { get; set; }
+        public string SpecificOperStatus { get; set; }
+        public string SpecificJuniperReRole { get; set; }
+
         /// <summary>
         /// Gets or sets the retrieval date time.
         /// </summary>
@@ -237,6 +242,10 @@ namespace Foreshow.Helper.FET.Model
                    && string.Equals(ResourceAPIfName, other.ResourceAPIfName, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(ResourceName, other.ResourceName, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(ResourceLabel, other.ResourceLabel, StringComparison.OrdinalIgnoreCase)
+                   && string.Equals(GenericUptime, other.GenericUptime, StringComparison.OrdinalIgnoreCase)
+                   && string.Equals(GenericAdminStatus, other.GenericAdminStatus, StringComparison.OrdinalIgnoreCase)
+                   && string.Equals(SpecificOperStatus, other.SpecificOperStatus, StringComparison.OrdinalIgnoreCase)
+                   && string.Equals(SpecificJuniperReRole,other.SpecificJuniperReRole,StringComparison.OrdinalIgnoreCase)
                    && Equals(ResourceDisplaySpeed, other.ResourceDisplaySpeed) && Equals(TimeRange, other.TimeRange)
                    && Equals(CpuLoading, other.CpuLoading) && Equals(MemoryLoading, other.MemoryLoading)
                    && Equals(InterfaceInboundPPS, other.InterfaceInboundPPS)
@@ -296,6 +305,10 @@ namespace Foreshow.Helper.FET.Model
                 hashCode = (hashCode * 397) ^ (JuniperUtilAvgMem != null ? JuniperUtilAvgMem.GetHashCode() : 0);
                 hashCode = (hashCode * 397)
                            ^ (JuniperFlowsAvgCurrent != null ? JuniperFlowsAvgCurrent.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (GenericUptime != null ? GenericUptime.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (GenericAdminStatus != null ? GenericAdminStatus.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (SpecificOperStatus != null ? SpecificOperStatus.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (SpecificJuniperReRole != null ? SpecificJuniperReRole.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (RetrievalDateTime != null ? RetrievalDateTime.GetHashCode() : 0);
                 return hashCode;
             }
@@ -332,6 +345,8 @@ namespace Foreshow.Helper.FET.Model
                        && UniversalInboundErrorPDU.IsNull() && UniversalOutboundErrorPDU.IsNull()
                        && UniversalThroughputInboundBPS.IsNull() && UniversalThroughputOutboundBPS.IsNull()
                        && JuniperUtilAvgCpu.IsNull() && JuniperUtilAvgMem.IsNull() && JuniperFlowsAvgCurrent.IsNull()
+                       && GenericUptime.IsEmpty() && GenericAdminStatus.IsEmpty()
+                       && SpecificOperStatus.IsEmpty() && SpecificJuniperReRole.IsEmpty()
                        && RetrievalDateTime.IsNull() && (GroupIds.IsNull() || !GroupIds.Any())
                        && (NetworkNodeIds.IsNull() || !NetworkNodeIds.Any()));
         }

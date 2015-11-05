@@ -93,6 +93,11 @@ namespace Foreshow.Helper.FET.Model
         /// </summary>
         public string JuniperFlowsAvgCurrent { get; set; }
 
+        public string GenericUptime { get; set; }
+
+        public string GenericAdminStatus { get; set; }
+        public string SpecificOperStatus { get; set; }
+        public string SpecificJuniperReRole { get; set; }
         /// <summary>
         /// Gets or sets the resource display speed.
         /// </summary>

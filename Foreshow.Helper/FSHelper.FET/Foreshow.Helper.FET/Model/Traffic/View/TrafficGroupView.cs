@@ -96,6 +96,12 @@ namespace Foreshow.Helper.FET.Model
         /// </summary>
         public double JuniperFlowsAvgCurrent { get; set; }
 
+        public string GenericUptime { get; set; }
+
+        public string GenericAdminStatus { get; set; }
+        public string SpecificOperStatus { get; set; }
+        public string SpecificJuniperReRole { get; set; }
+
         /// <summary>
         /// Gets or sets the summary analysis.
         /// </summary>
@@ -139,7 +145,12 @@ namespace Foreshow.Helper.FET.Model
                     UniversalThroughputInboundBPS, 
                     UniversalThroughputOutboundBPS), 
                 "Juniper Util CPU/Memory: {0}/{1}".FormatString(JuniperUtilAvgCpu, JuniperUtilAvgMem), 
-                "Juniper Flows Current Avg: " + JuniperFlowsAvgCurrent);
+                "Juniper Flows Current Avg: " + JuniperFlowsAvgCurrent,
+                "Generic~Uptime: " +this.GenericUptime,
+                "Generic~adminStatus:  "+this.GenericAdminStatus,
+                "Specific~operStatus: " +this.SpecificOperStatus,
+                "Specific~Juniper_RE_Role: " +this.SpecificJuniperReRole
+            );
             return info;
         }
     }

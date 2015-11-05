@@ -17,10 +17,24 @@ namespace Foreshow.Helper.FET.Model
 
     /// <summary>
     ///     The traffic node.
+    /// group	id	time	
+    /// avg(AP~Generic~Universal~FET~Generic~Common CPU Utilization Loading)	
+    /// avg(AP~Generic~Universal~FET~Generic~Common MEMORY Utilization Loading)	
+    /// avg(AP~Generic~Interface~Inbound Unicast (pps))	avg(AP~Generic~Interface~Outbound Unicast (pps))	
+    /// avg(AP~Generic~Universal~Errors~Inbound Errors (PDUs))	avg(AP~Generic~Universal~Errors~Outbound Errors (PDUs))	
+    /// avg(AP~Generic~Universal~Throughput~Inbound Throughput (bps))	
+    /// avg(AP~Generic~Universal~Throughput~Outbound Throughput (bps))	
+    /// avg(AP~Generic~Universal~FET~Specific~Juniper_UTIL_CPU)	avg(AP~Generic~Universal~FET~Specific~Juniper_UTIL_MEM)	
+    /// avg(AP~Generic~Universal~FET~Specific~Juniper_FLOWS_CURRENT)	
+    /// avg(AP~Generic~Universal~FET~Generic~Uptime)	avg(AP~Generic~Universal~FET~Generic~adminStatus)	
+    /// avg(AP~Generic~Universal~FET~Specific~operStatus)	avg(AP~Generic~Universal~FET~Specific~Juniper_RE_Role)	
+    /// resource[DisplaySpeed]	resource[AP_ifStatus]	resource[AP_ifType]	resource[sysName]	
+    /// resource[AP_ifName]	resourceName	resourceLabel
     /// </summary>
     [Serializable]
     public class TrafficNode : TrafficNodeInfo
     {
+        
         /// <summary>
         ///     The _retrieval date time.
         /// </summary>
@@ -86,6 +100,14 @@ namespace Foreshow.Helper.FET.Model
         /// </summary>
         public double? JuniperFlowsAvgCurrent { get; set; }
 
+        /// avg(AP~Generic~Universal~FET~Generic~Uptime)	avg(AP~Generic~Universal~FET~Generic~adminStatus)	
+        /// avg(AP~Generic~Universal~FET~Specific~operStatus)	avg(AP~Generic~Universal~FET~Specific~Juniper_RE_Role)	
+        public string GenericUptime { get; set; }
+
+        public string GenericAdminStatus { get; set; }
+        public string SpecificOperStatus { get; set; }
+        public string SpecificJuniperReRole { get; set; }
+
         /// <summary>
         ///     Gets or sets the retrieval date time.
         /// </summary>
@@ -129,6 +151,10 @@ namespace Foreshow.Helper.FET.Model
                         this.UniversalThroughputOutboundBPS), 
                     "\t Juniper Util Avg Cpu/MEM: {0}/{1}".FormatString(this.JuniperUtilAvgCpu, this.JuniperUtilAvgMem), 
                     "\t Juniper Flow Current Avg: {0}".FormatString(this.JuniperFlowsAvgCurrent), 
+                    "\t Generic~Uptime: " +this.GenericUptime,
+                    "\t Generic~adminStatus:  "+this.GenericAdminStatus,
+                    "\t Specific~operStatus: " +this.SpecificOperStatus,
+                    "\t Specific~Juniper_RE_Role: " +this.SpecificJuniperReRole,
                     " ===  ===  ===  ===  ===  ===  ===  === ");
                 return info;
             }

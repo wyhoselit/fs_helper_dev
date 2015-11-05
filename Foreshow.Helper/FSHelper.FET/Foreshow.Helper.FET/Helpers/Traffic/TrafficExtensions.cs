@@ -101,6 +101,10 @@ namespace Foreshow.Helper.FET.Helpers
                            JuniperUtilAvgCpu = trafficNode.JuniperUtilAvgCpu.ToString(), 
                            JuniperUtilAvgMem = trafficNode.JuniperUtilAvgMem.ToString(), 
                            JuniperFlowsAvgCurrent = trafficNode.JuniperFlowsAvgCurrent.ToString(), 
+                           GenericUptime = trafficNode.GenericUptime,
+                           GenericAdminStatus = trafficNode.GenericAdminStatus,
+                           SpecificOperStatus = trafficNode.SpecificOperStatus,
+                           SpecificJuniperReRole = trafficNode.SpecificJuniperReRole,
                            ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed, 
                            ResourceAPIfStatus = trafficNode.ResourceAPIfStatus, 
                            Group = trafficNode.Group, 
@@ -190,6 +194,10 @@ namespace Foreshow.Helper.FET.Helpers
                            JuniperUtilAvgCpu = trafficNode.JuniperUtilAvgCpu.ToString(), 
                            JuniperUtilAvgMem = trafficNode.JuniperUtilAvgMem.ToString(), 
                            JuniperFlowsAvgCurrent = trafficNode.JuniperFlowsAvgCurrent.ToString(), 
+                           GenericUptime = trafficNode.GenericUptime,
+                           GenericAdminStatus = trafficNode.GenericAdminStatus,
+                           SpecificOperStatus = trafficNode.SpecificOperStatus,
+                           SpecificJuniperReRole = trafficNode.SpecificJuniperReRole,
                            ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed, 
                            ResourceAPIfStatus = trafficNode.ResourceAPIfStatus, 
                            ResourceAPIfType = trafficNode.ResourceAPIfType, 
@@ -229,6 +237,10 @@ namespace Foreshow.Helper.FET.Helpers
                            JuniperUtilAvgCpu = Rand.NextDouble(0, 100).ToString(), 
                            JuniperUtilAvgMem = Rand.NextDouble(0, 100).ToString(), 
                            JuniperFlowsAvgCurrent = Rand.NextDouble(0, int.MaxValue / 2).ToString(), 
+                           GenericUptime = trafficNode.GenericUptime,
+                           GenericAdminStatus = trafficNode.GenericAdminStatus,
+                           SpecificOperStatus = trafficNode.SpecificOperStatus,
+                           SpecificJuniperReRole = trafficNode.SpecificJuniperReRole,
                            ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed, 
                            ResourceAPIfStatus = trafficNode.ResourceAPIfStatus, 
                            ResourceAPIfType = trafficNode.ResourceAPIfType, 
@@ -329,6 +341,10 @@ namespace Foreshow.Helper.FET.Helpers
                                         JuniperUtilAvgMem = Rand.NextDouble(0, 100).ToString(), 
                                         JuniperFlowsAvgCurrent =
                                             Rand.NextDouble(0, int.MaxValue / 2).ToString(), 
+                                        GenericUptime =  trafficNode.GenericUptime,
+                                        GenericAdminStatus = trafficNode.GenericAdminStatus,
+                                        SpecificOperStatus = trafficNode.SpecificOperStatus,
+                                        SpecificJuniperReRole = trafficNode.SpecificJuniperReRole,
                                         ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed, 
                                         ResourceAPIfStatus = trafficNode.ResourceAPIfStatus, 
                                         ResourceAPIfType = trafficNode.ResourceAPIfType, 
@@ -777,7 +793,19 @@ namespace Foreshow.Helper.FET.Helpers
                         && (filter.ResourceLabel.IsEmpty()
                             || (n.ResourceLabel ?? string.Empty).ToLower()
                                    .Contains((filter.ResourceLabel ?? string.Empty).ToLower()))
-                        && (filter.TimeRange.IsNull() || filter.TimeRange.ToTimeRange().HasInside(n.Time))
+                        && (filter.GenericUptime.IsEmpty()
+                            || (n.GenericUptime ?? string.Empty).ToLower()
+                                   .Contains((filter.GenericUptime ?? string.Empty).ToLower()))
+                        && (filter.GenericAdminStatus.IsEmpty()
+                            || (n.GenericAdminStatus ?? string.Empty).ToLower()
+                                   .Contains((filter.GenericAdminStatus ?? string.Empty).ToLower()))
+                        && (filter.SpecificOperStatus.IsEmpty()
+                            || (n.SpecificOperStatus ?? string.Empty).ToLower()
+                                   .Contains((filter.SpecificOperStatus ?? string.Empty).ToLower()))
+                        && (filter.SpecificJuniperReRole.IsEmpty()
+                            || (n.SpecificJuniperReRole ?? string.Empty).ToLower()
+                                   .Contains((filter.SpecificJuniperReRole ?? string.Empty).ToLower()))
+                         && (filter.TimeRange.IsNull() || filter.TimeRange.ToTimeRange().HasInside(n.Time))
                         && (filter.RetrievalDateTime.IsNull()
                             || filter.RetrievalDateTime.ToTimeRange().HasInside(n.RetrievalDateTime))
                         && (filter.CpuLoading.IsNull() || filter.CpuLoading.Includes(n.CpuLoading))
@@ -850,6 +878,10 @@ namespace Foreshow.Helper.FET.Helpers
                            JuniperUtilAvgCpu = rawFormat.JuniperUtilAvgCpu.TryGetDouble(), 
                            JuniperUtilAvgMem = rawFormat.JuniperUtilAvgMem.TryGetDouble(), 
                            JuniperFlowsAvgCurrent = rawFormat.JuniperFlowsAvgCurrent.TryGetDouble(), 
+                           GenericUptime = rawFormat.GenericUptime,
+                           GenericAdminStatus = rawFormat.GenericAdminStatus,
+                           SpecificJuniperReRole = rawFormat.SpecificJuniperReRole,
+                           SpecificOperStatus = rawFormat.SpecificOperStatus,
                            RetrievalDateTime = DateTime.Now
                        };
         }
@@ -949,6 +981,10 @@ namespace Foreshow.Helper.FET.Helpers
                                         JuniperUtilAvgMem = n.Select(a => a.JuniperUtilAvgMem).AvgNodes(), 
                                         JuniperFlowsAvgCurrent =
                                             n.Select(a => a.JuniperFlowsAvgCurrent).SumNodes(), 
+                                        GenericUptime = n.Last().GenericUptime,
+                                        GenericAdminStatus = n.Last().GenericAdminStatus,
+                                        SpecificOperStatus = n.Last().SpecificOperStatus,
+                                        SpecificJuniperReRole = n.Last().SpecificJuniperReRole,
                                         Time = n.Last().Time, 
                                         ResourceDisplaySpeed = n.Last().ResourceDisplaySpeed, 
                                         ResourceAPIfStatus = n.Last().ResourceAPIfStatus, 
@@ -1121,7 +1157,11 @@ namespace Foreshow.Helper.FET.Helpers
                                    JuniperUtilAvgCpu = rawFormat.JuniperUtilAvgCpu.TryGetDouble(), 
                                    JuniperUtilAvgMem = rawFormat.JuniperUtilAvgMem.TryGetDouble(), 
                                    JuniperFlowsAvgCurrent =
-                                       rawFormat.JuniperFlowsAvgCurrent.TryGetDouble()
+                                       rawFormat.JuniperFlowsAvgCurrent.TryGetDouble(),
+                                  GenericUptime = rawFormat.GenericUptime,
+                                  GenericAdminStatus = rawFormat.GenericAdminStatus,
+                                  SpecificOperStatus = rawFormat.SpecificOperStatus,
+                                  SpecificJuniperReRole = rawFormat.SpecificJuniperReRole
                                };
             return nodeData;
         }
