@@ -9,6 +9,6 @@ namespace FSHelper.Nagios.Model
     public class NagiosServicesCache
     {
         public DateTime UpdateTime { get; set; }
-        public NagiosServices NagiosServices { get; set; }
+        public NagiosServiceStateViews NagiosServices { get; set; }
     }
 }

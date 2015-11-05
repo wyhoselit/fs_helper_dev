@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 namespace FSHelper.Nagios.Model
 {
     [Serializable]
-    public class   NagiosService
+    public class   NagiosServiceStateView
     {
         public string HostGroup { get; set; }
         public string HostAlias { get; set; }

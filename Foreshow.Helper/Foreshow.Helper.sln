@@ -92,6 +92,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Nagios.RepositoryT
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Nagios.Model", "FSHelper.Nagios\FSHelper.Nagios.Model\FSHelper.Nagios.Model.csproj", "{7DF59AA5-1188-4F5A-BF74-797588DD8357}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Nagios.Mysql", "FSHelper.Nagios\FSHelper.Nagios.Mysql\FSHelper.Nagios.Mysql.csproj", "{CAD1FEBC-8661-45D1-A431-03DEE7206669}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -246,6 +248,12 @@ Global
 		{7DF59AA5-1188-4F5A-BF74-797588DD8357}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{7DF59AA5-1188-4F5A-BF74-797588DD8357}.Release|Any CPU.Build.0 = Release|Any CPU
 		{7DF59AA5-1188-4F5A-BF74-797588DD8357}.Release|x86.ActiveCfg = Release|Any CPU
+		{CAD1FEBC-8661-45D1-A431-03DEE7206669}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CAD1FEBC-8661-45D1-A431-03DEE7206669}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CAD1FEBC-8661-45D1-A431-03DEE7206669}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{CAD1FEBC-8661-45D1-A431-03DEE7206669}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CAD1FEBC-8661-45D1-A431-03DEE7206669}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CAD1FEBC-8661-45D1-A431-03DEE7206669}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -18,9 +18,9 @@ namespace FSHelper.Nagios.Repository.Helper
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
 
-        public static NagiosServices ToNagiosServices(this List<NagiosService> nagiosServicesList)
+        public static NagiosServiceStateViews ToNagiosServices(this List<NagiosServiceStateView> nagiosServicesList)
         {
-            return new NagiosServices(nagiosServicesList);
+            return new NagiosServiceStateViews(nagiosServicesList);
         }
 
         public static string ToConnectionString(this MySqlDbSetting dbSetting)

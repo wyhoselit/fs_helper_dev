@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
+using System.Data.Linq;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -18,14 +20,14 @@ namespace FSHelper.Nagios.Repository
     {
         private static NagiosConfiguration _nagiosConfiguration;
         private ICache _cacheData = new InMemoryCache();
-        private NagiosServices _lastNagiosServices = new NagiosServices();
+        private NagiosServiceStateViews _lastNagiosServices = new NagiosServiceStateViews();
         /// <summary>
         /// The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
 
-        public NagiosServices GetAllServiceData()
+        public NagiosServiceStateViews GetAllServiceData()
         {
 
             return _cacheData.GetOrSet(
@@ -35,8 +37,28 @@ namespace FSHelper.Nagios.Repository
                 );
          }
 
+        public void GetNagiosServicesDataFromDb()
+        {
+//            using (var context = DataContext)
+//            {
+//                
+//                var hosts = context.NagiosHosts
+//                                    .Join(
+//                                    context.NagiosServices
+//                                    ,s => s.HostObjectId
+//                                     ,ss => ss.HostObjectId
+//                                     , (s, ss) => new { s,ss}
+//                                    )
+//                    ;
+//                var thosts = hosts.ToList();
+//
+////            http://stackoverflow.com/questions/2025712/extract-sql-query-from-linq-expressions
+////                string generatedSql = context.GetCommand(hosts).CommandText;
+//
+//            }
+        }
 
-        public NagiosServices GetNagiosServicesFromDb()
+        public NagiosServiceStateViews GetNagiosServicesFromDb()
         {
             try
                 {
@@ -60,7 +82,7 @@ namespace FSHelper.Nagios.Repository
                                     " LEFT JOIN  nagios_hostgroup_members m on m.host_object_id = h.host_object_id " +
                                     " LEFT JOIN  nagios_hostgroups g on g.hostgroup_id = m.hostgroup_id";
                         var serviceDataList =
-                            context.Database.SqlQuery<NagiosService>(query).ToList();
+                            context.Database.SqlQuery<NagiosServiceStateView>(query).ToList();
                         if (serviceDataList.Any())
                         {
                             Logger.Debug("Get data From Mysql . #" + serviceDataList.Count);

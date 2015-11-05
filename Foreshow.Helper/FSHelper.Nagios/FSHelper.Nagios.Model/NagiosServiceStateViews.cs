@@ -7,18 +7,18 @@ using FSHelper.Nagios.Model;
 
 namespace FSHelper.Nagios.Model
 {
-    public class NagiosServices : List<NagiosService>
+    public class NagiosServiceStateViews : List<NagiosServiceStateView>
     {
-        public NagiosServices()
+        public NagiosServiceStateViews()
         {
             
         }
 
-        public NagiosServices(IEnumerable<NagiosService> nagiosServiceList)
+        public NagiosServiceStateViews(IEnumerable<NagiosServiceStateView> nagiosServiceList)
         {
             AddRange(nagiosServiceList);
         }
-        public NagiosServices(params NagiosService[] services)
+        public NagiosServiceStateViews(params NagiosServiceStateView[] services)
         {
             AddRange(services);
         }

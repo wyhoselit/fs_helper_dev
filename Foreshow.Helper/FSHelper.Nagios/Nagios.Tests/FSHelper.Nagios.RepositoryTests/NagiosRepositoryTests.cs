@@ -11,18 +11,34 @@ namespace FSHelper.Nagios.Repository.Tests
     [TestClass()]
     public class NagiosRepositoryTests
     {
+        public NagiosConfiguration GetNagiosConfig
+        {
+           get
+            {
+                return new NagiosConfiguration(
+                "localhost", 3306, "nagios", "nagios", "nagios"
+                );
+            }
+            
+        }
         [TestMethod()]
         public void GetServiceDataTest()
         {
-            var nagiosConfig = new NagiosConfiguration(
-                "localhost", 3306, "nagios", "nagios", "nagios"
-                );
-            var nagiosRepo = new NagiosRepository(nagiosConfig);
+
+            var nagiosRepo = new NagiosRepository(GetNagiosConfig);
             var data = nagiosRepo.GetAllServiceData();
             Console.WriteLine("# of data: " + data.Count);
 
             data = nagiosRepo.GetAllServiceData();
             Console.WriteLine("# of data: " + data.Count);
+
+        }
+
+        [TestMethod()]
+        public void GetNagiosServicesDataFromDbTests()
+        {
+            var nagiosRepo = new NagiosRepository(GetNagiosConfig);
+            nagiosRepo.GetNagiosServicesDataFromDb();
 
         }
     }

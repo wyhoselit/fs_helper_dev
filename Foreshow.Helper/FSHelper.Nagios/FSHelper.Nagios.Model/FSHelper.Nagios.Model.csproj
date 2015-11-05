@@ -37,6 +37,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -46,8 +47,13 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="MySqlDbSetting.cs" />
-    <Compile Include="NagiosService.cs" />
-    <Compile Include="NagiosServices.cs" />
+    <Compile Include="NagiosDb\NagiosHostgroupMembers.cs" />
+    <Compile Include="NagiosDb\NagiosHostGroups.cs" />
+    <Compile Include="NagiosDb\NagiosHosts.cs" />
+    <Compile Include="NagiosDb\NagiosServices.cs" />
+    <Compile Include="NagiosDb\NagiousServiceStatus.cs" />
+    <Compile Include="NagiosServiceStateView.cs" />
+    <Compile Include="NagiosServiceStateViews.cs" />
     <Compile Include="NagiosServicesCache.cs" />
     <Compile Include="NagoisConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
