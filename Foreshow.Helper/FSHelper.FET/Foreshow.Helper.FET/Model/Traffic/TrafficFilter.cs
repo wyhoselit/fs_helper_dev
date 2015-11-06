@@ -24,18 +24,9 @@ namespace Foreshow.Helper.FET.Model
     /// The traffic filter.
     /// </summary>
     [Serializable]
-    public class TrafficFilter
+    public class TrafficFilter : TrafficNode
     {
-        /// <summary>
-        /// The _group id.
-        /// </summary>
-        private readonly string _groupId = string.Empty;
-
-        /// <summary>
-        /// The _network node id.
-        /// </summary>
-        private readonly string _networkNodeId = string.Empty;
-
+        
         /// <summary>
         /// The _group ids.
         /// </summary>
@@ -51,10 +42,6 @@ namespace Foreshow.Helper.FET.Model
         /// </summary>
         private string _splitBy = " ";
 
-        /// <summary>
-        /// Gets or sets the network node id.
-        /// </summary>
-        public string NetworkNodeId { get; set; }
 
         /// <summary>
         /// Gets or sets the network node ids.
@@ -72,15 +59,7 @@ namespace Foreshow.Helper.FET.Model
             }
         }
 
-        /// <summary>
-        /// Gets or sets the group.
-        /// </summary>
-        public string Group { get; set; }
 
-        /// <summary>
-        /// Gets or sets the group id.
-        /// </summary>
-        public string GroupId { get; set; }
 
         /// <summary>
         /// Gets or sets the group ids.
@@ -97,42 +76,7 @@ namespace Foreshow.Helper.FET.Model
                 _groupIds = value;
             }
         }
-
-        /// <summary>
-        /// Gets or sets the resource display speed.
-        /// </summary>
-        public string ResourceDisplaySpeed { get; set; }
-
-        /// <summary>
-        /// Gets or sets the resource ap if status.
-        /// </summary>
-        public string ResourceAPIfStatus { get; set; }
-
-        /// <summary>
-        /// Gets or sets the resource ap if type.
-        /// </summary>
-        public string ResourceAPIfType { get; set; }
-
-        /// <summary>
-        /// Gets or sets the resource sys name.
-        /// </summary>
-        public string ResourceSysName { get; set; }
-
-        /// <summary>
-        /// Gets or sets the resource ap if name.
-        /// </summary>
-        public string ResourceAPIfName { get; set; }
-
-        /// <summary>
-        /// Gets or sets the resource name.
-        /// </summary>
-        public string ResourceName { get; set; }
-
-        /// <summary>
-        /// Gets or sets the resource label.
-        /// </summary>
-        public string ResourceLabel { get; set; }
-
+        
         /// <summary>
         /// Gets or sets the time range.
         /// </summary>
@@ -141,67 +85,62 @@ namespace Foreshow.Helper.FET.Model
         /// <summary>
         /// Gets or sets the cpu loading.
         /// </summary>
-        public DoubleRange CpuLoading { get; set; }
+        public DoubleRange CpuLoadingRange { get; set; }
 
         /// <summary>
         /// Gets or sets the memory loading.
         /// </summary>
-        public DoubleRange MemoryLoading { get; set; }
+        public DoubleRange MemoryLoadingRange { get; set; }
 
         /// <summary>
         /// Gets or sets the interface inbound pps.
         /// </summary>
-        public DoubleRange InterfaceInboundPPS { get; set; }
+        public DoubleRange InterfaceInboundPPSRange { get; set; }
 
         /// <summary>
         /// Gets or sets the interface outbound pps.
         /// </summary>
-        public DoubleRange InterfaceOutboundPPS { get; set; }
+        public DoubleRange InterfaceOutboundPPSRange { get; set; }
 
         /// <summary>
         /// Gets or sets the universal inbound error pdu.
         /// </summary>
-        public DoubleRange UniversalInboundErrorPDU { get; set; }
+        public DoubleRange UniversalInboundErrorPDURange { get; set; }
 
         /// <summary>
         /// Gets or sets the universal outbound error pdu.
         /// </summary>
-        public DoubleRange UniversalOutboundErrorPDU { get; set; }
+        public DoubleRange UniversalOutboundErrorPDURange { get; set; }
 
         /// <summary>
         /// Gets or sets the universal throughput inbound bps.
         /// </summary>
-        public DoubleRange UniversalThroughputInboundBPS { get; set; }
+        public DoubleRange UniversalThroughputInboundBPSRange { get; set; }
 
         /// <summary>
         /// Gets or sets the universal throughput outbound bps.
         /// </summary>
-        public DoubleRange UniversalThroughputOutboundBPS { get; set; }
+        public DoubleRange UniversalThroughputOutboundBPSRange { get; set; }
 
         /// <summary>
         /// Gets or sets the juniper util avg cpu.
         /// </summary>
-        public DoubleRange JuniperUtilAvgCpu { get; set; }
+        public DoubleRange JuniperUtilAvgCpuRange { get; set; }
 
         /// <summary>
         /// Gets or sets the juniper util avg mem.
         /// </summary>
-        public DoubleRange JuniperUtilAvgMem { get; set; }
+        public DoubleRange JuniperUtilAvgMemRange { get; set; }
 
         /// <summary>
         /// Gets or sets the juniper flows avg current.
         /// </summary>
-        public DoubleRange JuniperFlowsAvgCurrent { get; set; }
-
-        public string GenericUptime { get; set; }
-        public string GenericAdminStatus { get; set; }
-        public string SpecificOperStatus { get; set; }
-        public string SpecificJuniperReRole { get; set; }
+        public DoubleRange JuniperFlowsAvgCurrentRange { get; set; }
 
         /// <summary>
         /// Gets or sets the retrieval date time.
         /// </summary>
-        public DateRange RetrievalDateTime { get; set; }
+        public DateRange RetrievalDateTimeRange { get; set; }
 
         /// <summary>
         /// Gets or sets the split by.
@@ -230,8 +169,8 @@ namespace Foreshow.Helper.FET.Model
         /// </returns>
         protected bool Equals(TrafficFilter other)
         {
-            return string.Equals(_groupId, other._groupId, StringComparison.OrdinalIgnoreCase)
-                   && string.Equals(_networkNodeId, other._networkNodeId, StringComparison.OrdinalIgnoreCase)
+            return string.Equals(GroupId, other.GroupId, StringComparison.OrdinalIgnoreCase)
+                   && string.Equals(NetworkNodeId, other.NetworkNodeId, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(_splitBy, other._splitBy, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(NetworkNodeId, other.NetworkNodeId, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(Group, other.Group, StringComparison.OrdinalIgnoreCase)
@@ -247,17 +186,17 @@ namespace Foreshow.Helper.FET.Model
                    && string.Equals(SpecificOperStatus, other.SpecificOperStatus, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(SpecificJuniperReRole,other.SpecificJuniperReRole,StringComparison.OrdinalIgnoreCase)
                    && Equals(ResourceDisplaySpeed, other.ResourceDisplaySpeed) && Equals(TimeRange, other.TimeRange)
-                   && Equals(CpuLoading, other.CpuLoading) && Equals(MemoryLoading, other.MemoryLoading)
-                   && Equals(InterfaceInboundPPS, other.InterfaceInboundPPS)
-                   && Equals(InterfaceOutboundPPS, other.InterfaceOutboundPPS)
-                   && Equals(UniversalInboundErrorPDU, other.UniversalInboundErrorPDU)
-                   && Equals(UniversalOutboundErrorPDU, other.UniversalOutboundErrorPDU)
-                   && Equals(UniversalThroughputInboundBPS, other.UniversalThroughputInboundBPS)
-                   && Equals(UniversalThroughputOutboundBPS, other.UniversalThroughputOutboundBPS)
-                   && Equals(JuniperUtilAvgCpu, other.JuniperUtilAvgCpu)
-                   && Equals(JuniperUtilAvgMem, other.JuniperUtilAvgMem)
-                   && Equals(JuniperFlowsAvgCurrent, other.JuniperFlowsAvgCurrent)
-                   && Equals(RetrievalDateTime, other.RetrievalDateTime)
+                   && Equals(CpuLoadingRange, other.CpuLoadingRange) && Equals(MemoryLoadingRange, other.MemoryLoadingRange)
+                   && Equals(InterfaceInboundPPSRange, other.InterfaceInboundPPSRange)
+                   && Equals(InterfaceOutboundPPSRange, other.InterfaceOutboundPPSRange)
+                   && Equals(UniversalInboundErrorPDURange, other.UniversalInboundErrorPDURange)
+                   && Equals(UniversalOutboundErrorPDURange, other.UniversalOutboundErrorPDURange)
+                   && Equals(UniversalThroughputInboundBPSRange, other.UniversalThroughputInboundBPSRange)
+                   && Equals(UniversalThroughputOutboundBPSRange, other.UniversalThroughputOutboundBPSRange)
+                   && Equals(JuniperUtilAvgCpuRange, other.JuniperUtilAvgCpuRange)
+                   && Equals(JuniperUtilAvgMemRange, other.JuniperUtilAvgMemRange)
+                   && Equals(JuniperFlowsAvgCurrentRange, other.JuniperFlowsAvgCurrentRange)
+                   && Equals(RetrievalDateTimeRange, other.RetrievalDateTimeRange)
                    && GroupIds.IsEqual(other.GroupIds, StringComparer.OrdinalIgnoreCase)
                    && NetworkNodeIds.IsEqual(other.NetworkNodeIds, StringComparer.OrdinalIgnoreCase);
         }
@@ -273,9 +212,9 @@ namespace Foreshow.Helper.FET.Model
             // https://msdn.microsoft.com/en-us/library/bsc2ak47%28v=vs.110%29.aspx?f=255&MSPPError=-2147217396
             unchecked
             {
-                var hashCode = _groupId != null ? _groupId.GetHashCode() : 0;
+                var hashCode = GroupId != null ? GroupId.GetHashCode() : 0;
                 hashCode = (hashCode * 397) ^ (_groupIds != null ? _groupIds.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (_networkNodeId != null ? _networkNodeId.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (NetworkNodeId != null ? NetworkNodeId.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (_networkNodeIds != null ? _networkNodeIds.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (_splitBy != null ? _splitBy.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (NetworkNodeId != null ? NetworkNodeId.GetHashCode() : 0);
@@ -289,27 +228,27 @@ namespace Foreshow.Helper.FET.Model
                 hashCode = (hashCode * 397) ^ (ResourceName != null ? ResourceName.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (ResourceLabel != null ? ResourceLabel.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (TimeRange != null ? TimeRange.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (CpuLoading != null ? CpuLoading.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (MemoryLoading != null ? MemoryLoading.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (InterfaceInboundPPS != null ? InterfaceInboundPPS.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (InterfaceOutboundPPS != null ? InterfaceOutboundPPS.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (CpuLoadingRange != null ? CpuLoadingRange.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (MemoryLoadingRange != null ? MemoryLoadingRange.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (InterfaceInboundPPSRange != null ? InterfaceInboundPPSRange.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (InterfaceOutboundPPSRange != null ? InterfaceOutboundPPSRange.GetHashCode() : 0);
                 hashCode = (hashCode * 397)
-                           ^ (UniversalInboundErrorPDU != null ? UniversalInboundErrorPDU.GetHashCode() : 0);
+                           ^ (UniversalInboundErrorPDURange != null ? UniversalInboundErrorPDURange.GetHashCode() : 0);
                 hashCode = (hashCode * 397)
-                           ^ (UniversalOutboundErrorPDU != null ? UniversalOutboundErrorPDU.GetHashCode() : 0);
+                           ^ (UniversalOutboundErrorPDURange != null ? UniversalOutboundErrorPDURange.GetHashCode() : 0);
                 hashCode = (hashCode * 397)
-                           ^ (UniversalThroughputInboundBPS != null ? UniversalThroughputInboundBPS.GetHashCode() : 0);
+                           ^ (UniversalThroughputInboundBPSRange != null ? UniversalThroughputInboundBPSRange.GetHashCode() : 0);
                 hashCode = (hashCode * 397)
-                           ^ (UniversalThroughputOutboundBPS != null ? UniversalThroughputOutboundBPS.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (JuniperUtilAvgCpu != null ? JuniperUtilAvgCpu.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (JuniperUtilAvgMem != null ? JuniperUtilAvgMem.GetHashCode() : 0);
+                           ^ (UniversalThroughputOutboundBPSRange != null ? UniversalThroughputOutboundBPSRange.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (JuniperUtilAvgCpuRange != null ? JuniperUtilAvgCpuRange.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (JuniperUtilAvgMemRange != null ? JuniperUtilAvgMemRange.GetHashCode() : 0);
                 hashCode = (hashCode * 397)
-                           ^ (JuniperFlowsAvgCurrent != null ? JuniperFlowsAvgCurrent.GetHashCode() : 0);
+                           ^ (JuniperFlowsAvgCurrentRange != null ? JuniperFlowsAvgCurrentRange.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (GenericUptime != null ? GenericUptime.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (GenericAdminStatus != null ? GenericAdminStatus.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (SpecificOperStatus != null ? SpecificOperStatus.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (SpecificJuniperReRole != null ? SpecificJuniperReRole.GetHashCode() : 0);
-                hashCode = (hashCode * 397) ^ (RetrievalDateTime != null ? RetrievalDateTime.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (RetrievalDateTimeRange != null ? RetrievalDateTimeRange.GetHashCode() : 0);
                 return hashCode;
             }
         }
@@ -340,14 +279,14 @@ namespace Foreshow.Helper.FET.Model
                    || (GroupId.IsEmpty() && NetworkNodeId.IsEmpty() && Group.IsEmpty() && ResourceAPIfStatus.IsEmpty()
                        && ResourceAPIfType.IsEmpty() && ResourceSysName.IsEmpty() && ResourceAPIfName.IsEmpty()
                        && ResourceName.IsEmpty() && ResourceLabel.IsEmpty() && ResourceDisplaySpeed.IsNull()
-                       && TimeRange.IsNull() && CpuLoading.IsNull() && MemoryLoading.IsNull()
-                       && InterfaceInboundPPS.IsNull() && InterfaceOutboundPPS.IsNull()
-                       && UniversalInboundErrorPDU.IsNull() && UniversalOutboundErrorPDU.IsNull()
-                       && UniversalThroughputInboundBPS.IsNull() && UniversalThroughputOutboundBPS.IsNull()
-                       && JuniperUtilAvgCpu.IsNull() && JuniperUtilAvgMem.IsNull() && JuniperFlowsAvgCurrent.IsNull()
+                       && TimeRange.IsNull() && CpuLoadingRange.IsNull() && MemoryLoadingRange.IsNull()
+                       && InterfaceInboundPPSRange.IsNull() && InterfaceOutboundPPSRange.IsNull()
+                       && UniversalInboundErrorPDURange.IsNull() && UniversalOutboundErrorPDURange.IsNull()
+                       && UniversalThroughputInboundBPSRange.IsNull() && UniversalThroughputOutboundBPSRange.IsNull()
+                       && JuniperUtilAvgCpuRange.IsNull() && JuniperUtilAvgMemRange.IsNull() && JuniperFlowsAvgCurrentRange.IsNull()
                        && GenericUptime.IsEmpty() && GenericAdminStatus.IsEmpty()
                        && SpecificOperStatus.IsEmpty() && SpecificJuniperReRole.IsEmpty()
-                       && RetrievalDateTime.IsNull() && (GroupIds.IsNull() || !GroupIds.Any())
+                       && RetrievalDateTimeRange.IsNull() && (GroupIds.IsNull() || !GroupIds.Any())
                        && (NetworkNodeIds.IsNull() || !NetworkNodeIds.Any()));
         }
 

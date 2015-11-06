@@ -33,7 +33,6 @@ namespace FSHelper.Nagios.Model
         [Column("last_state_change")]
         public DateTime LastStateChange { get; set; }
 
-//        public virtual NagiosServices NagiosServices { get; set; }
 
     }
 }

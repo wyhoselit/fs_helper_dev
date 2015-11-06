@@ -67,6 +67,9 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="SampleLog\Traffic\foreshow_20151030_new.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
@@ -90,7 +93,6 @@
     <Folder Include="SampleLog\FetSocketCount\" />
     <Folder Include="SampleLog\FetSocketTrap\" />
     <Folder Include="SampleLog\LogStatus\" />
-    <Folder Include="SampleLog\Traffic\" />
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

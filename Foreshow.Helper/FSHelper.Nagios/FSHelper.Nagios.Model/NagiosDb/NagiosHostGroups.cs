@@ -20,6 +20,5 @@ namespace FSHelper.Nagios.Model
          public int HostgroupObjectId { get; set; }
          [Column("alias")]
          public string GroupAlias { get; set; }
-//         public virtual ICollection<NagiosHosts> NagiosHosts { get; set; } 
     }
 }

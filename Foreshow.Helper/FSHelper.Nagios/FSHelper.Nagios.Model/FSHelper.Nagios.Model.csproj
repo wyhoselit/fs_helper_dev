@@ -52,19 +52,28 @@
     <Compile Include="NagiosDb\NagiosHosts.cs" />
     <Compile Include="NagiosDb\NagiosServices.cs" />
     <Compile Include="NagiosDb\NagiousServiceStatus.cs" />
+    <Compile Include="NagiosServiceStateFilter.cs" />
     <Compile Include="NagiosServiceStateView.cs" />
     <Compile Include="NagiosServiceStateViews.cs" />
     <Compile Include="NagiosServicesCache.cs" />
-    <Compile Include="NagoisConfiguration.cs" />
+    <Compile Include="NagiosConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="FSDeveloperSigned.pfx" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
+      <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
+      <Name>Foreshow.Helper.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Foreshow.Helper.Repository\Foreshow.Helper.Repository.csproj">
       <Project>{4b4f9f05-a4b9-4807-b34f-ad233c7efe83}</Project>
       <Name>Foreshow.Helper.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Foreshow.Helper\Foreshow.Helper.csproj">
+      <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
+      <Name>Foreshow.Helper</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

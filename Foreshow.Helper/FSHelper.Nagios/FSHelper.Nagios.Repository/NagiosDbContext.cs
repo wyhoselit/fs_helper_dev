@@ -34,6 +34,16 @@ namespace FSHelper.Nagios.Repository
         {
                         Database.SetInitializer<NagiosDbContext>(null);
             //one to many
+//                        modelBuilder.Entity<NagiosHosts>()
+//                                .HasMany(m => m.NagiosServices)
+//                                .WithOptional()
+//                                .HasForeignKey(m => m.host_object_id)
+//                                .WillCascadeOnDelete(false);
+//            modelBuilder.Entity<NagiosServices>()
+//                    .HasRequired(s => s.NagiosHosts)
+//                    .WithOptional()
+//                    .Map(m => m.MapKey("host_object_id"));
+
 //            modelBuilder.Entity<NagiosServices>()
 //                .HasOptional(s => s.NagiosHosts)
 //                .WithMany(s => s.NagiosServices)
@@ -46,7 +56,7 @@ namespace FSHelper.Nagios.Repository
 
 //            modelBuilder.Entity<NagiosServices>()
 //                .HasOptional(s => s.NagiosServiceStatus);
-           
+
 //            modelBuilder.Entity<NagiosHostGroups>()
 //                .HasMany(h => h.NagiosHosts)
 //                .WithMany()
@@ -56,7 +66,7 @@ namespace FSHelper.Nagios.Repository
 //                    .MapLeftKey("host_object_id")
 //                );
 //                ;
-                
+
 
         }
     }

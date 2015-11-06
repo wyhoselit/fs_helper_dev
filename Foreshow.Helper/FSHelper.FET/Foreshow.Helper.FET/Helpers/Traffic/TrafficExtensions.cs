@@ -759,7 +759,7 @@ namespace Foreshow.Helper.FET.Helpers
                 var filterNode =
                     nodeList.Where(
                         n =>
-                        (filter.NetworkNodeIds.Count == 0
+                        (!filter.NetworkNodeIds.Any()
                          || filter.NetworkNodeIds.Any(
                              f => n.NetworkNodeId.Contains(f, StringComparison.OrdinalIgnoreCase))) &&
 
@@ -806,26 +806,26 @@ namespace Foreshow.Helper.FET.Helpers
                             || (n.SpecificJuniperReRole ?? string.Empty).ToLower()
                                    .Contains((filter.SpecificJuniperReRole ?? string.Empty).ToLower()))
                          && (filter.TimeRange.IsNull() || filter.TimeRange.ToTimeRange().HasInside(n.Time))
-                        && (filter.RetrievalDateTime.IsNull()
-                            || filter.RetrievalDateTime.ToTimeRange().HasInside(n.RetrievalDateTime))
-                        && (filter.CpuLoading.IsNull() || filter.CpuLoading.Includes(n.CpuLoading))
-                        && (filter.MemoryLoading.IsNull() || filter.MemoryLoading.Includes(n.MemoryLoading))
-                        && (filter.InterfaceInboundPPS.IsNull()
-                            || filter.InterfaceInboundPPS.Includes(n.InterfaceInboundPPS))
-                        && (filter.InterfaceOutboundPPS.IsNull()
-                            || filter.InterfaceOutboundPPS.Includes(n.InterfaceOutboundPPS))
-                        && (filter.UniversalInboundErrorPDU.IsNull()
-                            || filter.UniversalInboundErrorPDU.Includes(n.UniversalInboundErrorPDU))
-                        && (filter.UniversalOutboundErrorPDU.IsNull()
-                            || filter.UniversalOutboundErrorPDU.Includes(n.UniversalOutboundErrorPDU))
-                        && (filter.UniversalThroughputInboundBPS.IsNull()
-                            || filter.UniversalThroughputInboundBPS.Includes(n.UniversalThroughputInboundBPS))
-                        && (filter.UniversalThroughputOutboundBPS.IsNull()
-                            || filter.UniversalThroughputOutboundBPS.Includes(n.UniversalThroughputOutboundBPS))
-                        && (filter.JuniperUtilAvgCpu.IsNull() || filter.JuniperUtilAvgCpu.Includes(n.JuniperUtilAvgCpu))
-                        && (filter.JuniperUtilAvgMem.IsNull() || filter.JuniperUtilAvgMem.Includes(n.JuniperUtilAvgMem))
-                        && (filter.JuniperFlowsAvgCurrent.IsNull()
-                            || filter.JuniperFlowsAvgCurrent.Includes(n.JuniperFlowsAvgCurrent)))
+                        && (filter.RetrievalDateTimeRange.IsNull()
+                            || filter.RetrievalDateTimeRange.ToTimeRange().HasInside(n.RetrievalDateTime))
+                        && (filter.CpuLoadingRange.IsNull() || filter.CpuLoadingRange.Includes(n.CpuLoading))
+                        && (filter.MemoryLoadingRange.IsNull() || filter.MemoryLoadingRange.Includes(n.MemoryLoading))
+                        && (filter.InterfaceInboundPPSRange.IsNull()
+                            || filter.InterfaceInboundPPSRange.Includes(n.InterfaceInboundPPS))
+                        && (filter.InterfaceOutboundPPSRange.IsNull()
+                            || filter.InterfaceOutboundPPSRange.Includes(n.InterfaceOutboundPPS))
+                        && (filter.UniversalInboundErrorPDURange.IsNull()
+                            || filter.UniversalInboundErrorPDURange.Includes(n.UniversalInboundErrorPDU))
+                        && (filter.UniversalOutboundErrorPDURange.IsNull()
+                            || filter.UniversalOutboundErrorPDURange.Includes(n.UniversalOutboundErrorPDU))
+                        && (filter.UniversalThroughputInboundBPSRange.IsNull()
+                            || filter.UniversalThroughputInboundBPSRange.Includes(n.UniversalThroughputInboundBPS))
+                        && (filter.UniversalThroughputOutboundBPSRange.IsNull()
+                            || filter.UniversalThroughputOutboundBPSRange.Includes(n.UniversalThroughputOutboundBPS))
+                        && (filter.JuniperUtilAvgCpuRange.IsNull() || filter.JuniperUtilAvgCpuRange.Includes(n.JuniperUtilAvgCpu))
+                        && (filter.JuniperUtilAvgMemRange.IsNull() || filter.JuniperUtilAvgMemRange.Includes(n.JuniperUtilAvgMem))
+                        && (filter.JuniperFlowsAvgCurrentRange.IsNull()
+                            || filter.JuniperFlowsAvgCurrentRange.Includes(n.JuniperFlowsAvgCurrent)))
                         .ToList()
                         .ToTrafficNodes();
 

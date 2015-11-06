@@ -27,37 +27,71 @@ namespace FSHelper.Nagios.Repository
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
 
-        public NagiosServiceStateViews GetAllServiceData()
-        {
 
-            return _cacheData.GetOrSet(
-                "ServiceData",
-                () => GetNagiosServicesFromDb(),
-                _nagiosConfiguration.CacheDatabaseTime
-                );
+        public NagiosServiceStateViews GetAllServiceData
+        {
+            get
+            {
+                return _cacheData.GetOrSet(
+                    "ServiceData",
+                    GetNagiosServicesDataFromDb,
+                    _nagiosConfiguration.CacheDatabaseTime
+                ); 
+            }
+
          }
 
-        public void GetNagiosServicesDataFromDb()
+        public NagiosServiceStateViews GetNagiosServicesDataFromDb()
         {
-//            using (var context = DataContext)
-//            {
-//                
-//                var hosts = context.NagiosHosts
-//                                    .Join(
-//                                    context.NagiosServices
-//                                    ,s => s.HostObjectId
-//                                     ,ss => ss.HostObjectId
-//                                     , (s, ss) => new { s,ss}
-//                                    )
-//                    ;
-//                var thosts = hosts.ToList();
-//
-////            http://stackoverflow.com/questions/2025712/extract-sql-query-from-linq-expressions
-////                string generatedSql = context.GetCommand(hosts).CommandText;
-//
-//            }
+            try
+            {
+                using (var context = DataContext)
+                {
+                    //http://www.dotnet-tricks.com/Tutorial/linq/UXPF181012-SQL-Joins-with-C
+                    var serviceStateViewList = (from services in context.NagiosServices
+                                     join serviceStatus in context.NagiousServiceStatus on services.ServiceObjectId equals
+                                         serviceStatus.ServiceObjectId
+                                     join host in context.NagiosHosts on services.HostObjectId equals host.HostObjectId
+                                     join hostgroupMember in context.NagiosHostgroupMembers on host.HostObjectId equals
+                                         hostgroupMember.HostObjectId
+                                     join hostGroup in context.NagiosHostGroups on hostgroupMember.HostGroupId equals
+                                         hostGroup.HostgroupId
+                                     select new NagiosServiceStateView
+                                     {
+                                         HostGroup = hostGroup.GroupAlias,
+                                         HostAddress = host.HostAddress,
+                                         HostAlias = host.HostAlias,
+                                         HostDisplayName = host.HostDisplayName,
+                                         ServiceCurrentState = serviceStatus.CurrentState,
+                                         ServiceDisplayName = services.ServiceDisplayName,
+                                         ServicePerfData = serviceStatus.Perfdata,
+                                         ServiceOutput = serviceStatus.Output,
+                                         StatusUpdateTime = serviceStatus.StatusUpdateTime,
+                                     }
+                        ).ToList();
+
+                    if (serviceStateViewList.Any())
+                    {
+                        Logger.Debug("Get data From Mysql . #" + serviceStateViewList.Count);
+                        _lastNagiosServices = serviceStateViewList.ToNagiosServices();
+                    }
+                    else
+                    {
+                        Logger.Info("Cannot Get data from Mysql");
+                    }
+                    return _lastNagiosServices;
+
+                }
+            }
+            catch (Exception exp) 
+            {
+                Logger.Error("Mysql Query Error.", exp);
+                return _lastNagiosServices;
+            }
+            
         }
 
+        [Obsolete("Use GetNagiosServicesDataFromDb")]
         public NagiosServiceStateViews GetNagiosServicesFromDb()
         {
             try
@@ -100,10 +134,7 @@ namespace FSHelper.Nagios.Repository
                     Logger.Error("Mysql Query Error.", exp);
                     return _lastNagiosServices;
                 }
-                
-
-            
-        }
+           }
 
         public NagiosRepository(NagiosConfiguration nagiosConfiguration)
         {

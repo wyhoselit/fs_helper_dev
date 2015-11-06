@@ -17,15 +17,11 @@ namespace FSHelper.Nagios.Model
         public int ServiceId { get; set; }
 
         [Column("host_object_id")]
-        public int  HostObjectId{ get; set; }
+        public int HostObjectId { get; set; }
         [Column("service_object_id")]
         public int  ServiceObjectId{ get; set; }
         [Column("display_name")]
         public string  ServiceDisplayName{ get; set; }
 
-
-//        public virtual NagiosServiceStatus NagiosServiceStatus { get; set; }
-
-        public virtual NagiosHosts NagiosHosts { get; set; }
     }
 }

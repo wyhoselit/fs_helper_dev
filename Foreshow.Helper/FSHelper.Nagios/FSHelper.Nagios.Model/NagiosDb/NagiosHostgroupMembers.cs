@@ -22,8 +22,6 @@ namespace FSHelper.Nagios.Model
         public int HostObjectId { get; set; }
         [Column("instance_id")]
         public int InstanceId { get; set; }
-//
-//        public virtual NagiosHostGroups NagiosHostGroups { get; set; }
-//        public virtual NagiosHosts NagiosHosts { get; set; }
+
     }
 }
