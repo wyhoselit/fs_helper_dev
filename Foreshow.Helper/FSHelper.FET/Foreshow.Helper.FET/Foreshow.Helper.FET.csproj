@@ -224,7 +224,7 @@
   <PropertyGroup>
     <PostBuildEvent>xcopy  /E /Y /I "$(ProjectDir)bin\$(ConfigurationName)\FsLibs.Fet" "$(SolutionDir)\..\Release.Packages\FsLibs.Fet" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.pdb"
-del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet*.xml"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\de"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.vshost.exe.*"</PostBuildEvent>
   </PropertyGroup>

@@ -155,7 +155,7 @@
   <PropertyGroup>
     <PostBuildEvent>xcopy  /E /Y /I "$(ProjectDir)bin\$(ConfigurationName)" "$(SolutionDir)\..\Release.Packages\FsLibs.Communication" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Communication\*.pdb"
-del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\.Communication*.xml"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Communication\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Communication\de"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Communication\*.vshost.exe.*"
 </PostBuildEvent>
