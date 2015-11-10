@@ -36,7 +36,7 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>Packages\FSLibs\</OutputPath>
+    <OutputPath>bin\Release\FSLibs\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -46,7 +46,7 @@
     <PlatformTarget>AnyCPU</PlatformTarget>
     <DebugType>pdbonly</DebugType>
     <Optimize>true</Optimize>
-    <OutputPath>Packages\FSLibs\</OutputPath>
+    <OutputPath>bin\Release\FSLibs.Fet\</OutputPath>
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -221,6 +221,13 @@
     </PropertyGroup>
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
+  <PropertyGroup>
+    <PostBuildEvent>xcopy  /E /Y /I "$(ProjectDir)bin\$(ConfigurationName)\FsLibs.Fet" "$(SolutionDir)\..\Release.Packages\FsLibs.Fet" 
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.pdb"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet*.xml"
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\de"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.vshost.exe.*"</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

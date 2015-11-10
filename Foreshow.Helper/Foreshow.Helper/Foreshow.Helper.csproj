@@ -74,6 +74,7 @@
     <Compile Include="StringCipher.cs" />
     <Compile Include="StringExtensions.cs" />
     <Compile Include="TimeExtensions.cs" />
+    <Compile Include="UriHelper.cs" />
     <Compile Include="Windows\FileExtensions.cs" />
     <Compile Include="Windows\FileHelper.cs" />
     <Compile Include="Windows\IFileHelper.cs" />
@@ -115,6 +116,14 @@
     </PropertyGroup>
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
+  <PropertyGroup>
+    <PostBuildEvent>xcopy  /E /Y /I "$(ProjectDir)bin\$(ConfigurationName)\FsLibs" "$(SolutionDir)\..\Release.Packages\FsLibs" 
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\*.pdb"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\*.xml"
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs\de"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\*.vshost.exe.*"
+</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
