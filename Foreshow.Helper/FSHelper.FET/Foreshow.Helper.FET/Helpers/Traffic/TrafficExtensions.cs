@@ -14,12 +14,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
+using System.Reflection;
 using AutoMapper;
 
 using Foreshow.Helper.FET.Model;
 using Foreshow.Helper.Model;
-
+using Foreshow.Helper.Statistics;
 using Itenso.TimePeriod;
 
 using log4net;
@@ -45,9 +45,10 @@ namespace Foreshow.Helper.FET.Helpers
     public static class TrafficExtensions
     {
         /// <summary>
-        /// The logger.
+        ///     The logger.
         /// </summary>
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(TrafficEngine));
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
 
         // private static readonly TrafficNodesMemories TrafficNodesMemories = new TrafficNodesMemories();
         /// <summary>
@@ -478,12 +479,12 @@ namespace Foreshow.Helper.FET.Helpers
         {
             var summaryAnalysis = new SummaryAnalysis();
 
-            summaryAnalysis.TrafficNodeAnalysis = new Analysis
+            summaryAnalysis.TrafficNodeAnalysis = new AnalysisValue
                                                       {
-                                                          Count = (uint)trafficNodes.Count, 
+                                                          SampleCount = (uint)trafficNodes.Count, 
                                                           CompleteCase = (uint)trafficNodes.GetEmptyValue().Count, 
                                                           TimeRange =
-                                                              new TimeRange(
+                                                              new DateRange(
                                                               trafficNodes.Min(t => t.Time), 
                                                               trafficNodes.Max(t => t.Time))
                                                       };
@@ -491,106 +492,52 @@ namespace Foreshow.Helper.FET.Helpers
             summaryAnalysis.MemoryLoadingAnalysis = trafficNodes.Select(n => n.MemoryLoading).ToList().GetAnalysisData();
             summaryAnalysis.InterfaceInboundPPSAnalysis =
                 trafficNodes.Select(n => n.InterfaceInboundPPS).ToList().GetAnalysisData();
-            summaryAnalysis.InterfaceInboundPPSAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.InterfaceInboundPPSAnalysis.SampleCount = summaryAnalysis.TrafficNodeAnalysis.SampleCount;
             summaryAnalysis.InterfaceInboundPPSAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
             summaryAnalysis.InterfaceOutboundPPSAnalysis =
                 trafficNodes.Select(n => n.InterfaceOutboundPPS).ToList().GetAnalysisData();
-            summaryAnalysis.InterfaceOutboundPPSAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.InterfaceOutboundPPSAnalysis.SampleCount = summaryAnalysis.TrafficNodeAnalysis.SampleCount;
             summaryAnalysis.InterfaceOutboundPPSAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
             summaryAnalysis.UniversalInboundErrorPDUAnalysis =
                 trafficNodes.Select(n => n.UniversalInboundErrorPDU).ToList().GetAnalysisData();
-            summaryAnalysis.UniversalInboundErrorPDUAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.UniversalInboundErrorPDUAnalysis.SampleCount = summaryAnalysis.TrafficNodeAnalysis.SampleCount;
             summaryAnalysis.UniversalInboundErrorPDUAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
             summaryAnalysis.UniversalOutboundErrorPDUAnalysis =
                 trafficNodes.Select(n => n.UniversalOutboundErrorPDU).ToList().GetAnalysisData();
-            summaryAnalysis.UniversalOutboundErrorPDUAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.UniversalOutboundErrorPDUAnalysis.SampleCount = summaryAnalysis.TrafficNodeAnalysis.SampleCount;
             summaryAnalysis.UniversalOutboundErrorPDUAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
             summaryAnalysis.UniversalThroughputInboundBPSAnalysis =
                 trafficNodes.Select(n => n.UniversalThroughputInboundBPS).ToList().GetAnalysisData();
-            summaryAnalysis.UniversalThroughputInboundBPSAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.UniversalThroughputInboundBPSAnalysis.SampleCount = summaryAnalysis.TrafficNodeAnalysis.SampleCount;
             summaryAnalysis.UniversalThroughputInboundBPSAnalysis.TimeRange =
                 summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
             summaryAnalysis.UniversalThroughputOutboundBPSAnalysis =
                 trafficNodes.Select(n => n.UniversalThroughputOutboundBPS).ToList().GetAnalysisData();
-            summaryAnalysis.UniversalThroughputOutboundBPSAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.UniversalThroughputOutboundBPSAnalysis.SampleCount = summaryAnalysis.TrafficNodeAnalysis.SampleCount;
             summaryAnalysis.UniversalThroughputOutboundBPSAnalysis.TimeRange =
                 summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
             summaryAnalysis.JuniperUtilCpuAnalysis =
                 trafficNodes.Select(n => n.JuniperUtilAvgCpu).ToList().GetAnalysisData();
-            summaryAnalysis.JuniperUtilCpuAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.JuniperUtilCpuAnalysis.SampleCount = summaryAnalysis.TrafficNodeAnalysis.SampleCount;
             summaryAnalysis.JuniperUtilCpuAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
             summaryAnalysis.JuniperUtilMemAnalysis =
                 trafficNodes.Select(n => n.JuniperUtilAvgMem).ToList().GetAnalysisData();
-            summaryAnalysis.JuniperUtilMemAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.JuniperUtilMemAnalysis.SampleCount = summaryAnalysis.TrafficNodeAnalysis.SampleCount;
             summaryAnalysis.JuniperUtilMemAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
             summaryAnalysis.JuniperFlowsCurrentAnalysis =
                 trafficNodes.Select(n => n.JuniperFlowsAvgCurrent).ToList().GetAnalysisData();
-            summaryAnalysis.JuniperFlowsCurrentAnalysis.Count = summaryAnalysis.TrafficNodeAnalysis.Count;
+            summaryAnalysis.JuniperFlowsCurrentAnalysis.SampleCount = summaryAnalysis.TrafficNodeAnalysis.SampleCount;
             summaryAnalysis.JuniperFlowsCurrentAnalysis.TimeRange = summaryAnalysis.TrafficNodeAnalysis.TimeRange;
 
             return summaryAnalysis;
-        }
-
-        /// <summary>
-        /// The get analysis data.
-        /// </summary>
-        /// <param name="dataset">
-        /// The dataset.
-        /// </param>
-        /// <returns>
-        /// The <see cref="Analysis"/>.
-        /// </returns>
-        public static Analysis GetAnalysisData(this List<double?> dataset)
-        {
-            return dataset.Where(n => n >= 0).Select(s => s.GetValueOrDefault()).ToList().GetAnalysisData();
-        }
-
-        /// <summary>
-        /// The get analysis data.
-        /// </summary>
-        /// <param name="dataset">
-        /// The dataset.
-        /// </param>
-        /// <returns>
-        /// The <see cref="Analysis"/>.
-        /// </returns>
-        public static Analysis GetAnalysisData(this List<double> dataset)
-        {
-            var analysis = new Analysis();
-
-            // Complete only value >=0 in our case.
-            var completeSet = dataset.Where(nc => nc >= 0).ToList();
-            try
-            {
-                if (completeSet.Count > 0)
-                {
-                    analysis.CompleteCase = (uint)completeSet.Count;
-                    analysis.Min = completeSet.Min();
-                    analysis.Max = completeSet.Max();
-                    analysis.Avg = completeSet.Average();
-                    analysis.Sum = completeSet.Sum();
-                    analysis.Mean = completeSet.Mean();
-                    analysis.StandardDeviation = completeSet.StandardDeviation();
-                    analysis.Median = completeSet.Median();
-                    analysis.FirstQuartile = completeSet.FirstQuartile();
-                    analysis.ThirdQuartile = completeSet.ThirdQuartile();
-                }
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("Data : {0}".FormatString(completeSet.ToJson()));
-                Logger.Error("GetAnalysisData: Error Get analysis", exp);
-            }
-
-            return analysis;
         }
 
         /// <summary>

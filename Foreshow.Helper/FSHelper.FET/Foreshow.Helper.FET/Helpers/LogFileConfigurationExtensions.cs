@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System.Reflection;
+
 namespace Foreshow.Helper.FET.Helpers
 {
     #region
@@ -32,7 +34,7 @@ namespace Foreshow.Helper.FET.Helpers
         /// <summary>
         /// The logger.
         /// </summary>
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(LogFileConfigurationExtensions));
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
         /// The save log config.

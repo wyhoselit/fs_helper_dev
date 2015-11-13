@@ -37,6 +37,22 @@ namespace FSHelper.Nagios.Model
             }
         }
 
+        public virtual string RawData
+        {
+            get
+            {
+                return "HostGroup=" + HostGroup + "&" +
+                   "HostAlias=" + HostAlias + "&" +
+                   "HostDisplayName=" + HostDisplayName + "&" +
+                   "ServiceDisplayName=" + ServiceDisplayName + "&" +
+                   "ServiceCurrentState=" + ServiceCurrentState + "&" +
+                   "ServicePerfData=" + ServicePerfData + "&" +
+                   "ServiceOutput=" + ServiceOutput + "&" +
+                   "StatusUpdateTime=" + StatusUpdateTime.ToString("O");
+            }
+            
+        }
+
         public override string ToString()
         {
             return this.ToJson(JsonFormatting.Indented);

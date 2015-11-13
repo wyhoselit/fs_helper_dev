@@ -76,6 +76,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helper\NagiosExtensions.cs" />
+    <Compile Include="INagiosRepository.cs" />
     <Compile Include="NagiosDbContext.cs" />
     <Compile Include="NagiosRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -62,12 +62,14 @@
     <Compile Include="DB\ISQLHelper.cs" />
     <Compile Include="DB\SqlHelper.cs" />
     <Compile Include="DebugExtensions.cs" />
+    <Compile Include="HelperExtensions.cs" />
     <Compile Include="ICommonHelper.cs" />
     <Compile Include="IEnumerableExtensions.cs" />
     <Compile Include="IntExtensions.cs" />
     <Compile Include="LoggerExtensions.cs" />
     <Compile Include="MediaExtensions.cs" />
     <Compile Include="ObjectExtensions.cs" />
+    <Compile Include="Statistics\AnalysisExtensions.cs" />
     <Compile Include="Statistics\ProbabilityExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Statistics\StatisticsExtensions.cs" />

@@ -30,10 +30,66 @@ namespace Foreshow.Helper
     /// </summary>
     public static class ObjectExtensions
     {
+
         /// <summary>
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static object GetPropertyValue(this object obj, string property)
+        {
+            try
+            {
+                var propertyInfo = obj.GetType().GetProperty(property);
+                if (propertyInfo.IsNotNull())
+                {
+                    return propertyInfo.GetValue(obj, null);
+                }
+                return null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+            
+        }
+        /// <summary>
+        /// The get properties.
+        /// </summary>
+        /// <param name="obj">
+        /// The obj.
+        /// </param>
+        /// <returns>
+        /// The <see cref="PropertyInfo[]"/>.
+        /// </returns>
+        public static PropertyInfo[] GetProperties(this object obj)
+        {
+            return obj.GetType().GetProperties();
+        }
+        public static string  PropertiesToString(this object obj, int indent =0)
+        {
+            if (obj == null) return String.Empty;
+            string propString = String.Empty;
+            string indentString = new string(' ', indent);
+            Type objType = obj.GetType();
+            PropertyInfo[] properties = objType.GetProperties();
+            foreach (PropertyInfo property in properties)
+            {
+                object propValue = property.GetValue(obj, null);
+                if (property.PropertyType.Assembly == objType.Assembly && !property.PropertyType.IsEnum)
+                {
+                  propString =   propString.Add("{0}{1}:".FormatString(indentString, property.Name)); 
+                  propString =   propString.Add(
+                        propValue.PropertiesToString(indent + 2)
+                        );
+                }
+                else
+                {
+                   propString = propString.Add( "{0}{1}: {2}".FormatString( indentString, property.Name, propValue));
+                }
+            }
+            return propString;
+        }
 
         /// <summary>
         /// This method clones all of the items and serializable properties of the current collection by

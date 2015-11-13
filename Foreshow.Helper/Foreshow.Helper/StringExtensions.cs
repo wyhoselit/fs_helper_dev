@@ -43,6 +43,7 @@ namespace Foreshow.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+
         /// <summary>
         /// The join format.
         /// </summary>
@@ -1015,7 +1016,7 @@ namespace Foreshow.Helper
         public static string Extension(this string value)
         {
             var extension = Path.GetExtension(value);
-            return extension != null ? extension.ToLower() : string.Empty;
+            return extension != null ? extension: string.Empty;
         }
 
         /// <summary>

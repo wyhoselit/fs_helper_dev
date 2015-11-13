@@ -60,6 +60,7 @@ namespace Foreshow.Helper.Tests
         public void ParseQueryStringTest()
         {
 
+            ParseQueryStringTest("/Performance/Top[0]AlertLevel.Value?title=Test", new Dictionary<string, string> { { "title", "Test" } });
             ParseQueryStringTest("/test/testhtml/empty", new Dictionary<string, string>());
 
             ParseQueryStringTest("http://test/test.html", new Dictionary<string, string>());
@@ -84,12 +85,17 @@ namespace Foreshow.Helper.Tests
 
 
             ParseQueryStringTest("http://test/testhtml/empty", new Dictionary<string, string> () );
+           
 
         }
 
         private static void ParseQueryStringTest(string uri, Dictionary<string, string> expected)
         {
             Console.WriteLine("url: " + uri);
+
+            Console.WriteLine("extension: " + uri.Extension() );
+            
+            
             var parameters = uri.ParseQueryString();
             Assert.AreEqual(expected.Count, parameters.Count, "Wrong parameter count. Uri: {0}", uri);
             foreach (var parameter in parameters)

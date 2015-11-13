@@ -16,7 +16,7 @@ using MySql.Data.MySqlClient;
 
 namespace FSHelper.Nagios.Repository
 {
-    public class NagiosRepository : RepositoryBase<NagiosDbContext>
+    public class NagiosRepository : RepositoryBase<NagiosDbContext>, INagiosRepository
     {
         private static NagiosConfiguration _nagiosConfiguration;
         private ICache _cacheData = new InMemoryCache();
@@ -26,7 +26,18 @@ namespace FSHelper.Nagios.Repository
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        public NagiosServiceStateViews GetAllPerformanceData
+        {
+            get
+            {
+                return _cacheData.GetOrSet(
+                    "PerformanceData",
+                    GetNagiosServicesDataFromDb,
+                    _nagiosConfiguration.CacheDatabaseTime
+                );
+            }
 
+        }
 
         public NagiosServiceStateViews GetAllServiceData
         {

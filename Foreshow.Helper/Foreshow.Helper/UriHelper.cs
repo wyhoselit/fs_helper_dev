@@ -39,24 +39,23 @@ namespace Foreshow.Helper
                 if (path.IndexOf("?", StringComparison.Ordinal) <= 0)
                     return returnVal;
 
-
-                    Uri thisUri = new Uri(path, UriKind.RelativeOrAbsolute);
-                    return thisUri.DecodeQueryParameters();
+                path = path.Replace(path.Split("?")[0],"");
+                return path
+                            .TrimStart('?')
+                            .Split(new[] { '&', ';' }, StringSplitOptions.RemoveEmptyEntries)
+                            .Select(kvp => kvp.Split(new[] { '=' }, StringSplitOptions.RemoveEmptyEntries))
+                            .ToDictionary(kvp => kvp[0],
+                                          kvp => kvp.Length > 2 ? string.Join("=", kvp, 1, kvp.Length - 1) : (kvp.Length > 1 ? kvp[1] : ""));
                
-
-                //int index = path.IndexOf("?");
-                //if (index > 0)
-                //{
-                //    return new Uri(path).DecodeQueryParameters();
-                //}
-               
-                //Uri thisUri = new Uri( path ,UriKind.RelativeOrAbsolute);
-                //return HttpUtility.ParseQueryString( thisUri.Query).ToDictionary();
-
             }
             catch (Exception)
             {
-                return HttpUtility.ParseQueryString(path).ToDictionary();
+
+                return path
+                            .Split(new[] { '&', ';' }, StringSplitOptions.RemoveEmptyEntries)
+                            .Select(kvp => kvp.Split(new[] { '=' }, StringSplitOptions.RemoveEmptyEntries))
+                            .ToDictionary(kvp => kvp[0],
+                                          kvp => kvp.Length > 2 ? string.Join("=", kvp, 1, kvp.Length - 1) : (kvp.Length > 1 ? kvp[1] : ""));
             }
              
         }

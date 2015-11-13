@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using Foreshow.Helper.Model;
+
 namespace Foreshow.Helper.FET.Model
 {
     /// <summary>
@@ -17,61 +19,61 @@ namespace Foreshow.Helper.FET.Model
         /// <summary>
         /// Gets or sets the traffic node analysis.
         /// </summary>
-        public Analysis TrafficNodeAnalysis { get; set; }
+        public AnalysisValue TrafficNodeAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the cpu loading analysis.
         /// </summary>
-        public Analysis CpuLoadingAnalysis { get; set; }
+        public AnalysisValue CpuLoadingAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the memory loading analysis.
         /// </summary>
-        public Analysis MemoryLoadingAnalysis { get; set; }
+        public AnalysisValue MemoryLoadingAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the interface inbound pps analysis.
         /// </summary>
-        public Analysis InterfaceInboundPPSAnalysis { get; set; }
+        public AnalysisValue InterfaceInboundPPSAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the interface outbound pps analysis.
         /// </summary>
-        public Analysis InterfaceOutboundPPSAnalysis { get; set; }
+        public AnalysisValue InterfaceOutboundPPSAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the universal inbound error pdu analysis.
         /// </summary>
-        public Analysis UniversalInboundErrorPDUAnalysis { get; set; }
+        public AnalysisValue UniversalInboundErrorPDUAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the universal outbound error pdu analysis.
         /// </summary>
-        public Analysis UniversalOutboundErrorPDUAnalysis { get; set; }
+        public AnalysisValue UniversalOutboundErrorPDUAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the universal throughput inbound bps analysis.
         /// </summary>
-        public Analysis UniversalThroughputInboundBPSAnalysis { get; set; }
+        public AnalysisValue UniversalThroughputInboundBPSAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the universal throughput outbound bps analysis.
         /// </summary>
-        public Analysis UniversalThroughputOutboundBPSAnalysis { get; set; }
+        public AnalysisValue UniversalThroughputOutboundBPSAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the juniper util cpu analysis.
         /// </summary>
-        public Analysis JuniperUtilCpuAnalysis { get; set; }
+        public AnalysisValue JuniperUtilCpuAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the juniper util mem analysis.
         /// </summary>
-        public Analysis JuniperUtilMemAnalysis { get; set; }
+        public AnalysisValue JuniperUtilMemAnalysis { get; set; }
 
         /// <summary>
         /// Gets or sets the juniper flows current analysis.
         /// </summary>
-        public Analysis JuniperFlowsCurrentAnalysis { get; set; }
+        public AnalysisValue JuniperFlowsCurrentAnalysis { get; set; }
     }
 }
