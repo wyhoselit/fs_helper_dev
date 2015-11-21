@@ -28,7 +28,6 @@ namespace FSHelper.Nagios.Model
         /// Gets or sets the user name.
         /// </summary>
         public string UserName { get; set; }
-
         /// <summary>
         /// Gets or sets the password.
         /// </summary>

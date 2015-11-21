@@ -1,4 +1,6 @@
-﻿// --------------------------------------------------------------------------------------------------------------------
+﻿using Foreshow.Helper;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="StringExtensionsTests.cs" company="">
 //   
 // </copyright>
@@ -12,6 +14,8 @@ namespace Foreshow.Helper.Tests
     #region
 
     using System;
+
+    using Foreshow.Helper.Model;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -32,6 +36,23 @@ namespace Foreshow.Helper.Tests
             var test = "Test1;Test2;Test3;Test4;".Split(';');
 
             Console.WriteLine(test.JoinFormat(",", "'{0}'"));
+        }
+
+        [TestMethod()]
+        public void ReplaceDictionaryTest()
+        {
+            var replacement = "abc;add,efg;ccc,eee;fff,ggg";
+
+            Console.WriteLine(replacement.ReplaceDictionary().ToJson(JsonFormatting.Indented));
+        }
+
+        [TestMethod()]
+        public void MultipleReplaceTest()
+        {
+            var org = "POSW08P";
+            var replacement = "posw";
+            Console.WriteLine(org.MultipleReplace(replacement));
+
         }
     }
 }

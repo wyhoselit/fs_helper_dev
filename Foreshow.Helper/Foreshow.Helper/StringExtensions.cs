@@ -44,6 +44,137 @@ namespace Foreshow.Helper
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
 
+        public static string ToUtf8(this string str)
+        {
+            UTF8Encoding encoder = new UTF8Encoding();
+            byte[] bytes = Encoding.UTF8.GetBytes(str);
+            return encoder.GetString(bytes);
+        }
+        public static string Utf16ToUtf8FillByte(this string utf16String)
+        {
+            /**************************************************************
+             * Every .NET string will store text with the UTF16 encoding, *
+             * known as Encoding.Unicode. Other encodings may exist as    *
+             * Byte-Array or incorrectly stored with the UTF16 encoding.  *
+             *                                                            *
+             * UTF8 = 1 bytes per char                                    *
+             *    ["100" for the ansi 'd']                                *
+             *    ["206" and "186" for the russian 'κ']                   *
+             *                                                            *
+             * UTF16 = 2 bytes per char                                   *
+             *    ["100, 0" for the ansi 'd']                             *
+             *    ["186, 3" for the russian 'κ']                          *
+             *                                                            *
+             * UTF8 inside UTF16                                          *
+             *    ["100, 0" for the ansi 'd']                             *
+             *    ["206, 0" and "186, 0" for the russian 'κ']             *
+             *                                                            *
+             * We can use the convert encoding function to convert an     *
+             * UTF16 Byte-Array to an UTF8 Byte-Array. When we use UTF8   *
+             * encoding to string method now, we will get a UTF16 string. *
+             *                                                            *
+             * So we imitate UTF16 by filling the second byte of a char   *
+             * with a 0 byte (binary 0) while creating the string.        *
+             **************************************************************/
+
+            // Storage for the UTF8 string
+            string utf8String = String.Empty;
+
+            // Get UTF16 bytes and convert UTF16 bytes to UTF8 bytes
+            byte[] utf16Bytes = Encoding.Unicode.GetBytes(utf16String);
+            byte[] utf8Bytes = Encoding.Convert(Encoding.Unicode, Encoding.UTF8, utf16Bytes);
+
+            // Fill UTF8 bytes inside UTF8 string
+            for (int i = 0; i < utf8Bytes.Length; i++)
+            {
+                // Because char always saves 2 bytes, fill char with 0
+                byte[] utf8Container = new byte[2] { utf8Bytes[i], 0 };
+                utf8String += BitConverter.ToChar(utf8Container, 0);
+            }
+
+            // Return UTF8
+            return utf8String;
+        }
+
+        public static string Utf16ToUtf8(this string utf16String)
+        {
+        //http://stackoverflow.com/questions/6198744/convert-string-utf-16-to-utf-8-in-c-sharp
+            // Get UTF16 bytes and convert UTF16 bytes to UTF8 bytes
+            byte[] utf16Bytes = Encoding.Unicode.GetBytes(utf16String);
+            byte[] utf8Bytes = Encoding.Convert(Encoding.Unicode, Encoding.UTF8, utf16Bytes);
+
+            // Return UTF8 bytes as ANSI string
+            return Encoding.Default.GetString(utf8Bytes);
+        }
+
+        public static string UnicodeToUTF8(this string strFrom)
+        {
+        //http://stackoverflow.com/questions/8707759/how-to-convert-a-string-to-utf8
+            byte[] bytSrc;
+            byte[] bytDestination;
+            string strTo = String.Empty;
+
+            bytSrc = Encoding.Unicode.GetBytes(strFrom);
+            bytDestination = Encoding.Convert(Encoding.Unicode, Encoding.ASCII, bytSrc);
+            strTo = Encoding.ASCII.GetString(bytDestination);
+
+            return strTo;
+        }
+
+        public static Dictionary<string, string> ReplaceDictionary(
+            this string replaceList,
+            string mainSplit = ":",
+            string subSplit = ",")
+        {
+            Dictionary<string, string> stringsToReplace = new Dictionary<string, string>();
+            if (replaceList.IsEmpty()) return stringsToReplace;
+
+            foreach (var replace   in replaceList.Split(mainSplit))
+            {
+                if (replace.IsEmpty()) continue;
+                int position = replace.IndexOf(subSplit);
+                var key = replace;
+                var value = string.Empty;
+
+                if (position > 0)
+                {
+                    key = replace.Substring(0, position);
+                    value = replace.Substring(position + 1);
+                }
+                stringsToReplace.Add(key,value);
+            }
+            return stringsToReplace;
+        }
+
+        public static string MultipleReplace(this string text, 
+            string replacements, 
+            string mainSplit = ":", 
+            string subSplit = ",", 
+            RegexOptions regOptions = RegexOptions.IgnoreCase)
+        {
+            return text.MultipleReplace(replacements.ReplaceDictionary(mainSplit, subSplit),regOptions);
+        }
+        public static string MultipleReplace(this string text, 
+            Dictionary<string, string> replacements, 
+            RegexOptions regOptions = RegexOptions.IgnoreCase)
+        {
+            //https://github.com/ChrisEelmaa/StackOverflow/blob/master/FastReplacer.cs
+
+            //http://stackoverflow.com/questions/12007358/alternative-to-string-replace-multiple-times
+            //return Regex.Replace(text,
+            //            "(" + String.Join("|", replacements.Keys.ToArray()) + ")",
+            //            delegate(Match m) { return replacements[m.Value]; }
+            //            );
+
+            string retVal = text;
+            foreach (string textToReplace in replacements.Keys)
+            {
+                retVal = retVal.RegReplace(textToReplace, replacements[textToReplace],regOptions);
+            }
+            return retVal;
+
+
+        }
         /// <summary>
         /// The join format.
         /// </summary>
@@ -947,12 +1078,14 @@ namespace Foreshow.Helper
         /// <param name="pattern">
         /// The pattern.
         /// </param>
+        /// <param name="regOptions"></param>
         /// <returns>
         /// The <see cref="bool"/>.
         /// </returns>
-        public static bool Match(this string value, string pattern)
+        public static bool Match(this string value, string pattern,
+            RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
-            var regex = new Regex(pattern);
+            var regex = new Regex(pattern, options: regOptions);
             return regex.IsMatch(value);
         }
 
@@ -973,8 +1106,16 @@ namespace Foreshow.Helper
         /// </returns>
         public static string RegReplace(this string value, string pattern, string replacement)
         {
-            var regex = new Regex(pattern);
-            return regex.Replace(value, replacement);
+            try
+            {
+                var regex = new Regex(pattern);
+                return regex.Replace(value, replacement);
+            }
+            catch (Exception)
+            {
+                return value;
+            }
+            
         }
 
         /// <summary>

@@ -96,7 +96,9 @@ namespace FSHelper.Nagios.Repository
             }
             catch (Exception exp) 
             {
-                Logger.Error("Mysql Query Error.", exp);
+                Logger.Error("Mysql Query Error.".Add(
+                    _nagiosConfiguration.ToJson(JsonFormatting.Indented)
+                    ), exp);
                 return _lastNagiosServices;
             }
             

@@ -36,6 +36,24 @@ namespace Foreshow.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        public static Type GetPropertyType(this object obj, string property)
+        {
+            try
+            {
+                var propertyInfo = obj.GetType().GetProperty(property);
+                if (propertyInfo.IsNotNull())
+                {
+                    return propertyInfo.GetType();
+                 }
+                return null;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+
+        }
+
         public static object GetPropertyValue(this object obj, string property)
         {
             try

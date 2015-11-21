@@ -48,6 +48,8 @@ namespace Foreshow.Helper
             return random.NextDouble() * Math.Abs(maxValue - minValue) + minValue;
         }
 
+
+
         /// <summary>
         /// Percents the specified input.
         /// </summary>
@@ -60,18 +62,20 @@ namespace Foreshow.Helper
         /// <returns>
         /// The <see cref="double"/>.
         /// </returns>
-        public static double Percent(this int input, int total)
+        public static double Percent(this int input, int total,double percentBase=100)
         {
             try
             {
-                return (double)input / total;
+                return (double)input / total * percentBase;
             }
             catch (DivideByZeroException)
             {
+                return 0;
                 return double.MaxValue;
             }
             catch (Exception)
             {
+                return 0;
                 return double.MinValue;
             }
         }
