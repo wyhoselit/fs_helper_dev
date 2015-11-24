@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace FSHelper.Nagios.Model
 {
-    [Table("Nagios_ServiceStatus")]
+    [Table("nagios_servicestatus")]
     public class NagiosServiceStatus
     {
         [Key]

@@ -40,6 +40,9 @@ namespace Foreshow.Helper
                     return returnVal;
 
                 path = path.Replace(path.Split("?")[0],"");
+                //todo: System.ArgumentException: An item with the same key has already been added.
+            //http://stackoverflow.com/questions/3319016/convert-list-to-dictionary-using-linq-and-not-worrying-about-duplicates
+            //http://stackoverflow.com/questions/5573722/how-do-you-get-the-duplicate-key-that-todictionary-has-failed-on
                 return path
                             .TrimStart('?')
                             .Split(new[] { '&', ';' }, StringSplitOptions.RemoveEmptyEntries)

@@ -54,5 +54,23 @@ namespace Foreshow.Helper.Tests
             Console.WriteLine(org.MultipleReplace(replacement));
 
         }
+
+        private Type ItemType
+        {
+            get
+            {
+                return typeof(Double);
+            }
+        }
+
+        [TestMethod()]
+        public void ParseOrDefaultTest()
+        {
+            var v = "";
+            Type t = ItemType;
+            Console.WriteLine(Convert.ChangeType("", t));
+            Console.WriteLine(Convert.ChangeType("1", t));
+
+        }
     }
 }
