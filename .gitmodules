@@ -1,0 +1,9 @@
+[submodule "SQLite/SQLiteCodeFirst"]
+	path = SQLite/SQLiteCodeFirst
+	url = https://github.com/msallin/SQLiteCodeFirst.git
+[submodule "SQLite/SQLiteExamples"]
+	path = SQLite/SQLiteExamples
+	url = https://github.com/damienbod/SQLiteExamples
+[submodule "SQLite/AnimalMarketEnginsSqliteDb"]
+	path = SQLite/AnimalMarketEnginsSqliteDb
+	url = https://github.com/damienbod/AnimalMarketEnginsSqliteDb

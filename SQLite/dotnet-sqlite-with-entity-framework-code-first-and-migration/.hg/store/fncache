@@ -1,0 +1,21 @@
+data/Sqlite EntityFramework/Sqlite EntityFramework.csproj.user.i
+data/Sqlite EntityFramework/Databases/CourseraContextMigration.cs.i
+data/Sqlite EntityFramework/packages.config.i
+data/.nuget/NuGet.Config.i
+data/Sqlite EntityFramework/Program.cs.i
+data/Sqlite EntityFramework/Databases/CourseraContextHelper.cs.i
+data/Sqlite EntityFramework/Databases/SchemaInfo.cs.i
+data/.nuget/NuGet.targets.i
+data/Sqlite EntityFramework/Databases/Course.cs.i
+data/Sqlite EntityFramework/Properties/AssemblyInfo.cs.i
+data/Sqlite EntityFramework/CourseraMigration.sqlite.i
+data/.hgignore.i
+data/.nuget/NuGet.exe.i
+data/Sqlite EntityFramework/App.config.i
+data/Sqlite EntityFramework/Databases/Student.cs.i
+data/Sqlite EntityFramework.sln.i
+data/Sqlite EntityFramework/Sqlite EntityFramework.csproj.i
+data/Sqlite EntityFramework/Coursera.sqlite.i
+data/Sqlite EntityFramework/Databases/CourseraContext.cs.i
+data/README.md.i
+data/.nuget/NuGet.exe.d
