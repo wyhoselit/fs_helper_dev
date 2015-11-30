@@ -26,7 +26,6 @@ namespace Foreshow.Helper
     public static class IEnumerableExtensions
     {
 
-       
             private static readonly MethodInfo OrderByMethod =
                 typeof(Queryable).GetMethods()
                     .Where(method => method.Name == "OrderBy")

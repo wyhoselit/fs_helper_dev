@@ -113,7 +113,8 @@ namespace Foreshow.Helper.FET.Helpers
                            ResourceSysName = trafficNode.ResourceSysName, 
                            ResourceAPIfName = trafficNode.ResourceAPIfName, 
                            ResourceName = trafficNode.ResourceName, 
-                           ResourceLabel = trafficNode.ResourceLabel
+                           ResourceLabel = trafficNode.ResourceLabel,
+                           NodeType = trafficNode.NodeType
                        };
         }
 
@@ -205,7 +206,8 @@ namespace Foreshow.Helper.FET.Helpers
                            ResourceSysName = trafficNode.ResourceSysName, 
                            ResourceAPIfName = trafficNode.ResourceAPIfName, 
                            ResourceName = trafficNode.ResourceName, 
-                           ResourceLabel = trafficNode.ResourceLabel
+                           ResourceLabel = trafficNode.ResourceLabel,
+                           NodeType = trafficNode.NodeType
                        };
         }
 
@@ -352,7 +354,8 @@ namespace Foreshow.Helper.FET.Helpers
                                         ResourceSysName = trafficNode.ResourceSysName, 
                                         ResourceAPIfName = trafficNode.ResourceAPIfName, 
                                         ResourceName = trafficNode.ResourceName, 
-                                        ResourceLabel = trafficNode.ResourceLabel
+                                        ResourceLabel = trafficNode.ResourceLabel,
+                                        NodeType = trafficNode.NodeType
                                     };
             return rawTrafficLog;
         }
@@ -646,16 +649,25 @@ namespace Foreshow.Helper.FET.Helpers
                 nodeLists.Filter(filter)
                     .Where(
                         n =>
-                        n.InterfaceInboundPPS.IsNull() || n.InterfaceInboundPPS < 0 || n.InterfaceOutboundPPS.IsNull()
-                        || n.InterfaceOutboundPPS < 0 || n.UniversalInboundErrorPDU.IsNull()
-                        || n.UniversalInboundErrorPDU < 0 || n.UniversalOutboundErrorPDU.IsNull()
-                        || n.UniversalOutboundErrorPDU < 0 || n.UniversalThroughputInboundBPS.IsNull()
-                        || n.UniversalThroughputInboundBPS < 0 || n.UniversalThroughputOutboundBPS.IsNull()
-                        || n.UniversalThroughputOutboundBPS < 0 || n.CpuLoading.IsNull() || n.CpuLoading < 0
+                        n.InterfaceInboundPPS.IsNull() || n.InterfaceInboundPPS < 0 
+                        || n.InterfaceOutboundPPS.IsNull() || n.InterfaceOutboundPPS < 0 
+                        || n.UniversalInboundErrorPDU.IsNull() || n.UniversalInboundErrorPDU < 0 
+                        || n.UniversalOutboundErrorPDU.IsNull() || n.UniversalOutboundErrorPDU < 0 
+                        || n.UniversalThroughputInboundBPS.IsNull() || n.UniversalThroughputInboundBPS < 0 
+                        || n.UniversalThroughputOutboundBPS.IsNull() || n.UniversalThroughputOutboundBPS < 0 
+                        || n.CpuLoading.IsNull() || n.CpuLoading < 0
                         || n.MemoryLoading.IsNull() || n.MemoryLoading < 0 || n.Group.IsEmpty()
+                        || n.JuniperFlowsAvgCurrent.IsNull()|| n.JuniperFlowsAvgCurrent < 0 
+                        || n.JuniperFlowsAvgCurrent.IsNull() || n.JuniperFlowsAvgCurrent <0 
+                        || n.JuniperUtilAvgCpu.IsNull() || n.JuniperUtilAvgCpu < 0 
+                        || n.JuniperUtilAvgMem.IsNull() || n.JuniperUtilAvgMem <0
+                        || n.GenericUptime.IsEmpty() || n.GenericAdminStatus.IsEmpty()
+                        || n.SpecificOperStatus.IsEmpty() || n.SpecificJuniperReRole.IsEmpty()
                         || n.ResourceDisplaySpeed.IsEmpty() || n.ResourceAPIfStatus.IsEmpty()
                         || n.ResourceAPIfType.IsEmpty() || n.ResourceSysName.IsEmpty() || n.ResourceAPIfName.IsEmpty()
-                        || n.ResourceName.IsEmpty() || n.ResourceLabel.IsEmpty())
+                        || n.ResourceName.IsEmpty() || n.ResourceLabel.IsEmpty()
+                        || n.NodeType.IsEmpty()
+                        )
                     .ToList()
                     .ToTrafficNodes();
         }
@@ -752,7 +764,10 @@ namespace Foreshow.Helper.FET.Helpers
                         && (filter.SpecificJuniperReRole.IsEmpty()
                             || (n.SpecificJuniperReRole ?? string.Empty).ToLower()
                                    .Contains((filter.SpecificJuniperReRole ?? string.Empty).ToLower()))
-                         && (filter.TimeRange.IsNull() || filter.TimeRange.ToTimeRange().HasInside(n.Time))
+                        && (filter.NodeType.IsEmpty()
+                            || (n.NodeType ?? string.Empty).ToLower()
+                                   .Contains((filter.NodeType ?? string.Empty).ToLower()))
+                        && (filter.TimeRange.IsNull() || filter.TimeRange.ToTimeRange().HasInside(n.Time))
                         && (filter.RetrievalDateTimeRange.IsNull()
                             || filter.RetrievalDateTimeRange.ToTimeRange().HasInside(n.RetrievalDateTime))
                         && (filter.CpuLoadingRange.IsNull() || filter.CpuLoadingRange.Includes(n.CpuLoading))
@@ -829,6 +844,7 @@ namespace Foreshow.Helper.FET.Helpers
                            GenericAdminStatus = rawFormat.GenericAdminStatus,
                            SpecificJuniperReRole = rawFormat.SpecificJuniperReRole,
                            SpecificOperStatus = rawFormat.SpecificOperStatus,
+                           NodeType = rawFormat.NodeType,
                            RetrievalDateTime = DateTime.Now
                        };
         }
@@ -939,7 +955,8 @@ namespace Foreshow.Helper.FET.Helpers
                                         ResourceSysName = n.Last().ResourceSysName, 
                                         ResourceAPIfName = n.Last().ResourceAPIfName, 
                                         ResourceName = n.Last().ResourceName, 
-                                        ResourceLabel = n.Last().ResourceLabel
+                                        ResourceLabel = n.Last().ResourceLabel,
+                                        NodeType = n.Last().NodeType
                                     })
                             .ToList();
 

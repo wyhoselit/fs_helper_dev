@@ -265,17 +265,25 @@ namespace Foreshow.Helper.FET.Tests
         /// </param>
         private void TempLogFolder(ITrafficRepository trafficRepo, ITrafficRepository tmpRepo)
         {
-            Directory.CreateDirectory(tmpRepo.Configuration.LogFolder);
-
-            // Copy all Log
-            foreach (var logFileIndex in trafficRepo.Configuration.GetIndexFile())
+            try
             {
-                var tmpLog = Path.Combine(tmpRepo.Configuration.LogFolder, logFileIndex.FileName.GetFileName());
-                if (File.Exists(logFileIndex.CurrentFileName))
+                Directory.CreateDirectory(tmpRepo.Configuration.LogFolder);
+
+                // Copy all Log
+                foreach (var logFileIndex in trafficRepo.Configuration.GetIndexFile())
                 {
-                    File.Copy(logFileIndex.CurrentFileName, tmpLog, true);
+                    var tmpLog = Path.Combine(tmpRepo.Configuration.LogFolder, logFileIndex.FileName.GetFileName());
+                    if (File.Exists(logFileIndex.CurrentFileName))
+                    {
+                        File.Copy(logFileIndex.CurrentFileName, tmpLog, true);
+                    }
                 }
             }
+            catch (Exception exp)
+            {
+                Console.WriteLine(exp.Message);
+            }
+            
         }
 
         /// <summary>
@@ -358,6 +366,7 @@ namespace Foreshow.Helper.FET.Tests
         /// The update traffic logs async test.
         /// </summary>
         [TestMethod]
+        [Ignore]
         [TestCategory("Traffic.Repo.Update")]
         public void UpdateTrafficLogsAsyncTest()
         {
@@ -388,8 +397,8 @@ namespace Foreshow.Helper.FET.Tests
         [TestCategory("Traffic.Repo.Update")]
         public void UpdateTrafficRawLogTest()
         {
-            // _trafficRepo.Configuration.LogFormatType = LogFormatType.Overwrite;
-            _trafficRepo.Configuration.LogFolder = @"D:\FET\RSTNdebug\RSTN";
+            //_trafficRepo.Configuration.LogFormatType = LogFormatType.Overwrite;
+            //_trafficRepo.Configuration.LogFolder = @"D:\FET\RSTNdebug\RSTN";
             _trafficRepo.UpdateRawLog();
         }
 
@@ -398,6 +407,7 @@ namespace Foreshow.Helper.FET.Tests
         /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Repo.Update")]
+        [Ignore]
         public void UpdateTrafficRawLogDbUpdateTest()
         {
             // _trafficRepo.Configuration.LogFormatType = LogFormatType.Overwrite;
@@ -416,6 +426,7 @@ namespace Foreshow.Helper.FET.Tests
         /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Status")]
+        [Ignore]
         public void ConvertToDataEntryItemValuesTest()
         {
             _trafficRepo.Configuration.LogFolder = @"D:\FET\RSTNLog";
@@ -462,7 +473,7 @@ namespace Foreshow.Helper.FET.Tests
             var trafficNodes = _trafficRepo.GetInCompleteNodes();
             Assert.AreNotEqual(0, trafficNodes.Count);
 
-            trafficNodes.SaveInCompleteCsv(@"D:\FET\Incompletelist");
+            trafficNodes.SaveInCompleteCsv(@".\Incompletelist");
 
             trafficNodes.PrintTrafficNode("Sample of InComplete Nodes");
         }

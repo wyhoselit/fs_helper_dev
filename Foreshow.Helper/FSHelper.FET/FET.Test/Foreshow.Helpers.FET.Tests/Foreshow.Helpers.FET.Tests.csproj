@@ -67,7 +67,7 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="SampleLog\Traffic\foreshow_20151030_new.csv">
+    <None Include="SampleLog\Traffic\foreshow_newest.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

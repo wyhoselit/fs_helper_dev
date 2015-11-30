@@ -9,7 +9,19 @@ namespace FSHelper.Nagios.Repository
 {
     public  interface INagiosRepository
     {
-        NagiosServiceStateViews GetAllPerformanceData { get; }
+        NagiosServicePerformanceViews GetAllPerformanceData { get; }
         NagiosServiceStateViews GetAllServiceData { get; }
+
+        List<NagiosServicePerformanceRawView> GetPerformanceRawViews();
+
+        List<NagiosServicePerformanceRawView> GetPerformanceRawViews(NagiosServiceStateFilter filter);
+
+        NagiosServicePerformanceViews GetPerformanceViews();
+
+        NagiosServicePerformanceViews GetPerformanceViews(NagiosServiceStateFilter filter);
+
+        NagiosServiceStateViews GetServiceStateViews();
+
+        NagiosServiceStateViews GetServiceStateViews(NagiosServiceStateFilter filter);
     }
 }

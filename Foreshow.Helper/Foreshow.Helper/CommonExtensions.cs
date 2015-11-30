@@ -22,6 +22,7 @@ namespace Foreshow.Helper
     /// </summary>
     public static class CommonExtensions
     {
+
         // http://www.dailycoding.com/Posts/top_5_small_but_must_have_extension_methods.aspx
         /// <summary>
         /// </summary>

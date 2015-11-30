@@ -8,6 +8,8 @@ using Foreshow.Helper.Model;
 
 namespace FSHelper.Nagios.Model
 {
+    using Newtonsoft.Json;
+
     [Serializable]
     public class   NagiosServiceStateView
     {
@@ -21,26 +23,16 @@ namespace FSHelper.Nagios.Model
         public string ServiceOutput { get; set; }
         public DateTime StatusUpdateTime { get; set; }
 
-        public virtual List<string> ServicePerfList
-        {
-            get
-            {
-//load1 = 0.060; 15.000; 30.000; 0; load5 = 0.030; 10.000; 20.000; 0; load15 = 0.050; 5.000; 10.000; 0;
-//time=0.005436s;;;0.000000 size=290B;;;0
-//in=.691760Mb/s;500;800 out=16.122856Mb/s;500;800
-//users=0;5;10;0
-//swap=3999MB;0;0;0;3999
-//procs=144;200;250;0;
-                var data = new List<string>();
-
-                return data;
-            }
-        }
-
+         [JsonIgnore]
         public virtual string RawData
         {
             get
             {
+               //return this.GetProperties()
+               //     .Where(p => p.CanRead  && !p.GetGetMethod().IsVirtual )
+               //     .Select(s => s.Name + "=" + s.GetValue(s.Name))
+               //     .JoinFormat("&","");
+                
                 return "HostGroup=" + HostGroup + "&" +
                    "HostAlias=" + HostAlias + "&" +
                    "HostDisplayName=" + HostDisplayName + "&" +

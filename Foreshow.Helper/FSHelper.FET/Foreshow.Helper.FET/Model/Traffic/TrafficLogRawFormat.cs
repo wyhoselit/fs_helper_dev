@@ -133,6 +133,8 @@ namespace Foreshow.Helper.FET.Model
         /// </summary>
         public string ResourceLabel { get; set; }
 
+        public string NodeType { get; set; }
+
         /// <summary>
         /// The to string.
         /// </summary>

@@ -1116,6 +1116,23 @@ namespace Foreshow.Helper
             return string.Format(CultureInfo.CurrentCulture, format, args);
         }
 
+        public static Match RegMatch(
+            this string value,
+            string pattern,
+            RegexOptions regOptions = RegexOptions.IgnoreCase)
+        {
+            var regex = new Regex(pattern,options:regOptions);
+            return regex.Match(value);
+        }
+
+        public static MatchCollection RegMatchs(
+            this string value,
+            string pattern,
+            RegexOptions regOptions = RegexOptions.IgnoreCase)
+        {
+            var regex = new Regex(pattern, options: regOptions);
+            return regex.Matches(value);
+        }
         /// <summary>
         /// Matches the specified value.
         /// </summary>

@@ -53,6 +53,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="CommonHelperTests.cs" />
     <Compile Include="DB\SqlHelperTests.cs" />
     <Compile Include="DoubleRangeTests.cs" />
     <Compile Include="IntExtensionsTests.cs" />

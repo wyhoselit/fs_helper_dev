@@ -6,7 +6,6 @@
 //   The traffic node info.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
-
 namespace Foreshow.Helper.FET.Model
 {
     #region
@@ -17,64 +16,79 @@ namespace Foreshow.Helper.FET.Model
     #endregion
 
     /// <summary>
-    /// The traffic node info.
+    ///     The traffic node info.
     /// </summary>
     [Serializable]
     public class TrafficNodeInfo
     {
         /// <summary>
-        /// Gets or sets the network node id.
+        ///     Gets or sets the network node id.
+        ///     id
         /// </summary>
         [Key]
         public string NetworkNodeId { get; set; }
 
         /// <summary>
-        /// Gets or sets the group.
+        ///     Gets or sets the group.
+        ///     group
         /// </summary>
         public string Group { get; set; }
 
         /// <summary>
-        /// Gets or sets the group id.
+        ///     Gets or sets the group id.
         /// </summary>
         public string GroupId { get; set; }
 
         /// <summary>
-        /// Gets or sets the resource display speed.
+        ///     Gets or sets the resource display speed.
+        ///     resource[DisplaySpeed]
         /// </summary>
         public string ResourceDisplaySpeed { get; set; }
 
         /// <summary>
-        /// Gets or sets the resource ap if status.
+        ///     Gets or sets the resource ap if status.
+        ///     ,resource[AP_ifStatus],
         /// </summary>
         public string ResourceAPIfStatus { get; set; }
 
         /// <summary>
-        /// Gets or sets the resource ap if type.
+        ///     Gets or sets the resource ap if type.
+        ///     resource[AP_ifType],
         /// </summary>
         public string ResourceAPIfType { get; set; }
 
         /// <summary>
-        /// Gets or sets the resource sys name.
+        ///     Gets or sets the resource sys name.
+        ///     resource[sysName],
         /// </summary>
         public string ResourceSysName { get; set; }
 
         /// <summary>
-        /// Gets or sets the resource ap if name.
+        ///     Gets or sets the resource ap if name.
+        ///     resource[AP_ifName],
         /// </summary>
         public string ResourceAPIfName { get; set; }
 
         /// <summary>
-        /// Gets or sets the resource name.
+        ///     Gets or sets the resource name.
+        ///     resourceName,
         /// </summary>
         public string ResourceName { get; set; }
 
         /// <summary>
-        /// Gets or sets the resource label.
+        ///     Gets or sets the resource label.
+        ///     resourceLabel,
         /// </summary>
         public string ResourceLabel { get; set; }
 
         /// <summary>
-        /// Gets the node info.
+        /// The type.
+        /// Type
+        /// </summary>
+        public string NodeType { get; set; }
+
+        /// <summary>
+        ///     Gets the node info.
         /// </summary>
         public string NodeInfo
         {
@@ -90,6 +104,7 @@ namespace Foreshow.Helper.FET.Model
                     "\tResourceSysName: " + ResourceSysName, 
                     "\tResourceAPIfName: " + ResourceAPIfName, 
                     "\tResourceLabel: " + ResourceLabel, 
+                    "\t Type: " + NodeType, 
                     " ===  ===  ===  ===  ===  ===  ===  === ");
                 return info;
             }

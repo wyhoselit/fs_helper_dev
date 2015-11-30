@@ -58,7 +58,7 @@ namespace FET.TrafficLog.Test
             // own Repo
             ITrafficRepository trafficRepo = new TrafficRepository();
 
-            trafficRepo.Configuration.LogFolder = @"F:\Temp\SampleLog\Traffic";
+            //trafficRepo.Configuration.LogFolder = @"F:\Temp\SampleLog\Traffic";
             Console.WriteLine(
                 "{0} Directory exist? : {1}", 
                 trafficRepo.Configuration.LogFolder, 
@@ -79,7 +79,7 @@ namespace FET.TrafficLog.Test
             // own Repo
             ITrafficRepository trafficRepo = new TrafficRepository();
 
-            trafficRepo.Configuration.LogFolder = @"F:\Temp\SampleLog\Traffic";
+            //trafficRepo.Configuration.LogFolder = @"F:\Temp\SampleLog\Traffic";
 
             var groupIdList = trafficRepo.GetTrafficGroupIdList();
             Console.WriteLine("TrafficGroupIdList Count: {0}", groupIdList.Count);
@@ -214,6 +214,7 @@ namespace FET.TrafficLog.Test
         /// </summary>
         [TestMethod]
         [TestCategory("Traffic.Repo.Update")]
+        [Ignore]
         public void UpdateTrafficLogsAsyncTest()
         {
             var tasks = new List<Task<TrafficNodes>> { _trafficRepo.UpdateTrafficLogsAsync() };

@@ -16,6 +16,10 @@ using MySql.Data.MySqlClient;
 
 namespace FSHelper.Nagios.Repository
 {
+    using System.IO;
+
+    using Foreshow.Helper.Windows;
+
     public class NagiosRepository : RepositoryBase<NagiosDbContext>, INagiosRepository
     {
         private static NagiosConfiguration _nagiosConfiguration;
@@ -26,16 +30,67 @@ namespace FSHelper.Nagios.Repository
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public NagiosServiceStateViews GetAllPerformanceData
+        public List<NagiosServicePerformanceRawView> GetPerformanceRawViews()
+        {
+            return this.GetPerformanceRawViews(new NagiosServiceStateFilter());
+        }
+
+        public List<NagiosServicePerformanceRawView> GetPerformanceRawViews(NagiosServiceStateFilter filter)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                    { return this.GetAllServiceData.Filter(filter).ToPerformanceViews().ToPerformanceRawViews(); },
+                filter,
+                _nagiosConfiguration.CacheDatabaseTime);
+        }
+
+        public NagiosServicePerformanceViews GetPerformanceViews()
+        {
+            return this.GetPerformanceViews(new NagiosServiceStateFilter());
+        }
+
+        public NagiosServicePerformanceViews GetPerformanceViews(NagiosServiceStateFilter filter)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                    { return this.GetAllServiceData.Filter(filter).ToPerformanceViews(); },
+                filter,
+                _nagiosConfiguration.CacheDatabaseTime);
+        } 
+
+
+        public NagiosServicePerformanceViews GetAllPerformanceData
         {
             get
             {
                 return _cacheData.GetOrSet(
-                    "PerformanceData",
-                    GetNagiosServicesDataFromDb,
-                    _nagiosConfiguration.CacheDatabaseTime
-                );
-            }
+                   () =>
+                   {
+                       var task = Task.Run(() =>
+                           this.GetNagiosServicesDataFromDbAsync()
+                           );
+                       return task.Result.ToPerformanceViews();
+                   },
+                   "PerformanceAllData",
+                   _nagiosConfiguration.CacheDatabaseTime
+               ); 
+              }
+
+        }
+
+        public NagiosServiceStateViews GetServiceStateViews()
+        {
+            return this.GetServiceStateViews(new NagiosServiceStateFilter());
+        }
+        public NagiosServiceStateViews GetServiceStateViews(NagiosServiceStateFilter filter)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+                        return GetAllServiceData.Filter(filter);
+                    },
+                filter,
+                _nagiosConfiguration.CacheDatabaseTime);
 
         }
 
@@ -44,13 +99,72 @@ namespace FSHelper.Nagios.Repository
             get
             {
                 return _cacheData.GetOrSet(
+                    () =>
+                        {
+                            var task = Task.Run(() =>
+                                this.GetNagiosServicesDataFromDbAsync()
+                                );
+                            return task.Result;
+                        },
                     "ServiceData",
-                    GetNagiosServicesDataFromDb,
                     _nagiosConfiguration.CacheDatabaseTime
                 ); 
             }
 
          }
+
+        public async Task<NagiosServiceStateViews> GetNagiosServicesDataFromDbAsync()
+        {
+            try
+            {
+                using (var context = DataContext)
+                {
+                    //http://www.dotnet-tricks.com/Tutorial/linq/UXPF181012-SQL-Joins-with-C
+                    var serviceStateViewList = await (from services in context.NagiosServices
+                                                join serviceStatus in context.NagiousServiceStatus on services.ServiceObjectId equals
+                                                    serviceStatus.ServiceObjectId
+                                                join host in context.NagiosHosts on services.HostObjectId equals host.HostObjectId
+                                                join hostgroupMember in context.NagiosHostgroupMembers on host.HostObjectId equals
+                                                    hostgroupMember.HostObjectId
+                                                join hostGroup in context.NagiosHostGroups on hostgroupMember.HostGroupId equals
+                                                    hostGroup.HostgroupId
+                                                select new NagiosServiceStateView
+                                                {
+                                                    HostGroup = hostGroup.GroupAlias,
+                                                    HostAddress = host.HostAddress,
+                                                    HostAlias = host.HostAlias,
+                                                    HostDisplayName = host.HostDisplayName,
+                                                    ServiceCurrentState = serviceStatus.CurrentState,
+                                                    ServiceDisplayName = services.ServiceDisplayName,
+                                                    ServicePerfData = serviceStatus.Perfdata,
+                                                    ServiceOutput = serviceStatus.Output,
+                                                    StatusUpdateTime = serviceStatus.StatusUpdateTime,
+                                                }
+                        ).ToListAsync();
+
+                    if (serviceStateViewList.Any())
+                    {
+                        Logger.Debug("Get data From Mysql . #" + serviceStateViewList.Count);
+                        _lastNagiosServices = serviceStateViewList.ToNagiosServices();
+                        await this.SaveNagiosCacheData();
+                    }
+                    else
+                    {
+                        Logger.Info("Cannot Get data from Mysql");
+                    }
+                    return _lastNagiosServices;
+
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("Mysql Query Error.".Add(
+                    _nagiosConfiguration.ToJson(JsonFormatting.Indented)
+                    ), exp);
+                return _lastNagiosServices;
+            }
+
+        }
 
         public NagiosServiceStateViews GetNagiosServicesDataFromDb()
         {
@@ -85,6 +199,7 @@ namespace FSHelper.Nagios.Repository
                     {
                         Logger.Debug("Get data From Mysql . #" + serviceStateViewList.Count);
                         _lastNagiosServices = serviceStateViewList.ToNagiosServices();
+                        
                     }
                     else
                     {
@@ -102,6 +217,30 @@ namespace FSHelper.Nagios.Repository
                 return _lastNagiosServices;
             }
             
+        }
+
+        public async Task SaveNagiosCacheData()
+        {
+            try
+            {
+                var fileHelper = new FileHelper();
+                var cacheFile = _nagiosConfiguration.CacheFileName + DateTime.Now.ToString("O")+".db";
+                cacheFile = Path.Combine(_nagiosConfiguration.CacheFolder, cacheFile);
+                Logger.Debug("Save cache file to " + cacheFile);
+                if (File.Exists(cacheFile))
+                {
+                    Logger.Debug("Delete " + cacheFile);
+                    fileHelper.DeleteFile(cacheFile);
+                }
+                _lastNagiosServices.ToNagiosServicesCache().WriteJsonFile(cacheFile);
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveNagiosCacheData Error ".Add(
+                    exp.Message
+                    ), exp);
+                throw;
+            }
         }
 
         [Obsolete("Use GetNagiosServicesDataFromDb")]

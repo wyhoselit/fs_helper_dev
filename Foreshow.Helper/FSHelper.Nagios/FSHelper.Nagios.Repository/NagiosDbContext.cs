@@ -22,7 +22,7 @@ namespace FSHelper.Nagios.Repository
         public NagiosDbContext(DbConnection existingConnection, bool contextOwnsConnection)
             : base(existingConnection, contextOwnsConnection)
         {
-
+            
         }
 
         public DbSet<NagiosServices> NagiosServices { get; set; }

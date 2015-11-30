@@ -62,6 +62,7 @@
     <Compile Include="DB\ISQLHelper.cs" />
     <Compile Include="DB\SqlHelper.cs" />
     <Compile Include="DebugExtensions.cs" />
+    <Compile Include="FsHelper.cs" />
     <Compile Include="HelperExtensions.cs" />
     <Compile Include="ICommonHelper.cs" />
     <Compile Include="IEnumerableExtensions.cs" />
