@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace FSHelper.Repo.SqLite
 {
+    using System.Data.Entity;
     using System.Linq.Expressions;
     using System.Reflection;
 
@@ -30,8 +31,15 @@ namespace FSHelper.Repo.SqLite
                 lock (CacheLockObject)
                 {
                     item = getItemCallBack();
-                    if(item.IsNotNull())
+                    if (item.IsNotNull())
+                    {
                         SaveDbCacheHistoryKey(cacheKey, item, duration);
+                    }
+                    else
+                    {
+                        Logger.Warn("Canot get Data. Return Last Cache.");
+                        item = GetLastCacheData<T>(cacheKey) as T;
+                    }
                 }
             }
             return item;
@@ -67,14 +75,15 @@ namespace FSHelper.Repo.SqLite
 
                         try
                         {
-                            
+                            var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
                             var thisCache =  this.GetAllCacheHistories()
                                     .Where(t => t.DataType == cacheKey
-                                && t.CacheToDateTime > DateTime.Now
+                                    && t.CacheToUnixTime > unixTime
                                 )
                             .OrderByDescending(o => o.CacheToDateTime)
                             .First();
                             if (thisCache == null) return null;
+                            Logger.Debug("Get Data From SQLite Repo.");
                             return thisCache.Data.FromJson<T>();
                         }
                         catch (Exception)
@@ -94,22 +103,28 @@ namespace FSHelper.Repo.SqLite
             return (getItemCallBack.GetType().FullName + dependsOn.ToJson()).HashSha1() ;
         }
 
-        public CacheHistory GetLastCacheHistory<T>()
-            where T: class 
+        public object GetLastCacheData<T>(string cacheKey)
+            where T : class, new()
         {
             return _cacheData.GetOrSet(
                 () =>
                     {
-                        var thisType = typeof(T).Name;
-
-                      var lastCache =  this.GetAllCacheHistories()
-                            .Where(t => t.DataType == thisType)
+                        try
+                        {
+                            var lastCache = this.GetAllCacheHistories()
+                            .Where(t => t.DataType == cacheKey)
                             .OrderByDescending(r => r.CacheToDateTime)
                             .First();
-                        return lastCache;
+                            if (lastCache == null) return null;
+                            return lastCache.Data.FromJson<T>(); ;
+                        }
+                        catch (Exception)
+                        {
+                            return null;
+                        }
 
                 },
-                    typeof(T).Name,
+                    cacheKey,
                     _configuration.CacheMemoryTimeSpan
                 );
         }
@@ -128,24 +143,23 @@ namespace FSHelper.Repo.SqLite
 
         public OperationStatus CacheHistoryDbClean(string dataType)
         {
-            var optStatus = new OperationStatus() { Status = true };
             try
             {
-
-                //return optStatus;
-                //var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+                
+                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+               
                 return DeleteCacheHistories(
                     r =>
                         r.DataType == dataType
                         &&
-                        r.CacheToDateTime > DateTime.Now
+                        r.CacheToUnixTime < unixTime
                         );
                 ;
-
+ 
             }
             catch (Exception exp)
             {
-                return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
+                return OperationStatus.CreateFromException("Cannot CacheHistoryDbClean".Add(exp.Message), exp);
             }
         }
 
@@ -198,12 +212,24 @@ namespace FSHelper.Repo.SqLite
                     optStatus.Message = "this will remove all. give some expression";
                     return optStatus;
                 }
-                var records = DataContext.CacheHistory.Where(predicate).ToList();
+                var query = DataContext.CacheHistory.Where(predicate);
+                Logger.Debug("DeleteCache Histories Query".Add(
+                   query.ToString()
+                   ));
+                var records = query.ToList();
+                 
+
                 if (records.Any())
                 {
                     optStatus.Message = "Will Delete #" + records.Count;
                     DataContext.CacheHistory.RemoveRange(records);
                     DataContext.SaveChanges();
+                    //http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
+                    DataContext.Database
+                        .ExecuteSqlCommand(
+                        TransactionalBehavior.DoNotEnsureTransaction, 
+                        "VACUUM;");
+
                 }
                 return optStatus;
 

@@ -56,7 +56,8 @@ namespace FSHelper.Repo.SqLite
                        {
                            DataType = dataType, 
                            Data = obj.ToJson(), 
-                           CacheToDateTime = DateTime.Now.Add(duration)
+                           CacheToDateTime = DateTime.Now.Add(duration),
+                           CacheToUnixTime = DateTime.Now.Add(duration).DateTimeToUnixTimestamp()
                        };
         }
 

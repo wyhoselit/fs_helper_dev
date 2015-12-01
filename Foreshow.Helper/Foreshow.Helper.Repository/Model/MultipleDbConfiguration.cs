@@ -11,6 +11,7 @@ namespace Foreshow.Helper.Repository.Model
 {
     #region
 
+    using System;
     using System.Data.Common;
     using System.Data.Entity;
     using System.Data.Entity.Core.Common;
@@ -61,7 +62,8 @@ namespace Foreshow.Helper.Repository.Model
                             {
                                 DataSource = connectionString,
                                 ForeignKeys = true,
-                                DateTimeFormat = SQLiteDateFormats.UnixEpoch
+                                DateTimeFormat = SQLiteDateFormats.UnixEpoch,
+                                DateTimeKind = DateTimeKind.Utc
                             }.ConnectionString
                        };
         }

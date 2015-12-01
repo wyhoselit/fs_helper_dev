@@ -15,8 +15,6 @@ namespace FSHelper.Repo.SqLite
     {
         T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration) where T : class, new();
 
-        CacheHistory GetLastCacheHistory<T>()
-            where T: class;
 
         List<CacheHistory> GetAllCacheHistories();
 
@@ -29,5 +27,8 @@ namespace FSHelper.Repo.SqLite
         OperationStatus DeleteCacheHistories(Expression<Func<CacheHistory, bool>> predicate);
 
         SqLiteConfiguration SqLiteConfiguration { get; }
+
+        object GetLastCacheData<T>(string cacheKey)
+            where T : class, new();
     }
 }

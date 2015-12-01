@@ -105,6 +105,9 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="FSHelper.Repo.SqLite.Debug.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="FSDeveloperSigned.pfx" />
     <None Include="packages.config" />
   </ItemGroup>

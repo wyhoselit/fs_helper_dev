@@ -25,6 +25,8 @@ namespace FSHelper.Repo.SqLite.Model
         /// </summary>
         public DateTime CacheToDateTime { get; set; }
 
+        public double CacheToUnixTime { get; set; }
+
         /// <summary>
         /// Gets or sets the time range.
         /// </summary>

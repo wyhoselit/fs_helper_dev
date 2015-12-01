@@ -12,7 +12,7 @@ namespace FSHelper.Nagios.Repository.Helper
 {
     using System.Text.RegularExpressions;
 
-    using UnitsNet;
+
 
     public static class NagiosExtensions
     {

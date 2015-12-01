@@ -82,7 +82,7 @@ namespace FSHelper.Nagios.Repository.Tests
             Console.WriteLine("# of data: " + data.Count);
             Assert.AreNotEqual(0, data.Count);
 
-            foreach (var perfView in data)
+            foreach (var perfView in data.Take(100))
             {
                 Console.WriteLine(perfView.NagiosPerfValues.ToJson());
             }
@@ -503,30 +503,45 @@ namespace FSHelper.Nagios.Repository.Tests
         public void eStoreVmbCpuTest()
         {
             var nagiosRepo = new NagiosRepository(GetNagiosConfig);
-            var serviceAll = nagiosRepo.GetAllServiceData;
-
-            // foreach (var nagiosServiceStateView in serviceAll.Take(10))
-            // {
-            // Console.WriteLine(nagiosServiceStateView);
-            // }
-            Assert.AreNotEqual(0, serviceAll.Count);
+            //nagiosRepo.NagiosConfiguration.CacheDatabaseTime = TimeSpan.FromHours(1);
 
             var filter = new NagiosServiceStateFilter
                              {
                                  HostGroup = "estore", 
-                                 HostAlias = "VMB", 
+                                 HostAlias = "VMA VMF", 
                                  ServiceDisplayName = "CPU"
                              };
-            var filterHost = serviceAll.Filter(filter);
+            
+            var filterHost = nagiosRepo.GetPerformanceRawViews(filter);
 
-            Assert.AreNotEqual(serviceAll.Count, filterHost.Count);
+            Assert.AreNotEqual(0, filterHost.Count);
 
             Console.WriteLine(" Number in the Group: #" + filterHost.Count);
             Console.WriteLine("=======================");
-            foreach (var nagiosServiceStateView in filterHost.Take(10))
+            //foreach (var nagiosServiceStateView in filterHost.Take(10))
+            //{
+            //    Console.WriteLine(nagiosServiceStateView);
+            //}
+            foreach (var result in filterHost
+                .Select(s => new {s.ServiceDisplayName, s.NagiosPerfValue})
+                )
             {
-                Console.WriteLine(nagiosServiceStateView);
+                Console.WriteLine(result.ToJson());
             }
+
+
+            foreach (var result in filterHost
+                .Where(i => i.NagiosPerfValue.Description.Contains("idle"))
+                .Select(s => s.NagiosPerfValue))
+            {
+                Console.WriteLine(result);
+            }
+            var totalAvg = filterHost
+                .Where(i=> i.NagiosPerfValue.Description.Contains("idle"))
+                .Select(s => s.NagiosPerfValue.Amount).Average();
+
+            Console.WriteLine("Average Idle: " +totalAvg);
+            Console.WriteLine("Average Usage: " + (100 - totalAvg) );
 
             Console.WriteLine("=======================");
             Console.WriteLine("Filter : " + filter);
@@ -540,30 +555,37 @@ namespace FSHelper.Nagios.Repository.Tests
         public void eStoreVmbMemTest()
         {
             var nagiosRepo = new NagiosRepository(GetNagiosConfig);
-            var serviceAll = nagiosRepo.GetAllServiceData;
-
-            // foreach (var nagiosServiceStateView in serviceAll.Take(10))
-            // {
-            // Console.WriteLine(nagiosServiceStateView);
-            // }
-            Assert.AreNotEqual(0, serviceAll.Count);
 
             var filter = new NagiosServiceStateFilter
                              {
                                  HostGroup = "estore", 
-                                 HostAlias = "VMB", 
+                                 HostAlias = "VMA VMF", 
                                  ServiceDisplayName = "Mem"
                              };
-            var filterHost = serviceAll.Filter(filter);
+            var filterHost = nagiosRepo.GetPerformanceRawViews(filter);
 
-            Assert.AreNotEqual(serviceAll.Count, filterHost.Count);
+            Assert.AreNotEqual(0, filterHost.Count);
 
             Console.WriteLine(" Number in the Group: #" + filterHost.Count);
             Console.WriteLine("=======================");
-            foreach (var nagiosServiceStateView in filterHost.Take(10))
-            {
-                Console.WriteLine(nagiosServiceStateView);
-            }
+
+                //Console.WriteLine(filterHost.Take(10).ToJson());
+                //Console.WriteLine("=======================");
+
+            var memoryTotal =
+                filterHost.Where(w => w.NagiosPerfValue.Description.Contains("#4"))
+                    .Select(s => s.NagiosPerfValue);
+
+            Console.WriteLine(memoryTotal.ToJson());
+            Console.WriteLine("=======================");
+            var memoryUsage =
+                filterHost.Where(w => w.NagiosPerfValue.Description.Contains("#1"))
+                    .Select(s => s.NagiosPerfValue);
+
+            Console.WriteLine(memoryUsage.ToJson());
+            Console.WriteLine("=======================");
+            double totalPercent = memoryUsage.Sum(a => a.Amount).Percent(memoryTotal.Sum(a => a.Amount));
+            Console.WriteLine("Total Usage %: " + totalPercent );
 
             Console.WriteLine("=======================");
             Console.WriteLine("Filter : " + filter);
@@ -576,34 +598,77 @@ namespace FSHelper.Nagios.Repository.Tests
         [TestCategory("TStarTel")]
         public void eStoreVmbDiskTest()
         {
-            var nagiosRepo = new NagiosRepository(GetNagiosConfig);
-            var serviceAll = nagiosRepo.GetAllServiceData;
-
-            // foreach (var nagiosServiceStateView in serviceAll.Take(10))
-            // {
-            // Console.WriteLine(nagiosServiceStateView);
-            // }
-            Assert.AreNotEqual(0, serviceAll.Count);
+     var nagiosRepo = new NagiosRepository(GetNagiosConfig);
 
             var filter = new NagiosServiceStateFilter
                              {
                                  HostGroup = "estore", 
-                                 HostAlias = "VMB", 
+                                 HostAlias = "VMA VMF", 
                                  ServiceDisplayName = "Disk"
                              };
-            var filterHost = serviceAll.Filter(filter);
+            var filterHost = nagiosRepo.GetPerformanceRawViews(filter);
 
-            Assert.AreNotEqual(serviceAll.Count, filterHost.Count);
+            Assert.AreNotEqual(0, filterHost.Count);
 
             Console.WriteLine(" Number in the Group: #" + filterHost.Count);
             Console.WriteLine("=======================");
-            foreach (var nagiosServiceStateView in filterHost.Take(10))
+
+                //Console.WriteLine(filterHost.Take(10).ToJson());
+                //Console.WriteLine("=======================");
+
+            Unit bit = Unit.CreateNew("b");
+            Unit B = bit * 8;
+            Unit.Register(ref B, "B");
+            Unit Kb = bit * 1000;
+            Unit.Register(ref Kb, "Kb");
+            Unit KB = B * 1000;
+            Unit.Register(ref KB, "KB");
+
+            Unit Mb = Kb * 1000;
+            Unit.Register(ref Mb, "Mb");
+            
+            Unit MB = KB * 1000;
+            Unit.Register(ref MB, "MB");
+            
+            Unit Gb = Mb * 1000;
+            Unit.Register(ref Gb, "Gb");
+
+            Unit GB = MB * 1000;
+            Unit.Register(ref GB, "GB");
+
+            var diskTotal =
+                filterHost.Where(w => w.NagiosPerfValue.Description.Contains("#4"))
+                    .Select(s => s.NagiosPerfValue);
+            
+            var mTotal = diskTotal.Select(s => Measurable.Parse(s.Amount + " "+ s.Unit)
+                );
+
+            //Console.WriteLine(mTotal.ToJson());
+            //Console.WriteLine(diskTotal.ToJson());
+            Console.WriteLine("=======================");
+            var diskUsage =
+                filterHost.Where(w => w.NagiosPerfValue.Description.Contains("#1"))
+                    .Select(s => s.NagiosPerfValue);
+
+            
+            var mUsage =  diskUsage.Select(s => Measurable.Parse(s.Amount + " "+ s.Unit)
+               );
+            foreach (var measurable in mUsage)
             {
-                Console.WriteLine(nagiosServiceStateView);
+                Console.WriteLine(measurable.ToString() + "=" + measurable.ConvertTo(MB).ToString());
             }
+            var usagePercent = mUsage.Sum(m => m.ConvertTo(MB).Amount).Percent(mTotal.Sum(m => m.ConvertTo(MB).Amount));
+            Console.WriteLine("Usage %" + usagePercent );
+
+            //Console.WriteLine(mUsage.ToJson());
+            //Console.WriteLine(memoryUsage.ToJson());
+            Console.WriteLine("=======================");
+            double totalPercent = diskUsage.Sum(a => a.Amount).Percent(diskTotal.Sum(a => a.Amount));
+            Console.WriteLine("Total Usage %: " + totalPercent );
 
             Console.WriteLine("=======================");
             Console.WriteLine("Filter : " + filter);
+        
         }
     }
 }

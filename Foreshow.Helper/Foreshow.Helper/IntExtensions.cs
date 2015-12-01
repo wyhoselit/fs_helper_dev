@@ -80,6 +80,24 @@ namespace Foreshow.Helper
             }
         }
 
+        public static double Percent(this double input, double total, double percentBase = 100)
+        {
+            try
+            {
+                return input / total * percentBase;
+            }
+            catch (DivideByZeroException)
+            {
+                return 0;
+                return double.MaxValue;
+            }
+            catch (Exception)
+            {
+                return 0;
+                return double.MinValue;
+            }
+        }
+
         /// <summary>
         /// Tries the get double.
         /// </summary>

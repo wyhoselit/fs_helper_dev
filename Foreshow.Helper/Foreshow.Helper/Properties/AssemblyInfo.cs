@@ -42,7 +42,7 @@ using log4net.Config;
 //      Minor Version
 //      Build Number
 //      Revision
-[assembly: AssemblyVersion("1.2015.15335.0255")]
-[assembly: AssemblyFileVersion("1.2015.15335.0255")]
+[assembly: AssemblyVersion("1.2015.15335.0620")]
+[assembly: AssemblyFileVersion("1.2015.15335.0620")]
 [assembly: Repository("Foreshow.Helper")]
 [assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.Debug.config", Watch = true)]

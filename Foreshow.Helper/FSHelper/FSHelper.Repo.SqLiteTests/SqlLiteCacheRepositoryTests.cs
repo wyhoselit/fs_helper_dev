@@ -14,6 +14,38 @@ namespace FSHelper.Repo.SqLite.Tests
     [TestClass()]
     public class SqlLiteCacheRepositoryTests
     {
+
+        [TestMethod]
+        public void SQLiteCacheListTest()
+        {
+            var cacheConfig = new SqLiteConfiguration(@"E:\Projects\FSHelper.Dev\Foreshow.Helper\FSHelper.Nagios\Nagios.Tests\FSHelper.Nagios.RepositoryTests\bin\Debug\.Cache\Nagios-localhost-3306-nagios.db");
+            using (var cacheRepo = new SqlLiteCacheRepository(cacheConfig))
+            {
+                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+                var allCache = cacheRepo.GetAllCacheHistories();
+                foreach (var cacheHistory in allCache)
+                {
+                    Console.WriteLine("{0} = {4}({1}) < {5}({2})? {3}",
+                        cacheHistory.DataType,
+                        cacheHistory.CacheToUnixTime,
+                        unixTime,
+                        (cacheHistory.CacheToUnixTime < unixTime),
+                        cacheHistory.CacheToUnixTime.UnixTimestampToDateTime(),
+                        unixTime.UnixTimestampToDateTime()
+                    );
+                }
+                //var cacheTimeQuery = allCache.Where(d => d.CacheToUnixTime < unixTime);
+                
+                //foreach (var cacheHistory in cacheTimeQuery)
+                //{
+                //    cacheRepo.CacheHistoryDbClean(cacheHistory.DataType);
+                //    Console.WriteLine("{0} {1}", 
+                //        cacheHistory.CacheToDateTime, 
+                //        cacheHistory.DataType);
+                //}
+            }
+        }
+
         [TestMethod()]
         public void SqlLiteCacheRepositoryTest()
         {
