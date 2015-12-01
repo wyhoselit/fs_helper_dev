@@ -35,6 +35,17 @@ namespace Foreshow.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        public static double DateTimeToUnixTimestamp(this DateTime dateTime)
+        {
+        //http://stackoverflow.com/questions/12821998/how-to-generate-a-utc-unix-timestamp-in-c-sharp
+            //create Timespan by subtracting the value provided from
+            //the Unix Epoch
+            TimeSpan span = (TimeZoneInfo.ConvertTimeToUtc(dateTime) - new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime());
+
+            //return the total seconds (which is a UNIX timestamp)
+            return (double)span.TotalSeconds;
+            }
+
         // dt1 == {11/08/2011 17:00:00}
         /// <summary>
         /// Rounds up div.

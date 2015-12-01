@@ -13,6 +13,7 @@ namespace Foreshow.Helper
 
     using System;
     using System.IO;
+    using System.Linq;
     using System.Reflection;
     using System.Security.Cryptography;
     using System.Text;
@@ -47,6 +48,14 @@ namespace Foreshow.Helper
         ///     The init vector bytes.
         /// </summary>
         private static readonly byte[] initVectorBytes = Encoding.ASCII.GetBytes("f9o7r4e1s7h8o4w9");
+
+
+        public static string HashSha1(this string input)
+        {
+            //http://stackoverflow.com/questions/17292366/hashing-with-sha1-algorithm-in-c-sharp
+            var hash = (new SHA1Managed()).ComputeHash(Encoding.UTF8.GetBytes(input));
+            return string.Join("", hash.Select(b => b.ToString("X2")).ToArray());
+        }
 
         /// <summary>
         /// The encrypt.

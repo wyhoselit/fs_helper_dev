@@ -83,6 +83,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FsHelperCacheExtensions.cs" />
+    <Compile Include="ISqlLiteCacheRepository.cs" />
     <Compile Include="Model\CacheHistory.cs" />
     <Compile Include="Model\SqLiteConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

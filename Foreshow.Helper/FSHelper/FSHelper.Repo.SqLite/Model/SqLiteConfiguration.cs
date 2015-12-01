@@ -14,18 +14,10 @@ namespace FSHelper.Repo.SqLite.Model
 
     using Foreshow.Helper;
 
-    public class SqLiteConfiguration :DbConfiguration
+    public class SqLiteConfiguration 
     {
         private string _dbPath;
 
-        public SqLiteConfiguration()
-        {
-            //http://stackoverflow.com/questions/20460357/problems-using-entity-framework-6-and-sqlite
-            SetProviderFactory("System.Data.SQLite", SQLiteFactory.Instance);
-            SetProviderFactory("System.Data.SQLite.EF6", SQLiteProviderFactory.Instance);
-            SetProviderServices("System.Data.SQLite", (DbProviderServices)SQLiteProviderFactory.Instance.GetService(typeof(DbProviderServices)));
-
-        }
         public TimeSpan CacheMemoryTimeSpan { get; set; }
 
         public TimeSpan CacheDbTimeSpan { get; set; }
@@ -35,6 +27,12 @@ namespace FSHelper.Repo.SqLite.Model
             CacheMemoryTimeSpan = TimeSpan.FromMinutes(1);
             CacheDbTimeSpan = TimeSpan.FromMinutes(5);
         }
+
+        public SqLiteConfiguration()
+        {
+            
+        }
+
         public string DbPath {
             get
             {

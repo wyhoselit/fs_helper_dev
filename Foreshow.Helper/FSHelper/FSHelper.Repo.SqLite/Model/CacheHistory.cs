@@ -15,11 +15,6 @@ namespace FSHelper.Repo.SqLite.Model
     [Serializable]
     public class CacheHistory
     {
-        /// <summary>
-        /// The _retrieval date time.
-        /// </summary>
-        private DateTime _retrievalDateTime = DateTime.Now;
-
        
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -28,18 +23,7 @@ namespace FSHelper.Repo.SqLite.Model
         /// <summary>
         /// Gets or sets the retrieval date time.
         /// </summary>
-        public DateTime RetrievalDateTime
-        {
-            get
-            {
-                return _retrievalDateTime;
-            }
-
-            set
-            {
-                _retrievalDateTime = value;
-            }
-        }
+        public DateTime CacheToDateTime { get; set; }
 
         /// <summary>
         /// Gets or sets the time range.
@@ -49,6 +33,7 @@ namespace FSHelper.Repo.SqLite.Model
         public DateTime TimeRangeStart { get; set; }
         [Index("IX_TimeRangeEnd")]
         public DateTime TimeRangeEnd { get; set; }
+
 
         [Index("IX_DataType")]
         public string DataType { get; set; }

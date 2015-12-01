@@ -38,8 +38,8 @@ namespace FSHelper.Nagios.Model
                 Password = password,
                 Port = port
             };
-            CacheDatabaseTime = TimeSpan.FromMinutes(1);
-            _cacheFolder = Path.GetTempPath();
+            CacheDatabaseTime = TimeSpan.FromMinutes(3);
+            _cacheFolder = @".Cache\";
             _cacheFileName = "Nagios";
         }
 
@@ -79,12 +79,7 @@ namespace FSHelper.Nagios.Model
         {
             get
             {
-                return "{0}-{1}-{2}-{3}".FormatString(
-                    _cacheFileName,
-                    DbSetting.Server,
-                    DbSetting.Port,
-                    DbSetting.Database
-                    );
+                return _cacheFileName;
             }
             set
             {
@@ -92,31 +87,18 @@ namespace FSHelper.Nagios.Model
             }
         }
 
-        public virtual NagiosServicesCache NagiosServicesCache
+        public virtual string NagiosCachePath
         {
             get
             {
-                try
-                {
-                    var cachePath = Path.Combine(CacheFolder);
-                    var fileHelper = new FileHelper();
-                    var cacheFile = fileHelper.GetFilesInfo(cachePath, ".db").OrderByDescending(o => o.CreationTime).First();
-                    if (cacheFile.IsNull())
-                    {
-                        return new NagiosServicesCache();
-                    }
-                    return cacheFile.FullName.ReadJsonFile<NagiosServicesCache>();
-
-                }
-                catch (Exception exp)
-                {
-                    Logger.Error("NagiosServicesCache Error".Add(
-                       exp.Message
-                       ), exp);
-                
-                }
-               return new NagiosServicesCache();
+                return Path.Combine(CacheFolder, 
+                    "{0}-{1}-{2}-{3}.db".FormatString(
+                    _cacheFileName,
+                    DbSetting.Server,
+                    DbSetting.Port,
+                    DbSetting.Database) );
             }
         }
+
     }
 }

@@ -7,6 +7,8 @@ using FSHelper.Repo.SqLite;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace FSHelper.Repo.SqLite.Tests
 {
+    using Foreshow.Helper;
+
     using FSHelper.Repo.SqLite.Model;
 
     [TestClass()]
@@ -19,7 +21,7 @@ namespace FSHelper.Repo.SqLite.Tests
             using (var cacheRepo = new SqlLiteCacheRepository(cacheConfig))
             {
                 var allHistory = cacheRepo.GetAllCacheHistories();
-                var lastId = allHistory.OrderByDescending(r => r.RetrievalDateTime).First().Id;
+                var lastId = allHistory.OrderByDescending(r => r.CacheToDateTime).First().Id;
 
                 cacheRepo.DeleteCacheHistories(s => s.Id < lastId);
 
@@ -33,6 +35,22 @@ namespace FSHelper.Repo.SqLite.Tests
                 }
             }
            
+        }
+
+        [TestMethod()]
+        public void GetOrSetTest()
+        {
+            var cacheConfig =new SqLiteConfiguration(@".\db\cache.db");
+            using (var cacheRepo = new SqlLiteCacheRepository(cacheConfig))
+            {
+               var test = cacheRepo.GetOrSet(
+                   () =>
+                       { return cacheConfig; },
+                       "caheConfig",
+                       TimeSpan.FromMinutes(5)
+                   );
+                Console.WriteLine(test.ToJson());
+            }
         }
     }
 }

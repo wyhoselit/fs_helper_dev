@@ -34,7 +34,7 @@ using log4net.Config;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2015.15334.0715")]
-[assembly: AssemblyFileVersion("1.2015.15334.0715")]
+[assembly: AssemblyVersion("1.2015.15335.0257")]
+[assembly: AssemblyFileVersion("1.2015.15335.0257")]
 [assembly: Repository("FSHelper.Repo.SqLite")]
 [assembly: XmlConfigurator(ConfigFile = @"FSHelper.Repo.SqLite.Debug.config", Watch = true)]

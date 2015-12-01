@@ -782,6 +782,20 @@ namespace Foreshow.Helper
             }
         }
 
+        public static T FromJson<T>(this string jsonString) where T : new()
+        {
+            try
+            {
+                return (jsonString.IsEmpty())? new T() : JsonConvert.DeserializeObject<T>(jsonString);
+            }
+            catch (Exception ex)
+            {
+                var optStatus = OperationStatus.CreateFromException("Json Deserialize Exception", ex);
+               return new T();
+                //return "Obj Type: {0}\nError: {1}\n".FormatString(jsonString , optStatus.ToJson());
+            }
+        }
+
         /// <summary>
         /// Randoms the specified string.
         /// </summary>

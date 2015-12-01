@@ -32,7 +32,8 @@ namespace Foreshow.Helper.Repository
                 lock (CacheLockObject)
                 {
                     item = getItemCallback();
-                    MemoryCache.Default.Add(cacheKey, item, DateTime.Now.Add(duration));
+                    if(item.IsNotNull())
+                        MemoryCache.Default.Add(cacheKey, item, DateTime.Now.Add(duration));
                 }
             }
             return item;
@@ -40,9 +41,8 @@ namespace Foreshow.Helper.Repository
 
         private string GetCacheKey<T>(Func<T> itemCallback, object dependsOn) where T : class
         {
-            var serializedDependants = JsonConvert.SerializeObject(dependsOn);
             var methodType = itemCallback.GetType();
-            return methodType.FullName + serializedDependants;
+            return (methodType.FullName + dependsOn.ToJson()).HashSha1();
         }
 
 

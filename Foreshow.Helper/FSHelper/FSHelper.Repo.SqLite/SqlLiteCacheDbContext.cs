@@ -11,10 +11,13 @@ namespace FSHelper.Repo.SqLite
 {
     #region
 
+    using System;
     using System.CodeDom;
     using System.Data.Common;
     using System.Data.Entity;
     using System.Data.SQLite;
+
+    using Foreshow.Helper.Repository.Model;
 
     using FSHelper.Repo.SqLite.Model;
 
@@ -26,8 +29,8 @@ namespace FSHelper.Repo.SqLite
     /// The sql lite cache db context.
     /// https://msdn.microsoft.com/en-us/data/jj680699
     /// </summary>
-    [DbConfigurationType(typeof(SqLiteConfiguration))] 
-    public class SqlLiteCacheDbContext : DbContext
+    [DbConfigurationType(typeof(MultipleDbConfiguration))] 
+    public partial class SqlLiteCacheDbContext : DbContext
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SqlLiteCacheDbContext"/> class.
@@ -40,19 +43,9 @@ namespace FSHelper.Repo.SqLite
         ///  SQL extension specific to SQLite and used to modify the operation of the SQLite library or to query the SQLite library for internal (non-table) data. 
         /// </summary>
         public SqlLiteCacheDbContext()
-            : base(
-                new SQLiteConnection
-                    {
-                        ConnectionString =
-                            new SQLiteConnectionStringBuilder
-                                {
-                                    DataSource =
-                                        SqlLiteCacheRepository
-                                        .GetSqlConnectionString, 
-                                    ForeignKeys = true
-                                }.ConnectionString
-                    }, 
-                true)
+            : base(MultipleDbConfiguration.GetSqLiteConnection(
+            SqlLiteCacheRepository.GetConnectionString
+            ), true)
         {
         }
         public DbSet<CacheHistory> CacheHistory { get; set; }

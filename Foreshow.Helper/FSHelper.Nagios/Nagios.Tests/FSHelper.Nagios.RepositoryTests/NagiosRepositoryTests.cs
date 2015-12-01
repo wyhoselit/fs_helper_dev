@@ -45,12 +45,6 @@ namespace FSHelper.Nagios.Repository.Tests
             }
         }
 
-        [TestMethod]
-        public void GetCacheFile()
-        {
-            var nagisCache = GetNagiosConfig.NagiosServicesCache;
-
-        }
 
         [TestMethod]
         public void GetPeformanceRawViewsFilterTest()

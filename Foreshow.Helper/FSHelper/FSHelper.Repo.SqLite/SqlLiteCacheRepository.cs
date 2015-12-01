@@ -17,8 +17,83 @@ namespace FSHelper.Repo.SqLite
 
     using log4net;
 
-    public class SqlLiteCacheRepository: RepositoryBase<SqlLiteCacheDbContext>
+    public class SqlLiteCacheRepository : RepositoryBase<SqlLiteCacheDbContext>, ISqlLiteCacheRepository
     {
+        private static readonly object CacheLockObject = new object();
+
+        public T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration) where T : class, new()
+        {
+            string cacheKey = GetCacheKey(getItemCallBack, dependsOn);
+            T item = GetDbCacheData<T>(cacheKey) as T;
+            if (item == null)
+            {
+                lock (CacheLockObject)
+                {
+                    item = getItemCallBack();
+                    if(item.IsNotNull())
+                        SaveDbCacheHistoryKey(cacheKey, item, duration);
+                }
+            }
+            return item;
+        
+        }
+
+        private OperationStatus SaveDbCacheHistoryKey(string cacheKey, object cacheObj, TimeSpan duration)
+        {
+            var optStatus = new OperationStatus() { Status = true };
+            try
+            {
+                
+                   var cacheObject = cacheObj.ToCacheHistory(cacheKey,duration);
+                    DataContext.CacheHistory.Add(cacheObject);
+                    DataContext.SaveChanges();
+                    CacheHistoryDbClean(cacheKey);
+
+                    return optStatus;
+
+            }
+            catch (Exception exp)
+            {
+                return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
+            }
+        }
+
+        private object GetDbCacheData<T>(string cacheKey)
+            where T: class, new()
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+
+                        try
+                        {
+                            
+                            var thisCache =  this.GetAllCacheHistories()
+                                    .Where(t => t.DataType == cacheKey
+                                && t.CacheToDateTime > DateTime.Now
+                                )
+                            .OrderByDescending(o => o.CacheToDateTime)
+                            .First();
+                            if (thisCache == null) return null;
+                            return thisCache.Data.FromJson<T>();
+                        }
+                        catch (Exception)
+                        {
+                            return null;
+                        }
+
+                    }
+                , cacheKey
+                , _configuration.CacheMemoryTimeSpan
+                );
+        }
+
+
+        private string GetCacheKey<T>(Func<T> getItemCallBack, object dependsOn) where T : class
+        {
+            return (getItemCallBack.GetType().FullName + dependsOn.ToJson()).HashSha1() ;
+        }
+
         public CacheHistory GetLastCacheHistory<T>()
             where T: class 
         {
@@ -29,7 +104,7 @@ namespace FSHelper.Repo.SqLite
 
                       var lastCache =  this.GetAllCacheHistories()
                             .Where(t => t.DataType == thisType)
-                            .OrderByDescending(r => r.RetrievalDateTime)
+                            .OrderByDescending(r => r.CacheToDateTime)
                             .First();
                         return lastCache;
 
@@ -56,12 +131,16 @@ namespace FSHelper.Repo.SqLite
             var optStatus = new OperationStatus() { Status = true };
             try
             {
-                DataContext.CacheHistory.RemoveRange(
+
+                //return optStatus;
+                //var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+                return DeleteCacheHistories(
                     r =>
-                    r.DataType == dataType
-                    && DateTime.Now.Subtract(r.RetrievalDateTime) > _configuration.CacheDbTimeSpan);
-               DataContext.SaveChanges();
-                return optStatus;
+                        r.DataType == dataType
+                        &&
+                        r.CacheToDateTime > DateTime.Now
+                        );
+                ;
 
             }
             catch (Exception exp)
@@ -76,7 +155,7 @@ namespace FSHelper.Repo.SqLite
             var optStatus = new OperationStatus() { Status = true };
             try
             {
-                   var cacheObject = cacheObj.ToCacheHistory();
+                   var cacheObject = cacheObj.ToCacheHistory(cacheObj.GetType().FullName,_configuration.CacheDbTimeSpan);
                     DataContext.CacheHistory.Add(cacheObject);
                     DataContext.SaveChanges();
                     CacheHistoryDbClean(cacheObject.GetType().Name);
@@ -157,7 +236,15 @@ namespace FSHelper.Repo.SqLite
 
         }
 
-        public static string GetSqlConnectionString
+        public virtual SqLiteConfiguration SqLiteConfiguration
+        {
+            get
+            {
+                return _configuration;
+            }
+        }
+
+        public static string GetConnectionString
         {
             get
             {
