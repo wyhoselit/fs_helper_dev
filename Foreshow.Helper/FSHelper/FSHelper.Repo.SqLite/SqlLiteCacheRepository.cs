@@ -7,12 +7,14 @@ using System.Threading.Tasks;
 namespace FSHelper.Repo.SqLite
 {
     using System.Data.Entity;
+    using System.IO;
     using System.Linq.Expressions;
     using System.Reflection;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
     using Foreshow.Helper.Repository;
+    using Foreshow.Helper.Windows;
 
     using FSHelper.Repo.SqLite.Model;
 
@@ -21,7 +23,8 @@ namespace FSHelper.Repo.SqLite
     public class SqlLiteCacheRepository : RepositoryBase<SqlLiteCacheDbContext>, ISqlLiteCacheRepository
     {
         private static readonly object CacheLockObject = new object();
-
+        private static string emptyObject = new object().ToJson();
+        private static string emptyList = new List<object>().ToJson();
         public T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration) where T : class, new()
         {
             string cacheKey = GetCacheKey(getItemCallBack, dependsOn);
@@ -31,8 +34,9 @@ namespace FSHelper.Repo.SqLite
                 lock (CacheLockObject)
                 {
                     item = getItemCallBack();
-                    if (item.IsNotNull())
-                    {
+
+                    if (item.IsNotNull() && item.ToJson() != emptyObject && item.ToJson() != emptyList)
+                    { 
                         SaveDbCacheHistoryKey(cacheKey, item, duration);
                     }
                     else
@@ -41,6 +45,7 @@ namespace FSHelper.Repo.SqLite
                         item = GetLastCacheData<T>(cacheKey) as T;
                     }
                 }
+               
             }
             return item;
         
@@ -100,7 +105,7 @@ namespace FSHelper.Repo.SqLite
 
         private string GetCacheKey<T>(Func<T> getItemCallBack, object dependsOn) where T : class
         {
-            return (getItemCallBack.GetType().FullName + dependsOn.ToJson()).HashSha1() ;
+            return (getItemCallBack.GetType().FullName + dependsOn.ToJson()).HashSha1();
         }
 
         public object GetLastCacheData<T>(string cacheKey)
@@ -134,7 +139,12 @@ namespace FSHelper.Repo.SqLite
           return   _cacheData.GetOrSet(
                 () =>
                     {
-                            return DataContext.CacheHistory.ToList();
+                        Logger.Debug("Cache Folder: " +_configuration.DbPath);
+                            var cacheList =  DataContext.CacheHistory.ToList();
+                        Logger.Debug("# of Cache: " +cacheList.Count);
+                        Logger.Debug("size of Cache: " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
+                        return cacheList;
+
                     },
                     "AllCacheHistory",
                     _configuration.CacheMemoryTimeSpan
@@ -213,9 +223,9 @@ namespace FSHelper.Repo.SqLite
                     return optStatus;
                 }
                 var query = DataContext.CacheHistory.Where(predicate);
-                Logger.Debug("DeleteCache Histories Query".Add(
-                   query.ToString()
-                   ));
+                //Logger.Debug("DeleteCache Histories Query".Add(
+                //   query.ToString()
+                //   ));
                 var records = query.ToList();
                  
 
@@ -250,6 +260,11 @@ namespace FSHelper.Repo.SqLite
 
         }
 
+        public SqlLiteCacheRepository(string sqlLitePath)
+            :this(new SqLiteConfiguration(sqlLitePath))
+        {
+         }
+
         public SqlLiteCacheRepository(SqLiteConfiguration configuration)
         {
             if (configuration.IsNull())
@@ -257,7 +272,7 @@ namespace FSHelper.Repo.SqLite
                 Logger.Error("configuration is null?");
                 throw new ArgumentNullException("configuration");
             }
-
+            
             _configuration = configuration;
 
         }

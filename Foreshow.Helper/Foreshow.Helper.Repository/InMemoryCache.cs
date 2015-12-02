@@ -4,6 +4,7 @@
 namespace Foreshow.Helper.Repository
 {
     using System;
+    using System.Collections.Generic;
     using System.Runtime.Caching;
     using Newtonsoft.Json;
     /// <summary>
@@ -22,8 +23,10 @@ namespace Foreshow.Helper.Repository
         //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
 
         private static readonly object CacheLockObject = new object();
-
-        public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration) where T : class
+        private static string emptyObject = new object().ToJson();
+        private static string emptyList = new List<object>().ToJson();
+        public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration) 
+            where T : class, new()
         {
             string cacheKey = GetCacheKey(getItemCallback, dependsOn);
             T item = MemoryCache.Default.Get(cacheKey) as T;
@@ -32,9 +35,10 @@ namespace Foreshow.Helper.Repository
                 lock (CacheLockObject)
                 {
                     item = getItemCallback();
-                    if(item.IsNotNull())
+                    if (item.IsNotNull() && item.ToJson() != emptyObject && item.ToJson() != emptyList)
                         MemoryCache.Default.Add(cacheKey, item, DateTime.Now.Add(duration));
                 }
+               
             }
             return item;
         }

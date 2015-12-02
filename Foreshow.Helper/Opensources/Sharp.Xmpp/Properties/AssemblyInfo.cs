@@ -34,8 +34,8 @@ using log4net.Config;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2015.15335.0330")]
-[assembly: AssemblyFileVersion("1.2015.15335.0330")]
+[assembly: AssemblyVersion("1.2015.15336.1156")]
+[assembly: AssemblyFileVersion("1.2015.15336.1156")]
 
 
 [assembly: Repository("Sharp.Xmpp")]

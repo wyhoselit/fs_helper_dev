@@ -598,6 +598,13 @@ namespace FSHelper.Nagios.Repository.Tests
         [TestCategory("TStarTel")]
         public void eStoreVmbDiskTest()
         {
+            if (!Unit.ArealyRegistered("#"))
+            {
+                Unit.CreateNew("#");
+            }
+            
+            var t = Measurable.Parse("33003.3 #");
+
      var nagiosRepo = new NagiosRepository(GetNagiosConfig);
 
             var filter = new NagiosServiceStateFilter

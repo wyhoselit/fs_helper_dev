@@ -57,9 +57,28 @@ namespace FSHelper.Nagios.Repository.Helper
         }
         public static NagiosServicePerformanceViews ToPerformanceViews(this NagiosServiceStateViews nagiosServicesList)
         {
-            return new NagiosServicePerformanceViews(nagiosServicesList
-                .Where(p => !p.ServicePerfData.IsEmpty())
-                .Select(s => s.ToPerformanceView()));
+            try
+            {
+                if (nagiosServicesList.IsNull() || !nagiosServicesList.Any())
+                {
+                    Logger.Warn("ToPerformanceViews Warn: No nagios Service Data?" );
+                    return new NagiosServicePerformanceViews();
+                }
+                var perfNotEmpty = nagiosServicesList.Where(p => !p.ServicePerfData.IsEmpty());
+
+                if (perfNotEmpty.Any())
+                    return new NagiosServicePerformanceViews(perfNotEmpty
+                    .Select(s => s.ToPerformanceView()));
+            }
+            catch (Exception exp) 
+            {
+               Logger.Error("ToPerformanceViews Error".Add(
+                   exp.Message
+                   ),exp);
+            }
+            
+
+            return new NagiosServicePerformanceViews();
         }
 
         public static List<NagiosPerfValue> GetPerfValues(this string perfData, string mainSplitBy = "&", string subSplitBy = "|")
@@ -151,60 +170,51 @@ namespace FSHelper.Nagios.Repository.Helper
 
             try
             {
+                if (filter.IsNull()) return serviceStateViews;
                 if(filter.IsEmpty) return serviceStateViews;
 
-                if (!filter.HostAlias.IsEmpty() && !filter.HostAlias.Trim().IsEmpty())
-                {
-                    filter.HostAliases.AddRange(filter.HostAlias.Trim().Split(filter.SplitBy));
-                }
-                if ( !filter.HostGroup.IsEmpty() &&  !filter.HostGroup.Trim().IsEmpty())
-                {
-                    filter.HostGroups.AddRange(filter.HostGroup.Trim().Split(filter.SplitBy));
-                }
-                if (!filter.ServiceDisplayName.IsEmpty() && !filter.ServiceDisplayName.Trim().IsEmpty())
-                {
-                    filter.ServiceDisplayNames.AddRange(filter.ServiceDisplayName.Trim().Split(filter.SplitBy));
-                }
                 var filterNode = serviceStateViews
                     .Where(
                     s => (
-                        !filter.HostAliases.Any()
-                        || filter.HostAliases.Any(
+                        (filter.HostAlias.IsNull() || !filter.HostAlias.Any())
+                        || filter.HostAlias.Trim()
+                            .Split(filter.SplitBy)
+                            .Any(
                             f => s.HostAlias.Contains(f,StringComparison.OrdinalIgnoreCase))
                             )
                       &&(
-                        !filter.HostGroups.Any()
-                        || filter.HostGroups.Any(f => s.HostGroup.Contains(f,StringComparison.OrdinalIgnoreCase))
+                        (filter.HostGroup.IsNull() || !filter.HostGroup.Any())
+                        || filter.HostGroup.Trim()
+                            .Split(filter.SplitBy)
+                            .Any(f => s.HostGroup.Contains(f,StringComparison.OrdinalIgnoreCase))
                       )
                       && (
-                        !filter.ServiceDisplayNames.Any()
-                        || filter.ServiceDisplayNames.Any(f => s.ServiceDisplayName.Contains(f, StringComparison.OrdinalIgnoreCase))
+                         (filter.ServiceDisplayName.IsNull() || !filter.ServiceDisplayName.Any())
+                        || filter.ServiceDisplayName.Trim()
+                            .Split(filter.SplitBy)
+                            .Any(f => s.ServiceDisplayName.Contains(f, StringComparison.OrdinalIgnoreCase))
                       ) 
                       && (
-                       !filter.HostAddresses.Any()
-                        || filter.HostAddresses.Any(f => s.HostAddress.Contains(f, StringComparison.OrdinalIgnoreCase))
+                        (filter.HostAddress.IsNull() || !filter.HostAddress.Any())
+                        || filter.HostAddress.Trim()
+                            .Split(filter.SplitBy)
+                            .Any(f => s.HostAddress.Contains(f, StringComparison.OrdinalIgnoreCase))
                       )
                       && (
                         filter.ServiceCurrentStateRange.IsNull()
                         || filter.ServiceCurrentStateRange.Includes(s.ServiceCurrentState)
                       )
                       && (
-                        filter.ServiceOutput.IsEmpty()
-                        || (s.ServiceOutput ?? string.Empty).Contains(
-                            filter.ServiceOutput,StringComparison.OrdinalIgnoreCase
-                                )
+                        (filter.ServiceOutput.IsNull() || !filter.ServiceOutput.Any())
+                        || filter.ServiceOutput.Trim()
+                            .Split(filter.SplitBy)
+                            .Any(f => s.ServiceOutput.Contains(f, StringComparison.OrdinalIgnoreCase))
                       )
                       && (
-                        filter.ServicePerfData.IsEmpty()
-                        || (s.ServicePerfData ?? string.Empty).Contains(
-                            filter.ServicePerfData, StringComparison.OrdinalIgnoreCase
-                                )
-                      )
-                      && (
-                        filter.ServicePerfData.IsEmpty()
-                        || (s.ServicePerfData ?? string.Empty).Contains(
-                            filter.ServicePerfData, StringComparison.OrdinalIgnoreCase
-                                )
+                        (filter.ServicePerfData.IsNull() || !filter.ServicePerfData.Any())
+                        || filter.ServicePerfData.Trim()
+                            .Split(filter.SplitBy)
+                            .Any(f => s.ServicePerfData.Contains(f, StringComparison.OrdinalIgnoreCase))
                       )
                       && (
                         filter.ServiceUpdateRange.IsNull()

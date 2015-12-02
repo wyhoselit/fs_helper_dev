@@ -68,6 +68,10 @@
     <Content Include="msg.txt" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>xcopy  /E /Y /I "$(ProjectDir)bin\$(ConfigurationName)" "$(SolutionDir)\..\Release.Packages\UnitConversionLib" 
+del /Q /F  "$(SolutionDir)\..\Release.Packages\UnitConversionLib\*.pdb"</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

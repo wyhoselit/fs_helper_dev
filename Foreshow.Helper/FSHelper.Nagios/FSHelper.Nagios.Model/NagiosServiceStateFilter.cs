@@ -11,32 +11,8 @@ namespace FSHelper.Nagios.Model
 {
     public class NagiosServiceStateFilter: NagiosServiceStateView
     {
-        private List<string> _hostGroups = new List<string>();
-        private List<string> _hostAliases = new List<string>();
-        private List<string> _hostAddress = new List<string>(); 
-        private List<string> _serviceDisplayNames = new List<string>();
         private string _splitBy = " ";
-        public List<string> HostGroups
-        {
-            get { return _hostGroups; }
-            set { _hostGroups = value; }
-        }
 
-        public List<string> HostAliases {
-            get { return _hostAliases; }
-            set { _hostAliases = value; } 
-        }
-
-        public List<string> HostAddresses
-        {
-            get { return _hostAddress; }
-            set { _hostAddress = value; } 
-        } 
-        public List<string> ServiceDisplayNames
-        {
-            get { return _serviceDisplayNames; }
-            set { _serviceDisplayNames = value; } 
-        } 
         public DoubleRange ServiceCurrentStateRange { get; set; }
 
         public DateRange ServiceUpdateRange { get; set; }
@@ -80,6 +56,8 @@ namespace FSHelper.Nagios.Model
 
         protected bool Equals(NagiosServiceStateFilter other)
         {
+            //return string.Equals(this.ToJson().HashSha1(), other.ToJson().HashSha1());
+
             return string.Equals(HostGroup, other.HostGroup, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(HostAlias, other.HostAlias, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(_splitBy, other._splitBy, StringComparison.OrdinalIgnoreCase)
@@ -92,10 +70,7 @@ namespace FSHelper.Nagios.Model
                    && Equals(StatusUpdateTime , other.StatusUpdateTime)
                    && Equals(ServiceUpdateRange, other.ServiceUpdateRange)
                    && Equals(ServiceUpdateRange, other.ServiceUpdateRange)
-                   && HostGroups.IsEqual(other.HostGroups, StringComparer.OrdinalIgnoreCase)
-                   && HostAddresses.IsEqual(other.HostAddresses, StringComparer.OrdinalIgnoreCase)
-                   && HostAliases.IsEqual(other.HostAliases, StringComparer.OrdinalIgnoreCase)
-                   && ServiceDisplayNames.IsEqual(other.ServiceDisplayNames, StringComparer.OrdinalIgnoreCase);
+                    ;
         }
 
 

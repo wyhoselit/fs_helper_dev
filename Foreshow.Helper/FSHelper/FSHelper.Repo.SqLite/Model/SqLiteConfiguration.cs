@@ -11,6 +11,7 @@ namespace FSHelper.Repo.SqLite.Model
     using System.Data.SQLite;
     using System.Data.SQLite.EF6;
     using System.IO;
+    using System.Reflection;
 
     using Foreshow.Helper;
 
@@ -38,19 +39,20 @@ namespace FSHelper.Repo.SqLite.Model
             {
                 if (_dbPath.IsEmpty())
                 {
-                    throw new NullReferenceException("DbPath is not setting.");
+                    return Path.Combine(Path.GetTempPath() , "cache.db");
                 }
                 try
                 {
-                    if (!Directory.Exists(_dbPath.GetFolder()))
+                    var fullPath = Path.GetFullPath(_dbPath);
+                    if (!Directory.Exists(fullPath.GetFolder()))
                     {
-                        Directory.CreateDirectory(_dbPath.GetFolder());
+                        Directory.CreateDirectory(fullPath.GetFolder());
                     }
-                    return _dbPath;
+                    return fullPath;
                 }
                 catch (Exception exp)
                 {
-                    throw exp;
+                    return Path.Combine(Path.GetTempPath(), "cache.db");
                 }
             }
             set

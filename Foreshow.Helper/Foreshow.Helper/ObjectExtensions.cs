@@ -366,9 +366,11 @@ namespace Foreshow.Helper
             TextWriter writer = null;
             try
             {
-                if (!Directory.Exists(filePath.GetFolder()))
+                var thisFolder = filePath.GetFolder();
+
+                if (!thisFolder.IsEmpty() && !Directory.Exists(thisFolder))
                 {
-                    Directory.CreateDirectory(filePath.GetFolder());
+                    Directory.CreateDirectory(thisFolder);
                 }
 
                 var serializer = new XmlSerializer(typeof(T));
@@ -529,12 +531,14 @@ namespace Foreshow.Helper
             TextWriter writer = null;
             try
             {
-                if (!Directory.Exists(filePath.GetFolder()))
+                var thisFolder = filePath.GetFolder();
+
+                if (!thisFolder.IsEmpty() && !Directory.Exists(thisFolder))
                 {
-                    Directory.CreateDirectory(filePath.GetFolder());
+                    Directory.CreateDirectory(thisFolder);
                 }
 
-                if (Directory.Exists(filePath.GetFolder()))
+                if (thisFolder.IsEmpty()  || Directory.Exists(thisFolder))
                 {
                     var contentsToWriteToFile = JsonConvert.SerializeObject(objectToWrite, jsonFormat.ToFormatting());
                     writer = new StreamWriter(filePath, append);
