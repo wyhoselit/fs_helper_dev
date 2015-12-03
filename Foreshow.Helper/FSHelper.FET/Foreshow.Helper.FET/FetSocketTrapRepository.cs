@@ -14,10 +14,12 @@ namespace Foreshow.Helper.FET
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using System.Runtime.Remoting.Messaging;
     using System.Threading.Tasks;
 
     using Foreshow.Helper.FET.Helpers;
     using Foreshow.Helper.FET.Model;
+    using Foreshow.Helper.Repository;
 
     using log4net;
 
@@ -147,7 +149,7 @@ namespace Foreshow.Helper.FET
         /// <summary>
         /// The _fet socket nodes.
         /// </summary>
-        private FetSocketTraps _fetSocketNodes = new FetSocketTraps();
+        private ICache _cacheData = new InMemoryCache();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="FetSocketTrapRepository"/> class.
@@ -209,27 +211,16 @@ namespace Foreshow.Helper.FET
         /// </returns>
         private FetSocketTraps GetCacheNodes()
         {
-            if (_fetSocketNodes.Any())
-            {
-                // Not First time. Already call updateLog
-                return _fetSocketNodes;
-            }
 
-            _fetSocketNodes = _trapEngine.GetFetSocketTraps();
-
-            if (_configuration.UpdateLogOnCall)
-            {
-                // Need to Check any new Raw data.
-                // update or get new .
-                UpdateFetSocketTrapsRawLog();
-            }
-
-            if (_fetSocketNodes.IsNull())
-            {
-                _fetSocketNodes = new FetSocketTraps();
-            }
-
-            return _fetSocketNodes;
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+                        var fetSocketNodes = _trapEngine.GetFetSocketTraps();
+                        UpdateFetSocketTrapsRawLog();
+                        return fetSocketNodes;
+                    },
+                this.GetType().FullName + _configuration.LogFolder,
+                TimeSpan.FromMinutes(1));
         }
 
         /// <summary>

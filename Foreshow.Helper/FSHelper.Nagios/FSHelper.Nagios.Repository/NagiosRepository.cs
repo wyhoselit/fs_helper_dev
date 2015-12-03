@@ -341,52 +341,6 @@ namespace FSHelper.Nagios.Repository
                 this.GetType().FullName, 
                 _nagiosConfiguration.CacheDatabaseTime);
         }
-
-        // [Obsolete("Use GetNagiosServicesDataFromDb")]
-        // public NagiosServiceStateViews GetNagiosServicesFromDb()
-        // {
-        // try
-        // {
-        // using (var context = DataContext)
-        // {
-        // context.Database.Connection.Open();
-        // // http://sunali.com/2012/10/10/querying-mysql-using-entity-framework-and-mysql-stored-procedures/
-
-        // var query = "SELECT g.alias as 'HostGroup'," +
-        // " h.alias as 'HostAlias'," +
-        // " h.display_name as 'HostDisplayName', " +
-        // " h.address as 'HostAddress', " +
-        // " s.display_name as 'ServiceDisplayName'," +
-        // " ss.current_state as 'ServiceCurrentState'," +
-        // " ss.perfdata as 'ServicePerfData'," +
-        // " ss.output as 'ServiceOutput', " +
-        // " ss.status_update_time as 'ServiceStatusUpdateTime' " +
-        // " FROM nagios_servicestatus ss " +
-        // " LEFT JOIN nagios_services s ON ss.service_object_id = s.service_object_id " +
-        // " LEFT JOIN nagios_hosts h ON s.host_object_id = h.host_object_id " +
-        // " LEFT JOIN  nagios_hostgroup_members m on m.host_object_id = h.host_object_id " +
-        // " LEFT JOIN  nagios_hostgroups g on g.hostgroup_id = m.hostgroup_id";
-        // var serviceDataList =
-        // context.Database.SqlQuery<NagiosServiceStateView>(query).ToList();
-        // if (serviceDataList.Any())
-        // {
-        // Logger.Debug("Get data From Mysql . #" + serviceDataList.Count);
-        // _lastNagiosServices = serviceDataList.ToNagiosServices();
-        // }
-        // else
-        // {
-        // Logger.Info("Cannot Get data from Mysql");
-        // }
-        // return _lastNagiosServices;
-        // }
-        // }
-        // catch (Exception exp)
-        // {
-        // Logger.Error("Mysql Query Error.", exp);
-        // return _lastNagiosServices;
-        // }
-        // }
-
         /// <summary>
         /// Initializes a new instance of the <see cref="NagiosRepository"/> class.
         /// </summary>
@@ -404,8 +358,25 @@ namespace FSHelper.Nagios.Repository
             }
 
             _nagiosConfiguration = nagiosConfiguration;
-            _sqlLiteCache.SqLiteConfiguration.DbPath = _nagiosConfiguration.NagiosCachePath;
-            _sqlLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
+                        
+            Logger.Debug("NagiosConfiguration.".Add(
+                _nagiosConfiguration.ToJson()
+                ));
+
+            _nagiosConfiguration.PropertyChanged += _nagiosConfiguration_PropertyChanged;
+        }
+
+        void _nagiosConfiguration_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            
+            if (e.PropertyName.Match("cache"))
+            {
+                _sqlLiteCache.SqLiteConfiguration.DbPath = _nagiosConfiguration.NagiosCachePath;
+                _sqlLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
+                Logger.Debug("SQLiteConfiguration.".Add(
+                _sqlLiteCache.SqLiteConfiguration.ToJson()
+                ));
+            }
         }
 
         public NagiosConfiguration NagiosConfiguration

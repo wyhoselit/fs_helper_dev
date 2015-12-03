@@ -19,6 +19,7 @@ namespace Foreshow.Helper.FET
 
     using Foreshow.Helper.FET.Helpers;
     using Foreshow.Helper.FET.Model;
+    using Foreshow.Helper.Repository;
 
     using log4net;
 
@@ -236,7 +237,7 @@ namespace Foreshow.Helper.FET
         /// <summary>
         /// The _log status nodes.
         /// </summary>
-        private LogStatusNodes _logStatusNodes = new LogStatusNodes();
+        private ICache _cacheData = new InMemoryCache();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="LogStatusRepository"/> class.
@@ -301,27 +302,20 @@ namespace Foreshow.Helper.FET
         /// </returns>
         private LogStatusNodes GetCacheNodes()
         {
-            if (_logStatusNodes.Any())
-            {
-                // Not First time. Already call updateLog
-                return _logStatusNodes;
-            }
-
-            _logStatusNodes = _logStatusEngine.GetLogStatusNodes();
-
-            if (_configuration.UpdateLogOnCall)
-            {
-                // Need to Check any new Raw data.
-                // update or get new .
-                UpdateLogStatusRawLog();
-            }
-
-            if (_logStatusNodes.IsNull())
-            {
-                _logStatusNodes = new LogStatusNodes();
-            }
-
-            return _logStatusNodes;
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+                        var logStatusNodes = _logStatusEngine.GetLogStatusNodes();
+                        //if (_configuration.UpdateLogOnCall)
+                        //{
+                            // Need to Check any new Raw data.
+                            // update or get new .
+                            UpdateLogStatusRawLog();
+                        //}
+                        return logStatusNodes;
+                    },
+                this.GetType().FullName + _configuration.LogFolder,
+                TimeSpan.FromMinutes(1));
         }
 
         /// <summary>

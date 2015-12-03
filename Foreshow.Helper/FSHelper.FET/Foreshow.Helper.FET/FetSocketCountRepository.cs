@@ -18,6 +18,7 @@ namespace Foreshow.Helper.FET
 
     using Foreshow.Helper.FET.Helpers;
     using Foreshow.Helper.FET.Model;
+    using Foreshow.Helper.Repository;
 
     using log4net;
 
@@ -144,7 +145,7 @@ namespace Foreshow.Helper.FET
         /// <summary>
         /// The _fet socket counts.
         /// </summary>
-        private FetSocketCounts _fetSocketCounts = new FetSocketCounts();
+        private ICache _cacheData = new InMemoryCache();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="FetSocketCountRepository"/> class.
@@ -204,27 +205,15 @@ namespace Foreshow.Helper.FET
         /// </returns>
         private FetSocketCounts GetCacheNodes()
         {
-            if (_fetSocketCounts.Any())
-            {
-                // Not First time. Already call updateLog
-                return _fetSocketCounts;
-            }
-
-            _fetSocketCounts = _countEngine.GetFetSocketCounts();
-
-            if (_configuration.UpdateLogOnCall)
-            {
-                // Need to Check any new Raw data.
-                // update or get new .
-                UpdateFetSocketCountRawLog();
-            }
-
-            if (_fetSocketCounts.IsNull())
-            {
-                _fetSocketCounts = new FetSocketCounts();
-            }
-
-            return _fetSocketCounts;
+            return _cacheData.GetOrSet(
+                    () =>
+                    {
+                        var fetSocketCounts = _countEngine.GetFetSocketCounts();
+                        UpdateFetSocketCountRawLog();
+                        return fetSocketCounts;
+                    },
+                    this.GetType().FullName + _configuration.LogFolder,
+                    TimeSpan.FromMinutes(1));
         }
 
         /// <summary>

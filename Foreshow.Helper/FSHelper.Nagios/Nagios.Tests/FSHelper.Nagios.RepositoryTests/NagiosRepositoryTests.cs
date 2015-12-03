@@ -14,6 +14,7 @@ namespace FSHelper.Nagios.Repository.Tests
     using System;
     using System.Data.Entity.Core.Common.CommandTrees;
     using System.Data.Entity.Core.Metadata.Edm;
+    using System.IO;
     using System.Linq;
     using System.Text.RegularExpressions;
 
@@ -288,6 +289,21 @@ namespace FSHelper.Nagios.Repository.Tests
         public void GetServiceDataTest()
         {
             var nagiosRepo = new NagiosRepository(GetNagiosConfig);
+            var data = nagiosRepo.GetAllServiceData;
+            Console.WriteLine("# of data: " + data.Count);
+            Assert.AreNotEqual(0, data.Count);
+
+            foreach (var nagiosServiceStateView in data.Take(10))
+            {
+                Console.WriteLine(nagiosServiceStateView);
+            }
+        }
+
+        [TestMethod]
+        public void GetServiceDataChangeConfigFireTest()
+        {
+            var nagiosRepo = new NagiosRepository(GetNagiosConfig);
+            nagiosRepo.NagiosConfiguration.CacheFolder = Path.GetTempPath();
             var data = nagiosRepo.GetAllServiceData;
             Console.WriteLine("# of data: " + data.Count);
             Assert.AreNotEqual(0, data.Count);

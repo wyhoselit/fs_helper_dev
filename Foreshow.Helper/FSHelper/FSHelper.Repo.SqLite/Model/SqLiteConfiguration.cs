@@ -15,8 +15,12 @@ namespace FSHelper.Repo.SqLite.Model
 
     using Foreshow.Helper;
 
+    using log4net;
+
     public class SqLiteConfiguration 
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         private string _dbPath;
 
         public TimeSpan CacheMemoryTimeSpan { get; set; }
@@ -31,7 +35,8 @@ namespace FSHelper.Repo.SqLite.Model
 
         public SqLiteConfiguration()
         {
-            
+            CacheMemoryTimeSpan = TimeSpan.FromMinutes(1);
+            CacheDbTimeSpan = TimeSpan.FromMinutes(5);
         }
 
         public string DbPath {
@@ -39,6 +44,7 @@ namespace FSHelper.Repo.SqLite.Model
             {
                 if (_dbPath.IsEmpty())
                 {
+                    Logger.Debug("dbpath is Empty.");
                     return Path.Combine(Path.GetTempPath() , "cache.db");
                 }
                 try
@@ -52,6 +58,8 @@ namespace FSHelper.Repo.SqLite.Model
                 }
                 catch (Exception exp)
                 {
+                    Logger.Error("Get dbPath error.".Add(
+                        exp.Message),exp);
                     return Path.Combine(Path.GetTempPath(), "cache.db");
                 }
             }

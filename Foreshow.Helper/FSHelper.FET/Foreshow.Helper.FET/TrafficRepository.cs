@@ -16,11 +16,13 @@ namespace Foreshow.Helper.FET
     using System.IO;
     using System.Linq;
     using System.Reflection;
+    using System.Runtime.InteropServices.WindowsRuntime;
     using System.Threading;
     using System.Threading.Tasks;
 
     using Foreshow.Helper.FET.Helpers;
     using Foreshow.Helper.FET.Model;
+    using Foreshow.Helper.Repository;
 
     using log4net;
 
@@ -37,6 +39,7 @@ namespace Foreshow.Helper.FET
         /// The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private ICache _cacheData = new InMemoryCache();
 
         /// <summary>
         /// The _configuration.
@@ -61,7 +64,7 @@ namespace Foreshow.Helper.FET
         /// <summary>
         /// The _traffic nodes.
         /// </summary>
-        private TrafficNodes _trafficNodes = new TrafficNodes();
+        //private TrafficNodes _trafficNodes = new TrafficNodes();
 
         /// <summary>
         /// The clean log folder.
@@ -180,30 +183,14 @@ namespace Foreshow.Helper.FET
         /// </returns>
         public TrafficNodes GetCacheNodes()
         {
-            if (_trafficNodes.Any())
-            {
-                Logger.Debug("GetCacheNodes: Return Memory Nodes");
-
-                // Not First time. Already call updateLog
-                return _trafficNodes;
-            }
-
-            _trafficNodes = _trafficEngine.GetTrafficNodes();
-
-            if (_configuration.UpdateLogOnCall)
-            {
-                // Need to Check any new Raw data.
-                // update or get new .
-                // UpdateTrafficRawLog(true);
-                UpdateRawLog();
-            }
-
-            if (_trafficNodes.IsNull())
-            {
-                _trafficNodes = new TrafficNodes();
-            }
-
-            return _trafficNodes;
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+                       return _trafficEngine.GetTrafficNodes() ?? new TrafficNodes();
+                    }
+                ,this.GetType().FullName +_configuration.LogFolder,
+                TimeSpan.FromMinutes(1)
+                );
         }
 
         #region Initialize TrafficRepository
@@ -273,7 +260,16 @@ namespace Foreshow.Helper.FET
         /// </returns>
         public TrafficNode GetTrafficNodeSingle(string networkNodeId)
         {
-            return GetTrafficNodeSingle(new TrafficFilter { NetworkNodeId = networkNodeId });
+            var filter = new TrafficFilter
+                    {
+                        NetworkNodeIds = networkNodeId.Split("$$$").ToList()
+                    };
+            var trafficNodes = GetCacheNodes();
+            AsyncCompleted();
+            return trafficNodes.Filter(filter)
+                .Where(w => w.NetworkNodeId.Equals(networkNodeId,StringComparison.OrdinalIgnoreCase) )
+                .DefaultIfEmpty(new TrafficNode())
+                .First();
         }
 
         /// <summary>
@@ -404,7 +400,13 @@ namespace Foreshow.Helper.FET
         /// </returns>
         public TrafficGroupView GetTrafficGroupSummarySingle(string groupId)
         {
-            return GetTrafficGroupSummarySingle(new TrafficFilter { GroupId = groupId });
+            var filter = new TrafficFilter()
+                             {
+                                 GroupIds = groupId.Split("$$$$").ToList()
+                             };
+            return GetTrafficGroupSummary(filter)
+                .Where( g=> g.GroupId.Equals(groupId,StringComparison.OrdinalIgnoreCase))
+                .DefaultIfEmpty(new TrafficGroupView()).First();
         }
 
         /// <summary>

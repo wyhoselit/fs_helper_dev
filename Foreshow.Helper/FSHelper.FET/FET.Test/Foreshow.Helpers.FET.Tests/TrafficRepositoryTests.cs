@@ -37,6 +37,8 @@ namespace Foreshow.Helper.FET.Tests
         /// </summary>
         private readonly TrafficRepository _trafficRepo = new TrafficRepository(GetConfig());
 
+
+
         /// <summary>
         /// Gets the get sample node id.
         /// </summary>
@@ -346,7 +348,7 @@ namespace Foreshow.Helper.FET.Tests
             ITrafficRepository trafficEmptyRepo = new TrafficRepository();
 
             trafficEmptyRepo.Configuration.LogFileFilter = ".wrong".Split().ToList();
-            var sampleId = GetSampleNodeId;
+            var sampleId = this.GetSampleNodeId;
             var trafficNode = trafficEmptyRepo.GetTrafficNodeSingle(sampleId);
             Assert.AreNotEqual(sampleId, trafficNode.NetworkNodeId);
 
@@ -478,6 +480,30 @@ namespace Foreshow.Helper.FET.Tests
             trafficNodes.PrintTrafficNode("Sample of InComplete Nodes");
         }
 
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodeSingleDebugTest()
+        {
+            var testNode = "cHINA-T320_\"Routing Engine 1\"_<9><2><0><0>";
+            var trafficNode = _trafficRepo.GetTrafficNodeSingle(testNode);
+            Assert.AreEqual(true, testNode.Equals(trafficNode.NetworkNodeId,StringComparison.OrdinalIgnoreCase));
+
+            Console.WriteLine(testNode + " Node Info: \n {0}", trafficNode.Information);
+        }
+
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNode")]
+        public void GetTrafficNodeSingleNotMatchDebugTest()
+        {
+            var testNode = "CHINA-T320_\"Routing Engine 1\"_<9><2><0>";
+            var trafficNode = _trafficRepo.GetTrafficNodeSingle(testNode);
+            Assert.AreEqual(null, trafficNode.NetworkNodeId, trafficNode.NetworkNodeId);
+            Assert.AreEqual(false, testNode.Equals(trafficNode.NetworkNodeId, StringComparison.OrdinalIgnoreCase), trafficNode.NetworkNodeId);
+
+            Console.WriteLine(testNode + " Node Info: \n {0}", trafficNode.Information);
+        }
+
+
         /// <summary>
         /// The get traffic node single test.
         /// </summary>
@@ -499,9 +525,9 @@ namespace Foreshow.Helper.FET.Tests
         [TestCategory("Traffic.Repo.TrafficNode")]
         public void GetTrafficNodeSingleIgnoreCaseTest()
         {
-            var sampleId = GetSampleNodeId;
+            var sampleId = GetSampleNodeId.ToLower();
             var trafficNode = _trafficRepo.GetTrafficNodeSingle(sampleId);
-            Assert.AreEqual(sampleId, trafficNode.NetworkNodeId);
+            Assert.AreEqual(true, sampleId.Equals(trafficNode.NetworkNodeId,StringComparison.OrdinalIgnoreCase));
 
             Console.WriteLine(sampleId + " Node Info: \n {0}", trafficNode.Information);
         }
@@ -681,6 +707,19 @@ namespace Foreshow.Helper.FET.Tests
             var sampleGroup = GetSampleGroupId;
             var groupView = _trafficRepo.GetTrafficGroupSummarySingle(sampleGroup);
             Assert.AreEqual(sampleGroup, groupView.GroupId);
+            Console.WriteLine(sampleGroup + " Summary: \n {0}", groupView);
+        }
+
+        /// <summary>
+        /// The get traffic group summary single test.
+        /// </summary>
+        [TestMethod]
+        [TestCategory("Traffic.Repo.TrafficNodeGroup")]
+        public void GetTrafficGroupSummarySingleEmptyTest()
+        {
+            var sampleGroup = this.GetSampleGroupId.Left(5);
+            var groupView = _trafficRepo.GetTrafficGroupSummarySingle(sampleGroup);
+            Assert.AreNotEqual(sampleGroup, groupView.GroupId);
             Console.WriteLine(sampleGroup + " Summary: \n {0}", groupView);
         }
 

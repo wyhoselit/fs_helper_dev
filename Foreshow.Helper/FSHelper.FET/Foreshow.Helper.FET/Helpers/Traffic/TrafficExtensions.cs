@@ -990,8 +990,12 @@ namespace Foreshow.Helper.FET.Helpers
             {
                 return -1;
             }
-
-            return vals.Where(v => v > 0).Average(x => x);
+            var avg = vals.Where(v => v > -1).Average(x => x);
+            if (avg < 0)
+            {
+                
+            }
+            return avg;
         }
 
         /// <summary>
@@ -1011,7 +1015,7 @@ namespace Foreshow.Helper.FET.Helpers
                 return -1;
             }
 
-            return vals.Where(v => v > 0).Sum(x => x) ?? -1;
+            return vals.Where(v => v > -1).Sum(x => x) ?? -1;
         }
 
         /// <summary>
@@ -1023,7 +1027,7 @@ namespace Foreshow.Helper.FET.Helpers
         /// <returns>
         /// The <see cref="TrafficNodes"/>.
         /// </returns>
-        [Obsolete]
+        [Obsolete("Use ")]
         public static TrafficNodes ToTrafficNodeById(this IEnumerable<TrafficLogRawFormat> rawDataList)
         {
             try

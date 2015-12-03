@@ -8,6 +8,7 @@ using Foreshow.Helper.Repository.Model;
 
 namespace FSHelper.Nagios.Model
 {
+    using System.ComponentModel;
     using System.IO;
 
     using Foreshow.Helper;
@@ -15,11 +16,14 @@ namespace FSHelper.Nagios.Model
 
     using log4net;
 
-    public class NagiosConfiguration
+    public class NagiosConfiguration 
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private string _cacheFolder = String.Empty;
         private string _cacheFileName = String.Empty;
+
+        private TimeSpan _cacheDbTime;
+
         public MySqlDbSetting DbSetting { get; set; }
 
         public NagiosConfiguration(
@@ -38,12 +42,22 @@ namespace FSHelper.Nagios.Model
                 Password = password,
                 Port = port
             };
-            CacheDatabaseTime = TimeSpan.FromMinutes(3);
+            _cacheDbTime = TimeSpan.FromMinutes(3);
             _cacheFolder = Path.Combine(Assembly.GetExecutingAssembly().Location.GetFolder(), ".Cache");
             _cacheFileName = "Nagios";
         }
 
-        public TimeSpan CacheDatabaseTime { get; set; }
+        public TimeSpan CacheDatabaseTime
+        {
+            get
+            {
+                return _cacheDbTime;;
+            }
+            set
+            {
+                SetPropertyField("CacheDatabaseTime", ref  _cacheDbTime, value);
+            }
+        }
 
         public string CacheFolder
         {
@@ -73,7 +87,7 @@ namespace FSHelper.Nagios.Model
             }
             set
             {
-                _cacheFolder = value;
+                SetPropertyField("CacheFolder", ref  _cacheFolder, value);
             }
         }
 
@@ -85,7 +99,7 @@ namespace FSHelper.Nagios.Model
             }
             set
             {
-                _cacheFileName = value;
+                SetPropertyField("CacheFileName",ref  _cacheFileName,value);
             }
         }
 
@@ -102,5 +116,25 @@ namespace FSHelper.Nagios.Model
             }
         }
 
+        protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
+        {
+        //http://stackoverflow.com/questions/2246777/raise-an-event-whenever-a-propertys-value-changed
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null)
+            {
+                handler(this, e);
+            }
+        }
+
+        protected void SetPropertyField<T>(string propertyName, ref T field, T newValue)
+        {
+            if (!EqualityComparer<T>.Default.Equals(field, newValue))
+            {
+                field = newValue;
+                OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
     }
 }
