@@ -114,6 +114,13 @@
     </PropertyGroup>
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
+  <PropertyGroup>
+    <PostBuildEvent>xcopy  /E /Y /I "$(OutDir)" "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository" 
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\*.pdb"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\*.xml"
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\de"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\*.vshost.exe.*"</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

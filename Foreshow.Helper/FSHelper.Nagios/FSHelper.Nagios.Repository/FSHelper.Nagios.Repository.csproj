@@ -124,7 +124,7 @@
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(ProjectDir)bin\$(ConfigurationName)" "$(SolutionDir)\..\Release.Packages\FsLibs.Nagios" 
+    <PostBuildEvent>xcopy  /E /Y /I "$(OutDir)" "$(SolutionDir)\..\Release.Packages\FsLibs.Nagios" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Nagios\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Nagios\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Nagios\de"

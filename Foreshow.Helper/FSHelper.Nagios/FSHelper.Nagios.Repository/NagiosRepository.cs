@@ -47,7 +47,7 @@ namespace FSHelper.Nagios.Repository
         /// <summary>
         /// The _sql lite cache.
         /// </summary>
-        private ISqlLiteCacheRepository _sqlLiteCache = new SqlLiteCacheRepository();
+        private ISqlLiteCacheRepository _sqlLiteCache;
 
         /// <summary>
         ///     The logger.
@@ -78,8 +78,8 @@ namespace FSHelper.Nagios.Repository
         {
             return
                 _cacheData.GetOrSet(
-                    () => { return this.GetAllServiceData.Filter(filter).ToPerformanceViews().ToPerformanceRawViews(); }, 
-                    filter, 
+                    () => { return this.GetAllServiceData.Filter(filter).ToPerformanceViews().ToPerformanceRawViews(); },
+                    filter + GetSqlConnectionString, 
                     _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -106,8 +106,8 @@ namespace FSHelper.Nagios.Repository
         public NagiosServicePerformanceViews GetPerformanceViews(NagiosServiceStateFilter filter)
         {
             return _cacheData.GetOrSet(
-                () => { return this.GetAllServiceData.Filter(filter).ToPerformanceViews(); }, 
-                filter, 
+                () => { return this.GetAllServiceData.Filter(filter).ToPerformanceViews(); },
+                filter +GetSqlConnectionString, 
                 _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -134,7 +134,7 @@ namespace FSHelper.Nagios.Repository
                             // );
                             // return task.Result.ToPerformanceViews();
                         },
-                    this.GetType().FullName, 
+                    this.GetType().FullName + GetSqlConnectionString, 
                     _nagiosConfiguration.CacheDatabaseTime);
             }
         }
@@ -162,8 +162,8 @@ namespace FSHelper.Nagios.Repository
         public NagiosServiceStateViews GetServiceStateViews(NagiosServiceStateFilter filter)
         {
             return _cacheData.GetOrSet(
-                () => { return GetAllServiceData.Filter(filter); }, 
-                filter, 
+                () => { return GetAllServiceData.Filter(filter); },
+                filter + GetSqlConnectionString, 
                 _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -183,8 +183,8 @@ namespace FSHelper.Nagios.Repository
 
                             // );
                             // return task.Result;
-                        }, 
-                    "ServiceData", 
+                        },
+                    this.GetType().FullName+ GetSqlConnectionString, 
                     _nagiosConfiguration.CacheDatabaseTime);
             }
         }
@@ -261,7 +261,7 @@ namespace FSHelper.Nagios.Repository
 
                         return new NagiosServiceStateViews();
                     }, 
-                this.GetType().FullName, 
+                this.GetType().FullName + GetSqlConnectionString, 
                 _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -337,8 +337,8 @@ namespace FSHelper.Nagios.Repository
                         }
 
                         return null;
-                    }, 
-                this.GetType().FullName, 
+                    },
+                this.GetType().FullName + GetSqlConnectionString , 
                 _nagiosConfiguration.CacheDatabaseTime);
         }
         /// <summary>
@@ -359,10 +359,13 @@ namespace FSHelper.Nagios.Repository
 
             _nagiosConfiguration = nagiosConfiguration;
                         
-            Logger.Debug("NagiosConfiguration.".Add(
+            Logger.Debug("Renew NagiosRepository. NagiosConfiguration.".Add(
                 _nagiosConfiguration.ToJson()
                 ));
 
+            _sqlLiteCache = new SqlLiteCacheRepository(_nagiosConfiguration.NagiosCachePath);
+            _sqlLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
+            
             _nagiosConfiguration.PropertyChanged += _nagiosConfiguration_PropertyChanged;
         }
 
