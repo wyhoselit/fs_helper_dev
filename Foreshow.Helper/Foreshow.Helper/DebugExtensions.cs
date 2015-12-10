@@ -44,7 +44,7 @@ namespace Foreshow.Helper
         public static void ToLoggerDebug(this object obj, string message, params object[] args)
         {
             Logger.Debug(message.FormatString(args));
-            Logger.Debug(obj.ToJson());
+            Logger.Debug(obj.ToJsonNullIgnore());
         }
 
         /// <summary>
@@ -62,7 +62,7 @@ namespace Foreshow.Helper
         public static void ToLoggerWarn(this object obj, string message, params object[] args)
         {
             Logger.Warn(message.FormatString(args));
-            Logger.Warn(obj.ToJson());
+            Logger.Warn(obj.ToJsonNullIgnore());
         }
 
         /// <summary>
@@ -80,7 +80,7 @@ namespace Foreshow.Helper
         public static void ToLoggerError(this object obj, string message, params object[] args)
         {
             Logger.Error(message.FormatString(args));
-            Logger.Error(obj.ToJson());
+            Logger.Error(obj.ToJsonNullIgnore());
         }
 
         /// <summary>
@@ -101,7 +101,7 @@ namespace Foreshow.Helper
         public static void ToLoggerError(this object obj, Exception exp, string message, params object[] args)
         {
             Logger.Error(message.FormatString(args));
-            Logger.Error(obj.ToJson());
+            Logger.Error(obj.ToJsonNullIgnore());
             Logger.Error("Exception.", exp);
         }
 
@@ -116,7 +116,7 @@ namespace Foreshow.Helper
         /// </param>
         public static void PrintConsole(this object obj, string message)
         {
-            Console.WriteLine("\n{0} \nObject: {1}\nJson Value: {2}\n\n", message, obj.GetType().Name, obj.ToJson());
+            Console.WriteLine("\n{0} \nObject: {1}\nJson Value: {2}\n\n", message, obj.GetType().Name, obj.ToJsonNullIgnore());
         }
     }
 }

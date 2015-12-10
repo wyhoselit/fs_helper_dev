@@ -29,7 +29,7 @@ namespace FSHelper.Repo.SqLite.Model
         public SqLiteConfiguration(string dbPath)
         {
             DbPath = dbPath;
-            CacheMemoryTimeSpan = TimeSpan.FromMinutes(1);
+            CacheMemoryTimeSpan = TimeSpan.FromSeconds(10);
             CacheDbTimeSpan = TimeSpan.FromMinutes(5);
         }
 

@@ -69,7 +69,7 @@ namespace Foreshow.Helper.Statistics
             }
             catch (Exception exp)
             {
-                Logger.Error("Data : {0}".FormatString(completeSet.ToJson()));
+                Logger.Error("Data : {0}".FormatString(completeSet.ToJsonNullIgnore()));
                 Logger.Error("GetAnalysisData: Error Get analysis", exp);
             }
 

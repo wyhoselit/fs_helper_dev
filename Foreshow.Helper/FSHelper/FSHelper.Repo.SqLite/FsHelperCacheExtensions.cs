@@ -55,7 +55,7 @@ namespace FSHelper.Repo.SqLite
             return new CacheHistory
                        {
                            DataType = dataType, 
-                           Data = obj.ToJson(), 
+                           Data = obj.ToJsonNullIgnore(), 
                            CacheToDateTime = DateTime.Now.Add(duration),
                            CacheToUnixTime = DateTime.Now.Add(duration).DateTimeToUnixTimestamp()
                        };

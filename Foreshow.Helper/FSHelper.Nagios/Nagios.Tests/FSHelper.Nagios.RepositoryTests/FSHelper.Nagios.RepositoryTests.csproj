@@ -82,6 +82,10 @@
       <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
       <Name>Foreshow.Helper</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\..\FSHelper\FSHelper.Repo.SqLite\FSHelper.Repo.SqLite.csproj">
+      <Project>{dd54fdea-91e2-4e4f-9b31-bd4217dd4377}</Project>
+      <Name>FSHelper.Repo.SqLite</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\Opensources\UnitConversionLib\UnitConversionLib.csproj">
       <Project>{26A32B93-3ACC-4AFD-9DDC-69D1F176C3B1}</Project>
       <Name>UnitConversionLib</Name>

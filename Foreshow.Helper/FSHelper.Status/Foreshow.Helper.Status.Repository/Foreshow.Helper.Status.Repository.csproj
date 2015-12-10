@@ -115,7 +115,7 @@
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(OutDir)" "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository" 
+    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\de"

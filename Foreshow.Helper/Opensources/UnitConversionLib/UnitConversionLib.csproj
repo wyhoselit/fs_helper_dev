@@ -38,6 +38,9 @@
     <AssemblyOriginatorKeyFile>FSDeveloperSigned.pfx</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="log4net">
+      <HintPath>..\References\log4net.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -69,7 +72,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(ProjectDir)bin\$(ConfigurationName)" "$(SolutionDir)\..\Release.Packages\UnitConversionLib" 
+    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\UnitConversionLib" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\UnitConversionLib\*.pdb"</PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

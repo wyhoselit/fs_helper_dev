@@ -12,6 +12,8 @@ namespace FSHelper.Nagios.Repository
         NagiosServicePerformanceViews GetAllPerformanceData { get; }
         NagiosServiceStateViews GetAllServiceData { get; }
 
+        string AssemblyFileVersion { get; }
+
         List<NagiosServicePerformanceRawView> GetPerformanceRawViews();
 
         List<NagiosServicePerformanceRawView> GetPerformanceRawViews(NagiosServiceStateFilter filter);

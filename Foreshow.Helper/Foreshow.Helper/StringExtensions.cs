@@ -594,13 +594,21 @@ namespace Foreshow.Helper
                 {
                     return string.Empty;
                 }
-
+                
                 // http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
                 var ordinals = new[] { string.Empty, "K", "M", "G", "T", "P", "E" };
                 double rate;
                 var parsed = double.TryParse(value.ToString(), out rate);
                 if (parsed)
                 {
+                    if (rateBy == 1)
+                    {
+                        return "{0} {1}{2}".FormatString(
+                            Math.Round(rate, 2, MidpointRounding.AwayFromZero),
+                            ordinals[0],
+                            type);
+                    }
+
                     var ordinal = 0;
                     while (rate > rateBy)
                     {
@@ -754,6 +762,38 @@ namespace Foreshow.Helper
                 case JsonFormatting.None:
                 default:
                     return Formatting.None;
+            }
+        }
+
+
+        public static NullValueHandling ToNullValueHandling(this JsonNullValueHandling value)
+        {
+            switch (value)
+            {
+                case JsonNullValueHandling.Ignore:
+                    return NullValueHandling.Ignore;
+                case JsonNullValueHandling.Include:
+                default:
+                    return NullValueHandling.Include;
+            }
+        }
+
+
+        public static string ToJsonNullIgnore(this object obj, JsonFormatting format = JsonFormatting.None)
+        {
+            try
+            {
+                //http://stackoverflow.com/questions/6507889/how-to-ignore-a-property-in-class-if-null-using-json-net
+                JsonSerializerSettings settings = new JsonSerializerSettings();
+                settings.NullValueHandling = NullValueHandling.Ignore;
+                settings.Formatting = format.ToFormatting();
+                return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, settings);
+            }
+            catch (Exception ex)
+            {
+                var optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
+                
+                return "Obj Type: {0}\nError: {1}\n".FormatString(obj.GetType().Name, ex.Message);
             }
         }
 

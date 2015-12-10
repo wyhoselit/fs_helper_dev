@@ -65,9 +65,6 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Foreshow.Helper.FET.Debug.config">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Include="FSDeveloperSigned.pfx" />
     <None Include="packages.config" />
   </ItemGroup>
@@ -222,7 +219,7 @@
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(OutDir)" "$(SolutionDir)\..\Release.Packages\FsLibs.Fet" 
+    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsLibs.Fet" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\de"

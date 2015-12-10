@@ -28,6 +28,8 @@ namespace FSHelper.Repo.SqLite
 
         SqLiteConfiguration SqLiteConfiguration { get; }
 
+        string AssemblyFileVersion { get; }
+
         object GetLastCacheData<T>(string cacheKey)
             where T : class, new();
     }

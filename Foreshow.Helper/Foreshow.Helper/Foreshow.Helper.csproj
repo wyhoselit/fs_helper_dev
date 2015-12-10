@@ -49,8 +49,7 @@
     <AssemblyOriginatorKeyFile>FSDeveloperSigned.pfx</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="App.config" />
-    <None Include="Foreshow.Helper.Debug.config">
+    <None Include="FSHelper.Log.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="FSDeveloperSigned.pfx" />
@@ -120,7 +119,7 @@
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(OutDir)" "$(SolutionDir)\..\Release.Packages\FsLibs" 
+    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsLibs" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs\de"

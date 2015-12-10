@@ -31,4 +31,11 @@ namespace Foreshow.Helper.Model
         /// </summary>
         Indented = 1, 
     }
+
+    public enum JsonNullValueHandling
+    {
+        Include,
+        Ignore,
+    }
+
 }

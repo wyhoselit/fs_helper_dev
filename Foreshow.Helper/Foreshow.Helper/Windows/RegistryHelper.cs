@@ -12,6 +12,7 @@ namespace Foreshow.Helper.Windows
     #region
 
     using System;
+    using System.Reflection;
 
     using Foreshow.Helper.Model;
 
@@ -29,7 +30,7 @@ namespace Foreshow.Helper.Windows
         /// <summary>
         ///     The logger.
         /// </summary>
-        private static readonly ILog Logger = LogManager.GetLogger(typeof(RegistryHelper));
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
         /// Reading Registry key.

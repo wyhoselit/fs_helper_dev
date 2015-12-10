@@ -13,6 +13,7 @@ namespace FSHelper.Nagios.Repository
 
     using System;
     using System.Collections.Generic;
+    using System.Diagnostics;
     using System.Linq;
     using System.Reflection;
     using System.Threading.Tasks;
@@ -255,7 +256,7 @@ namespace FSHelper.Nagios.Repository
                         catch (Exception exp)
                         {
                             Logger.Error(
-                                "Mysql Query Error.".Add(_nagiosConfiguration.ToJson(JsonFormatting.Indented)), 
+                                "Mysql Query Error.".Add(_nagiosConfiguration.ToJsonNullIgnore(JsonFormatting.Indented)), 
                                 exp);
                         }
 
@@ -332,7 +333,7 @@ namespace FSHelper.Nagios.Repository
                             exp)
                         {
                             Logger.Error(
-                                "Mysql Query Error.".Add(_nagiosConfiguration.ToJson(JsonFormatting.Indented)), 
+                                "Mysql Query Error.".Add(_nagiosConfiguration.ToJsonNullIgnore(JsonFormatting.Indented)), 
                                 exp);
                         }
 
@@ -360,7 +361,7 @@ namespace FSHelper.Nagios.Repository
             _nagiosConfiguration = nagiosConfiguration;
                         
             Logger.Debug("Renew NagiosRepository. NagiosConfiguration.".Add(
-                _nagiosConfiguration.ToJson()
+                _nagiosConfiguration.ToJsonNullIgnore()
                 ));
 
             _sqlLiteCache = new SqlLiteCacheRepository(_nagiosConfiguration.NagiosCachePath);
@@ -376,12 +377,19 @@ namespace FSHelper.Nagios.Repository
             {
                 _sqlLiteCache.SqLiteConfiguration.DbPath = _nagiosConfiguration.NagiosCachePath;
                 _sqlLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
-                Logger.Debug("SQLiteConfiguration.".Add(
-                _sqlLiteCache.SqLiteConfiguration.ToJson()
-                ));
+                //Logger.Debug("SQLiteConfiguration.".Add(
+                //_sqlLiteCache.SqLiteConfiguration.ToJsonNullIgnore()
+                //));
             }
         }
 
+        public virtual string AssemblyFileVersion
+        {
+            get
+            {
+                return FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion;
+            }
+        }
         public NagiosConfiguration NagiosConfiguration
         {
             get

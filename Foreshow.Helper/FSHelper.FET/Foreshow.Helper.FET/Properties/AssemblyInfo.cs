@@ -41,13 +41,13 @@ using log4net.Config;
 //      Minor Version
 //      Build Number
 //      Revision
-[assembly: AssemblyVersion("1.2015.15338.0147")]
-[assembly: AssemblyFileVersion("1.2015.15338.0147")]
+[assembly: AssemblyVersion("1.2015.15344.0332")]
+[assembly: AssemblyFileVersion("1.2015.15344.0332")]
 
 // Log4Net configuration file location
 //http://stackoverflow.com/questions/1028375/how-do-you-configure-and-enable-log4net-for-a-stand-alone-class-library-assembly
 //http://www.codeproject.com/Articles/140911/log4net-Tutorial
 //http://haacked.com/archive/2006/09/27/Log4Net_Troubleshooting.aspx/
 //http://logging.apache.org/log4net/release/faq.html#internalDebug
-[assembly: Repository("Foreshow.Helper.FET")]
-[assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.FET.Debug.config", Watch = true)]
+[assembly: Repository("ForeshowHelper")]
+[assembly: XmlConfigurator(ConfigFile = @"FSHelper.Log.config", Watch = true)]

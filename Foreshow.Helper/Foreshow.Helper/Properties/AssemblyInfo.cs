@@ -42,7 +42,45 @@ using log4net.Config;
 //      Minor Version
 //      Build Number
 //      Revision
-[assembly: AssemblyVersion("1.2015.15338.0144")]
-[assembly: AssemblyFileVersion("1.2015.15338.0144")]
-[assembly: Repository("Foreshow.Helper")]
-[assembly: XmlConfigurator(ConfigFile = @"Foreshow.Helper.Debug.config", Watch = true)]
+[assembly: AssemblyVersion("1.2015.15344.0315")]
+[assembly: AssemblyFileVersion("1.2015.15344.0315")]
+[assembly: Repository("ForeshowHelper")]
+[assembly: XmlConfigurator(ConfigFile = @"FSHelper.Log.config", Watch = true)]
+
+    //http://stackoverflow.com/questions/14288206/log4net-multiple-projects
+    //http://stackoverflow.com/questions/10380123/log-multiple-assemblies-using-log4net
+
+    //http://www.codeproject.com/Articles/18720/Use-Multiple-log-net-Outputs-from-One-Application
+    //<appender name="classApp1" type="log4net.Appender.RollingFileAppender">
+    //  <file value="NewLog.txt" />
+    //  <layout type="log4net.Layout.PatternLayout">
+    //    <conversionPattern value="%d [%t] %-5p %c - %m%n" />
+    //  </layout>
+    //</appender>
+    //    <logger name="ClassLibrary1">
+    //  <level value="ERROR" />
+    //  <maximumFileSize value="256KB" />
+    //  <param name="Threshold" value="ERROR"/>
+
+    //  <appender-ref ref="classApp1" />
+    //</logger>
+//http://stackoverflow.com/questions/1999382/intermittent-log4net-rollingfileappender-locked-file-issue
+//http://hectorcorrea.com/blog/log4net-thread-safe-but-not-process-safe/17
+
+//<appender name="LogFileAppender" type="log4net.Appender.RollingFileAppender,log4net">
+//  <file type="log4net.Util.PatternString" value=".\\App_Data\\Log[%processid]" />
+//  <param name="AppendToFile" value="true" />
+//  <datePattern value=".yyyy-MM-dd'.txt'" />
+//  <rollingStyle value="Composite" />
+//  <maxSizeRollBackups value="5" />
+//  <maximumFileSize value="100KB" />
+//  <staticLogFileName value="true" />
+//  <layout type="log4net.Layout.PatternLayout">
+//    <conversionPattern value="[LOGENTRY] %date %-5level %logger{2} - %message %newline" />
+//  <layout>
+//<appender>
+//http://stackoverflow.com/questions/27493863/log4net-not-logging-in-worker-threads-with-minimallock-model
+//http://stackoverflow.com/questions/1165084/log4net-rolling-daily-filename-with-date-in-the-file-name
+//http://stackoverflow.com/questions/1165084/log4net-rolling-daily-filename-with-date-in-the-file-name
+
+

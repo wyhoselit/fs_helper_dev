@@ -110,9 +110,6 @@
     <None Include="App.config">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Foreshow.Helper.Communication.Debug.config">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Include="FSDeveloperSigned.pfx" />
     <None Include="packages.config" />
     <None Include="Properties\Settings.settings">

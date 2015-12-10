@@ -14,6 +14,7 @@ namespace FSHelper.Repo.SqLite
     using System;
     using System.Collections.Generic;
     using System.Data.Entity;
+    using System.Diagnostics;
     using System.Linq;
     using System.Linq.Expressions;
     using System.Reflection;
@@ -106,24 +107,69 @@ namespace FSHelper.Repo.SqLite
         /// <returns>
         /// The <see cref="OperationStatus"/>.
         /// </returns>
-        private OperationStatus SaveDbCacheHistoryKey(string cacheKey, object cacheObj, TimeSpan duration)
+        private OperationStatus SaveDbCacheHistoryKey<T>(string cacheKey, T cacheObj, TimeSpan duration)
+            where T : class, new()
         {
             var optStatus = new OperationStatus { Status = true };
             try
             {
+                if (duration.TotalSeconds <= 0)
+                {
+                    Logger.Warn("No Duration We dont save data. " + duration.TotalSeconds );
+                    optStatus.Message = "No need to save because of duration 0 s.";
+                    return optStatus;
+                }
                 var cacheObject = cacheObj.ToCacheHistory(cacheKey, duration);
+                
                 DataContext.CacheHistory.Add(cacheObject);
                 DataContext.SaveChanges();
+
                 CacheHistoryDbClean(cacheKey);
 
+                Logger.Debug("SaveDbCacheHistoryKey: Cached " + cacheObject.DataType + " until: " + cacheObject.CacheToDateTime);
+               
                 return optStatus;
             }
             catch (Exception exp)
             {
+                Logger.Error("SaveDbCacheHistoryKey Error".Add(
+                    exp.Message,
+                    _configuration.ToJsonNullIgnore()
+                    ));
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
         }
 
+        /// <summary>
+        /// The save cache history.
+        /// </summary>
+        /// <param name="cacheObj">
+        /// The cache obj.
+        /// </param>
+        /// <returns>
+        /// The <see cref="OperationStatus"/>.
+        /// </returns>
+        public OperationStatus SaveCacheHistory(object cacheObj)
+        {
+            var optStatus = new OperationStatus { Status = true };
+            try
+            {
+                var cacheObject = cacheObj.ToCacheHistory(cacheObj.GetType().FullName, _configuration.CacheDbTimeSpan);
+                DataContext.CacheHistory.Add(cacheObject);
+                DataContext.SaveChanges();
+                CacheHistoryDbClean(cacheObject.GetType().Name);
+
+                Logger.Debug("Saved Cache " + cacheObject.DataType +" in "+ _configuration.DbPath + " until: " + cacheObject.CacheToDateTime);
+                return optStatus;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveCacheHistory Error. ".Add(
+                    exp.Message
+                    ), exp);
+                return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
+            }
+        }
         /// <summary>
         /// The get db cache data.
         /// </summary>
@@ -223,13 +269,17 @@ namespace FSHelper.Repo.SqLite
             return _cacheData.GetOrSet(
                 () =>
                     {
-                        Logger.Debug("Cache Folder: " + _configuration.DbPath);
+                        Logger.Debug(this.GetType().FullName +" SQLite Config".Add(
+                                    _configuration.ToJsonNullIgnore()
+                                    ));
+
                         var cacheList = DataContext.CacheHistory.ToList();
+
                         Logger.Debug("# of Cache: " + cacheList.Count);
-                        Logger.Debug("size of Cache: " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
+                        Logger.Debug( _configuration.DbPath +" = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
                         return cacheList;
                     }, 
-                "AllCacheHistory", 
+                _configuration.DbPath+this.GetType().FullName, 
                 _configuration.CacheMemoryTimeSpan);
         }
 
@@ -248,7 +298,8 @@ namespace FSHelper.Repo.SqLite
             {
                 var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
 
-                return DeleteCacheHistories(r => r.DataType == dataType && r.CacheToUnixTime < unixTime);
+                return DeleteCacheHistories(r => r.DataType == dataType 
+                    && r.CacheToUnixTime < unixTime);
                 
             }
             catch (Exception exp)
@@ -257,32 +308,6 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
-        /// <summary>
-        /// The save cache history.
-        /// </summary>
-        /// <param name="cacheObj">
-        /// The cache obj.
-        /// </param>
-        /// <returns>
-        /// The <see cref="OperationStatus"/>.
-        /// </returns>
-        public OperationStatus SaveCacheHistory(object cacheObj)
-        {
-            var optStatus = new OperationStatus { Status = true };
-            try
-            {
-                var cacheObject = cacheObj.ToCacheHistory(cacheObj.GetType().FullName, _configuration.CacheDbTimeSpan);
-                DataContext.CacheHistory.Add(cacheObject);
-                DataContext.SaveChanges();
-                CacheHistoryDbClean(cacheObject.GetType().Name);
-
-                return optStatus;
-            }
-            catch (Exception exp)
-            {
-                return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
-            }
-        }
 
         /// <summary>
         /// The delete cache history.
@@ -338,19 +363,25 @@ namespace FSHelper.Repo.SqLite
 
                 if (records.Any())
                 {
-                    optStatus.Message = "Will Delete #" + records.Count;
+                    optStatus.Message = "DeleteCacheHistories Will Delete # " + records.Count;
+                    
                     DataContext.CacheHistory.RemoveRange(records);
                     DataContext.SaveChanges();
 
                     // http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
                     DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
+                    Logger.Debug("DeleteCacheHistories Deleted #"  + records.Count);
+
                 }
 
                 return optStatus;
             }
             catch (Exception exp)
             {
-                return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
+                Logger.Error(this.GetType().FullName + " Delete Error.".Add(
+                    exp.Message
+                    ),exp);
+                return OperationStatus.CreateFromException("DeleteCacheHistories error.".Add(exp.Message), exp);
             }
         }
 
@@ -405,13 +436,18 @@ namespace FSHelper.Repo.SqLite
                 Logger.Error("configuration is null?");
                 throw new ArgumentNullException("configuration");
             }
-
+            
             _configuration = configuration;
-            Logger.Debug("SQLite Config".Add(
-                _configuration.ToJson()
-                ));
+            
         }
 
+        public virtual string AssemblyFileVersion
+        {
+            get
+            {
+                return FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion;
+            }
+        }
         /// <summary>
         /// Gets the sq lite configuration.
         /// </summary>
