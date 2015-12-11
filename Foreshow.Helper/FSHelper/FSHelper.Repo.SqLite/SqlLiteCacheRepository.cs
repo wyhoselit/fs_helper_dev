@@ -67,10 +67,10 @@ namespace FSHelper.Repo.SqLite
         /// <returns>
         /// The <see cref="T"/>.
         /// </returns>
-        public T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration) where T : class, new()
+        public T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration, bool isDataChanged = false) where T : class, new()
         {
             string cacheKey = GetCacheKey(getItemCallBack, dependsOn);
-            T item = GetDbCacheData<T>(cacheKey) as T;
+            T item =(isDataChanged)?null: GetDbCacheData<T>(cacheKey) as T;
             if (item == null)
             {
                 lock (CacheLockObject)

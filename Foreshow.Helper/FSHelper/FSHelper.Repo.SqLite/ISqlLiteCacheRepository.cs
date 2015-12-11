@@ -13,7 +13,7 @@ namespace FSHelper.Repo.SqLite
 
     public interface ISqlLiteCacheRepository
     {
-        T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration) where T : class, new();
+        T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration, bool isDataChanged = false) where T : class, new();
 
 
         List<CacheHistory> GetAllCacheHistories();

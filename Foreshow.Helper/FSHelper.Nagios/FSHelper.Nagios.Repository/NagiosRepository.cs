@@ -50,6 +50,7 @@ namespace FSHelper.Nagios.Repository
         /// </summary>
         private ISqlLiteCacheRepository _sqlLiteCache;
 
+        private bool _dataChanged = false;
         /// <summary>
         ///     The logger.
         /// </summary>
@@ -122,9 +123,13 @@ namespace FSHelper.Nagios.Repository
                 return _cacheData.GetOrSet(
                     () =>
                         {
+                            _dataChanged = false;
                             return _sqlLiteCache.GetOrSet(
                                 () =>
                                     {
+                                        _dataChanged = true;
+                                        //Reset MemoryCache. 
+                                        _cacheData = new InMemoryCache();
                                         return this.GetNagiosServicesDataFromDb().ToPerformanceViews();
                                     },
                                 this.GetType().FullName,
@@ -136,7 +141,8 @@ namespace FSHelper.Nagios.Repository
                             // return task.Result.ToPerformanceViews();
                         },
                     this.GetType().FullName + GetSqlConnectionString, 
-                    _nagiosConfiguration.CacheDatabaseTime);
+                    _nagiosConfiguration.CacheDatabaseTime,
+                    _dataChanged);
             }
         }
 
@@ -247,6 +253,8 @@ namespace FSHelper.Nagios.Repository
                                 if (serviceStateViewList.Any())
                                 {
                                     Logger.Debug("Get data From Mysql . #" + serviceStateViewList.Count);
+                                    //Reset Memory Cache.
+                                    _cacheData = new InMemoryCache();
                                     return serviceStateViewList.ToNagiosServices();
                                 }
 
@@ -323,6 +331,7 @@ namespace FSHelper.Nagios.Repository
                                 if (serviceStateViewList.Any())
                                 {
                                     Logger.Debug("Get data From Mysql . #" + serviceStateViewList.Count);
+                                    _cacheData = new InMemoryCache();
                                     return serviceStateViewList.ToNagiosServices();
                                 }
 
