@@ -1,4 +1,14 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Weavers>
-  <Costura IncludeDebugSymbols='false' />
+  <!--http://idmedia.no/general/including-sqlite-interop-dll-into-your-c-project/-->
+  <!--https://github.com/Fody/Costura/issues/113-->
+  <Costura  IncludeDebugSymbols='false'>
+    <Unmanaged32Assemblies>
+      SQLite.Interop
+    </Unmanaged32Assemblies>
+    <Unmanaged64Assemblies>
+      SQLite.Interop
+    </Unmanaged64Assemblies>
+  </Costura>
+
 </Weavers>

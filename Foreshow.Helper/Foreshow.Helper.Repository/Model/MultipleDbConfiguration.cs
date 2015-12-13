@@ -32,11 +32,17 @@ namespace Foreshow.Helper.Repository.Model
         public MultipleDbConfiguration()
         {
             //Mysql
-            SetProviderServices(MySqlProviderInvariantName.ProviderName, new MySqlProviderServices());
-            //http://stackoverflow.com/questions/20460357/problems-using-entity-framework-6-and-sqlite
+            //<add name="MySQL Data Provider" invariant="MySql.Data.MySqlClient" description=".Net Framework Data Provider for MySQL" type="MySql.Data.MySqlClient.MySqlClientFactory, MySql.Data, Version=6.8.3.0" />
+            string invariantname = MySqlProviderInvariantName.ProviderName; //MySql.Data.MySqlClient
+            SetDefaultConnectionFactory(new MySqlConnectionFactory());
+            //this.AddDependencyResolver(new SingletonDependencyResolver<IDbConnectionFactory>(new MySql.Data.Entity.MySqlConnectionFactory()));
+            SetProviderFactory(invariantname, new MySqlClientFactory());
+            SetProviderServices(invariantname, new MySqlProviderServices());
+
+            //http://stackoverflow.com/questions/20460357/problems-using-entity-framework-6-and-sqlite;
             //SQLite
             SetProviderFactory("System.Data.SQLite", SQLiteFactory.Instance);
-            SetProviderFactory("System.Data.SQLite.EF6",SQLiteProviderFactory.Instance);
+            SetProviderFactory("System.Data.SQLite.EF6", SQLiteProviderFactory.Instance);
             SetProviderServices(
                 "System.Data.SQLite",
                 (DbProviderServices)SQLiteProviderFactory.Instance.GetService(typeof(DbProviderServices)));

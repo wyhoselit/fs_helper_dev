@@ -2,4 +2,6 @@
 <Weavers>
   <Costura IncludeDebugSymbols='false' />
   <!--http://tech.trailmax.info/2014/01/bundling-all-your-assemblies-into-one-or-alternative-to-ilmerge/-->
+
+  <!--Install-CleanReferencesTarget-->
 </Weavers>
