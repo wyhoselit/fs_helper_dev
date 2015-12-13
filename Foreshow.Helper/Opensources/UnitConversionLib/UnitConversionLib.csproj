@@ -78,7 +78,7 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\UnitConversionLib" 
+    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)$(TargetName)*" "$(SolutionDir)\..\Release.Packages\UnitConversionLib" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\UnitConversionLib\*.pdb"</PostBuildEvent>
   </PropertyGroup>
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
