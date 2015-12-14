@@ -119,6 +119,8 @@
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\de"
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\x86"
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\x64"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository\*.vshost.exe.*"</PostBuildEvent>
   </PropertyGroup>
   <Import Project="..\..\packages\Fody.1.28.3\build\Fody.targets" Condition="Exists('..\..\packages\Fody.1.28.3\build\Fody.targets')" />

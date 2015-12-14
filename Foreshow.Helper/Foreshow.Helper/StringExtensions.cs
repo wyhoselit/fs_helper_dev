@@ -424,6 +424,7 @@ namespace Foreshow.Helper
         /// </returns>
         public static string GetFolder(this string value)
         {
+            if (value.IsEmpty()) return string.Empty;
             // http://msdn.microsoft.com/en-us/library/system.io.path.getdirectoryname(v=vs.110).aspx
             return Path.GetDirectoryName(value);
         }
@@ -442,6 +443,7 @@ namespace Foreshow.Helper
         /// </returns>
         public static string GetFileName(this string value, string splitWith = @"\")
         {
+            if (value.IsEmpty()) return string.Empty;
             // http://msdn.microsoft.com/en-us/library/system.io.path.getfilename.aspx
             return Path.GetFileName(value.Replace(splitWith, @"/"));
         }
@@ -460,6 +462,7 @@ namespace Foreshow.Helper
         /// </returns>
         public static string GetFileNameWithoutExtension(this string value, string splitWith = @"\")
         {
+            if (value.IsEmpty()) return string.Empty;
             // http://msdn.microsoft.com/en-us/library/system.io.path.getfilename.aspx
             return Path.GetFileNameWithoutExtension(value.Replace(splitWith, @"/"));
         }

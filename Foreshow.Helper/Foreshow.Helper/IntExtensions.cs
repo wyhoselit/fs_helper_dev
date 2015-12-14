@@ -70,13 +70,13 @@ namespace Foreshow.Helper
             }
             catch (DivideByZeroException)
             {
-                return 0;
-                return double.MaxValue;
+                return -1;
+                //return double.MaxValue;
             }
             catch (Exception)
             {
-                return 0;
-                return double.MinValue;
+                return -1;
+                //return double.MinValue;
             }
         }
 
@@ -88,13 +88,13 @@ namespace Foreshow.Helper
             }
             catch (DivideByZeroException)
             {
-                return 0;
-                return double.MaxValue;
+                return -1;
+                //return double.MaxValue;
             }
             catch (Exception)
             {
-                return 0;
-                return double.MinValue;
+                return -1;
+                //return double.MinValue;
             }
         }
 

@@ -66,7 +66,7 @@ namespace Foreshow.Helper.Tests
         [TestMethod()]
         public void ParseOrDefaultTest()
         {
-            var v = "";
+            //var v = "";
             Type t = ItemType;
             Console.WriteLine(Convert.ChangeType("", t));
             Console.WriteLine(Convert.ChangeType("1", t));

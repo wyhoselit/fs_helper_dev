@@ -12,8 +12,6 @@ namespace FSHelper.Nagios.Repository.Tests
     #region
 
     using System;
-    using System.Data.Entity.Core.Common.CommandTrees;
-    using System.Data.Entity.Core.Metadata.Edm;
     using System.IO;
     using System.Linq;
     using System.Text.RegularExpressions;
@@ -50,8 +48,8 @@ namespace FSHelper.Nagios.Repository.Tests
         [TestMethod]
         public void GetPeformanceRawViewsFilterTest()
         {
-            var nagiosRepo = new NagiosRepository(GetNagiosConfig);
-            var filter =new NagiosServiceStateFilter
+            INagiosRepository nagiosRepo = new NagiosRepository(GetNagiosConfig);
+            var filter = new NagiosServiceStateFilter
                             {
                                 ServiceDisplayName = "cpu memory disk"
                             };

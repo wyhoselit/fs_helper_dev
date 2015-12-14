@@ -108,4 +108,8 @@
       <Output TaskParameter="SerializationAssembly" ItemName="SerializationAssembly" />
     </SGen>
   </Target>
+  <PropertyGroup>
+    <PostBuildEvent>xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository" 
+</PostBuildEvent>
+  </PropertyGroup>
 </Project>
