@@ -125,8 +125,9 @@
     <Error Condition="!Exists('..\packages\Fody.1.28.3\build\Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Fody.1.28.3\build\Fody.targets'))" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsLibs" 
+    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)$(TargetName)*" "$(SolutionDir)\..\Release.Packages\FsLibs" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\*.pdb"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs\de"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs\*.vshost.exe.*"

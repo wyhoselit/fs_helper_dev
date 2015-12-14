@@ -220,14 +220,14 @@
     <Error Condition="!Exists('..\..\packages\Fody.1.28.3\build\Fody.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\Fody.1.28.3\build\Fody.targets'))" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsLibs.Fet" 
+    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)$(TargetName)*" "$(SolutionDir)\..\Release.Packages\FsLibs.Fet" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\de"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.vshost.exe.*"</PostBuildEvent>
   </PropertyGroup>
   <Import Project="..\..\packages\Fody.1.28.3\build\Fody.targets" Condition="Exists('..\..\packages\Fody.1.28.3\build\Fody.targets')" />
-    <Target AfterTargets="AfterBuild;NonWinFodyTarget" Name="CleanReferenceCopyLocalPaths" Condition=" '$(Configuration)' == 'Release' ">
+  <Target AfterTargets="AfterBuild;NonWinFodyTarget" Name="CleanReferenceCopyLocalPaths" Condition=" '$(Configuration)' == 'Release' ">
     <Delete Files="@(ReferenceCopyLocalPaths->'$(OutDir)%(DestinationSubDirectory)%(Filename)%(Extension)')" />
   </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

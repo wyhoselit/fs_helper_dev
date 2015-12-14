@@ -126,7 +126,8 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite\*.xml"
 
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite\de"
-
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite\x86"
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite\x64"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite\*.vshost.exe.*"</PostBuildEvent>
   </PropertyGroup>
   <Target AfterTargets="AfterBuild;NonWinFodyTarget" Name="CleanReferenceCopyLocalPaths" Condition=" '$(Configuration)' == 'Release' ">
