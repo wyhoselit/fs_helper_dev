@@ -57,7 +57,7 @@ namespace FSHelper.Nagios.Repository.Tests
             Console.WriteLine("# of data: " + perfRawViews.Count);
             Assert.AreNotEqual(0, perfRawViews.Count);
 
-            foreach (var nagiosServicePerformanceRawView in perfRawViews)
+            foreach (var nagiosServicePerformanceRawView in perfRawViews.Take(5))
             {
                 Console.WriteLine(nagiosServicePerformanceRawView);
             }

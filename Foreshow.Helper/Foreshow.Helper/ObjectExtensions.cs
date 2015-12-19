@@ -12,6 +12,7 @@ namespace Foreshow.Helper
     #region
 
     using System;
+    using System.Collections.Generic;
     using System.IO;
     using System.Linq;
     using System.Reflection;
@@ -31,6 +32,11 @@ namespace Foreshow.Helper
     /// </summary>
     public static class ObjectExtensions
     {
+
+        public static bool IsEqual<T>(this T orgObj, T compareObj)
+        {
+            return EqualityComparer<T>.Default.Equals(orgObj, compareObj);
+        }
 
         public static T1 CopyFrom<T1, T2>(this T1 obj, T2 otherObject)
             where T1 : class

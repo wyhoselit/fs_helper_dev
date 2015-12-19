@@ -3,11 +3,11 @@
   <Costura IncludeDebugSymbols='false' >
   <!--http://idmedia.no/general/including-sqlite-interop-dll-into-your-c-project/-->
   <!--https://github.com/Fody/Costura/issues/113-->
-  <Unmanaged32Assemblies>
+  <unmanaged32assemblies>
     SQLite.Interop
-  </Unmanaged32Assemblies>
-  <Unmanaged64Assemblies>
+  </unmanaged32assemblies>
+  <unmanaged64assemblies>
     SQLite.Interop
-  </Unmanaged64Assemblies>
+  </unmanaged64assemblies>
     </Costura>
 </Weavers>

@@ -43,7 +43,7 @@ namespace FSHelper.Nagios.Model
                 Port = port
             };
             _cacheDbTime = TimeSpan.FromMinutes(3);
-            _cacheFolder = Path.Combine(Assembly.GetExecutingAssembly().Location.GetFolder(), ".Cache");
+            _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
             _cacheFileName = "Nagios";
         }
 
@@ -83,7 +83,7 @@ namespace FSHelper.Nagios.Model
                        ),exp);
                 }
 
-                return Path.GetTempPath(); 
+                return Path.Combine(Path.GetTempPath(), ".Cache"); ; 
             }
             set
             {

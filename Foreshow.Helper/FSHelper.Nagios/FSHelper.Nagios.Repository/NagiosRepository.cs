@@ -13,6 +13,7 @@ namespace FSHelper.Nagios.Repository
 
     using System;
     using System.Collections.Generic;
+    using System.Data.Common;
     using System.Data.Entity;
     using System.Diagnostics;
     using System.Linq;
@@ -28,6 +29,9 @@ namespace FSHelper.Nagios.Repository
     using FSHelper.Repo.SqLite;
 
     using log4net;
+
+    using MySql.Data.Entity;
+    using MySql.Data.MySqlClient;
 
     #endregion
 
@@ -416,6 +420,18 @@ namespace FSHelper.Nagios.Repository
             {
                 return _nagiosConfiguration.DbSetting.ToConnectionString();
             }
+        }
+
+        public static DbConnection GetDbConnection
+        {
+            get
+            {
+                var connectionFactory = new MySqlConnectionFactory();
+                return connectionFactory.CreateConnection(
+                    _nagiosConfiguration.DbSetting.ToConnectionString()
+                    );
+        
+              }
         }
     }
 }

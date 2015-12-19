@@ -17,7 +17,9 @@ using System.Xml;
 using ARSoft.Tools.Net.Dns;
 
 namespace Sharp.Xmpp.Core {
-	/// <summary>
+    using ARSoft.Tools.Net;
+
+    /// <summary>
 	/// Implements the core features of the XMPP protocol.
 	/// </summary>
 	/// <remarks>For implementation details, refer to RFC 3920.</remarks>
@@ -290,7 +292,7 @@ namespace Sharp.Xmpp.Core {
                 moveNextSrvDNS(hostname);
                 if (dnsCurrent != null)
                 {
-                    Hostname = dnsCurrent.Target;
+                    Hostname = dnsCurrent.Target.ToString();
                     Port = dnsCurrent.Port;
                 }
                 else
@@ -326,7 +328,7 @@ namespace Sharp.Xmpp.Core {
             moveNextSrvDNS(hostname);
             if (dnsCurrent != null)
             {
-                Hostname = dnsCurrent.Target;
+                Hostname = dnsCurrent.Target.ToString();
                 Port = dnsCurrent.Port;
             }
             else
@@ -355,8 +357,9 @@ namespace Sharp.Xmpp.Core {
                 return dnsCurrent;
             };
             dnsIsInit = true;
+            DomainName domainName = new DomainName( new []{"_xmpp-client._tcp." + domain });
 
-            DnsMessage dnsMessage = DnsClient.Default.Resolve("_xmpp-client._tcp." + domain, RecordType.Srv);
+            DnsMessage dnsMessage = DnsClient.Default.Resolve(domainName, RecordType.Srv);
             if ((dnsMessage == null) || ((dnsMessage.ReturnCode != ReturnCode.NoError) && (dnsMessage.ReturnCode != ReturnCode.NxDomain)))
             {
                 //If DNS SRV records lookup fails then continue with the host name 

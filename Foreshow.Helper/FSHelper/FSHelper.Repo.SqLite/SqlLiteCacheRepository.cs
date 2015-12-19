@@ -14,6 +14,7 @@ namespace FSHelper.Repo.SqLite
     using System;
     using System.Collections.Generic;
     using System.Data.Entity;
+    using System.Data.SQLite;
     using System.Diagnostics;
     using System.Linq;
     using System.Linq.Expressions;
@@ -40,15 +41,6 @@ namespace FSHelper.Repo.SqLite
         /// </summary>
         private static readonly object CacheLockObject = new object();
 
-        /// <summary>
-        /// The empty object.
-        /// </summary>
-        private static string emptyObject = new object().ToJson();
-
-        /// <summary>
-        /// The empty list.
-        /// </summary>
-        private static string emptyList = new List<object>().ToJson();
 
         /// <summary>
         /// The get or set.
@@ -77,7 +69,7 @@ namespace FSHelper.Repo.SqLite
                 {
                     item = getItemCallBack();
 
-                    if (item.IsNotNull() && item.ToJson() != emptyObject && item.ToJson() != emptyList)
+                    if (item.IsNotNull())
                     {
                         SaveDbCacheHistoryKey(cacheKey, item, duration);
                     }
@@ -369,7 +361,8 @@ namespace FSHelper.Repo.SqLite
                     DataContext.SaveChanges();
 
                     // http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
-                    DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
+                    //todo: tolong
+                    //DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
                     Logger.Debug("DeleteCacheHistories Deleted #"  + records.Count);
 
                 }
@@ -470,6 +463,25 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
+        public static SQLiteConnection GetSQLiteConnection
+        {
+            get
+            {
+                return new SQLiteConnection
+                {
+                    ConnectionString =
+                        new SQLiteConnectionStringBuilder
+                        {
+                            DataSource = _configuration.DbPath,
+                            ForeignKeys = true,
+                            DateTimeFormat =
+                                SQLiteDateFormats.UnixEpoch,
+                            DateTimeKind = DateTimeKind.Utc
+                        }
+                        .ConnectionString
+                };
+            }
+        }
         #endregion
     }
 }

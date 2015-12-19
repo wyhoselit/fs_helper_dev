@@ -31,7 +31,9 @@ namespace FSHelper.Nagios.Repository
         /// Initializes a new instance of the <see cref="NagiosDbContext"/> class.
         /// </summary>
         public NagiosDbContext()
-            : base(MultipleDbConfiguration.GetMySqlConnection(NagiosRepository.GetSqlConnectionString), true)
+            : base(
+            NagiosRepository.GetDbConnection
+            , true)
         {
             this.Configuration.LazyLoadingEnabled = false;
         }

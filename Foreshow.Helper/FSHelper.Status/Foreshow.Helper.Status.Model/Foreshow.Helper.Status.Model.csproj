@@ -109,7 +109,7 @@
     </SGen>
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)\..\Release.Packages\FsLibs.Status.Repository" 
-</PostBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
   </PropertyGroup>
 </Project>

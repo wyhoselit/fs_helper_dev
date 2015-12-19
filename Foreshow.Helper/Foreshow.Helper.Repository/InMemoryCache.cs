@@ -26,10 +26,6 @@
 
         private static readonly object CacheLockObject = new object();
 
-        private static string emptyObject = new object().ToJson();
-
-        private static string emptyList = new List<object>().ToJson();
-
         public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
             where T : class, new()
         {
@@ -41,7 +37,7 @@
                 lock (CacheLockObject)
                 {
                     item = getItemCallback();
-                    if (item.IsNotNull() && item.ToJson() != emptyObject && item.ToJson() != emptyList)
+                    if (item.IsNotNull())
                     {
                         MemoryCache.Default.Add(cacheKey, item, DateTime.Now.Add(duration));
                     }
