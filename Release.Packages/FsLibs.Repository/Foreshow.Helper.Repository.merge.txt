@@ -1,0 +1,23 @@
+"C:\Program Files\Microsoft\ILMerge\ILMerge.exe"
+/keyfile:"E:\Projects\FSHelper.Dev\Foreshow.Helper\Foreshow.Helper\FSDeveloperSigned.snk"
+/ndebug
+/copyattrs
+/targetplatform:4.0,"C:\Windows\Microsoft.NET\Framework\v4.0.30319"
+/union
+/out:"E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.merge.dll"
+
+     ""
+
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\EntityFramework.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\EntityFramework.SqlServer.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\Foreshow.Helper.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\Foreshow.Helper.Model.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\Itenso.TimePeriod.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\log4net.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\MySql.Data.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\MySql.Data.Entity.EF6.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\Newtonsoft.Json.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\System.Data.SQLite.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\System.Data.SQLite.EF6.dll"
+     "E:\Projects\FSHelper.Dev\Release.Packages\FsLibs.Repository\System.Data.SQLite.Linq.dll"
