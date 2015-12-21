@@ -1,0 +1,29 @@
+SELECT     MPClassName + '@' +DisplayName + '@'  + FullName +'['+MonitorName+']' AS Legend,  MAX(HealthState) AS HealthState,max(LastModified) as LastModified,min(cast(isAvailable as int)) as isAvailable, min(cast(InMaintenanceMode as int)) as InMaintenanceMode
+FROM         
+(SELECT     DisplayStringView.DisplayName AS MPClassName, MPElementView.MPElementName, StateView.MonitorName, 
+                      ManagedEntityGenericView.DisplayName, ManagedEntityGenericView.FullName
+					  ,isnull( ManagedEntityGenericView.Name, ManagedEntityGenericView.Path)  as Name
+					  ,isnull( ManagedEntityGenericView.Path, ManagedEntityGenericView.Name)  as Path
+					  , CASE WHEN ManagedEntityGenericView.isAvailable IS NULL THEN CAST(0 AS BIT) ELSE ManagedEntityGenericView.isAvailable END AS [IsAvailable]
+                      ,CASE WHEN ManagedEntityGenericView.InMaintenanceMode IS NULL THEN CAST(0 AS BIT) ELSE ManagedEntityGenericView.InMaintenanceMode END AS  InMaintenanceMode
+					  ,StateView.HealthState, StateView.StateId, StateView.BaseManagedEntityId, 
+                      StateView.MonitorId, StateView.OperationalState, StateView.OperationalStateName, StateView.LastModified, 
+                      StateView.ParentMonitorId, StateView.IsDependencyMonitor, StateView.RelationshipTypeId, StateView.MemberMonitorId, 
+                      StateView.TargetManagedEntityType
+FROM         StateView INNER JOIN
+                      ManagedEntityGenericView  WITH (NOLOCK) ON ManagedEntityGenericView.Id = StateView.BaseManagedEntityId INNER JOIN
+                      MPElementView  WITH (NOLOCK) ON MPElementView.MPElementId = ManagedEntityGenericView.MonitoringClassId
+					  INNER JOIN
+                      DisplayStringView  WITH (NOLOCK) ON DisplayStringView.MPElementId = MPElementView.MPElementId
+                       inner JOIN dbo.BaseManagedEntity AS BME WITH (NOLOCK)
+                      ON BME.BaseManagedEntityId = StateView.BaseManagedEntityId 
+--$gfilter 
+ )
+ as StateView
+WHERE     (HealthState IS NOT NULL) 
+--	$filter
+GROUP BY MPClassName,DisplayName, FullName, MonitorName
+ORDER BY HealthState 
+--$order
+desc
+,isAvailable asc,InMaintenanceMode asc,LastModified desc

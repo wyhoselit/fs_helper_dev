@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="ScomQuery">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="W7DEV2013:W7DEV2013\slowhand_huang">
+          <Created>2015-11-11T16:36:38.878175+08:00</Created>
+          <Type>SQL</Type>
+          <Server>W7DEV2013</Server>
+          <UserName />
+          <Authentication>Windows Authentication</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="AgentInfo.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>AgentInfo.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Alerts.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Alerts.sql</FullPath>
+        </FileNode>
+        <FileNode Name="AlertView.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>AlertView.sql</FullPath>
+        </FileNode>
+        <FileNode Name="EntityGroup.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>EntityGroup.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Events.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Events.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Groups.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Groups.sql</FullPath>
+        </FileNode>
+        <FileNode Name="HealthStateGauge.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>HealthStateGauge.sql</FullPath>
+        </FileNode>
+        <FileNode Name="HealthStateGroup.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>HealthStateGroup.sql</FullPath>
+        </FileNode>
+        <FileNode Name="HealthStateView.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>HealthStateView.sql</FullPath>
+        </FileNode>
+        <FileNode Name="MaintenanceDB.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>MaintenanceDB.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ManagementPack.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>ManagementPack.sql</FullPath>
+        </FileNode>
+        <FileNode Name="MiscOperationManager.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>MiscOperationManager.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Monitors.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Monitors.sql</FullPath>
+        </FileNode>
+        <FileNode Name="OperationManagerDW.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>OperationManagerDW.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Performance.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Performance.sql</FullPath>
+        </FileNode>
+        <FileNode Name="PerformanceGauge.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>PerformanceGauge.sql</FullPath>
+        </FileNode>
+        <FileNode Name="PerformanceView.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>PerformanceView.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Rules.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Rules.sql</FullPath>
+        </FileNode>
+        <FileNode Name="State.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>State.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>
