@@ -1,0 +1,12 @@
+SELECT TOP 1000 [TableName]
+      ,[NodeId]
+      ,[BrowseName]
+      ,[DisplayName]
+      ,[Description]
+      ,[AttributeBehaviour]
+      ,[ReferenceBehaviour]
+      ,[DataType]
+      ,[CreateTime]
+      ,[CurrentUser]
+  FROM [FSDashboard].[dbo].[viewAllCurrentAttributeTable]
+  where NodeId like ('%0272A522504342F58F6ACB8210C911AB%')
