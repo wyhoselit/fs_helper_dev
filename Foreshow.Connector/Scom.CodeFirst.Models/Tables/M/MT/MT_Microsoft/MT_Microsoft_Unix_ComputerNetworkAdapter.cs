@@ -1,0 +1,40 @@
+namespace Scom.CodeFirst
+{
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using System.Data.Entity.Spatial;
+
+    [Table("MT_Microsoft$Unix$ComputerNetworkAdapter")]
+    public partial class MT_Microsoft_Unix_ComputerNetworkAdapter
+    {
+        [Key]
+        public Guid BaseManagedEntityId { get; set; }
+
+        public Guid? ObjectStatus_4AE3E5FE_BC03_1336_0A45_80BF58DEE57B { get; set; }
+
+        [StringLength(64)]
+        public string MACAddress_BBDEC53A_409C_7DBF_05E9_8CA3A6CE2986 { get; set; }
+
+        [StringLength(256)]
+        public string IPSubnet_A8CAC2E7_70B3_655F_801D_43AA0B7A73B1 { get; set; }
+
+        public Guid? AssetStatus_B6E7674B_684A_040D_30B8_D1B42CCB3BC6 { get; set; }
+
+        [StringLength(256)]
+        public string IPAddress_A3CE82EE_1185_B420_356A_009C2316C513 { get; set; }
+
+        [StringLength(4000)]
+        public string DisplayName { get; set; }
+
+        [StringLength(4000)]
+        public string Notes_5CFC0E2A_AB82_5830_D4BB_0596CBED1984 { get; set; }
+
+        [Required]
+        [StringLength(256)]
+        public string DeviceID_49D62F30_C2B0_CC16_D179_3E002D024B29 { get; set; }
+
+        public virtual BaseManagedEntity BaseManagedEntity { get; set; }
+    }
+}

@@ -1,0 +1,40 @@
+namespace Scom.CodeFirst
+{
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using System.Data.Entity.Spatial;
+
+    [Table("MTV_Veeam$Virt$Extensions$VMware$VMGuestContainerLSChild")]
+    public partial class MTV_Veeam_Virt_Extensions_VMware_VMGuestContainerLSChild
+    {
+        [Key]
+        [Column(Order = 0)]
+        public Guid BaseManagedEntityId { get; set; }
+
+        [StringLength(4000)]
+        public string DisplayName { get; set; }
+
+        public Guid? AssetStatus_B6E7674B_684A_040D_30B8_D1B42CCB3BC6 { get; set; }
+
+        [StringLength(256)]
+        public string hostName_901B084D_F0D6_AA84_6085_2E921F87CB07 { get; set; }
+
+        [Key]
+        [Column(Order = 1)]
+        [StringLength(256)]
+        public string id_43F52EDB_42F9_2B96_B642_53C5950446C4 { get; set; }
+
+        [StringLength(4000)]
+        public string Notes_5CFC0E2A_AB82_5830_D4BB_0596CBED1984 { get; set; }
+
+        [StringLength(256)]
+        public string nworksCollector_69AA724F_67A7_E371_CCC6_8A6AD310C57D { get; set; }
+
+        public Guid? ObjectStatus_4AE3E5FE_BC03_1336_0A45_80BF58DEE57B { get; set; }
+
+        [StringLength(256)]
+        public string TaskPath_F7364C7F_94DD_30A4_6EBF_9F905FFE432A { get; set; }
+    }
+}

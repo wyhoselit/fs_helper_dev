@@ -1,0 +1,17 @@
+namespace Scom.CodeFirst
+{
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using System.Data.Entity.Spatial;
+
+    [Table("MT_System$NetworkManagement$EdgeCore3528_Fault_Fan")]
+    public partial class MT_System_NetworkManagement_EdgeCore3528_Fault_Fan
+    {
+        [Key]
+        public Guid BaseManagedEntityId { get; set; }
+
+        public virtual BaseManagedEntity BaseManagedEntity { get; set; }
+    }
+}

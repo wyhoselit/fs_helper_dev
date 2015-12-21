@@ -1,0 +1,147 @@
+namespace Scom.CodeFirst
+{
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+    using System.Data.Entity.Spatial;
+
+    [Table("MTV_Microsoft$AD$Printer")]
+    public partial class MTV_Microsoft_AD_Printer
+    {
+        [Key]
+        [Column(Order = 0)]
+        public Guid BaseManagedEntityId { get; set; }
+
+        [StringLength(4000)]
+        public string DisplayName { get; set; }
+
+        [StringLength(2000)]
+        public string AssetNumber_1F54C0D2_FEAE_F99D_3387_94503DACA1E8 { get; set; }
+
+        public Guid? AssetStatus_B6E7674B_684A_040D_30B8_D1B42CCB3BC6 { get; set; }
+
+        [StringLength(256)]
+        public string CanonicalName_50B74E14_8C2E_8989_A487_3475408E385D { get; set; }
+
+        [StringLength(2000)]
+        public string Description_2F16A0E1_415A_DB2A_C85E_C0BAB6C85BFD { get; set; }
+
+        [StringLength(256)]
+        public string DistinguishedName_7719BD73_50A8_1776_FC8D_C6B6611A82C1 { get; set; }
+
+        [StringLength(2000)]
+        public string DriverName_3DFC087B_EFB0_5E5D_7A16_DF655110914E { get; set; }
+
+        [StringLength(256)]
+        public string DriverVersion_7295F127_DC62_09C1_C6EC_A4815F4018FC { get; set; }
+
+        [StringLength(256)]
+        public string Fullname_A00A1CF4_E9AA_AA23_22D9_335B7F4330D5 { get; set; }
+
+        public bool? IsDeleted_1E09AFA9_591C_287A_904B_9AEDF9A50E63 { get; set; }
+
+        [StringLength(256)]
+        public string Keywords_8AAC7E7F_007F_FFF2_3288_E4A2A7276594 { get; set; }
+
+        [StringLength(2000)]
+        public string Location_007BF140_0B9A_136D_D33F_42DDE5ABB617 { get; set; }
+
+        [StringLength(256)]
+        public string ManagedBy_FF353475_8567_AA90_6D2E_80E7E2474901 { get; set; }
+
+        public DateTime? ModifyTimeStamp_5DB6AF3D_D6D8_9053_794E_13D5B98BE686 { get; set; }
+
+        [StringLength(4000)]
+        public string Notes_5CFC0E2A_AB82_5830_D4BB_0596CBED1984 { get; set; }
+
+        public Guid? ObjectStatus_4AE3E5FE_BC03_1336_0A45_80BF58DEE57B { get; set; }
+
+        [StringLength(1024)]
+        public string OrganizationalUnit_23A87054_8ACE_50F4_0885_C960F76D9156 { get; set; }
+
+        [StringLength(256)]
+        public string PhysicalLocationObject_7C772D13_2A5D_7067_BBA1_B45AFEFF87E4 { get; set; }
+
+        [StringLength(2000)]
+        public string PortName_21F5E6DA_27C8_1C47_788F_263F792CBB4D { get; set; }
+
+        [StringLength(2000)]
+        public string PrintBinNames_C4BE635B_BD78_C43D_F50A_388EB326DF19 { get; set; }
+
+        [StringLength(256)]
+        public string PrintCollate_DE368101_1779_3461_6208_68A806BDB8E3 { get; set; }
+
+        [StringLength(256)]
+        public string PrintColor_53A72929_18CA_49EA_4D3C_3096A8DF0D21 { get; set; }
+
+        [StringLength(256)]
+        public string PrintDuplexSupported_6DE09FD2_B41F_1CE1_925E_2A2775AC781D { get; set; }
+
+        [StringLength(256)]
+        public string PrinterName_22B1A1AB_1B18_2CB9_D146_FCD0A12EC098 { get; set; }
+
+        [StringLength(256)]
+        public string PrintKeepPrintedJobs_A0A1ACC4_BC21_31A9_2406_B85EBA6CC3C7 { get; set; }
+
+        [StringLength(2000)]
+        public string PrintMACAddress_4FDA9F00_4A2C_2E4A_1563_084E291E5EF4 { get; set; }
+
+        public int? PrintMaxResolutionSupported_E52985F1_7D0D_F703_8F9C_E8299FB64BE3 { get; set; }
+
+        public int? PrintMaxXExtent_21C4E63D_1167_49CA_F233_43B5AFD9987F { get; set; }
+
+        [StringLength(2000)]
+        public string PrintMediaReady_8E44D139_05AB_4E1F_4727_3831FEE0B069 { get; set; }
+
+        [StringLength(2000)]
+        public string PrintMediaSupported_49DA217E_5C36_E03B_840F_A7D560255FC4 { get; set; }
+
+        [StringLength(256)]
+        public string PrintMemory_FE07C5BA_659E_2B01_D89B_A691B6A7A17E { get; set; }
+
+        [StringLength(2000)]
+        public string PrintNetworkAddress_BD7BE840_C4C6_F688_4ADA_95AE7E8AA7FE { get; set; }
+
+        [StringLength(2000)]
+        public string PrintNotify_6070B651_B8FB_D399_1EFA_233E8034F2E9 { get; set; }
+
+        [StringLength(2000)]
+        public string PrintOwner_B455CEF8_4E38_8477_5E04_928BE5EA0C7C { get; set; }
+
+        public int? PrintPagesPerMinute_D649CD2A_D470_644D_9ED6_AAFF0D6EB3BC { get; set; }
+
+        public int? PrintRate_AEFFA20B_D428_EEF8_FC90_832BF8DA3DD4 { get; set; }
+
+        [StringLength(2000)]
+        public string PrintRateUnit_1B83E0CE_5C85_28B6_1F58_680A82979097 { get; set; }
+
+        [StringLength(2000)]
+        public string PrintShareName_B2C290D3_4E73_7497_A582_2507B76FB49D { get; set; }
+
+        [StringLength(256)]
+        public string PrintStaplingSupported_F30B828E_4DEA_85B9_FE04_A15D7C322BB8 { get; set; }
+
+        [StringLength(256)]
+        public string ServerName_6C4FA196_42DF_A9E5_A04C_9DD2892B252D { get; set; }
+
+        [StringLength(256)]
+        public string ShortServerName_E6AC4EB6_9225_1559_17C8_73A01641632E { get; set; }
+
+        [Key]
+        [Column(Order = 1)]
+        [StringLength(1024)]
+        public string UNCName_62343E5A_B82B_487D_6AE6_37F9C355A1E7 { get; set; }
+
+        [StringLength(2000)]
+        public string Url_C0F9D272_0A47_461E_AD13_B95E02517CED { get; set; }
+
+        [StringLength(256)]
+        public string VersionNumber_30B2A018_F3D1_9450_9C1C_62EEDEE82221 { get; set; }
+
+        public DateTime? WhenChanged_22CADE7F_622A_AB34_D7B1_39A7F05A5180 { get; set; }
+
+        [StringLength(256)]
+        public string WWWHomePage_81548897_7E21_0E66_2A78_F3E9FF0AC45B { get; set; }
+    }
+}
