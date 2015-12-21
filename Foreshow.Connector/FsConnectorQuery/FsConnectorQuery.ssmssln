@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 11.00
+# SQL Server Management Studio Solution File, Format Version 11.00
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "NetIQQuery", "NetIQQuery\NetIQQuery.ssmssqlproj", "{D8978F29-D65D-402B-8ADC-6E607FD0E39A}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "ScomQuery", "ScomQuery\ScomQuery.ssmssqlproj", "{5C47BDFF-B3EE-4FA7-BF3E-1885F8D535D2}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "FsDashboardQuery", "FsConnectorQuery\FsDashboardQuery.ssmssqlproj", "{6CB5E405-3FD2-4081-8F75-F159E60945CA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D8978F29-D65D-402B-8ADC-6E607FD0E39A}.Default|Default.ActiveCfg = Default
+		{5C47BDFF-B3EE-4FA7-BF3E-1885F8D535D2}.Default|Default.ActiveCfg = Default
+		{6CB5E405-3FD2-4081-8F75-F159E60945CA}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal
