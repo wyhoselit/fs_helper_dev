@@ -3,6 +3,7 @@
     #region
 
     using System;
+    using System.Collections.Generic;
 
     using Foreshow.Helper;
 
@@ -15,7 +16,7 @@
         public Guid ManagedEntityId { get; set; }
 
         public Guid RuleId { get; set; }
-
+        
         public string EntityFullName { get; set; }
 
         public string EntityName { get; set; }
@@ -64,6 +65,20 @@
 
         public DateTime LastModified { get; set; }
 
+        public Guid? TopLevelHostEntityId { get; set; }
+
+        public string TopLevelHostFullName { get; set; }
+
+        public string TopLevelHostPath { get; set; }
+
+        public string TopLevelHostDisplayName { get; set; }
+
+        public bool TopLevelHostIsDeleted { get; set; }
+
+
+        public string GroupFullNames { get; set; }
+        public string GroupDisplayNames { get; set; }
+        public string GroupIds { get; set; }
         public override string ToString()
         {
             return this.ToJsonNullIgnore();

@@ -73,12 +73,19 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helper\ScomDbHelper.cs" />
+    <Compile Include="Helper\ScomExtensions.cs" />
+    <Compile Include="IScomRepository.cs" />
     <Compile Include="Model\ScomConfiguration.cs" />
+    <Compile Include="Model\ScomDb\ScomDbBaseManagedEntity.cs" />
     <Compile Include="Model\ScomDb\ScomDbManagedEntityGenericView.cs" />
     <Compile Include="Model\ScomDb\ScomDbPerformanceCounterView.cs" />
     <Compile Include="Model\ScomDb\ScomDbPerformanceDataInsertView.cs" />
     <Compile Include="Model\ScomDb\ScomDbPerformanceDataLastDataView.cs" />
+    <Compile Include="Model\ScomDb\ScomDbFnRuleView.cs" />
+    <Compile Include="Model\ScomDb\ScomDbRelationshipGenericView.cs" />
     <Compile Include="Model\ScomDb\ScomDbRuleView.cs" />
+    <Compile Include="Model\ScomDb\ScomDbTopLevelHostGroupView.cs" />
+    <Compile Include="Model\ScomPerformanceDataFilter.cs" />
     <Compile Include="Model\ScomPerformanceDataView.cs" />
     <Compile Include="Model\ScomPerformanceDataViews.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -105,14 +112,12 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="costura32\SQLite.Interop.dll" />
     <EmbeddedResource Include="costura64\SQLite.Interop.dll" />
-    <Content Include="FodyWeavers.xml" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

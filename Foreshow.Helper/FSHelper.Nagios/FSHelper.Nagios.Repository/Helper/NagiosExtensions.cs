@@ -180,25 +180,25 @@ namespace FSHelper.Nagios.Repository.Helper
                         || filter.HostAlias.Trim()
                             .Split(filter.SplitBy)
                             .Any(
-                            f => s.HostAlias.Contains(f,StringComparison.OrdinalIgnoreCase))
+                            f => s.HostAlias.Match(f))
                             )
                       &&(
                         (filter.HostGroup.IsNull() || !filter.HostGroup.Any())
                         || filter.HostGroup.Trim()
                             .Split(filter.SplitBy)
-                            .Any(f => s.HostGroup.Contains(f,StringComparison.OrdinalIgnoreCase))
+                            .Any(f => s.HostGroup.Match(f))
                       )
                       && (
                          (filter.ServiceDisplayName.IsNull() || !filter.ServiceDisplayName.Any())
                         || filter.ServiceDisplayName.Trim()
                             .Split(filter.SplitBy)
-                            .Any(f => s.ServiceDisplayName.Contains(f, StringComparison.OrdinalIgnoreCase))
+                            .Any(f => s.ServiceDisplayName.Match(f))
                       ) 
                       && (
                         (filter.HostAddress.IsNull() || !filter.HostAddress.Any())
                         || filter.HostAddress.Trim()
                             .Split(filter.SplitBy)
-                            .Any(f => s.HostAddress.Contains(f, StringComparison.OrdinalIgnoreCase))
+                            .Any(f => s.HostAddress.Match(f))
                       )
                       && (
                         filter.ServiceCurrentStateRange.IsNull()
@@ -208,13 +208,13 @@ namespace FSHelper.Nagios.Repository.Helper
                         (filter.ServiceOutput.IsNull() || !filter.ServiceOutput.Any())
                         || filter.ServiceOutput.Trim()
                             .Split(filter.SplitBy)
-                            .Any(f => s.ServiceOutput.Contains(f, StringComparison.OrdinalIgnoreCase))
+                            .Any(f => s.ServiceOutput.Match(f))
                       )
                       && (
                         (filter.ServicePerfData.IsNull() || !filter.ServicePerfData.Any())
                         || filter.ServicePerfData.Trim()
                             .Split(filter.SplitBy)
-                            .Any(f => s.ServicePerfData.Contains(f, StringComparison.OrdinalIgnoreCase))
+                            .Any(f => s.ServicePerfData.Match(f))
                       )
                       && (
                         filter.ServiceUpdateRange.IsNull()

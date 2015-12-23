@@ -11,6 +11,7 @@ namespace FSHelper.Scom.Repository
     using Foreshow.Helper.Repository.Model;
 
     using FSHelper.Scom.Repository.Model;
+    using FSHelper.Scom.Repository.Model.ScomDb;
 
     [DbConfigurationType(typeof(MultipleDbConfiguration))]
     public class ScomDbContext : DbContext
@@ -27,6 +28,8 @@ namespace FSHelper.Scom.Repository
         public DbSet<ScomDbPerformanceCounterView> PerformanceCounterViews { get; set; }
         public DbSet<ScomDbPerformanceDataInsertView> PerformanceDataInsertViews { get; set; }
         public DbSet<ScomDbRuleView> RuleViews { get; set; }
+
+        public DbSet<ScomDbBaseManagedEntity> BaseManagedEntities { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

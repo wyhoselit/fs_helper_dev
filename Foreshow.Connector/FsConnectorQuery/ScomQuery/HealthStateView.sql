@@ -23,3 +23,6 @@ GROUP BY TopLevelHostEntityID,MPClassName,DisplayName, FullName, MonitorName
 ORDER BY HealthState desc,isAvailable asc,InMaintenanceMode asc,LastModified desc 
 
 
+
+  select Healthstate,MonitorOperationalStateName   FROM [OperationsManagerTrend].[dbo].[MonitorOperationalState]
+  group by HealthState, MonitorOperationalStateName

@@ -1,6 +1,19 @@
+
+ http://techordian.com/tag/scom-sql-queries-2/
+ Overview:
+
+Below article shows some of the most commonly used queries that can be run on the SCOM Data Warehouse (OpsMgrDW) to get some important information.
+ select distinct DisplayName from vManagedEntity
+inner join vRelationship on vManagedEntity.ManagedEntityRowId=vRelationship.SourceManagedEntityRowId
+inner join vRelationshipType on vRelationship.RelationshipTypeRowId=vRelationshipType.RelationshipTypeRowId
+inner join vRelationshipManagementGroup on vRelationshipManagementGroup.RelationshipRowId=vRelationship.RelationshipRowId
+where (vRelationshipType.RelationshipTypeSystemName='Microsoft.SystemCenter.ComputerGroupContainsComputer'
+or vRelationshipType.RelationshipTypeSystemName like '%InstanceGroup%')
+and vRelationshipManagementGroup.ToDateTime is null
+order by DisplayName asc
+
+
 http://blogs.technet.com/b/kevinholman/archive/2007/10/18/useful-operations-manager-2007-sql-queries.aspx#pi10475=5
-
-
 
 Data Warehouse Database Section:
 

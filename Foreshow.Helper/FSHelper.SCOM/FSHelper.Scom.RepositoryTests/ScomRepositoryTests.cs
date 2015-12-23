@@ -27,24 +27,26 @@
                                         Database = "OperationsManagerTrend",
                                         IntegratedSecuity = true
                                     };
-                dbSetting = new DbSetting()
-                {
-                    DataSource = "10.2.0.15",
-                    Database = "OperationsManager",
-                    IntegratedSecuity = false,
-                    UserName = "slowhand",
-                    Password = "1qaz@WSX"
-                };
+                //dbSetting = new DbSetting()
+                //{
+                //    DataSource = "10.2.0.15",
+                //    Database = "OperationsManager",
+                //    IntegratedSecuity = false,
+                //    UserName = "slowhand",
+                //    Password = "1qaz@WSX"
+                //};
                 return new ScomConfiguration(dbSetting);
             }
         }
 
 
+
+
         [TestMethod]
         public void GetAllPerformanceDataViewsTest()
         {
-            var scomRepo = new ScomRepository(GetScomConfiguration);
-            var allperf = scomRepo.GetAllPerformanceDataViews();
+            IScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
+            var allperf = scomRepo.GetPerformanceDataViews();
             Assert.AreNotEqual(0, allperf.Count);
             Console.WriteLine("All Perf Data: " + allperf.Count);
 
