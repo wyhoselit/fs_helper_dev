@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NancySelfHostWithRazor", "S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsHelper.Repository.WebApp", "FsHelper.Repository.WebApp\FsHelper.Repository.WebApp.csproj", "{86A01B44-16C9-4139-B95C-A57F08BF9930}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsHelper.Repository.WebApp.Modules", "FsHelper.Repository.WebApp.Modules\FsHelper.Repository.WebApp.Modules.csproj", "{93322748-AD0B-46A7-A8AE-FC10CC073BDD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -75,6 +77,16 @@ Global
 		{86A01B44-16C9-4139-B95C-A57F08BF9930}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
 		{86A01B44-16C9-4139-B95C-A57F08BF9930}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{86A01B44-16C9-4139-B95C-A57F08BF9930}.Release|x86.ActiveCfg = Release|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

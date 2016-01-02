@@ -9,6 +9,7 @@ namespace FsHelper.Repository.WebApp.Modules.Api
     using System.Reflection;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
 
     using log4net;
 
@@ -21,9 +22,17 @@ namespace FsHelper.Repository.WebApp.Modules.Api
         public PerformanceModule() 
             : base("/api/performance")
         {
+            Func<Request, bool> _isNotApiClient = request => !request.Headers.UserAgent.Match("curl");
+
+            Get["/list", ctx=> _isNotApiClient.Invoke(ctx.Request)] = p =>
+            {
+                return "Get Performance List.";
+            };
+
             Get["/list"] = p =>
                 {
-                    return  "Get Performance List.".ToJson(); 
+                    var message = "Get Performance List API.";
+                    return Response.AsJson(message);
                 };
         }
     }
