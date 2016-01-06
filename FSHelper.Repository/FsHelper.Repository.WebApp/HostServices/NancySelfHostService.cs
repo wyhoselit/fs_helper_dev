@@ -9,6 +9,7 @@ namespace FsHelper.Repository.WebApp
     using System.Reflection;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
 
     using log4net;
 
@@ -29,43 +30,52 @@ namespace FsHelper.Repository.WebApp
 
         public NancySelfHostService(string url)
         {
+            Logger.Debug("NancySelf: "+ url);
             _hostUrl = url;
         }
-        public void Start()
+        public OperationStatus Start()
         {
+        //http://blog.amosti.net/self-hosted-http-service-in-c-with-nancy-and-topshelf/
+            var optStatus = new OperationStatus{Status = true};
+            
             try
             {
                 _nancyHost = new NancyHost(new Uri(_hostUrl));
                 _nancyHost.Start();
+                
                 Console.WriteLine("Nancy now listening - " + _hostUrl + ". Press ctrl-c to stop");
                 Logger.Debug("Nancy now listening - " + _hostUrl);
             }
             catch (Exception exp)
             {
-                Logger.Error("Nancy Start Error - " .Add(
+                var errorMsg = "Nancy Start Error - ".Add(
                     _hostUrl,
-                    exp.Message
-                    ) ,exp);
+                    exp.Message);
+
+                Logger.Error(errorMsg, exp);
+                return OperationStatus.CreateFromException(errorMsg,exp);
             }
-            
+            return optStatus;
         }
 
-        public void Stop()
+        public OperationStatus Stop()
         {
+            var optStatus = new OperationStatus { Status = true };
+
             try
             {
+                
                 _nancyHost.Stop();
                 Console.WriteLine("Stopped. Good bye!");
                 Logger.Debug("Nancy Stopped - " + _hostUrl);
             }
             catch (Exception exp)
             {
-                Logger.Error("Nancy Stop Error - ".Add(
-                    _hostUrl,
-                    exp.Message
-                    ), exp);
+                var errorMsg = "Nancy Stop Error - ".Add(_hostUrl, exp.Message);
+                Logger.Error(errorMsg, exp);
+                return OperationStatus.CreateFromException(errorMsg, exp);
             }
-            
+            return optStatus;
         }
     }
 }

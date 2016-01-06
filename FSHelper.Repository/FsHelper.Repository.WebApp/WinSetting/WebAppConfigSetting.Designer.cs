@@ -33,28 +33,32 @@
             this.ConfigSetting = new System.Windows.Forms.TabControl();
             this.webAppConfigTag = new System.Windows.Forms.TabPage();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
+            this.label3 = new System.Windows.Forms.Label();
             this.input_Port = new System.Windows.Forms.TextBox();
             this.label2 = new System.Windows.Forms.Label();
             this.input_Host = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.hostUrlLink = new System.Windows.Forms.LinkLabel();
+            this.panel1 = new System.Windows.Forms.Panel();
+            this.btn_SelectFolder = new System.Windows.Forms.Button();
+            this.input_ConfigFolder = new System.Windows.Forms.TextBox();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.btn_Install = new System.Windows.Forms.Button();
             this.btn_Save = new System.Windows.Forms.Button();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.settingStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.helper_toolTips = new System.Windows.Forms.ToolTip(this.components);
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.btn_Install = new System.Windows.Forms.Button();
-            this.label3 = new System.Windows.Forms.Label();
-            this.input_ConfigFolder = new System.Windows.Forms.TextBox();
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.btn_SelectFolder = new System.Windows.Forms.Button();
+            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+            this.btn_uninstallReg = new System.Windows.Forms.Button();
+            this.btn_startService = new System.Windows.Forms.Button();
             this.BaseLayout.SuspendLayout();
             this.ConfigSetting.SuspendLayout();
             this.webAppConfigTag.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
-            this.statusStrip1.SuspendLayout();
-            this.tableLayoutPanel1.SuspendLayout();
             this.panel1.SuspendLayout();
+            this.tableLayoutPanel1.SuspendLayout();
+            this.statusStrip1.SuspendLayout();
+            this.tableLayoutPanel3.SuspendLayout();
             this.SuspendLayout();
             // 
             // BaseLayout
@@ -63,15 +67,17 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.BaseLayout.ColumnCount = 1;
-            this.BaseLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.BaseLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.BaseLayout.Controls.Add(this.tableLayoutPanel3, 0, 2);
             this.BaseLayout.Controls.Add(this.ConfigSetting, 0, 0);
             this.BaseLayout.Controls.Add(this.tableLayoutPanel1, 0, 1);
             this.BaseLayout.Location = new System.Drawing.Point(12, 12);
             this.BaseLayout.Name = "BaseLayout";
-            this.BaseLayout.RowCount = 2;
-            this.BaseLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 71.61017F));
-            this.BaseLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 28.38983F));
-            this.BaseLayout.Size = new System.Drawing.Size(392, 236);
+            this.BaseLayout.RowCount = 3;
+            this.BaseLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.BaseLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.BaseLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.BaseLayout.Size = new System.Drawing.Size(532, 330);
             this.BaseLayout.TabIndex = 0;
             // 
             // ConfigSetting
@@ -83,7 +89,7 @@
             this.ConfigSetting.Location = new System.Drawing.Point(3, 3);
             this.ConfigSetting.Name = "ConfigSetting";
             this.ConfigSetting.SelectedIndex = 0;
-            this.ConfigSetting.Size = new System.Drawing.Size(386, 162);
+            this.ConfigSetting.Size = new System.Drawing.Size(526, 162);
             this.ConfigSetting.TabIndex = 0;
             // 
             // webAppConfigTag
@@ -92,7 +98,7 @@
             this.webAppConfigTag.Location = new System.Drawing.Point(4, 22);
             this.webAppConfigTag.Name = "webAppConfigTag";
             this.webAppConfigTag.Padding = new System.Windows.Forms.Padding(3);
-            this.webAppConfigTag.Size = new System.Drawing.Size(378, 136);
+            this.webAppConfigTag.Size = new System.Drawing.Size(518, 136);
             this.webAppConfigTag.TabIndex = 0;
             this.webAppConfigTag.Text = "WebApp Setting";
             this.webAppConfigTag.UseVisualStyleBackColor = true;
@@ -119,16 +125,28 @@
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(366, 116);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(506, 116);
             this.tableLayoutPanel2.TabIndex = 0;
+            // 
+            // label3
+            // 
+            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.label3.Location = new System.Drawing.Point(3, 74);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(108, 13);
+            this.label3.TabIndex = 5;
+            this.label3.Text = "ConfigFolder:";
+            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // input_Port
             // 
             this.input_Port.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.input_Port.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.input_Port.Location = new System.Drawing.Point(85, 35);
+            this.input_Port.Location = new System.Drawing.Point(117, 35);
             this.input_Port.Name = "input_Port";
-            this.input_Port.Size = new System.Drawing.Size(278, 26);
+            this.input_Port.Size = new System.Drawing.Size(386, 26);
             this.input_Port.TabIndex = 3;
             this.helper_toolTips.SetToolTip(this.input_Port, "Default Port: 55555");
             // 
@@ -139,7 +157,7 @@
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.label2.Location = new System.Drawing.Point(3, 38);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(76, 20);
+            this.label2.Size = new System.Drawing.Size(108, 20);
             this.label2.TabIndex = 2;
             this.label2.Text = "Port:";
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -148,9 +166,9 @@
             // 
             this.input_Host.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.input_Host.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.input_Host.Location = new System.Drawing.Point(85, 3);
+            this.input_Host.Location = new System.Drawing.Point(117, 3);
             this.input_Host.Name = "input_Host";
-            this.input_Host.Size = new System.Drawing.Size(278, 26);
+            this.input_Host.Size = new System.Drawing.Size(386, 26);
             this.input_Host.TabIndex = 0;
             this.helper_toolTips.SetToolTip(this.input_Host, "Host Ip Default: +");
             // 
@@ -161,7 +179,7 @@
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
             this.label1.Location = new System.Drawing.Point(3, 6);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(76, 20);
+            this.label1.Size = new System.Drawing.Size(108, 20);
             this.label1.TabIndex = 1;
             this.label1.Text = "Host:";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
@@ -171,43 +189,50 @@
             this.hostUrlLink.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.hostUrlLink.AutoSize = true;
             this.hostUrlLink.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.hostUrlLink.Location = new System.Drawing.Point(85, 97);
+            this.hostUrlLink.Location = new System.Drawing.Point(117, 97);
             this.hostUrlLink.Name = "hostUrlLink";
-            this.hostUrlLink.Size = new System.Drawing.Size(278, 24);
+            this.hostUrlLink.Size = new System.Drawing.Size(386, 24);
             this.hostUrlLink.TabIndex = 4;
             this.hostUrlLink.TabStop = true;
             this.hostUrlLink.Text = "hostLink";
             this.hostUrlLink.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.hostUrlLink_LinkClicked);
             // 
-            // btn_Save
+            // panel1
             // 
-            this.btn_Save.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btn_Save.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btn_Save.Location = new System.Drawing.Point(3, 3);
-            this.btn_Save.Name = "btn_Save";
-            this.btn_Save.Size = new System.Drawing.Size(187, 56);
-            this.btn_Save.TabIndex = 1;
-            this.btn_Save.Text = "Save Setting";
-            this.btn_Save.UseVisualStyleBackColor = true;
-            this.btn_Save.Click += new System.EventHandler(this.input_Save_Click);
+            this.panel1.Controls.Add(this.btn_SelectFolder);
+            this.panel1.Controls.Add(this.input_ConfigFolder);
+            this.panel1.Location = new System.Drawing.Point(117, 67);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(386, 27);
+            this.panel1.TabIndex = 6;
             // 
-            // statusStrip1
+            // btn_SelectFolder
             // 
-            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.settingStatusLabel});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 251);
-            this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(416, 22);
-            this.statusStrip1.TabIndex = 1;
-            this.statusStrip1.Text = "statusStrip1";
+            this.btn_SelectFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btn_SelectFolder.Location = new System.Drawing.Point(350, 1);
+            this.btn_SelectFolder.Name = "btn_SelectFolder";
+            this.btn_SelectFolder.Size = new System.Drawing.Size(33, 23);
+            this.btn_SelectFolder.TabIndex = 5;
+            this.btn_SelectFolder.Text = "...";
+            this.helper_toolTips.SetToolTip(this.btn_SelectFolder, "Select Folder");
+            this.btn_SelectFolder.UseVisualStyleBackColor = true;
+            this.btn_SelectFolder.Click += new System.EventHandler(this.selectFolder_Click);
             // 
-            // settingStatusLabel
+            // input_ConfigFolder
             // 
-            this.settingStatusLabel.Name = "settingStatusLabel";
-            this.settingStatusLabel.Size = new System.Drawing.Size(103, 17);
-            this.settingStatusLabel.Text = "Web App Setting";
+            this.input_ConfigFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.input_ConfigFolder.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.input_ConfigFolder.Location = new System.Drawing.Point(0, 3);
+            this.input_ConfigFolder.Name = "input_ConfigFolder";
+            this.input_ConfigFolder.Size = new System.Drawing.Size(344, 21);
+            this.input_ConfigFolder.TabIndex = 4;
+            this.helper_toolTips.SetToolTip(this.input_ConfigFolder, "Select Config File Folder");
             // 
             // tableLayoutPanel1
             // 
@@ -221,7 +246,7 @@
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 1;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(386, 62);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(526, 62);
             this.tableLayoutPanel1.TabIndex = 1;
             // 
             // btn_Install
@@ -230,68 +255,91 @@
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
             this.btn_Install.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btn_Install.Location = new System.Drawing.Point(196, 3);
+            this.btn_Install.Location = new System.Drawing.Point(266, 3);
             this.btn_Install.Name = "btn_Install";
-            this.btn_Install.Size = new System.Drawing.Size(187, 56);
+            this.btn_Install.Size = new System.Drawing.Size(257, 56);
             this.btn_Install.TabIndex = 2;
             this.btn_Install.Text = "Install Reg";
             this.btn_Install.UseVisualStyleBackColor = true;
             this.btn_Install.Click += new System.EventHandler(this.btn_Install_Click);
             // 
-            // label3
+            // btn_Save
             // 
-            this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label3.Location = new System.Drawing.Point(3, 74);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(76, 13);
-            this.label3.TabIndex = 5;
-            this.label3.Text = "ConfigFolder:";
-            this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            // 
-            // input_ConfigFolder
-            // 
-            this.input_ConfigFolder.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.btn_Save.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.input_ConfigFolder.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.input_ConfigFolder.Location = new System.Drawing.Point(0, 3);
-            this.input_ConfigFolder.Name = "input_ConfigFolder";
-            this.input_ConfigFolder.Size = new System.Drawing.Size(236, 21);
-            this.input_ConfigFolder.TabIndex = 4;
-            this.helper_toolTips.SetToolTip(this.input_ConfigFolder, "Select Config File Folder");
+            this.btn_Save.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.btn_Save.Location = new System.Drawing.Point(3, 3);
+            this.btn_Save.Name = "btn_Save";
+            this.btn_Save.Size = new System.Drawing.Size(257, 56);
+            this.btn_Save.TabIndex = 1;
+            this.btn_Save.Text = "Save Setting";
+            this.btn_Save.UseVisualStyleBackColor = true;
+            this.btn_Save.Click += new System.EventHandler(this.input_Save_Click);
             // 
-            // panel1
+            // statusStrip1
             // 
-            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.settingStatusLabel});
+            this.statusStrip1.Location = new System.Drawing.Point(0, 345);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new System.Drawing.Size(556, 22);
+            this.statusStrip1.TabIndex = 1;
+            this.statusStrip1.Text = "statusStrip1";
+            // 
+            // settingStatusLabel
+            // 
+            this.settingStatusLabel.Name = "settingStatusLabel";
+            this.settingStatusLabel.Size = new System.Drawing.Size(103, 17);
+            this.settingStatusLabel.Text = "Web App Setting";
+            // 
+            // tableLayoutPanel3
+            // 
+            this.tableLayoutPanel3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel3.ColumnCount = 2;
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel3.Controls.Add(this.btn_uninstallReg, 1, 0);
+            this.tableLayoutPanel3.Controls.Add(this.btn_startService, 0, 0);
+            this.tableLayoutPanel3.Location = new System.Drawing.Point(3, 255);
+            this.tableLayoutPanel3.Name = "tableLayoutPanel3";
+            this.tableLayoutPanel3.RowCount = 1;
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(526, 55);
+            this.tableLayoutPanel3.TabIndex = 2;
+            // 
+            // btn_uninstallReg
+            // 
+            this.btn_uninstallReg.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.panel1.Controls.Add(this.btn_SelectFolder);
-            this.panel1.Controls.Add(this.input_ConfigFolder);
-            this.panel1.Location = new System.Drawing.Point(85, 67);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(278, 27);
-            this.panel1.TabIndex = 6;
+            this.btn_uninstallReg.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.btn_uninstallReg.Location = new System.Drawing.Point(266, 3);
+            this.btn_uninstallReg.Name = "btn_uninstallReg";
+            this.btn_uninstallReg.Size = new System.Drawing.Size(257, 49);
+            this.btn_uninstallReg.TabIndex = 2;
+            this.btn_uninstallReg.Text = "Uninstall Reg";
+            this.btn_uninstallReg.UseVisualStyleBackColor = true;
             // 
-            // btn_SelectFolder
+            // btn_startService
             // 
-            this.btn_SelectFolder.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.btn_startService.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btn_SelectFolder.Location = new System.Drawing.Point(242, 1);
-            this.btn_SelectFolder.Name = "btn_SelectFolder";
-            this.btn_SelectFolder.Size = new System.Drawing.Size(33, 23);
-            this.btn_SelectFolder.TabIndex = 5;
-            this.btn_SelectFolder.Text = "...";
-            this.helper_toolTips.SetToolTip(this.btn_SelectFolder, "Select Folder");
-            this.btn_SelectFolder.UseVisualStyleBackColor = true;
-            this.btn_SelectFolder.Click += new System.EventHandler(this.selectFolder_Click);
+            this.btn_startService.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.btn_startService.Location = new System.Drawing.Point(3, 3);
+            this.btn_startService.Name = "btn_startService";
+            this.btn_startService.Size = new System.Drawing.Size(257, 49);
+            this.btn_startService.TabIndex = 1;
+            this.btn_startService.Text = "Start Service";
+            this.btn_startService.UseVisualStyleBackColor = true;
+            this.btn_startService.Click += new System.EventHandler(this.btn_startService_Click);
             // 
             // WebAppConfigSetting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(416, 273);
+            this.ClientSize = new System.Drawing.Size(556, 367);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.BaseLayout);
             this.Name = "WebAppConfigSetting";
@@ -302,11 +350,12 @@
             this.webAppConfigTag.ResumeLayout(false);
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel2.PerformLayout();
-            this.statusStrip1.ResumeLayout(false);
-            this.statusStrip1.PerformLayout();
-            this.tableLayoutPanel1.ResumeLayout(false);
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
+            this.tableLayoutPanel1.ResumeLayout(false);
+            this.statusStrip1.ResumeLayout(false);
+            this.statusStrip1.PerformLayout();
+            this.tableLayoutPanel3.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -333,5 +382,8 @@
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button btn_SelectFolder;
         private System.Windows.Forms.TextBox input_ConfigFolder;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
+        private System.Windows.Forms.Button btn_uninstallReg;
+        private System.Windows.Forms.Button btn_startService;
     }
 }

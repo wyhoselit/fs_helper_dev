@@ -14,6 +14,7 @@ namespace FsHelper.Repository.WebApp.Modules.Api
     using log4net;
 
     using Nancy;
+    using Nancy.Security;
 
     public class PerformanceModule : NancyModule
     {
@@ -22,6 +23,7 @@ namespace FsHelper.Repository.WebApp.Modules.Api
         public PerformanceModule() 
             : base("/api/performance")
         {
+            //this.RequiresAuthentication();
             Func<Request, bool> _isNotApiClient = request => !request.Headers.UserAgent.Match("curl");
 
             Get["/list", ctx=> _isNotApiClient.Invoke(ctx.Request)] = p =>

@@ -3,9 +3,9 @@
     #region
 
     using System;
-    using System.Collections.Generic;
     using System.ComponentModel;
     using System.IO;
+    using System.Net;
     using System.Reflection;
 
     using CommandLine;
@@ -28,20 +28,18 @@
         private string _configFile;
 
         private string _configFolder;
-        
+
         private string _host;
 
         private int _port;
 
-        
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         public WebAppConfig()
         {
-            _host = "+";
-            _port = 55555;
-            _configFolder = Path.GetFullPath(AppDomain.CurrentDomain.BaseDirectory);
-
+            //_host = Dns.GetHostName();
+            //_port = 55555;
+            //_configFolder = new ServiceRootPathProvider().GetRootPath();
             _configFile = "webApp.Config";
         }
 
@@ -61,7 +59,8 @@
                 return @"SOFTWARE\ForeshowRepo";
             }
         }
-        [Option('h', "Host", Required = false, HelpText = "Input Host, or save using GUI Default: +.")]
+
+        [Option('h', "Host", Required = false, HelpText = "Input Host, or save using GUI.")]
         public string Host
         {
             get
@@ -70,11 +69,11 @@
             }
             set
             {
-                SetPropertyField("Host", ref  _host, value);
+                SetPropertyField("Host", ref _host, value);
             }
         }
 
-        [Option('p', "Port", Required = false, HelpText = "Input Port, or save using GUI Default: 55555.")]
+        [Option('p', "Port", Required = false, HelpText = "Input Port, or save using GUI.")]
         public int Port
         {
             get
@@ -83,7 +82,7 @@
             }
             set
             {
-                SetPropertyField("Host", ref  _port, value);
+                SetPropertyField("Host", ref _port, value);
             }
         }
 
@@ -95,9 +94,10 @@
             }
             set
             {
-                SetPropertyField("ConfigFile", ref  _configFile, value);
+                SetPropertyField("ConfigFile", ref _configFile, value);
             }
         }
+
         public string ConfigFolder
         {
             get
@@ -106,15 +106,23 @@
             }
             set
             {
-                SetPropertyField("ConfigFolder", ref  _configFolder, value);
+                SetPropertyField("ConfigFolder", ref _configFolder, value);
             }
         }
+
         [JsonIgnore]
         public virtual string GetHostUrl
         {
             get
             {
-                return "http://".AddString(_host.RegReplace("+","localhost"), ":", Port);
+                if (_host.IsNotNull() && _port.IsNotNull())
+                {
+                    return "http://{0}:{1}".FormatString(
+                    _host.Replace("+", Dns.GetHostName()),
+                    _port
+                    );
+                }
+                return string.Empty;
             }
         }
 
@@ -124,15 +132,14 @@
             var regStatus = regHelper.DeleteSubKeyTree(this.RegistryKey, this.RegistrySubKey);
             regStatus.Message = "Uninstall Registry MainFolder".Add(string.Empty, regStatus.Message);
             return regStatus;
-            
         }
 
         public OperationStatus SaveToRegistry()
         {
             var regHelper = new RegistryHelper();
-            
-            var regStatus = new OperationStatus{Status = true};
-            
+
+            var regStatus = new OperationStatus { Status = true };
+
             regStatus = regHelper.RegistryWrite(
                 this.RegistryKey,
                 this.RegistrySubKey,
@@ -144,41 +151,33 @@
             {
                 return regStatus;
             }
-            regStatus = regHelper.RegistryWrite(
-                this.RegistryKey,
-                this.RegistrySubKey,
-                "ConfigFile",
-                this.ConfigFile);
+            regStatus = regHelper.RegistryWrite(this.RegistryKey, this.RegistrySubKey, "ConfigFile", this.ConfigFile);
             regStatus.Message = "Install Registry ConfigFile".Add(string.Empty, regStatus.Message);
             if (!regStatus.Status)
             {
-               return regStatus;
+                return regStatus;
             }
-            
+
             return regStatus;
         }
 
         public static WebAppConfig GetConfigFromRegistry()
         {
             var regHelper = new RegistryHelper();
-           var config = new WebAppConfig();
-           var regStatus = regHelper.RegistryRead(config.RegistryKey,
-                config.RegistrySubKey,
-                "ConfigFile"
-                );
-            if(regStatus.Status)
-           config.ConfigFile = regStatus.OperationID as string;
+            var config = new WebAppConfig();
+            var regStatus = regHelper.RegistryRead(config.RegistryKey, config.RegistrySubKey, "ConfigFile");
+            if (regStatus.Status)
+            {
+                config.ConfigFile = regStatus.OperationID as string;
+            }
 
-           regStatus = regHelper.RegistryRead(config.RegistryKey,
-                config.RegistrySubKey,
-                "ConfigFolder"
-                );
+            regStatus = regHelper.RegistryRead(config.RegistryKey, config.RegistrySubKey, "ConfigFolder");
             if (regStatus.Status)
             {
                 config.ConfigFolder = regStatus.OperationID as string;
             }
-           
-           return config.GetConfigFromFile;
+
+            return config.GetConfigFromFile;
         }
 
         [JsonIgnore]
@@ -186,7 +185,12 @@
         {
             get
             {
-                return Path.Combine(_configFolder, _configFile);
+                if (_configFile.IsNotNull() && _configFolder.IsNotNull())
+                {
+
+                    return Path.Combine(_configFolder, _configFile);
+                }
+                return string.Empty;
             }
         }
 
@@ -194,12 +198,12 @@
         {
             if (IsConfigComplete)
             {
-                  return this.WriteJsonFile(GetConfigFile, false, JsonFormatting.Indented);
+                return this.WriteJsonFile(GetConfigFile, false, JsonFormatting.Indented);
             }
             return new OperationStatus { Message = "Configuration not Complete. Please Check Again.", Status = false };
         }
 
-        
+        [JsonIgnore]
         public bool IsConfigComplete
         {
             get
@@ -208,16 +212,34 @@
             }
         }
 
+        
         public string CommandHelp
         {
             get
             {
-                var help = Parser.Default.ParseArguments<WebAppConfig>(new[] { "--help" });
-                return HelpText.AutoBuild(help);
+                var helpMsg = string.Empty;
+                try
+                {
+                    var help = Parser.Default.ParseArguments<WebAppConfig>(new[] { "--help" });
+                    helpMsg = HelpText.AutoBuild(help);
+                }
+                catch (Exception)
+                {
+                }
+                
+                helpMsg = helpMsg.Add("",
+                    "To install Service.",
+                    "Run cmd as Administrator",
+                    " install",
+                    " start"
+                    
+                    );
+                return helpMsg;
             }
         }
 
         #region PropertyChanged
+
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
             PropertyChangedEventHandler handler = PropertyChanged;
@@ -226,9 +248,11 @@
                 handler(this, e);
             }
         }
+
         protected void SetPropertyField<T>(string propertyName, ref T field, T newValue)
         {
-            if (!field.Equals(newValue))
+
+            if (field == null || !field.Equals(newValue))
             {
                 field = newValue;
                 OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
@@ -236,6 +260,7 @@
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
+
         #endregion
 
         [JsonIgnore]
@@ -260,7 +285,6 @@
                     return new WebAppConfig();
                 }
             }
-            
         }
     }
 }

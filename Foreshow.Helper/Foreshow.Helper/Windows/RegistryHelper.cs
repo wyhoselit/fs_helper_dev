@@ -32,6 +32,34 @@ namespace Foreshow.Helper.Windows
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        public OperationStatus RegistryWrite(RegistryKey rk, string subKey, string KeyName, object Value)
+        {
+          var optStatus = new OperationStatus { Status = true };
+
+            try
+            {
+                Logger.Debug("Save to: ".Add(subKey, KeyName,Value));
+
+                // I have to use CreateSubKey 
+                // (create or open it if already exits), 
+                // 'cause OpenSubKey open a subKey as read-only
+                RegistryKey sk1 = rk.CreateSubKey(subKey);
+                // Save the value
+                sk1.SetValue(KeyName.ToUpper(), Value);
+                optStatus.Message = "Save to: ".Add(subKey, KeyName, Value);
+                return optStatus;
+            }
+            catch (Exception e)
+            {
+                return OperationStatus.CreateFromException(
+                    "Writing registry: ".Add(
+                    KeyName.ToUpper(),
+                    e.Message),e
+                    );
+               
+            }
+        }
+
         /// <summary>
         /// Reading Registry key.
         /// </summary>
@@ -85,6 +113,54 @@ namespace Foreshow.Helper.Windows
                 return OperationStatus.CreateFromException(
                     "Reading registry Fail: {0}".FormatString(keyName.ToUpper()), 
                     e);
+            }
+        }
+        public OperationStatus DeleteKey(RegistryKey rk,string subKey, string KeyName)
+        {
+            var optStatus = new OperationStatus { Status = true };
+
+            try
+            {
+                // Setting
+               RegistryKey sk1 = rk.CreateSubKey(subKey);
+                // If the RegistrySubKey doesn't exists -> (true)
+                if (sk1 == null)
+                {
+                    optStatus.Message = "No Key found.";
+                    return optStatus;
+                }
+                else
+                    sk1.DeleteValue(KeyName);
+                return optStatus;
+            }
+            catch (Exception e)
+            {
+                return OperationStatus.CreateFromException(
+                    "Writing registry: ".Add(
+                    KeyName.ToUpper(),
+                    e.Message),e
+                    );
+
+            }
+        }
+
+        public OperationStatus DeleteSubKeyTree(RegistryKey rk, string subKey)
+        {
+
+            try
+            {
+                var optStatus = new OperationStatus { Status = true };
+                // Setting
+                RegistryKey sk1 = rk.OpenSubKey(subKey);
+                // If the RegistryKey exists, I delete it
+                if (sk1 != null) rk.DeleteSubKeyTree(subKey);
+
+                return optStatus;
+            }
+            catch (Exception e)
+            {
+                return OperationStatus.CreateFromException("Deleting SubKey " + subKey, e);
+
             }
         }
     }

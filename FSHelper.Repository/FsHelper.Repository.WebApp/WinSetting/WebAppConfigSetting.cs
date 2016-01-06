@@ -25,6 +25,8 @@
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        private bool _serviceStarted;
+
         public WebAppConfigSetting(WebAppConfig config)
         {
             if (config.IsNull())
@@ -49,6 +51,29 @@
                 ResetRegistryInstall();
                 helper_toolTips.SetToolTip(btn_Save, "Save To: " + _webAppConfig.GetConfigFile);
             }
+            btn_startService.Enabled = _webAppConfig.IsConfigComplete;
+
+            if (_webAppConfig.IsConfigComplete)
+            {
+                helper_toolTips.SetToolTip(btn_startService, "Start Service.");
+            }
+            else
+            {
+                helper_toolTips.SetToolTip(btn_startService, "Please Complete Form.");
+            }
+            if (IsRegistryExisted)
+            {
+                btn_uninstallReg.Enabled = true;
+                btn_Install.Text = "Update Registry";
+                helper_toolTips.SetToolTip(btn_Install, "Update Registry.");
+            }
+            else
+            {
+                btn_uninstallReg.Enabled = false;
+                btn_Install.Text = "Install Registry";
+                helper_toolTips.SetToolTip(btn_Install, "Install Registry.");
+                helper_toolTips.SetToolTip(btn_uninstallReg, "Not Found installed Registry.");
+            }
         }
 
         private void SetFormValue()
@@ -63,8 +88,7 @@
             }
             input_ConfigFolder.Text = _webAppConfig.ConfigFolder;
 
-            hostUrlLink.Links.Add(
-                new LinkLabel.Link { LinkData = _webAppConfig.GetHostUrl.RegReplace("+", "localhost") });
+            hostUrlLink.Links.Add(new LinkLabel.Link { LinkData = _webAppConfig.GetHostUrl });
         }
 
         private void SetToRunComplete()
@@ -83,19 +107,41 @@
 
         private void hostUrlLink_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
+            if (_serviceStarted)
+            {
+                StartBrowser();
+                
+            }
+            else
+            {
+                StartService();
+            }
+            //StartBrowser();
+        }
+
+        private void StartBrowser()
+        {
+            var processStart = false;
             //http://www.dotnetperls.com/linklabel
             try
             {
-                Process.Start("chrome", e.Link.LinkData as string);
+                Process.Start("chrome", _webAppConfig.GetHostUrl);
+                processStart = true;
             }
             catch (Exception)
             {
-                Process.Start(e.Link.LinkData as string);
+                if (!processStart)
+                {
+                    Process.Start(_webAppConfig.GetHostUrl);
+                }
             }
             finally
             {
-                var startInfo = new ProcessStartInfo("iexplore", e.Link.LinkData as string);
-                Process.Start(startInfo);
+                if (!processStart)
+                {
+                    var startInfo = new ProcessStartInfo("iexplore", _webAppConfig.GetHostUrl);
+                    Process.Start(startInfo);
+                }
             }
         }
 
@@ -142,12 +188,12 @@
         private void btn_Install_Click(object sender, EventArgs e)
         {
             SetToWaiting();
-            if (IsRegistryExisted)
-            {
-                UnInstallRegistry();
-            }
-            else
-            {
+            //if (IsRegistryExisted)
+            //{
+            //    UnInstallRegistry();
+            //}
+            //else
+            //{
                 var optStatus = SaveConfig();
                 if (optStatus.Status)
                 {
@@ -159,7 +205,7 @@
                         string.Empty,
                         optStatus.Message);
                 }
-            }
+            //}
             SetToRunComplete();
         }
 
@@ -167,11 +213,13 @@
         {
             if (IsRegistryExisted)
             {
-                btn_Install.Text = "Uninstall Reg.";
+                btn_Install.Text = "Update Reg.";
+                btn_uninstallReg.Enabled = true;
             }
             else
             {
                 btn_Install.Text = "Install Reg.";
+                btn_uninstallReg.Enabled = false;
             }
         }
 
@@ -181,7 +229,7 @@
             {
                 var regHelper = new RegistryHelper();
                 return
-                    regHelper.RegistryRead(_webAppConfig.RegistryKey, _webAppConfig.RegistrySubKey, "MainFolder").Status;
+                    regHelper.RegistryRead(_webAppConfig.RegistryKey, _webAppConfig.RegistrySubKey, "ConfigFolder").Status;
             }
         }
 
@@ -237,7 +285,7 @@
 
             openFolderDialog.RootFolder = Environment.SpecialFolder.MyComputer;
             openFolderDialog.SelectedPath = input_ConfigFolder.Text;
-                //Environment.GetFolderPath(Environment.SpecialFolder.MyComputer);
+            //Environment.GetFolderPath(Environment.SpecialFolder.MyComputer);
 
             if (openFolderDialog.ShowFolderBrowser() == DialogResult.OK)
             {
@@ -246,6 +294,51 @@
                     btn_Save,
                     "Save To: " + Path.Combine(input_ConfigFolder.Text, _webAppConfig.ConfigFile));
             }
+        }
+
+        private void StartService()
+        {
+            var hostUrl = "http://{0}:{1}".FormatString(_webAppConfig.Host, _webAppConfig.Port);
+            NancySelfHostService hostService = new NancySelfHostService(hostUrl);
+            _serviceStarted = hostService.Start().Status;
+            if (_serviceStarted)
+            {
+                StartBrowser();
+            }
+            ResetServiceBtn();
+        }
+
+        private void StopService()
+        {
+            var hostUrl = "http://{0}:{1}".FormatString(_webAppConfig.Host, _webAppConfig.Port);
+            NancySelfHostService hostService = new NancySelfHostService(hostUrl);
+            hostService.Stop();
+            _serviceStarted = false;
+            ResetServiceBtn();
+        }
+
+        private void ResetServiceBtn()
+        {
+            if (_serviceStarted)
+            {
+                btn_startService.Text = "Stop Service";
+            }
+            else
+            {
+                btn_startService.Text = "Start Service";
+            }
+        }
+        private void btn_startService_Click(object sender, EventArgs e)
+        {
+            if (btn_startService.Text.Match("Start"))
+            {
+                StartService();
+            }
+            else
+            {
+                StopService();
+            }
+            ResetServiceBtn();
         }
     }
 }

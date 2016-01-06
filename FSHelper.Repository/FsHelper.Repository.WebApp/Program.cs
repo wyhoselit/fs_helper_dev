@@ -16,6 +16,7 @@
     using Foreshow.Helper;
     using Foreshow.Helper.Windows;
 
+    using FsHelper.Repository.WebApp.Extensions;
     using FsHelper.Repository.WebApp.Models;
     using FsHelper.Repository.WebApp.WinSetting;
 
@@ -71,6 +72,8 @@
             if (process.ProcessName.Equals("cmd"))
                 mode = "console";
 
+            if (args.Any()) mode = "console";
+
             if (File.Exists(webAppConfig.GetConfigFile))
             {
                 Logger.Debug("Log Config from "+ webAppConfig.GetConfigFile);
@@ -85,24 +88,45 @@
                 mode = "gui";
                 Console.WriteLine("Please set Configuration First.");
             }
+            Logger.Debug("Runing in " + mode);
+            Logger.Debug("args:" + args.ToJsonNullIgnore());
 
-            
-            if (mode.Equals("console"))
+            if (mode.Match("console"))
             {
+                var printhelp = false;
                var result = Parser.Default.ParseArguments<WebAppConfig>(args);
+                Logger.Debug("Parse args. Any? " +result.Errors.Any());
                 if (!result.Errors.Any())
                 {
-                    webAppConfig = result.Value;
+                    webAppConfig = webAppConfig.UpdateConfig(result.Value);
+                }
+                else
+                {
+                    Logger.Warn("Parse args Errors");
+                    Logger.Warn(result.Errors);
+
+                    //var helpText = HelpText.AutoBuild(result);
+                    //Console.WriteLine(helpText);
+                    printhelp = true;
+                }
+                if (!printhelp && args.Any(h => h.Equals("--help")))
+                {
+                    var helpText = HelpText.AutoBuild(result);
+                    Console.WriteLine(helpText);
+                }
+                
+                    Logger.Debug("WebApp Config: " + webAppConfig.ToJsonNullIgnore());
                     if (webAppConfig.IsConfigComplete)
                     {
+                        //Install the Windows Service
+                        Logger.Debug("Config Complete. Run Host Factory.");
                         HostFactory.Run(
                         x =>
                         {
                             x.Service<NancySelfHostService>(
                                 s =>
                                 {
-                                    var hostUrl = "http://localhost:5555";
-                                    s.ConstructUsing(name => new NancySelfHostService(hostUrl));
+                                    s.ConstructUsing(name => new NancySelfHostService(webAppConfig.GetHostUrl));
                                     s.WhenStarted(tc => tc.Start());
                                     s.WhenStopped(tc => tc.Stop());
                                 });
@@ -114,12 +138,13 @@
                             x.SetServiceName("FSHelperRepositoryHost");
                         });
                     }
-                    
-                }
+               
 
+               
             }
             else
             {
+                Logger.Debug("Running GUI Mode.");
                 // GUI Mode
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
