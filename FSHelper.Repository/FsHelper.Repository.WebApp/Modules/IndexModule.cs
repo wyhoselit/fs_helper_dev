@@ -10,6 +10,7 @@ namespace FsHelper.Repository.WebApp.Modules
         //http://www.jhovgaard.com/from-aspnet-mvc-to-nancy-part-2/
         public IndexModule()
         {
+            //todo: http://www.endycahyono.com/article/nancy-from-mvc-dev/
             Get["/"] = parameters =>
                 {
                     

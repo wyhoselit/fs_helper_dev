@@ -1,18 +1,24 @@
-﻿using Nancy;
-
-namespace FsHelper.Repository.WebApp
+﻿namespace FsHelper.Repository.WebApp
 {
+    #region
+
+    using Nancy;
     using Nancy.Bootstrapper;
     using Nancy.Conventions;
     using Nancy.Diagnostics;
     using Nancy.TinyIoc;
+
+    #endregion
 
     public class Bootstrapper : DefaultNancyBootstrapper
     {
         // The bootstrapper enables you to reconfigure the composition of the framework,
         // by overriding the various methods and properties.
         // For more information https://github.com/NancyFx/Nancy/wiki/Bootstrapper
-    
+       
+        //http://www.philliphaydon.com/category/nancyfx/
+
+
         //Todo: cache all Data here. timer
         protected override IRootPathProvider RootPathProvider
         {
@@ -21,10 +27,14 @@ namespace FsHelper.Repository.WebApp
                 return new ServiceRootPathProvider();
             }
         }
+
         protected override DiagnosticsConfiguration DiagnosticsConfiguration
         {
-            //http://w7dev2013:55555/_Nancy
-            get { return new DiagnosticsConfiguration { Password = "97417849" }; }
+            //  /_Nancy
+            get
+            {
+                return new DiagnosticsConfiguration { Password = "97417849" };
+            }
         }
 
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
@@ -46,26 +56,31 @@ namespace FsHelper.Repository.WebApp
             base.RequestStartup(container, pipelines, context);
         }
 
-        protected override void ConfigureConventions
-            (Nancy.Conventions.NancyConventions nancyConventions)
+        protected override void ConfigureConventions(NancyConventions nancyConventions)
         {
             base.ConfigureConventions(nancyConventions);
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Scripts"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("bootstrap"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("dist"));
             nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Fonts"));
-            
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Scripts"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("js"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("plugins"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Font-Awesome"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("ionicons"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("bower_components"));
         }
 
 #if DEBUG
-        protected override NancyInternalConfiguration InternalConfiguration {
+        protected override NancyInternalConfiguration InternalConfiguration
+        {
             get
             {
                 StaticConfiguration.DisableErrorTraces = false;
                 StaticConfiguration.Caching.EnableRuntimeViewUpdates = true;
                 StaticConfiguration.Caching.EnableRuntimeViewDiscovery = true;
                 return base.InternalConfiguration;
-            } 
+            }
         }
 #endif
-
     }
 }
