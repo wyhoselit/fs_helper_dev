@@ -14,11 +14,11 @@ namespace FsHelper.Repository.WebApp.Modules.Api
 
     using Nancy;
 
-    public class HealthStatemodule :NancyModule
+    public class HealthStateModule :NancyModule
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public HealthStatemodule()
+        public HealthStateModule()
             : base("/api/performance")
         {
             Get["/list"] = p =>

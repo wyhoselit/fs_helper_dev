@@ -7,3 +7,6 @@
 [submodule "FSHelper.Repository/Samples/Nancy.Demo.Samples"]
 	path = FSHelper.Repository/Samples/Nancy.Demo.Samples
 	url = https://github.com/NancyFx/Nancy.Demo.Samples.git
+[submodule "FSHelper.Repository/Samples/Nancy"]
+	path = FSHelper.Repository/Samples/Nancy
+	url = https://github.com/NancyFx/Nancy.git

@@ -10,9 +10,12 @@ namespace FsHelper.Repository.WebApp
     using System.IO;
     using System.Reflection;
 
+    using log4net;
+
     public class ServiceRootPathProvider : IRootPathProvider
     {
         private readonly IRootPathProvider _provider = new FileSystemRootPathProvider();
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         public string GetRootPath()
         {
             // This is similar to the Self/Wcf Host FileSystemRootPathProvider
@@ -30,6 +33,7 @@ namespace FsHelper.Repository.WebApp
             var rootPath =
                 Path.GetFullPath(Path.Combine(assemblyPath));
             //Path.Combine(assemblyPath, "..", "..")
+            Logger.Debug("Server Root Path: " + rootPath);
             return rootPath;
            }
     }
