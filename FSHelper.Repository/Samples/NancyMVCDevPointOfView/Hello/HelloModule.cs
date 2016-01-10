@@ -26,11 +26,21 @@ namespace NancyMVCDevPointOfView.Modules
             Get["/"] = Index;
             // assign a function to a route 'pattern' to handle requests that match the pattern
             // there are Get and Post collections
+
+            // Redirect
+            Get["/newlocation"] = _ => "Shifted!";
+
         }
 
         //this is action
         private dynamic Index(dynamic parameters)
         {
+            // note the ~ at the beginning
+            return Response.AsRedirect("~/newlocation");
+
+            // don't do this because the ~ won't work
+            // return new Nancy.Responses.RedirectResponse("~/newlocation");
+
             //In MVC it is possible to bind to a list of objects or to a dictionary with query parameters that look like:
             //This is not yet supported in Nancy. So for dictionary or a list of objects, the payload has to be in the request body as JSON or XML.
             var input = this.Bind<IndexModel>();
