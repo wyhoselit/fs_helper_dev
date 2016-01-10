@@ -85,6 +85,7 @@
     <Content Include="packages.config" />
     <Content Include="Home\Index.cshtml" />
     <Content Include="Home\BlogPost.cshtml" />
+    <Content Include="Home\BlogNew.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
