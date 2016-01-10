@@ -54,6 +54,14 @@ namespace NancyMVCDevPointOfView.Modules
             Get["/error"] = _ =>
                 { return new Response { StatusCode = HttpStatusCode.NotFound }; };
 
+
+//            Require HTTPS
+//Can be implemented as BeforeRequest filter.
+
+//Output Cache, Generic Cache
+//As far as I know, there is no built in one. But there is a sample code on how to implement output cache.
+//https://github.com/NancyFx/Nancy/tree/master/src/Nancy.Demo.Caching
+
         }
 
         //this is action
