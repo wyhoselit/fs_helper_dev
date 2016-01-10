@@ -5,6 +5,7 @@ using System.Web;
 
 namespace NancyMVCDevPointOfView.Modules
 {
+    using System.IO;
     using System.Runtime.InteropServices.ComTypes;
 
     using Nancy;
@@ -62,6 +63,27 @@ namespace NancyMVCDevPointOfView.Modules
 //As far as I know, there is no built in one. But there is a sample code on how to implement output cache.
 //https://github.com/NancyFx/Nancy/tree/master/src/Nancy.Demo.Caching
 
+            //Returning Files /Binary
+        //https://groups.google.com/forum/#!topic/nancy-web-framework/YOejlrL4DHI
+//            In MVC, there is a 'File' response type. It is used like this:
+//return File(output, "application/pdf");
+
+            Get["/GetPdf"] = _ =>
+                {
+                    var file = new Response();
+                    file.Headers["Content-Disposition"] = "attachment; filename=afile.pdf";
+                    file.ContentType = "application/pdf";
+                    file.Contents = str =>
+                        {
+                            using (var writer = new StreamWriter(str))
+                            {
+                                writer.Write("This is a Test");
+                            }
+                            ;
+                        };
+                    return file;
+                    
+                };
         }
 
         //this is action
