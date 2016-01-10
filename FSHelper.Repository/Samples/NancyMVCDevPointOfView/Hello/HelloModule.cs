@@ -41,6 +41,11 @@ namespace NancyMVCDevPointOfView.Modules
                     return View["WithLayout"];
                 };
 
+//            HTML Helpers
+//Html.ActionLink, Html.BeginForm, Html.TextBox, etc are not available.
+//But! For creating links, you can just use ~. For example: <a href="~/otherpage">Go there</a>. The ~ can be used in other places too, like the form tag: <form action="~/theurl">.
+
+
         }
 
         //this is action
