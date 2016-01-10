@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+namespace NancyMVCDevPointOfView.Modules
+{
+    using Nancy;
+    //http://www.endycahyono.com/article/nancy-from-mvc-dev/
+    //But Nancy allows different source code organization. My favorite is to have one folder for each module (the folder name matches the module name) and put all relevant views and viewmodels into the same folder. For example the HelloModule:
+    //Create Hello folder.
+    //Put HelloModule into Hello folder.
+    //Create Index.cshtml inside Hello folder.
+    //Create IndexModel.cs (viewmodel) inside Hello folder.
+    public class HelloModule : NancyModule
+    {
+        public HelloModule()
+        {
+            //In MVC controller name ends with 'Controller'. In Nancy module name ends with 'Module'.
+            //In MVC all routing rules are defined in 'App_Start\RouteConfig.cs'. In Nancy each module specifies what kind of route pattern it will handle.
+
+            Get["/"] = Index;
+            // assign a function to a route 'pattern' to handle requests that match the pattern
+            // there are Get and Post collections
+        }
+
+        //this is action
+        private dynamic Index(dynamic parameters)
+        {
+            //In MVC action's return type is ActionResult. In Nancy action's return type is dynamic.
+            //In Nancy there is always only one action parameter, and the parameter type is dynamic.
+            return View["Index"];
+        }
+    }
+}
