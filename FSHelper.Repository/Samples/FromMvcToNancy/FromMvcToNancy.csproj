@@ -81,6 +81,7 @@
     <Compile Include="Models\IndexModel.cs" />
     <Compile Include="Home\HomeModule.cs" />
     <Compile Include="Models\BlogPost.cs" />
+    <Compile Include="Models\MyBootstrapper.cs" />
     <Compile Include="Models\WebApplicationService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
