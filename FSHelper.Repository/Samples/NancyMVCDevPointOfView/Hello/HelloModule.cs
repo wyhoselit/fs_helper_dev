@@ -50,6 +50,10 @@ namespace NancyMVCDevPointOfView.Modules
             //Example of a filter inside a module:
             Before += ctx => null; //a Before filter
 
+
+            Get["/error"] = _ =>
+                { return new Response { StatusCode = HttpStatusCode.NotFound }; };
+
         }
 
         //this is action
