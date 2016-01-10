@@ -39,6 +39,12 @@ namespace NancyMVCDevPointOfView.Modules
             data.Code = "Sample Hello";
             //In MVC action's return type is ActionResult. In Nancy action's return type is dynamic.
             //In Nancy there is always only one action parameter, and the parameter type is dynamic.
+            
+            //In MVC there are ViewData and ViewBag. Nancy has ViewBag, but not ViewData. Usage is very similar to MVC:
+            this.ViewBag.data = "send some data";
+
+            
+            
             return View["Index",data];
         }
     }
