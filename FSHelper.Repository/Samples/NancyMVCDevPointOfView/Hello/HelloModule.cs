@@ -35,6 +35,12 @@ namespace NancyMVCDevPointOfView.Modules
                     return sesdata; // will return 'brown fox to browser
                 };
 
+            Get["/WithLayout"] = _ =>
+                {
+                    ViewBag.title = "Layout Sample";
+                    return View["WithLayout"];
+                };
+
         }
 
         //this is action
@@ -43,6 +49,8 @@ namespace NancyMVCDevPointOfView.Modules
             Session["a"] = "brown fox"; //save to session.
 
             return new Nancy.Responses.RedirectResponse("/newlocation");
+//            Tempdata
+//Looks like there is no TempData equivalent in Nancy for now, so message passing in Post-Redirect-Get scenario should use session.
 
             // note the ~ at the beginning
             return Response.AsRedirect("~/newlocation");
