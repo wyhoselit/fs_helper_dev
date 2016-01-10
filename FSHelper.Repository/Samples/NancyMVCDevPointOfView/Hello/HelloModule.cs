@@ -6,6 +6,10 @@ using System.Web;
 namespace NancyMVCDevPointOfView.Modules
 {
     using Nancy;
+    using Nancy.ModelBinding;
+
+    using NancyMVCDevPointOfView.Hello;
+
     //http://www.endycahyono.com/article/nancy-from-mvc-dev/
     //But Nancy allows different source code organization. My favorite is to have one folder for each module (the folder name matches the module name) and put all relevant views and viewmodels into the same folder. For example the HelloModule:
     //Create Hello folder.
@@ -27,9 +31,15 @@ namespace NancyMVCDevPointOfView.Modules
         //this is action
         private dynamic Index(dynamic parameters)
         {
+            //In MVC it is possible to bind to a list of objects or to a dictionary with query parameters that look like:
+            //This is not yet supported in Nancy. So for dictionary or a list of objects, the payload has to be in the request body as JSON or XML.
+            var input = this.Bind<IndexModel>();
+
+            var data = new IndexModel();
+            data.Code = "Sample Hello";
             //In MVC action's return type is ActionResult. In Nancy action's return type is dynamic.
             //In Nancy there is always only one action parameter, and the parameter type is dynamic.
-            return View["Index"];
+            return View["Index",data];
         }
     }
 }
