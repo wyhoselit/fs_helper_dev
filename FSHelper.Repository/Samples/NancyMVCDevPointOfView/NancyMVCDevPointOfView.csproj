@@ -77,6 +77,7 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CustomNancyBootStrapper.cs" />
     <Compile Include="Hello\HelloModule.cs" />
     <Compile Include="Hello\IndexModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

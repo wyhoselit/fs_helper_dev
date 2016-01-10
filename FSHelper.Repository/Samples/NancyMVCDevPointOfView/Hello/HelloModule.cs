@@ -28,13 +28,22 @@ namespace NancyMVCDevPointOfView.Modules
             // there are Get and Post collections
 
             // Redirect
-            Get["/newlocation"] = _ => "Shifted!";
+            Get["/newlocation"] = _ =>
+                {
+                    var sesdata = Session["a"]; //get session data
+                    Session.Delete("a");  //remove data from session
+                    return sesdata; // will return 'brown fox to browser
+                };
 
         }
 
         //this is action
         private dynamic Index(dynamic parameters)
         {
+            Session["a"] = "brown fox"; //save to session.
+
+            return new Nancy.Responses.RedirectResponse("/newlocation");
+
             // note the ~ at the beginning
             return Response.AsRedirect("~/newlocation");
 
