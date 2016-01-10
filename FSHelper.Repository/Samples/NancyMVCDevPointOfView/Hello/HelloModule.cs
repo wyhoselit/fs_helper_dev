@@ -84,6 +84,22 @@ namespace NancyMVCDevPointOfView.Modules
                     return file;
                     
                 };
+            Get["/GetFile"] = _ =>
+                {
+                    //return Response.AsFile("file", "contenttype");
+
+                    //return Response.FromStream(stream).AsAttachment("default.png", "image/png");
+                    //about Nancy is the Negotiate() keyword
+                    var model = new IndexModel();
+                    return Negotiate.WithModel(model).WithView("index");
+                    //Now I can access
+                    //http://server.tld/module/index.html
+                    //which will render the model with the view or
+                    //http://server.tld/module/index.json
+                    //which will return the model as json or
+                    //http://server.tld/module/index.xml
+                    //which will return the model as xml
+                };
         }
 
         //this is action
