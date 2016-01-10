@@ -12,6 +12,16 @@ namespace NancyMVCDevPointOfView
 
     public class CustomNancyBootStrapper : DefaultNancyBootstrapper
     {
+        protected override void RequestStartup(TinyIoCContainer container, IPipelines pipelines, NancyContext context)
+        {
+            base.RequestStartup(container, pipelines, context);
+
+            //hooking up filters
+            pipelines.BeforeRequest += CheckSomething;
+            pipelines.AfterRequest += ModifyResult;
+            pipelines.OnError += HandleThisError;
+        }
+
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
              //Session
@@ -19,6 +29,31 @@ namespace NancyMVCDevPointOfView
 
             base.ApplicationStartup(container, pipelines);
             CookieBasedSessions.Enable(pipelines); //this is the line
+        }
+
+        public Response CheckSomething(NancyContext ctx)
+        {
+            return null;
+            if (ctx.Request.Headers["Magic-World"].FirstOrDefault() != "Please")
+            {
+                return new Response
+                           {
+                               StatusCode = HttpStatusCode.BadRequest
+                           };
+            }
+            //if you return null, nancy will proceed to module
+            return null;
+        }
+
+        public void ModifyResult(NancyContext ctx)
+        {
+            //you can modify response
+            ctx.Response.Headers["X-Powered-By"] = "Nancy";
+        }
+
+        public Response HandleThisError(NancyContext ctx, Exception ex)
+        {
+            return null;
         }
     }
 }
