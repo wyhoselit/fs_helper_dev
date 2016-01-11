@@ -118,7 +118,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Bootstrapper.cs" />
+    <Compile Include="HostServices\Bootstrapper.cs" />
     <Compile Include="Extensions\WebAppConfigExtensions.cs" />
     <Compile Include="Models\WebAppConfig.cs" />
     <Compile Include="Modules\AdminLTE2\AdminLTE2Module.cs" />
@@ -1728,6 +1728,7 @@
     <None Include="FSHelper.Log.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <Content Include="Views\AdminLTE2\Form\General.cshtml" />
     <None Include="plugins\ckeditor\CHANGES.md" />
     <None Include="plugins\ckeditor\LICENSE.md" />
     <None Include="plugins\ckeditor\plugins\scayt\LICENSE.md" />
@@ -1781,6 +1782,9 @@
     </None>
     <EmbeddedResource Include="Views\_ViewStart.cshtml" />
     <EmbeddedResource Include="Views\Shared\_Layout.cshtml" />
+    <EmbeddedResource Include="Views\AdminLTE2\_ViewStart.cshtml" />
+    <None Include="Views\AdminLTE2\Form\Advanced.cshtml" />
+    <None Include="Views\AdminLTE2\Form\Editors.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>web.config</DependentUpon>
     </None>
@@ -1827,45 +1831,27 @@ sc stop FSHelperRepositoryHost
 
 sc stop FSHelperRepositoryHost
 
-rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\bower_components" "$(TargetDir)bower_components"
-xcopy /E /Y /I "$(ProjectDir)bower_components\*" "$(TargetDir)bower_components"
-
-rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\js" "$(TargetDir)js"
-xcopy /E /Y /I "$(ProjectDir)js\*" "$(TargetDir)js"
-
-rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\Font-Awesome" "$(TargetDir)Font-Awesome"
-xcopy /E /Y /I "$(ProjectDir)Font-Awesome\*" "$(TargetDir)Font-Awesome"
-
-rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\ionicons" "$(TargetDir)ionicons"
-xcopy /E /Y /I "$(ProjectDir)ionicons\*" "$(TargetDir)ionicons"
-
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\Views" "$(TargetDir)Views"
-xcopy /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+xcopy /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\Scripts" "$(TargetDir)Scripts"
-xcopy /E /Y /I "$(ProjectDir)Scripts\*" "$(TargetDir)Scripts"
+xcopy /Q /R /E /Y /I "$(ProjectDir)Scripts\*" "$(TargetDir)Scripts"
 
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\Content" "$(TargetDir)Content"
-xcopy /E /Y /I "$(ProjectDir)Content\*" "$(TargetDir)Content"
+xcopy /Q /R /E /Y /I "$(ProjectDir)Content\*" "$(TargetDir)Content"
 
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\fonts" "$(TargetDir)fonts"
-xcopy /E /Y /I "$(ProjectDir)fonts\*" "$(TargetDir)fonts"
+xcopy /Q /R /E /Y /I "$(ProjectDir)fonts\*" "$(TargetDir)fonts"
 
-rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\plugins" "$(TargetDir)plugins"
-xcopy /E /Y /I "$(ProjectDir)plugins\*" "$(TargetDir)plugins"
+xcopy /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
 
-rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\dist" "$(TargetDir)dist"
-xcopy /E /Y /I "$(ProjectDir)dist\*" "$(TargetDir)dist"
-rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\bootstrap" "$(TargetDir)bootstrap"
-xcopy /E /Y /I "$(ProjectDir)bootstrap\*" "$(TargetDir)bootstrap"
+xcopy  /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
 
-xcopy /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
-
-xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\de"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
+
 
 sc start FSHelperRepositoryHost</PostBuildEvent>
   </PropertyGroup>

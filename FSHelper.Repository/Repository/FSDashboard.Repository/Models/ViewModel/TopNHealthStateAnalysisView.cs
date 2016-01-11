@@ -1,0 +1,35 @@
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="TopNHealthStateAnalysisView.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The top n health state analysis view.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace FsDashboard.Model
+{
+    #region
+
+    using Foreshow.Helper;
+    using Foreshow.Helper.Model;
+
+    #endregion
+
+    /// <summary>
+    ///     The top n health state analysis view.
+    /// </summary>
+    public class TopNHealthStateAnalysisView : TopNAnalysisView
+    {
+        /// <summary>
+        ///     The to string.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="string" />.
+        /// </returns>
+        public override string ToString()
+        {
+            return this.ToJson(JsonFormatting.Indented);
+        }
+    }
+}

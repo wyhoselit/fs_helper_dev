@@ -1,0 +1,296 @@
+﻿// --------------------------------------------------------------------------------------------------------------------
+// <copyright file="FsDashboardEngine.cs" company="">
+//   
+// </copyright>
+// <summary>
+//   The fs dashboard engine.
+// </summary>
+// --------------------------------------------------------------------------------------------------------------------
+
+namespace FsDashboard.Repository.Helper
+{
+    #region
+
+    using System;
+    using System.ComponentModel;
+    using System.Linq;
+    using System.Reflection;
+
+    using Foreshow.Helper;
+    using Foreshow.Helper.Repository;
+
+    using FsDashboard.Model;
+
+    using FSHelper.Repo.SqLite;
+
+    using log4net;
+
+    #endregion
+
+    /// <summary>
+    /// The fs dashboard engine.
+    /// </summary>
+    public class FsDashboardEngine
+    {
+        /// <summary>
+        ///     The logger.
+        /// </summary>
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        /// <summary>
+        /// The _cache data.
+        /// </summary>
+        private static ICache _cacheData = new InMemoryCache();
+
+        private bool isDataChanged = false;
+        /// <summary>
+        /// The _sq lite cache.
+        /// </summary>
+        private static ISqlLiteCacheRepository _sqLiteCache;
+
+        /// <summary>
+        /// The fs db health state filter.
+        /// </summary>
+        /// <param name="filter">
+        /// The filter.
+        /// </param>
+        /// <returns>
+        /// The <see cref="FsDbHealthStateList"/>.
+        /// </returns>
+        public FsDbHealthStateList FsDbHealthStateFilter(FsDbHealthStateFilter filter)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+                        var stateList = GetAllFsDbHealthStateList.Filter(filter);
+                        if (!stateList.Any())
+                        {
+                            if (isDataChanged)
+                            {
+                                Logger.Warn("No data found?".Add(filter.ToJsonNullIgnore()));
+                            }
+                        }
+
+                        return stateList;
+                    }, 
+                filter, 
+                _configuration.CacheRepoTime);
+        }
+
+        /// <summary>
+        /// The fs db health state filter.
+        /// </summary>
+        /// <param name="healthStateList">
+        /// The health state list.
+        /// </param>
+        /// <param name="filter">
+        /// The filter.
+        /// </param>
+        /// <returns>
+        /// The <see cref="FsDbHealthStateList"/>.
+        /// </returns>
+        public FsDbHealthStateList FsDbHealthStateFilter(
+            FsDbHealthStateList healthStateList, 
+            FsDbHealthStateFilter filter)
+        {
+            return _cacheData.GetOrSet(() => healthStateList.Filter(filter), filter, _configuration.CacheRepoTime);
+        }
+
+        /// <summary>
+        /// The fs db performance filter.
+        /// </summary>
+        /// <param name="filter">
+        /// The filter.
+        /// </param>
+        /// <returns>
+        /// The <see cref="FsDbPerformanceList"/>.
+        /// </returns>
+        public FsDbPerformanceList FsDbPerformanceFilter(FsDbPerformanceFilter filter)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+                        var perfList = GetAllFsDbPerformanceList.Filter(filter);
+                        if (!perfList.Any())
+                        {
+                            if (isDataChanged)
+                            {
+                                Logger.Warn("No data found?".Add(filter.ToJsonNullIgnore()));
+                            }
+                        }
+
+                        return perfList;
+                    }, 
+                filter, 
+                _configuration.CacheRepoTime);
+        }
+
+        /// <summary>
+        /// The fs db health state filter.
+        /// </summary>
+        /// <param name="perfList">
+        /// The perf list.
+        /// </param>
+        /// <param name="filter">
+        /// The filter.
+        /// </param>
+        /// <returns>
+        /// The <see cref="FsDbPerformanceList"/>.
+        /// </returns>
+        public FsDbPerformanceList FsDbHealthStateFilter(FsDbPerformanceList perfList, FsDbPerformanceFilter filter)
+        {
+            return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, _configuration.CacheRepoTime);
+        }
+
+        /// <summary>
+        /// Gets the get all fs db health state list.
+        /// </summary>
+        public FsDbHealthStateList GetAllFsDbHealthStateList
+        {
+            get
+            {
+                isDataChanged = false; 
+                return _cacheData.GetOrSet(
+                    () =>
+                        {
+                            // Get From SQLiteCache
+                            var stateList =
+                                _sqLiteCache.GetOrSet(
+                                    () =>
+                                        {
+                                            isDataChanged = true;
+                                            return this._configuration.GetAllFsDbHealthStateFromRepo();
+                                        }, 
+                                    this.GetType().FullName, 
+                                    _configuration.CacheDatabaseTime);
+
+                            if (stateList.IsNull() || stateList.Count == 0)
+                            {
+                                _cacheData = new InMemoryCache();
+                                if (isDataChanged)
+                                {
+                                    Logger.Warn("No data found?".Add(_configuration.ToJsonNullIgnore()));
+                                }
+                                stateList = new FsDbHealthStateList();
+                            }
+
+                            // Logger.Debug("GetAllFsDbHealthStateList:" + stateList.Count);
+                            return stateList;
+                        }, 
+                    this.GetType().FullName, 
+                    _configuration.CacheRepoTime);
+            }
+        }
+
+        /// <summary>
+        /// Gets the get all fs db performance list.
+        /// </summary>
+        public FsDbPerformanceList GetAllFsDbPerformanceList
+        {
+            get
+            {
+                isDataChanged = false;
+                return _cacheData.GetOrSet(
+                    () =>
+                        {
+                            // Get From SQLiteCache
+                            var perfList =
+                                _sqLiteCache.GetOrSet(
+                                    () =>
+                                        {
+                                            isDataChanged = true;
+                                            return this._configuration.GetAllFsDbPerformanceListFromRepo();
+                                        }, 
+                                    this.GetType().FullName, 
+                                    _configuration.CacheDatabaseTime);
+
+                            if (perfList.IsNull() || perfList.Count == 0)
+                            {
+                                _cacheData = new InMemoryCache();
+                                if (isDataChanged)
+                                {
+                                    Logger.Warn("No data found?".Add(_configuration.ToJsonNullIgnore()));
+                                }
+                                perfList = new FsDbPerformanceList();
+                            }
+
+                            // Logger.Debug("GetAllFsDbHealthStateList:" + stateList.Count);
+                            return perfList;
+                        }, 
+                    this.GetType().FullName, 
+                    _configuration.CacheRepoTime);
+            }
+        }
+
+        /// <summary>
+        ///     The _configuration.
+        /// </summary>
+        private readonly DashboardConfiguration _configuration;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FsDashboardEngine"/> class. 
+        ///     Initializes a new instance of the <see cref="FsDashboardRepository"/> class.
+        /// </summary>
+        public FsDashboardEngine()
+            : this(new DashboardConfiguration())
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FsDashboardEngine"/> class. 
+        /// Initializes a new instance of the <see cref="FsDashboardRepository"/> class.
+        /// </summary>
+        /// <param name="configuration">
+        /// The configuration.
+        /// </param>
+        /// <exception cref="ArgumentNullException">
+        /// </exception>
+        public FsDashboardEngine(DashboardConfiguration configuration)
+        {
+            if (configuration.IsNull())
+            {
+                Logger.Error("configuration is null?");
+                throw new ArgumentNullException("configuration");
+            }
+
+            _configuration = configuration;
+            _configuration.PropertyChanged += _configuration_PropertyChanged;
+            _configuration.FsNagiosConfiguration.PropertyChanged += _configuration_PropertyChanged;
+            _sqLiteCache = new SqlLiteCacheRepository(_configuration.SQLiteCachePath);
+            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheDatabaseTime;
+
+        }
+
+        /// <summary>
+        /// The _configuration_ property changed.
+        /// </summary>
+        /// <param name="sender">
+        /// The sender.
+        /// </param>
+        /// <param name="e">
+        /// The e.
+        /// </param>
+        private void _configuration_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName.Match("Cache"))
+            {
+                // Logger.Debug(this.GetType().FullName + " Configuration Change. Reset SqlLiteRepo.");
+                _configuration.FsNagiosConfiguration.CacheFolder = _configuration.CacheFolder;
+                _configuration.FsNagiosConfiguration.CacheDatabaseTime = _configuration.CacheDatabaseTime;
+                _sqLiteCache = new SqlLiteCacheRepository(_configuration.SQLiteCachePath);
+                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheDatabaseTime;
+            }
+        }
+
+        /// <summary>
+        ///     Gets the configuration.
+        /// </summary>
+        public virtual DashboardConfiguration Configuration
+        {
+            get
+            {
+                return _configuration;
+            }
+        }
+    }
+}

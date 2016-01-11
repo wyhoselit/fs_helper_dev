@@ -15,6 +15,15 @@ namespace FsHelper.Repository.WebApp.Modules
         {
             Get["/"] = _ =>
                 { return View["Index"]; };
+
+            Get["/Form/general"] = _ =>
+            { return View["Form/General"]; };
+
+            Get["Form/Editors"] = _ =>
+            { return View["Form/Editors"]; };
+
+            Get["Form/Advanced"] = _ =>
+            { return View["Form/Advanced"]; };
         }
     }
 }
