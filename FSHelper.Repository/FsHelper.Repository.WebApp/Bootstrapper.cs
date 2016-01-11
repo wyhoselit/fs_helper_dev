@@ -17,9 +17,10 @@
         // For more information https://github.com/NancyFx/Nancy/wiki/Bootstrapper
        
         //http://www.philliphaydon.com/category/nancyfx/
+        //http://simoncropp.com/embeddingviewsasresourcesinnancyfx
+        //http://colinmackay.scot/2013/05/02/configuring-the-nancy-to-use-views-in-a-separate-assembly/
 
-
-        //Todo: cache all Data here. timer
+        
         protected override IRootPathProvider RootPathProvider
         {
             get
@@ -36,7 +37,7 @@
                 return new DiagnosticsConfiguration { Password = "97417849" };
             }
         }
-
+        //Todo: cache all Data here. timer
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
             StaticConfiguration.EnableRequestTracing = true;
