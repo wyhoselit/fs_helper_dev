@@ -23,8 +23,9 @@ namespace FsHelper.Repository.WebApp.Modules.Modules.Admin
         {
             //this.RequiresAuthentication();
             Get["/"] = _ =>
-                { return "Admin Page"; };
-
+                { return View["Index"]; };
+            Get["/add"] = _ =>
+            { return View["Add"]; };
 
             Get["/list"] = _ =>
             {

@@ -9,9 +9,10 @@ namespace FsHelper.Repository.WebApp.Modules.WebAppRepository
     using System.Data.SQLite;
     using System.Reflection;
 
+
     using Foreshow.Helper.Repository;
 
-    using FsHelper.Repository.WebApp.Modules.WebAppRepository.Models;
+    using FsHelper.Repository.Models;
 
     using log4net;
 

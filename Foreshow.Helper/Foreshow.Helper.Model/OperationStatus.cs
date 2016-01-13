@@ -33,19 +33,10 @@ namespace Foreshow.Helper.Model
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
-        ///     The _messages.
-        /// </summary>
-        private readonly IList<string> _messages = new List<string>();
-
-        /// <summary>
         ///     The _message.
         /// </summary>
         private string _message = string.Empty;
 
-        /// <summary>
-        ///     The _stop watch.
-        /// </summary>
-        private Stopwatch _stopWatch = new Stopwatch();
 
         /// <summary>
         ///     Gets or sets a value indicating whether status.
@@ -64,11 +55,6 @@ namespace Foreshow.Helper.Model
         {
             get
             {
-                if (Stopwatch.ElapsedMilliseconds > 0)
-                {
-                    return string.Format("{0} @ Runtime: {1}s", _message, Stopwatch.ElapsedMilliseconds / 1000);
-                }
-
                 return _message;
             }
 
@@ -78,42 +64,10 @@ namespace Foreshow.Helper.Model
             }
         }
 
-        /// <summary>
-        ///     Gets or sets the stopwatch.
-        /// </summary>
-        public Stopwatch Stopwatch
-        {
             // http://stackoverflow.com/questions/243351/environment-tickcount-vs-datetime-now
             // http://stackoverflow.com/questions/28637/is-datetime-now-the-best-way-to-measure-a-functions-performance
-            get
-            {
-                return _stopWatch;
-            }
 
-            set
-            {
-                _stopWatch = value;
-            }
-        }
 
-        /// <summary>
-        ///     Gets or sets the messages.
-        /// </summary>
-        public IList<string> Messages
-        {
-            get
-            {
-                return _messages;
-            }
-
-            set
-            {
-                if (value != null)
-                {
-                    _messages.Add(string.Format("{0}: {1}", DateTime.Now.ToString("MM/dd HH:mm:ss"), value));
-                }
-            }
-        }
 
         /// <summary>
         ///     Gets or sets the operation id.
@@ -148,19 +102,15 @@ namespace Foreshow.Helper.Model
         /// <summary>
         ///     The debug print.
         /// </summary>
-        public void DebugPrint()
+        public virtual void DebugPrint()
         {
             // Debug.Print(Message);
             // Debug.Print(ExceptionStackTrace);
             // Debug.Print(ExceptionMessage);
             // Debug.Print(ExceptionInnerMessage);
             // Debug.Print(ExceptionInnerStackTrace);
-            foreach (var message in Messages)
-            {
-                Logger.Debug("OperationStatus: " + message);
 
-                // Debug.Print(message);
-            }
+                Logger.Debug("OperationStatus: " + _message);
         }
 
         /// <summary>
@@ -177,9 +127,15 @@ namespace Foreshow.Helper.Model
         /// </returns>
         public static OperationStatus CreateFromException(string message, Exception ex)
         {
-            var callStack = new StackFrame(1, true);
-            message += " Method: " + callStack.GetMethod() + " File: " + callStack.GetFileName() + " Line: "
-                       + callStack.GetFileLineNumber();
+            try
+            {
+                var callStack = new StackFrame(1, true);
+                message += " Method: " + callStack.GetMethod() + " File: " + callStack.GetFileName() + " Line: "
+                           + callStack.GetFileLineNumber();
+            }
+            catch (Exception)
+            {}
+            
             var opStatus = new OperationStatus { Status = false, Message = message, OperationID = null };
             Logger.Error("OperationStatus: " + message);
 
