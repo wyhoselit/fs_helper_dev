@@ -6,13 +6,14 @@ using System.Threading.Tasks;
 
 namespace FsHelper.Repository.WebApp.ViewModels
 {
+    using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
     using FsHelper.Repository.Models;
 
     using Newtonsoft.Json;
 
-    public class WebAppConnectorViewConfigViewModel : WebAppConnectorConfiguration
+    public class WebAppConnectorViewConfigViewModel : FsConnectorConfiguration
     {
 
         public WebAppConnectorViewConfigViewModel()
@@ -23,7 +24,7 @@ namespace FsHelper.Repository.WebApp.ViewModels
         [JsonIgnore]
         public virtual OperationStatus OperationStatus { get; set; }
 
-        public virtual string ToJson()
+        public virtual string JsonString()
         {
             try
             {

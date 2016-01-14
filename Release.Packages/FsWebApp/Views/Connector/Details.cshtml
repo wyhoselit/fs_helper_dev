@@ -1,9 +1,11 @@
-﻿
-@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<FsHelper.Repository.WebApp.ViewModels.WebAppConnectorViewConfigViewModel>
+﻿@using Foreshow.Helper
+@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
 @{
     ViewBag.Title = "Connector - Details";
 }
-
+@{
+    var data = StringExtensions.ToJson(Model);
+}
 @section Scripts {
     <!-- FastClick -->
     <script src="/adminlte2/plugins/fastclick/fastclick.js"></script>
@@ -11,8 +13,8 @@
     <script src="~/scripts/knockout.mapping-latest.js"></script>
     <script src="~/scripts/webappconnectorconfigviewmodel.js"></script>
     <script type="text/javascript">
-        @*var configViewModel = new webAppConnectorConfigViewModel(@Html.Raw(Model.ToJson()));
-        ko.applyBindings(configViewModel);*@
+        var configViewModel = new FsConnectorConfigViewModel(@Html.Raw(data));
+                ko.applyBindings(configViewModel);
     </script>
 }
 
@@ -41,6 +43,7 @@
                     <h3 class="box-title">@ViewBag.Title</h3>
                 </div>
                 <!-- /.box-header -->
+                
                 <!-- form start -->
                 <form role="form">
                     <div class="box-body">

@@ -8,6 +8,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace FsHelper.Repository.WebApp.Models.Tests
 {
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
+
+    using FsHelper.Repository.WebApp.ViewModels;
 
     [TestClass()]
     public class RazorConfigTests
@@ -17,6 +20,14 @@ namespace FsHelper.Repository.WebApp.Models.Tests
         {
             
             Console.Write(new RazorConfig().GetAssemblyNames().ToJson());
+        }
+
+        [TestMethod()]
+        public void TestConvertToJson()
+        {
+            Console.WriteLine(new OperationStatus().ToJson());
+            var configViewModel = new WebAppConnectorViewConfigViewModel();
+            Console.WriteLine(new WebAppConnectorViewConfigViewModel().ToJson());
         }
     }
 }

@@ -24,14 +24,14 @@ namespace FsHelper.Repository.WebApp.Modules.Modules.Admin
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public List<WebAppConnectorConfiguration> GetConfig()
+        public List<FsConnectorConfiguration> GetConfig()
         {
-            var connectorConfig = new List<WebAppConnectorConfiguration>();
+            var connectorConfig = new List<FsConnectorConfiguration>();
 
             connectorConfig.AddRange(
                 new []
                     {
-                        new WebAppConnectorConfiguration
+                        new FsConnectorConfiguration
                             {
                                 Id = 1,
                                 CacheDbSec = 60,
@@ -41,7 +41,7 @@ namespace FsHelper.Repository.WebApp.Modules.Modules.Admin
                                 Server = "localhost",
                                 Username = "dbuser"
                             },
-                        new WebAppConnectorConfiguration
+                        new FsConnectorConfiguration
                             {
                                 Id = 2,
                                 CacheDbSec = 60,
@@ -62,7 +62,8 @@ namespace FsHelper.Repository.WebApp.Modules.Modules.Admin
             //this.RequiresAuthentication();
             Get["/"] = _ =>
                 {
-                    return View["Index", this.GetConfig().ToList()];
+                    var configJson = this.GetConfig(); //.ToJson();
+                    return View["Index", configJson];
                 };
 
             Get["/add"] = _ =>

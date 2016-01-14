@@ -1,4 +1,5 @@
-﻿@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<System.Collections.Generic.List<FsHelper.Repository.Models.WebAppConnectorConfiguration>>
+﻿@using Foreshow.Helper
+@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
 @{
     ViewBag.Title = "Connector Config Detail";
 }
@@ -39,38 +40,42 @@
                 </div>
                 <!-- /.box-header -->
                 <div class="box-body table-responsive no-padding">
-                    <table class="table table-hover">
+                    <table class="table table-hover" data-bind="with: ConnectorList">
                         <tbody>
-                        <tr>
-                            <th>ID</th>
-                            <th>ConnectorType</th>
-                            <th>Server</th>
-                            <th>Database</th>
-                            <th>Username</th>
-                            <th>Password</th>
-                            <th>CacheDbSec</th>
-                        </tr>
-                        @foreach (var config in Model)
-                        {
                             <tr>
-                                <td>@config.Id</td>
+                                <th>ID</th>
+                                <th>ConnectorType</th>
+                                <th>Server</th>
+                                <th>Database</th>
+                                <th>Username</th>
+                                <th>Password</th>
+                                <th>CacheDbSec</th>
+                                <th>Add</th>
+                            </tr>
+                        <tbody data-bind="foreach: {data: $data}">
+                            <tr>
                                 <td>
-                                    
-                                    <select class="form-control">
-                                        <option value="Nagios" @(config.ConnectorType== "Nagios"? "selected" : "" ) >Nagios</option>
-                                        <option value="Scom" @(config.ConnectorType== "Scom"? "selected" : "" ) >Scom</option>
-                                        <option value="NetIQ" @(config.ConnectorType== "NetIQ"? "selected" : "" ) >NetIQ</option>
-                                    </select>
+                                    <span data-bind="text: Id"></span>
+                                </td>
+                                <td>
+                                    <span data-bind="text: ConnectorType"></span>
+
+                                    @*<select class="form-control">
+                        <option value="Nagios" @(config.ConnectorType == "Nagios" ? "selected" : "")>Nagios</option>
+                        <option value="Scom" @(config.ConnectorType == "Scom" ? "selected" : "")>Scom</option>
+                        <option value="NetIQ" @(config.ConnectorType == "NetIQ" ? "selected" : "")>NetIQ</option>
+                    </select>*@
 
                                     <span class="label label-success"></span>
                                 </td>
-                                <td><input type="text" class="form-control" id="server" placeholder="Enter Db Server" value="@config.Server"></td>
-                                <td><input type="text" class="form-control" id="database" placeholder="Enter Database" value="@config.Database"></td>
-                                <td><input type="text" class="form-control" id="username" placeholder="Enter Username" value="@config.Username"></td>
-                                <td><input type="password" class="form-control" id="Password" placeholder="Enter Password" value="@config.Password"></td>
-                                <td><input type="text" class="form-control" id="Server" placeholder="Enter Cache sec" value="@config.CacheDbSec"></td>
+                                <td><input type="text" class="form-control" id="server" placeholder="Enter Db Server" data-bind="value: Server"></td>
+                                <td><input type="text" class="form-control" id="database" placeholder="Enter Database" data-bind="value: Database"></td>
+                                <td><input type="text" class="form-control" id="username" placeholder="Enter Username" data-bind="value: Username"></td>
+                                <td><input type="password" class="form-control" id="Password" placeholder="Enter Password" data-bind="value: Password"></td>
+                                <td><input type="text" class="form-control" id="CacheDbSec" placeholder="Enter Cache sec" data-bind="value: CacheDbSec"></td>
+                                <td>Edit| Delete</td>
                             </tr>
-                        }
+
                         </tbody>
                     </table>
                 </div>
@@ -82,9 +87,21 @@
 
 </section>
 <!-- /.content -->
-
+@{
+    var data = StringExtensions.ToJson(Model);
+}
 
 @section Scripts {
+    <script src="~/scripts/knockout-3.4.0.js"></script>
+    <script src="~/scripts/knockout.mapping-latest.js"></script> 
+    <script src="~/scripts/fsconnectorconfigviewmodel.js"></script>
+    <script type="text/javascript">
+        //http://knockoutjs.com/documentation/foreach-binding.html
+        var fsConnectorConfigViewModelList = new FsConnectorConfigViewModelList(@Html.Raw(data));
+        ko.applyBindings(fsConnectorConfigViewModelList);
+    
+    </script>
+
     <!-- FastClick -->
     <script src="/adminlte2/plugins/fastclick/fastclick.js"></script>
 }

@@ -2,7 +2,7 @@
 {
     using System;
 
-    public class WebAppConnectorConfiguration
+    public class FsConnectorConfiguration
     {
         public int Id { get; set; }
 

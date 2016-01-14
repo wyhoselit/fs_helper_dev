@@ -75,9 +75,17 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\FsHelper.Repository.Models\FsHelper.Repository.Models.csproj">
+      <Project>{2DA9B911-3B79-4554-AE49-9D18C246F903}</Project>
+      <Name>FsHelper.Repository.Models</Name>
+    </ProjectReference>
     <ProjectReference Include="..\FsHelper.Repository.WebApp\FsHelper.Repository.WebApp.csproj">
       <Project>{86A01B44-16C9-4139-B95C-A57F08BF9930}</Project>
       <Name>FsHelper.Repository.WebApp</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Repository\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
+      <Name>FsDashboard.Model</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

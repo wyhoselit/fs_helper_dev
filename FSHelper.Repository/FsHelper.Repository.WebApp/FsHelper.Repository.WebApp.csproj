@@ -182,7 +182,7 @@
     <Content Include="Scripts\knockout.mapping-latest.js" />
     <Content Include="Scripts\morris-data.js" />
     <Content Include="Scripts\sb-admin-2.js" />
-    <Content Include="Scripts\webAppConnectorConfigViewModel.js" />
+    <Content Include="Scripts\FsConnectorConfigViewModel.js" />
     <Content Include="Views\home.html" />
     <EmbeddedResource Include="Views\index.cshtml" />
     <None Include="bootstrap\css\bootstrap.css.map" />
