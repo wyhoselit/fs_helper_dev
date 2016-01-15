@@ -1,0 +1,328 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{86A01B44-16C9-4139-B95C-A57F08BF9930}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>fsWeb.WebApp</RootNamespace>
+    <AssemblyName>fsWeb.WebApp</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <NuGetPackageImportStamp>e5a6fb37</NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>
+    </StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="CommandLine, Version=2.0.0.0, Culture=neutral, PublicKeyToken=de6f01bd326f8c32, processorArchitecture=MSIL">
+      <HintPath>..\packages\CommandLineParser21.2.1.0.0\lib\net40\CommandLine.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Foreshow.Helper">
+      <HintPath>..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Model">
+      <HintPath>..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy, Version=1.4.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nancy.1.4.3\lib\net40\Nancy.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy.Hosting.Self, Version=1.4.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Nancy.Hosting.Self.1.4.1\lib\net40\Nancy.Hosting.Self.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy.ViewEngines.Razor">
+      <HintPath>..\packages\Nancy.Viewengines.Razor.1.4.3\lib\net40\Nancy.ViewEngines.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.8.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.Extensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Topshelf, Version=3.3.154.0, Culture=neutral, PublicKeyToken=b800c4cfcdeea87b, processorArchitecture=MSIL">
+      <HintPath>..\packages\Topshelf.3.3.1\lib\net40-full\Topshelf.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Topshelf.Linux, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Topshelf.Linux.1.0.12.11\lib\Topshelf.Linux.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Topshelf.Log4Net, Version=3.3.154.0, Culture=neutral, PublicKeyToken=b800c4cfcdeea87b, processorArchitecture=MSIL">
+      <HintPath>..\packages\Topshelf.Log4Net.3.3.1\lib\net40-full\Topshelf.Log4Net.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="HostServices\Bootstrapper.cs" />
+    <Compile Include="Extensions\WebAppConfigExtensions.cs" />
+    <Compile Include="HostServices\RazorConfig.cs" />
+    <Compile Include="Models\WebAppConfig.cs" />
+    <Compile Include="Modules\AdminLTE2\AdminLTE2Module.cs" />
+    <Compile Include="Modules\ConnectorModule.cs" />
+    <Compile Include="Modules\IndexModule.cs" />
+    <Compile Include="HostServices\NancySelfHostService.cs" />
+    <Compile Include="Modules\sbsamples\sbSampleModule.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="HostServices\ServiceRootPathProvider.cs" />
+    <Compile Include="ViewModels\WebAppConnectorViewConfigViewModel.cs" />
+    <Compile Include="WinSetting\DialogExtensions.cs" />
+    <Compile Include="WinSetting\TextBoxAppender.cs" />
+    <Compile Include="WinSetting\WebAppConfigSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="WinSetting\WebAppConfigSetting.Designer.cs">
+      <DependentUpon>WebAppConfigSetting.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="bootstrap\css\bootstrap.css" />
+    <Content Include="bootstrap\css\bootstrap.min.css" />
+    <Content Include="bootstrap\fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="bootstrap\js\bootstrap.js" />
+    <Content Include="bootstrap\js\bootstrap.min.js" />
+    <Content Include="bootstrap\js\npm.js" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\fs_logo.png" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="icon.png" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="packages.config" />
+    <Content Include="Scripts\bootstrap.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\bootstrap.min.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\flot-data.js" />
+    <Content Include="Scripts\holder.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\holder.min.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\jquery-2.2.0.intellisense.js" />
+    <Content Include="Scripts\jquery-2.2.0.js" />
+    <Content Include="Scripts\jquery-2.2.0.min.js" />
+    <Content Include="Scripts\knockout-3.4.0.debug.js" />
+    <Content Include="Scripts\knockout-3.4.0.js" />
+    <Content Include="Scripts\knockout.mapping-latest.debug.js" />
+    <Content Include="Scripts\knockout.mapping-latest.js" />
+    <Content Include="Scripts\morris-data.js" />
+    <Content Include="Scripts\sb-admin-2.js" />
+    <Content Include="Scripts\FsConnectorConfigViewModel.js" />
+    <Content Include="Views\home.html" />
+    <EmbeddedResource Include="Views\index.cshtml" />
+    <None Include="bootstrap\css\bootstrap.css.map" />
+    <None Include="bootstrap\fonts\glyphicons-halflings-regular.eot" />
+    <None Include="bootstrap\fonts\glyphicons-halflings-regular.ttf" />
+    <None Include="bootstrap\fonts\glyphicons-halflings-regular.woff" />
+    <None Include="bootstrap\fonts\glyphicons-halflings-regular.woff2" />
+    <None Include="FSHelper.Log.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <Content Include="Views\AdminLTE2\Form\General.cshtml" />
+    <None Include="Scripts\jquery-2.2.0.min.map" />
+    <None Include="Scripts\mixins.less" />
+    <None Include="Scripts\sb-admin-2.less" />
+    <None Include="Scripts\variables.less" />
+    <EmbeddedResource Include="Views\AdminLTE2\index.cshtml" />
+    <EmbeddedResource Include="Views\AdminLTE2\_Layout.cshtml" />
+    <EmbeddedResource Include="Views\Home\webAppConfig.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\index.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\Forms.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Navigation-Side.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Navigation-Top.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Navigation.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Layout.cshtml" />
+    <Content Include="Views\Shared\d_layout.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Content\bootstrap-theme.css.map" />
+    <None Include="Content\bootstrap-theme.min.css.map" />
+    <None Include="Content\bootstrap.css.map" />
+    <None Include="Content\bootstrap.min.css.map" />
+    <None Include="fonts\glyphicons-halflings-regular.eot" />
+    <None Include="fonts\glyphicons-halflings-regular.ttf" />
+    <None Include="fonts\glyphicons-halflings-regular.woff" />
+    <None Include="fonts\glyphicons-halflings-regular.woff2" />
+    <None Include="FSDeveloperSigned.snk" />
+    <EmbeddedResource Include="Views\_ViewStart.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_Layout.cshtml" />
+    <EmbeddedResource Include="Views\AdminLTE2\_ViewStart.cshtml" />
+    <Content Include="Views\Connector\Add.cshtml" />
+    <EmbeddedResource Include="Views\Connector\index.cshtml" />
+    <None Include="Views\AdminLTE2\Charts\Inline.cshtml" />
+    <None Include="Views\AdminLTE2\Charts\Flot.cshtml" />
+    <None Include="Views\AdminLTE2\Charts\ChartJS.cshtml" />
+    <Content Include="Views\AdminLTE2\Examples\Register.cshtml" />
+    <None Include="Views\AdminLTE2\Form\Advanced.cshtml" />
+    <None Include="Views\AdminLTE2\Form\Editors.cshtml" />
+    <Content Include="Views\Admin\Add.cshtml" />
+    <EmbeddedResource Include="Views\Admin\index.cshtml" />
+    <Content Include="Views\AdminLTE2\Tables\Simple.cshtml" />
+    <Content Include="Views\AdminLTE2\Tables\Data.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\General.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Icons.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Buttons.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Sliders.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Timeline.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Modals.cshtml" />
+    <None Include="Views\AdminLTE2\widgets.cshtml" />
+    <None Include="Views\AdminLTE2\_ControlSidebar.cshtml" />
+    <None Include="Views\AdminLTE2\_MainSidebar.cshtml" />
+    <None Include="Views\AdminLTE2\_NavigationTop.cshtml" />
+    <EmbeddedResource Include="Views\Admin\Detail.cshtml" />
+    <EmbeddedResource Include="Views\Connector\Details.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\FsWeb.Models\FsWeb.Models.csproj">
+      <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
+      <Name>FsWeb.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\FsWeb.WebApp.Modules\FsWeb.WebApp.Modules.csproj">
+      <Project>{93322748-ad0b-46a7-a8ae-fc10cc073bdd}</Project>
+      <Name>FsWeb.WebApp.Modules</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="WinSetting\WebAppConfigSetting.resx">
+      <DependentUpon>WebAppConfigSetting.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Helpers\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp" 
+rmdir /s /q "$(TargetDir)Views" "$(TargetDir)Scripts" "$(TargetDir)Content" "$(TargetDir)fonts"
+xcopy /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+xcopy /Q /R /E /Y /I "$(ProjectDir)Scripts\*" "$(TargetDir)Scripts"
+xcopy /Q /R /E /Y /I "$(ProjectDir)Content\*" "$(TargetDir)Content"
+xcopy /Q /R /E /Y /I "$(ProjectDir)fonts\*" "$(TargetDir)fonts"
+xcopy /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy  /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml"
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\de"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
+
+</PostBuildEvent>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Import Project="..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets" Condition="Exists('..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

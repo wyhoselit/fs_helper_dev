@@ -1,0 +1,201 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace FsDashboard.Repository.Helper
+{
+    using System.IO;
+
+    using Foreshow.Helper;
+    using Foreshow.Helper.Model;
+
+    using global::FsDashboard.Repository.Helper.FsDashboard;
+    using global::FsDashboard.Repository.Models.ViewModel;
+
+    public class StatusMappingHelper
+    {
+
+        public string TopNHealthStateGroupAnalysisViewMappingCsv(
+            string serverPath = @"Objects/User View/",
+            string dpPath = @"/HealthState/TopNStateGroupView/",
+            string query = "",
+            int top = 10,
+            int group = 2
+            )
+        {
+            return this.TopNHealthStateGroupAnalysisViewMapping(serverPath, dpPath, query, top,group).ToCsvFormat();
+
+        }
+
+        public List<StatusDataMappingFormat> TopNHealthStateGroupAnalysisViewMapping(
+            string serverPath = @"Objects/User View/",
+            string dpPath = @"/HealthState/TopNStateGroupView/",
+            string query = "",
+            int top = 10,
+            int group = 2
+            )
+        {
+            query = query.TrimStart('?');
+            var replacePath = new Dictionary<string, string>();
+            replacePath.Add(@"\.value", "");
+            replacePath.Add("StateSummary", "Alert");
+            replacePath.Add(@"\.", "");
+            replacePath.Add(@"\]\[0\]",@"]");
+
+            var finalFixed = new Dictionary<string, string>();
+            finalFixed.Add("AlertStateColor/Value", "AlertLevel/Description");
+            finalFixed.Add("AlertState/Value", "AlertLevel/Value");
+
+            finalFixed.Add("FullName/Value", "FullName/Description");
+            finalFixed.Add("HostAlias/Value", "FullName/Value"); 
+            finalFixed.Add("DisplayName/Value", "FullName/DisplayName");
+            
+            finalFixed.Add("ModificationTimeDisplay/Value", "ModificationTime/Description");
+            
+            finalFixed.Add(@"\]/Value", "]Value/Value");
+            finalFixed.Add("MonitorName/Value", "Value/Description");
+            finalFixed.Add("Display/Value", "Value/DisplayName");
+            
+            finalFixed.Add("Group/Value", "Description/DisplayName");
+            finalFixed.Add("RawData/Value", "Description/Description");
+            
+            finalFixed.Add("Visibility/Value", "Visibility/Description");
+            finalFixed.Add("Opacity/Value", "Visibility/Value");
+
+            var mapping =
+                GetTopNHealthStateGroupViewProperties(topN:top,group: group).Select(s =>
+                    new StatusDataMappingFormat
+                    {
+                        ServerItemBrowsePath = Path.Combine(serverPath, s.MultipleReplace(replacePath) + "/Value")
+                        .MultipleReplace(finalFixed),
+                        DataProviderBrowsePath = Path.Combine(dpPath, s) + "?" + query
+                    })
+                        .ToList();
+            var notUse = new[]
+                            {
+                                "RawData","IsAvailable",
+                                "Server","Description/","IsMaintenance",
+                                "isHidden","Url",
+                                "Rulename",
+                                "ServiceName",
+                                "HealthState",
+                                "Host","Location","Owner","SourceConnector",
+                                "AnalysisValue"
+                            };
+            return mapping.Except(
+                mapping.Where(
+                    w =>
+                    notUse
+                    .Any(f => w.ServerItemBrowsePath.Contains(f, StringComparison.OrdinalIgnoreCase)))
+                     )
+                    .ToList();
+        }
+
+
+        public List<StatusDataMappingFormat> TopNHealthStateAnalysisViewMapping(
+            string serverPath = @"Objects/User View/",
+            string dpPath = @"/HealthState/TopNStateView/",
+            string query = "",
+            int top =10
+            )
+        {
+            query = query.TrimStart('?');
+            var replacePath = new Dictionary<string, string>(); 
+            replacePath.Add(@"\.value","");
+            replacePath.Add("StateSummary", "Alert");
+            replacePath.Add(@"\.","");        
+
+            var finalFixed = new Dictionary<string, string>();
+
+            finalFixed.Add("AlertStateColor/Value", "AlertLevel/Description");
+            finalFixed.Add("AlertState/Value", "AlertLevel/Value");
+
+            finalFixed.Add("FullName/Value", "FullName/Description");
+            finalFixed.Add("HostAlias/Value", "FullName/Value"); 
+            finalFixed.Add("DisplayName/Value", "FullName/DisplayName");
+
+            finalFixed.Add("ModificationTimeDisplay/Value", "ModificationTime/Description");
+
+            finalFixed.Add(@"\]/Value", "]Value/Value");
+            finalFixed.Add("MonitorName/Value", "Value/Description");
+            finalFixed.Add("Display/Value", "Value/DisplayName");
+
+            finalFixed.Add("Group/Value", "Description/DisplayName");
+            finalFixed.Add("RawData/Value", "Description/Description");
+
+            finalFixed.Add("Visibility/Value", "Visibility/Description");
+            finalFixed.Add("Opacity/Value", "Visibility/Value");
+            
+            var mapping =  
+                GetTopNHealthStateViewProperties(top).Select(s => 
+                    new StatusDataMappingFormat
+                        {
+                            ServerItemBrowsePath = Path.Combine( serverPath, s.MultipleReplace(replacePath)+"/Value")
+                            .MultipleReplace(finalFixed)
+                            ,
+                            DataProviderBrowsePath = Path.Combine(dpPath,s) +"?"+query
+                        })
+                        .ToList();
+            var notUse =new[]
+                            {
+                                "Group","RawData","IsAvailable",
+                                "Server","Description/","IsMaintenance",
+                                "isHidden","Url",
+                                "AnalysisValue",
+                                "Rulename",
+                                "ServiceName",
+                                "HealthState",
+                                "Host","Location","Owner","SourceConnector"
+                            } ;                       
+            
+            return mapping.Except(
+                mapping.Where(
+                    w =>
+                    notUse
+                    .Any(f => w.ServerItemBrowsePath.Contains(f, StringComparison.OrdinalIgnoreCase)))
+                     )
+                    .ToList();
+        }
+
+        public string TopNHealthStateAnalysisViewMappingCsv(
+            string serverPath = @"Objects/User View/",
+            string dpPath = @"/HealthState/TopNStateView/",
+            string query = "",
+            int top =10
+            )
+        {
+            return this.TopNHealthStateAnalysisViewMapping(serverPath, dpPath, query,top).ToCsvFormat();
+
+        }
+        private static List<string> GetTopNHealthStateViewProperties(int topN, string name="Top", string except="")
+        {
+
+                string summaryValue = "Title,AlertState,AlertStateColor,MaintenanceCount,TotalCount";
+                var mappingList = summaryValue.Split(",").Select(prop => prop + ".Value").ToList();
+                mappingList.AddRange(new AnalysisValue().GetPropertyToList("AnalysisValue"));
+
+                mappingList.AddRange(new AlertStateSummary().GetPropertyToList("StateSummary"));
+                mappingList.AddRange(new FsHealthStateView().GetPropertyTopToList(topN, name: name, except: except));
+
+                return mappingList;
+
+        }
+
+        public List<string> GetTopNHealthStateGroupViewProperties(int topN,int group=2, string name="Top", string except="")
+        {
+
+            string summaryValue = "Title,AlertState,AlertStateColor,MaintenanceCount,TotalCount";
+            var mappingList = summaryValue.Split(",").Select(prop => prop + ".Value").ToList();
+            mappingList.AddRange(new AnalysisValue().GetPropertyToList("AnalysisValue"));
+
+            mappingList.AddRange(new AlertStateSummary().GetPropertyToList("StateSummary"));
+            mappingList.AddRange(new FsHealthStateView().GetPropertyTopGroupToList(top: topN, group: group, name: name, except: except));
+
+            return mappingList;
+
+        }
+
+    }
+}
