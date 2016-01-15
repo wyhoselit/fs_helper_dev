@@ -41,31 +41,31 @@
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Foreshow.Libs\FsLibs.Nagios\EntityFramework.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper, Version=1.2015.15345.117, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Foreshow.Libs\FsLibs\Foreshow.Helper.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\Foreshow.Helper.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Model, Version=1.2015.15345.117, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Foreshow.Libs\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Repository">
-      <HintPath>..\..\Foreshow.Libs\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
     <Reference Include="FSHelper.Nagios.Model">
-      <HintPath>..\..\Foreshow.Libs\FsLibs.Nagios\FSHelper.Nagios.Model.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Model.dll</HintPath>
     </Reference>
     <Reference Include="FSHelper.Nagios.Repository">
-      <HintPath>..\..\Foreshow.Libs\FsLibs.Nagios\FSHelper.Nagios.Repository.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Repository.dll</HintPath>
     </Reference>
     <Reference Include="FSHelper.Repo.SqLite, Version=1.2015.15335.812, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\Foreshow.Libs\FsLibs.Repo.SQLite\FSHelper.Repo.SqLite.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Repo.SqLite.dll</HintPath>
     </Reference>
     <Reference Include="FSHelper.Scom.Repository">
-      <HintPath>..\..\Foreshow.Libs\FsLibs.Scom.Repo\FSHelper.Scom.Repository.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Scom.Repo\FSHelper.Scom.Repository.dll</HintPath>
     </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
@@ -86,7 +86,7 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Xml" />
     <Reference Include="UnitConversionLib">
-      <HintPath>..\..\Foreshow.Libs\UnitConversionLib\UnitConversionLib.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\UnitConversionLib\UnitConversionLib.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
