@@ -1,12 +1,3 @@
-[submodule "FSHelper.Repository/Samples/mynancy"]
-	path = FSHelper.Repository/Samples/mynancy
-	url = https://github.com/broersa/mynancy.git
-[submodule "FSHelper.Repository/References/Nancy"]
-	path = FSHelper.Repository/References/Nancy
-	url = https://github.com/NancyFx/Nancy.git
-[submodule "FSHelper.Repository/Samples/Nancy.Demo.Samples"]
-	path = FSHelper.Repository/Samples/Nancy.Demo.Samples
-	url = https://github.com/NancyFx/Nancy.Demo.Samples.git
 [submodule "FSHelper.Repository/Samples/Nancy"]
 	path = FSHelper.Repository/Samples/Nancy
 	url = https://github.com/NancyFx/Nancy.git
