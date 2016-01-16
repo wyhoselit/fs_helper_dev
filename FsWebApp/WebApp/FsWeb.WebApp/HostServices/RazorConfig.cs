@@ -17,7 +17,8 @@
 
         public IEnumerable<string> GetAssemblyNames()
         {
-            yield return "FsHelper.Repository.Models";
+
+            yield return "FsWeb.Models";
             yield return "Foreshow.Helper.Model";
             yield return "Foreshow.Helper";
         }
@@ -29,7 +30,7 @@
             yield return "System.Globalization";
             yield return "System.Collections.Generic";
             yield return "System.Linq";
-            yield return "FsHelper.Repository.Models";
+            yield return "FsWeb.Models";
             yield return "Foreshow.Helper";
         }
     }

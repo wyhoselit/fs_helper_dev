@@ -84,6 +84,7 @@
     <Compile Include="Windows\FileHelper.cs" />
     <Compile Include="Windows\IFileHelper.cs" />
     <Compile Include="Windows\IRegistryHelper.cs" />
+    <Compile Include="Windows\ProcessHelper.cs" />
     <Compile Include="Windows\RegistryHelper.cs" />
   </ItemGroup>
   <ItemGroup>

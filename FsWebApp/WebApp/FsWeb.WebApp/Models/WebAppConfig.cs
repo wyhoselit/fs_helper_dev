@@ -29,6 +29,13 @@
 
         private string _configFolder;
 
+        private string _serviceName;
+
+        private string _serviceDisplayName;
+
+        private string _serviceDescription;
+
+
         private string _host;
 
         private int _port;
@@ -40,6 +47,9 @@
             //_host = Dns.GetHostName();
             //_port = 55555;
             //_configFolder = new ServiceRootPathProvider().GetRootPath();
+            _serviceName = "FsWebHost";
+            _serviceDisplayName = "Foreshow Web Host";
+            _serviceDescription = "Foreshow Web Host Service";
             this._configFile = "webApp.Config";
         }
 
@@ -72,7 +82,18 @@
                 this.SetPropertyField("Host", ref this._host, value);
             }
         }
+        [Verb("install", HelpText = "Install WebApp Service ")]
+        class Install
+        {
+             
+        }
 
+        [Verb("uninstall", HelpText = "Uninstall WebApp Service")]
+        class Uninstall
+        {
+
+        }
+        
         [Option('p', "Port", Required = false, HelpText = "Input Port, or save using GUI.")]
         public int Port
         {
@@ -97,7 +118,7 @@
                 this.SetPropertyField("ConfigFile", ref this._configFile, value);
             }
         }
-
+         [Option]
         public string ConfigFolder
         {
             get
@@ -109,7 +130,42 @@
                 this.SetPropertyField("ConfigFolder", ref this._configFolder, value);
             }
         }
-
+         [Option("servicename")]
+        public string ServiceName
+        {
+            get
+            {
+                return this._serviceName;
+            }
+            set
+            {
+                this.SetPropertyField("ServiceName", ref this._serviceName, value);
+            }
+        }
+         [Option("displayname")]
+        public string ServiceDisplayName
+        {
+            get
+            {
+                return this._serviceDisplayName;
+            }
+            set
+            {
+                this.SetPropertyField("ServiceDisplayName", ref this._serviceDisplayName, value);
+            }
+        }
+        [Option("description")]
+        public string ServiceDescription
+        {
+            get
+            {
+                return this._serviceDescription;
+            }
+            set
+            {
+                this.SetPropertyField("ServiceDescription", ref this._serviceDescription, value);
+            }
+        }
         [JsonIgnore]
         public virtual string GetHostUrl
         {
@@ -208,16 +264,19 @@
         {
             get
             {
-                return !this.Host.IsEmpty() && !this.Port.IsNull();
+                return !this.Host.IsEmpty() 
+                    && !this.Port.IsNull()
+                    && !this.ServiceName.IsEmpty();
             }
         }
-
         
         public string CommandHelp
         {
             get
             {
                 var helpMsg = string.Empty;
+                string path = new Uri(Assembly.GetExecutingAssembly().CodeBase).LocalPath;
+                string thisExe = path.GetFileName();
                 try
                 {
                     var help = Parser.Default.ParseArguments<WebAppConfig>(new[] { "--help" });
@@ -228,11 +287,10 @@
                 }
                 
                 helpMsg = helpMsg.Add("",
-                    "To install Service.",
                     "Run cmd as Administrator",
-                    " install",
-                    " start"
-                    
+                    "To install Service: " + thisExe + " install",
+                    "To Test Web: " + thisExe + " start",
+                    "To Uninstall Web: " + thisExe + " uninstall"
                     );
                 return helpMsg;
             }

@@ -95,6 +95,7 @@
     <Reference Include="System.Core" />
     <Reference Include="System.Data" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.ServiceProcess" />
     <Reference Include="System.Web" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Web.Extensions">
@@ -123,6 +124,7 @@
     <Compile Include="HostServices\Bootstrapper.cs" />
     <Compile Include="Extensions\WebAppConfigExtensions.cs" />
     <Compile Include="HostServices\RazorConfig.cs" />
+    <Compile Include="HostServices\TopshelfInstaller.cs" />
     <Compile Include="Models\WebAppConfig.cs" />
     <Compile Include="Modules\AdminLTE2\AdminLTE2Module.cs" />
     <Compile Include="Modules\ConnectorModule.cs" />

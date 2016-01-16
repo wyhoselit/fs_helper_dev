@@ -94,7 +94,9 @@
             if (mode.Match("console"))
             {
                 var printhelp = false;
-               var result = Parser.Default.ParseArguments<WebAppConfig>(args);
+                var parser = new Parser(with => with.EnableDashDash = false);
+
+                var result = parser.ParseArguments<WebAppConfig>(args);
                 Logger.Debug("Parse args. Any? " +result.Errors.Any());
                 if (!result.Errors.Any())
                 {
@@ -107,12 +109,11 @@
 
                     //var helpText = HelpText.AutoBuild(result);
                     //Console.WriteLine(helpText);
-                    printhelp = true;
+                    printhelp = !args.ToList().Exists(s => s.Match("install"));
                 }
                 if (!printhelp && args.Any(h => h.Equals("--help")))
                 {
-                    var helpText = HelpText.AutoBuild(result);
-                    Console.WriteLine(helpText);
+                    Console.WriteLine(webAppConfig.CommandHelp);
                 }
                 
                     Logger.Debug("WebApp Config: " + webAppConfig.ToJsonNullIgnore());
@@ -120,6 +121,7 @@
                     {
                         //Install the Windows Service
                         Logger.Debug("Config Complete. Run Host Factory.");
+                        
                         HostFactory.Run(
                         x =>
                         {
@@ -133,10 +135,14 @@
 
                             x.RunAsLocalSystem();
                             x.UseLog4Net();
-                            x.SetDescription("Fs Repository Host");
-                            x.SetDisplayName("Foreshow Repository Host");
-                            x.SetServiceName("FSHelperRepositoryHost");
+                            x.SetDescription(webAppConfig.ServiceDescription);
+                            x.SetDisplayName(webAppConfig.ServiceDisplayName);
+                            x.SetServiceName(webAppConfig.ServiceName);
                         });
+                    }
+                    else
+                    {
+                        Logger.Error("Config Not Complete." + webAppConfig.ToJson());
                     }
                
 

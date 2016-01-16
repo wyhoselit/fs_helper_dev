@@ -6,8 +6,12 @@
     using System.ComponentModel;
     using System.Diagnostics;
     using System.IO;
+    using System.Linq;
     using System.Reflection;
+    using System.ServiceProcess;
     using System.Windows.Forms;
+
+    using fsWeb.WebApp.HostServices;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
@@ -38,10 +42,11 @@
 
             this._webAppConfig.PropertyChanged += this._webAppConfig_PropertyChanged;
             this.InitializeComponent();
-            this.Text += "<V: {0}>".FormatString(this.GetType().Assembly.GetName().Version);
+            this.Text += "<V: {0}>".FormatString(this.GetType().Assembly.GetVersion());
             this.SetFormValue();
             this.ResetRegistryInstall();
             this.helper_toolTips.SetToolTip(this.btn_Save, "Save To: " + this._webAppConfig.GetConfigFile);
+            this.SwichServiceInstall();
         }
 
         private void _webAppConfig_PropertyChanged(object sender, PropertyChangedEventArgs e)
@@ -75,6 +80,7 @@
                 this.helper_toolTips.SetToolTip(this.btn_Install, "Install Registry.");
                 this.helper_toolTips.SetToolTip(this.btn_uninstallReg, "Not Found installed Registry.");
             }
+            SwichServiceInstall();
         }
 
         private void SetFormValue()
@@ -186,6 +192,35 @@
             }
         }
 
+        private void SwichServiceInstall()
+        {
+            var isInstalled = IsServiceInstalled();
+            btn_FsWebUninstall.Enabled = isInstalled;
+            
+            if (!_webAppConfig.IsConfigComplete)
+            {
+                btn_installFsWebService.Enabled = false;
+            }
+            else
+            {
+                if (isInstalled)
+                {
+                    btn_installFsWebService.Text = "Service Installed";
+                    btn_installFsWebService.Enabled = false;
+                }
+                else
+                {
+                    btn_installFsWebService.Text = "Install " + _webAppConfig.ServiceDisplayName;
+                    btn_installFsWebService.Enabled = true;
+                }
+            }
+
+        }
+        private bool IsServiceInstalled()
+        {
+            return ServiceController.GetServices().Any(s => s.ServiceName == _webAppConfig.ServiceName);
+        }
+
         private void btn_Install_Click(object sender, EventArgs e)
         {
             this.SetToWaiting();
@@ -219,7 +254,7 @@
             }
             else
             {
-                this.btn_Install.Text = "Install Reg.";
+                this.btn_Install.Text = "Install Reg/Server";
                 this.btn_uninstallReg.Enabled = false;
             }
         }
@@ -340,6 +375,23 @@
                 this.StopService();
             }
             this.ResetServiceBtn();
+        }
+
+        private void btn_uninstallReg_Click(object sender, EventArgs e)
+        {
+            this.UnInstallRegistry();
+        }
+
+        private void btn_installFsWebService_Click(object sender, EventArgs e)
+        {
+            TopshelfInstaller.Install();
+            this.SwichServiceInstall();
+        }
+
+        private void btn_FsWebUninstall_Click(object sender, EventArgs e)
+        {
+            TopshelfInstaller.Uninstall();
+            this.SwichServiceInstall();
         }
     }
 }

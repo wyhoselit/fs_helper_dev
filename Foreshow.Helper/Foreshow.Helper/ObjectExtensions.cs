@@ -32,6 +32,41 @@ namespace Foreshow.Helper
     /// </summary>
     public static class ObjectExtensions
     {
+
+        public static Version GetVersion(this Assembly assembly)
+        {
+            // assembly = Assembly.GetEntryAssembly();
+            // this.GetType().Assembly
+            return assembly.GetName().Version;
+        }
+
+        public static string GetFolder(this Assembly assembly)
+        {
+            //System.Reflection.Assembly.GetExecutingAssembly()
+            var fullPath = assembly.GetFullPath();
+            if (fullPath.IsEmpty()) return string.Empty;
+
+            return fullPath.GetFolder();
+        }
+
+        public static string GetFileName(this Assembly assembly)
+        {
+            var fullPath = assembly.GetFullPath();
+            if (fullPath.IsEmpty()) return string.Empty;
+
+            return fullPath.GetFileName();
+        }
+
+        public static string GetFullPath(this Assembly assembly)
+        {
+            var codeBasePseudoUrl = assembly.CodeBase;
+            if (codeBasePseudoUrl.IsNotNull())
+            {
+                return new Uri(codeBasePseudoUrl).LocalPath;
+            }
+            return string.Empty;
+        }
+
         public static bool IsEqual<T>(this T orgObj, T compareObj)
         {
             return EqualityComparer<T>.Default.Equals(orgObj, compareObj);
