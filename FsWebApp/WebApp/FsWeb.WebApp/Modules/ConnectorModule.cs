@@ -15,8 +15,7 @@
 
     public class ConnectorModule : NancyModule
     {
-        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
+        
         public List<FsConnectorConfiguration> GetConfig()
         {
             var connectorConfig = new List<FsConnectorConfiguration>();

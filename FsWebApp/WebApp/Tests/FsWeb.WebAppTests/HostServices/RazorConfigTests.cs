@@ -2,11 +2,11 @@
 {
     using System;
 
-    using FsWeb.WebApp.HostServices;
-    using FsWeb.WebApp.ViewModels;
-
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
+
+    using FsWeb.WebApp.HostServices;
+    using FsWeb.WebApp.ViewModels;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 

@@ -2,16 +2,14 @@
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-using log4net.Config;
-
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("FsWeb.Models")]
+[assembly: AssemblyTitle("FsWeb.WebAppTests")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("FsWeb.Models")]
+[assembly: AssemblyProduct("FsWeb.WebAppTests")]
 [assembly: AssemblyCopyright("Copyright ©  2016")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
@@ -22,7 +20,7 @@ using log4net.Config;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("045fefd7-00e6-494b-8a04-d7f4529ec92b")]
+[assembly: Guid("45363947-95f2-42dc-a05c-28d6ff41aa44")]
 
 // Version information for an assembly consists of the following four values:
 //
@@ -34,8 +32,5 @@ using log4net.Config;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2016.16015.1503")]
-[assembly: AssemblyFileVersion("1.2016.16015.1503")]
-
-[assembly: Repository("FsWebApp")]
-[assembly: XmlConfigurator(ConfigFile = @"FSHelper.Log.config", Watch = true)]
+[assembly: AssemblyVersion("1.2016.16016.0454")]
+[assembly: AssemblyFileVersion("1.2016.16016.0454")]
