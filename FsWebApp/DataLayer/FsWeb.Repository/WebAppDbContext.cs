@@ -5,6 +5,8 @@
 
     using Foreshow.Helper.Repository.Model;
 
+    using FsWeb.Models;
+
     using log4net;
 
     [DbConfigurationType(typeof(MultipleDbConfiguration))]
@@ -17,5 +19,8 @@
         {
             
         }
+
+        public DbSet<WebAppRepositoryConfig> WebAppRepositoryConfig { get; set; };
+
     }
 }

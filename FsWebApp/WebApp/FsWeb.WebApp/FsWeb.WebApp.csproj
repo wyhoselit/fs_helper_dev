@@ -300,6 +300,11 @@ xcopy /Q /R /E /Y /I "$(ProjectDir)Scripts\*" "$(TargetDir)Scripts"
 xcopy /Q /R /E /Y /I "$(ProjectDir)Content\*" "$(TargetDir)Content"
 xcopy /Q /R /E /Y /I "$(ProjectDir)fonts\*" "$(TargetDir)fonts"
 xcopy /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+
+echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
+move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
+move "$(TargetDir)*.xml" "$(TargetDir)FsLibs\"
+
 xcopy  /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml"
