@@ -1,0 +1,163 @@
+﻿namespace FsWeb.Models
+{
+    #region
+
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+
+    #endregion
+
+    [Table("NagiosConfiguration")]
+    public class NagiosConnectorConfiguration
+    {
+        private string _server;
+
+        private string _database;
+
+        private int _port;
+
+        private string _username;
+
+        private string _password;
+
+        private long _cacheDbMinute;
+
+        private string _cacheFolder;
+
+        private int _webAppRepositoryConfigId;
+
+        [Key]
+        public int Id { get; set; }
+
+        public int WebAppRepositoryConfigId
+        {
+            get
+            {
+                return _webAppRepositoryConfigId;
+            }
+            set
+            {
+                SetPropertyField("WebAppRepositoryConfigId", ref _webAppRepositoryConfigId, value);
+            }
+        }
+
+        public string Server
+        {
+            get
+            {
+                return _server;
+            }
+            set
+            {
+                SetPropertyField("Server", ref _server, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the database.
+        /// </summary>
+        public string Database
+        {
+            get
+            {
+                return _database;
+            }
+            set
+            {
+                SetPropertyField("Database", ref _database, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets a value indicating whether integrated secuity.
+        /// </summary>
+        public int Port
+        {
+            get
+            {
+                return _port;
+            }
+            set
+            {
+                SetPropertyField("Port", ref _port, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the user name.
+        /// </summary>
+        public string UserName
+        {
+            get
+            {
+                return _username;
+            }
+            set
+            {
+                SetPropertyField("UserName", ref _username, value);
+            }
+        }
+
+        /// <summary>
+        ///     Gets or sets the password.
+        /// </summary>
+        public string Password
+        {
+            get
+            {
+                return _password;
+            }
+            set
+            {
+                SetPropertyField("Password", ref _password, value);
+            }
+        }
+
+        public long CacheDatabaseMinute
+        {
+            get
+            {
+                return _cacheDbMinute;
+            }
+            set
+            {
+                SetPropertyField("CacheDatabaseMinute", ref _cacheDbMinute, value);
+            }
+        }
+
+        public string CacheFolder
+        {
+            get
+            {
+                return _cacheFolder;
+            }
+            set
+            {
+                SetPropertyField("CacheFolder", ref _cacheFolder, value);
+            }
+        }
+
+        protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
+        {
+            //http://stackoverflow.com/questions/2246777/raise-an-event-whenever-a-propertys-value-changed
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null)
+            {
+                handler(this, e);
+            }
+        }
+
+        protected void SetPropertyField<T>(string propertyName, ref T field, T newValue)
+        {
+            if (!EqualityComparer<T>.Default.Equals(field, newValue))
+            {
+                field = newValue;
+                OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+    }
+}

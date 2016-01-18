@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace fsWeb.WebApp.HostServices
+namespace FsWeb.WebApp.HostServices
 {
     using System.Diagnostics;
     using System.Reflection;

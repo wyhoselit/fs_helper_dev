@@ -28,7 +28,7 @@
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
-    <NuGetPackageImportStamp>e5a6fb37</NuGetPackageImportStamp>
+    <NuGetPackageImportStamp>48d39c85</NuGetPackageImportStamp>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -64,11 +64,17 @@
       <HintPath>..\..\packages\CommandLineParser21.2.1.0.0\lib\net40\CommandLine.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\EntityFramework.dll</HintPath>
+    </Reference>
     <Reference Include="Foreshow.Helper">
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Model">
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Repository">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
@@ -94,6 +100,10 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data" />
+    <Reference Include="System.Data.SQLite, Version=1.0.99.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Data.SQLite.Core.1.0.99.0\lib\net45\System.Data.SQLite.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Drawing" />
     <Reference Include="System.ServiceProcess" />
     <Reference Include="System.Web" />
@@ -121,12 +131,14 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\NancyConfigHelper.cs" />
     <Compile Include="HostServices\Bootstrapper.cs" />
     <Compile Include="Extensions\WebAppConfigExtensions.cs" />
     <Compile Include="HostServices\RazorConfig.cs" />
     <Compile Include="HostServices\TopshelfInstaller.cs" />
     <Compile Include="Models\WebAppConfig.cs" />
     <Compile Include="Modules\AdminLTE2\AdminLTE2Module.cs" />
+    <Compile Include="Modules\ConfigurationModule.cs" />
     <Compile Include="Modules\ConnectorModule.cs" />
     <Compile Include="Modules\IndexModule.cs" />
     <Compile Include="HostServices\NancySelfHostService.cs" />
@@ -251,6 +263,8 @@
     <None Include="Views\AdminLTE2\_NavigationTop.cshtml" />
     <EmbeddedResource Include="Views\Admin\Detail.cshtml" />
     <EmbeddedResource Include="Views\Connector\Details.cshtml" />
+    <EmbeddedResource Include="Views\Configuration\index.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_MainSidebar.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>web.config</DependentUpon>
     </None>
@@ -280,6 +294,14 @@
       <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
       <Name>FsWeb.Models</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
+      <Project>{19a71ea4-d103-4540-954a-34e3fe86c427}</Project>
+      <Name>FsWeb.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\FsWeb.WebApp.Modules\FsWeb.WebApp.Modules.csproj">
+      <Project>{93322748-ad0b-46a7-a8ae-fc10cc073bdd}</Project>
+      <Name>FsWeb.WebApp.Modules</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="WinSetting\WebAppConfigSetting.resx">
@@ -288,7 +310,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Helpers\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
@@ -301,8 +322,10 @@ xcopy /Q /R /E /Y /I "$(ProjectDir)Content\*" "$(TargetDir)Content"
 xcopy /Q /R /E /Y /I "$(ProjectDir)fonts\*" "$(TargetDir)fonts"
 xcopy /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
 
+md "$(TargetDir)FsLibs\"
 echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
 move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
+move "$(TargetDir)FsLibs\FsWeb.WebApp.Modules.dll" "$(TargetDir)"
 move "$(TargetDir)*.xml" "$(TargetDir)FsLibs\"
 
 xcopy  /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
@@ -320,7 +343,9 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
       <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
     </PropertyGroup>
     <Error Condition="!Exists('..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets'))" />
+    <Error Condition="!Exists('..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets'))" />
   </Target>
+  <Import Project="..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets" Condition="Exists('..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

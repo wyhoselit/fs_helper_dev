@@ -1,4 +1,4 @@
-﻿namespace FsWeb.WebApp.Modules.Modules.Api
+﻿namespace FsWeb.WebApp.Modules.Api
 {
     using System.Reflection;
 

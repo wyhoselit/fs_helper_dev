@@ -2,6 +2,15 @@
 {
     #region
 
+    using System.IO;
+
+    using FsWeb.Repository;
+    using FsWeb.WebApp.Helpers;
+
+    using log4net;
+    using log4net.Config;
+    using log4net.Repository.Hierarchy;
+
     using Nancy;
     using Nancy.Bootstrapper;
     using Nancy.Conventions;
@@ -22,7 +31,7 @@
 
         
         protected override IRootPathProvider RootPathProvider
-        {
+        { 
             get
             {
                 return new ServiceRootPathProvider();
@@ -41,6 +50,8 @@
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
             StaticConfiguration.EnableRequestTracing = true;
+            base.ApplicationStartup(container,pipelines);
+            XmlConfigurator.Configure();
         }
 
         protected override void RequestStartup(TinyIoCContainer container, IPipelines pipelines, NancyContext context)
@@ -55,6 +66,16 @@
             //FormsAuthentication.Enable(pipelines, formsAuthConfiguration);
 
             base.RequestStartup(container, pipelines, context);
+        }
+
+        protected override void ConfigureApplicationContainer(TinyIoCContainer container)
+        {
+            //http://blog.nancyfx.org/if-youre-not-logging-youre-doing-it-all-wrong/
+            base.ConfigureApplicationContainer(container);
+            var webAppRepo = new WebAppRepository(NancyConfigHelper.GetWebAppDbPath);
+            container.Register<IWebAppRepository>((c, p) => webAppRepo);
+            //http://www.philhack.com/wire-up-log4net-to-nancy/
+            container.Register(typeof(ILog), (c, p) => LogManager.GetLogger(typeof(Bootstrapper)));
         }
 
         protected override void ConfigureConventions(NancyConventions nancyConventions)

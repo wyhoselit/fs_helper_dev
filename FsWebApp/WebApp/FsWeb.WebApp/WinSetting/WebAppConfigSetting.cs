@@ -11,7 +11,7 @@
     using System.ServiceProcess;
     using System.Windows.Forms;
 
-    using fsWeb.WebApp.HostServices;
+    using FsWeb.WebApp.HostServices;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;

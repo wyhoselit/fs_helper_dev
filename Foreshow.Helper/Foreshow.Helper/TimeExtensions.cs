@@ -35,6 +35,16 @@ namespace Foreshow.Helper
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
 
+        public static TimeSpan ToTimeSpan(this long ticks)
+        {
+            return TimeSpan.FromTicks(ticks);
+        }
+
+        public static long ToTicks(this TimeSpan timeSpan)
+        {
+            return timeSpan.Ticks;
+        }
+
         public static DateTime UnixTimestampToDateTime(this double unixTime)
         {
             return new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime().AddSeconds(unixTime);

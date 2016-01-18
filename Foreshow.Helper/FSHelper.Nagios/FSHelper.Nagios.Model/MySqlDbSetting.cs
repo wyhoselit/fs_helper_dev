@@ -32,7 +32,7 @@ namespace FSHelper.Nagios.Model
             }
             set
             {
-                SetPropertyField("DataSource", ref _server, value);
+                SetPropertyField("Server", ref _server, value);
             }
         }
 

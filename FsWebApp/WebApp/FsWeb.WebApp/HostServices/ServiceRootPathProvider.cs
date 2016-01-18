@@ -30,7 +30,7 @@
             var rootPath =
                 Path.GetFullPath(Path.Combine(assemblyPath));
             //Path.Combine(assemblyPath, "..", "..")
-            Logger.Debug("Server Root Path: " + rootPath);
+            //Logger.Debug("Server Root Path: " + rootPath);
             return rootPath;
            }
     }
