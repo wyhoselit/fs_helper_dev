@@ -1,17 +1,25 @@
 ﻿@using Foreshow.Helper
 @inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
 @{
-    ViewBag.Title = "Connector Config Detail";
+    ViewBag.Title = "Configuration";
 }
-    <!-- Content Header (Page header) -->
+
+@section Scripts {
+    <script src="~/scripts/angular.min.js"></script>
+
+}
+
+
+
+<!-- Content Header (Page header) -->
 <section class="content-header">
     <h1>
-        Foreshow Repository Connector Setting
-        <small>Foreshow Repository Connector</small>
+        Foreshow WebApp @ViewBag.Title
+        <small>Foreshow WebApp Configuration</small>
     </h1>
     <ol class="breadcrumb">
         <li><a href="/"><i class="fa fa-dashboard"></i> Home</a></li>
-        <li class="active">Connector Setting</li>
+        <li class="active">Configuration</li>
     </ol>
 </section>
 <!-- Main content -->
@@ -20,26 +28,138 @@
 <section class="content">
     <!-- Your Page Content Here -->
 
-    <div class="row">
-        <div class="box box-warning box-solid">
-            <div class="box-header with-border">
-                <h3 class="box-title">Collapsable</h3>
 
-                <div class="box-tools pull-right">
-                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
-                        <i class="fa fa-minus"></i>
-                    </button>
+    <div class="row" ng-app>
+        <div class="col-xs-12">
+            <div class="box box-success box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">WebApp Setting</h3>
+
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <!-- /.box-tools -->
                 </div>
-                <!-- /.box-tools -->
-            </div>
-            <!-- /.box-header -->
-            <div class="box-body" style="display: block;">
-                The body of the box
-            </div>
-            <!-- /.box-body -->
-        </div>
+                <!-- /.box-header -->
+                <div class="box-body" style="display: block;">
+                    <!--Setting -->
+                    <div class="overlay">
+                        <i class="fa fa-refresh fa-spin"></i>
+                    </div>
 
+                    <form role="form">
+                        <div class="box-body">
+                            <div class="form-group">
+                                <label for="exampleInputEmail1">Email address</label>
+                                <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email">
+                            </div>
+                            <div class="form-group">
+                                <label for="exampleInputPassword1">Password</label>
+                                <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
+                            </div>
+                            <div class="form-group">
+                                <label for="exampleInputFile">File input</label>
+                                <input type="file" id="exampleInputFile">
+
+                                <p class="help-block">Example block-level help text here.</p>
+                            </div>
+                            <div class="checkbox">
+                                <label>
+                                    <input type="checkbox"> Check me out
+                                </label>
+                            </div>
+                        </div>
+                        <!-- /.box-body -->
+
+                        <div class="box-footer">
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </div>
+                    </form>
+
+
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
     </div>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-default box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Nagios Connector Setting</h3>
+
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <!-- /.box-tools -->
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body" style="display: block;">
+
+
+
+                </div>
+                <!-- /.box-body -->
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-default box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">SCOM Connector Setting</h3>
+
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <!-- /.box-tools -->
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body" style="display: block;">
+
+
+
+                </div>
+                <!-- /.box-body -->
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xs-12">
+            <div class="box box-default box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">NetIQ Connector Setting</h3>
+
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <!-- /.box-tools -->
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body" style="display: block;">
+
+
+
+                </div>
+                <!-- /.box-body -->
+            </div>
+
+        </div>
+    </div>
+
 
     <div class="row">
         <div class="col-xs-12">
@@ -80,10 +200,10 @@
                                     <span data-bind="text: ConnectorType"></span>
 
                                     @*<select class="form-control">
-                        <option value="Nagios" @(config.ConnectorType == "Nagios" ? "selected" : "")>Nagios</option>
-                        <option value="Scom" @(config.ConnectorType == "Scom" ? "selected" : "")>Scom</option>
-                        <option value="NetIQ" @(config.ConnectorType == "NetIQ" ? "selected" : "")>NetIQ</option>
-                    </select>*@
+                                            <option value="Nagios" @(config.ConnectorType == "Nagios" ? "selected" : "")>Nagios</option>
+                                            <option value="Scom" @(config.ConnectorType == "Scom" ? "selected" : "")>Scom</option>
+                                            <option value="NetIQ" @(config.ConnectorType == "NetIQ" ? "selected" : "")>NetIQ</option>
+                                        </select>*@
 
                                     <span class="label label-success"></span>
                                 </td>
@@ -106,21 +226,3 @@
 
 </section>
 <!-- /.content -->
-@{
-    var data = StringExtensions.ToJson(Model);
-}
-
-@section Scripts {
-    <script src="~/scripts/knockout-3.4.0.js"></script>
-    <script src="~/scripts/knockout.mapping-latest.js"></script> 
-    <script src="~/scripts/fsconnectorconfigviewmodel.js"></script>
-    <script type="text/javascript">
-        //http://knockoutjs.com/documentation/foreach-binding.html
-        var fsConnectorConfigViewModelList = new FsConnectorConfigViewModelList(@Html.Raw(data));
-        ko.applyBindings(fsConnectorConfigViewModelList);
-    
-    </script>
-
-    <!-- FastClick -->
-    <script src="/adminlte2/plugins/fastclick/fastclick.js"></script>
-}
