@@ -9,7 +9,17 @@
 
     function webAppConfigController() {
         var viewModel = this;
-        viewModel.name = "Slowhand";
+
+        viewModel.trips = [
+		{
+		    name: "Test Trip",
+		    created: new Date()
+		},
+		{
+		    name: "World Trip",
+		    created: new Date()
+		}
+        ];
     }
 
 })();

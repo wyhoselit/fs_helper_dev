@@ -29,7 +29,7 @@
     <!-- Your Page Content Here -->
 
 
-    <div class="row" ng-controller="webAppConfigController as vm" >
+    <div class="row" ng-controller="webAppConfigController as vm">
         <div class="col-xs-12">
             <div class="box box-success box-solid">
                 <div class="box-header with-border">
@@ -46,6 +46,13 @@
                 <div class="box-body" style="display: block;">
                     <!--Setting -->
 
+                    <table class="table table-responsive table-striped">
+                        <tr ng-repeat="trip in vm.trips">
+                            <td> {{trip.name}}</td>
+                            <td>{{trip.created | date:'MM/dd/yyyy'}}</td>
+                            <td><a href="#" class="btn btn-sm btn-primary">Manage</a></td>
+                        </tr>
+                    </table>
                     <form role="form">
                         <div class="box-body">
                             <div class="form-group">
