@@ -43,6 +43,26 @@ namespace Foreshow.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        public static string TruncString(this string org, int threshold)
+        {
+            return (org.Length > threshold) ? org.Substring(0, threshold) + "..." : org;
+        }
+
+        public static string TruncStringWithLast(this string org, int threshold, int last)
+        {
+            try
+            {
+                return (org.Length > threshold) ?
+                org.Substring(0, threshold - last) + "..." +
+                org.Substring(org.Length - last, last)
+                : org;
+            }
+            catch (Exception)
+            {
+                return org.TruncString(threshold);
+            }
+            
+        }
 
         public static string ToUtf8(this string str)
         {

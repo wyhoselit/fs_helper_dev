@@ -108,7 +108,7 @@
             using (var reader = new StreamReader(stream))
             {
                 var content = reader.ReadToEnd();
-                Logger.Debug(content);
+                Logger.Debug(content.TruncString(200));
             }
         }
         private void StopWatchStop(NancyContext ctx)
@@ -156,16 +156,16 @@
         protected override void ConfigureConventions(NancyConventions nancyConventions)
         {
             base.ConfigureConventions(nancyConventions);
+
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("lib"));
             //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("dist"));
             nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Fonts"));
             nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Scripts"));
             //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("js"));
             //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("plugins"));
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Font-Awesome", @"Content/Font-Awesome"));
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("ionicons", @"Content/ionicons"));
-
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("sbadmin2", @"Content/sbadmin2"));
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("AdminLTE2", @"Content/AdminLTE2"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Font-Awesome", @"lib/Font-Awesome"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("ionicons", @"lib/ionicons"));
+            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("AdminLTE2", @"lib/AdminLTE"));
         }
 
 #if DEBUG

@@ -108,6 +108,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Scom.Repository", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Scom.RepositoryTests", "FSHelper.SCOM\FSHelper.Scom.RepositoryTests\FSHelper.Scom.RepositoryTests.csproj", "{77820B2E-6825-428D-8E25-AE3D6741E048}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Scom.Models", "FSHelper.SCOM\FSHelper.Scom.Models\FSHelper.Scom.Models.csproj", "{DD328759-911D-45CE-8C4B-F34498053207}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -292,6 +294,12 @@ Global
 		{77820B2E-6825-428D-8E25-AE3D6741E048}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{77820B2E-6825-428D-8E25-AE3D6741E048}.Release|Any CPU.Build.0 = Release|Any CPU
 		{77820B2E-6825-428D-8E25-AE3D6741E048}.Release|x86.ActiveCfg = Release|Any CPU
+		{DD328759-911D-45CE-8C4B-F34498053207}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DD328759-911D-45CE-8C4B-F34498053207}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DD328759-911D-45CE-8C4B-F34498053207}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{DD328759-911D-45CE-8C4B-F34498053207}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DD328759-911D-45CE-8C4B-F34498053207}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DD328759-911D-45CE-8C4B-F34498053207}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -335,6 +343,7 @@ Global
 		{6CE7B8BD-78B6-47C7-AC4B-67B03AD6C355} = {E795395A-B25C-4694-BEB4-68F67448136F}
 		{DB3C6662-AE3B-42A5-A493-A1BA5AECE279} = {BA65BDBC-77D3-49CE-9A2A-24DF661E589D}
 		{77820B2E-6825-428D-8E25-AE3D6741E048} = {BA65BDBC-77D3-49CE-9A2A-24DF661E589D}
+		{DD328759-911D-45CE-8C4B-F34498053207} = {BA65BDBC-77D3-49CE-9A2A-24DF661E589D}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.2\lib\NET35

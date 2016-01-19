@@ -4,7 +4,7 @@
 }
 
 @section Scripts {
-    <script src="~/scripts/angular.min.js"></script>
+    <script src="~/lib/angular/angular.min.js"></script>
     <script src="~/scripts/app-webAppConfig.js"></script>
     <script src="~/Scripts/webAppConfigController.js"></script>
 }
@@ -27,15 +27,13 @@
 
 <section class="content" ng-app="app-webAppConfig">
     <!-- Your Page Content Here -->
-    <div class="row" >
-        {{ vm.name }}
-    </div>
+
 
     <div class="row" ng-controller="webAppConfigController as vm" >
         <div class="col-xs-12">
             <div class="box box-success box-solid">
                 <div class="box-header with-border">
-                    <h3 class="box-title">WebApp Setting </h3>
+                    <h3 class="box-title">WebApp Setting - {{ vm.name }}</h3>
 
                     <div class="box-tools pull-right">
                         <button type="button" class="btn btn-box-tool" data-widget="collapse">
