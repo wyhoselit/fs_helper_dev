@@ -2,7 +2,12 @@
 {
     #region
 
+    using System.Diagnostics;
     using System.IO;
+    using System.Reflection;
+    using System.Web;
+
+    using Foreshow.Helper;
 
     using FsWeb.Repository;
     using FsWeb.WebApp.Helpers;
@@ -17,10 +22,14 @@
     using Nancy.Diagnostics;
     using Nancy.TinyIoc;
 
+    using Newtonsoft.Json;
+
     #endregion
 
     public class Bootstrapper : DefaultNancyBootstrapper
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         // The bootstrapper enables you to reconfigure the composition of the framework,
         // by overriding the various methods and properties.
         // For more information https://github.com/NancyFx/Nancy/wiki/Bootstrapper
@@ -49,9 +58,75 @@
         //Todo: cache all Data here. timer
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
+        //https://github.com/OmniSharp/omnisharp-server/blob/master/OmniSharp/Bootstrapper.cs
+            //fantastic example of logging incoming and outgoing web requests.
+            pipelines.BeforeRequest += this.StopWatchStart;
+            pipelines.AfterRequest += this.StopWatchStop;
+            pipelines.BeforeRequest += LogRequest;
+            pipelines.AfterRequest += LogResponse;
+            pipelines.OnError.AddItemToEndOfPipeline(
+                (ctx, ex) =>
+                    {
+                        Logger.Error("Nancy Error", ex);
+                        return null;
+                    });
+
             StaticConfiguration.EnableRequestTracing = true;
             base.ApplicationStartup(container,pipelines);
             XmlConfigurator.Configure();
+        }
+
+
+        public Response LogRequest(NancyContext ctx)
+        {
+            Logger.Debug("************ Request ************");
+            Logger.Debug("{0} - {1}".FormatString(ctx.Request.Method, ctx.Request.Path));
+            Logger.Debug("************ Headers ************");
+            Logger.Debug(ctx.Request.Headers.ToJsonNullIgnore());
+            Logger.Debug("************  Body ************");
+            using (var reader = new StreamReader(ctx.Request.Body))
+            {
+                var content = reader.ReadToEnd();
+                Logger.Debug(HttpUtility.UrlDecode(content));
+            }
+            ctx.Request.Body.Position = 0;
+            return null;
+        }
+
+        private void LogResponse(NancyContext ctx)
+        {
+            Logger.Debug("************  Response ************ ");
+
+            var stream = new MemoryStream();
+
+            ctx.Response.WithHeader("Access-Control-Allow-Origin", "*")
+                                        .WithHeader("Access-Control-Allow-Methods", "POST,GET")
+                                        .WithHeader("Access-Control-Allow-Headers", "Accept, Origin, Content-type");
+            ctx.Response.Contents.Invoke(stream);
+
+            stream.Position = 0;
+            using (var reader = new StreamReader(stream))
+            {
+                var content = reader.ReadToEnd();
+                Logger.Debug(content);
+            }
+        }
+        private void StopWatchStop(NancyContext ctx)
+        {
+            if (ctx.Items.ContainsKey("stopwatch"))
+            {
+                var stopWatch = (Stopwatch)ctx.Items["stopwatch"];
+                stopWatch.Stop();
+                Logger.Debug(ctx.Request.Path + " " + stopWatch.ElapsedMilliseconds + "ms");
+            }
+        }
+
+        private Response StopWatchStart(NancyContext ctx)
+        {
+            var stopWatch = new Stopwatch();
+            ctx.Items["stopwatch"] = stopWatch;
+            stopWatch.Start();
+            return null;
         }
 
         protected override void RequestStartup(TinyIoCContainer container, IPipelines pipelines, NancyContext context)
@@ -98,12 +173,17 @@
         {
             get
             {
-                StaticConfiguration.DisableErrorTraces = false;
-                StaticConfiguration.Caching.EnableRuntimeViewUpdates = true;
-                StaticConfiguration.Caching.EnableRuntimeViewDiscovery = true;
+                //StaticConfiguration.DisableErrorTraces = false;
+                //StaticConfiguration.Caching.EnableRuntimeViewUpdates = true;
+                //StaticConfiguration.Caching.EnableRuntimeViewDiscovery = true;
                 return base.InternalConfiguration;
+                //return NancyInternalConfiguration.WithOverrides(
+                //    c => c.Serializers.Insert(0, typeof(JsonSerializer)));
             }
         }
 #endif
+
+
+
     }
 }

@@ -199,6 +199,7 @@
     <Content Include="Scripts\angular-touch.min.js" />
     <Content Include="Scripts\angular.js" />
     <Content Include="Scripts\angular.min.js" />
+    <Content Include="Scripts\app-webAppConfig.js" />
     <Content Include="Scripts\bootstrap.js">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -967,6 +968,7 @@
     <Content Include="Scripts\morris-data.js" />
     <Content Include="Scripts\sb-admin-2.js" />
     <Content Include="Scripts\FsWebAppConfigViewModel.js" />
+    <Content Include="Scripts\webAppConfigController.js" />
     <Content Include="Views\home.html" />
     <EmbeddedResource Include="Views\index.cshtml" />
     <None Include="bootstrap\css\bootstrap.css.map" />

@@ -47,11 +47,20 @@
     <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
+    <None Include="DbTablesPocoClass.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>DbTablesPocoClass.cs</LastGenOutput>
+    </None>
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConnectionTools.cs" />
+    <Compile Include="DbTablesPocoClass.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>DbTablesPocoClass.tt</DependentUpon>
+    </Compile>
     <Compile Include="ICache.cs" />
     <Compile Include="InMemoryCache.cs" />
     <Compile Include="Model\DbSetting.cs" />

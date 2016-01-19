@@ -1,12 +1,12 @@
-﻿@using Foreshow.Helper
-@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
+﻿@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
 @{
     ViewBag.Title = "Configuration";
 }
 
 @section Scripts {
     <script src="~/scripts/angular.min.js"></script>
-
+    <script src="~/scripts/app-webAppConfig.js"></script>
+    <script src="~/Scripts/webAppConfigController.js"></script>
 }
 
 
@@ -25,17 +25,17 @@
 <!-- Main content -->
 
 
-<section class="content" ng-app>
+<section class="content" ng-app="app-webAppConfig">
     <!-- Your Page Content Here -->
-    <div class="row">
-        {{ "2+2=" + (2+2) }}
+    <div class="row" >
+        {{ vm.name }}
     </div>
 
-    <div class="row">
+    <div class="row" ng-controller="webAppConfigController as vm" >
         <div class="col-xs-12">
             <div class="box box-success box-solid">
                 <div class="box-header with-border">
-                    <h3 class="box-title">WebApp Setting</h3>
+                    <h3 class="box-title">WebApp Setting </h3>
 
                     <div class="box-tools pull-right">
                         <button type="button" class="btn btn-box-tool" data-widget="collapse">
