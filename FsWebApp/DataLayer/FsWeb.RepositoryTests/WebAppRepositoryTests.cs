@@ -10,23 +10,79 @@ namespace FsWeb.Repository.Tests
     using System.IO;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
+
+    using FsWeb.Models;
 
     [TestClass()]
     public class WebAppRepositoryTests
     {
+        private static IWebAppRepository _webAppRepo;
+        static WebAppRepositoryTests()
+        {
+            var dbPath = Path.Combine("App_Data", "webAppConfig.db");
+            //if (File.Exists(dbPath)) File.Delete(dbPath);
+            _webAppRepo = new WebAppRepository(dbPath);
+
+        }
         [TestMethod()]
         public void WebAppRepositoryInitTest()
         {
-            var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            if (File.Exists(dbPath)) File.Delete(dbPath);
-
-
-            WebAppRepository repo = new WebAppRepository(dbPath);
-            
-            var config = repo.GetAllRepositoryConfigs();
+            var config = _webAppRepo.GetAllRepositoryConfigs();
             Console.WriteLine(config.ToJson());
             
             
+        }
+
+        [TestMethod()]
+        public void SaveWebAppRepositoryConfigTest()
+        {
+            var config = _webAppRepo.GetRepositoryConfig();
+            config.DbCacheMinute ++;
+            var saved = _webAppRepo.SaveWebAppRepositoryConfig(config);
+            Assert.AreEqual(true, saved.Status, saved.Message);
+            Console.WriteLine(_webAppRepo.GetRepositoryConfig().ToJsonNullIgnore());
+
+        }
+
+        [TestMethod()]
+        public void SaveNagiosConfigurationTest()
+        {
+            var nagiosConnector = new NagiosConnectorConfiguration();
+            nagiosConnector.Database = "nagios";
+            nagiosConnector.Server = "localhost";
+            var saved = _webAppRepo.SaveNagiosConfiguration(
+                new NagiosConnectorConfiguration
+                    {
+                        Database = "nagios",
+                        Server = "localhost"
+                    });
+
+            Assert.AreEqual(true, saved.Status, saved.Message);
+            
+            Console.WriteLine(_webAppRepo.GetAllNagiosConfigs().ToJson());
+
+            Console.WriteLine("=============================");
+            nagiosConnector.Database = "nagios";
+            nagiosConnector.Server = "127.0.0.1";
+            _webAppRepo.SaveNagiosConfiguration(new NagiosConnectorConfiguration
+                                                    {
+                                                        Database="nagios",
+                                                        Server = "127.0.0.1"
+                                                    });
+            Assert.AreEqual(true, saved.Status, saved.Message);
+
+            Console.WriteLine(_webAppRepo.GetAllNagiosConfigs().ToJson());
+        }
+
+        [TestMethod()]
+        public void DeleteNagiosConfigurationTest()
+        {
+            var lastConfig = _webAppRepo.GetAllNagiosConfigs().Last();
+            OperationStatus saved = _webAppRepo.DeleteNagiosConfig(lastConfig);
+            Assert.AreEqual(true, saved.Status, saved.Message);
+            Console.WriteLine(_webAppRepo.GetAllNagiosConfigs().ToJson());
+
         }
     }
 }

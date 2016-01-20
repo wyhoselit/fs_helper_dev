@@ -4,6 +4,6 @@
 
     "use strict";
     //Creating the module
-    angular.module("app-webAppConfig", []);
+    angular.module("app-webAppConfig", ['ui.bootstrap']);
 
 })();

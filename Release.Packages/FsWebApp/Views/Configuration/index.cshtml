@@ -5,12 +5,16 @@
 
 @section Scripts {
     <script src="~/lib/angular/angular.min.js"></script>
+    <script src="~/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
+<script src="~/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
     <script src="~/scripts/app-webAppConfig.js"></script>
     <script src="~/Scripts/webAppConfigController.js"></script>
 }
 
-
-
+@section Styles{
+    
+    <link href="~/lib/angular-bootstrap/ui-bootstrap-csp.css" rel="stylesheet" />
+}
 <!-- Content Header (Page header) -->
 <section class="content-header">
     <h1>
@@ -29,11 +33,13 @@
     <!-- Your Page Content Here -->
 
 
-    <div class="row" ng-controller="webAppConfigController as vm" >
+
+
+    <div class="row" ng-controller="webAppConfigController as vm">
         <div class="col-xs-12">
             <div class="box box-success box-solid">
                 <div class="box-header with-border">
-                    <h3 class="box-title">WebApp Setting - {{ vm.name }}</h3>
+                    <h3 class="box-title">WebApp Setting</h3>
 
                     <div class="box-tools pull-right">
                         <button type="button" class="btn btn-box-tool" data-widget="collapse">
@@ -44,45 +50,64 @@
                 </div>
                 <!-- /.box-header -->
                 <div class="box-body" style="display: block;">
-                    <!--Setting -->
-
-                    <form role="form">
-                        <div class="box-body">
-                            <div class="form-group">
-                                <label for="exampleInputEmail1">Email address</label>
-                                <input type="email" class="form-control" id="exampleInputEmail1" placeholder="Enter email">
-                            </div>
-                            <div class="form-group">
-                                <label for="exampleInputPassword1">Password</label>
-                                <input type="password" class="form-control" id="exampleInputPassword1" placeholder="Password">
-                            </div>
-                            <div class="form-group">
-                                <label for="exampleInputFile">File input</label>
-                                <input type="file" id="exampleInputFile">
-
-                                <p class="help-block">Example block-level help text here.</p>
-                            </div>
-                            <div class="checkbox">
-                                <label>
-                                    <input type="checkbox"> Check me out
-                                </label>
-                            </div>
+                    <!-- Error Message-->
+                    <div class="overlay" ng-show="vm.errorMessage">
+                        <div class=" alert alert-danger alert-dismissible" ng-show="vm.errorMessage">
+                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                            <h4><i class="icon fa fa-ban"></i> Error! </h4>
+                            {{ vm.errorMessage }}
                         </div>
+
+
+                    </div>
+
+                    <div class="overlay" ng-show="vm.isBusy">
+                        <i class="fa fa-refresh fa-spin"></i>
+                    </div>
+                        <!--Setting -->
+                        <form role="form" novalidate name="webAppConfigForm" ng-submit="vm.modifyConfig()">
+                            <div class="box-body">
+                                <div class="form-group">
+                                    <label for="webappCacheFolder">Cache Folder</label>
+                                    <input type="text" class="form-control"
+                                           id="webappCacheFolder"
+                                           placeholder="Enter Cache Folder"
+                                           ng-model="vm.webAppConfig.webAppCachePath"
+                                           required>
+
+                                </div>
+                                <div class="form-group">
+                                    <label for="webappCacheMinutes">Cache Data in Minutes</label>
+                                    <input type="text" class="form-control"
+                                           id="nagiosDatabase"
+                                           placeholder="Enter Default Cache Minutes"
+                                           ng-model="vm.webAppConfig.dbCacheMinute"
+                                           required>
+                                </div>
+                            </div>
+                            <!-- /.box-body -->
+
+                            <div class="box-footer">
+                                <input type="submit"
+                                       class="btn btn-primary btn-success"
+                                       value="Modify"
+                                       ng-disabled="webAppConfigForm.$invalid"/>
+
+                            </div>
+                            
+
+
+                        </form>
+
+
+
+                    </div>
                         <!-- /.box-body -->
-
-                        <div class="box-footer">
-                            <button type="submit" class="btn btn-primary">Submit</button>
-                        </div>
-                    </form>
-
-
                 </div>
-                <!-- /.box-body -->
-            </div>
         </div>
     </div>
 
-    <div class="row">
+    <div class="row" ng-controller="nagiosConfigController as vm">
         <div class="col-xs-12">
             <div class="box box-default box-solid">
                 <div class="box-header with-border">
@@ -97,6 +122,124 @@
                 </div>
                 <!-- /.box-header -->
                 <div class="box-body" style="display: block;">
+
+                    <table class="table table-responsive table-striped">
+                        <tr>
+                            <th>Active</th>
+                            <th>Server</th>
+                            <th>Port</th>
+                            <th>Database</th>
+                            <th>Username</th>
+                            <th>Password</th>
+                            <th></th>
+                        </tr>
+                        <tr ng-repeat="nagios in vm.NagiosConfigs">
+                            <td> {{nagios.active}}</td>
+                            <td> {{nagios.server}}</td>
+                            <td>{{nagios.port}}</td>
+                            <td>{{nagios.database}}</td>
+                            <td>{{nagios.username}}</td>
+                            <td>{{nagios.password}}</td>
+                            <td><a href="#" class="btn btn-sm btn-primary">Manage</a></td>
+                        </tr>
+                    </table>
+
+                    <div class="col-md-3">
+                        <div class="box box-default collapsed-box box-solid">
+                            <div class="box-header with-border">
+                                <h3 class="box-title">Add New Connector</h3>
+
+                                <div class="box-tools pull-right">
+                                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                        <i class="fa fa-plus"></i>
+                                    </button>
+                                </div>
+                                <!-- /.box-tools -->
+                            </div>
+                            <!-- /.box-header -->
+                            <div class="box-body">
+
+                                <form role="form" novalidate name="newNagiosForm" ng-submit="vm.addNagios()">
+                                    <div class="box-body">
+                                        <div class="form-group">
+
+                                            <div class="col-xs-8">
+                                                <label for="nagiosServer">Nagios Server</label>
+                                                <input type="text" class="form-control"
+                                                       id="nagiosServer"
+                                                       placeholder="Enter Nagios Mysql Server"
+                                                       ng-model="vm.newNagios.Server"
+                                                       required>
+                                            </div>
+                                            <div class="col-xs-4">
+                                                <label for="nagiosPort">Port</label>
+                                                <input type="text" class="form-control"
+                                                       id="nagiosPort"
+                                                       placeholder="Port"
+                                                       ng-model="vm.newNagios.Port"
+                                                       required>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="nagiosDatabase">Nagios Database</label>
+                                            <input type="text" class="form-control"
+                                                   id="nagiosDatabase"
+                                                   placeholder="Enter Nagios Database"
+                                                   ng-model="vm.newNagios.Database"
+                                                   required>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="nagiosDbPassword">Password</label>
+                                            <input type="password" class="form-control" id="nagiosDbPassword" placeholder="Password">
+                                        </div>
+                                        <div class="checkbox">
+                                            <label>
+                                                <input type="checkbox"> Active
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <!-- /.box-body -->
+
+                                    <div class="box-footer">
+                                        <input type="submit"
+                                               class="btn btn-primary btn-success"
+                                               value="Add"
+                                               ng-disabled="newNagiosForm.$invalid" />
+                                    </div>
+                                </form>
+
+                                <div ng-controller="ModalDemoCtrl">
+                                    <script type="text/ng-template" id="myModalContent.html">
+                                        <div class="modal-header">
+                                            <h3 class="modal-title">I'm a modal!</h3>
+                                        </div>
+                                        <div class="modal-body">
+                                            <ul>
+                                                <li ng-repeat="item in items">
+                                                    <a href="#" ng-click="$event.preventDefault(); selected.item = item">{{ item }}</a>
+                                                </li>
+                                            </ul>
+                                            Selected: <b>{{ selected.item }}</b>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button class="btn btn-primary" type="button" ng-click="ok()">OK</button>
+                                            <button class="btn btn-warning" type="button" ng-click="cancel()">Cancel</button>
+                                        </div>
+                                    </script>
+
+                                    <button type="button" class="btn btn-default" ng-click="open()">Open me!</button>
+                                    <button type="button" class="btn btn-default" ng-click="open('lg')">Large modal</button>
+                                    <button type="button" class="btn btn-default" ng-click="open('sm')">Small modal</button>
+                                    <button type="button" class="btn btn-default" ng-click="toggleAnimation()">Toggle Animation ({{ animationsEnabled }})</button>
+                                    <div ng-show="selected">Selection from a modal: {{ selected }}</div>
+                                </div>
+
+                                <!--body-->
+                            </div>
+                            <!-- /.box-body -->
+                        </div>
+                        <!-- /.box -->
+                    </div>
 
 
 

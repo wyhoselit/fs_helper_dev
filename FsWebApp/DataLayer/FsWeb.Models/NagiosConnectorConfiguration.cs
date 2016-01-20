@@ -2,10 +2,13 @@
 {
     #region
 
+    using System;
     using System.Collections.Generic;
     using System.ComponentModel;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
+
+    using Foreshow.Helper;
 
     #endregion
 
@@ -28,6 +31,8 @@
 
         private int _webAppRepositoryConfigId;
 
+        private DateTime _lastUpdateTime;
+        private bool _active;
         [Key]
         public int Id { get; set; }
 
@@ -35,11 +40,11 @@
         {
             get
             {
-                return _webAppRepositoryConfigId;
+                return this._webAppRepositoryConfigId;
             }
             set
             {
-                SetPropertyField("WebAppRepositoryConfigId", ref _webAppRepositoryConfigId, value);
+                SetPropertyField("WebAppRepositoryConfigId", ref this._webAppRepositoryConfigId, value);
             }
         }
 
@@ -139,6 +144,38 @@
             }
         }
 
+        public DateTime LastUpdateTime
+        {
+            get
+            {
+                return _lastUpdateTime;
+            }
+            set
+            {
+                SetPropertyField("LastUpdateTime", ref _lastUpdateTime, value);
+            }
+        }
+
+        public bool Active
+        {
+            get
+            {
+                return _active;
+            }
+            set
+            {
+                SetPropertyField("Active", ref _active, value);
+            }
+        }
+
+        public virtual string ConfigId
+        {
+            get
+            {
+                return "{0}{1}{2}{3}".FormatString(Server, Port, Database, UserName);
+            }
+        }
+
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
             //http://stackoverflow.com/questions/2246777/raise-an-event-whenever-a-propertys-value-changed
@@ -159,5 +196,6 @@
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
+
     }
 }
