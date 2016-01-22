@@ -18,13 +18,16 @@ namespace FsWeb.Repository.Tests
     public class WebAppRepositoryTests
     {
         private static IWebAppRepository _webAppRepo;
-        static WebAppRepositoryTests()
+
+        [TestInitialize]
+        public void TestInitSetup()
         {
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
             //if (File.Exists(dbPath)) File.Delete(dbPath);
             _webAppRepo = new WebAppRepository(dbPath);
 
         }
+
         [TestMethod()]
         public void WebAppRepositoryInitTest()
         {
@@ -44,6 +47,8 @@ namespace FsWeb.Repository.Tests
             Console.WriteLine(_webAppRepo.GetRepositoryConfig().ToJsonNullIgnore());
 
         }
+
+
 
         [TestMethod()]
         public void SaveNagiosConfigurationTest()
@@ -82,6 +87,17 @@ namespace FsWeb.Repository.Tests
             OperationStatus saved = _webAppRepo.DeleteNagiosConfig(lastConfig);
             Assert.AreEqual(true, saved.Status, saved.Message);
             Console.WriteLine(_webAppRepo.GetAllNagiosConfigs().ToJson());
+
+        }
+
+        [TestMethod()]
+        public void GetAllNagiosConfigsTest()
+        {
+            var nagiosConfigs =  _webAppRepo.GetAllNagiosConfigs();
+
+            Assert.AreNotEqual(0, nagiosConfigs.Count);
+
+            Console.WriteLine(nagiosConfigs.ToJson());
 
         }
     }

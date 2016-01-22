@@ -28,9 +28,9 @@
             // Nancy does not allow relative paths for static content,
             // so we make sure we have an absolute path using GetFullPath()
             var rootPath =
-                Path.GetFullPath(Path.Combine(assemblyPath));
+                Path.GetFullPath(Path.Combine(assemblyPath,"wwwroot"));
             //Path.Combine(assemblyPath, "..", "..")
-            //Logger.Debug("Server Root Path: " + rootPath);
+            Logger.Debug("Server Root Path: " + rootPath);
             return rootPath;
            }
     }

@@ -14,15 +14,12 @@
 
     using log4net;
     using log4net.Config;
-    using log4net.Repository.Hierarchy;
 
     using Nancy;
     using Nancy.Bootstrapper;
     using Nancy.Conventions;
     using Nancy.Diagnostics;
     using Nancy.TinyIoc;
-
-    using Newtonsoft.Json;
 
     #endregion
 
@@ -33,14 +30,13 @@
         // The bootstrapper enables you to reconfigure the composition of the framework,
         // by overriding the various methods and properties.
         // For more information https://github.com/NancyFx/Nancy/wiki/Bootstrapper
-       
+
         //http://www.philliphaydon.com/category/nancyfx/
         //http://simoncropp.com/embeddingviewsasresourcesinnancyfx
         //http://colinmackay.scot/2013/05/02/configuring-the-nancy-to-use-views-in-a-separate-assembly/
 
-        
         protected override IRootPathProvider RootPathProvider
-        { 
+        {
             get
             {
                 return new ServiceRootPathProvider();
@@ -55,10 +51,11 @@
                 return new DiagnosticsConfiguration { Password = "97417849" };
             }
         }
+
         //Todo: cache all Data here. timer
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
-        //https://github.com/OmniSharp/omnisharp-server/blob/master/OmniSharp/Bootstrapper.cs
+            //https://github.com/OmniSharp/omnisharp-server/blob/master/OmniSharp/Bootstrapper.cs
             //fantastic example of logging incoming and outgoing web requests.
             pipelines.BeforeRequest += this.StopWatchStart;
             pipelines.AfterRequest += this.StopWatchStop;
@@ -72,10 +69,9 @@
                     });
 
             StaticConfiguration.EnableRequestTracing = true;
-            base.ApplicationStartup(container,pipelines);
+            base.ApplicationStartup(container, pipelines);
             XmlConfigurator.Configure();
         }
-
 
         public Response LogRequest(NancyContext ctx)
         {
@@ -100,8 +96,8 @@
             var stream = new MemoryStream();
 
             ctx.Response.WithHeader("Access-Control-Allow-Origin", "*")
-                                        .WithHeader("Access-Control-Allow-Methods", "POST,GET")
-                                        .WithHeader("Access-Control-Allow-Headers", "Accept, Origin, Content-type");
+                .WithHeader("Access-Control-Allow-Methods", "POST,GET")
+                .WithHeader("Access-Control-Allow-Headers", "Accept, Origin, Content-type");
             ctx.Response.Contents.Invoke(stream);
 
             stream.Position = 0;
@@ -111,6 +107,7 @@
                 Logger.Debug(content.TruncString(200));
             }
         }
+
         private void StopWatchStop(NancyContext ctx)
         {
             if (ctx.Items.ContainsKey("stopwatch"))
@@ -147,6 +144,7 @@
         {
             //http://blog.nancyfx.org/if-youre-not-logging-youre-doing-it-all-wrong/
             base.ConfigureApplicationContainer(container);
+
             var webAppRepo = new WebAppRepository(NancyConfigHelper.GetWebAppDbPath);
             container.Register<IWebAppRepository>((c, p) => webAppRepo);
             //http://www.philhack.com/wire-up-log4net-to-nancy/
@@ -157,33 +155,34 @@
         {
             base.ConfigureConventions(nancyConventions);
 
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("lib"));
             //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("dist"));
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Fonts"));
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Scripts"));
+            //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Fonts"));
             //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("js"));
             //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("plugins"));
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Font-Awesome", @"lib/Font-Awesome"));
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("ionicons", @"lib/ionicons"));
-            nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("AdminLTE2", @"lib/AdminLTE"));
+            nancyConventions.StaticContentsConventions.Add(
+                StaticContentConventionBuilder.AddDirectory("Font-Awesome", @"lib/Font-Awesome"));
+            nancyConventions.StaticContentsConventions.Add(
+                StaticContentConventionBuilder.AddDirectory("ionicons", @"lib/ionicons"));
+            nancyConventions.StaticContentsConventions.Add(
+                StaticContentConventionBuilder.AddDirectory("AdminLTE2", @"lib/AdminLTE"));
+            nancyConventions.StaticContentsConventions.Add(
+                StaticContentConventionBuilder.AddDirectory("lib"));
+            nancyConventions.StaticContentsConventions.Add(
+                StaticContentConventionBuilder.AddDirectory("Scripts"));
+            nancyConventions.StaticContentsConventions.Add(
+                StaticContentConventionBuilder.AddDirectory("jsviews",@"jsViews"));
+
         }
 
-#if DEBUG
         protected override NancyInternalConfiguration InternalConfiguration
         {
             get
             {
-                //StaticConfiguration.DisableErrorTraces = false;
-                //StaticConfiguration.Caching.EnableRuntimeViewUpdates = true;
-                //StaticConfiguration.Caching.EnableRuntimeViewDiscovery = true;
+                StaticConfiguration.DisableErrorTraces = false;
+                StaticConfiguration.Caching.EnableRuntimeViewUpdates = true;
+                StaticConfiguration.Caching.EnableRuntimeViewDiscovery = true;
                 return base.InternalConfiguration;
-                //return NancyInternalConfiguration.WithOverrides(
-                //    c => c.Serializers.Insert(0, typeof(JsonSerializer)));
             }
         }
-#endif
-
-
-
     }
 }

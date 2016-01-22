@@ -29,24 +29,24 @@
 
         private string _cacheFolder;
 
-        private int _webAppRepositoryConfigId;
+        //private int _webAppRepositoryConfigId;
 
         private DateTime _lastUpdateTime;
         private bool _active;
         [Key]
         public int Id { get; set; }
 
-        public int WebAppRepositoryConfigId
-        {
-            get
-            {
-                return this._webAppRepositoryConfigId;
-            }
-            set
-            {
-                SetPropertyField("WebAppRepositoryConfigId", ref this._webAppRepositoryConfigId, value);
-            }
-        }
+        //public int WebAppRepositoryConfigId
+        //{
+        //    get
+        //    {
+        //        return this._webAppRepositoryConfigId;
+        //    }
+        //    set
+        //    {
+        //        SetPropertyField("WebAppRepositoryConfigId", ref this._webAppRepositoryConfigId, value);
+        //    }
+        //}
 
         public string Server
         {

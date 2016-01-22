@@ -2,7 +2,8 @@
   "name": "FsWebApp",
   "private": true,
   "dependencies": {
-    "angular": "~1.4.8",
+    "angular": "~1.4.9",
+    "angular-route": "~1.4.9",
     "angular-bootstrap": "~1.1.0",
     "AdminLTE": "admin-lte#~2.3.2",
     "bootstrap": "~3.3.6",

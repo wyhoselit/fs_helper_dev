@@ -10,6 +10,8 @@ namespace FsWeb.WebApp.Tests
 
     public class ServerDataTests
     {
+        
+
         [Test]
         public void ShouldReturnServerDataWhenExists()
         {

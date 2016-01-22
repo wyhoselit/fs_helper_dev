@@ -30,6 +30,7 @@ namespace Foreshow.Helper
     using Microsoft.Win32;
 
     using Newtonsoft.Json;
+    using Newtonsoft.Json.Serialization;
 
     #endregion
 
@@ -810,6 +811,8 @@ namespace Foreshow.Helper
                 JsonSerializerSettings settings = new JsonSerializerSettings();
                 settings.NullValueHandling = NullValueHandling.Ignore;
                 settings.Formatting = format.ToFormatting();
+                settings.ContractResolver = new CamelCasePropertyNamesContractResolver();
+
                 return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, settings);
             }
             catch (Exception ex)
@@ -836,7 +839,12 @@ namespace Foreshow.Helper
         {
             try
             {
-                return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, format.ToFormatting());
+                JsonSerializerSettings settings = new JsonSerializerSettings
+                {
+                    ContractResolver = new CamelCasePropertyNamesContractResolver()
+                };
+
+                return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, format.ToFormatting(), settings);
             }
             catch (Exception ex)
             {
@@ -849,7 +857,12 @@ namespace Foreshow.Helper
         {
             try
             {
-                return (jsonString.IsEmpty())? new T() : JsonConvert.DeserializeObject<T>(jsonString);
+                JsonSerializerSettings settings = new JsonSerializerSettings
+                {
+                    ContractResolver = new CamelCasePropertyNamesContractResolver()
+                };
+
+                return (jsonString.IsEmpty()) ? new T() : JsonConvert.DeserializeObject<T>(jsonString, settings);
             }
             catch (Exception ex)
             {

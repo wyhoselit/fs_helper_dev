@@ -20,7 +20,7 @@
 
         public WebAppRepositoryConfig()
         {
-            NagiosConfigurations = new List<NagiosConnectorConfiguration>();
+            //NagiosConfigurations = new List<NagiosConnectorConfiguration>();
         }
 
         [Key]
@@ -50,7 +50,7 @@
             }
         }
 
-        public virtual List<NagiosConnectorConfiguration> NagiosConfigurations { get; set; }
+        //public virtual List<NagiosConnectorConfiguration> NagiosConfigurations { get; set; }
 
         //http://stackoverflow.com/questions/8503825/what-is-the-correct-sql-type-to-store-a-net-timespan-with-values-240000
 

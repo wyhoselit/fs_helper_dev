@@ -17,6 +17,8 @@
 
     using Foreshow.Helper;
 
+    using FsWeb.Models;
+    using FsWeb.Repository;
     using FsWeb.WebApp.HostServices;
     using FsWeb.WebApp.Models;
     using FsWeb.WebApp.WinSetting;

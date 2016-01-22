@@ -9,6 +9,7 @@ namespace FsWeb.WebApp.Modules.Api
     using System.Reflection;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
 
     using FsWeb.Models;
     using FsWeb.Repository;
@@ -48,30 +49,24 @@ namespace FsWeb.WebApp.Modules.Api
                                 "Bindng is null?",
                                 new DefaultJsonSerializer())
                             {
-                                StatusCode = HttpStatusCode.NotAcceptable
+                                StatusCode = HttpStatusCode.BadRequest
                             };
                         }
                         var saveConfig = _webAppRepo.SaveWebAppRepositoryConfig(webAppConfig);
-                        if (saveConfig.Status)
-                        {
-                            return Response.AsJson(saveConfig.Data as WebAppRepositoryConfig);
-                        }
+                        
+                        var statusCode = saveConfig.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
 
-                        return new JsonResponse(
-                                 saveConfig,
-                                 new DefaultJsonSerializer())
-                        {
-                            StatusCode = HttpStatusCode.InternalServerError
-                        };
+                        return Response.AsJson(saveConfig, statusCode);
+
                     }
                     catch (Exception exp)
                     {
-                        return new JsonResponse(
-                               exp.Message,
-                               new DefaultJsonSerializer())
-                        {
-                            StatusCode = HttpStatusCode.NotAcceptable
-                        };
+                        Logger.Error("Faild to save WebappConfig", exp);
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException("Save WebApp Config error" + exp.Message, exp),
+                                HttpStatusCode.BadRequest);
+
                     }
                     
                     
@@ -82,31 +77,52 @@ namespace FsWeb.WebApp.Modules.Api
                     return Response.AsJson(_webAppRepo.GetAllNagiosConfigs()); 
                 };
 
-            Post["/nagios", true] = async (x, ctx) =>
+            Get["/nagios/{id:int}"] = _ =>
                 {
-                    
-                    var nagiosConfig = this.Bind<NagiosConnectorConfiguration>();
-                    if (nagiosConfig.IsNull())
+                    var configId = _.id;
+                    if (configId == null)
                     {
-                        return new JsonResponse(
-                            this.ToJson(),
-                            new DefaultJsonSerializer())
-                                                    {
-                                                        StatusCode = HttpStatusCode.NotAcceptable
-                                                    };
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
+                                HttpStatusCode.BadRequest);
                     }
 
-                    var saveStatus = _webAppRepo.SaveNagiosConfiguration(nagiosConfig);
-                    if (saveStatus.Status)
+                    return Response.AsJson(_webAppRepo
+                        .GetAllNagiosConfigs()
+                        .SingleOrDefault(w => w.Id == configId)
+                        );
+            };
+            
+            Post["/nagios", true] = async (x, ctx) =>
+                {
+                    try
                     {
-                        return Response.AsJson(saveStatus.Data as NagiosConnectorConfiguration);
+                        var nagiosConfig = this.Bind<NagiosConnectorConfiguration>();
+                        if (nagiosConfig.IsNull())
+                        {
+                            return
+                                Response.AsJson(
+                                    OperationStatus.CreateFromException("Bind error: ", new NullReferenceException()),
+                                    HttpStatusCode.BadRequest);
+                        }
+
+                        var saveStatus = _webAppRepo.SaveNagiosConfiguration(nagiosConfig);
+
+                        var statusCode = saveStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
+                        return Response.AsJson(saveStatus, statusCode);
+
                     }
-                    return new JsonResponse(
-                           saveStatus,
-                           new DefaultJsonSerializer())
+                    catch (Exception ex)
                     {
-                        StatusCode = HttpStatusCode.InternalServerError
-                    };
+                        Logger.Error("Post Nagios Error: " + ex.Message
+                            , ex);
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException("Post Nagios Error: ".Add(ex.Message), ex),
+                                HttpStatusCode.BadRequest);
+                    }
+                    
                 };
         }
         

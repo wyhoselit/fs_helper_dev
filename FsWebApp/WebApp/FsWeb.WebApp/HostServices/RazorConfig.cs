@@ -34,6 +34,13 @@
             yield return "System.Linq";
             yield return "FsWeb.Models";
             yield return "Foreshow.Helper";
+            //yield return "System.Web.Helpers";
+            //yield return "System.Web.Mvc";
+            //yield return "System.Web.Mvc.Ajax";
+            //yield return "System.Web.Mvc.Html";
+            //yield return "System.Web.Routing";
+            //yield return "System.Web.WebPages";
+
         }
         /// <summary>
         /// Configures the container using AutoRegister followed by registration

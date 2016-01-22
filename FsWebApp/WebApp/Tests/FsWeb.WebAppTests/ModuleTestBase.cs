@@ -5,6 +5,8 @@
 
     public class ModuleTestBase<TModule> where TModule: NancyModule
     {
+        ////http://alexboyd.me/2014/03/nancyfx-ef-crud/
+        /// 
         //http://peterkeating.co.uk/tips-from-my-first-experience-with-nancy/
         protected ConfigurableBootstrapper Bootstrapper;
         protected Browser Browser;

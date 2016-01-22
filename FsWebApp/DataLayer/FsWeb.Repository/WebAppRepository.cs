@@ -137,7 +137,7 @@
                     k => k.Id,
                     webAppRepositoryConfig);
                 DataContext.SaveChanges();
-
+                opStatus.Message = "WebApp Config have been saved.";
                 opStatus.Data = webAppRepositoryConfig;
                 return opStatus;
             }
@@ -164,7 +164,7 @@
             try
             {
                 //we only have one config.?
-                nagiosConfig.WebAppRepositoryConfigId = 1;
+                //nagiosConfig.WebAppRepositoryConfigId = 1;
                 DataContext.NagiosConfigurations.AddOrUpdate(
                     k => k.Id,
                     nagiosConfig
