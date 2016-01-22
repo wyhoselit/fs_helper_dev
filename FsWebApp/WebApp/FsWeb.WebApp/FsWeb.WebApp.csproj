@@ -169,7 +169,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="wwwroot\imgs\fs_logo.png" />
-    <Content Include="wwwroot\jsViews\waitCursor.html" />
+    <Content Include="wwwroot\Views\waitCursor.html" />
     <Content Include="icon.png" />
     <None Include=".bin\node.cmd" />
     <None Include="app.config">
@@ -177,6 +177,7 @@
     </None>
     <Content Include="npmPlaceholder.txt" />
     <Content Include="packages.config" />
+    <Content Include="wwwroot\Views\webappConfig\configView.html" />
     <Content Include="wwwroot\Scripts\app-webAppConfig.js" />
     <Content Include="wwwroot\Scripts\flot-data.js" />
     <Content Include="wwwroot\Scripts\FsConnectorConfigViewModel.js" />
@@ -186,8 +187,8 @@
     <Content Include="wwwroot\Scripts\FsWebAppConfigViewModel.js" />
     <Content Include="wwwroot\Scripts\simpleControls.js" />
     <Content Include="wwwroot\Scripts\webAppConfigController.js" />
-    <Content Include="wwwroot\Views\home.html" />
-    <EmbeddedResource Include="wwwroot\Views\index.cshtml" />
+    <Content Include="Views\home.html" />
+    <EmbeddedResource Include="Views\index.cshtml" />
     <None Include="bower.json" />
     <None Include="FSHelper.Log.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -195,57 +196,57 @@
     <None Include="FSWeb.Log.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <Content Include="wwwroot\Views\AdminLTE2\Form\General.cshtml" />
+    <Content Include="Views\AdminLTE2\Form\General.cshtml" />
     <None Include="Logs\FsWeblog4net.db">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="wwwroot\Scripts\mixins.less" />
     <None Include="wwwroot\Scripts\sb-admin-2.less" />
     <None Include="wwwroot\Scripts\variables.less" />
-    <EmbeddedResource Include="wwwroot\Views\AdminLTE2\index.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\AdminLTE2\_Layout.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Home\webAppConfig.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\sbsamples\index.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\sbsamples\Forms.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\sbsamples\_Navigation-Side.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\sbsamples\_Navigation-Top.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\sbsamples\_Navigation.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\sbsamples\_Layout.cshtml" />
+    <EmbeddedResource Include="Views\AdminLTE2\index.cshtml" />
+    <EmbeddedResource Include="Views\AdminLTE2\_Layout.cshtml" />
+    <EmbeddedResource Include="Views\Home\webAppConfig.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\index.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\Forms.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Navigation-Side.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Navigation-Top.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Navigation.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Layout.cshtml" />
     <Content Include="web.config">
       <SubType>Designer</SubType>
     </Content>
     <None Include="FSDeveloperSigned.snk" />
-    <EmbeddedResource Include="wwwroot\Views\_ViewStart.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Shared\_Layout.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\AdminLTE2\_ViewStart.cshtml" />
-    <Content Include="wwwroot\Views\Connector\Add.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Connector\index.cshtml" />
-    <None Include="wwwroot\Views\AdminLTE2\Charts\Inline.cshtml" />
-    <None Include="wwwroot\Views\AdminLTE2\Charts\Flot.cshtml" />
-    <None Include="wwwroot\Views\AdminLTE2\Charts\ChartJS.cshtml" />
-    <Content Include="wwwroot\Views\AdminLTE2\Examples\Register.cshtml" />
-    <None Include="wwwroot\Views\AdminLTE2\Form\Advanced.cshtml" />
-    <None Include="wwwroot\Views\AdminLTE2\Form\Editors.cshtml" />
-    <Content Include="wwwroot\Views\Admin\Add.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Admin\index.cshtml" />
-    <Content Include="wwwroot\Views\AdminLTE2\Tables\Simple.cshtml" />
-    <Content Include="wwwroot\Views\AdminLTE2\Tables\Data.cshtml" />
-    <Content Include="wwwroot\Views\AdminLTE2\UI\General.cshtml" />
-    <Content Include="wwwroot\Views\AdminLTE2\UI\Icons.cshtml" />
-    <Content Include="wwwroot\Views\AdminLTE2\UI\Buttons.cshtml" />
-    <Content Include="wwwroot\Views\AdminLTE2\UI\Sliders.cshtml" />
-    <Content Include="wwwroot\Views\AdminLTE2\UI\Timeline.cshtml" />
-    <Content Include="wwwroot\Views\AdminLTE2\UI\Modals.cshtml" />
-    <None Include="wwwroot\Views\AdminLTE2\widgets.cshtml" />
-    <None Include="wwwroot\Views\AdminLTE2\_ControlSidebar.cshtml" />
-    <None Include="wwwroot\Views\AdminLTE2\_MainSidebar.cshtml" />
-    <None Include="wwwroot\Views\AdminLTE2\_NavigationTop.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Admin\Detail.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Connector\Details.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Configuration\index.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Shared\_MainSidebar.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Shared\_MainHeader.cshtml" />
-    <EmbeddedResource Include="wwwroot\Views\Shared\_ControlSidebar.cshtml" />
+    <EmbeddedResource Include="Views\_ViewStart.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_Layout.cshtml" />
+    <EmbeddedResource Include="Views\AdminLTE2\_ViewStart.cshtml" />
+    <Content Include="Views\Connector\Add.cshtml" />
+    <EmbeddedResource Include="Views\Connector\index.cshtml" />
+    <None Include="Views\AdminLTE2\Charts\Inline.cshtml" />
+    <None Include="Views\AdminLTE2\Charts\Flot.cshtml" />
+    <None Include="Views\AdminLTE2\Charts\ChartJS.cshtml" />
+    <Content Include="Views\AdminLTE2\Examples\Register.cshtml" />
+    <None Include="Views\AdminLTE2\Form\Advanced.cshtml" />
+    <None Include="Views\AdminLTE2\Form\Editors.cshtml" />
+    <Content Include="Views\Admin\Add.cshtml" />
+    <EmbeddedResource Include="Views\Admin\index.cshtml" />
+    <Content Include="Views\AdminLTE2\Tables\Simple.cshtml" />
+    <Content Include="Views\AdminLTE2\Tables\Data.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\General.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Icons.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Buttons.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Sliders.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Timeline.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Modals.cshtml" />
+    <None Include="Views\AdminLTE2\widgets.cshtml" />
+    <None Include="Views\AdminLTE2\_ControlSidebar.cshtml" />
+    <None Include="Views\AdminLTE2\_MainSidebar.cshtml" />
+    <None Include="Views\AdminLTE2\_NavigationTop.cshtml" />
+    <EmbeddedResource Include="Views\Admin\Detail.cshtml" />
+    <EmbeddedResource Include="Views\Connector\Details.cshtml" />
+    <EmbeddedResource Include="Views\Configuration\index.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_MainSidebar.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_MainHeader.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_ControlSidebar.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>web.config</DependentUpon>
     </None>
@@ -300,6 +301,7 @@
   <PropertyGroup>
     <PostBuildEvent>xcopy /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
 xcopy /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
 md "$(TargetDir)FsLibs\"
 echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
@@ -331,7 +333,7 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
   <Import Project="..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets" Condition="Exists('..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets')" />
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
+      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

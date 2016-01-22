@@ -159,18 +159,22 @@
             //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("Fonts"));
             //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("js"));
             //nancyConventions.StaticContentsConventions.Add(StaticContentConventionBuilder.AddDirectory("plugins"));
+
             nancyConventions.StaticContentsConventions.Add(
-                StaticContentConventionBuilder.AddDirectory("Font-Awesome", @"lib/Font-Awesome"));
-            nancyConventions.StaticContentsConventions.Add(
-                StaticContentConventionBuilder.AddDirectory("ionicons", @"lib/ionicons"));
-            nancyConventions.StaticContentsConventions.Add(
-                StaticContentConventionBuilder.AddDirectory("AdminLTE2", @"lib/AdminLTE"));
-            nancyConventions.StaticContentsConventions.Add(
-                StaticContentConventionBuilder.AddDirectory("lib"));
-            nancyConventions.StaticContentsConventions.Add(
-                StaticContentConventionBuilder.AddDirectory("Scripts"));
-            nancyConventions.StaticContentsConventions.Add(
-                StaticContentConventionBuilder.AddDirectory("jsviews",@"jsViews"));
+                StaticContentConventionBuilder.AddDirectory("/", @"wwwroot"));
+            //nancyConventions.StaticContentsConventions.Add(
+            //StaticContentConventionBuilder.AddDirectory("Font-Awesome", @"wwwroot/lib/Font-Awesome"));
+            //nancyConventions.StaticContentsConventions.Add(
+            //    StaticContentConventionBuilder.AddDirectory("ionicons", @"wwwroot/lib/ionicons"));
+            //nancyConventions.StaticContentsConventions.Add(
+            //    StaticContentConventionBuilder.AddDirectory("AdminLTE2", @"wwwroot/lib/AdminLTE"));
+
+            //nancyConventions.StaticContentsConventions.Add(
+            //    StaticContentConventionBuilder.AddDirectory("lib"));
+            //nancyConventions.StaticContentsConventions.Add(
+            //    StaticContentConventionBuilder.AddDirectory("Scripts"));
+            //nancyConventions.StaticContentsConventions.Add(
+            //    StaticContentConventionBuilder.AddDirectory("jsviews",@"jsViews"));
 
         }
 

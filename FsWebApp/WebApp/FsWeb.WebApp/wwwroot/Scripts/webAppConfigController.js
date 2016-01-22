@@ -24,7 +24,7 @@
             vm.errorMessage = "Failed to Load Data." + error;
         }
             ).finally(function () {
-                //vm.isBusy = false;
+                vm.isBusy = false;
             });
         //add Nagios
         vm.newNagios = {};
@@ -70,14 +70,13 @@
         $http.get("/api/config")
             .then(function (response){
                 //Success
-
                 angular.copy(response.data, vm.webAppConfig);
             }, function (error) {
                 //Failure
                 vm.errorMessage = "Failed to Load Data." + error;
             }
             ).finally(function () {
-                //vm.isBusy = false;
+                vm.isBusy = false;
             });
 
 

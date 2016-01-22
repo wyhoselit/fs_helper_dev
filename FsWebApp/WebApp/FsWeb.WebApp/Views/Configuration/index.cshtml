@@ -5,13 +5,14 @@
 
 @section Scripts {
     <script src="/lib/angular/angular.min.js"></script>
+    <script src="~/lib/angular-route/angular-route.min.js"></script>
     <script src="/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
 <script src="/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
     <script src="/scripts/app-webAppConfig.js"></script>
     <script src="/Scripts/webAppConfigController.js"></script>
     <script src="/scripts/simplecontrols.js"></script>
         <!-- iCheck 1.0.1 -->
-<script src="/adminlte2/plugins/iCheck/icheck.min.js"></script>
+<script src="/lib/adminlte/plugins/iCheck/icheck.min.js"></script>
     <script language="javascript">
         $(function () {            'use strict';        //iCheck for checkbox and radio inputs
         $('input[type="checkbox"].minimal, input[type="radio"].minimal').iCheck({
@@ -23,7 +24,7 @@
 
 @section Styles{
         <!-- iCheck for checkboxes and radio inputs -->
-    <link rel="stylesheet" href="/adminlte2/plugins/iCheck/all.css">
+    <link rel="stylesheet" href="/lib/adminlte/plugins/iCheck/all.css">
     <link href="/lib/angular-bootstrap/ui-bootstrap-csp.css" rel="stylesheet" />
 }
 <!-- Content Header (Page header) -->
@@ -43,80 +44,10 @@
 <section class="content" ng-app="app-webAppConfig">
     <!-- Your Page Content Here -->
 
+    <div ng-view></div>
 
 
 
-    <div class="row" ng-controller="webAppConfigController as vm">
-        <div class="col-xs-12">
-            <div class="box box-success box-solid">
-                <div class="box-header with-border">
-                    <h3 class="box-title">WebApp Setting</h3>
-
-                    <div class="box-tools pull-right">
-                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
-                            <i class="fa fa-minus"></i>
-                        </button>
-                    </div>
-                    <!-- /.box-tools -->
-                </div>
-                <!-- /.box-header -->
-                <div class="box-body" style="display: block;">
-                    <!-- Error Message-->
-                    <div class="overlay" ng-show="vm.errorMessage">
-                        <div class=" alert alert-danger alert-dismissible" ng-show="vm.errorMessage">
-                            <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
-                            <h4><i class="icon fa fa-ban"></i> Error! </h4>
-                            {{ vm.errorMessage }}
-                        </div>
-
-
-                    </div>
-                    <div class="overlay" ng-show="vm.isBusy">
-                        <i class="fa fa-refresh fa-spin"></i>
-                    </div>
-                    <wait-cursor displayWhen="vm.isBusy"></wait-cursor>
-                    <!--Setting -->
-                        <form role="form" novalidate name="webAppConfigForm" ng-submit="vm.modifyConfig()">
-                            <div class="box-body">
-                                <div class="form-group">
-                                    <label for="webappCacheFolder">Cache Folder</label>
-                                    <input type="text" class="form-control"
-                                           id="webappCacheFolder"
-                                           placeholder="Enter Cache Folder"
-                                           ng-model="vm.webAppConfig.webAppCachePath"
-                                           required>
-
-                                </div>
-                                <div class="form-group">
-                                    <label for="webappCacheMinutes">Cache Data in Minutes</label>
-                                    <input type="text" class="form-control"
-                                           id="nagiosDatabase"
-                                           placeholder="Enter Default Cache Minutes"
-                                           ng-model="vm.webAppConfig.dbCacheMinute"
-                                           required>
-                                </div>
-                            </div>
-                            <!-- /.box-body -->
-
-                            <div class="box-footer">
-                                <input type="submit"
-                                       class="btn btn-primary btn-success"
-                                       value="Modify"
-                                       ng-disabled="webAppConfigForm.$invalid"/>
-
-                            </div>
-                            
-
-
-                        </form>
-
-
-
-                    </div>
-                        <!-- /.box-body -->
-                </div>
-        </div>
-    </div>
 
     <div class="row" ng-controller="nagiosConfigController as vm">
         <div class="col-xs-12">
