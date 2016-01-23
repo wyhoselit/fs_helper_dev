@@ -1,18 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FSHelper.Nagios.Model;
-
-namespace FSHelper.Nagios.Repository
+﻿namespace FSHelper.Nagios.Repository
 {
-    public  interface INagiosRepository
+    #region
+
+    using System.Collections.Generic;
+
+    using FSHelper.Nagios.Model;
+
+    #endregion
+
+    public interface INagiosRepository
     {
         NagiosServicePerformanceViews GetAllPerformanceData { get; }
+
         NagiosServiceStateViews GetAllServiceData { get; }
 
         string AssemblyFileVersion { get; }
+
+        NagiosServicePerformanceViews GetAllPerformaceViewsFromSqLite { get; }
+
+        NagiosConfiguration NagiosConfiguration { get; }
 
         List<NagiosServicePerformanceRawView> GetPerformanceRawViews();
 
@@ -25,5 +31,15 @@ namespace FSHelper.Nagios.Repository
         NagiosServiceStateViews GetServiceStateViews();
 
         NagiosServiceStateViews GetServiceStateViews(NagiosServiceStateFilter filter);
+
+        NagiosServiceStateViews GetNagiosServicesFromSqLite();
+
+        /// <summary>
+        ///     The get nagios services data from db.
+        /// </summary>
+        /// <returns>
+        ///     The <see cref="NagiosServiceStateViews" />.
+        /// </returns>
+        NagiosServiceStateViews GetNagiosServicesDataFromDb();
     }
 }

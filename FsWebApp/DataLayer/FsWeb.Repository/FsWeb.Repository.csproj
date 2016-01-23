@@ -55,6 +55,16 @@
     <Reference Include="FSHelper.Nagios.Model">
       <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Model.dll</HintPath>
     </Reference>
+    <Reference Include="FSHelper.Nagios.Repository">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Repository.dll</HintPath>
+    </Reference>
+    <Reference Include="FSHelper.Repo.SqLite">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Repo.SqLite.dll</HintPath>
+    </Reference>
+    <Reference Include="FSHelper.Scom.Repository, Version=1.2016.16023.326, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Scom.Repo\FSHelper.Scom.Repository.dll</HintPath>
+    </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
@@ -70,14 +80,28 @@
       <HintPath>..\..\packages\System.Data.SQLite.Core.1.0.99.0\lib\net45\System.Data.SQLite.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
+    <Reference Include="UnitConversionLib">
+      <HintPath>..\..\..\Release.Packages\UnitConversionLib\UnitConversionLib.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
+    <Compile Include="Helpers\FsConfigureExtensions.cs" />
+    <Compile Include="Helpers\FsDashboardEngine.cs" />
+    <Compile Include="Helpers\FsDashboard\FsDashboardExtentions.cs" />
+    <Compile Include="Helpers\FsDashboard\FsDashboardGetDataExtension.cs" />
+    <Compile Include="Helpers\FsDashboard\FsDashboardQueryExtensions.cs" />
+    <Compile Include="Helpers\FsDashboard\StatusMappingExtensions.cs" />
+    <Compile Include="Helpers\Nagios\NagiosEngine.cs" />
+    <Compile Include="Helpers\Nagios\NagiosExtensions.cs" />
+    <Compile Include="Helpers\Scom\ScomEngine.cs" />
+    <Compile Include="Helpers\Scom\ScomExtensions.cs" />
     <Compile Include="Helpers\WebAppContextHelper.cs" />
     <Compile Include="IWeAppLogRepository.cs" />
     <Compile Include="IWebAppRepository.cs" />
@@ -92,6 +116,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
+      <Name>FsDashboard.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\FsWeb.Models\FsWeb.Models.csproj">
       <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
       <Name>FsWeb.Models</Name>

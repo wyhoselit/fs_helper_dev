@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.Repository.Configuration
+﻿namespace FsWeb.Repository.Configuration
 {
+    #region
+
+    using System;
     using System.Data.Entity;
     using System.Data.Entity.Migrations;
+    using System.Data.SQLite;
     using System.IO;
+    using System.Linq;
 
     using Foreshow.Helper;
 
@@ -16,29 +15,47 @@ namespace FsWeb.Repository.Configuration
     using FsWeb.Repository.Helpers;
 
     using SQLite.CodeFirst;
+
+    #endregion
+
     //https://github.com/msallin/SQLiteCodeFirst
     public class WebAppRepositoryInitializer : SqliteCreateDatabaseIfNotExists<WebAppDbContext>
     {
         public static int RequiredDatabaseVersion = 1;
+
         public WebAppRepositoryInitializer(DbModelBuilder modelBuilder)
             : base(modelBuilder)
         {
         }
 
-
         protected override void Seed(WebAppDbContext context)
         {
-            var dbFileName = ((System.Data.SQLite.SQLiteConnection)(context.Database.Connection)).FileName;
+            var dbFileName = ((SQLiteConnection)(context.Database.Connection)).FileName;
 
+            context.WebAppSettings.AddOrUpdate(
+                so => so.Name,
+                new WebAppSetting
+                    {
+                        Name = "WebAppCachePath",
+                        Value = Path.Combine(dbFileName.GetFolder(), ".Cache"),
+                        UpdateOn = DateTime.Now
+                    },
+                new WebAppSetting { Name = "DbCacheMinute", Value = "1", UpdateOn = DateTime.Now },
+                new WebAppSetting
+                    {
+                        Name = "Version",
+                        Value = this.GetType().Assembly.GetVersion().ToString(),
+                        UpdateOn = DateTime.Now
+                    },
+                new WebAppSetting { Name = "LocalDbPath", Value = dbFileName.GetFolder(), UpdateOn = DateTime.Now });
             context.WebAppRepositoryConfig.AddOrUpdate(
                 so => so.WebAppRepositoryDbPath,
                 new WebAppRepositoryConfig
-                {
-                    WebAppRepositoryDbPath = dbFileName.GetFolder(),
-                    WebAppCachePath = Path.Combine(dbFileName.GetFolder(), ".Cache"),
-                    DbCacheMinute = 1
-                }
-                );
+                    {
+                        WebAppRepositoryDbPath = dbFileName.GetFolder(),
+                        WebAppCachePath = Path.Combine(dbFileName.GetFolder(), ".Cache"),
+                        DbCacheMinute = 1
+                    });
             //context.Set<WebAppRepositoryConfig>().Add(new WebAppRepositoryConfig());
         }
 
@@ -49,7 +66,9 @@ namespace FsWeb.Repository.Configuration
             {
                 int currentVersion = 0;
                 if (webAppContext.SchemaInfoes.Count() > 0)
+                {
                     currentVersion = webAppContext.SchemaInfoes.Max(x => x.Version);
+                }
                 var sqliteHelper = new WebAppContextHelper();
                 while (currentVersion < RequiredDatabaseVersion)
                 {
@@ -58,11 +77,10 @@ namespace FsWeb.Repository.Configuration
                     {
                         webAppContext.Database.ExecuteSqlCommand(migration);
                     }
-                    webAppContext.SchemaInfoes.Add(new SchemaInfo() { Version = currentVersion });
+                    webAppContext.SchemaInfoes.Add(new SchemaInfo { Version = currentVersion });
                     webAppContext.SaveChanges();
                 }
             }
-
         }
     }
 }

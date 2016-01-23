@@ -169,6 +169,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="wwwroot\imgs\fs_logo.png" />
+    <Content Include="wwwroot\Scripts\config\netiqConfigController.js" />
+    <Content Include="wwwroot\Scripts\config\nagiosConfigController.js" />
     <Content Include="wwwroot\Views\waitCursor.html" />
     <Content Include="icon.png" />
     <None Include=".bin\node.cmd" />
@@ -177,8 +179,10 @@
     </None>
     <Content Include="npmPlaceholder.txt" />
     <Content Include="packages.config" />
+    <Content Include="wwwroot\Views\webappConfig\netiqView.html" />
+    <Content Include="wwwroot\Views\webappConfig\nagiosView.html" />
     <Content Include="wwwroot\Views\webappConfig\configView.html" />
-    <Content Include="wwwroot\Scripts\app-webAppConfig.js" />
+    <Content Include="wwwroot\Scripts\config\app-webAppConfig.js" />
     <Content Include="wwwroot\Scripts\flot-data.js" />
     <Content Include="wwwroot\Scripts\FsConnectorConfigViewModel.js" />
     <Content Include="wwwroot\Scripts\jquery-2.2.0.intellisense.js" />
@@ -186,7 +190,7 @@
     <Content Include="wwwroot\Scripts\sb-admin-2.js" />
     <Content Include="wwwroot\Scripts\FsWebAppConfigViewModel.js" />
     <Content Include="wwwroot\Scripts\simpleControls.js" />
-    <Content Include="wwwroot\Scripts\webAppConfigController.js" />
+    <Content Include="wwwroot\Scripts\config\webAppConfigController.js" />
     <Content Include="Views\home.html" />
     <EmbeddedResource Include="Views\index.cshtml" />
     <None Include="bower.json" />

@@ -13,7 +13,7 @@
                 show: "=displayWhen"
             },
             restrict: "E",
-            templateUrl: "/jsviews/waitCursor.html"
+            templateUrl: "/Views/waitCursor.html"
         }
         
     }

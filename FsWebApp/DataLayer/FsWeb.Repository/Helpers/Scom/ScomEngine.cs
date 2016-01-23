@@ -1,0 +1,56 @@
+﻿namespace FsWeb.Repository.Helpers.Scom
+{
+    using System;
+    using System.Reflection;
+
+    using Foreshow.Helper;
+
+    using FSHelper.Scom.Repository;
+    using FSHelper.Scom.Repository.Model;
+
+    using global::FsDashboard.Repository.Models;
+
+    using log4net;
+
+    public class ScomEngine
+    {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        private readonly ScomConfiguration _configuartion;
+
+        
+        public FsDbPerformanceList GetAllScomPerformance(ScomPerformanceDataFilter filter)
+        {
+            using (var scomRepo = new ScomRepository(this._configuartion))
+            {
+                var scomPerfData = scomRepo.GetPerformanceDataViews(filter);
+                return scomPerfData.ToFsDbPerformanceList(this._configuartion);
+              }
+        }
+
+
+        public ScomEngine()
+            :this(new ScomConfiguration())
+        {}
+
+        public ScomEngine(ScomConfiguration configuration)
+        {
+            if (configuration.IsNull())
+            {
+                Logger.Error("Configuration is null?");
+                throw new ArgumentException("Configuration null");
+            }
+            this._configuartion = configuration;
+
+        }
+
+        public virtual ScomConfiguration Configuration
+        {
+            get
+            {
+                return this._configuartion;
+                
+            }
+        }
+    }
+}

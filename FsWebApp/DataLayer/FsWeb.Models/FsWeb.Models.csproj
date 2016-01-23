@@ -59,6 +59,7 @@
     <Compile Include="FsConnectorConfiguration.cs" />
     <Compile Include="SchemaInfo.cs" />
     <Compile Include="WebAppRepositoryConfig.cs" />
+    <Compile Include="WebAppSetting.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
