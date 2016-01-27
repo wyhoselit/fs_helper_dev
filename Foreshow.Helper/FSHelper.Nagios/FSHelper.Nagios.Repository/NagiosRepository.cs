@@ -226,6 +226,83 @@ namespace FSHelper.Nagios.Repository
                 _nagiosConfiguration.CacheDatabaseTime);
         }
 
+        public OperationStatus GetNagiosServiceData()
+        {
+            return 
+            _cacheData.GetOrSet(
+                () =>
+                    {
+                        try
+                        {
+                            var opStatus = new OperationStatus { Status = true };
+                            var context = DataContext;
+                            
+                                // http://www.dotnet-tricks.com/Tutorial/linq/UXPF181012-SQL-Joins-with-C
+                                var serviceStateViewList = (from services in context.NagiosServices
+                                                            join serviceStatus in context.NagiousServiceStatus on
+                                                                services.ServiceObjectId equals
+                                                                serviceStatus.ServiceObjectId
+                                                            join host in context.NagiosHosts on services.HostObjectId
+                                                                equals host.HostObjectId
+                                                            join hostgroupMember in context.NagiosHostgroupMembers on
+                                                                host.HostObjectId equals hostgroupMember.HostObjectId
+                                                            join hostGroup in context.NagiosHostGroups on
+                                                                hostgroupMember.HostGroupId equals hostGroup.HostgroupId
+                                                            select
+                                                                new NagiosServiceStateView
+                                                                    {
+                                                                        HostGroup =
+                                                                            hostGroup.GroupAlias,
+                                                                        HostAddress =
+                                                                            host.HostAddress,
+                                                                        HostAlias =
+                                                                            host.HostAlias,
+                                                                        HostDisplayName =
+                                                                            host.HostDisplayName,
+                                                                        ServiceCurrentState =
+                                                                            serviceStatus
+                                                                            .CurrentState,
+                                                                        ServiceDisplayName =
+                                                                            services
+                                                                            .ServiceDisplayName,
+                                                                        ServicePerfData =
+                                                                            serviceStatus
+                                                                            .Perfdata,
+                                                                        ServiceOutput =
+                                                                            serviceStatus.Output,
+                                                                        StatusUpdateTime =
+                                                                            serviceStatus
+                                                                            .StatusUpdateTime
+                                                                    })
+                                    .ToList();
+
+                                opStatus.Data = serviceStateViewList;
+                                opStatus.Message = "Get data From Mysql . #" + serviceStateViewList.Count;
+                                return opStatus;
+
+                            
+                        }
+                        catch (Exception
+                            exp)
+                        {
+
+                            Logger.Error(
+                                "Mysql Query Error.".Add(_nagiosConfiguration.ToJsonNullIgnore(JsonFormatting.Indented)),
+                                exp);
+                            var setting = _nagiosConfiguration;
+                            setting.DbSetting.Password = _nagiosConfiguration.DbSetting.Password.Encrypt();
+                            return
+                                OperationStatus.CreateFromException(
+                                    "Get Nagios Data Error. ".Add(setting.ToJsonNullIgnore(JsonFormatting.Indented)),
+                                    exp);
+
+                        }
+                    },
+                this.GetType().FullName,
+                TimeSpan.FromSeconds(2));
+
+
+        }
         /// <summary>
         ///     The get nagios services data from db.
         /// </summary>
@@ -234,58 +311,63 @@ namespace FSHelper.Nagios.Repository
         /// </returns>
         public NagiosServiceStateViews GetNagiosServicesDataFromDb()
         {
-            try
-            {
-                using (var context = DataContext)
+                var serviceStateViewData = this.GetNagiosServiceData();
+                if (!serviceStateViewData.Status)
                 {
-                    // http://www.dotnet-tricks.com/Tutorial/linq/UXPF181012-SQL-Joins-with-C
-                    var serviceStateViewList = (from services in context.NagiosServices
-                                                join serviceStatus in context.NagiousServiceStatus on
-                                                    services.ServiceObjectId equals serviceStatus.ServiceObjectId
-                                                join host in context.NagiosHosts on services.HostObjectId equals
-                                                    host.HostObjectId
-                                                join hostgroupMember in context.NagiosHostgroupMembers on
-                                                    host.HostObjectId equals hostgroupMember.HostObjectId
-                                                join hostGroup in context.NagiosHostGroups on
-                                                    hostgroupMember.HostGroupId equals hostGroup.HostgroupId
-                                                select
-                                                    new NagiosServiceStateView
-                                                        {
-                                                            HostGroup = hostGroup.GroupAlias,
-                                                            HostAddress = host.HostAddress,
-                                                            HostAlias = host.HostAlias,
-                                                            HostDisplayName = host.HostDisplayName,
-                                                            ServiceCurrentState =
-                                                                serviceStatus.CurrentState,
-                                                            ServiceDisplayName =
-                                                                services.ServiceDisplayName,
-                                                            ServicePerfData =
-                                                                serviceStatus.Perfdata,
-                                                            ServiceOutput = serviceStatus.Output,
-                                                            StatusUpdateTime =
-                                                                serviceStatus.StatusUpdateTime
-                                                        })
-                        .ToList();
-
-                    if (serviceStateViewList.Any())
-                    {
-                        Logger.Debug("Get data From Mysql . #" + serviceStateViewList.Count);
-                        _cacheData = new InMemoryCache();
-                        return serviceStateViewList.ToNagiosServices();
-                    }
-
-                    Logger.Info("Cannot Get data from Mysql");
+                    return null;
                 }
-            }
-            catch (Exception
-                exp)
-            {
-                Logger.Error(
-                    "Mysql Query Error.".Add(_nagiosConfiguration.ToJsonNullIgnore(JsonFormatting.Indented)),
-                    exp);
-            }
+                var serviceStateViewList = serviceStateViewData.Data as List<NagiosServiceStateView>;
 
-            return null;
+                return serviceStateViewList.ToNagiosServices();
+                
+        }
+
+        public OperationStatus DbConnectionStatus
+        {
+            get
+            {
+                var nagiosData = GetNagiosServiceData();
+                if (nagiosData.Status)
+                {
+                    nagiosData.Data = (nagiosData.Data as List<NagiosServiceStateView>).Count;
+                 }
+                return nagiosData;
+            }
+        }
+
+        public OperationStatus GetDatabaseStatus
+        {
+            get
+            {
+                var opStatus = new OperationStatus { Status = true };
+                opStatus.Data =
+                    new
+                    {
+                        StatusCount = 0,
+                        PerformanceCount = 0
+                    }.ToExpando();
+
+                try
+                {
+                    opStatus.Data =
+                        new
+                        {
+                            StatusCount = this.GetServiceStateViews().Count,
+                            PerformanceCount = this.GetPerformanceRawViews().Count
+                        }.ToExpando();
+
+                    return opStatus;
+                }
+                catch (Exception ex)
+                {
+                    opStatus.Status = false;
+                    opStatus.Message = "Cannot Get Nagios Data.";
+                    opStatus.ExceptionMessage = ex.Message;
+                    return opStatus;
+                    
+                }
+                
+            }
         }
 
         /// <summary>

@@ -11,11 +11,14 @@ namespace FsWeb.Repository.Helpers.Nagios
 {
     #region
 
+    using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Reflection;
 
     using Foreshow.Helper;
+
+    using FsWeb.Models;
 
     using FSHelper.Nagios.Model;
 
@@ -31,6 +34,32 @@ namespace FsWeb.Repository.Helpers.Nagios
     public static class NagiosExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static FsNagiosConfiguration ToFsNagiosConfiguration(this NagiosConnectorConfiguration connector)
+        {
+            return new FsNagiosConfiguration
+                       {
+                           CacheDatabaseTime = TimeSpan.FromMinutes(connector.CacheDatabaseMinute) ,
+                           CacheFolder = connector.CacheFolder,
+                           MySqlServer = connector.Server,
+                           MysqlPort = connector.Port,
+                           MysqlDatabase = connector.Database,
+                           MySqlUsername = connector.UserName,
+                           MysqlPassword = connector.Password.Decrypt()
+                       };
+        }
+        public static NagiosConfiguration ToNagiosConfiguration(this NagiosConnectorConfiguration connector)
+        {
+            return new NagiosConfiguration(connector.Server,
+                connector.Port,
+                connector.Database,
+                connector.UserName,
+                connector.Password.Decrypt())
+            {
+                CacheDatabaseTime = TimeSpan.FromMinutes(connector.CacheDatabaseMinute),
+                CacheFolder = connector.CacheFolder,
+            };
+        }
 
         /// <summary>
         /// The get health state list.

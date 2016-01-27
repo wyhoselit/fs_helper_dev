@@ -1,12 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.Models
+﻿namespace FsWeb.Models
 {
+    #region
+
+    using System;
     using System.ComponentModel.DataAnnotations;
+
+    #endregion
 
     public class Log4netDebug
     {
@@ -20,6 +19,5 @@ namespace FsWeb.Models
         public string Logger { get; set; }
 
         public string Message { get; set; }
-
     }
 }

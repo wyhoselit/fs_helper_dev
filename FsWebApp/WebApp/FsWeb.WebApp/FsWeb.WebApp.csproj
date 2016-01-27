@@ -169,16 +169,31 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="wwwroot\imgs\fs_logo.png" />
+    <Content Include="wwwroot\Scripts\config\nagiosNewController.js" />
+    <Content Include="wwwroot\Scripts\config\nagiosNewFilterController.js" />
+    <Content Include="wwwroot\Scripts\config\model.js" />
+    <Content Include="wwwroot\Scripts\config\nagiosManageController.js" />
+    <Content Include="wwwroot\Scripts\config\NagiosService.js" />
     <Content Include="wwwroot\Scripts\config\netiqConfigController.js" />
     <Content Include="wwwroot\Scripts\config\nagiosConfigController.js" />
+    <Content Include="wwwroot\Scripts\optMessageControls.js" />
+    <Content Include="wwwroot\Scripts\_references.js" />
+    <Content Include="wwwroot\Views\partials\OperationStatusModal.html" />
+    <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
     <Content Include="wwwroot\Views\waitCursor.html" />
     <Content Include="icon.png" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosFilter.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosFilterForm.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosForm.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosDataSummary.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosStatusData.html" />
     <None Include=".bin\node.cmd" />
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
     <Content Include="npmPlaceholder.txt" />
     <Content Include="packages.config" />
+    <Content Include="wwwroot\Views\webappConfig\nagiosManage.html" />
     <Content Include="wwwroot\Views\webappConfig\netiqView.html" />
     <Content Include="wwwroot\Views\webappConfig\nagiosView.html" />
     <Content Include="wwwroot\Views\webappConfig\configView.html" />
@@ -337,7 +352,7 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
   <Import Project="..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets" Condition="Exists('..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets')" />
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
+      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

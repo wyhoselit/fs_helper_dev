@@ -15,6 +15,7 @@ namespace FsWeb.Repository.Helpers.Nagios
     using System.Reflection;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
 
     using FSHelper.Nagios.Model;
     using FSHelper.Nagios.Repository;
@@ -40,6 +41,34 @@ namespace FsWeb.Repository.Helpers.Nagios
         /// </summary>
         private readonly NagiosConfiguration _configuration;
 
+        public OperationStatus GetDatabaseStatus
+        {
+            get
+            {
+                using (var nagiosRepo = new NagiosRepository(this._configuration))
+                {
+                    return nagiosRepo.GetDatabaseStatus;
+                }
+            }
+            
+        }
+        public OperationStatus DbConnectionStatus
+        {
+            get
+            {
+                using (var nagiosRepo = new NagiosRepository(this._configuration))
+                {
+                    return nagiosRepo.DbConnectionStatus;
+                }
+            }
+            
+        }
+
+        public FsDbHealthStateList GetAllNagiosHealthStateData()
+        {
+            return this.GetAllNagiosHealthStateData(new NagiosServiceStateFilter());
+         }
+
         /// <summary>
         /// The get all nagios health state data.
         /// </summary>
@@ -54,6 +83,11 @@ namespace FsWeb.Repository.Helpers.Nagios
                 //Logger.Debug("GetAllNagiosHealthStateData" + nagiosHealth.Count);
                 return nagiosHealth.ToFsDbHealthStateList(this._configuration);
             }
+        }
+
+        public FsDbPerformanceList GetAllNagiosPerformanceData()
+        {
+            return GetAllNagiosPerformanceData(new NagiosServiceStateFilter());
         }
 
         public FsDbPerformanceList GetAllNagiosPerformanceData(NagiosServiceStateFilter filter)

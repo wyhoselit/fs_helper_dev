@@ -12,6 +12,7 @@ namespace FsDashboard.Repository.Models
     #region
 
     using System;
+    using System.Collections.Generic;
     using System.ComponentModel;
     using System.IO;
     using System.Reflection;
@@ -65,9 +66,13 @@ namespace FsDashboard.Repository.Models
             this._cacheFolder = Path.Combine(Path.GetTempPath(), @".Cache");
             this._configFilePath = Path.Combine(Path.GetTempPath(), "FsDashboard.conf");
             this._cacheFileName = "FsDashboard";
+            this.FsNagiosConfigurations = new List<FsNagiosConfiguration>();
+
             this.FsNagiosConfiguration = new FsNagiosConfiguration();
             this.FsNagiosConfiguration.CacheFolder = this._cacheFolder;
             this.FsNagiosConfiguration.CacheDatabaseTime = this._cacheDbTime;
+            
+            this.FsScomConfigurations = new List<FsScomConfiguration>();
             this.FsScomConfiguration = new FsScomConfiguration();
             this.FsScomConfiguration.CacheFolder = this._cacheFolder;
             this.FsScomConfiguration.CacheDatabaseTime = this._cacheDbTime;
@@ -89,7 +94,12 @@ namespace FsDashboard.Repository.Models
         /// </summary>
         public FsNagiosConfiguration FsNagiosConfiguration { get; set; }
 
+        public List<FsNagiosConfiguration> FsNagiosConfigurations { get; set; }
+
         public FsScomConfiguration FsScomConfiguration { get; set; }
+
+        public List<FsScomConfiguration> FsScomConfigurations { get; set; }
+ 
         /// <summary>
         ///     Gets or sets the alert state color.
         /// </summary>

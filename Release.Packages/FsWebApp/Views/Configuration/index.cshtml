@@ -4,29 +4,36 @@
 
 @section Scripts {
     <script src="/lib/angular/angular.min.js"></script>
-    <script src="~/lib/angular-route/angular-route.min.js"></script>
+    <script src="/lib/angular-route/angular-route.min.js"></script>
+
+    <script src="/lib/adminlte/plugins/knob/jquery.knob.js"></script>
     <script src="/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
     <script src="/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
+    <script src="/lib/ng-sortable/dist/ng-sortable.min.js"></script>
+
+    <script src="/lib/angular-ui/build/angular-ui.min.js"></script>
+
     <script src="/scripts/config/app-webAppConfig.js"></script>
+    
+
     <script src="/Scripts/config/webAppConfigController.js"></script>
     <script src="/Scripts/config/nagiosConfigController.js"></script>
     <script src="/scripts/config/netiqconfigcontroller.js"></script>
+    
+    <script src="/scripts/config/NagiosService.js"></script>
+    <script src="/scripts/config/nagiosmanagecontroller.js"></script>
+    <script src="/scripts/config/nagiosnewfiltercontroller.js"></script>
+    <script src="/scripts/config/nagiosnewcontroller.js"></script>
     <script src="/scripts/simplecontrols.js"></script>
-    <!-- iCheck 1.0.1 -->
-    <script src="/lib/adminlte/plugins/iCheck/icheck.min.js"></script>
-    <script language="javascript">
-        $(function () {            'use strict';        //iCheck for checkbox and radio inputs
-        $('input[type="checkbox"].minimal, input[type="radio"].minimal').iCheck({
-            checkboxClass: 'icheckbox_minimal-blue',
-            radioClass: 'iradio_minimal-blue'
-        });        });
-    </script>
+    <script src="/scripts/optmessagecontrols.js"></script>
 }
 
 @section Styles{
-    <!-- iCheck for checkboxes and radio inputs -->
-    <link rel="stylesheet" href="/lib/adminlte/plugins/iCheck/all.css">
     <link href="/lib/angular-bootstrap/ui-bootstrap-csp.css" rel="stylesheet"/>
+    <link href="/lib/angular-ui/build/angular-ui.min.css" rel="stylesheet"/>
+    <link href="/lib/ng-sortable/dist/ng-sortable.min.css" rel="stylesheet"/>
+    <link href="/lib/ng-sortable/dist/ng-sortable.style.min.css" rel="stylesheet"/>
+
 }
 <!-- Content Header (Page header) -->
 <section class="content-header">

@@ -13,6 +13,8 @@ namespace Foreshow.Helper
 
     using System;
     using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Dynamic;
     using System.IO;
     using System.Linq;
     using System.Reflection;
@@ -67,6 +69,16 @@ namespace Foreshow.Helper
             return string.Empty;
         }
 
+        public static ExpandoObject ToExpando(this object obj)
+        {
+            IDictionary<string, object> expando = new ExpandoObject();
+
+            foreach (PropertyDescriptor property in TypeDescriptor.GetProperties(obj.GetType()))
+                expando.Add(property.Name, property.GetValue(obj));
+
+            return expando as ExpandoObject;
+
+        }
         public static bool IsEqual<T>(this T orgObj, T compareObj)
         {
             return EqualityComparer<T>.Default.Equals(orgObj, compareObj);

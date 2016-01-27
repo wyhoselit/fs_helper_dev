@@ -10,6 +10,8 @@
 
     using Foreshow.Helper;
 
+    using Newtonsoft.Json;
+
     #endregion
 
     [Table("NagiosConfiguration")]
@@ -156,6 +158,14 @@
             }
         }
 
+        public int NumberOfStatus { get; set; }
+
+        public int NumberOfPerformance { get; set; }
+
+        public int NumberOfRetry { get; set; }
+
+        public bool CanConnect { get; set; }
+
         public bool Active
         {
             get
@@ -167,7 +177,7 @@
                 SetPropertyField("Active", ref _active, value);
             }
         }
-
+        [JsonIgnore]
         public virtual string ConfigId
         {
             get

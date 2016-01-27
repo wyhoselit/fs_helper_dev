@@ -72,58 +72,7 @@ namespace FsWeb.WebApp.Modules.Api
                     
                 };
 
-            Get["/nagios"] = _ =>
-                {
-                    return Response.AsJson(_webAppRepo.GetAllNagiosConfigs()); 
-                };
-
-            Get["/nagios/{id:int}"] = _ =>
-                {
-                    var configId = _.id;
-                    if (configId == null)
-                    {
-                        return
-                            Response.AsJson(
-                                OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
-                                HttpStatusCode.BadRequest);
-                    }
-
-                    return Response.AsJson(_webAppRepo
-                        .GetAllNagiosConfigs()
-                        .SingleOrDefault(w => w.Id == configId)
-                        );
-            };
             
-            Post["/nagios", true] = async (x, ctx) =>
-                {
-                    try
-                    {
-                        var nagiosConfig = this.Bind<NagiosConnectorConfiguration>();
-                        if (nagiosConfig.IsNull())
-                        {
-                            return
-                                Response.AsJson(
-                                    OperationStatus.CreateFromException("Bind error: ", new NullReferenceException()),
-                                    HttpStatusCode.BadRequest);
-                        }
-
-                        var saveStatus = _webAppRepo.SaveNagiosConfiguration(nagiosConfig);
-
-                        var statusCode = saveStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
-                        return Response.AsJson(saveStatus, statusCode);
-
-                    }
-                    catch (Exception ex)
-                    {
-                        Logger.Error("Post Nagios Error: " + ex.Message
-                            , ex);
-                        return
-                            Response.AsJson(
-                                OperationStatus.CreateFromException("Post Nagios Error: ".Add(ex.Message), ex),
-                                HttpStatusCode.BadRequest);
-                    }
-                    
-                };
         }
         
     }

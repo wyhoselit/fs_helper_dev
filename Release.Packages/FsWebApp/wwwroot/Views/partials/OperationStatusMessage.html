@@ -1,0 +1,58 @@
+﻿
+
+<div class="box box-solid">
+    <div class="box-header with-border">
+        <h3 class="box-title">{{title}} {{opState.status ? 'Success': 'Error' }} @ {{opState.checktime | date:'HH:mm:ss' }}</h3>
+    </div>
+    <!-- /.box-header -->
+    <div class="box-body">
+        <div class="box-group" id="accordion">
+            <!-- we are adding the .panel class so bootstrap.js collapse plugin detects it -->
+            <div class="panel box box-primary {{opState.status ? 'box-success': 'box-danger' }}">
+                <div class="box-header with-border ">
+                    <h4 class="box-title">
+                        <a onclick="return false;" data-toggle="collapse" data-parent="#message" href="#collapseOne" aria-expanded="true" class="">
+                            Message
+                        </a>
+                    </h4>
+                </div>
+                <div id="message" class="panel-collapse collapse in" aria-expanded="true">
+                    <div class="box-body">
+                        <span ng-bind="opState.message"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box box-danger" ng-show="opState.exceptionMessage">
+                <div class=" box-header with-border">
+                    <h4 class="box-title">
+                        <a onclick="return false;" data-toggle="collapse" data-parent="#accordion" href="#exceptionMessage" class="collapsed" aria-expanded="false">
+                            Exception Message
+                        </a>
+                    </h4>
+                </div>
+                <div id="exceptionMessage" class="panel-collapse collapse" aria-expanded="false" style="height: 0px;">
+                    <div class="box-body">
+                        <span ng-bind="opState.exceptionMessage"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="panel box box-danger" ng-show="opState.exceptionInnerMessage">
+                <div class=" box-header with-border">
+                    <h4 class="box-title">
+                        <a onclick="return false;" data-toggle="collapse" data-parent="#accordion" href="#exceptionInnerMessage" class="collapsed" aria-expanded="false">
+                            Exception Inner Message
+                        </a>
+                    </h4>
+                </div>
+                <div id="exceptionInnerMessage" class="panel-collapse collapse" aria-expanded="false" style="height: 0px;">
+                    <div class="box-body">
+                        <span ng-bind="opState.exceptionInnerMessage"></span>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+    <!-- /.box-body -->
+</div>

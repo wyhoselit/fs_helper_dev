@@ -65,6 +65,10 @@ namespace FSHelper.Nagios.Model
             {
                 try
                 {
+                    if (_cacheFolder.IsEmpty())
+                    {
+                        return Path.Combine(Path.GetTempPath(), ".Cache"); ; 
+                    }
                     _cacheFolder = Path.GetFullPath(_cacheFolder);
 
                     if (!Directory.Exists(_cacheFolder))

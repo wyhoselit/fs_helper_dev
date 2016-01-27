@@ -47,6 +47,10 @@
     <Reference Include="Foreshow.Helper.Repository">
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
+    <Reference Include="FSHelper.Nagios.Model, Version=1.2016.16023.326, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Model.dll</HintPath>
+    </Reference>
     <Reference Include="MySql.Data">
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.dll</HintPath>
     </Reference>
@@ -82,11 +86,17 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="Helpers\FsDashboardEngineTests.cs" />
+    <Compile Include="Helpers\Nagios\NagiosEngineTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WebAppLogRepositoryTests.cs" />
     <Compile Include="WebAppRepositoryTests.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
+      <Name>FsDashboard.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\FsWeb.Models\FsWeb.Models.csproj">
       <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
       <Name>FsWeb.Models</Name>

@@ -14,6 +14,7 @@ namespace FsWeb.WebAppTests
     using FsWeb.Models;
     using FsWeb.Repository;
     using FsWeb.WebApp.Modules.Api;
+    using FsWeb.WebApp.Modules.Modules.Api;
 
     using Nancy;
     using Nancy.Testing;
@@ -28,13 +29,16 @@ namespace FsWeb.WebAppTests
         [TestInitialize]
         public void TestInitSetup()
         {
-            var dbPath = Path.Combine("App_Data", "webAppConfig.db");
+            //var dbPath = Path.Combine("App_Data", "webAppConfig.db");
             //if (File.Exists(dbPath)) File.Delete(dbPath);
+            //var dbPath =
+            //    @"E:\Projects\FSHelper.Dev\FsWebApp\DataLayer\FsWeb.RepositoryTests\bin\Debug\App_Data\webAppConfig.db";
+            var dbPath = @"E:\WebApp\FsWebApp\App_Data\webAppDb.db";
             _webAppRepo = new WebAppRepository(dbPath);
             var bootStrapper = new ConfigurableBootstrapper(
                 w =>
                 {
-                    w.Module<ConfigurationApiModule>();
+                    w.Module<NagiosModule>();
                     w.Dependencies<IWebAppRepository>(_webAppRepo);
                 }
             );
@@ -61,16 +65,15 @@ namespace FsWeb.WebAppTests
                                        CacheDatabaseMinute = 3,
                                        Database = "nagios",
                                        Server = "127.0.0.1",
-                                       Port = 3302,
+                                       Port = 3306,
                                        UserName = "nagios",
-                                       Password = "nagios".Encrypt("foreshow")
+                                       Password = "nagios"
                                    };
             var added = _browser.Post(
                 "/api/config/nagios",
                 with =>
                     {
-                        with.JsonBody<NagiosConnectorConfiguration>(nagiosConfig
-                            );
+                        with.JsonBody(nagiosConfig);
                     });
             var addedStatus= added.Body.AsString().FromJson<OperationStatus>();
             Assert.AreEqual(HttpStatusCode.OK, added.StatusCode, "return code".Add(addedStatus.Message));

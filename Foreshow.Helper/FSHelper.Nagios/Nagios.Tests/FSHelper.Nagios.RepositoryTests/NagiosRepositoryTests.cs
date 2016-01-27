@@ -12,11 +12,13 @@ namespace FSHelper.Nagios.Repository.Tests
     #region
 
     using System;
+    using System.Data.Entity.Core.Metadata.Edm;
     using System.IO;
     using System.Linq;
     using System.Text.RegularExpressions;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
 
     using FSHelper.Nagios.Model;
     using FSHelper.Nagios.Repository.Helper;
@@ -44,6 +46,23 @@ namespace FSHelper.Nagios.Repository.Tests
             }
         }
 
+        [TestMethod]
+        public void CanConnectDataBaseTest()
+        {
+            INagiosRepository nagiosRepo = new NagiosRepository(GetNagiosConfig);
+            OperationStatus connectStatus = nagiosRepo.DbConnectionStatus;
+            Assert.AreNotEqual(false, connectStatus.Status,connectStatus.ToJson());
+            Console.WriteLine("Return: " + connectStatus.ToJson());
+        }
+
+        [TestMethod]
+        public void CheckDatabaseStatusTest()
+        {
+            INagiosRepository nagiosRepo = new NagiosRepository(GetNagiosConfig);
+            OperationStatus dbStatus = nagiosRepo.GetDatabaseStatus;
+            Assert.AreNotEqual(false, dbStatus.Status, dbStatus.ToJson());
+            Console.WriteLine("Return: " + dbStatus.ToJson());
+        }
 
         [TestMethod]
         public void GetPeformanceRawViewsFilterTest()

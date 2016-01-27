@@ -14,6 +14,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using System.Reflection;
 
     using FsWeb.Repository.Helpers.Nagios;
+    using FsWeb.Repository.Helpers.Scom;
 
     using global::FsDashboard.Repository.Models;
 
@@ -64,7 +65,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             //todo: MultiTrace
 
             perfList.AddRange(config.FsNagiosConfiguration.GetDbPerformanceList());
-            //perfList.AddRange(config.FsScomConfiguration.GetDbPerformanceList());
+            perfList.AddRange(config.FsScomConfiguration.GetDbPerformanceList());
             return perfList;
         }
     }

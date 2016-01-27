@@ -1,20 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace FsWeb.Repository
+﻿namespace FsWeb.Repository
 {
+    #region
+
+    using System.Collections.Generic;
+
     using Foreshow.Helper.Model;
 
     using FsWeb.Models;
+
+    #endregion
 
     public interface IWebAppRepository
     {
         List<WebAppRepositoryConfig> GetAllRepositoryConfigs();
 
         WebAppRepositoryConfig GetRepositoryConfig();
-
 
         WebAppRepositoryConfig Configuration { get; }
 
@@ -24,6 +24,10 @@ namespace FsWeb.Repository
 
         List<NagiosConnectorConfiguration> GetAllNagiosConfigs();
 
+        NagiosConnectorConfiguration GetNagiosConfig(int configId);
+
         OperationStatus DeleteNagiosConfig(NagiosConnectorConfiguration nagiosConfig);
+
+        OperationStatus GetNagiosConfigConnectionState(int configId);
     }
 }

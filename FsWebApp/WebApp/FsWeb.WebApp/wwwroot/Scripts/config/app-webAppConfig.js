@@ -4,9 +4,17 @@
 
     "use strict";
     //Creating the module
-    angular.module("app-webAppConfig", ["ui.bootstrap",
-        "simpleControls", "ngRoute"])
-        .config(function ($routeProvider) {
+    angular.module("app-webAppConfig", [
+        'ngRoute',
+        'as.sortable',
+        'ui.bootstrap',
+        "simpleControls",
+        "optMessageControls"
+        ])
+        .config(['$compileProvider', function ($compileProvider) {
+              $compileProvider.debugInfoEnabled(true); // testing issue #144
+          }])
+        .config(['$routeProvider', function ($routeProvider) {
 
             $routeProvider.when("/", {
                 controller: "webAppConfigController",
@@ -19,10 +27,10 @@
                 controllerAs: "vm",
                 templateUrl: "/Views/webappConfig/nagiosView.html"
             });
-            $routeProvider.when("/nagioseditor/:id", {
-                controller: "nagiosConfigController",
+            $routeProvider.when("/nagiosmanage/:id", {
+                controller: "nagiosManageController",
                 controllerAs: "vm",
-                templateUrl: "/Views/webappConfig/nagiosView.html"
+                templateUrl: "/Views/webappConfig/nagiosManage.html"
             });
 
             $routeProvider.when("/netiq", {
@@ -42,6 +50,16 @@
                     redirectTo: "/"
                 }
                 );
-        });
+        }]).
+        controller('webAppController', ['$scope', '$location', function ($scope, $location) {
+            $scope.isActive = function (viewLocation) {
+                var active = false;
+                if ($location.$$path.endsWith(viewLocation)) {
+                    active = true;
+                }
+                return active;
+            };
+
+        }]);
 
 })();

@@ -4,6 +4,8 @@
 
     using System.Collections.Generic;
 
+    using Foreshow.Helper.Model;
+
     using FSHelper.Nagios.Model;
 
     #endregion
@@ -41,5 +43,9 @@
         ///     The <see cref="NagiosServiceStateViews" />.
         /// </returns>
         NagiosServiceStateViews GetNagiosServicesDataFromDb();
+
+        Foreshow.Helper.Model.OperationStatus DbConnectionStatus { get; }
+
+        OperationStatus GetDatabaseStatus { get; }
     }
 }

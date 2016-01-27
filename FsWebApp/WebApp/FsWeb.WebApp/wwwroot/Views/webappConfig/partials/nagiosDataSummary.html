@@ -1,0 +1,73 @@
+﻿<div class="box">
+    <div class="box-header with-border">
+        <h3 class="box-title">Nagios Data Summary #{{vm.totalNumberData}}</h3>
+    </div>
+    <!-- /.box-header -->
+    <div class="box-body">
+        <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
+
+        <div class="row">
+
+            <div class="col-xs-4" style="border-right: 1px solid #f4f4f4">
+
+                <div class="small-box bg-{{vm.NagiosConnector.numberOfRetry >0 ? 'red': 'green'}}">
+                    <div class="inner">
+                        <h3 ng-bind="vm.NagiosConnector.numberOfRetry"></h3>
+
+                        <p>Number of Retry</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa fa-refresh"></i>
+                    </div>
+                    <a href="" ng-click="vm.CheckConnection();" class="small-box-footer">Try Again<i class="fa fa-refresh"></i></a>
+                </div>
+                <div>
+                    <opt-message data="vm.connectionStatus" title="Connection Status"></opt-message>
+                </div>
+
+            </div>
+
+            <div class="col-xs-4 text-center" style="border-right: 1px solid #f4f4f4">
+                <div class="box-title"># Status Data</div>
+                <div style="display:inline;width:60px;height:60px;">
+                    <canvas width="60" height="60"></canvas>
+                    <input type="text" class="knob" data-readonly="true"
+                           value="{{vm.statusPercent | number: 0}}"
+                           data-width="60"
+                           data-height="60"
+                           data-fgcolor="#39CCCC"
+                           readonly="readonly"
+                           style="width: 34px; height: 20px; position: absolute; vertical-align: middle; margin-top: 20px; margin-left: -47px; border: 0px; font-weight: bold; font-style: normal; font-variant: normal; font-stretch: normal; font-size: 12px; line-height: normal; font-family: Arial; text-align: center; color: rgb(57, 204, 204); padding: 0px; -webkit-appearance: none; background: none;">
+                </div>
+                <div class="knob-label">{{vm.NagiosConnector.numberOfStatus}}</div>
+
+            </div>
+            <div class="col-xs-4 text-center" style="border-right: 1px solid #f4f4f4">
+                <div class="box-title"># Performance Data</div>
+                <div style="display:inline;width:60px;height:60px;">
+                    <canvas width="60" height="60"></canvas>
+                    <input type="text" class="knob" data-readonly="true"
+                           value="{{vm.perfPercent | number: 0}}"
+                           data-width="60"
+                           data-height="60"
+                           data-fgcolor="#39CCCC"
+                           readonly="readonly"
+                           style="width: 34px; height: 20px; position: absolute; vertical-align: middle; margin-top: 20px; margin-left: -47px; border: 0px; font-weight: bold; font-style: normal; font-variant: normal; font-stretch: normal; font-size: 12px; line-height: normal; font-family: Arial; text-align: center; color: rgb(57, 204, 204); padding: 0px; -webkit-appearance: none; background: none;">
+                </div>
+                <div class="knob-label">{{vm.NagiosConnector.numberOfPerformance}}</div>
+
+            </div>
+        </div>
+        </div>
+    <!-- /.box-body -->
+</div>
+
+<script language="javascript">
+    $(function () {
+
+        "use strict";
+        /* jQueryKnob */
+        $(".knob").knob();
+
+    });
+</script>

@@ -103,35 +103,6 @@
     <Compile Include="Helper\Scom\ScomExtensions.cs" />
     <Compile Include="Helper\StatusMappingHelper.cs" />
     <Compile Include="IFsDashboardRepository.cs" />
-    <Compile Include="Models\AlertState.cs" />
-    <Compile Include="Models\AlertStateColor.cs" />
-    <Compile Include="Models\DashboardConfiguration.cs" />
-    <Compile Include="Models\DashboardController.cs" />
-    <Compile Include="Models\DashboardData.cs" />
-    <Compile Include="Models\FsDbGroup.cs" />
-    <Compile Include="Models\FsDbHealthState.cs" />
-    <Compile Include="Models\FsDbHealthStateFilter.cs" />
-    <Compile Include="Models\FsDbHealthStateList.cs" />
-    <Compile Include="Models\FsDbPerformance.cs" />
-    <Compile Include="Models\FsDbPerformanceFilter.cs" />
-    <Compile Include="Models\FsDbPerformanceList.cs" />
-    <Compile Include="Models\FsDbTag.cs" />
-    <Compile Include="Models\FsScomConfiguration.cs" />
-    <Compile Include="Models\FsNagiosConfiguration.cs" />
-    <Compile Include="Models\ViewModel\AlertAnalysisView.cs" />
-    <Compile Include="Models\ViewModel\AlertStateSummary.cs" />
-    <Compile Include="Models\ViewModel\FsDashboardQuery.cs" />
-    <Compile Include="Models\ViewModel\FsDashboardView.cs" />
-    <Compile Include="Models\ViewModel\FSGroupByView.cs" />
-    <Compile Include="Models\ViewModel\FsHealthStateView.cs" />
-    <Compile Include="Models\ViewModel\FsPerformanceView.cs" />
-    <Compile Include="Models\ViewModel\StatusDataItem.cs" />
-    <Compile Include="Models\ViewModel\StatusDataMappingFormat.cs" />
-    <Compile Include="Models\ViewModel\TopNAnalysisView.cs" />
-    <Compile Include="Models\ViewModel\TopNGroupAnalysisView.cs" />
-    <Compile Include="Models\ViewModel\TopNHealthStateAnalysisView.cs" />
-    <Compile Include="Models\ViewModel\TopNHealthStateGroupAnalysisView.cs" />
-    <Compile Include="Models\ViewModel\TopNPerfAnalysisView.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

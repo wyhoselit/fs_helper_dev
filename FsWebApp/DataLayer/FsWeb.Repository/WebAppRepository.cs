@@ -13,6 +13,7 @@
     using Foreshow.Helper.Repository;
 
     using FsWeb.Models;
+    using FsWeb.Repository.Helpers.Nagios;
 
     using log4net;
 
@@ -165,11 +166,11 @@
             {
                 //we only have one config.?
                 //nagiosConfig.WebAppRepositoryConfigId = 1;
+                nagiosConfig.Password = nagiosConfig.Password.Encrypt();
                 DataContext.NagiosConfigurations.AddOrUpdate(
                     k => k.Id,
                     nagiosConfig
                     );
-               
                 opStatus.RecordsAffected = DataContext.SaveChanges();
                 opStatus.Data = nagiosConfig;
                 return opStatus;
@@ -205,6 +206,49 @@
             }
         }
 
+        public NagiosConnectorConfiguration GetNagiosConfig(int configId)
+        {
+            try
+            {
+                var query = DataContext.NagiosConfigurations.SingleOrDefault(q => q.Id == configId);
+                var config = query;
+                NagiosEngine engine = new NagiosEngine(query.ToNagiosConfiguration());
+                
+                    var getDbStatus = engine.GetDatabaseStatus;
+                    if (getDbStatus.Status)
+                    {
+                        config.CanConnect = getDbStatus.Status;
+                        config.NumberOfRetry = 0;
+                        var data = (dynamic)getDbStatus.Data;
+                        
+                            config.NumberOfStatus = data.StatusCount;
+                            config.NumberOfPerformance = data.PerformanceCount;
+                    }
+                    else
+                    {
+                        var dbstatus = engine.DbConnectionStatus;
+                        config.CanConnect = dbstatus.Status;
+
+                        if (!dbstatus.Status)
+                        {
+                            config.NumberOfRetry += 1;
+                        }
+                        config.NumberOfPerformance = 0;
+                        config.NumberOfStatus = 0;
+                    }
+                
+                config.Password = config.Password.Decrypt();
+                SaveNagiosConfiguration(config);
+                return config;
+            }
+            catch (Exception ex)
+            {
+                Logger.Error("Get Nagios Config Error : Id=".Add(configId,
+                    ex.Message),ex);
+                return new NagiosConnectorConfiguration();
+                
+            }
+        }
 
         public OperationStatus DeleteNagiosConfig(NagiosConnectorConfiguration nagiosConfig)
         {
@@ -225,6 +269,43 @@
                     ), exp);
                 return OperationStatus.CreateFromException(
                     "Delete Nagios Error. ".Add(exp.Message),
+                    exp
+                    );
+            }
+        }
+
+        public OperationStatus GetNagiosConfigConnectionState(int configId)
+        {
+            var opStatus = new OperationStatus { Status = true };
+            try
+            {
+                if (configId.IsNull() || configId < 1)
+                {
+                    opStatus.Status = false;
+                    opStatus.Message = "Invalid Config Id: " + configId;
+                    return opStatus;
+                }
+
+                var query = DataContext.NagiosConfigurations.SingleOrDefault(q => q.Id == configId);
+                var config = query;
+                NagiosEngine engine = new NagiosEngine(query.ToNagiosConfiguration());
+                
+                var dbstatus = engine.DbConnectionStatus;
+                config.CanConnect = dbstatus.Status;
+
+                if (!dbstatus.Status)
+                {
+                    config.NumberOfRetry += 1;
+                }
+                config.Password = config.Password.Decrypt();
+                SaveNagiosConfiguration(config);
+
+                return dbstatus;
+            }
+            catch (Exception exp)
+            {
+                return OperationStatus.CreateFromException(
+                    "Nagios config Connection Error. ".Add(exp.Message),
                     exp
                     );
             }

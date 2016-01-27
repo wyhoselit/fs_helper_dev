@@ -30,6 +30,8 @@
 
         public DbSet<NagiosConnectorConfiguration> NagiosConfigurations { get; set; }
 
+        public DbSet<NagiosFilter> NagiosFilters { get; set; }
+
         public DbSet<SchemaInfo> SchemaInfoes { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)

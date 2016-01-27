@@ -60,7 +60,10 @@ namespace FsWeb.Repository.Tests
                 new NagiosConnectorConfiguration
                     {
                         Database = "nagios",
-                        Server = "localhost"
+                        Server = "localhost",
+                        Port = 3306,
+                        UserName = "nagios",
+                        Password = "nagios"
                     });
 
             Assert.AreEqual(true, saved.Status, saved.Message);
@@ -68,16 +71,16 @@ namespace FsWeb.Repository.Tests
             Console.WriteLine(_webAppRepo.GetAllNagiosConfigs().ToJson());
 
             Console.WriteLine("=============================");
-            nagiosConnector.Database = "nagios";
-            nagiosConnector.Server = "127.0.0.1";
-            _webAppRepo.SaveNagiosConfiguration(new NagiosConnectorConfiguration
-                                                    {
-                                                        Database="nagios",
-                                                        Server = "127.0.0.1"
-                                                    });
-            Assert.AreEqual(true, saved.Status, saved.Message);
+            //nagiosConnector.Database = "nagios";
+            //nagiosConnector.Server = "127.0.0.1";
+            //_webAppRepo.SaveNagiosConfiguration(new NagiosConnectorConfiguration
+            //                                        {
+            //                                            Database="nagios",
+            //                                            Server = "127.0.0.1"
+            //                                        });
+            //Assert.AreEqual(true, saved.Status, saved.Message);
 
-            Console.WriteLine(_webAppRepo.GetAllNagiosConfigs().ToJson());
+            //Console.WriteLine(_webAppRepo.GetAllNagiosConfigs().ToJson());
         }
 
         [TestMethod()]
@@ -100,5 +103,22 @@ namespace FsWeb.Repository.Tests
             Console.WriteLine(nagiosConfigs.ToJson());
 
         }
+
+        [TestMethod()]
+        public void GetNagiosConfigTest()
+        {
+            var nagiosConfig = _webAppRepo.GetNagiosConfig(5);
+            Assert.AreNotEqual(null, nagiosConfig);
+            Console.WriteLine(nagiosConfig.ToJson());
+        }
+
+        [TestMethod()]
+        public void GetNagiosConfigConnectionTest()
+        {
+            var nagiosConfig = _webAppRepo.GetNagiosConfigConnectionState(5);
+            Assert.AreNotEqual(false, nagiosConfig.Status, nagiosConfig.ToJson());
+            Console.WriteLine(nagiosConfig.ToJson());
+        }
+
     }
 }
