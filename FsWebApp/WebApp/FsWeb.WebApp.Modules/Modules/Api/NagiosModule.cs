@@ -55,10 +55,10 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                     nagiosConfig.NumberOfPerformance = 0;
                     nagiosConfig.NumberOfStatus = 0;
                     var saveStatus = _webAppRepo.SaveNagiosConfiguration(nagiosConfig);
-                    var updateConfig = saveStatus.Data as NagiosConnectorConfiguration;
+                    //var updateConfig = saveStatus.Data as NagiosConnectorConfiguration;
 
-                    updateConfig.Password = nagiosConfig.Password.Decrypt();
-                    saveStatus.Data = updateConfig;
+                    //updateConfig.Password = nagiosConfig.Password.Decrypt();
+                    //saveStatus.Data = updateConfig;
 
                     var statusCode = saveStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
                     return Response.AsJson(saveStatus, statusCode);
@@ -100,16 +100,20 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                             OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
                             HttpStatusCode.BadRequest);
                 }
-                OperationStatus nagiosConfigTest = _webAppRepo.GetNagiosConfigConnectionState(configId);
+                OperationStatus nagiosConfigTest = this._webAppRepo.GetNagiosConfigConnectionState((int)configId);
                 return Response.AsJson(nagiosConfigTest);
             };
 
             Get["/configtest"] = _ =>
                 {
-                    var optStatus = new OperationStatus { Status = true };
+                    var opStatus = new OperationStatus { Status = true };
                 try
                 {
                     var nagiosConfig = this.Bind<NagiosConnectorConfiguration>();
+                    nagiosConfig.Password = nagiosConfig.Password.Encrypt();
+                    opStatus = _webAppRepo.GetNagiosConfigConnectionState(nagiosConfig);
+
+                    return Response.AsJson(opStatus);
                 }
                 catch (Exception ex)
                 {
@@ -117,7 +121,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                         , ex);
                     return
                         Response.AsJson(
-                            OperationStatus.CreateFromException("Nagios Check Config Error: ".Add(ex.Message), ex)
+                            OperationStatus.CreateFromException("Nagios Check Config Error: ", ex)
                             );
                 }
             };

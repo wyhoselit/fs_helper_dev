@@ -57,6 +57,53 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
+        public async Task CheckNagiosConfigurationTest()
+        {
+            var nagiosConfig = new NagiosConnectorConfiguration
+            {
+                Active = true,
+                CacheDatabaseMinute = 3,
+                Database = "nagios",
+                Server = "127.0.0.1",
+                Port = 3306,
+                UserName = "nagios",
+                Password = "nagios"
+            };
+            var configtest = _browser.Get(
+                "/api/config/nagios/configtest",
+                with =>
+                    {
+                        with.JsonBody(nagiosConfig);
+                    }
+                );
+            var result = configtest.Body.AsString().FromJson<OperationStatus>();
+            Console.WriteLine(result.ToJson());
+        }
+
+        [TestMethod]
+        public async Task UpdateNagiosConfigurationTest()
+        {
+            var allConfig = _browser.Get("/api/config/nagios")
+                                               .Body
+                                               .DeserializeJson<List<NagiosConnectorConfiguration>>();
+            var config = allConfig.First();
+            config.Password = "nagios";
+
+            var update = _browser.Post(
+                "/api/config/nagios",
+                with =>
+                {
+                    with.JsonBody(config);
+                });
+            var updateStatus = update.Body.AsString().FromJson<OperationStatus>();
+            Console.WriteLine(update.Body.AsString());
+
+            Assert.AreEqual(HttpStatusCode.OK, update.StatusCode, "return code".Add(updateStatus.Message));
+            var configConfig = updateStatus.Data; // .FromJson<NagiosConnectorConfiguration>();
+            Console.WriteLine(configConfig.ToJson());
+        }
+
+        [TestMethod]
         public async Task AddNagiosConfigurationTest()
         {
             var nagiosConfig = new NagiosConnectorConfiguration

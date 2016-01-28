@@ -29,5 +29,7 @@
         OperationStatus DeleteNagiosConfig(NagiosConnectorConfiguration nagiosConfig);
 
         OperationStatus GetNagiosConfigConnectionState(int configId);
+
+        OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration connectorConfig);
     }
 }

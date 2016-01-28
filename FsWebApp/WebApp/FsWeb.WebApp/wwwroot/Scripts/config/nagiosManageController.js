@@ -29,7 +29,7 @@
             .then( function(responses){
                 //config
                 angular.copy(responses[0].data, vm.NagiosConnector);
-                vm.CheckConnection();
+                //vm.CheckConnection();
                        vm.SummaryData();
                        
                 //filter
@@ -59,8 +59,11 @@
             $http.get(urlBase , { cache: false })
                     .then(function (response) {
                         //Success
-                        angular.copy(response.data, vm.NagiosConnector);
-                        vm.SummaryData();
+                        if (response.data) {
+                            angular.copy(response.data, vm.NagiosConnector);
+                            vm.SummaryData();
+                        }
+                       
                     }, function (error) {
                         //Failure
                         vm.errorMessage = "Failed to Get Configuration." + error;
@@ -78,7 +81,7 @@
                         //Success
                         angular.copy(response.data, vm.connectionStatus);
                         vm.connectionStatus.checktime = new Date();
-                        vm.GetConfig();
+                        //vm.GetConfig();
                     }, function (error) {
                         //Failure
                         vm.errorMessage = "Failed to Check Connection." + error;
@@ -102,6 +105,8 @@
            vm.isBusy = true;
            vm.errorMessage = "";
            console.log("Update Nagios.");
+
+
            $http.post(url, vm.NagiosConnector)
                .then(function (response) {
                    //success
@@ -109,7 +114,7 @@
                    console.log("Update Nagios." + response.data.message );
                    vm.NagiosConnector = response.data.data;
                    vm.SummaryData();
-                   vm.CheckConnection();
+                   //vm.CheckConnection();
                },
                function (error) {
                    //failure

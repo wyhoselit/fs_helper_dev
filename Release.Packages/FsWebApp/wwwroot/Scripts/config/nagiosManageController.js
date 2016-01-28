@@ -59,8 +59,11 @@
             $http.get(urlBase , { cache: false })
                     .then(function (response) {
                         //Success
-                        angular.copy(response.data, vm.NagiosConnector);
-                        vm.SummaryData();
+                        if (response.data) {
+                            angular.copy(response.data, vm.NagiosConnector);
+                            vm.SummaryData();
+                        }
+                       
                     }, function (error) {
                         //Failure
                         vm.errorMessage = "Failed to Get Configuration." + error;
@@ -102,6 +105,8 @@
            vm.isBusy = true;
            vm.errorMessage = "";
            console.log("Update Nagios.");
+
+
            $http.post(url, vm.NagiosConnector)
                .then(function (response) {
                    //success
