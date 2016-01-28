@@ -29,7 +29,7 @@
             .then( function(responses){
                 //config
                 angular.copy(responses[0].data, vm.NagiosConnector);
-                vm.CheckConnection();
+                //vm.CheckConnection();
                        vm.SummaryData();
                        
                 //filter
@@ -81,7 +81,7 @@
                         //Success
                         angular.copy(response.data, vm.connectionStatus);
                         vm.connectionStatus.checktime = new Date();
-                        vm.GetConfig();
+                        //vm.GetConfig();
                     }, function (error) {
                         //Failure
                         vm.errorMessage = "Failed to Check Connection." + error;
@@ -114,7 +114,7 @@
                    console.log("Update Nagios." + response.data.message );
                    vm.NagiosConnector = response.data.data;
                    vm.SummaryData();
-                   vm.CheckConnection();
+                   //vm.CheckConnection();
                },
                function (error) {
                    //failure
