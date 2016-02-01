@@ -75,6 +75,14 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                 }
              };
 
+            Patch["/"] = _ =>
+                {
+                    //PluralSight Building and Securing a RESTful API for Multiple Clients in ASP.NET
+                    //JsonPatch?
+                    return null;
+                    
+                };
+
             Get["/{id:int}"] = _ =>
             {
                 var configId = _.id;

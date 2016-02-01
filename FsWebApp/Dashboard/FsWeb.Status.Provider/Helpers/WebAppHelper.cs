@@ -6,17 +6,104 @@ using System.Threading.Tasks;
 
 namespace FsWeb.Status.Provider.Helpers
 {
+    using System.ComponentModel;
     using System.IO;
+    using System.Net.Http;
+    using System.Reflection;
+    using System.Runtime.Remoting;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
     using Foreshow.Helper.Windows;
+
+    using FsWeb.Status.Provider.DataItems;
+
+    using log4net;
 
     using Microsoft.Win32;
 
     public class WebAppHelper
     {
+        private string _baseUrl;
+
+        private TimeSpan _cacheTime;
+
+        private static ICache _cacheData = new InMemoryCache();
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public WebAppHelper(string baseUrl)
+        {
+            _baseUrl = baseUrl;
+            _cacheTime = TimeSpan.FromSeconds(3);
+        }
 
 
+        public OperationStatus GetData(string id)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+                        var query = id.GetQuery();
+                        var url = "{0}/{1}".FormatString(
+                            _baseUrl.TrimEnd('/'),
+                            id.GetUrl().TrimStart('/')
+                            );
+                        return url.GetAsyncOperationStatus(query).Result;
+
+                    }, 
+                _baseUrl+id, 
+                this.CacheTime);
+        }
+
+        public OperationStatus GetData(FsDashboardItem item)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+                        var query = item.Id.GetQuery();
+                        var url = "{0}/{1}".FormatString(
+                            _baseUrl.TrimEnd('/'),
+                            item.Id.GetUrl().TrimStart('/')
+                            );
+                        return url.GetAsyncOperationStatus(query).Result;
+
+                    }, 
+                _baseUrl+item.Id, 
+                this.CacheTime);
+        }
+
+        public bool CanConnect
+        {
+            get
+            {
+                if(_baseUrl.IsEmpty()) return false;
+                
+                return  _baseUrl.GetAsyncOperationStatus().Result.Status;
+            }
+        }
+
+        public TimeSpan CacheTime
+        {
+            get
+            {
+                return this._cacheTime;
+            }
+            set
+            {
+                this.SetPropertyField("CacheTime", ref this._cacheTime, value);
+            }
+        }
+        public string BaseUrl
+        {
+            get
+            {
+                return this._baseUrl;
+            }
+            set
+            {
+                this.SetPropertyField("BaseUrl", ref this._baseUrl, value);
+            }
+        }
 
         public static string GetWebUrlFromRegistry()
         {
@@ -57,5 +144,31 @@ namespace FsWeb.Status.Provider.Helpers
 
             return webapiurl;
         }
+
+
+        #region PropertyChanged
+
+        protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
+        {
+            PropertyChangedEventHandler handler = this.PropertyChanged;
+            if (handler != null)
+            {
+                handler(this, e);
+            }
+        }
+
+        protected void SetPropertyField<T>(string propertyName, ref T field, T newValue)
+        {
+
+            if (field == null || !field.Equals(newValue))
+            {
+                field = newValue;
+                this.OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        #endregion
     }
 }

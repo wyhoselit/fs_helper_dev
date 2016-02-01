@@ -4,6 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace FsWeb.WebAppTests
 {
     using System.IO;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
@@ -11,8 +12,11 @@ namespace FsWeb.WebAppTests
     public class FunctionTests
     {
         [TestMethod]
-        public void AssemblyTests()
+        public async Task AssemblyTests()
         {
+
+
+
             Console.WriteLine("Get Version: " + System.Reflection.Assembly.GetExecutingAssembly().GetVersion());
             Console.WriteLine("Helper Path: " + System.Reflection.Assembly.GetExecutingAssembly().GetFullPath());
             Console.WriteLine("Helper FileName: " + System.Reflection.Assembly.GetExecutingAssembly().GetFileName());
@@ -23,5 +27,15 @@ namespace FsWeb.WebAppTests
             Console.WriteLine("Location: " + System.Reflection.Assembly.GetExecutingAssembly().Location);
             Console.WriteLine("AppDomain.CurrentDomain.BaseDirectory: " + AppDomain.CurrentDomain.BaseDirectory);
         }
+
+        [TestMethod]
+        public async Task TestString()
+        {
+
+        }
+
+
     }
+
+            
 }

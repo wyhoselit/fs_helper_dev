@@ -14,7 +14,7 @@
     {
         public TopNGroupAnalysisView()
         {
-            this.AlertStateSummary = new AlertStateSummary();
+            this.AlertStateSummary = new HealthStateSummary();
             this.AlertState = AlertState.Unknown;
             this.TotalCount = 0;
             this.MaintenanceCount = 0;
@@ -47,7 +47,7 @@
 
         public int MaintenanceCount;
 
-        public AlertStateSummary AlertStateSummary;
+        public HealthStateSummary AlertStateSummary;
 
         public List<FsGroupByView> FsGroupByViews;
 

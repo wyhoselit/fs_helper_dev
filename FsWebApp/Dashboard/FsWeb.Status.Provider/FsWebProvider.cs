@@ -34,6 +34,7 @@
 
         private List<DataItemSubscription> _dataItemSubscriptions = new List<DataItemSubscription>();
 
+        private WebAppHelper webAppHelper;
         /// <summary>
         ///     The _timer.
         /// </summary>
@@ -68,8 +69,14 @@
             _updateRate = 10;
             //read config.
             _webApiUrl = WebAppHelper.GetWebUrlFromRegistry();
-
+            webAppHelper = new WebAppHelper(_webApiUrl);
+            this.PropertyChanged += FsWebProvider_PropertyChanged;
             _timer.Elapsed += _timer_Elapsed;
+        }
+
+        void FsWebProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            webAppHelper = new WebAppHelper(_webApiUrl);
         }
 
         private void _timer_Elapsed(object sender, ElapsedEventArgs e)
@@ -215,7 +222,7 @@
                 // Logger.Debug("Subscribe: " + browsePath);
                 dataItemSubscription.SResult = SResult.Good;
 
-                IDataItem item = new FsDashboardItem(browsePath);
+                IDataItem item = new FsDashboardItem(ref webAppHelper, browsePath);
 
                 dataItemSubscription.DataItem = item;
 
@@ -223,7 +230,7 @@
                 _dataItemSubscriptions.Add(dataItemSubscription);
 
                 // Update First Data
-                ((FsDashboardItem)item).UpdateData();
+               ((FsDashboardItem)item).UpdateData();
             }
 
             if (itemSubscriptions.Any())

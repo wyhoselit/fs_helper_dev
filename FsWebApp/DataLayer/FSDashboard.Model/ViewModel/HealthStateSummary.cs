@@ -19,9 +19,9 @@ namespace FsDashboard.Repository.Models.ViewModel
     /// <summary>
     ///     The health state summary.
     /// </summary>
-    public class AlertStateSummary
+    public class HealthStateSummary
     {
-        public AlertStateSummary()
+        public HealthStateSummary()
         {
             this.CriticalCount = 0;
             this.WarningCount = 0;

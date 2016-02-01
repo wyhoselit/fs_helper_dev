@@ -102,7 +102,7 @@
     <Compile Include="ViewModel\FsDashboardView.cs" />
     <Compile Include="ViewModel\FsHealthStateView.cs" />
     <Compile Include="ViewModel\FsPerformanceView.cs" />
-    <Compile Include="ViewModel\AlertStateSummary.cs" />
+    <Compile Include="ViewModel\HealthStateSummary.cs" />
     <Compile Include="ViewModel\TopNAnalysisView.cs" />
     <Compile Include="ViewModel\TopNHealthStateAnalysisView.cs" />
     <Compile Include="ViewModel\TopNHealthStateGroupAnalysisView.cs" />

@@ -61,8 +61,6 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>DbTablesPocoClass.tt</DependentUpon>
     </Compile>
-    <Compile Include="ICache.cs" />
-    <Compile Include="InMemoryCache.cs" />
     <Compile Include="Model\DbSetting.cs" />
     <Compile Include="Model\MultipleDbConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -59,6 +59,8 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Cache\ICache.cs" />
+    <Compile Include="Cache\InMemoryCache.cs" />
     <Compile Include="CommonExtensions.cs" />
     <Compile Include="CommonHelper.cs" />
     <Compile Include="DB\ISQLHelper.cs" />
@@ -66,6 +68,7 @@
     <Compile Include="DebugExtensions.cs" />
     <Compile Include="FsHelper.cs" />
     <Compile Include="HelperExtensions.cs" />
+    <Compile Include="HttpClientExtensions.cs" />
     <Compile Include="ICommonHelper.cs" />
     <Compile Include="IEnumerableExtensions.cs" />
     <Compile Include="IntExtensions.cs" />
@@ -80,6 +83,7 @@
     <Compile Include="StringExtensions.cs" />
     <Compile Include="TimeExtensions.cs" />
     <Compile Include="UriHelper.cs" />
+    <Compile Include="WebApiHelpers.cs" />
     <Compile Include="Windows\FileExtensions.cs" />
     <Compile Include="Windows\FileHelper.cs" />
     <Compile Include="Windows\IFileHelper.cs" />
@@ -104,6 +108,8 @@
     <Reference Include="System.ComponentModel.Composition" />
     <Reference Include="System.Data" />
     <Reference Include="System.IO.Log" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Runtime.Caching" />
     <Reference Include="System.Security" />
     <Reference Include="System.Web" />
     <Reference Include="System.XML" />

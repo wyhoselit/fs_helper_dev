@@ -176,7 +176,7 @@ namespace FsDashboard.Repository.Helper
                 var mappingList = summaryValue.Split(",").Select(prop => prop + ".Value").ToList();
                 mappingList.AddRange(new AnalysisValue().GetPropertyToList("AnalysisValue"));
 
-                mappingList.AddRange(new AlertStateSummary().GetPropertyToList("StateSummary"));
+                mappingList.AddRange(new HealthStateSummary().GetPropertyToList("StateSummary"));
                 mappingList.AddRange(new FsHealthStateView().GetPropertyTopToList(topN, name: name, except: except));
 
                 return mappingList;
@@ -190,7 +190,7 @@ namespace FsDashboard.Repository.Helper
             var mappingList = summaryValue.Split(",").Select(prop => prop + ".Value").ToList();
             mappingList.AddRange(new AnalysisValue().GetPropertyToList("AnalysisValue"));
 
-            mappingList.AddRange(new AlertStateSummary().GetPropertyToList("StateSummary"));
+            mappingList.AddRange(new HealthStateSummary().GetPropertyToList("StateSummary"));
             mappingList.AddRange(new FsHealthStateView().GetPropertyTopGroupToList(top: topN, group: group, name: name, except: except));
 
             return mappingList;

@@ -1023,11 +1023,11 @@ namespace FsDashboard.Repository.Helper.FsDashboard
         /// The health state.
         /// </param>
         /// <returns>
-        /// The <see cref="AlertStateSummary"/>.
+        /// The <see cref="HealthStateSummary"/>.
         /// </returns>
-        public static AlertStateSummary GetHealthStateSummary(this FsDbHealthStateList healthState)
+        public static HealthStateSummary GetHealthStateSummary(this FsDbHealthStateList healthState)
         {
-            var summary = new AlertStateSummary
+            var summary = new HealthStateSummary
                             {
                                 TotalCount = healthState.Count,
                                 CriticalCount = healthState.Count(s => s.AlertState == AlertState.Critical),

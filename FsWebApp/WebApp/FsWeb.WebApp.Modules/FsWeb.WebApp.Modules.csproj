@@ -78,6 +78,7 @@
     <Compile Include="Modules\Api\HealthStateModule.cs" />
     <Compile Include="Modules\Api\NagiosModule.cs" />
     <Compile Include="Modules\Api\PerformanceModule.cs" />
+    <Compile Include="Modules\sdata\SDataModule.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -88,6 +89,10 @@
     <Folder Include="Modules\Connector\" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
+      <Name>FsDashboard.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
       <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
       <Name>FsWeb.Models</Name>
@@ -96,6 +101,9 @@
       <Project>{19a71ea4-d103-4540-954a-34e3fe86c427}</Project>
       <Name>FsWeb.Repository</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

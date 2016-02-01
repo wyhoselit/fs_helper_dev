@@ -1,9 +1,8 @@
-﻿namespace Foreshow.Helper.Repository
+﻿namespace Foreshow.Helper
 {
     #region
 
     using System;
-    using System.Collections.Generic;
     using System.Runtime.Caching;
 
     #endregion

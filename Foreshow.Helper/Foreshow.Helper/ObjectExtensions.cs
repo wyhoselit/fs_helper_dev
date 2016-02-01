@@ -12,6 +12,7 @@ namespace Foreshow.Helper
     #region
 
     using System;
+    using System.Collections;
     using System.Collections.Generic;
     using System.ComponentModel;
     using System.Dynamic;
@@ -19,6 +20,7 @@ namespace Foreshow.Helper
     using System.Linq;
     using System.Reflection;
     using System.Runtime.Serialization.Formatters.Binary;
+    using System.Text.RegularExpressions;
     using System.Xml.Serialization;
 
     using Foreshow.Helper.Model;
@@ -115,7 +117,10 @@ namespace Foreshow.Helper
         {
             try
             {
-                var propertyInfo = obj.GetType().GetProperty(property);
+                var propertyInfo = obj.GetType().GetProperty(property,
+                        BindingFlags.IgnoreCase |
+                        BindingFlags.Public |
+                        BindingFlags.Instance);
                 if (propertyInfo.IsNotNull())
                 {
                     return propertyInfo.GetType();
@@ -128,19 +133,171 @@ namespace Foreshow.Helper
             }
         }
 
-        public static object GetPropertyValue(this object obj, string property)
+
+
+        /// <summary>
+        /// Returns a _private_ Property Value from a given Object. Uses Reflection.
+        /// Throws a ArgumentOutOfRangeException if the Property is not found.
+        /// </summary>
+        /// <typeparam name="T">Type of the Property</typeparam>
+        /// <param name="obj">Object from where the Property Value is returned</param>
+        /// <param name="propName">Propertyname as string.</param>
+        /// <returns>PropertyValue</returns>
+        public static T GetPrivatePropertyValue<T>(this object obj, string propName)
+        {
+            if (obj == null) throw new ArgumentNullException("obj");
+            PropertyInfo pi = obj.GetType().GetProperty(propName,
+                                                        BindingFlags.Public | BindingFlags.NonPublic |
+                                                        BindingFlags.Instance);
+            if (pi == null)
+                throw new ArgumentOutOfRangeException("propName",
+                                                      string.Format("Property {0} was not found in Type {1}", propName,
+                                                                    obj.GetType().FullName));
+            return (T)pi.GetValue(obj, null);
+        }
+
+        /// <summary>
+        /// Returns a private Field Value from a given Object. Uses Reflection.
+        /// Throws a ArgumentOutOfRangeException if the Property is not found.
+        /// </summary>
+        /// <typeparam name="T">Type of the Field</typeparam>
+        /// <param name="obj">Object from where the Field Value is returned</param>
+        /// <param name="propName">Field Name as string.</param>
+        /// <returns>FieldValue</returns>
+        public static T GetPrivateFieldValue<T>(this object obj, string propName)
+        {
+            if (obj == null) throw new ArgumentNullException("obj");
+            Type t = obj.GetType();
+            FieldInfo fi = null;
+            while (fi == null && t != null)
+            {
+                fi = t.GetField(propName, 
+                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                t = t.BaseType;
+            }
+            if (fi == null)
+                throw new ArgumentOutOfRangeException("propName",
+                                                      string.Format("Field {0} was not found in Type {1}", propName,
+                                                                    obj.GetType().FullName));
+            return (T)fi.GetValue(obj);
+        }
+
+        /// <summary>
+        /// Sets a _private_ Property Value from a given Object. Uses Reflection.
+        /// Throws a ArgumentOutOfRangeException if the Property is not found.
+        /// </summary>
+        /// <typeparam name="T">Type of the Property</typeparam>
+        /// <param name="obj">Object from where the Property Value is set</param>
+        /// <param name="propName">Propertyname as string.</param>
+        /// <param name="val">Value to set.</param>
+        /// <returns>PropertyValue</returns>
+        public static void SetPrivatePropertyValue<T>(this object obj, string propName, T val)
+        {
+            Type t = obj.GetType();
+            if (t.GetProperty(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance) == null)
+                throw new ArgumentOutOfRangeException("propName",
+                                                      string.Format("Property {0} was not found in Type {1}", propName,
+                                                                    obj.GetType().FullName));
+            t.InvokeMember(propName,
+                           BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.SetProperty |
+                           BindingFlags.Instance, null, obj, new object[] { val });
+        }
+
+
+        /// <summary>
+        /// Set a private Field Value on a given Object. Uses Reflection.
+        /// </summary>
+        /// <typeparam name="T">Type of the Field</typeparam>
+        /// <param name="obj">Object from where the Property Value is returned</param>
+        /// <param name="propName">Field name as string.</param>
+        /// <param name="val">the value to set</param>
+        /// <exception cref="ArgumentOutOfRangeException">if the Property is not found</exception>
+        public static void SetPrivateFieldValue<T>(this object obj, string propName, T val)
+        {
+            if (obj == null) throw new ArgumentNullException("obj");
+            Type t = obj.GetType();
+            FieldInfo fi = null;
+            while (fi == null && t != null)
+            {
+                fi = t.GetField(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                t = t.BaseType;
+            }
+            if (fi == null)
+                throw new ArgumentOutOfRangeException("propName",
+                                                      string.Format("Field {0} was not found in Type {1}", propName,
+                                                                    obj.GetType().FullName));
+            fi.SetValue(obj, val);
+        }
+        
+
+        public static object GetEnumerablePropertyValue(this object obj, string propertyName)
+        {
+            var pattern = @"^(.*)\[(\d+)\]";
+            if (!propertyName.Match(pattern)) return null;
+            var matches = propertyName.RegMatchs(pattern);
+            Match match = matches[0];
+            //0 is the whole match
+            int index = int.Parse(match.Groups[2].Value); //the regex guarantees that the second group is an integer, so no further check is needed
+            var s = match.Groups[1].Value;
+            obj = obj.GetPropertyValue(s);
+
+            var enumerable = obj as IEnumerable;
+            var i = 0;
+            foreach (var value in enumerable)
+            {
+                if (i == index)
+                    return value;
+                i++;
+            }
+            return null;
+        }
+
+        public static object GetPropertyValue(this object obj, string propertyName)
         {
             try
             {
-                var propertyInfo = obj.GetType().GetProperty(property);
-                if (propertyInfo.IsNotNull())
+                //http://stackoverflow.com/questions/95910/find-a-private-field-with-reflection
+                //http://stackoverflow.com/questions/5031288/i-need-to-access-a-non-public-member-highlighted-item-of-a-combo-box
+
+            ////http://stackoverflow.com/questions/2535287/getting-nested-object-property-value-using-reflection
+
+                foreach (var s in propertyName.Split('.'))
                 {
-                    return propertyInfo.GetValue(obj, null);
+                    if (s.Match(@"^.*\[\d+\]"))
+                    {
+                        obj = obj.GetEnumerablePropertyValue(s);
+                    }
+                    else
+                    {
+                        var prop = obj.GetType().GetProperty(s, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.IgnoreCase);
+                        if (prop.IsNotNull())
+                        {
+                            obj = prop.GetValue(obj, null);
+                        }
+                        if (prop.IsNull())
+                        {
+                            var type = obj.GetType().GetField(s, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.IgnoreCase);
+                            if (type.IsNotNull())
+                                obj = type.GetValue(obj);
+                        }
+                        
+                    }
+                    if (obj.IsNull()) return null;
                 }
-                return null;
+                if (obj.IsNotNull())
+                {
+                    return obj;
+                } 
+                    
+
+                return obj;
+                
+                //http://stackoverflow.com/questions/264745/bindingflags-ignorecase-not-working-for-type-getproperty
+                
             }
-            catch (Exception)
+            catch (Exception exp)
             {
+                Logger.Error("Get Property error: ".Add(obj.ToJsonNullIgnore() ,exp.Message));
                 return null;
             }
         }
@@ -159,6 +316,27 @@ namespace Foreshow.Helper
             return obj.GetType().GetProperties();
         }
 
+        public static List<PropertyInfo> GetAllPropertInfo(this object obj)
+        {
+            return obj.GetType()
+                .GetProperties(
+                BindingFlags.Public
+                | BindingFlags.NonPublic
+                | BindingFlags.Instance)
+                .OrderBy(pi => pi.Name)
+                .ToList();
+        }
+
+        public static List<FieldInfo> GetAllFieldInfo(this object obj)
+        {
+            return obj.GetType().GetFields(
+                BindingFlags.Public
+                | BindingFlags.NonPublic
+                | BindingFlags.Instance)
+                .OrderBy(pi => pi.Name)
+                .ToList();
+
+        } 
         public static string PropertiesToString(this object obj, int indent = 0)
         {
             if (obj == null)

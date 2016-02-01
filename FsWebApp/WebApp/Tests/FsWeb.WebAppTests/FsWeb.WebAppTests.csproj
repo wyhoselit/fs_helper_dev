@@ -111,6 +111,7 @@
     <Compile Include="CustomRootPathProvider.cs" />
     <Compile Include="FunctionTests.cs" />
     <Compile Include="HostServices\RazorConfigTests.cs" />
+    <Compile Include="Modules\sdata\SDataModuleTests.cs" />
     <Compile Include="ModuleTestBase.cs" />
     <Compile Include="NagiosConfigTests.cs" />
     <Compile Include="WebAppConfigTests.cs" />

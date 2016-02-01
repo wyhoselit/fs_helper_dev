@@ -11,6 +11,8 @@ namespace FsWeb.Status.Provider.DataItems
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
+    using FsWeb.Status.Provider.Helpers;
+
     using global::Status.DataConnector.Common;
 
     using log4net;
@@ -21,26 +23,44 @@ namespace FsWeb.Status.Provider.DataItems
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public FsDashboardItem(string displayName, string id)
+        private WebAppHelper _webAppHelper;
+        
+        public FsDashboardItem(ref WebAppHelper webAppHelper, string displayName, string id)
             : base(displayName, id)
         {
+            _webAppHelper = webAppHelper;
             Quality = 0;
         }
 
-        public FsDashboardItem(string id)
+        public FsDashboardItem(ref WebAppHelper webAppHelper, string id)
         {
+            _webAppHelper = webAppHelper;
             DisplayName = id.Split('/')[1];
             Id = id;
             Quality = 0;
         }
 
+        //async Task<bool>
         public bool UpdateData()
         {
             // todo: update from scriptions.
             try
             {
+                if (!_webAppHelper.CanConnect) return false;
+                
                 var isModified = false;
 
+                var opData = _webAppHelper.GetData(this);
+
+                if (!opData.Status)
+                {
+                    Logger.Warn("cannot get ".Add(
+                        Id,
+                        opData.ToJsonNullIgnore())
+                        );
+                    return isModified;
+                }
+                
                 //// getdata;
                 //var thisVal = this.dashboardRepo.GetDashboardDataItem(Id);
                 //if (thisVal.IsNull() || thisVal.Value.IsNull())
