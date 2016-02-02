@@ -19,6 +19,7 @@
     using Nancy.Bootstrapper;
     using Nancy.Conventions;
     using Nancy.Diagnostics;
+    using Nancy.Elmah;
     using Nancy.TinyIoc;
 
     #endregion
@@ -56,6 +57,10 @@
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
             //https://github.com/OmniSharp/omnisharp-server/blob/master/OmniSharp/Bootstrapper.cs
+
+
+
+
             //fantastic example of logging incoming and outgoing web requests.
             pipelines.BeforeRequest += this.StopWatchStart;
             pipelines.AfterRequest += this.StopWatchStop;
@@ -63,13 +68,19 @@
             pipelines.AfterRequest += LogResponse;
             pipelines.OnError.AddItemToEndOfPipeline(
                 (ctx, ex) =>
-                    {
-                        Logger.Error("Nancy Error", ex);
-                        return null;
-                    });
+                {
+                    Logger.Error("Nancy Error", ex);
+                    return null;
+                });
 
-            StaticConfiguration.EnableRequestTracing = true;
+            //StaticConfiguration.EnableRequestTracing = true;
             base.ApplicationStartup(container, pipelines);
+
+            //https://github.com/creamdog/Nancy.Elmah
+            //Elmahlogging.Enable(pipelines, "elmah");
+            //Elmahlogging.Enable(pipelines, "elmah", new[] { "administrator" });
+            //Elmahlogging.Enable(pipelines, "elmah", new string[0], new HttpStatusCode[] { HttpStatusCode.NotFound, HttpStatusCode.InsufficientStorage, });
+
             XmlConfigurator.Configure();
         }
 

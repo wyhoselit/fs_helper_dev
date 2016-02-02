@@ -11,24 +11,44 @@
     [Serializable]
     public class DashboardData
     {
+        private string _serverHost;
+
+        private string _monitorServiceRule;
+
+        private AlertState? _alertHealthState;
+
         public Guid Id { get; set; }
 
         public string Group { get; set; }
 
-        public string Host { get; set; }
-
-        public string Location { get; set; }
-
-        public string Owner { get; set; }
-
+        public string Host
+        {
+            get
+            {
+                return _serverHost;
+            }
+            set
+            {
+                _serverHost = value;
+            }
+        }
         [JsonIgnore]
         public virtual string Server
         {
             get
             {
-                return this.Host;
+                return _serverHost;
+            }
+            set
+            {
+                _serverHost = value;
             }
         }
+
+        public string Location { get; set; }
+
+        public string Owner { get; set; }
+
 
         public string HostAlias { get; set; }
 
@@ -38,15 +58,28 @@
 
         public string FullName { get; set; }
 
-        public string MonitorName { get; set; }
+        public string MonitorName
+        {
+            get
+            {
+                return _monitorServiceRule;
+            }
+            set
+            {
+                _monitorServiceRule = value;
+            }
+        }
 
         [JsonIgnore]
         public virtual string RuleName
         {
             get
             {
-                return this.MonitorName;
-                ;
+                return _monitorServiceRule;
+            }
+            set
+            {
+                _monitorServiceRule = value;
             }
         }
 
@@ -55,7 +88,11 @@
         {
             get
             {
-                return this.MonitorName;
+                return _monitorServiceRule;
+            }
+            set
+            {
+                _monitorServiceRule = value;
             }
         }
 
@@ -67,14 +104,28 @@
 
         public bool? IsAvailable { get; set; }
 
-        public AlertState? AlertState { get; set; }
+        public AlertState? AlertState
+        {
+            get
+            {
+                return _alertHealthState;
+            }
+            set
+            {
+                _alertHealthState = value;
+            }
+        }
 
         [JsonIgnore]
         public virtual AlertState? HealthState
         {
             get
             {
-                return this.AlertState;
+                return _alertHealthState;
+            }
+            set
+            {
+                _alertHealthState = value;
             }
         }
 

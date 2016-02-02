@@ -105,6 +105,7 @@ namespace FsDashboard.Repository.Models.ViewModel
         /// </summary>
         public List<AlertAnalysisView> AlertAnalysisView { get; set; }
 
+        public DateTime LastUpdateTime { get; set; }
         /// <summary>
         ///     The to string.
         /// </summary>

@@ -8,6 +8,7 @@
     using System.IO;
     using System.Linq;
     using System.Reflection;
+    using System.Security.Cryptography.X509Certificates;
     using System.ServiceProcess;
     using System.Windows.Forms;
 
@@ -392,6 +393,30 @@
         {
             TopshelfInstaller.Uninstall();
             this.SwichServiceInstall();
+        }
+
+        private void btn_AddSsl_Click(object sender, EventArgs e)
+        {
+            //netsh http add sslcert ipport=0.0.0.0:1234 certhash=303b4adb5aeb17eeac00d8576693a908c01e0b71 appid={00112233-4455-6677-8899-AABBCCDDEEFF} clientcertnegotiation=enable
+            //https://coderead.wordpress.com/2014/08/07/enabling-ssl-for-self-hosted-nancy/
+
+            //netsh http add urlacl url=https://+:4443/ user=YOUR_USERNAME
+            //http://stackoverflow.com/questions/23869177/import-certificate-to-trusted-root-but-not-to-personal-command-line
+            //certutil -importpfx somepfx.pfx
+
+            //The appid is just a random guid, feel free to create your own.
+            //netsh http add sslcert ipport=0.0.0.0:4443 certhash=‎YOUR_THUMBPRINT_WITHOUT_SPACES appid={06aabebd-3a91-4b80-8a15-adfd3c8a0b14} 
+            //string certPath = @"E:\Projects\FSHelper.Dev\FsWebApp\FsWebApp.p12";
+            //string certPass = "foreshow";
+
+            //// Create a collection object and populate it using the PFX file
+            //X509Certificate2Collection collection = new X509Certificate2Collection();
+            //collection.Import(certPath, certPass, X509KeyStorageFlags.PersistKeySet);
+            //foreach (X509Certificate2 cert in collection)
+            //{
+            //    Console.WriteLine("Subject is: '{0}'", cert.Subject);
+            //    Console.WriteLine("Issuer is:  '{0}'", cert.Issuer);
+            //}
         }
     }
 }

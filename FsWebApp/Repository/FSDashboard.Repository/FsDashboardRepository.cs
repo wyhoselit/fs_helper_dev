@@ -204,6 +204,7 @@ namespace FsDashboard.Repository
         public StatusDataItem GetTopNHealthStateAnalysisViewStatusItem(string query)
         {
             var dashboardQuery = new FsDashboardQuery(query);
+            
             var filter = dashboardQuery.FsDashboardFilter<FsDbHealthStateFilter>();
             var stateAnalysis = this.GetTopNHealthStateAnalysisView(filter);
 

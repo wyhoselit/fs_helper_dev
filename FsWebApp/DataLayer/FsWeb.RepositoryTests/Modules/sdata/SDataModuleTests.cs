@@ -135,34 +135,7 @@ namespace FsWeb.WebApp.Modules.Tests
                 return null;
             }
         }
-
-        [TestMethod]
-        public async Task GetPropertyTest()
-        {
-            var cb = new TopNHealthStateAnalysisView();
-            var allProps = cb.GetType().GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance).OrderBy(pi => pi.Name).ToList();
-            var allFields = cb.GetType().GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance).OrderBy(pi => pi.Name).ToList();
-        }
-
-        public object GetEnumerablePropertyValue(object obj, string propertyName)
-        {
-            var matches = propertyName.RegMatchs(@"^(.*)\[(\d+)\]");
-            Match match = matches[0];
-            //0 is the whole match
-            int index = int.Parse(match.Groups[2].Value); //the regex guarantees that the second group is an integer, so no further check is needed
-            var s = match.Groups[1].Value;
-            obj = obj.GetPropertyValue(s);
-
-            var enumerable = obj as IEnumerable;
-            var i = 0;
-            foreach (var value in enumerable)
-            {
-                if (i == index)
-                    return value;
-                i++;
-            }
-            return null;
-        }
+        
         [TestMethod]
         public async Task GetNestValueTest()
         {
@@ -184,7 +157,9 @@ namespace FsWeb.WebApp.Modules.Tests
             //Console.WriteLine(GetEnumerablePropertyValue(analysisView, "HealthStateView[0]"));
             Console.WriteLine(analysisView.GetPropertyValue("HealthStateView[0].FullName"));
 
-            
+        //https://github.com/NancyFx/Nancy/wiki/Model-binding
+            Console.WriteLine("_0"+analysisView.GetPropertyValue("HealthStateView_0.FullName"));
+            Console.WriteLine("_2" + analysisView.GetPropertyValue("HealthStateView_2.FullName"));
 
             //analysisView.Title = "THis is TItle";
             //Console.WriteLine(analysisView.GetPropertyValue("title"));
@@ -203,17 +178,33 @@ namespace FsWeb.WebApp.Modules.Tests
         [TestMethod]
         public async Task topNstateAnalysisViewTest()
         {
+        //https://github.com/NancyFx/Nancy/wiki/Testing-your-application
             //https://github.com/NancyFx/Nancy/wiki/Defining-routes
             //https://github.com/NancyFx/Nancy/blob/master/src/Nancy.Demo.ConstraintRouting/ConstraintRoutingModule.cs
 
             ///HealthState/TopNStateView/Top[7].Visibility?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P
             var url = HttpUtility.UrlPathEncode(
-                "/sdata/healthstate/topNstateAnalysisView/healthStateSummary.criticalCount"
+                "/sdata/healthstate/topNstateAnalysisView/healthStateView_2.displayName")
                 //+ "[7].Visibility"s
-                //+ "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P"
-            );
-            var getIdTest = _browser.Get(url
-                    );
+                //+ "?title={0}&servicename={1}&group={2}&HostAlias={3}&replace={4}"
+                //.FormatString(
+                //HttpUtility.UrlEncode("eStore 週邊介接系統"),
+                //HttpUtility.UrlEncode("check url"),
+                //HttpUtility.UrlEncode("estore"),
+                //HttpUtility.UrlEncode("e_"),
+                //HttpUtility.UrlEncode("estore_(.*)=e_$1|.*URL Status=U|check.*=P")
+                //);
+                ;
+            var getIdTest = _browser.Get(url,
+                (with) =>
+                    {
+                        with.HttpRequest();
+                        with.Query("title", "eStore 週邊介接系統");
+                        with.Query("servicename","check url");
+                        with.Query("group", "estore");
+                        with.Query("HostAlias", "e_");
+                        with.Query("replace", "estore_(.*)=e_$1|.*URL Status=U|check.*=P");
+                    });
             var result = getIdTest.Body.AsString();
             Console.WriteLine(result);
 

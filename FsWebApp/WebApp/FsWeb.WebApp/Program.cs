@@ -57,6 +57,8 @@
         [STAThread]
         private static void Main(string[] args)
         {
+            //https://github.com/NancyFx/Nancy/wiki/Accessing-the-client-certificate-when-using-SSL
+
             var webAppConfig = WebAppConfig.GetConfigFromRegistry();
 
             Logger.Debug(webAppConfig.ToString());

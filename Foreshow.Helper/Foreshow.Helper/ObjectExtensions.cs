@@ -232,24 +232,62 @@ namespace Foreshow.Helper
 
         public static object GetEnumerablePropertyValue(this object obj, string propertyName)
         {
-            var pattern = @"^(.*)\[(\d+)\]";
-            if (!propertyName.Match(pattern)) return null;
-            var matches = propertyName.RegMatchs(pattern);
-            Match match = matches[0];
-            //0 is the whole match
-            int index = int.Parse(match.Groups[2].Value); //the regex guarantees that the second group is an integer, so no further check is needed
-            var s = match.Groups[1].Value;
-            obj = obj.GetPropertyValue(s);
-
-            var enumerable = obj as IEnumerable;
-            var i = 0;
-            foreach (var value in enumerable)
+            try
             {
-                if (i == index)
-                    return value;
-                i++;
+                var pattern = @"^(.*)\[(\d+)\]|(.*)_(\d+)";
+                if (propertyName.Match(pattern))
+                {
+                    var matches = propertyName.RegMatchs(pattern);
+                    Match match = matches[0];
+                    //0 is the whole match               
+
+
+                    int index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value); //the regex guarantees that the second group is an integer, so no further check is needed
+                    var s = match.Groups[1].Success ? match.Groups[1].Value : match.Groups[3].Value;
+                    obj = obj.GetPropertyValue(s);
+
+                    var enumerable = obj as IEnumerable;
+                    
+                    var i = 0;
+                    foreach (var value in enumerable)
+                    {
+                        if (i == index)
+                            return value;
+                        i++;
+                    }
+                    return null;
+                }
             }
+            catch (Exception ex)
+            {
+                Logger.Error("Error get Value. ".Add(propertyName),ex);
+                return null;
+            }
+            
+//            pattern = @";
+//            if (propertyName.Match(pattern))
+//            {
+//                var matches = propertyName.RegMatchs(pattern);
+//                Match match = matches[0];
+//                //0 is the whole match
+//                int index = int.Parse(match.Groups[2].Value); //the regex guarantees that the second group is an integer, so no further check is needed
+//                var s = match.Groups[1].Value;
+//                obj = obj.GetPropertyValue(s);
+//
+//                var enumerable = obj as IEnumerable;
+//                var i = 0;
+//                foreach (var value in enumerable)
+//                {
+//                    if (i == index)
+//                        return value;
+//                    i++;
+//                }
+//                return null;
+//            }
+
+
             return null;
+
         }
 
         public static object GetPropertyValue(this object obj, string propertyName)
@@ -263,7 +301,8 @@ namespace Foreshow.Helper
 
                 foreach (var s in propertyName.Split('.'))
                 {
-                    if (s.Match(@"^.*\[\d+\]"))
+
+                    if (s.Match(@"^(.*)\[(\d+)\]|(.*)_(\d+)"))
                     {
                         obj = obj.GetEnumerablePropertyValue(s);
                     }

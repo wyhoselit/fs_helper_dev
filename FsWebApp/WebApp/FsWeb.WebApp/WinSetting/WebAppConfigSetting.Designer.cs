@@ -30,6 +30,9 @@
         {
             this.components = new System.ComponentModel.Container();
             this.BaseLayout = new System.Windows.Forms.TableLayoutPanel();
+            this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
+            this.btn_FsWebUninstall = new System.Windows.Forms.Button();
+            this.btn_installFsWebService = new System.Windows.Forms.Button();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
             this.btn_uninstallReg = new System.Windows.Forms.Button();
             this.btn_startService = new System.Windows.Forms.Button();
@@ -51,10 +54,10 @@
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.settingStatusLabel = new System.Windows.Forms.ToolStripStatusLabel();
             this.helper_toolTips = new System.Windows.Forms.ToolTip(this.components);
-            this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
-            this.btn_FsWebUninstall = new System.Windows.Forms.Button();
-            this.btn_installFsWebService = new System.Windows.Forms.Button();
+            this.panel2 = new System.Windows.Forms.Panel();
+            this.btn_AddSsl = new System.Windows.Forms.Button();
             this.BaseLayout.SuspendLayout();
+            this.tableLayoutPanel4.SuspendLayout();
             this.tableLayoutPanel3.SuspendLayout();
             this.ConfigSetting.SuspendLayout();
             this.webAppConfigTag.SuspendLayout();
@@ -62,7 +65,7 @@
             this.panel1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.statusStrip1.SuspendLayout();
-            this.tableLayoutPanel4.SuspendLayout();
+            this.panel2.SuspendLayout();
             this.SuspendLayout();
             // 
             // BaseLayout
@@ -83,8 +86,51 @@
             this.BaseLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.BaseLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.BaseLayout.RowStyles.Add(new System.Windows.Forms.RowStyle());
-            this.BaseLayout.Size = new System.Drawing.Size(532, 363);
+            this.BaseLayout.Size = new System.Drawing.Size(532, 410);
             this.BaseLayout.TabIndex = 0;
+            // 
+            // tableLayoutPanel4
+            // 
+            this.tableLayoutPanel4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel4.ColumnCount = 2;
+            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel4.Controls.Add(this.btn_FsWebUninstall, 1, 0);
+            this.tableLayoutPanel4.Controls.Add(this.btn_installFsWebService, 0, 0);
+            this.tableLayoutPanel4.Location = new System.Drawing.Point(3, 326);
+            this.tableLayoutPanel4.Name = "tableLayoutPanel4";
+            this.tableLayoutPanel4.RowCount = 1;
+            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel4.Size = new System.Drawing.Size(526, 55);
+            this.tableLayoutPanel4.TabIndex = 3;
+            // 
+            // btn_FsWebUninstall
+            // 
+            this.btn_FsWebUninstall.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btn_FsWebUninstall.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.btn_FsWebUninstall.Location = new System.Drawing.Point(266, 3);
+            this.btn_FsWebUninstall.Name = "btn_FsWebUninstall";
+            this.btn_FsWebUninstall.Size = new System.Drawing.Size(257, 49);
+            this.btn_FsWebUninstall.TabIndex = 2;
+            this.btn_FsWebUninstall.Text = "Uninstall FsWeb Services";
+            this.btn_FsWebUninstall.UseVisualStyleBackColor = true;
+            this.btn_FsWebUninstall.Click += new System.EventHandler(this.btn_FsWebUninstall_Click);
+            // 
+            // btn_installFsWebService
+            // 
+            this.btn_installFsWebService.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.btn_installFsWebService.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
+            this.btn_installFsWebService.Location = new System.Drawing.Point(3, 3);
+            this.btn_installFsWebService.Name = "btn_installFsWebService";
+            this.btn_installFsWebService.Size = new System.Drawing.Size(257, 49);
+            this.btn_installFsWebService.TabIndex = 1;
+            this.btn_installFsWebService.Text = "Install FsWeb Service";
+            this.btn_installFsWebService.UseVisualStyleBackColor = true;
+            this.btn_installFsWebService.Click += new System.EventHandler(this.btn_installFsWebService_Click);
             // 
             // tableLayoutPanel3
             // 
@@ -163,10 +209,10 @@
             this.tableLayoutPanel2.Controls.Add(this.label3, 0, 2);
             this.tableLayoutPanel2.Controls.Add(this.input_Port, 1, 1);
             this.tableLayoutPanel2.Controls.Add(this.label2, 0, 1);
-            this.tableLayoutPanel2.Controls.Add(this.input_Host, 1, 0);
             this.tableLayoutPanel2.Controls.Add(this.label1, 0, 0);
             this.tableLayoutPanel2.Controls.Add(this.hostUrlLink, 1, 3);
             this.tableLayoutPanel2.Controls.Add(this.panel1, 1, 2);
+            this.tableLayoutPanel2.Controls.Add(this.panel2, 1, 0);
             this.tableLayoutPanel2.Location = new System.Drawing.Point(6, 6);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 4;
@@ -182,7 +228,7 @@
             this.label3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label3.Location = new System.Drawing.Point(3, 74);
+            this.label3.Location = new System.Drawing.Point(3, 71);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(108, 13);
             this.label3.TabIndex = 5;
@@ -193,7 +239,7 @@
             // 
             this.input_Port.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.input_Port.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.input_Port.Location = new System.Drawing.Point(117, 35);
+            this.input_Port.Location = new System.Drawing.Point(117, 32);
             this.input_Port.Name = "input_Port";
             this.input_Port.Size = new System.Drawing.Size(386, 26);
             this.input_Port.TabIndex = 3;
@@ -204,7 +250,7 @@
             this.label2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label2.Location = new System.Drawing.Point(3, 38);
+            this.label2.Location = new System.Drawing.Point(3, 35);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(108, 20);
             this.label2.TabIndex = 2;
@@ -215,9 +261,9 @@
             // 
             this.input_Host.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.input_Host.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.input_Host.Location = new System.Drawing.Point(117, 3);
+            this.input_Host.Location = new System.Drawing.Point(0, -2);
             this.input_Host.Name = "input_Host";
-            this.input_Host.Size = new System.Drawing.Size(386, 26);
+            this.input_Host.Size = new System.Drawing.Size(269, 26);
             this.input_Host.TabIndex = 0;
             this.helper_toolTips.SetToolTip(this.input_Host, "Host Ip Default: +");
             // 
@@ -226,7 +272,7 @@
             this.label1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.label1.Location = new System.Drawing.Point(3, 6);
+            this.label1.Location = new System.Drawing.Point(3, 4);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(108, 20);
             this.label1.TabIndex = 1;
@@ -238,7 +284,7 @@
             this.hostUrlLink.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.hostUrlLink.AutoSize = true;
             this.hostUrlLink.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.hostUrlLink.Location = new System.Drawing.Point(117, 97);
+            this.hostUrlLink.Location = new System.Drawing.Point(117, 94);
             this.hostUrlLink.Name = "hostUrlLink";
             this.hostUrlLink.Size = new System.Drawing.Size(386, 24);
             this.hostUrlLink.TabIndex = 4;
@@ -253,7 +299,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.panel1.Controls.Add(this.btn_SelectFolder);
             this.panel1.Controls.Add(this.input_ConfigFolder);
-            this.panel1.Location = new System.Drawing.Point(117, 67);
+            this.panel1.Location = new System.Drawing.Point(117, 64);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(386, 27);
             this.panel1.TabIndex = 6;
@@ -330,7 +376,7 @@
             // 
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.settingStatusLabel});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 378);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 425);
             this.statusStrip1.Name = "statusStrip1";
             this.statusStrip1.Size = new System.Drawing.Size(556, 22);
             this.statusStrip1.TabIndex = 1;
@@ -342,60 +388,37 @@
             this.settingStatusLabel.Size = new System.Drawing.Size(103, 17);
             this.settingStatusLabel.Text = "Web App Setting";
             // 
-            // tableLayoutPanel4
+            // panel2
             // 
-            this.tableLayoutPanel4.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.tableLayoutPanel4.ColumnCount = 2;
-            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel4.Controls.Add(this.btn_FsWebUninstall, 1, 0);
-            this.tableLayoutPanel4.Controls.Add(this.btn_installFsWebService, 0, 0);
-            this.tableLayoutPanel4.Location = new System.Drawing.Point(3, 302);
-            this.tableLayoutPanel4.Name = "tableLayoutPanel4";
-            this.tableLayoutPanel4.RowCount = 1;
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel4.Size = new System.Drawing.Size(526, 55);
-            this.tableLayoutPanel4.TabIndex = 3;
+            this.panel2.Controls.Add(this.btn_AddSsl);
+            this.panel2.Controls.Add(this.input_Host);
+            this.panel2.Location = new System.Drawing.Point(117, 3);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(383, 23);
+            this.panel2.TabIndex = 7;
             // 
-            // btn_FsWebUninstall
+            // btn_AddSsl
             // 
-            this.btn_FsWebUninstall.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.btn_FsWebUninstall.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btn_FsWebUninstall.Location = new System.Drawing.Point(266, 3);
-            this.btn_FsWebUninstall.Name = "btn_FsWebUninstall";
-            this.btn_FsWebUninstall.Size = new System.Drawing.Size(257, 49);
-            this.btn_FsWebUninstall.TabIndex = 2;
-            this.btn_FsWebUninstall.Text = "Uninstall FsWeb Services";
-            this.btn_FsWebUninstall.UseVisualStyleBackColor = true;
-            this.btn_FsWebUninstall.Click += new System.EventHandler(this.btn_FsWebUninstall_Click);
-            // 
-            // btn_installFsWebService
-            // 
-            this.btn_installFsWebService.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.btn_installFsWebService.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(136)));
-            this.btn_installFsWebService.Location = new System.Drawing.Point(3, 3);
-            this.btn_installFsWebService.Name = "btn_installFsWebService";
-            this.btn_installFsWebService.Size = new System.Drawing.Size(257, 49);
-            this.btn_installFsWebService.TabIndex = 1;
-            this.btn_installFsWebService.Text = "Install FsWeb Service";
-            this.btn_installFsWebService.UseVisualStyleBackColor = true;
-            this.btn_installFsWebService.Click += new System.EventHandler(this.btn_installFsWebService_Click);
+            this.btn_AddSsl.Location = new System.Drawing.Point(305, 0);
+            this.btn_AddSsl.Name = "btn_AddSsl";
+            this.btn_AddSsl.Size = new System.Drawing.Size(75, 23);
+            this.btn_AddSsl.TabIndex = 1;
+            this.btn_AddSsl.Text = "Add SSL";
+            this.btn_AddSsl.UseVisualStyleBackColor = true;
+            this.btn_AddSsl.Click += new System.EventHandler(this.btn_AddSsl_Click);
             // 
             // WebAppConfigSetting
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(556, 400);
+            this.ClientSize = new System.Drawing.Size(556, 447);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.BaseLayout);
             this.Name = "WebAppConfigSetting";
             this.Text = "WebApp Config Setting";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.WebAppConfigSetting_FormClosing);
             this.BaseLayout.ResumeLayout(false);
+            this.tableLayoutPanel4.ResumeLayout(false);
             this.tableLayoutPanel3.ResumeLayout(false);
             this.ConfigSetting.ResumeLayout(false);
             this.webAppConfigTag.ResumeLayout(false);
@@ -406,7 +429,8 @@
             this.tableLayoutPanel1.ResumeLayout(false);
             this.statusStrip1.ResumeLayout(false);
             this.statusStrip1.PerformLayout();
-            this.tableLayoutPanel4.ResumeLayout(false);
+            this.panel2.ResumeLayout(false);
+            this.panel2.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -439,5 +463,7 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.Button btn_FsWebUninstall;
         private System.Windows.Forms.Button btn_installFsWebService;
+        private System.Windows.Forms.Panel panel2;
+        private System.Windows.Forms.Button btn_AddSsl;
     }
 }

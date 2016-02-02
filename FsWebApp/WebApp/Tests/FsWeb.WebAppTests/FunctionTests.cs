@@ -4,13 +4,55 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace FsWeb.WebAppTests
 {
     using System.IO;
+    using System.Security.Cryptography.X509Certificates;
+    using System.Text.RegularExpressions;
     using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
+    using FsWeb.Repository.Helpers.FsDashboard;
+
+
     [TestClass]
     public class FunctionTests
     {
+        [TestMethod]
+        public async Task TestMatch()
+        {
+            var pattern = @"^(.*)\[(\d+)\]|(.*)_(\d+)";
+
+            var matchCollection = "Test[1]".RegMatchs(pattern);
+            foreach (Match match in matchCollection)
+            {
+                Console.WriteLine(match.Groups[1].Success ? match.Groups[1].Value : match.Groups[3].Value);
+                Console.WriteLine(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value);
+            }
+            matchCollection = "Test_1".RegMatchs(pattern);
+            foreach (Match match in matchCollection)
+            {
+                Console.WriteLine(match.Groups[1].Success ? match.Groups[1].Value : match.Groups[3].Value);
+                Console.WriteLine(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value);
+            }
+
+        }
+
+        [TestMethod]
+        public async Task ImportPfxTest()
+        {
+            string certPath = @"E:\Projects\FSHelper.Dev\FsWebApp\FsWebApp.p12";
+            string certPass = "foreshow";
+
+            // Create a collection object and populate it using the PFX file
+            X509Certificate2Collection collection = new X509Certificate2Collection();
+            collection.Import(certPath, certPass, X509KeyStorageFlags.PersistKeySet);
+            foreach (X509Certificate2 cert in collection)
+            {
+                Console.WriteLine("Subject is: '{0}'", cert.Subject);
+                Console.WriteLine("Issuer is:  '{0}'", cert.Issuer);
+                Console.WriteLine("Thumbprint: " + cert.Thumbprint);
+            }
+        }
+
         [TestMethod]
         public async Task AssemblyTests()
         {
