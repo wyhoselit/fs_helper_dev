@@ -46,13 +46,7 @@ namespace FsDashboard.Repository.Models
         /// </summary>
         private string _cacheFileName = string.Empty;
 
-        /// <summary>
-        ///     The _config file path.
-        /// </summary>
-        private string _configFilePath;
-
-        private TimeSpan _cacheDbTime;
-
+       
         private TimeSpan _caheRepoTime;
 
         /// <summary>
@@ -61,66 +55,10 @@ namespace FsDashboard.Repository.Models
         public DashboardConfiguration()
         {
             this._caheRepoTime = TimeSpan.FromSeconds(10);
-            this.AlertStateColor = new AlertStateColor();
-            this._cacheDbTime = TimeSpan.FromMinutes(2);
             this._cacheFolder = Path.Combine(Path.GetTempPath(), @".Cache");
-            this._configFilePath = Path.Combine(Path.GetTempPath(), "FsDashboard.conf");
             this._cacheFileName = "FsDashboard";
-            this.FsNagiosConfigurations = new List<FsNagiosConfiguration>();
-
-            this.FsNagiosConfiguration = new FsNagiosConfiguration();
-            this.FsNagiosConfiguration.CacheFolder = this._cacheFolder;
-            this.FsNagiosConfiguration.CacheDatabaseTime = this._cacheDbTime;
-            
-            this.FsScomConfigurations = new List<FsScomConfiguration>();
-            this.FsScomConfiguration = new FsScomConfiguration();
-            this.FsScomConfiguration.CacheFolder = this._cacheFolder;
-            this.FsScomConfiguration.CacheDatabaseTime = this._cacheDbTime;
         }
-
-        /// <summary>
-        ///     Initializes a new instance of the <see cref="DashboardConfiguration" /> class.
-        /// </summary>
-        /// <param name="configFilePath">
-        ///     The config file path.
-        /// </param>
-        public DashboardConfiguration(string configFilePath)
-        {
-            this._configFilePath = configFilePath;
-        }
-
-        /// <summary>
-        ///     Gets or sets the nagios configuration.
-        /// </summary>
-        public FsNagiosConfiguration FsNagiosConfiguration { get; set; }
-
-        public List<FsNagiosConfiguration> FsNagiosConfigurations { get; set; }
-
-        public FsScomConfiguration FsScomConfiguration { get; set; }
-
-        public List<FsScomConfiguration> FsScomConfigurations { get; set; }
  
-        /// <summary>
-        ///     Gets or sets the alert state color.
-        /// </summary>
-        public AlertStateColor AlertStateColor { get; set; }
-
-        /// <summary>
-        ///     Gets or sets the config file.
-        /// </summary>
-        public string ConfigFile
-        {
-            get
-            {
-                return Path.GetFullPath(this._configFilePath);
-            }
-
-            set
-            {
-                this.SetPropertyField("ConfigFile", ref this._configFilePath, value);
-            }
-        }
-
         /// <summary>
         ///     Gets or sets the cache repo time.
         /// </summary>
@@ -134,22 +72,6 @@ namespace FsDashboard.Repository.Models
             set
             {
                 this.SetPropertyField("CacheRepoTime", ref this._caheRepoTime, value);
-            }
-        }
-
-        /// <summary>
-        ///     Gets or sets the cache database time.
-        /// </summary>
-        public TimeSpan CacheDatabaseTime
-        {
-            get
-            {
-                return this._cacheDbTime;
-            }
-
-            set
-            {
-                this.SetPropertyField("CacheDatabaseTime", ref this._cacheDbTime, value);
             }
         }
 
@@ -203,66 +125,8 @@ namespace FsDashboard.Repository.Models
                 this.SetPropertyField("CacheFileName", ref this._cacheFileName, value);
             }
         }
-
-        /// <summary>
-        ///     The get config.
-        /// </summary>
-        /// <param name="configFileName">
-        ///     The config file name.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="DashboardConfiguration" />.
-        /// </returns>
-        public static DashboardConfiguration GetConfig(string configFileName)
-        {
-            configFileName = Path.GetFullPath(configFileName);
-            return new DashboardConfiguration(configFileName).GetConfig();
-        }
-
-        /// <summary>
-        ///     The get config.
-        /// </summary>
-        /// <returns>
-        ///     The <see cref="DashboardConfiguration" />.
-        /// </returns>
-        public virtual DashboardConfiguration GetConfig()
-        {
-            try
-            {
-                if (File.Exists(this.ConfigFile))
-                {
-                    return this.ConfigFile.ReadJsonFile<DashboardConfiguration>();
-                }
-            }
-            catch (Exception)
-            {
-            }
-
-            return new DashboardConfiguration();
-        }
-
-        /// <summary>
-        ///     The save config.
-        /// </summary>
-        public virtual void SaveConfig()
-        {
-            try
-            {
-                //Logger.Debug("Config File @ " + ConfigFile);
-
-                var opStatus = this.WriteJsonFile(this.ConfigFile, jsonFormat: JsonFormatting.Indented);
-                Logger.Debug("Save Config." + opStatus.Message);
-                if (!opStatus.Status)
-                {
-                    Logger.Warn(opStatus.ToJsonNullIgnore());
-                }
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("Save Config Error".Add(exp.Message, this._configFilePath, this.ToJsonNullIgnore()), exp);
-            }
-        }
-
+        
+      
         /// <summary>
         ///     Gets the sq lite cache path.
         /// </summary>

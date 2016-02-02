@@ -17,22 +17,22 @@ namespace FsWeb.Repository.Helpers.Tests
         [TestMethod()]
         public void FsDbHealthStateFilterTest()
         {
-            var nagiosConfig = new FsNagiosConfiguration(
-                server: "127.0.0.1",
-                database: "nagios",
-                port: 3306,
-                username: "nagios",
-                password: "nagios");
+            //var nagiosConfig = new FsNagiosConfiguration(
+            //    server: "127.0.0.1",
+            //    database: "nagios",
+            //    port: 3306,
+            //    username: "nagios",
+            //    password: "nagios");
 
-            var dashboardConfig = new DashboardConfiguration
-                                      {
-                                          FsNagiosConfiguration = nagiosConfig
-                                      };
-            var dbEngine = new FsDashboardEngine(dashboardConfig);
-            var stateData =  dbEngine.GetAllFsDbHealthStateList;
-            Assert.AreNotEqual(0, stateData.Count);
+            //var dashboardConfig = new DashboardConfiguration
+            //                          {
+            //                              FsNagiosConfiguration = nagiosConfig
+            //                          };
+            //var dbEngine = new FsDashboardEngine(dashboardConfig);
+            //var stateData =  dbEngine.GetAllFsDbHealthStateList;
+            //Assert.AreNotEqual(0, stateData.Count);
 
-            Console.WriteLine("State Data Count: " + stateData.Count);
+            //Console.WriteLine("State Data Count: " + stateData.Count);
 
         
         }

@@ -25,6 +25,7 @@
     {
         private static readonly object CacheLockObject = new object();
 
+        private static InMemoryCache cacheMemory = new InMemoryCache();
         private static WebAppRepositoryConfig _configuration;
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
@@ -221,6 +222,26 @@
             NagiosEngine engine = new NagiosEngine(connectorConfig.ToNagiosConfiguration());
 
             return engine.DbConnectionStatus;
+        }
+
+        public Dictionary<string, string> GetFsDashboardConfig()
+        {
+            return cacheMemory.GetOrSet(
+                    () =>
+                    {
+                        try
+                        {
+                            return DataContext.FsDashboardConfigs.ToDictionary(k => k.Name, k => k.Value);
+                        }
+                        catch (Exception)
+                        {
+                            return new Dictionary<string, string>();
+                        }
+                    },
+                        this.GetType().FullName,
+                        TimeSpan.FromMinutes(1)
+                    );
+            
         }
 
         public OperationStatus GetNagiosConfigConnectionState(int configId)

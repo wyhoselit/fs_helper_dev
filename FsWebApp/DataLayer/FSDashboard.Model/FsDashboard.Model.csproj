@@ -65,6 +65,7 @@
     </Reference>
     <Reference Include="PresentationCore" />
     <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Xml.Linq" />
@@ -82,6 +83,7 @@
     <Compile Include="AlertStateColor.cs" />
     <Compile Include="DashboardConfiguration.cs" />
     <Compile Include="DashboardData.cs" />
+    <Compile Include="FsDashboardConfig.cs" />
     <Compile Include="FsDbGroup.cs" />
     <Compile Include="FsDbHealthState.cs" />
     <Compile Include="FsDbPerformanceFilter.cs" />
@@ -93,6 +95,7 @@
     <Compile Include="FsNagiosConfiguration.cs" />
     <Compile Include="FsScomConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Theme.cs" />
     <Compile Include="ViewModel\AlertAnalysisView.cs" />
     <Compile Include="ViewModel\FsDashboardQuery.cs" />
     <Compile Include="ViewModel\FSGroupByView.cs" />

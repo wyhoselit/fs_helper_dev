@@ -23,8 +23,20 @@ namespace FsWeb.Repository.Tests
         public void TestInitSetup()
         {
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            //if (File.Exists(dbPath)) File.Delete(dbPath);
+            if (File.Exists(dbPath)) File.Delete(dbPath);
             _webAppRepo = new WebAppRepository(dbPath);
+
+        }
+
+        [TestMethod]
+        public async Task GetFsDashboardConfigTest()
+        {
+            Dictionary<string,string> config = _webAppRepo.GetFsDashboardConfig();
+            foreach (var keylist in config)
+            {
+                Console.WriteLine(keylist.Key + ":" + keylist.Value);
+            }
+            Console.WriteLine("CachePath: " + config["CachePath"]);
 
         }
 
@@ -33,7 +45,6 @@ namespace FsWeb.Repository.Tests
         {
             var config = _webAppRepo.GetAllRepositoryConfigs();
             Console.WriteLine(config.ToJson());
-            
             
         }
 

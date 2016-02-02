@@ -11,6 +11,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 {
     #region
 
+    using System.Linq;
     using System.Reflection;
 
     using FsWeb.Repository.Helpers.Nagios;
@@ -38,14 +39,20 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// <param name="config">
         /// The config.
         /// </param>
+        /// <param name="webAppRepo"></param>
         /// <returns>
         /// The <see cref="FsDbHealthStateList"/>.
         /// </returns>
-        public static FsDbHealthStateList GetAllFsDbHealthStateFromRepo(this DashboardConfiguration config)
+        public static FsDbHealthStateList GetAllFsDbHealthStateFromRepo(this IWebAppRepository webAppRepo)
         {
             var healthStateList = new FsDbHealthStateList();
-            healthStateList.AddRange(config.FsNagiosConfiguration.GetHealthStateList());
-            
+
+            //ToDo: Async version.
+            foreach (var connector in webAppRepo.GetAllNagiosConfigs()
+                                                                    .Where(w => w.Active))
+            {
+                healthStateList.AddRange(connector.ToFsNagiosConfiguration().GetHealthStateList());
+            }
             // Logger.Debug("GetAllFsDbHealthStateFromRepo:" + healthStateList.Count);
             return healthStateList;
         }
@@ -53,19 +60,24 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// <summary>
         /// The get all fs db performance list.
         /// </summary>
-        /// <param name="config">
+        /// <param name="webAppRepo">
         /// The config.
         /// </param>
         /// <returns>
         /// The <see cref="FsDbPerformanceList"/>.
         /// </returns>
-        public static FsDbPerformanceList GetAllFsDbPerformanceListFromRepo(this DashboardConfiguration config)
+        public static FsDbPerformanceList GetAllFsDbPerformanceListFromRepo(this IWebAppRepository webAppRepo)
         {
             var perfList = new FsDbPerformanceList();
             //todo: MultiTrace
-
-            perfList.AddRange(config.FsNagiosConfiguration.GetDbPerformanceList());
-            perfList.AddRange(config.FsScomConfiguration.GetDbPerformanceList());
+            foreach (var nagiosConnector in webAppRepo.GetAllNagiosConfigs()
+                .Where(w => w.Active)
+                )
+            {
+                perfList.AddRange(nagiosConnector.ToFsNagiosConfiguration().GetDbPerformanceList());
+            }
+            
+            //perfList.AddRange(webAppRepo.FsScomConfiguration.GetDbPerformanceList());
             return perfList;
         }
     }

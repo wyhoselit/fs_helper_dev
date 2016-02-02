@@ -31,5 +31,7 @@
         OperationStatus GetNagiosConfigConnectionState(int configId);
 
         OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration connectorConfig);
+
+        Dictionary<string, string> GetFsDashboardConfig();
     }
 }

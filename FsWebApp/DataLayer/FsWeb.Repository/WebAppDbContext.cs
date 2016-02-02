@@ -7,6 +7,8 @@
 
     using Foreshow.Helper.Repository.Model;
 
+    using FsDashboard.Model;
+
     using FsWeb.Models;
     using FsWeb.Repository.Configuration;
 
@@ -25,6 +27,8 @@
         }
 
         public DbSet<WebAppSetting> WebAppSettings { get; set; }
+
+        public DbSet<FsDashboardConfig> FsDashboardConfigs { get; set; }
 
         public DbSet<WebAppRepositoryConfig> WebAppRepositoryConfig { get; set; }
 

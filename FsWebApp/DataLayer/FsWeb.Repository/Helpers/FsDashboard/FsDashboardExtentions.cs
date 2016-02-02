@@ -22,6 +22,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using Foreshow.Helper.Repository;
     using Foreshow.Helper.Statistics;
 
+    using global::FsDashboard.Model;
     using global::FsDashboard.Repository.Models;
     using global::FsDashboard.Repository.Models.ViewModel;
 
@@ -45,6 +46,52 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         ///     The _cache data.
         /// </summary>
         private static ICache _cacheData = new InMemoryCache();
+
+        public static Theme GetTheme(this IWebAppRepository webAppRepo)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                {
+                    var config = webAppRepo.GetFsDashboardConfig();
+
+                    return new Theme
+                    {
+                        OnLine = config["OnLineColor"],
+                        Critical = config["CriticalColor"],
+                        Warning = config["WarningColor"],
+                        Unknown = config["Unknown"],
+                        Information = config["InformationColor"],
+                        OffLine = config["OffLineColor"],
+                        ItemForeground = config["ItemForeground"],
+                        GagetBackground = config["GagetBackground"],
+                        ItemBackground = config["ItemBackground"],
+                        Background = config["Background"]
+                    };
+                },
+                    "Theme",
+                    TimeSpan.FromSeconds(1)
+                );
+        }
+
+        public static DashboardConfiguration ToDashboardConfiguration(this IWebAppRepository webAppRepo)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                    {
+                                                var config = webAppRepo.GetFsDashboardConfig();
+
+                        return new DashboardConfiguration
+                                      {
+                                          CacheRepoTime = TimeSpan.FromMinutes(config["RepoCacheMinute"].ToInteger()) ,
+                                          CacheFolder = config["CachePath"],
+                                          CacheFileName = config["CacheFileName"],
+                                      };
+                    },
+                    "FsDashboardConfig",
+                    TimeSpan.FromSeconds(1)
+                );
+        }
+
 
         public static Measurable GetMeasurable(this FsPerformanceView perfView)
         {
@@ -117,17 +164,19 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             switch (state)
             {
                 case AlertState.Critical:
-                    return config.AlertStateColor.CriticalColor.HtmlColor();
+                    //return config.AlertStateColor.CriticalColor.HtmlColor();
                 case AlertState.OnLine:
-                    return config.AlertStateColor.OnLineColor.HtmlColor();
+                    //return config.AlertStateColor.OnLineColor.HtmlColor();
                 case AlertState.Information:
-                    return config.AlertStateColor.InformationColor.HtmlColor();
+                    //return config.AlertStateColor.InformationColor.HtmlColor();
                 case AlertState.OffLine:
-                    return config.AlertStateColor.OffLineColor.HtmlColor();
+                    //return config.AlertStateColor.OffLineColor.HtmlColor();
                 case AlertState.Unknown:
                 default:
-                    return config.AlertStateColor.Unknown.HtmlColor();
+                   return string.Empty;
+                //return config.AlertStateColor.Unknown.HtmlColor();
             }
+           
         }
 
         /// <summary>
@@ -811,7 +860,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// </returns>
         public static TopNPerfAnalysisView ToTopNPerfAnalysisView(
             this FsDbPerformanceList dbPerformance,
-            DashboardConfiguration config)
+            IWebAppRepository repo)
         {
             var analysisView = new TopNPerfAnalysisView();
             if (dbPerformance.IsNull())
@@ -819,7 +868,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 return analysisView;
             }
 
-            analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews(config);
+            analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews(repo);
             analysisView.AlertState =
                 dbPerformance.OrderBy(o => (double)o.AlertState).Select(s => (double)s.AlertState).First();
             analysisView.AnalysisValue = dbPerformance.Select(s => (double)s.AlertState).GetAnalysisData();
@@ -850,8 +899,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                                 AlertStateColor = g.OrderBy(o => o.AlertState).First().AlertStateColor,
                                 ModificationTime = g.Max(m => m.ModificationTime),
                                 TotalCount = g.Count(),
-                                IsMaintenance = g.Any(s => s.IsMaintenance == true) ? true : false,
-                                MaintenanceCount = g.Where(s => s.IsMaintenance == true).Count(),
+                                IsMaintenance = g.Any(s => s.IsMaintenance == true),
+                                MaintenanceCount = g.Count(s => s.IsMaintenance == true),
                                 HealthStateView = g.OrderBy(o => o.MonitorName).ToList()
                             })
                     .ToList();
@@ -872,17 +921,17 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// </returns>
         public static TopNHealthStateGroupAnalysisView ToTopNHealthStateGroupAnalysisView(
             this FsDbHealthStateList healthState,
-            DashboardConfiguration config)
+            IWebAppRepository repo)
         {
             var analysisView = new TopNHealthStateGroupAnalysisView();
             if (healthState.IsNull() || !healthState.Any())
             {
                 return analysisView;
             }
-
+            var config = repo.GetFsDashboardConfig();
             analysisView.AlertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState
                                       ?? AlertState.Unknown;
-            analysisView.AlertStateColor = analysisView.AlertState.GetAlertStateColor(config);
+            analysisView.AlertStateColor = config[analysisView.AlertState+"Color"];
             analysisView.AnalysisValue = healthState.Select(s => (double)s.AlertState).GetAnalysisData();
             analysisView.AnalysisValue.TimeRange =
                 DateRange.Range(
@@ -891,7 +940,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             analysisView.AlertStateSummary = healthState.GetHealthStateSummary();
             analysisView.TotalCount = healthState.Count;
 
-            analysisView.FsGroupByViews = healthState.ToFsHealthStateViews(config).ToGroupByViews();
+            analysisView.FsGroupByViews = healthState.ToFsHealthStateViews(repo).ToGroupByViews();
 
             analysisView.MaintenanceCount = analysisView.FsGroupByViews.Count(m => m.IsMaintenance == true);
 
@@ -912,19 +961,18 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// </returns>
         public static TopNHealthStateAnalysisView ToTopNStateAnalysisView(
             this FsDbHealthStateList healthState,
-            DashboardConfiguration config)
+            IWebAppRepository repo)
         {
             var analysisView = new TopNHealthStateAnalysisView();
             if (healthState.IsNull() || !healthState.Any())
             {
                 return analysisView;
             }
-
-            analysisView.HealthStateView = healthState.ToFsHealthStateViews(config);
+            var config = repo.GetFsDashboardConfig();
+            analysisView.HealthStateView = healthState.ToFsHealthStateViews(repo);
 
             analysisView.AlertState = (double)healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState;
-            analysisView.AlertStateColor =
-                healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState.Value.GetAlertStateColor(config);
+            analysisView.AlertStateColor = config[analysisView.AlertState + "Color"];
             analysisView.AnalysisValue = healthState.Select(s => (double)s.AlertState).GetAnalysisData();
             analysisView.TotalCount = healthState.Count;
             analysisView.AnalysisValue.TimeRange =
@@ -982,9 +1030,9 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// </returns>
         public static List<FsPerformanceView> ToFsPerformanceViews(
             this FsDbPerformanceList perfList,
-            DashboardConfiguration config)
+            IWebAppRepository repo)
         {
-            return perfList.Select(s => s.ToFsPerformanceView(config)).ToList();
+            return perfList.Select(s => s.ToFsPerformanceView(repo)).ToList();
         }
 
         /// <summary>
@@ -1001,7 +1049,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// </returns>
         public static FsPerformanceView ToFsPerformanceView(
             this FsDbPerformance perfData,
-            DashboardConfiguration config)
+            IWebAppRepository repo)
         {
             if (perfData.IsNull())
             {
@@ -1009,11 +1057,12 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             }
             try
             {
+                var config = repo.GetFsDashboardConfig();
                 return new FsPerformanceView
                            {
                                Group = perfData.Group,
                                AlertState = (int)perfData.AlertState,
-                               AlertStateColor = perfData.AlertState.Value.GetAlertStateColor(config),
+                               AlertStateColor = config[perfData.AlertState.Value +"Color"],
                                Description = perfData.Description,
                                DisplayName = perfData.DisplayName,
                                Host = perfData.Host,
@@ -1054,9 +1103,9 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// </returns>
         public static List<FsHealthStateView> ToFsHealthStateViews(
             this FsDbHealthStateList stateList,
-            DashboardConfiguration config)
+            IWebAppRepository repo)
         {
-            return stateList.Select(s => s.ToFsHealthStateView(config)).ToList();
+            return stateList.Select(s => s.ToFsHealthStateView(repo)).ToList();
         }
 
         /// <summary>
@@ -1065,21 +1114,20 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// <param name="healthState">
         ///     The health state.
         /// </param>
-        /// <param name="config">
-        ///     The config.
-        /// </param>
+        /// <param name="repo"></param>
         /// <returns>
         ///     The <see cref="FsHealthStateView" />.
         /// </returns>
         public static FsHealthStateView ToFsHealthStateView(
             this FsDbHealthState healthState,
-            DashboardConfiguration config)
+            IWebAppRepository repo)
         {
+            var config = repo.GetFsDashboardConfig();
             return new FsHealthStateView
                        {
                            Group = healthState.Group,
                            AlertState = (int)healthState.AlertState.Value,
-                           AlertStateColor = healthState.AlertState.Value.GetAlertStateColor(config),
+                           AlertStateColor =config[healthState.AlertState.Value+"Color"] ,
                            Description = healthState.Description,
                            DisplayName = healthState.DisplayName,
                            Host = healthState.Host,

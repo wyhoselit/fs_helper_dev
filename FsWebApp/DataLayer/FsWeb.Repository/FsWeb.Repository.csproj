@@ -92,6 +92,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
+    <Compile Include="FsDashboardRepository.cs" />
     <Compile Include="Helpers\FsConfigureExtensions.cs" />
     <Compile Include="Helpers\FsDashboardEngine.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentions.cs" />
@@ -103,12 +104,10 @@
     <Compile Include="Helpers\Scom\ScomEngine.cs" />
     <Compile Include="Helpers\Scom\ScomExtensions.cs" />
     <Compile Include="Helpers\WebAppContextHelper.cs" />
-    <Compile Include="IWeAppLogRepository.cs" />
+    <Compile Include="IFsDashboardRepository.cs" />
     <Compile Include="IWebAppRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WebAppDbContext.cs" />
-    <Compile Include="WebAppLogDbContext.cs" />
-    <Compile Include="WebAppLogRepository.cs" />
     <Compile Include="WebAppRepository.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -50,6 +50,8 @@ namespace FsWeb.Repository.Helpers
         /// </summary>
         private static ISqlLiteCacheRepository _sqLiteCache;
 
+        private IWebAppRepository _webAppRepo;
+
         /// <summary>
         /// The fs db health state filter.
         /// </summary>
@@ -161,10 +163,10 @@ namespace FsWeb.Repository.Helpers
                                     () =>
                                         {
                                             this.isDataChanged = true;
-                                            return this._configuration.GetAllFsDbHealthStateFromRepo();
+                                            return _webAppRepo.GetAllFsDbHealthStateFromRepo();
                                         }, 
                                     this.GetType().FullName, 
-                                    this._configuration.CacheDatabaseTime);
+                                    this._configuration.CacheRepoTime);
 
                             if (stateList.IsNull() || stateList.Count == 0)
                             {
@@ -201,10 +203,10 @@ namespace FsWeb.Repository.Helpers
                                     () =>
                                         {
                                             this.isDataChanged = true;
-                                            return this._configuration.GetAllFsDbPerformanceListFromRepo();
+                                            return this._webAppRepo.GetAllFsDbPerformanceListFromRepo();
                                         }, 
                                     this.GetType().FullName, 
-                                    this._configuration.CacheDatabaseTime);
+                                    this._configuration.CacheRepoTime);
 
                             if (perfList.IsNull() || perfList.Count == 0)
                             {
@@ -234,7 +236,7 @@ namespace FsWeb.Repository.Helpers
         ///     Initializes a new instance of the <see cref="FsDashboardRepository"/> class.
         /// </summary>
         public FsDashboardEngine()
-            : this(new DashboardConfiguration())
+            : this(new WebAppRepository())
         {
         }
 
@@ -247,20 +249,18 @@ namespace FsWeb.Repository.Helpers
         /// </param>
         /// <exception cref="ArgumentNullException">
         /// </exception>
-        public FsDashboardEngine(DashboardConfiguration configuration)
+        public FsDashboardEngine(IWebAppRepository webAppRepository)
         {
-            if (configuration.IsNull())
+            if (webAppRepository.IsNull())
             {
                 Logger.Error("configuration is null?");
-                throw new ArgumentNullException("configuration");
+                throw new ArgumentNullException("webAppRepository");
             }
-
-            this._configuration = configuration;
+            _webAppRepo = webAppRepository;
+            this._configuration = webAppRepository.ToDashboardConfiguration();
             this._configuration.PropertyChanged += this._configuration_PropertyChanged;
-            this._configuration.FsNagiosConfiguration.PropertyChanged += this._configuration_PropertyChanged;
             _sqLiteCache = new SqlLiteCacheRepository(this._configuration.SQLiteCachePath);
-            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = this._configuration.CacheDatabaseTime;
-
+            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = this._configuration.CacheRepoTime;
         }
 
         /// <summary>
@@ -277,10 +277,8 @@ namespace FsWeb.Repository.Helpers
             if (e.PropertyName.Match("Cache"))
             {
                 // Logger.Debug(this.GetType().FullName + " Configuration Change. Reset SqlLiteRepo.");
-                this._configuration.FsNagiosConfiguration.CacheFolder = this._configuration.CacheFolder;
-                this._configuration.FsNagiosConfiguration.CacheDatabaseTime = this._configuration.CacheDatabaseTime;
                 _sqLiteCache = new SqlLiteCacheRepository(this._configuration.SQLiteCachePath);
-                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = this._configuration.CacheDatabaseTime;
+                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = this._configuration.CacheRepoTime;
             }
         }
 
