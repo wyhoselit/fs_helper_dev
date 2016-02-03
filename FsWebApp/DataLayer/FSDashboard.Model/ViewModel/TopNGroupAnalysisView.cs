@@ -51,6 +51,8 @@
 
         public List<FsGroupByView> FsGroupByViews;
 
+        public DateTime LastUpdateTime { get; set; }
+
         public override string ToString()
         {
             return this.ToJson(JsonFormatting.Indented);

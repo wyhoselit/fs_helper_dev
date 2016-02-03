@@ -8,6 +8,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace FsWeb.WebApp.Modules.Tests
 {
     using System.Collections;
+    using System.IO;
     using System.Reflection;
     using System.Runtime;
     using System.Text.RegularExpressions;
@@ -16,6 +17,7 @@ namespace FsWeb.WebApp.Modules.Tests
 
     using FsDashboard.Repository.Models.ViewModel;
 
+    using FsWeb.Models;
     using FsWeb.Repository;
 
     using Nancy;
@@ -27,24 +29,44 @@ namespace FsWeb.WebApp.Modules.Tests
     {
         private static IWebAppRepository _webAppRepo;
 
+        private static IFsDashboardRepository _fsDbRepo;
+
         private Browser _browser;
 
         [TestInitialize]
         public void TestInitSetup()
         {
             //var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            //if (File.Exists(dbPath)) File.Delete(dbPath);
+            //
             //var dbPath =
             //    @"E:\Projects\FSHelper.Dev\FsWebApp\DataLayer\FsWeb.RepositoryTests\bin\Debug\App_Data\webAppConfig.db";
             var dbPath = @"E:\WebApp\FsWebApp\App_Data\webAppDb.db";
+            if (File.Exists(dbPath)) File.Delete(dbPath);
+
             _webAppRepo = new WebAppRepository(dbPath);
+            _fsDbRepo = new FsDashboardRepository(_webAppRepo);
             var bootStrapper = new ConfigurableBootstrapper(
                 w =>
                 {
                     w.Module<SDataModule>();
-                    w.Dependencies<IWebAppRepository>(_webAppRepo);
+                    w.Dependencies(_webAppRepo);
+                    w.Dependencies(_fsDbRepo);
                 }
             );
+            var nagiosConfig = new NagiosConnectorConfiguration()
+                                   {
+                                       Active = true,
+                                       CacheDatabaseMinute = 2,
+                                       CacheFolder =
+                                           _webAppRepo.Configuration.WebAppCachePath
+                                           .GetFolder(),
+                                       Server = "localhost",
+                                       Port = 3306,
+                                       Database = "nagios",
+                                       UserName = "nagios",
+                                       Password = "nagios",
+                                   };
+            _webAppRepo.SaveNagiosConfiguration(nagiosConfig);
             _browser = new Browser(bootStrapper);
         }
         [TestMethod()]
@@ -184,17 +206,7 @@ namespace FsWeb.WebApp.Modules.Tests
 
             ///HealthState/TopNStateView/Top[7].Visibility?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P
             var url = HttpUtility.UrlPathEncode(
-                "/sdata/healthstate/topNstateAnalysisView/healthStateView_2.displayName")
-                //+ "[7].Visibility"s
-                //+ "?title={0}&servicename={1}&group={2}&HostAlias={3}&replace={4}"
-                //.FormatString(
-                //HttpUtility.UrlEncode("eStore 週邊介接系統"),
-                //HttpUtility.UrlEncode("check url"),
-                //HttpUtility.UrlEncode("estore"),
-                //HttpUtility.UrlEncode("e_"),
-                //HttpUtility.UrlEncode("estore_(.*)=e_$1|.*URL Status=U|check.*=P")
-                //);
-                ;
+                "/sdata/healthstate/topNstateAnalysisView/healthStateView_2.displayName");
             var getIdTest = _browser.Get(url,
                 (with) =>
                     {

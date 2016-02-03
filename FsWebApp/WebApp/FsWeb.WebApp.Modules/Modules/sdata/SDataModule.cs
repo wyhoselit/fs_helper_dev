@@ -14,6 +14,9 @@ namespace FsWeb.WebApp.Modules
     using FsDashboard.Repository.Models;
     using FsDashboard.Repository.Models.ViewModel;
 
+    using FsWeb.Repository;
+    using FsWeb.Repository.Helpers.FsDashboard;
+
     using Nancy;
 
     using log4net;
@@ -24,9 +27,10 @@ namespace FsWeb.WebApp.Modules
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public SDataModule()
+        public SDataModule(IFsDashboardRepository fsDbRepo)
             :base("/sdata/")
         {
+            
             this.Get["/healthstate/topNstateView"] = _ =>
                 {
                     //var id = _.getid;
@@ -45,35 +49,17 @@ namespace FsWeb.WebApp.Modules
                     Logger.Debug("Bind Model. "+ model.ToJson());
 
                     string getProp = _.getProp;
+                    string replaceString = this.Request.Query["replace"];
+                    string formatNumber = this.Request.Query["numFormat"] ?? "##.#";
+
                 //var id = _.getid;
                 FsDbHealthStateFilter filter = this.Bind<FsDbHealthStateFilter>();
                 //Logger.Debug("GetId: " +id);
                 Logger.Debug("filter: " + filter.ToJsonNullIgnore());
-                var analysisView = new TopNHealthStateAnalysisView();
-                    analysisView.Title = "THis is TItle";
-                    analysisView.HealthStateSummary.CriticalCount = 10;
-                    analysisView.HealthStateView.AddRange(
-                        new []
-                            {
-                                new FsHealthStateView
-                            {
-                                DisplayName = "Display Name 0",
-                                Group = "Group0"
-                            },
-                            new FsHealthStateView
-                            {
-                                DisplayName = "Display Name 1",
-                                Group = "Group1 "
-                            },
-                            new FsHealthStateView
-                                {
-                                    DisplayName = "DisplayName 2",
-                                    Group="Group2"
-                                }
-                            }
-                        
-                        );
 
+
+                    var analysisView = fsDbRepo.GetTopNHealthStateAnalysisView(filter);
+                    
                     var propValue = analysisView.GetPropertyValue(getProp);
                     var dataItem = new StatusDataItem();
                     if (propValue.IsNull())
@@ -82,7 +68,22 @@ namespace FsWeb.WebApp.Modules
                         return Response.AsJson(dataItem, HttpStatusCode.NoContent);
                         
                     }
-                    
+
+                    if (propValue is string && !replaceString.IsEmpty())
+                    {
+                        var replaceDictionary = replaceString.ReplaceDictionary("|","=");
+                        dataItem.DisplayName = propValue.ToString().MultipleReplace(replaceDictionary);
+                    }
+                    if (propValue is int)
+                    {
+                        //formula
+                        dataItem.DisplayName = ((int) propValue).ToString(formatNumber);
+                    }
+                    if (propValue is DateTime)
+                    {
+                        dataItem.DisplayName = ((DateTime)propValue).ToRelativeDateString();
+                    }
+                        
                     dataItem.TimeStamp = analysisView.LastUpdateTime;
                     dataItem.Value = propValue;
                     dataItem.ItemType = propValue.GetType();

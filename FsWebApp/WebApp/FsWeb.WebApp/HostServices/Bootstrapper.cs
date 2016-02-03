@@ -157,7 +157,10 @@
             base.ConfigureApplicationContainer(container);
 
             var webAppRepo = new WebAppRepository(NancyConfigHelper.GetWebAppDbPath);
+            var fsDbRepo = new FsDashboardRepository(webAppRepo);
             container.Register<IWebAppRepository>((c, p) => webAppRepo);
+            container.Register<IFsDashboardRepository>((c, p) => fsDbRepo);
+
             //http://www.philhack.com/wire-up-log4net-to-nancy/
             container.Register(typeof(ILog), (c, p) => LogManager.GetLogger(typeof(Bootstrapper)));
         }

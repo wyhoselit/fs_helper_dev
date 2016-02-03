@@ -867,7 +867,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             {
                 return analysisView;
             }
-
+            analysisView.LastUpdateTime = dbPerformance.Max(t => t.ModificationTime);
             analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
             analysisView.AlertState =
                 dbPerformance.OrderBy(o => (double)o.AlertState).Select(s => (double)s.AlertState).First();
@@ -929,6 +929,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 return analysisView;
             }
             var config = repo.GetFsDashboardConfig();
+            analysisView.LastUpdateTime = healthState.Max(t => t.ModificationTime);
+
             analysisView.AlertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState
                                       ?? AlertState.Unknown;
             analysisView.AlertStateColor = config[analysisView.AlertState+"Color"];
@@ -969,6 +971,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             }
             var config = FsDashboardRepository.FsDbConfig;
             analysisView.HealthStateView = healthState.ToFsHealthStateViews();
+            analysisView.LastUpdateTime = healthState.Max(t => t.ModificationTime);
+
             var alertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState;
             analysisView.AlertState = (double)alertState.Value;
             
