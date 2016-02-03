@@ -160,10 +160,10 @@ namespace FsDashboard.Repository.Helper
                                     () =>
                                         {
                                             isDataChanged = true;
-                                            return this._configuration.GetAllFsDbHealthStateFromRepo();
+                                            return this.we.GetAllFsDbHealthStateFromRepo();
                                         }, 
                                     this.GetType().FullName, 
-                                    _configuration.CacheDatabaseTime);
+                                    _configuration.CacheRepoTime);
 
                             if (stateList.IsNull() || stateList.Count == 0)
                             {
@@ -203,7 +203,7 @@ namespace FsDashboard.Repository.Helper
                                             return this._configuration.GetAllFsDbPerformanceListFromRepo();
                                         }, 
                                     this.GetType().FullName, 
-                                    _configuration.CacheDatabaseTime);
+                                    _configuration.CacheRepoTime);
 
                             if (perfList.IsNull() || perfList.Count == 0)
                             {
@@ -256,9 +256,8 @@ namespace FsDashboard.Repository.Helper
 
             _configuration = configuration;
             _configuration.PropertyChanged += _configuration_PropertyChanged;
-            _configuration.FsNagiosConfiguration.PropertyChanged += _configuration_PropertyChanged;
             _sqLiteCache = new SqlLiteCacheRepository(_configuration.SQLiteCachePath);
-            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheDatabaseTime;
+            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheRepoTime;
 
         }
 
@@ -276,10 +275,8 @@ namespace FsDashboard.Repository.Helper
             if (e.PropertyName.Match("Cache"))
             {
                 // Logger.Debug(this.GetType().FullName + " Configuration Change. Reset SqlLiteRepo.");
-                _configuration.FsNagiosConfiguration.CacheFolder = _configuration.CacheFolder;
-                _configuration.FsNagiosConfiguration.CacheDatabaseTime = _configuration.CacheDatabaseTime;
-                _sqLiteCache = new SqlLiteCacheRepository(_configuration.SQLiteCachePath);
-                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheDatabaseTime;
+               _sqLiteCache = new SqlLiteCacheRepository(_configuration.SQLiteCachePath);
+                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheRepoTime;
             }
         }
 

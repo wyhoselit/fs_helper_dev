@@ -19,6 +19,7 @@ namespace FsWeb.Repository.Helpers.Nagios
     using Foreshow.Helper;
 
     using FsWeb.Models;
+    using FsWeb.Repository.Helpers.FsDashboard;
 
     using FSHelper.Nagios.Model;
 
@@ -37,15 +38,16 @@ namespace FsWeb.Repository.Helpers.Nagios
 
         public static FsNagiosConfiguration ToFsNagiosConfiguration(this NagiosConnectorConfiguration connector)
         {
-            return new FsNagiosConfiguration
+            return new FsNagiosConfiguration(
+                server:connector.Server,
+                port:connector.Port,
+                database:connector.Database,
+                username:connector.UserName,
+                password:connector.Password.Decrypt()
+                )
                        {
                            CacheDatabaseTime = TimeSpan.FromMinutes(connector.CacheDatabaseMinute) ,
-                           CacheFolder = connector.CacheFolder,
-                           MySqlServer = connector.Server,
-                           MysqlPort = connector.Port,
-                           MysqlDatabase = connector.Database,
-                           MySqlUsername = connector.UserName,
-                           MysqlPassword = connector.Password.Decrypt()
+                           //CacheFolder = connector.CacheFolder,
                        };
         }
         public static NagiosConfiguration ToNagiosConfiguration(this NagiosConnectorConfiguration connector)
@@ -76,7 +78,9 @@ namespace FsWeb.Repository.Helpers.Nagios
             if (config.IsComplete)
             {
                 var nagiosEngine = new NagiosEngine(config.ToNagiosConfiguration());
-                var healthStateData = nagiosEngine.GetAllNagiosHealthStateData(config.DefaultServiceStateFilter);
+
+                //Todo: get filter from webappRepo.
+                var healthStateData = nagiosEngine.GetAllNagiosHealthStateData(config.DefaultServiceStateFilters);
                 if (healthStateData.IsNotNull() && healthStateData.Any())
                 {
                     healthStateList.AddRange(healthStateData);
@@ -105,7 +109,7 @@ namespace FsWeb.Repository.Helpers.Nagios
             if (config.IsComplete)
             {
                 var nagiosEngine = new NagiosEngine(config.ToNagiosConfiguration());
-                var perfData = nagiosEngine.GetAllNagiosPerformanceData(config.DefaultPerformanceFilter);
+                var perfData = nagiosEngine.GetAllNagiosPerformanceData(config.DefaultPerformanceFilters);
                 if(perfData.IsNotNull() && perfData.Any())
                 {
                     perfList.AddRange(perfData);

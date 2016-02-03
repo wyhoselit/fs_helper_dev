@@ -3,6 +3,7 @@
     #region
 
     using System;
+    using System.Collections.Generic;
     using System.ComponentModel;
     using System.IO;
     using System.Reflection;
@@ -37,8 +38,8 @@
         private string _cacheFolder = string.Empty;
 
         public FsNagiosConfiguration()
+            :this("",3306,"","","")
         {
-            this._cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
         }
 
         public FsNagiosConfiguration(string server, int port, string database, string username, string password)
@@ -50,6 +51,8 @@
             this._mysqlPassword = password.Encrypt();
             this._cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
             this._cacheDatabaseTime = TimeSpan.FromMinutes(3);
+            this.DefaultPerformanceFilters = new List<NagiosServiceStateFilter>();
+            this.DefaultServiceStateFilters = new List<NagiosServiceStateFilter>();
         }
 
         public string MySqlServer
@@ -125,9 +128,9 @@
             }
         }
 
-        public NagiosServiceStateFilter DefaultServiceStateFilter { get; set; }
+        public List<NagiosServiceStateFilter> DefaultServiceStateFilters { get; set; }
 
-        public NagiosServiceStateFilter DefaultPerformanceFilter { get; set; }
+        public List<NagiosServiceStateFilter> DefaultPerformanceFilters { get; set; }
 
         public string CacheFolder
         {
@@ -137,8 +140,12 @@
             }
             set
             {
-                //Logger.Debug("FsNagiosConfiguration set CacheFolder: " + value);
-                this.SetPropertyField("CacheFolder", ref this._cacheFolder, value);
+                if (value.IsNotNull())
+                { 
+                    //Logger.Debug("FsNagiosConfiguration set CacheFolder: " + value);
+                    this.SetPropertyField("CacheFolder", ref this._cacheFolder, value);
+                }
+               
             }
         }
 
@@ -146,7 +153,9 @@
         {
             get
             {
-                return !(this.MySqlServer.IsEmpty() || this.MysqlPort.IsNull() || this.MysqlDatabase.IsEmpty());
+                return !(this.MySqlServer.IsEmpty() 
+                    || this.MysqlPort.IsNull() 
+                    || this.MysqlDatabase.IsEmpty());
             }
         }
 
@@ -163,7 +172,8 @@
 
         protected void SetPropertyField<T>(string propertyName, ref T field, T newValue)
         {
-            if (!field.Equals(newValue)  )
+            
+            if (field.IsNotNull() && !field.Equals(newValue)  )
             {
                 field = newValue;
                 this.OnPropertyChanged(new PropertyChangedEventArgs(propertyName));

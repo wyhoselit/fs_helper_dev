@@ -40,7 +40,7 @@ namespace FsDashboard.Repository.Helper.FsDashboard
         /// <returns>
         /// The <see cref="FsDbHealthStateList"/>.
         /// </returns>
-        public static FsDbHealthStateList GetAllFsDbHealthStateFromRepo(this DashboardConfiguration config)
+        public static FsDbHealthStateList GetAllFsDbHealthStateFromRepo(this IWebAp config)
         {
             var healthStateList = new FsDbHealthStateList();
             healthStateList.AddRange(config.FsNagiosConfiguration.GetHealthStateList());

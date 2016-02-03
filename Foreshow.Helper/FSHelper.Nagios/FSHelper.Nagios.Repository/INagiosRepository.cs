@@ -26,14 +26,18 @@
 
         List<NagiosServicePerformanceRawView> GetPerformanceRawViews(NagiosServiceStateFilter filter);
 
+        List<NagiosServicePerformanceRawView> GetPerformanceRawViews(List<NagiosServiceStateFilter> filters);
+
         NagiosServicePerformanceViews GetPerformanceViews();
 
         NagiosServicePerformanceViews GetPerformanceViews(NagiosServiceStateFilter filter);
 
+        NagiosServicePerformanceViews GetPerformanceViews(List<NagiosServiceStateFilter> filters);
+
         NagiosServiceStateViews GetServiceStateViews();
 
         NagiosServiceStateViews GetServiceStateViews(NagiosServiceStateFilter filter);
-
+        NagiosServiceStateViews GetServiceStateViews(List<NagiosServiceStateFilter> filters);
         NagiosServiceStateViews GetNagiosServicesFromSqLite();
 
         /// <summary>

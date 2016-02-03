@@ -23,6 +23,10 @@ namespace FsWeb.Repository.Helpers.Nagios
     using global::FsDashboard.Repository.Models;
 
     using log4net;
+    using System.Collections.Generic;
+    using System.Linq;
+
+    using FSHelper.Nagios.Repository.Helper;
 
     #endregion
 
@@ -66,7 +70,7 @@ namespace FsWeb.Repository.Helpers.Nagios
 
         public FsDbHealthStateList GetAllNagiosHealthStateData()
         {
-            return this.GetAllNagiosHealthStateData(new NagiosServiceStateFilter());
+            return this.GetAllNagiosHealthStateData(new List<NagiosServiceStateFilter> { new NagiosServiceStateFilter() });
          }
 
         /// <summary>
@@ -77,9 +81,15 @@ namespace FsWeb.Repository.Helpers.Nagios
         /// </returns>
         public FsDbHealthStateList GetAllNagiosHealthStateData(NagiosServiceStateFilter filter)
         {
+            
+            return this.GetAllNagiosHealthStateData(new List<NagiosServiceStateFilter> { filter });
+            
+        }
+        public FsDbHealthStateList GetAllNagiosHealthStateData(List<NagiosServiceStateFilter> filters)
+        {
             using (var nagiosRepo = new NagiosRepository(this._configuration))
             {
-                var nagiosHealth = nagiosRepo.GetServiceStateViews(filter);
+                var nagiosHealth = nagiosRepo.GetServiceStateViews(filters);
                 //Logger.Debug("GetAllNagiosHealthStateData" + nagiosHealth.Count);
                 return nagiosHealth.ToFsDbHealthStateList(this._configuration);
             }
@@ -87,16 +97,19 @@ namespace FsWeb.Repository.Helpers.Nagios
 
         public FsDbPerformanceList GetAllNagiosPerformanceData()
         {
-            return GetAllNagiosPerformanceData(new NagiosServiceStateFilter());
+            return GetAllNagiosPerformanceData(new List<NagiosServiceStateFilter> { new NagiosServiceStateFilter() });
         }
 
         public FsDbPerformanceList GetAllNagiosPerformanceData(NagiosServiceStateFilter filter)
         {
-            using (var nagiosRepo = new NagiosRepository(this._configuration))
+            return this.GetAllNagiosPerformanceData(new List<NagiosServiceStateFilter> { filter });
+        }
+        public FsDbPerformanceList GetAllNagiosPerformanceData(List<NagiosServiceStateFilter> filters)
+        {
+    using (var nagiosRepo = new NagiosRepository(this._configuration))
             {
-                var nagiosPerfData = nagiosRepo.GetPerformanceRawViews(filter);
-                //Logger.Debug("GetAllNagiosHealthStateData" + nagiosHealth.Count);
-                return nagiosPerfData.ToFsDbPerformanceList(this._configuration);
+                var nagiosData = nagiosRepo.GetPerformanceRawViews(filters);
+                return nagiosData.ToFsDbPerformanceList(_configuration);
             }
 
         }

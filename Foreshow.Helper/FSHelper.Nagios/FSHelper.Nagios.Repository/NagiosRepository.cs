@@ -83,10 +83,25 @@ namespace FSHelper.Nagios.Repository
         /// </returns>
         public List<NagiosServicePerformanceRawView> GetPerformanceRawViews(NagiosServiceStateFilter filter)
         {
+            return this.GetPerformanceRawViews(new List<NagiosServiceStateFilter>() { filter });
+        }
+
+        public List<NagiosServicePerformanceRawView> GetPerformanceRawViews(List<NagiosServiceStateFilter> filters)
+        {
             return
                 _cacheData.GetOrSet(
-                    () => { return this.GetAllServiceData.Filter(filter).ToPerformanceViews().ToPerformanceRawViews(); },
-                    filter + GetSqlConnectionString,
+                    () =>
+                        {
+                            var alldata = this.GetAllServiceData;
+                            foreach (var filter in filters)
+                            {
+                                alldata = alldata.Filter(filter);
+                            }
+
+                            return alldata.ToPerformanceViews().ToPerformanceRawViews();
+                                
+                        },
+                    filters.ToJsonNullIgnore()+ GetSqlConnectionString,
                     _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -112,9 +127,23 @@ namespace FSHelper.Nagios.Repository
         /// </returns>
         public NagiosServicePerformanceViews GetPerformanceViews(NagiosServiceStateFilter filter)
         {
+            return this.GetPerformanceViews(new List<NagiosServiceStateFilter>() { filter });
+        }
+
+        public NagiosServicePerformanceViews GetPerformanceViews(List<NagiosServiceStateFilter> filters)
+        {
             return _cacheData.GetOrSet(
-                () => { return this.GetAllServiceData.Filter(filter).ToPerformanceViews(); },
-                filter + GetSqlConnectionString,
+                () =>
+                    {
+                        var allData = this.GetAllServiceData;
+                        foreach (var filter in filters)
+                        {
+                            allData = allData.Filter(filter);
+                        }
+
+                        return allData.ToPerformanceViews();
+                    },
+                filters.ToJsonNullIgnore() + GetSqlConnectionString,
                 _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -180,10 +209,23 @@ namespace FSHelper.Nagios.Repository
         /// </returns>
         public NagiosServiceStateViews GetServiceStateViews(NagiosServiceStateFilter filter)
         {
+            return this.GetServiceStateViews(new List<NagiosServiceStateFilter>() { filter });
+        }
+
+        public NagiosServiceStateViews GetServiceStateViews(List<NagiosServiceStateFilter> filters)
+        {
             return _cacheData.GetOrSet(
-                () => { return GetAllServiceData.Filter(filter); },
-                filter + GetSqlConnectionString,
-                _nagiosConfiguration.CacheDatabaseTime);
+                () =>
+                    {
+                        var allData = GetAllServiceData;
+                        foreach (var filter in filters)
+                        {
+                            allData = allData.Filter(filter);
+                        }
+                        return allData;
+                    },
+                 filters.ToJsonNullIgnore() + GetSqlConnectionString,
+                 _nagiosConfiguration.CacheDatabaseTime);
         }
 
         /// <summary>

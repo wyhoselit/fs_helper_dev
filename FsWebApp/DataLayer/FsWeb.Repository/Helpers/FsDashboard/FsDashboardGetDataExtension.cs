@@ -51,7 +51,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             foreach (var connector in webAppRepo.GetAllNagiosConfigs()
                                                                     .Where(w => w.Active))
             {
-                healthStateList.AddRange(connector.ToFsNagiosConfiguration().GetHealthStateList());
+                var nagiosConfig = connector.ToFsNagiosConfiguration();
+                healthStateList.AddRange(nagiosConfig.GetHealthStateList());
             }
             // Logger.Debug("GetAllFsDbHealthStateFromRepo:" + healthStateList.Count);
             return healthStateList;

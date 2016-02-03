@@ -26,6 +26,7 @@ namespace FsWeb.Repository.Helpers
     using global::FsDashboard.Repository.Models;
 
     using log4net;
+using System.Collections.Generic;
 
     #endregion
 
@@ -63,23 +64,33 @@ namespace FsWeb.Repository.Helpers
         /// </returns>
         public FsDbHealthStateList FsDbHealthStateFilter(FsDbHealthStateFilter filter)
         {
+            return FsDbHealthStateFilter(new List<FsDbHealthStateFilter>() { filter });
+              
+        }
+
+        public FsDbHealthStateList FsDbHealthStateFilter(List<FsDbHealthStateFilter> filters)
+        {
             return _cacheData.GetOrSet(
                 () =>
                     {
-                        var stateList = this.GetAllFsDbHealthStateList.Filter(filter);
+                        var stateList = this.GetAllFsDbHealthStateList;
+                        stateList = filters.Aggregate(stateList, 
+                                                            (current, filter) => current.Filter(filter));
                         if (!stateList.Any())
+                    {
+                        if (this.isDataChanged)
                         {
-                            if (this.isDataChanged)
-                            {
-                                Logger.Warn("No data found?".Add(filter.ToJsonNullIgnore()));
-                            }
+                            Logger.Warn("No data found?".Add(filters.ToJsonNullIgnore()));
                         }
+                    }
 
-                        return stateList;
-                    }, 
-                filter, 
+                    return stateList;
+                },
+                filters.ToJsonNullIgnore(),
                 this._configuration.CacheRepoTime);
         }
+
+
 
         /// <summary>
         /// The fs db health state filter.
@@ -111,23 +122,35 @@ namespace FsWeb.Repository.Helpers
         /// </returns>
         public FsDbPerformanceList FsDbPerformanceFilter(FsDbPerformanceFilter filter)
         {
+            return FsDbPerformanceFilter(new List<FsDbPerformanceFilter>() { filter });
+        }
+
+        public FsDbPerformanceList FsDbPerformanceFilter(List<FsDbPerformanceFilter> filters)
+        {
             return _cacheData.GetOrSet(
                 () =>
-                    {
-                        var perfList = this.GetAllFsDbPerformanceList.Filter(filter);
-                        if (!perfList.Any())
-                        {
-                            if (this.isDataChanged)
-                            {
-                                Logger.Warn("No data found?".Add(filter.ToJsonNullIgnore()));
-                            }
-                        }
+                {
+                    var perfList = this.GetAllFsDbPerformanceList;
 
-                        return perfList;
-                    }, 
-                filter, 
+                    foreach (var filter in filters)
+                    {
+                        perfList = perfList.Filter(filter);
+                    }
+                    if (!perfList.Any())
+                    {
+                        if (this.isDataChanged)
+                        {
+                            Logger.Warn("No data found?".Add(filters.ToJsonNullIgnore()));
+                        }
+                    }
+
+                    return perfList;
+                },
+                filters.ToJsonNullIgnore(),
                 this._configuration.CacheRepoTime);
         }
+
+
 
         /// <summary>
         /// The fs db health state filter.
@@ -141,7 +164,7 @@ namespace FsWeb.Repository.Helpers
         /// <returns>
         /// The <see cref="FsDbPerformanceList"/>.
         /// </returns>
-        public FsDbPerformanceList FsDbHealthStateFilter(FsDbPerformanceList perfList, FsDbPerformanceFilter filter)
+        public FsDbPerformanceList FsDbPerformanceFilter(FsDbPerformanceList perfList, FsDbPerformanceFilter filter)
         {
             return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, this._configuration.CacheRepoTime);
         }

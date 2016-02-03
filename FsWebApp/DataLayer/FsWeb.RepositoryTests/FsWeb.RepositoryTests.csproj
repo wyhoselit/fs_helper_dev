@@ -100,6 +100,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="FsDashboardRepositoryTests.cs" />
     <Compile Include="Helpers\FsDashboardEngineTests.cs" />
     <Compile Include="Helpers\Nagios\NagiosEngineTests.cs" />
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />

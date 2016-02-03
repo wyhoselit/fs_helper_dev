@@ -16,6 +16,7 @@ namespace FSHelper.Nagios.Repository.Tests
     using System.IO;
     using System.Linq;
     using System.Text.RegularExpressions;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
@@ -47,7 +48,7 @@ namespace FSHelper.Nagios.Repository.Tests
         }
 
         [TestMethod]
-        public void CanConnectDataBaseTest()
+        public async Task CanConnectDataBaseTest()
         {
             INagiosRepository nagiosRepo = new NagiosRepository(GetNagiosConfig);
             OperationStatus connectStatus = nagiosRepo.DbConnectionStatus;
@@ -56,7 +57,7 @@ namespace FSHelper.Nagios.Repository.Tests
         }
 
         [TestMethod]
-        public void CheckDatabaseStatusTest()
+        public async Task CheckDatabaseStatusTest()
         {
             INagiosRepository nagiosRepo = new NagiosRepository(GetNagiosConfig);
             OperationStatus dbStatus = nagiosRepo.GetDatabaseStatus;
@@ -65,7 +66,7 @@ namespace FSHelper.Nagios.Repository.Tests
         }
 
         [TestMethod]
-        public void GetPeformanceRawViewsFilterTest()
+        public async Task GetPeformanceRawViewsFilterTest()
         {
             INagiosRepository nagiosRepo = new NagiosRepository(GetNagiosConfig);
             var filter = new NagiosServiceStateFilter
@@ -83,7 +84,7 @@ namespace FSHelper.Nagios.Repository.Tests
         }
 
         [TestMethod]
-        public void GetPeformanceRawViewsTest()
+        public async Task GetPeformanceRawViewsTest()
         {
             var nagiosRepo = new NagiosRepository(GetNagiosConfig);
             var perfRawViews = nagiosRepo.GetPerformanceRawViews();
@@ -93,7 +94,7 @@ namespace FSHelper.Nagios.Repository.Tests
         }
 
         [TestMethod]
-        public void GetPerfValuesTest()
+        public async Task GetPerfValuesTest()
         {
             var nagiosRepo = new NagiosRepository(GetNagiosConfig);
             var data = nagiosRepo.GetAllPerformanceData.ToList();
@@ -107,7 +108,7 @@ namespace FSHelper.Nagios.Repository.Tests
         }
 
         [TestMethod]
-        public void GetToPerformanceRawViewsTest()
+        public async Task GetToPerformanceRawViewsTest()
         {
             var nagiosRepo = new NagiosRepository(GetNagiosConfig);
             var data = nagiosRepo.GetAllPerformanceData.ToPerformanceRawViews();
@@ -122,7 +123,7 @@ namespace FSHelper.Nagios.Repository.Tests
 
 
         [TestMethod]
-        public void MeasureMentLibTest()
+        public async Task MeasureMentLibTest()
         {
         //http://www.codeproject.com/Articles/787029/UnitConversionLib-Smart-Unit-Conversion-Library-in
             var D = Measurable.Parse("100m");
@@ -145,7 +146,7 @@ namespace FSHelper.Nagios.Repository.Tests
             Console.WriteLine("{0} = {1} ", G,M );
         }
 
-        private void GetMeasureMent(string perfValue)
+        private async Task GetMeasureMent(string perfValue)
         {
             var D = Measurable.Parse("100m");
             var T = Measurable.Parse("10sec");
@@ -193,7 +194,7 @@ namespace FSHelper.Nagios.Repository.Tests
 
 
         [TestMethod]
-        public void PerfDataSpliteSpecialTest()
+        public async Task PerfDataSpliteSpecialTest()
         {
             var query = String.Empty;
             
@@ -219,7 +220,7 @@ namespace FSHelper.Nagios.Repository.Tests
         }
 
 
-        private void GetUnit(string perfValue)
+        private async Task GetUnit(string perfValue)
         {
             Console.WriteLine(perfValue);
             var unit = String.Empty;
@@ -248,7 +249,7 @@ namespace FSHelper.Nagios.Repository.Tests
         }
         
         [TestMethod]
-        public void PerfDataToDictionaryTest()
+        public async Task PerfDataToDictionaryTest()
         {
 
 
@@ -282,7 +283,7 @@ namespace FSHelper.Nagios.Repository.Tests
         /// The perf data to query string test.
         /// </summary>
         [TestMethod]
-        public void PerfDataToQueryStringTest()
+        public async Task PerfDataToQueryStringTest()
         {
             var nagiosRepo = new NagiosRepository(GetNagiosConfig);
             var data = nagiosRepo.GetAllPerformanceData.Where(w => !w.ServicePerfData.Equals("")).ToList();
@@ -303,7 +304,7 @@ namespace FSHelper.Nagios.Repository.Tests
         /// The get service data test.
         /// </summary>
         [TestMethod]
-        public void GetServiceDataTest()
+        public async Task GetServiceDataTest()
         {
             var nagiosRepo = new NagiosRepository(GetNagiosConfig);
             var data = nagiosRepo.GetAllServiceData;

@@ -16,6 +16,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using System.Drawing;
     using System.Linq;
     using System.Reflection;
+    using System.Runtime.CompilerServices;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
@@ -859,8 +860,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         ///     The <see cref="TopNPerfAnalysisView" />.
         /// </returns>
         public static TopNPerfAnalysisView ToTopNPerfAnalysisView(
-            this FsDbPerformanceList dbPerformance,
-            IWebAppRepository repo)
+            this FsDbPerformanceList dbPerformance)
         {
             var analysisView = new TopNPerfAnalysisView();
             if (dbPerformance.IsNull())
@@ -868,7 +868,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 return analysisView;
             }
 
-            analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews(repo);
+            analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
             analysisView.AlertState =
                 dbPerformance.OrderBy(o => (double)o.AlertState).Select(s => (double)s.AlertState).First();
             analysisView.AnalysisValue = dbPerformance.Select(s => (double)s.AlertState).GetAnalysisData();
@@ -940,7 +940,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             analysisView.AlertStateSummary = healthState.GetHealthStateSummary();
             analysisView.TotalCount = healthState.Count;
 
-            analysisView.FsGroupByViews = healthState.ToFsHealthStateViews(repo).ToGroupByViews();
+            analysisView.FsGroupByViews = healthState.ToFsHealthStateViews().ToGroupByViews();
 
             analysisView.MaintenanceCount = analysisView.FsGroupByViews.Count(m => m.IsMaintenance == true);
 
@@ -960,19 +960,20 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         ///     The <see cref="TopNHealthStateAnalysisView" />.
         /// </returns>
         public static TopNHealthStateAnalysisView ToTopNStateAnalysisView(
-            this FsDbHealthStateList healthState,
-            IWebAppRepository repo)
+            this FsDbHealthStateList healthState)
         {
             var analysisView = new TopNHealthStateAnalysisView();
             if (healthState.IsNull() || !healthState.Any())
             {
                 return analysisView;
             }
-            var config = repo.GetFsDashboardConfig();
-            analysisView.HealthStateView = healthState.ToFsHealthStateViews(repo);
+            var config = FsDashboardRepository.FsDbConfig;
+            analysisView.HealthStateView = healthState.ToFsHealthStateViews();
+            var alertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState;
+            analysisView.AlertState = (double)alertState.Value;
+            
+            analysisView.AlertStateColor = config[alertState + "Color"];
 
-            analysisView.AlertState = (double)healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState;
-            analysisView.AlertStateColor = config[analysisView.AlertState + "Color"];
             analysisView.AnalysisValue = healthState.Select(s => (double)s.AlertState).GetAnalysisData();
             analysisView.TotalCount = healthState.Count;
             analysisView.AnalysisValue.TimeRange =
@@ -1029,10 +1030,9 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         ///     The <see cref="List" />.
         /// </returns>
         public static List<FsPerformanceView> ToFsPerformanceViews(
-            this FsDbPerformanceList perfList,
-            IWebAppRepository repo)
+            this FsDbPerformanceList perfList)
         {
-            return perfList.Select(s => s.ToFsPerformanceView(repo)).ToList();
+            return perfList.Select(s => s.ToFsPerformanceView()).ToList();
         }
 
         /// <summary>
@@ -1048,8 +1048,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         ///     The <see cref="FsPerformanceView" />.
         /// </returns>
         public static FsPerformanceView ToFsPerformanceView(
-            this FsDbPerformance perfData,
-            IWebAppRepository repo)
+            this FsDbPerformance perfData)
         {
             if (perfData.IsNull())
             {
@@ -1057,7 +1056,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             }
             try
             {
-                var config = repo.GetFsDashboardConfig();
+                var config = FsDashboardRepository.FsDbConfig;
                 return new FsPerformanceView
                            {
                                Group = perfData.Group,
@@ -1102,10 +1101,9 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         ///     The <see cref="List" />.
         /// </returns>
         public static List<FsHealthStateView> ToFsHealthStateViews(
-            this FsDbHealthStateList stateList,
-            IWebAppRepository repo)
+            this FsDbHealthStateList stateList)
         {
-            return stateList.Select(s => s.ToFsHealthStateView(repo)).ToList();
+            return stateList.Select(s => s.ToFsHealthStateView()).ToList();
         }
 
         /// <summary>
@@ -1119,15 +1117,16 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         ///     The <see cref="FsHealthStateView" />.
         /// </returns>
         public static FsHealthStateView ToFsHealthStateView(
-            this FsDbHealthState healthState,
-            IWebAppRepository repo)
+            this FsDbHealthState healthState)
         {
-            var config = repo.GetFsDashboardConfig();
+           
+            var config = FsDashboardRepository.FsDbConfig; 
             return new FsHealthStateView
                        {
                            Group = healthState.Group,
                            AlertState = (int)healthState.AlertState.Value,
                            AlertStateColor =config[healthState.AlertState.Value+"Color"] ,
+                           Value = (int)healthState.AlertState.Value,
                            Description = healthState.Description,
                            DisplayName = healthState.DisplayName,
                            Host = healthState.Host,
