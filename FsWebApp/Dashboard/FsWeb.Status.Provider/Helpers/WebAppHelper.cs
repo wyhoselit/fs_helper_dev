@@ -1,16 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.Status.Provider.Helpers
+﻿namespace FsWeb.Status.Provider.Helpers
 {
+    #region
+
+    using System;
     using System.ComponentModel;
     using System.IO;
-    using System.Net.Http;
     using System.Reflection;
-    using System.Runtime.Remoting;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
@@ -22,6 +17,8 @@ namespace FsWeb.Status.Provider.Helpers
 
     using Microsoft.Win32;
 
+    #endregion
+
     public class WebAppHelper
     {
         private string _baseUrl;
@@ -29,6 +26,7 @@ namespace FsWeb.Status.Provider.Helpers
         private TimeSpan _cacheTime;
 
         private static ICache _cacheData = new InMemoryCache();
+
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         public WebAppHelper(string baseUrl)
@@ -37,48 +35,43 @@ namespace FsWeb.Status.Provider.Helpers
             _cacheTime = TimeSpan.FromSeconds(3);
         }
 
-
         public OperationStatus GetData(string id)
         {
             return _cacheData.GetOrSet(
                 () =>
                     {
                         var query = id.GetQuery();
-                        var url = "{0}/{1}".FormatString(
-                            _baseUrl.TrimEnd('/'),
-                            id.GetUrl().TrimStart('/')
-                            );
-                        return url.GetAsyncOperationStatus(query).Result;
+                        var url = "{0}/{1}".FormatString(_baseUrl.TrimEnd('/'), id.GetUrl().TrimStart('/'));
 
-                    }, 
-                _baseUrl+id, 
+                        return url.GetAsyncOperationStatus(query).Result;
+                    },
+                _baseUrl + id,
                 this.CacheTime);
         }
 
-        public OperationStatus GetData(FsDashboardItem item)
-        {
-            return _cacheData.GetOrSet(
-                () =>
-                    {
-                        var query = item.Id.GetQuery();
-                        var url = "{0}/{1}".FormatString(
-                            _baseUrl.TrimEnd('/'),
-                            item.Id.GetUrl().TrimStart('/')
-                            );
-                        return url.GetAsyncOperationStatus(query).Result;
-
-                    }, 
-                _baseUrl+item.Id, 
-                this.CacheTime);
-        }
+        //public OperationStatus GetData(FsDashboardItem item)
+        //{
+        //    return _cacheData.GetOrSet(
+        //        () =>
+        //            {
+        //                var query = item.Id.GetQuery();
+        //                var url = "{0}/{1}".FormatString(_baseUrl.TrimEnd('/'), item.Id.GetUrl().TrimStart('/'));
+        //                return url.GetAsyncOperationStatus(query).Result;
+        //            },
+        //        _baseUrl + item.Id,
+        //        this.CacheTime);
+        //}
 
         public bool CanConnect
         {
             get
             {
-                if(_baseUrl.IsEmpty()) return false;
-                
-                return  _baseUrl.GetAsyncOperationStatus().Result.Status;
+                if (_baseUrl.IsEmpty())
+                {
+                    return false;
+                }
+
+                return _baseUrl.GetAsyncOperationStatus().Result.Status;
             }
         }
 
@@ -93,6 +86,7 @@ namespace FsWeb.Status.Provider.Helpers
                 this.SetPropertyField("CacheTime", ref this._cacheTime, value);
             }
         }
+
         public string BaseUrl
         {
             get
@@ -128,23 +122,20 @@ namespace FsWeb.Status.Provider.Helpers
                 return webapiurl;
             }
 
-            
-                var configPath = Path.Combine(configFolder, configFile);
-                if (!File.Exists(configPath))
-                {
-                    return webapiurl;
+            var configPath = Path.Combine(configFolder, configFile);
+            if (!File.Exists(configPath))
+            {
+                return webapiurl;
+            }
 
-                }
-
-                var config = configPath.ReadJsonFile<WebAppConfig>();
-                if (config.IsNotNull())
-                {
-                    return "http://{0}:{1}".FormatString(config.Host, config.Port);
-                }
+            var config = configPath.ReadJsonFile<WebAppConfig>();
+            if (config.IsNotNull())
+            {
+                return "http://{0}:{1}".FormatString(config.Host, config.Port);
+            }
 
             return webapiurl;
         }
-
 
         #region PropertyChanged
 
@@ -159,7 +150,6 @@ namespace FsWeb.Status.Provider.Helpers
 
         protected void SetPropertyField<T>(string propertyName, ref T field, T newValue)
         {
-
             if (field == null || !field.Equals(newValue))
             {
                 field = newValue;

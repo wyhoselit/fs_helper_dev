@@ -48,6 +48,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// </summary>
         private static ICache _cacheData = new InMemoryCache();
 
+
         public static Theme GetTheme(this IWebAppRepository webAppRepo)
         {
             return _cacheData.GetOrSet(

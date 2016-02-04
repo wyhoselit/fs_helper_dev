@@ -86,6 +86,7 @@
     <Reference Include="System.Data.SQLite.Linq">
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\System.Data.SQLite.Linq.dll</HintPath>
     </Reference>
+    <Reference Include="System.Drawing" />
   </ItemGroup>
   <Choose>
     <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
@@ -102,6 +103,7 @@
   <ItemGroup>
     <Compile Include="FsDashboardRepositoryTests.cs" />
     <Compile Include="Helpers\FsDashboardEngineTests.cs" />
+    <Compile Include="Helpers\FsDashboard\FsDashboardExtentionsTests.cs" />
     <Compile Include="Helpers\Nagios\NagiosEngineTests.cs" />
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

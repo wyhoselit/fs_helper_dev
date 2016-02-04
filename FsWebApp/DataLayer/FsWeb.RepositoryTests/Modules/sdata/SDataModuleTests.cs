@@ -41,10 +41,26 @@ namespace FsWeb.WebApp.Modules.Tests
             //var dbPath =
             //    @"E:\Projects\FSHelper.Dev\FsWebApp\DataLayer\FsWeb.RepositoryTests\bin\Debug\App_Data\webAppConfig.db";
             var dbPath = @"E:\WebApp\FsWebApp\App_Data\webAppDb.db";
-            if (File.Exists(dbPath)) File.Delete(dbPath);
+            //if (File.Exists(dbPath)) File.Delete(dbPath);
 
             _webAppRepo = new WebAppRepository(dbPath);
             _fsDbRepo = new FsDashboardRepository(_webAppRepo);
+
+            var nagiosConfig = new NagiosConnectorConfiguration()
+            {
+                Active = true,
+                CacheDatabaseMinute = 2,
+                CacheFolder =
+                    _webAppRepo.Configuration.WebAppCachePath
+                    .GetFolder(),
+                Server = "localhost",
+                Port = 3306,
+                Database = "nagios",
+                UserName = "nagios",
+                Password = "nagios",
+            };
+            //_webAppRepo.SaveNagiosConfiguration(nagiosConfig);
+
             var bootStrapper = new ConfigurableBootstrapper(
                 w =>
                 {
@@ -53,20 +69,7 @@ namespace FsWeb.WebApp.Modules.Tests
                     w.Dependencies(_fsDbRepo);
                 }
             );
-            var nagiosConfig = new NagiosConnectorConfiguration()
-                                   {
-                                       Active = true,
-                                       CacheDatabaseMinute = 2,
-                                       CacheFolder =
-                                           _webAppRepo.Configuration.WebAppCachePath
-                                           .GetFolder(),
-                                       Server = "localhost",
-                                       Port = 3306,
-                                       Database = "nagios",
-                                       UserName = "nagios",
-                                       Password = "nagios",
-                                   };
-            _webAppRepo.SaveNagiosConfiguration(nagiosConfig);
+
             _browser = new Browser(bootStrapper);
         }
         [TestMethod()]
@@ -221,6 +224,29 @@ namespace FsWeb.WebApp.Modules.Tests
             Console.WriteLine(result);
 
             Assert.AreEqual(HttpStatusCode.OK, getIdTest.StatusCode);
+
+            url = HttpUtility.UrlPathEncode(
+                "/sdata/healthstate/topNstateAnalysisView/AnalysisValue.Mean");
+            getIdTest = _browser.Get(url,
+                (with) =>
+                {
+                    with.HttpRequest();
+                    with.Query("title", "eStore 週邊介接系統");
+                    with.Query("servicename", "check url");
+                    with.Query("group", "estore");
+                    with.Query("HostAlias", "e_");
+                    with.Query("replace", "estore_(.*)=e_$1|.*URL Status=U|check.*=P");
+                    with.Query("numFormat", "#");
+                });
+            result = getIdTest.Body.AsString();
+            Console.WriteLine(result);
+
         }
     }
+
+
+
 }
+
+
+

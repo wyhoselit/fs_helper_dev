@@ -12,6 +12,7 @@ namespace FsDashboard.Repository.Models.ViewModel
     #region
 
     using System;
+    using System.Collections.Generic;
 
     using Foreshow.Helper;
 
@@ -42,6 +43,7 @@ namespace FsDashboard.Repository.Models.ViewModel
             this.SourceConnector = string.Empty;
             this.Url = string.Empty;
             this.AlertState = -1;
+            this.Config = new Dictionary<string, string>();
         }
 
         /// <summary>
@@ -236,5 +238,7 @@ namespace FsDashboard.Repository.Models.ViewModel
         ///     Gets or sets the source connector.
         /// </summary>
         public string SourceConnector { get; set; }
+
+        public Dictionary<string, string> Config { get; set; }
     }
 }

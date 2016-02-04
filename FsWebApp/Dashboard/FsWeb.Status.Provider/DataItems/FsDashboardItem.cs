@@ -11,6 +11,8 @@ namespace FsWeb.Status.Provider.DataItems
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
+    using FsDashboard.Repository.Models.ViewModel;
+
     using FsWeb.Status.Provider.Helpers;
 
     using global::Status.DataConnector.Common;
@@ -50,7 +52,7 @@ namespace FsWeb.Status.Provider.DataItems
                 
                 var isModified = false;
 
-                var opData = _webAppHelper.GetData(this);
+                var opData = _webAppHelper.GetData(this.Id);
 
                 if (!opData.Status)
                 {
@@ -60,7 +62,11 @@ namespace FsWeb.Status.Provider.DataItems
                         );
                     return isModified;
                 }
+
+                var dataItem = opData.Data.ToString().FromJson<StatusDataItem>();
+
                 
+
                 //// getdata;
                 //var thisVal = this.dashboardRepo.GetDashboardDataItem(Id);
                 //if (thisVal.IsNull() || thisVal.Value.IsNull())
@@ -70,30 +76,28 @@ namespace FsWeb.Status.Provider.DataItems
                 //}
                 ////todo: need onvalue change property
 
-                //if (!this.TimeStamp.IsEqual(thisVal.TimeStamp))
-                //{
-                //    //Logger.Debug("TimeStampChange: " + this.TimeStamp +" thisVal: "+ thisVal.TimeStamp);
-                //    isModified = true;
-                //}
-                //if (!this.Value.IsEqual(thisVal.Value))
-                //{
-                //    //Logger.Debug("Value Change: " + this.Value + " thisVal: " + thisVal.Value);
-                //    isModified = true;
-                //}
-
-                //this.Value = thisVal.Value; // Convert.ChangeType(thisVal, thisType);
-                //this.TimeStamp = thisVal.TimeStamp;
+                if (!this.TimeStamp.IsEqual(dataItem.TimeStamp))
+                {
+                    isModified = true;
+                }
+                if (!this.Value.IsEqual(dataItem.Value))
+                {
+                    isModified = true;
+                }
+                this.Value = dataItem.Value;
+                //this.DisplayName = dataItem.DisplayName;
+                this.TimeStamp = dataItem.TimeStamp;
                 return isModified;
             }
             catch (Exception exp)
             {
                 // this.Value = typeObject;
-                //Logger.Error(
-                //    "Get value Error:".Add(
-                //        exp.Message,
-                //        //dashboardRepo.Configuration.ToJsonNullIgnore(JsonFormatting.Indented),
-                //        "Id: " + Id),
-                //    exp);
+                Logger.Error(
+                    "Get value Error:".Add(
+                        exp.Message,
+                    //dashboardRepo.Configuration.ToJsonNullIgnore(JsonFormatting.Indented),
+                        "Id: " + Id),
+                    exp);
             }
 
             return false;

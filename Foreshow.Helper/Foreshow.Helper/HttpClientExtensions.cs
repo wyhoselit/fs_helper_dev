@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace Foreshow.Helper
 {
+    using System.Net;
     using System.Net.Http;
 
     using Foreshow.Helper.Model;

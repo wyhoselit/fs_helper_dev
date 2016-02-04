@@ -217,6 +217,7 @@
 
             foreach (var dataItemSubscription in itemSubscriptions)
             {
+                
                 string browsePath = dataItemSubscription.BrowsePath;
 
                 // Logger.Debug("Subscribe: " + browsePath);
