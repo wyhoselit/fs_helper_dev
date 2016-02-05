@@ -6,8 +6,9 @@
     using Foreshow.Helper;
     using Foreshow.Helper.Repository.Model;
 
-    using FSHelper.Scom.Repository.Model;
+    using FsHelper.Scom.Model;
 
+    using global::FsDashboard.Repository;
     using global::FsDashboard.Repository.Models;
 
     using log4net;

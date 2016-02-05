@@ -115,6 +115,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Connector\FSHelper.SCOM\FSHelper.Scom.Model\FSHelper.Scom.Model.csproj">
+      <Project>{DD328759-911D-45CE-8C4B-F34498053207}</Project>
+      <Name>FSHelper.Scom.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
       <Name>FsDashboard.Model</Name>

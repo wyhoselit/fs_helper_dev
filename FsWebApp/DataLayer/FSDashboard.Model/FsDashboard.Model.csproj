@@ -115,6 +115,12 @@
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Connector\FSHelper.SCOM\FSHelper.Scom.Model\FSHelper.Scom.Model.csproj">
+      <Project>{DD328759-911D-45CE-8C4B-F34498053207}</Project>
+      <Name>FSHelper.Scom.Model</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

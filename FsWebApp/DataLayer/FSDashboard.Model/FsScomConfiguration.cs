@@ -1,4 +1,4 @@
-﻿namespace FsDashboard.Repository.Models
+﻿namespace FsDashboard.Repository
 {
     using System;
     using System.Collections.Generic;
@@ -8,7 +8,7 @@
 
     using Foreshow.Helper;
 
-    using FSHelper.Scom.Repository.Model;
+    using FsHelper.Scom.Model;
 
     using log4net;
 
