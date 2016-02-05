@@ -1,16 +1,15 @@
-﻿using log4net.Config;
-using System.Reflection;
+﻿using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("FSHelper.Nagios.Repository")]
+[assembly: AssemblyTitle("FSHelper.Nagios.Model")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Foreshow")]
-[assembly: AssemblyProduct("FSHelper.Nagios.Repository")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("FSHelper.Nagios.Model")]
 [assembly: AssemblyCopyright("Copyright ©  2015")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
@@ -21,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("e7d2e25f-45de-4705-9286-a89f4cede732")]
+[assembly: Guid("262bf5e7-4966-4643-a12a-82ab79a10510")]
 
 // Version information for an assembly consists of the following four values:
 //
@@ -33,8 +32,5 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2016.16035.0931")]
-[assembly: AssemblyFileVersion("1.2016.16035.0931")]
-
-[assembly: Repository("ForeshowHelper")]
-[assembly: XmlConfigurator(ConfigFile = @"FSHelper.Log.config", Watch = true)]
+[assembly: AssemblyVersion("1.2016.16036.0210")]
+[assembly: AssemblyFileVersion("1.2016.16036.0210")]
