@@ -1,27 +1,29 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FSHelper.Nagios.Model
+﻿namespace FSHelper.Nagios.Model
 {
-     [Table("nagios_hosts")]
+    #region
+
+    using System.ComponentModel.DataAnnotations;
+    using System.ComponentModel.DataAnnotations.Schema;
+
+    #endregion
+
+    [Table("nagios_hosts")]
     public class NagiosHosts
     {
         [Key]
         [Column("host_id")]
         public int HostId { get; set; }
+
         [Column("host_object_id")]
         public int HostObjectId { get; set; }
+
         [Column("alias")]
         public string HostAlias { get; set; }
+
         [Column("display_name")]
         public string HostDisplayName { get; set; }
+
         [Column("address")]
         public string HostAddress { get; set; }
-
     }
 }

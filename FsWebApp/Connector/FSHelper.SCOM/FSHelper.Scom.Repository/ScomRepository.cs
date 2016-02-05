@@ -16,7 +16,7 @@
     using FSHelper.Repo.SqLite;
     using FSHelper.Scom.Repository.Helper;
 
-    using FsHelper.Scom.Model;
+    using FSHelper.Scom.Model;
 
     using log4net;
 

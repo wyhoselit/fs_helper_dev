@@ -45,16 +45,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
-    <Reference Include="FSHelper.Nagios.Model, Version=1.2015.15345.117, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Model.dll</HintPath>
-    </Reference>
-    <Reference Include="FSHelper.Nagios.Repository">
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Repository.dll</HintPath>
-    </Reference>
-    <Reference Include="FSHelper.Scom.Repository">
-      <HintPath>..\..\..\Release.Packages\FsLibs.Scom.Repo\FSHelper.Scom.Repository.dll</HintPath>
-    </Reference>
     <Reference Include="log4net">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
@@ -116,8 +106,12 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Connector\FSHelper.Nagios\FSHelper.Nagios.Model\FSHelper.Nagios.Model.csproj">
+      <Project>{7df59aa5-1188-4f5a-bf74-797588dd8357}</Project>
+      <Name>FSHelper.Nagios.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Connector\FSHelper.SCOM\FSHelper.Scom.Model\FSHelper.Scom.Model.csproj">
-      <Project>{DD328759-911D-45CE-8C4B-F34498053207}</Project>
+      <Project>{dd328759-911d-45ce-8c4b-f34498053207}</Project>
       <Name>FSHelper.Scom.Model</Name>
     </ProjectReference>
   </ItemGroup>

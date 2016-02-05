@@ -8,7 +8,7 @@
 
     using Foreshow.Helper.Repository.Model;
 
-    using FsHelper.Scom.Model;
+    using FSHelper.Scom.Model;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 

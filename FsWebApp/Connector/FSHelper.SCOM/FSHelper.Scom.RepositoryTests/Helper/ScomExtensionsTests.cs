@@ -5,7 +5,7 @@
 
     using Foreshow.Helper.Repository.Model;
 
-    using FsHelper.Scom.Model;
+    using FSHelper.Scom.Model;
 
     using FSHelper.Scom.Repository.Helper;
 

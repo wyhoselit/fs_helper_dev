@@ -8,7 +8,7 @@ namespace FSHelper.Scom.Repository
 {
     using Foreshow.Helper;
 
-    using FsHelper.Scom.Model;
+    using FSHelper.Scom.Model;
 
     public static class ScomDbExtensions
     {

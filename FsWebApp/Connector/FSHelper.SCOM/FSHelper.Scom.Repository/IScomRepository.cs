@@ -2,7 +2,7 @@
 {
     #region
 
-    using FsHelper.Scom.Model;
+    using FSHelper.Scom.Model;
 
     #endregion
 

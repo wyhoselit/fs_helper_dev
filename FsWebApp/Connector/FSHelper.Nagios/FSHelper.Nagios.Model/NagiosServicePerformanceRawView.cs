@@ -1,15 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FSHelper.Nagios.Model
+﻿namespace FSHelper.Nagios.Model
 {
+    #region
+
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
-    public class NagiosServicePerformanceRawView: NagiosServicePerformanceView
+    #endregion
+
+    public class NagiosServicePerformanceRawView : NagiosServicePerformanceView
     {
         public NagiosPerfValue NagiosPerfValue { get; set; }
 

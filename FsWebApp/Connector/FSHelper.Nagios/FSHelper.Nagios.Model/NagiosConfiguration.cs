@@ -1,47 +1,41 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper.Repository.Model;
-
-namespace FSHelper.Nagios.Model
+﻿namespace FSHelper.Nagios.Model
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
     using System.ComponentModel;
     using System.IO;
+    using System.Reflection;
 
     using Foreshow.Helper;
-    using Foreshow.Helper.Windows;
 
     using log4net;
 
-    public class NagiosConfiguration 
+    #endregion
+
+    public class NagiosConfiguration
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         private string _cacheFolder = String.Empty;
+
         private string _cacheFileName = String.Empty;
 
         private TimeSpan _cacheDbTime;
 
         public MySqlDbSetting DbSetting { get; set; }
 
-        public NagiosConfiguration(
-            string mysqlServer,
-            int port,
-            string mysqlDatabase,
-            string username,
-            string password
-            )
+        public NagiosConfiguration(string mysqlServer, int port, string mysqlDatabase, string username, string password)
         {
             DbSetting = new MySqlDbSetting
-            {
-                Server = mysqlServer,
-                Database = mysqlDatabase,
-                UserName = username,
-                Password = password,
-                Port = port
-            };
+                            {
+                                Server = mysqlServer,
+                                Database = mysqlDatabase,
+                                UserName = username,
+                                Password = password,
+                                Port = port
+                            };
             _cacheDbTime = TimeSpan.FromMinutes(3);
             _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
             _cacheFileName = "Nagios";
@@ -51,11 +45,12 @@ namespace FSHelper.Nagios.Model
         {
             get
             {
-                return _cacheDbTime;;
+                return _cacheDbTime;
+                ;
             }
             set
             {
-                SetPropertyField("CacheDatabaseTime", ref  _cacheDbTime, value);
+                SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value);
             }
         }
 
@@ -67,7 +62,8 @@ namespace FSHelper.Nagios.Model
                 {
                     if (_cacheFolder.IsEmpty())
                     {
-                        return Path.Combine(Path.GetTempPath(), ".Cache"); ; 
+                        return Path.Combine(Path.GetTempPath(), ".Cache");
+                        ;
                     }
                     _cacheFolder = Path.GetFullPath(_cacheFolder);
 
@@ -82,16 +78,15 @@ namespace FSHelper.Nagios.Model
                 }
                 catch (Exception exp)
                 {
-                   Logger.Error("CreateCacheFolder Error".Add(
-                       exp.Message
-                       ),exp);
+                    Logger.Error("CreateCacheFolder Error".Add(exp.Message), exp);
                 }
 
-                return Path.Combine(Path.GetTempPath(), ".Cache"); ; 
+                return Path.Combine(Path.GetTempPath(), ".Cache");
+                ;
             }
             set
             {
-                SetPropertyField("CacheFolder", ref  _cacheFolder, value);
+                SetPropertyField("CacheFolder", ref _cacheFolder, value);
             }
         }
 
@@ -103,7 +98,7 @@ namespace FSHelper.Nagios.Model
             }
             set
             {
-                SetPropertyField("CacheFileName",ref  _cacheFileName,value);
+                SetPropertyField("CacheFileName", ref _cacheFileName, value);
             }
         }
 
@@ -111,18 +106,19 @@ namespace FSHelper.Nagios.Model
         {
             get
             {
-                return Path.Combine(CacheFolder, 
+                return Path.Combine(
+                    CacheFolder,
                     "{0}-{1}-{2}-{3}.db".FormatString(
-                    _cacheFileName,
-                    DbSetting.Server,
-                    DbSetting.Port,
-                    DbSetting.Database) );
+                        _cacheFileName,
+                        DbSetting.Server,
+                        DbSetting.Port,
+                        DbSetting.Database));
             }
         }
 
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-        //http://stackoverflow.com/questions/2246777/raise-an-event-whenever-a-propertys-value-changed
+            //http://stackoverflow.com/questions/2246777/raise-an-event-whenever-a-propertys-value-changed
             PropertyChangedEventHandler handler = PropertyChanged;
             if (handler != null)
             {

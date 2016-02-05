@@ -1,37 +1,46 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Remoting.Messaging;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper;
-using Foreshow.Helper.Model;
-
-namespace FSHelper.Nagios.Model
+﻿namespace FSHelper.Nagios.Model
 {
-    public class NagiosServiceStateFilter: NagiosServiceStateView
+    #region
+
+    using System;
+    using System.Linq;
+
+    using Foreshow.Helper;
+    using Foreshow.Helper.Model;
+
+    #endregion
+
+    public class NagiosServiceStateFilter : NagiosServiceStateView
     {
         private string _splitBy = " ";
 
         public DoubleRange ServiceCurrentStateRange { get; set; }
 
         public DateRange ServiceUpdateRange { get; set; }
+
         public string SplitBy
         {
-            get{ return _splitBy; }
-            set{ _splitBy = value;}
+            get
+            {
+                return _splitBy;
+            }
+            set
+            {
+                _splitBy = value;
+            }
         }
 
         public override string ToString()
         {
             return this.ToJson();
         }
-        public  bool IsEmpty
+
+        public bool IsEmpty
         {
             get
             {
                 return Equals(new NagiosServiceStateFilter())
-                    || this.GetType().GetProperties().All(prop => !prop.GetValue(this, null).IsNotNull());
+                       || this.GetType().GetProperties().All(prop => !prop.GetValue(this, null).IsNotNull());
             }
         }
 
@@ -50,8 +59,7 @@ namespace FSHelper.Nagios.Model
                 return false;
             }
 
-            return Equals((NagiosServiceStateFilter) obj);
-            
+            return Equals((NagiosServiceStateFilter)obj);
         }
 
         protected bool Equals(NagiosServiceStateFilter other)
@@ -67,21 +75,18 @@ namespace FSHelper.Nagios.Model
                    && Equals(ServiceCurrentState, other.ServiceCurrentState)
                    && string.Equals(ServicePerfData, other.ServicePerfData, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(ServiceOutput, other.ServiceOutput, StringComparison.OrdinalIgnoreCase)
-                   && Equals(StatusUpdateTime , other.StatusUpdateTime)
+                   && Equals(StatusUpdateTime, other.StatusUpdateTime)
                    && Equals(ServiceUpdateRange, other.ServiceUpdateRange)
-                   && Equals(ServiceUpdateRange, other.ServiceUpdateRange)
-                    ;
+                   && Equals(ServiceUpdateRange, other.ServiceUpdateRange);
         }
 
-
-// override object.GetHashCode
+        // override object.GetHashCode
         public override int GetHashCode()
         {
             unchecked
             {
                 var hashCode = HostAlias.IsNull() ? HostAlias.GetHashCode() : 0;
-                hashCode = (hashCode*397)
-                           ^ (HostAddress.IsNull() ? HostAddress.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (HostAddress.IsNull() ? HostAddress.GetHashCode() : 0);
 
                 return hashCode;
             }

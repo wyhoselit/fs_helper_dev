@@ -10,7 +10,7 @@ namespace FSHelper.Scom.Repository.Helper
 
     using Foreshow.Helper;
 
-    using FsHelper.Scom.Model;
+    using FSHelper.Scom.Model;
 
     using log4net;
 

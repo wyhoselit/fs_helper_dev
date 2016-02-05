@@ -52,18 +52,8 @@
     <Reference Include="Foreshow.Helper.Repository">
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
-    <Reference Include="FSHelper.Nagios.Model">
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Model.dll</HintPath>
-    </Reference>
-    <Reference Include="FSHelper.Nagios.Repository">
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Repository.dll</HintPath>
-    </Reference>
     <Reference Include="FSHelper.Repo.SqLite">
       <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Repo.SqLite.dll</HintPath>
-    </Reference>
-    <Reference Include="FSHelper.Scom.Repository, Version=1.2016.16023.326, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Release.Packages\FsLibs.Scom.Repo\FSHelper.Scom.Repository.dll</HintPath>
     </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
@@ -115,9 +105,21 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Connector\FSHelper.Nagios\FSHelper.Nagios.Model\FSHelper.Nagios.Model.csproj">
+      <Project>{7df59aa5-1188-4f5a-bf74-797588dd8357}</Project>
+      <Name>FSHelper.Nagios.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FSHelper.Nagios\FSHelper.Nagios.Repository\FSHelper.Nagios.Repository.csproj">
+      <Project>{9b0dd1ad-7dbc-49d2-b395-e1e32f5fc266}</Project>
+      <Name>FSHelper.Nagios.Repository</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Connector\FSHelper.SCOM\FSHelper.Scom.Model\FSHelper.Scom.Model.csproj">
-      <Project>{DD328759-911D-45CE-8C4B-F34498053207}</Project>
+      <Project>{dd328759-911d-45ce-8c4b-f34498053207}</Project>
       <Name>FSHelper.Scom.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FSHelper.SCOM\FSHelper.Scom.Repository\FSHelper.Scom.Repository.csproj">
+      <Project>{db3c6662-ae3b-42a5-a493-a1ba5aece279}</Project>
+      <Name>FSHelper.Scom.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>

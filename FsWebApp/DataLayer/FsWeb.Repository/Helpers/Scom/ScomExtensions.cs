@@ -6,7 +6,7 @@
     using Foreshow.Helper;
     using Foreshow.Helper.Repository.Model;
 
-    using FsHelper.Scom.Model;
+    using FSHelper.Scom.Model;
 
     using global::FsDashboard.Repository;
     using global::FsDashboard.Repository.Models;

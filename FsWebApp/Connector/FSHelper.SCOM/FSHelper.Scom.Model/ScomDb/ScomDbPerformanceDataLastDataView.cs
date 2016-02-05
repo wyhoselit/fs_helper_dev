@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsHelper.Scom.Model
+﻿namespace FSHelper.Scom.Model
 {
-    using FsHelper.Scom.Model;
+    #region
+
+    using System.Collections.Generic;
+
+    #endregion
 
     public class ScomDbPerformanceDataLastDataView
     {
@@ -15,7 +13,7 @@ namespace FsHelper.Scom.Model
             RuleView = new ScomDbRuleView();
 
             EntityGenericView = new ScomDbManagedEntityGenericView();
-            PerformanceCounterView= new ScomDbPerformanceCounterView();
+            PerformanceCounterView = new ScomDbPerformanceCounterView();
             PerformanceDataInsertView = new ScomDbPerformanceDataInsertView();
             BasemanagedEntity = new ScomDbBaseManagedEntity();
             TopLevelHostEntity = new ScomDbBaseManagedEntity();
@@ -34,6 +32,6 @@ namespace FsHelper.Scom.Model
 
         public ScomDbBaseManagedEntity TopLevelHostEntity { get; set; }
 
-        public List<ScomDbRelationshipGenericView> RelationshipGenericViews { get; set; } 
+        public List<ScomDbRelationshipGenericView> RelationshipGenericViews { get; set; }
     }
 }

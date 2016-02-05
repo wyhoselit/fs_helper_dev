@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsHelper.Scom.Model
+﻿namespace FSHelper.Scom.Model
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
     using System.ComponentModel;
     using System.IO;
     using System.Reflection;
@@ -16,19 +14,23 @@ namespace FsHelper.Scom.Model
 
     using log4net;
 
+    #endregion
+
     public class ScomConfiguration
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         private string _cacheFolder = String.Empty;
+
         private string _cacheFileName = String.Empty;
 
         private TimeSpan _cacheDbTime;
 
-        DbSetting _dbSetting = new DbSetting();
-        public ScomConfiguration():
-            this(new DbSetting())
+        private DbSetting _dbSetting = new DbSetting();
+
+        public ScomConfiguration()
+            : this(new DbSetting())
         {
-            
         }
 
         public ScomConfiguration(DbSetting dbSetting)
@@ -47,11 +49,10 @@ namespace FsHelper.Scom.Model
             _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
         }
 
-        void _dbSetting_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void _dbSetting_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             OnPropertyChanged(new PropertyChangedEventArgs("DbSetting"));
         }
-
 
         public DbSetting DbSetting
         {
@@ -65,16 +66,16 @@ namespace FsHelper.Scom.Model
             }
         }
 
-
         public TimeSpan CacheDatabaseTime
         {
             get
             {
-                return _cacheDbTime; ;
+                return _cacheDbTime;
+                ;
             }
             set
             {
-                SetPropertyField("CacheDatabaseTime", ref  _cacheDbTime, value);
+                SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value);
             }
         }
 
@@ -97,16 +98,15 @@ namespace FsHelper.Scom.Model
                 }
                 catch (Exception exp)
                 {
-                    Logger.Error("CreateCacheFolder Error".Add(
-                        exp.Message
-                        ), exp);
+                    Logger.Error("CreateCacheFolder Error".Add(exp.Message), exp);
                 }
 
-                return Path.Combine(Path.GetTempPath(), ".Cache"); ;
+                return Path.Combine(Path.GetTempPath(), ".Cache");
+                ;
             }
             set
             {
-                SetPropertyField("CacheFolder", ref  _cacheFolder, value);
+                SetPropertyField("CacheFolder", ref _cacheFolder, value);
             }
         }
 
@@ -118,7 +118,7 @@ namespace FsHelper.Scom.Model
             }
             set
             {
-                SetPropertyField("CacheFileName", ref  _cacheFileName, value);
+                SetPropertyField("CacheFileName", ref _cacheFileName, value);
             }
         }
 
@@ -126,14 +126,14 @@ namespace FsHelper.Scom.Model
         {
             get
             {
-                return Path.Combine(CacheFolder,
+                return Path.Combine(
+                    CacheFolder,
                     "{0}-{1}-{2}.db".FormatString(
-                    _cacheFileName,
-                    _dbSetting.DataSource.GetValidPath(),
-                    DbSetting.Database));
+                        _cacheFileName,
+                        _dbSetting.DataSource.GetValidPath(),
+                        DbSetting.Database));
             }
         }
-
 
         #region PropertyChanged
 

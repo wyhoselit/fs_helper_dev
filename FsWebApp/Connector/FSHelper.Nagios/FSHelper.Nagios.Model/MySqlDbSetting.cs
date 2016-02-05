@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FSHelper.Nagios.Model
+﻿namespace FSHelper.Nagios.Model
 {
+    #region
+
+    using System.Collections.Generic;
     using System.ComponentModel;
 
     using Foreshow.Helper;
+
+    #endregion
 
     public class MySqlDbSetting
     {
@@ -21,8 +20,9 @@ namespace FSHelper.Nagios.Model
         private string _username;
 
         private string _password;
+
         /// <summary>
-        /// Gets or sets the data source.
+        ///     Gets or sets the data source.
         /// </summary>
         public string Server
         {
@@ -37,7 +37,7 @@ namespace FSHelper.Nagios.Model
         }
 
         /// <summary>
-        /// Gets or sets the database.
+        ///     Gets or sets the database.
         /// </summary>
         public string Database
         {
@@ -52,7 +52,7 @@ namespace FSHelper.Nagios.Model
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether integrated secuity.
+        ///     Gets or sets a value indicating whether integrated secuity.
         /// </summary>
         public int Port
         {
@@ -67,7 +67,7 @@ namespace FSHelper.Nagios.Model
         }
 
         /// <summary>
-        /// Gets or sets the user name.
+        ///     Gets or sets the user name.
         /// </summary>
         public string UserName
         {
@@ -79,9 +79,10 @@ namespace FSHelper.Nagios.Model
             {
                 SetPropertyField("UserName", ref _username, value);
             }
-         }
+        }
+
         /// <summary>
-        /// Gets or sets the password.
+        ///     Gets or sets the password.
         /// </summary>
         public string Password
         {
@@ -99,10 +100,9 @@ namespace FSHelper.Nagios.Model
         {
             get
             {
-                return (_server.IsEmpty()
-                    ||_port.IsNull()
-                    ||_username.IsEmpty()
-                    || _password.IsEmpty()) ? false : true;
+                return (_server.IsEmpty() || _port.IsNull() || _username.IsEmpty() || _password.IsEmpty())
+                           ? false
+                           : true;
             }
         }
 

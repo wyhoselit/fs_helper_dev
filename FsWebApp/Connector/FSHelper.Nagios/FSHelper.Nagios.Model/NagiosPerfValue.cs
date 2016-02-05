@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FSHelper.Nagios.Model
+﻿namespace FSHelper.Nagios.Model
 {
+    #region
+
+    using System;
+
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
+
+    #endregion
 
     public class NagiosPerfValue
     {
@@ -17,20 +17,21 @@ namespace FSHelper.Nagios.Model
 
         public NagiosPerfValue()
         {
-            
         }
 
-        public NagiosPerfValue(Double amount, string unit="", string description="")
+        public NagiosPerfValue(Double amount, string unit = "", string description = "")
         {
             Amount = amount;
             Unit = unit;
             Description = description;
         }
+
         public double Amount
         {
             get
             {
-                return _amount;;
+                return _amount;
+                ;
             }
             set
             {

@@ -10,7 +10,7 @@ namespace FSHelper.Scom.Repository
 
     using Foreshow.Helper.Repository.Model;
 
-    using FsHelper.Scom.Model;
+    using FSHelper.Scom.Model;
 
     [DbConfigurationType(typeof(MultipleDbConfiguration))]
     public class ScomDbContext : DbContext

@@ -1,13 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsHelper.Scom.Model
+﻿namespace FSHelper.Scom.Model
 {
+    #region
+
+    using System;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
+
+    #endregion
 
     [Table("ManagedEntityGenericView")]
     public class ScomDbManagedEntityGenericView
@@ -74,6 +73,5 @@ namespace FsHelper.Scom.Model
         public DateTime TimeAdded { get; set; }
 
         public Guid? LastModifiedBy { get; set; }
-
     }
 }

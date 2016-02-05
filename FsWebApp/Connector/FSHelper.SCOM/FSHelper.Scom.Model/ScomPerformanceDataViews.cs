@@ -1,28 +1,35 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsHelper.Scom.Model
+﻿namespace FSHelper.Scom.Model
 {
+    #region
+
+    using System.Collections.Generic;
+
     using Foreshow.Helper;
+
+    #endregion
 
     public class ScomPerformanceDataViews : List<ScomPerformanceDataView>
     {
         public ScomPerformanceDataViews()
-        {}
+        {
+        }
 
         public ScomPerformanceDataViews(IEnumerable<ScomPerformanceDataView> scomPerfList)
         {
-          if(scomPerfList.IsNull()) return;
+            if (scomPerfList.IsNull())
+            {
+                return;
+            }
 
-          AddRange(scomPerfList);  
+            AddRange(scomPerfList);
         }
 
         public ScomPerformanceDataViews(params ScomPerformanceDataView[] perfViews)
         {
-            if (perfViews.IsNull()) return;
+            if (perfViews.IsNull())
+            {
+                return;
+            }
             AddRange(perfViews);
         }
     }

@@ -1,4 +1,4 @@
-﻿namespace FsHelper.Scom.Model
+﻿namespace FSHelper.Scom.Model
 {
     #region
 

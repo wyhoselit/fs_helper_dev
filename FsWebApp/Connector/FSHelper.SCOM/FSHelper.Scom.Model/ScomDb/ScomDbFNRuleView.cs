@@ -1,17 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsHelper.Scom.Model
+﻿namespace FSHelper.Scom.Model
 {
+    #region
+
+    using System;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.SqlTypes;
+
+    #endregion
 
     [Table("RuleView")]
-    public class ScomDbFnRuleView
+    public class 
     {
         //http://stackoverflow.com/questions/425389/c-sharp-equivalent-of-sql-server-datatypes
         //uniqueidentifier              SqlGuid                       Guid 
@@ -75,6 +73,5 @@ namespace FsHelper.Scom.Model
         public string LanguageCode { get; set; }
 
         public string Description { get; set; }
-
     }
 }

@@ -64,7 +64,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ScomConfiguration.cs" />
     <Compile Include="ScomDb\ScomDbBaseManagedEntity.cs" />
-    <Compile Include="ScomDb\ScomDbFNRuleView.cs" />
+    <Compile Include="ScomDb\ScomDbFnRuleView.cs" />
     <Compile Include="ScomDb\ScomDbManagedEntityGenericView.cs" />
     <Compile Include="ScomDb\ScomDbPerformanceCounterView.cs" />
     <Compile Include="ScomDb\ScomDbPerformanceDataInsertView.cs" />
