@@ -26,7 +26,7 @@
 
         private TimeSpan _cacheDbTime;
 
-        private DbSetting _dbSetting = new DbSetting();
+        private DbSetting _scomDb = new DbSetting();
 
         public ScomConfiguration()
             : this(new DbSetting())
@@ -35,34 +35,34 @@
 
         public ScomConfiguration(DbSetting dbSetting)
         {
-            if (_dbSetting.IsNull())
+            if (_scomDb.IsNull())
             {
                 Logger.Error("ScomConfiguration: Db Setting is null?");
                 throw new ArgumentException("DbSetting not defined.");
             }
 
-            _dbSetting.PropertyChanged += _dbSetting_PropertyChanged;
+            _scomDb.PropertyChanged += _scomDb_PropertyChanged;
 
-            _dbSetting = dbSetting;
+            _scomDb = dbSetting;
             _cacheFileName = "Scom";
             _cacheDbTime = TimeSpan.FromMinutes(3);
             _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
         }
 
-        private void _dbSetting_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        private void _scomDb_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            OnPropertyChanged(new PropertyChangedEventArgs("DbSetting"));
+            OnPropertyChanged(new PropertyChangedEventArgs("ScomDb"));
         }
 
-        public DbSetting DbSetting
+        public DbSetting ScomDb
         {
             get
             {
-                return _dbSetting;
+                return _scomDb;
             }
             set
             {
-                _dbSetting = value;
+                SetPropertyField("ScomDb", ref _scomDb, value);
             }
         }
 
@@ -71,7 +71,6 @@
             get
             {
                 return _cacheDbTime;
-                ;
             }
             set
             {
@@ -85,6 +84,7 @@
             {
                 try
                 {
+                    if (_cacheFolder.IsEmpty()) return Path.Combine(Path.GetTempPath(), ".Cache");
                     _cacheFolder = Path.GetFullPath(_cacheFolder);
 
                     if (!Directory.Exists(_cacheFolder))
@@ -130,8 +130,8 @@
                     CacheFolder,
                     "{0}-{1}-{2}.db".FormatString(
                         _cacheFileName,
-                        _dbSetting.DataSource.GetValidPath(),
-                        DbSetting.Database));
+                        _scomDb.DataSource.GetValidPath(),
+                        ScomDb.Database));
             }
         }
 

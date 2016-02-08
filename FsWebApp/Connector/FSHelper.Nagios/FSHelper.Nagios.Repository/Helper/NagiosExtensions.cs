@@ -237,7 +237,7 @@ namespace FSHelper.Nagios.Repository.Helper
             return new NagiosServiceStateViews(nagiosServicesList);
         }
 
-        public static string ToConnectionString(this MySqlDbSetting dbSetting)
+        public static string ToConnectionString(this MysqlDbSetting dbSetting)
         {
             //https://www.connectionstrings.com/mysql/
             return "server={0};port={1};database={2};uid={3};Pwd={4};".FormatString(

@@ -29,8 +29,8 @@ namespace FsWeb.RepositoryTests
         public void SaveNagiosConfigurationTest()
         {
             var scomConnector = new ScomConnectorConfiguration();
-            scomConnector.ScomDataSource = ".";
-            scomConnector.ScomDatabase = "OperationManager";
+            scomConnector.ScomDbDataSource = ".";
+            scomConnector.ScomDbDatabase = "OperationManager";
 
             OperationStatus saved = _webAppRepo.SaveScomConnectorConfig(scomConnector);
 

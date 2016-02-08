@@ -82,7 +82,6 @@
     <Compile Include="FsDbPerformance.cs" />
     <Compile Include="FsDbPerformanceList.cs" />
     <Compile Include="FsDbTag.cs" />
-    <Compile Include="FsNagiosConfiguration.cs" />
     <Compile Include="FsScomConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Theme.cs" />

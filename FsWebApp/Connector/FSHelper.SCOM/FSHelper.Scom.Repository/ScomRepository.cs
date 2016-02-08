@@ -286,7 +286,7 @@
         {
             get
             {
-                return _scomConfiguration.DbSetting.ToSqlConnectionString();
+                return _scomConfiguration.ScomDb.ToSqlConnectionString();
             }
         }
 
@@ -294,7 +294,7 @@
         {
             get
             {
-                return new SqlConnection(_scomConfiguration.DbSetting.ToSqlConnectionString());
+                return new SqlConnection(_scomConfiguration.ScomDb.ToSqlConnectionString());
             }
         }
     }

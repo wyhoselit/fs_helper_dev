@@ -35,60 +35,32 @@ namespace FsWeb.Repository.Nagios.Helpers
     public static class NagiosExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        [Obsolete("Please Use: NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, FsNagiosConfiguration>(connector)")]
-        public static FsNagiosConfiguration ToFsNagiosConfiguration(this NagiosConnectorConfiguration connector)
+        public static bool IsComplete(this NagiosConnectorConfiguration config)
         {
-            return new FsNagiosConfiguration(
-                server:connector.MysqlServer,
-                port:connector.MysqlPort,
-                database:connector.MysqlDatabase,
-                username:connector.MysqlUsername,
-                password:connector.MysqlPassword.Decrypt()
-                )
-                       {
-                           CacheDatabaseTime = TimeSpan.FromMinutes(connector.CacheDatabaseMinute) ,
-                           //CacheFolder = connector.CacheFolder,
-                       };
+            return
+                !(config.MysqlServer.IsEmpty() 
+                || config.MysqlDatabase.IsEmpty() || config.MysqlPort <= 0
+                  || config.MysqlUsername.IsEmpty() || config.MysqlPassword.IsEmpty());
         }
 
-        [Obsolete("Please Use: NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConfiguration>(connecto)")]
-        public static NagiosConfiguration ToNagiosConfiguration(this NagiosConnectorConfiguration connector)
-        {
-            return new NagiosConfiguration(connector.MysqlServer,
-                connector.MysqlPort,
-                connector.MysqlDatabase,
-                connector.MysqlUsername,
-                connector.MysqlPassword.Decrypt())
-            {
-                CacheDatabaseTime = TimeSpan.FromMinutes(connector.CacheDatabaseMinute),
-                CacheFolder = connector.CacheFolder,
-            };
-        }
-
-        /// <summary>
-        /// The get health state list.
-        /// </summary>
-        /// <param name="config">
-        /// The config.
-        /// </param>
-        /// <returns>
-        /// The <see cref="FsDbHealthStateList"/>.
-        /// </returns>
-        public static FsDbHealthStateList GetHealthStateList(this FsNagiosConfiguration config)
+        public static FsDbHealthStateList GetHealthStateList(this NagiosConnectorConfiguration config,IWebAppRepository webAppRepo)
         {
             var healthStateList = new FsDbHealthStateList();
-            if (config.IsComplete)
+            if (config.IsComplete())
             {
-                var nagiosEngine = new NagiosEngine(config.ToNagiosConfiguration());
+                var nagiosConfig = NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration,NagiosConfiguration>(config);
+                var nagiosEngine = new NagiosEngine(nagiosConfig);
+                //var nagiosFilters = webAppRepo.GetNagiosHealthStateFilters(config.Id);
 
                 //Todo: get filter from webappRepo.
-                var healthStateData = nagiosEngine.GetAllNagiosHealthStateData(config.DefaultServiceStateFilters);
+                var filters = new List<NagiosServiceStateFilter>();
+                
+                var healthStateData = nagiosEngine.GetAllNagiosHealthStateData(filters);
                 if (healthStateData.IsNotNull() && healthStateData.Any())
                 {
                     healthStateList.AddRange(healthStateData);
                 }
-                    
+
             }
             //Logger.Debug("Nagios Config:".Add(
             //    config.ToJson(JsonFormatting.Indented)
@@ -97,23 +69,19 @@ namespace FsWeb.Repository.Nagios.Helpers
             return healthStateList;
         }
 
-        /// <summary>
-        /// The get db performance list.
-        /// </summary>
-        /// <param name="config">
-        /// The config.
-        /// </param>
-        /// <returns>
-        /// The <see cref="FsDbPerformanceList"/>.
-        /// </returns>
-        public static FsDbPerformanceList GetDbPerformanceList(this FsNagiosConfiguration config)
+        public static FsDbPerformanceList GetDbPerformanceList(this NagiosConnectorConfiguration config, IWebAppRepository webAppRepo)
         {
             var perfList = new FsDbPerformanceList();
-            if (config.IsComplete)
+
+            if (config.IsComplete())
             {
-                var nagiosEngine = new NagiosEngine(config.ToNagiosConfiguration());
-                var perfData = nagiosEngine.GetAllNagiosPerformanceData(config.DefaultPerformanceFilters);
-                if(perfData.IsNotNull() && perfData.Any())
+                var nagiosConfig = NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConfiguration>(config);
+                var nagiosEngine = new NagiosEngine(nagiosConfig);
+                //Todo: get filter from webappRepo.
+                var filters = new List<NagiosServiceStateFilter>();
+
+                var perfData = nagiosEngine.GetAllNagiosPerformanceData(filters);
+                if (perfData.IsNotNull() && perfData.Any())
                 {
                     perfList.AddRange(perfData);
                 }
@@ -121,6 +89,7 @@ namespace FsWeb.Repository.Nagios.Helpers
 
             return perfList;
         }
+
 
         /// <summary>
         /// The get config id.
@@ -133,7 +102,7 @@ namespace FsWeb.Repository.Nagios.Helpers
         /// </returns>
         public static string GetConfigId(this NagiosConfiguration config)
         {
-            return "{0}.{1}.{2}".FormatString(config.MySql.Server, config.MySql.Port, config.MySql.Database);
+            return "{0}.{1}.{2}".FormatString(config.Mysql.Server, config.Mysql.Port, config.Mysql.Database);
         }
 
         /// <summary>

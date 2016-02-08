@@ -14,15 +14,15 @@
 
     public class ScomConnectorConfiguration : IConnectorStatus
     {
-        private string _scomDataSource;
+        private string _scomDbDataSource;
 
-        private bool _scomIntegradeSecurity;
+        private bool _scomDbIntegradeSecurity;
 
-        private string _scomDatabase;
+        private string _scomDbDatabase;
 
-        private string _scomUsername;
+        private string _scomDbUsername;
 
-        private string _scomPassword;
+        private string _scomDbPassword;
 
         private long _cacheDbMinute;
 
@@ -41,64 +41,64 @@
         [Key]
         public int Id { get; set; }
 
-        public string ScomDataSource
+        public string ScomDbDataSource
         {
             get
             {
-                return this._scomDataSource;
+                return this._scomDbDataSource;
             }
             set
             {
-                this.SetPropertyField("ScomDataSource", ref this._scomDataSource, value);
+                this.SetPropertyField("ScomDbDataSource", ref this._scomDbDataSource, value);
             }
         }
 
-        public bool ScomIntegratedSerurity
+        public bool ScomDbIntegratedSerurity
         {
             get
             {
-                return this._scomIntegradeSecurity;
+                return this._scomDbIntegradeSecurity;
                 ;
             }
             set
             {
-                this.SetPropertyField("ScomIntegratedSerurity", ref this._scomIntegradeSecurity, value);
+                this.SetPropertyField("ScomDbIntegratedSerurity", ref this._scomDbIntegradeSecurity, value);
             }
         }
 
-        public string ScomDatabase
+        public string ScomDbDatabase
         {
             get
             {
-                return this._scomDatabase;
+                return this._scomDbDatabase;
             }
             set
             {
-                this.SetPropertyField("ScomDatabase", ref this._scomDatabase, value);
+                this.SetPropertyField("ScomDbDatabase", ref this._scomDbDatabase, value);
             }
         }
 
-        public string ScomUsername
+        public string ScomDbUsername
         {
             get
             {
-                return this._scomUsername;
+                return this._scomDbUsername;
             }
             set
             {
-                this.SetPropertyField("ScomUsername", ref this._scomUsername, value);
+                this.SetPropertyField("ScomDbUsername", ref this._scomDbUsername, value);
             }
         }
 
-        public string ScomPassword
+        public string ScomDbPassword
         {
             get
             {
-                return this._scomPassword;
+                return this._scomDbPassword;
             }
             set
             {
-                this.SetPropertyField("ScomPassword", ref this._scomPassword, value);
+                this.SetPropertyField("ScomDbPassword", ref this._scomDbPassword, value);
             }
         }
 
@@ -118,7 +118,7 @@
         {
             get
             {
-                return Path.GetFullPath(this._cacheFolder);
+                return _cacheFolder;
             }
             set
             {
@@ -131,16 +131,16 @@
         {
             get
             {
-                if (this._scomDataSource.IsEmpty() || this._scomDatabase.IsEmpty())
+                if (this._scomDbDataSource.IsEmpty() || this._scomDbDatabase.IsEmpty())
                 {
                     return false;
                 }
-                if (this._scomIntegradeSecurity)
+                if (this._scomDbIntegradeSecurity)
                 {
                     return true;
                 }
 
-                if (this._scomUsername.IsEmpty() && this._scomPassword.IsEmpty())
+                if (this._scomDbUsername.IsEmpty() && this._scomDbPassword.IsEmpty())
                 {
                     return false;
                 }

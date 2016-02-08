@@ -9,7 +9,7 @@
 
     #endregion
 
-    public class MySqlDbSetting
+    public class MysqlDbSetting
     {
         private string _server;
 
@@ -100,9 +100,10 @@
         {
             get
             {
-                return (_server.IsEmpty() || _port.IsNull() || _username.IsEmpty() || _password.IsEmpty())
-                           ? false
-                           : true;
+                return (!this._server.IsEmpty() 
+                    && !this._port.IsNull() 
+                    && !this._username.IsEmpty() 
+                    && !this._password.IsEmpty());
             }
         }
 

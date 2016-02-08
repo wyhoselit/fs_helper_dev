@@ -26,7 +26,7 @@
                 var innerMapper = new MapperConfiguration(
                     cfg =>
                     {
-                        cfg.CreateMap<MySqlDbSetting, FsNagiosConfiguration>()
+                       cfg.CreateMap<MysqlDbSetting, NagiosConnectorConfiguration>()
                                 .ForMember(dto => dto.MysqlServer, opt => opt.MapFrom(m => m.Server))
                                 .ForMember(dto => dto.MysqlDatabase, opt => opt.MapFrom(m => m.Database))
                                 .ForMember(dto => dto.MysqlPort, opt => opt.MapFrom(m => m.Port))
@@ -38,26 +38,21 @@
                                 .ForMember(dto => dto.Port, opt => opt.MapFrom(m => m.MysqlPort))
                                 .ForMember(dto => dto.UserName, opt => opt.MapFrom(m => m.MysqlUsername))
                                 .ForMember(dto => dto.Password, opt => opt.MapFrom(m => m.MysqlPassword.Decrypt(null)));
-                        cfg.CreateMap<MySqlDbSetting, NagiosConnectorConfiguration>()
-                                .ForMember(dto => dto.MysqlServer, opt => opt.MapFrom(m => m.Server))
-                                .ForMember(dto => dto.MysqlDatabase, opt => opt.MapFrom(m => m.Database))
-                                .ForMember(dto => dto.MysqlPort, opt => opt.MapFrom(m => m.Port))
-                                .ForMember(dto => dto.MysqlUsername, opt => opt.MapFrom(m => m.UserName))
-                                .ForMember(dto => dto.MysqlPassword, opt => opt.MapFrom(m => m.Password.Encrypt(null)))
-                            .ReverseMap()
-                                .ForMember(dto => dto.Server, opt => opt.MapFrom(m => m.MysqlServer))
-                                .ForMember(dto => dto.Database, opt => opt.MapFrom(m => m.MysqlDatabase))
-                                .ForMember(dto => dto.Port, opt => opt.MapFrom(m => m.MysqlPort))
-                                .ForMember(dto => dto.UserName, opt => opt.MapFrom(m => m.MysqlUsername))
-                                .ForMember(dto => dto.Password, opt => opt.MapFrom(m => m.MysqlPassword.Decrypt(null)));
-                        cfg.CreateMap<MySqlDbSetting, NagiosConnectorConfigView>()
+                        cfg.CreateMap<MysqlDbSetting, NagiosConnectorConfigView>()
                                 .ForMember(dto => dto.MysqlServer, opt => opt.MapFrom(m => m.Server))
                                 .ForMember(dto => dto.MysqlDatabase, opt => opt.MapFrom(m => m.Database))
                                 .ForMember(dto => dto.MysqlPort, opt => opt.MapFrom(m => m.Port))
                                 .ForMember(dto => dto.MysqlUsername, opt => opt.MapFrom(m => m.UserName))
                                 .ForMember(dto => dto.MysqlPassword, opt => opt.MapFrom(m => m.Password))
-                            .ReverseMap();
-
+                                .ReverseMap()
+                            .ForMember(d => d.Server, o => o.MapFrom(m => m.MysqlServer))
+                            .ForMember(d => d.Database, o => o.MapFrom(m => m.MysqlDatabase))
+                            .ForMember(d => d.Port, o => o.MapFrom(m => m.MysqlPort))
+                            .ForMember(d => d.UserName, o => o.MapFrom(m => m.MysqlUsername))
+                            .ForMember(d => d.Password, o => o.MapFrom(m => m.MysqlPassword))
+                            //.ForAllMembers(d => d.Ignore())
+                            ;
+                        
                     }
 
                     );
@@ -67,49 +62,36 @@
                         {
                             cfg.CreateMap<NagiosConnectorConfiguration, NagiosConnectorConfigView>()
                                 .ForMember(d => d.MysqlPassword, o => o.MapFrom(m => m.MysqlPassword.Decrypt(null)))
+                                .ForMember(d => d.ConfigId, o => o.Ignore())
                                 .ReverseMap()
                                 .ForMember(d => d.MysqlPassword, o => o.MapFrom(m => m.MysqlPassword.Encrypt(null)));
-                            
-                        cfg.CreateMap<NagiosConnectorConfiguration, FsNagiosConfiguration>()
-                                .ForMember(d => d.CacheDatabaseTime,
-                                    o => o.MapFrom(m => TimeSpan.FromMinutes(m.CacheDatabaseMinute)))
-                                .ReverseMap()
-                                .ForMember(d => d.CacheDatabaseMinute, o => o.MapFrom(m => m.CacheDatabaseTime.TotalMinutes))
-                               .IgnoreAllSourcePropertiesWithAnInaccessibleSetter()
-                               ;
-
+                       
                         cfg.CreateMap<NagiosConnectorConfiguration, NagiosConfiguration>()
                             .ForMember(d => d.CacheDatabaseTime, o => o.MapFrom(m => TimeSpan.FromMinutes(m.CacheDatabaseMinute)))
-                            .ForMember(d => d.MySql, o =>
+                            .ForMember(d => d.Mysql, o =>
                                                                     o.MapFrom(
-                                                                    m => innerMapper.CreateMapper().Map<NagiosConnectorConfiguration, MySqlDbSetting>(m))
+                                                                    m => innerMapper.CreateMapper().Map<NagiosConnectorConfiguration, MysqlDbSetting>(m))
                                                                     )
+                            .ForMember(d => d.CacheFileName, o => o.Ignore())
                             .ReverseMap()
                             .ForMember(d => d.CacheDatabaseMinute, o => o.MapFrom(m => m.CacheDatabaseTime.TotalMinutes))
-                            .ForMember(d => d.MysqlPassword, o => o.MapFrom(m => m.MySql.Password.Encrypt(null)))
+                            .ForMember(d => d.MysqlPassword, o => o.MapFrom(m => m.Mysql.Password.Encrypt(null)))
                             ;
                         cfg.CreateMap<NagiosConnectorConfigView, NagiosConfiguration>()
                             .ForMember(
                                 d => d.CacheDatabaseTime,
-                                o => o.MapFrom(m => TimeSpan.FromMinutes(m.CacheDatabaseMinute)))
-                                .ForMember(d => d.MySql, o =>
+                                    o => o.MapFrom(m => TimeSpan.FromMinutes(m.CacheDatabaseMinute)))
+                                .ForMember(d => d.Mysql, o =>
                                         o.MapFrom(
-                                        m => innerMapper.CreateMapper().Map<NagiosConnectorConfigView, MySqlDbSetting>(m))
+                                        m => innerMapper.CreateMapper().Map<NagiosConnectorConfigView, MysqlDbSetting>(m))
                                     )
+                                    .ForMember(d => d.CacheFileName, o => o.Ignore())
+                                    .ForMember(d => d.NagiosCachePath , o => o.Ignore())
                             .ReverseMap()
                             .ForMember(d => d.CacheDatabaseMinute, o => o.MapFrom(m => m.CacheDatabaseTime.TotalMinutes))
-                           ;
+                           
+                            ;
 
-                        cfg.CreateMap<FsNagiosConfiguration, NagiosConfiguration>()
-                            .ForMember(d => d.MySql, o =>
-                                                                o.MapFrom(
-                                                                m => innerMapper.CreateMapper().Map<FsNagiosConfiguration, MySqlDbSetting>(m))
-                                                                ).IgnoreAllPropertiesWithAnInaccessibleSetter()
-                            .ReverseMap()
-                            .ForMember(d => d.MysqlPassword, o => o.MapFrom(m => m.MySql.Password.Encrypt(null)))
-                            .IgnoreAllPropertiesWithAnInaccessibleSetter()
-                         ;
-                        
                     }
 
                     );

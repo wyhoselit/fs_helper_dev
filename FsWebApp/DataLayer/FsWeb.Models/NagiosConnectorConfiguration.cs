@@ -241,5 +241,9 @@
         public int NumberOfRetry { get; set; }
 
         public bool CanConnect { get; set; }
+
+
+        public virtual List<NagiosFilter> HealthStateFilters { get; set; }
+        public virtual List<NagiosFilter> PerformanceFilters { get; set; } 
     }
 }

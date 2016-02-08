@@ -29,11 +29,11 @@
             var opStatus = new OperationStatus { Status = true };
             try
             {
-                //we only have one config.?
-                //nagiosConfig.WebAppRepositoryConfigId = 1;
-                var saveConfig = new NagiosConnectorConfiguration().CopyFrom(nagiosConfig);
 
-                saveConfig.MysqlPassword = nagiosConfig.MysqlPassword.Encrypt();
+                var saveConfig =
+                    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfigView, NagiosConnectorConfiguration>(
+                        nagiosConfig);
+                    
                 Logger.Debug("nagiosConfig Save:".Add(saveConfig.ToJsonNullIgnore()));
 
                 DataContext.NagiosConfigurations.AddOrUpdate(k => k.Id, saveConfig);

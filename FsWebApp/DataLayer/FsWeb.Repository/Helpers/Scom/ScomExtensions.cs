@@ -102,7 +102,7 @@
         }
         public static string GetConfigId(this ScomConfiguration config)
         {
-            return "{0}.{1}".FormatString(config.DbSetting.DataSource, config.DbSetting.Database);
+            return "{0}.{1}".FormatString(config.ScomDb.DataSource, config.ScomDb.Database);
         }
     }
 }

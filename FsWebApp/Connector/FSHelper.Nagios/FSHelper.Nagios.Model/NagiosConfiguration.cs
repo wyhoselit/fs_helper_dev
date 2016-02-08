@@ -26,7 +26,7 @@
 
         private TimeSpan _cacheDbTime;
 
-        public MySqlDbSetting MySql { get; set; }
+        public MysqlDbSetting Mysql { get; set; }
 
         public NagiosConfiguration():
             this(string.Empty,0, string.Empty,string.Empty,String.Empty)
@@ -35,7 +35,7 @@
         }
         public NagiosConfiguration(string mysqlServer, int port, string mysqlDatabase, string username, string password)
         {
-            this.MySql = new MySqlDbSetting
+            this.Mysql = new MysqlDbSetting
                             {
                                 Server = mysqlServer,
                                 Database = mysqlDatabase,
@@ -117,9 +117,9 @@
                     CacheFolder,
                     "{0}-{1}-{2}-{3}.db".FormatString(
                         _cacheFileName,
-                        this.MySql.Server,
-                        this.MySql.Port,
-                        this.MySql.Database));
+                        this.Mysql.Server,
+                        this.Mysql.Port,
+                        this.Mysql.Database));
             }
         }
 

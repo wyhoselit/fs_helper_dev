@@ -11,7 +11,7 @@
     using FSHelper.Scom.Model;
 
     using log4net;
-
+    
     public class FsScomConfiguration
     {
         /// <summary>
