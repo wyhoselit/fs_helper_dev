@@ -15,13 +15,15 @@
     using Foreshow.Helper.Repository;
 
     using FsWeb.Models;
-    using FsWeb.Repository.Helpers.Nagios;
+
+    using AutoMapper;
+    using AutoMapper.QueryableExtensions;
 
     using log4net;
 
     #endregion
 
-    public class WebAppRepository : RepositoryBase<WebAppDbContext>, IWebAppRepository
+    public partial class WebAppRepository : RepositoryBase<WebAppDbContext>, IWebAppRepository
     {
         private static readonly object CacheLockObject = new object();
 
@@ -145,138 +147,7 @@
                 return OperationStatus.CreateFromException("Save Configuration Error. ".Add(exp.Message), exp);
             }
         }
+        
 
-        public OperationStatus SaveNagiosConfiguration(NagiosConnectorConfiguration nagiosConfig)
-        {
-            var opStatus = new OperationStatus { Status = true };
-            try
-            {
-                //we only have one config.?
-                //nagiosConfig.WebAppRepositoryConfigId = 1;
-                var saveConfig = new NagiosConnectorConfiguration().CopyFrom(nagiosConfig);
-
-                saveConfig.Password = nagiosConfig.Password.Encrypt();
-                Logger.Debug("nagiosConfig Save:".Add(saveConfig.ToJsonNullIgnore()));
-
-                DataContext.NagiosConfigurations.AddOrUpdate(k => k.Id, saveConfig);
-                opStatus.RecordsAffected = DataContext.SaveChanges();
-
-                opStatus.Data = nagiosConfig;
-                return opStatus;
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("Save Nagios Config Error: ".Add(nagiosConfig.ToJsonNullIgnore(), exp.Message), exp);
-                return OperationStatus.CreateFromException("Save Nagios Error. ".Add(exp.Message), exp);
-            }
-        }
-
-        public List<NagiosConnectorConfiguration> GetAllNagiosConfigs()
-        {
-            try
-            {
-                var query = DataContext.NagiosConfigurations;
-                return query.ToList();
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("GetAllRepositoryConfigs Error: ".Add(exp.Message), exp);
-                return new List<NagiosConnectorConfiguration>();
-            }
-        }
-
-        public NagiosConnectorConfiguration GetNagiosConfig(int configId)
-        {
-            try
-            {
-                var query = DataContext.NagiosConfigurations.SingleOrDefault(q => q.Id == configId);
-                return query;
-            }
-            catch (Exception ex)
-            {
-                Logger.Error("Get Nagios Config Error : Id=".Add(configId, ex.Message), ex);
-                return null;
-            }
-        }
-
-        public OperationStatus DeleteNagiosConfig(NagiosConnectorConfiguration nagiosConfig)
-        {
-            var opStatus = new OperationStatus { Status = true };
-            try
-            {
-                DataContext.NagiosConfigurations.Remove(nagiosConfig);
-
-                opStatus.RecordsAffected = DataContext.SaveChanges();
-                opStatus.Data = nagiosConfig;
-                return opStatus;
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("DeleteNagiosConfig Error.".Add(nagiosConfig.ToJsonNullIgnore(), exp.Message), exp);
-                return OperationStatus.CreateFromException("Delete Nagios Error. ".Add(exp.Message), exp);
-            }
-        }
-
-        public OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration connectorConfig)
-        {
-            NagiosEngine engine = new NagiosEngine(connectorConfig.ToNagiosConfiguration());
-
-            return engine.DbConnectionStatus;
-        }
-
-        public Dictionary<string, string> GetFsDashboardConfig()
-        {
-            return cacheMemory.GetOrSet(
-                    () =>
-                    {
-                        try
-                        {
-                            return DataContext.FsDashboardConfigs.ToDictionary(k => k.Name, k => k.Value);
-                        }
-                        catch (Exception)
-                        {
-                            return new Dictionary<string, string>();
-                        }
-                    },
-                        this.GetType().FullName,
-                        TimeSpan.FromMinutes(1)
-                    );
-            
-        }
-
-        public OperationStatus GetNagiosConfigConnectionState(int configId)
-        {
-            var opStatus = new OperationStatus { Status = true };
-            try
-            {
-                if (configId.IsNull() || configId < 1)
-                {
-                    opStatus.Status = false;
-                    opStatus.Message = "Invalid Config Id: " + configId;
-                    return opStatus;
-                }
-
-                var query = DataContext.NagiosConfigurations.SingleOrDefault(q => q.Id == configId);
-                //var config = query;
-                NagiosEngine engine = new NagiosEngine(query.ToNagiosConfiguration());
-
-                var dbstatus = engine.DbConnectionStatus;
-                //Bug??? password data missing
-                //config.CanConnect = dbstatus.Status;
-
-                //if (!dbstatus.Status)
-                //{
-                //    config.NumberOfRetry += 1;
-                //}
-                //config.Password = config.Password.Decrypt();
-                //SaveNagiosConfiguration(config);
-
-                return dbstatus;
-            }
-            catch (Exception exp)
-            {
-                return OperationStatus.CreateFromException("Nagios config Connection Error. ".Add(exp.Message), exp);
-            }
-        }
     }
 }

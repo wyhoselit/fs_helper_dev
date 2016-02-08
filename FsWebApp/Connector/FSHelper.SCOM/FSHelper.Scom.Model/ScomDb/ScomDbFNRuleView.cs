@@ -9,7 +9,7 @@
     #endregion
 
     [Table("RuleView")]
-    public class 
+    public class ScomDbFnRuleView
     {
         //http://stackoverflow.com/questions/425389/c-sharp-equivalent-of-sql-server-datatypes
         //uniqueidentifier              SqlGuid                       Guid 

@@ -12,10 +12,10 @@
         {
             if (fsNagiosConfig.IsNull() || !fsNagiosConfig.IsComplete) return null;
             return new NagiosConfiguration(
-                fsNagiosConfig.MySqlServer,
+                fsNagiosConfig.MysqlServer,
                 fsNagiosConfig.MysqlPort,
                 fsNagiosConfig.MysqlDatabase,
-                fsNagiosConfig.MySqlUsername,
+                fsNagiosConfig.MysqlUsername,
                 fsNagiosConfig.MysqlPassword.Decrypt())
                        {
                            CacheDatabaseTime = fsNagiosConfig.CacheDatabaseTime,

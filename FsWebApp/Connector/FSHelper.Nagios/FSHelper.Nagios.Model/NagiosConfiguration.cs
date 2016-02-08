@@ -5,10 +5,12 @@
     using System;
     using System.Collections.Generic;
     using System.ComponentModel;
+    using System.ComponentModel.DataAnnotations;
     using System.IO;
     using System.Reflection;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Repository.Model;
 
     using log4net;
 
@@ -24,11 +26,16 @@
 
         private TimeSpan _cacheDbTime;
 
-        public MySqlDbSetting DbSetting { get; set; }
+        public MySqlDbSetting MySql { get; set; }
 
+        public NagiosConfiguration():
+            this(string.Empty,0, string.Empty,string.Empty,String.Empty)
+        {
+            
+        }
         public NagiosConfiguration(string mysqlServer, int port, string mysqlDatabase, string username, string password)
         {
-            DbSetting = new MySqlDbSetting
+            this.MySql = new MySqlDbSetting
                             {
                                 Server = mysqlServer,
                                 Database = mysqlDatabase,
@@ -110,9 +117,9 @@
                     CacheFolder,
                     "{0}-{1}-{2}-{3}.db".FormatString(
                         _cacheFileName,
-                        DbSetting.Server,
-                        DbSetting.Port,
-                        DbSetting.Database));
+                        this.MySql.Server,
+                        this.MySql.Port,
+                        this.MySql.Database));
             }
         }
 

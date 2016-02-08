@@ -29,11 +29,12 @@ namespace FsWeb.WebAppTests
         [TestInitialize]
         public void TestInitSetup()
         {
+            var dbPath = string.Empty;
             //var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            //if (File.Exists(dbPath)) File.Delete(dbPath);
-            //var dbPath =
-            //    @"E:\Projects\FSHelper.Dev\FsWebApp\DataLayer\FsWeb.RepositoryTests\bin\Debug\App_Data\webAppConfig.db";
-            var dbPath = @"E:\WebApp\FsWebApp\App_Data\webAppDb.db";
+            dbPath = @"E:\WebApp\FsWebApp\App_Data\webAppDb.db";
+            dbPath = @"E:\Projects\FSHelper.Dev\FsWebApp\DataLayer\FsWeb.RepositoryTests\bin\Debug\App_Data\webAppConfig.db";
+            if (File.Exists(dbPath)) File.Delete(dbPath);
+            
             _webAppRepo = new WebAppRepository(dbPath);
             var bootStrapper = new ConfigurableBootstrapper(
                 w =>
@@ -63,11 +64,11 @@ namespace FsWeb.WebAppTests
             {
                 Active = true,
                 CacheDatabaseMinute = 3,
-                Database = "nagios",
-                Server = "127.0.0.1",
-                Port = 3306,
-                UserName = "nagios",
-                Password = "nagios"
+                MysqlDatabase = "nagios",
+                MysqlServer = "127.0.0.1",
+                MysqlPort = 3306,
+                MysqlUsername = "nagios",
+                MysqlPassword = "nagios"
             };
             var configtest = _browser.Get(
                 "/api/config/nagios/configtest",
@@ -87,7 +88,7 @@ namespace FsWeb.WebAppTests
                                                .Body
                                                .DeserializeJson<List<NagiosConnectorConfiguration>>();
             var config = allConfig.First();
-            config.Password = "nagios";
+            config.MysqlPassword = "nagios";
 
             var update = _browser.Post(
                 "/api/config/nagios",
@@ -110,11 +111,11 @@ namespace FsWeb.WebAppTests
                                    {
                                        Active = true,
                                        CacheDatabaseMinute = 3,
-                                       Database = "nagios",
-                                       Server = "127.0.0.1",
-                                       Port = 3306,
-                                       UserName = "nagios",
-                                       Password = "nagios"
+                                       MysqlDatabase = "nagios",
+                                       MysqlServer = "127.0.0.1",
+                                       MysqlPort = 3306,
+                                       MysqlUsername = "nagios",
+                                       MysqlPassword = "nagios"
                                    };
             var added = _browser.Post(
                 "/api/config/nagios",

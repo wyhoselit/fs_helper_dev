@@ -34,6 +34,8 @@
 
         public DbSet<NagiosConnectorConfiguration> NagiosConfigurations { get; set; }
 
+        public DbSet<ScomConnectorConfiguration> ScomConnectorConfigurations { get; set; } 
+
         public DbSet<NagiosFilter> NagiosFilters { get; set; }
 
         public DbSet<SchemaInfo> SchemaInfoes { get; set; }

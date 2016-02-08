@@ -332,7 +332,7 @@ namespace FSHelper.Nagios.Repository
                                 "Mysql Query Error.".Add(_nagiosConfiguration.ToJsonNullIgnore(JsonFormatting.Indented)),
                                 exp);
                             var setting = _nagiosConfiguration;
-                            setting.DbSetting.Password = _nagiosConfiguration.DbSetting.Password.Encrypt();
+                            setting.MySql.Password = _nagiosConfiguration.MySql.Password.Encrypt();
                             return
                                 OperationStatus.CreateFromException(
                                     "Get Nagios Data Error. ".Add(setting.ToJsonNullIgnore(JsonFormatting.Indented)),
@@ -473,7 +473,7 @@ namespace FSHelper.Nagios.Repository
         {
             get
             {
-                return _nagiosConfiguration.DbSetting.ToConnectionString();
+                return _nagiosConfiguration.MySql.ToConnectionString();
             }
         }
 
@@ -482,7 +482,7 @@ namespace FSHelper.Nagios.Repository
             get
             {
                 var connectionFactory = new MySqlConnectionFactory();
-                return connectionFactory.CreateConnection(_nagiosConfiguration.DbSetting.ToConnectionString());
+                return connectionFactory.CreateConnection(_nagiosConfiguration.MySql.ToConnectionString());
             }
         }
     }

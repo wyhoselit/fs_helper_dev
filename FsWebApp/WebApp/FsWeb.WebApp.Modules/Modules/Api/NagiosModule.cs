@@ -1,24 +1,27 @@
-using Nancy;
-
 namespace FsWeb.WebApp.Modules.Modules.Api
 {
+    #region
+
     using System;
     using System.Collections.Generic;
-    using System.Linq;
     using System.Reflection;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
     using FsWeb.Models;
+    using FsWeb.Models.ViewModels;
     using FsWeb.Repository;
-    using FsWeb.Repository.Helpers.Nagios;
+    using FsWeb.Repository.Nagios.Helpers;
 
     using FSHelper.Nagios.Model;
 
     using log4net;
 
+    using Nancy;
     using Nancy.ModelBinding;
+
+    #endregion
 
     public class NagiosModule : NancyModule
     {
@@ -32,143 +35,121 @@ namespace FsWeb.WebApp.Modules.Modules.Api
             : base("/api/config/nagios")
         {
             _webAppRepo = repository;
-            Get["/"] = _ =>
-            {
-                return Response.AsJson(_webAppRepo.GetAllNagiosConfigs());
-            };
-
-            
+            Get["/"] = _ => { return Response.AsJson(_webAppRepo.GetAllNagiosConfigs()); };
 
             Post["/", true] = async (x, ctx) =>
-            {
-                try
                 {
-                    var nagiosConfig = this.Bind<NagiosConnectorConfiguration>();
-                    if (nagiosConfig.IsNull())
+                    try
                     {
+                        var nagiosConfig = this.Bind<NagiosConnectorConfigView>();
+                        if (nagiosConfig.IsNull())
+                        {
+                            return
+                                Response.AsJson(
+                                    OperationStatus.CreateFromException("Bind error: ", new NullReferenceException()),
+                                    HttpStatusCode.BadRequest);
+                        }
+                        nagiosConfig.NumberOfRetry = 0;
+                        nagiosConfig.NumberOfPerformance = 0;
+                        nagiosConfig.NumberOfStatus = 0;
+                        var saveStatus = _webAppRepo.SaveNagiosConfiguration(nagiosConfig);
+                        
+                        var statusCode = saveStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
+                        return Response.AsJson(saveStatus, statusCode);
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Error("Post Nagios Error: " + ex.Message, ex);
                         return
                             Response.AsJson(
-                                OperationStatus.CreateFromException("Bind error: ", new NullReferenceException()),
+                                OperationStatus.CreateFromException("Post Nagios Error: ".Add(ex.Message), ex),
                                 HttpStatusCode.BadRequest);
                     }
-                    nagiosConfig.NumberOfRetry = 0;
-                    nagiosConfig.NumberOfPerformance = 0;
-                    nagiosConfig.NumberOfStatus = 0;
-                    var saveStatus = _webAppRepo.SaveNagiosConfiguration(nagiosConfig);
-                    //var updateConfig = saveStatus.Data as NagiosConnectorConfiguration;
-
-                    //updateConfig.Password = nagiosConfig.Password.Decrypt();
-                    //saveStatus.Data = updateConfig;
-
-                    var statusCode = saveStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
-                    return Response.AsJson(saveStatus, statusCode);
-
-                }
-                catch (Exception ex)
-                {
-                    Logger.Error("Post Nagios Error: " + ex.Message
-                        , ex);
-                    return
-                        Response.AsJson(
-                            OperationStatus.CreateFromException("Post Nagios Error: ".Add(ex.Message), ex),
-                            HttpStatusCode.BadRequest);
-                }
-             };
+                };
 
             Patch["/"] = _ =>
                 {
                     //PluralSight Building and Securing a RESTful API for Multiple Clients in ASP.NET
                     //JsonPatch?
                     return null;
-                    
                 };
 
             Get["/{id:int}"] = _ =>
-            {
-                var configId = _.id;
-                if (configId == null)
                 {
-                    return
-                        Response.AsJson(
-                            OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
-                            HttpStatusCode.BadRequest);
-                }
-                NagiosConnectorConfiguration nagiosConfig = _webAppRepo.GetNagiosConfig(configId);
-                nagiosConfig.Password = nagiosConfig.Password.Decrypt();
-                return Response.AsJson(nagiosConfig);
-            };
+                    var configId = _.id;
+                    if (configId == null)
+                    {
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
+                                HttpStatusCode.BadRequest);
+                    }
+                    NagiosConnectorConfiguration nagiosConfig = _webAppRepo.GetNagiosConfig(configId);
+                    nagiosConfig.MysqlPassword = nagiosConfig.MysqlPassword.Decrypt();
+                    return Response.AsJson(nagiosConfig);
+                };
 
             Get["/{id:int}/configtest"] = _ =>
-            {
-                var configId = _.id;
-                if (configId == null)
                 {
-                    return
-                        Response.AsJson(
-                            OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
-                            HttpStatusCode.BadRequest);
-                }
-                OperationStatus nagiosConfigTest = this._webAppRepo.GetNagiosConfigConnectionState((int)configId);
-                return Response.AsJson(nagiosConfigTest);
-            };
+                    var configId = _.id;
+                    if (configId == null)
+                    {
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
+                                HttpStatusCode.BadRequest);
+                    }
+                    OperationStatus nagiosConfigTest = this._webAppRepo.GetNagiosConfigConnectionState((int)configId);
+                    return Response.AsJson(nagiosConfigTest);
+                };
 
             Get["/configtest"] = _ =>
                 {
                     var opStatus = new OperationStatus { Status = true };
-                try
-                {
-                    var nagiosConfig = this.Bind<NagiosConnectorConfiguration>();
-                    nagiosConfig.Password = nagiosConfig.Password.Encrypt();
-                    opStatus = _webAppRepo.GetNagiosConfigConnectionState(nagiosConfig);
+                    try
+                    {
+                        var nagiosConfig = this.Bind<NagiosConnectorConfigView>();
+                        opStatus = _webAppRepo.GetNagiosConfigConnectionState(nagiosConfig);
 
-                    return Response.AsJson(opStatus);
-                }
-                catch (Exception ex)
-                {
-                    Logger.Error("Nagios Check Config Error: " + ex.Message
-                        , ex);
-                    return
-                        Response.AsJson(
-                            OperationStatus.CreateFromException("Nagios Check Config Error: ", ex)
-                            );
-                }
-            };
+                        return Response.AsJson(opStatus);
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Error("Nagios Check Config Error: " + ex.Message, ex);
+                        return Response.AsJson(OperationStatus.CreateFromException("Nagios Check Config Error: ", ex));
+                    }
+                };
 
             Get["/{id:int}/filters"] = _ =>
-            {
-                var configId = _.id;
-                if (configId == null)
                 {
-                    return
-                        Response.AsJson(
-                            OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
-                            HttpStatusCode.BadRequest);
-                }
-                var filters = new List<NagiosFilter>();
-                
-                var stateFilters = new List<NagiosServiceStateFilter>();
+                    var configId = _.id;
+                    if (configId == null)
+                    {
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
+                                HttpStatusCode.BadRequest);
+                    }
+                    var filters = new List<NagiosFilter>();
 
-                filters.Add(
-                    new NagiosFilter
-                        {
-                            Active = true,
-                            Filter =
-                                (new NagiosServiceStateFilter() { HostGroup = "test test2 test" }).ToJson()
-                        });
-                filters.Add(
+                    var stateFilters = new List<NagiosServiceStateFilter>();
+
+                    filters.Add(
                         new NagiosFilter
-                        {
-                            Active = true,
-                            Filter = (new NagiosServiceStateFilter()
                             {
-                                HostAlias = "test test2 test"
-                            }).ToJson()
-                        }
-                    );
-                return Response.AsJson(filters);
-
-            };
-
+                                Active = true,
+                                Filter =
+                                    (new NagiosServiceStateFilter { HostGroup = "test test2 test" }).ToJson()
+                            });
+                    filters.Add(
+                        new NagiosFilter
+                            {
+                                Active = true,
+                                Filter =
+                                    (new NagiosServiceStateFilter { HostAlias = "test test2 test" }).ToJson()
+                            });
+                    return Response.AsJson(filters);
+                };
         }
     }
 }

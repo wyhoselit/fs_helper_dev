@@ -53,11 +53,11 @@ namespace FsWeb.WebApp.Modules.Tests
                 CacheFolder =
                     _webAppRepo.Configuration.WebAppCachePath
                     .GetFolder(),
-                Server = "localhost",
-                Port = 3306,
-                Database = "nagios",
-                UserName = "nagios",
-                Password = "nagios",
+                MysqlServer = "localhost",
+                MysqlPort = 3306,
+                MysqlDatabase = "nagios",
+                MysqlUsername = "nagios",
+                MysqlPassword = "nagios",
             };
             //_webAppRepo.SaveNagiosConfiguration(nagiosConfig);
 

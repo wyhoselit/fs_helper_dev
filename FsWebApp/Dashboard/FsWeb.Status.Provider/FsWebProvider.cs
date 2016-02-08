@@ -313,7 +313,7 @@
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged;
+         new public event PropertyChangedEventHandler PropertyChanged;
 
         #endregion
 

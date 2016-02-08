@@ -15,6 +15,7 @@ namespace FsWeb.Repository.Tests
     using FsDashboard.Repository.Models.ViewModel;
 
     using FsWeb.Models;
+    using FsWeb.Models.ViewModels;
     using FsWeb.Repository.Helpers.FsDashboard;
 
     using MySql.Data.Entity;
@@ -35,16 +36,16 @@ namespace FsWeb.Repository.Tests
             if (File.Exists(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath)) File.Delete(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath);
 
            
-            var nagiosConnector = new NagiosConnectorConfiguration
+            var nagiosConnector = new NagiosConnectorConfigView()
                                       {
                                           Active = true,
                                           //CacheFolder = _webAppRepo.Configuration.WebAppCachePath.GetFolder(),
                                           CacheDatabaseMinute = 2,
-                                          Database = "nagios",
-                                          Server = "localhost",
-                                          Port = 3306,
-                                          UserName = "nagios",
-                                          Password = "nagios"
+                                          MysqlDatabase = "nagios",
+                                          MysqlServer = "localhost",
+                                          MysqlPort = 3306,
+                                          MysqlUsername = "nagios",
+                                          MysqlPassword = "nagios"
                                       };
             _webAppRepo.SaveNagiosConfiguration(nagiosConnector);
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);

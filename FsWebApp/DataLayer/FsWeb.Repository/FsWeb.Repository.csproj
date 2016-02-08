@@ -33,6 +33,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="AutoMapper, Version=4.2.0.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\AutoMapper.4.2.0\lib\net45\AutoMapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
       <Private>True</Private>
@@ -82,6 +86,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
+    <Compile Include="FsDashboardAutoMapperConfig.cs" />
     <Compile Include="FsDashboardRepository.cs" />
     <Compile Include="Helpers\FsConfigureExtensions.cs" />
     <Compile Include="Helpers\FsDashboardEngine.cs" />
@@ -89,20 +94,27 @@
     <Compile Include="Helpers\FsDashboard\FsDashboardGetDataExtension.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardQueryExtensions.cs" />
     <Compile Include="Helpers\FsDashboard\StatusMappingExtensions.cs" />
-    <Compile Include="Helpers\Nagios\NagiosEngine.cs" />
-    <Compile Include="Helpers\Nagios\NagiosExtensions.cs" />
+    <Compile Include="Nagios\Helpers\NagiosAutoMapperConfig.cs" />
+    <Compile Include="Nagios\Helpers\NagiosEngine.cs" />
+    <Compile Include="Nagios\Helpers\NagiosExtensions.cs" />
     <Compile Include="Helpers\Scom\ScomEngine.cs" />
     <Compile Include="Helpers\Scom\ScomExtensions.cs" />
     <Compile Include="Helpers\WebAppContextHelper.cs" />
     <Compile Include="IFsDashboardRepository.cs" />
+    <Compile Include="IWebAppRepoFsDashboard.cs" />
+    <Compile Include="Nagios\IWebAppRepository.Nagios.cs" />
     <Compile Include="IWebAppRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Scom\IWebAppRepository.Scom.cs" />
+    <Compile Include="Scom\WebAppRepository.Scom.cs" />
     <Compile Include="WebAppDbContext.cs" />
     <Compile Include="WebAppRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
     <None Include="packages.config" />
+    <Compile Include="WebAppRepository.FsDashboard.cs" />
+    <Compile Include="Nagios\WebAppRepository.Nagios.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Connector\FSHelper.Nagios\FSHelper.Nagios.Model\FSHelper.Nagios.Model.csproj">

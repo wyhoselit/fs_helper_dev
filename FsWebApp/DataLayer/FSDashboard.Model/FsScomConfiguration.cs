@@ -35,9 +35,9 @@
         private string _cacheFolder = string.Empty;
 
         public FsScomConfiguration()
+            :this(string.Empty,string.Empty)
         {
-            this._cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
-        }
+         }
 
         public FsScomConfiguration(string datasource,
             string database,

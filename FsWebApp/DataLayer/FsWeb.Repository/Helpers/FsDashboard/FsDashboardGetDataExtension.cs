@@ -14,12 +14,15 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using System.Linq;
     using System.Reflection;
 
-    using FsWeb.Repository.Helpers.Nagios;
+    using FsWeb.Models;
     using FsWeb.Repository.Helpers.Scom;
 
     using global::FsDashboard.Repository.Models;
 
     using log4net;
+    using AutoMapper;
+
+    using FsWeb.Repository.Nagios.Helpers;
 
     #endregion
 
@@ -51,7 +54,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             foreach (var connector in webAppRepo.GetAllNagiosConfigs()
                                                                     .Where(w => w.Active))
             {
-                var nagiosConfig = connector.ToFsNagiosConfiguration();
+                var nagiosConfig = NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, FsNagiosConfiguration>(connector);
                 healthStateList.AddRange(nagiosConfig.GetHealthStateList());
             }
             // Logger.Debug("GetAllFsDbHealthStateFromRepo:" + healthStateList.Count);
@@ -75,7 +78,9 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 .Where(w => w.Active)
                 )
             {
-                perfList.AddRange(nagiosConnector.ToFsNagiosConfiguration().GetDbPerformanceList());
+                var fsNagiosConfig =
+                    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, FsNagiosConfiguration>(nagiosConnector);
+                perfList.AddRange(fsNagiosConfig.GetDbPerformanceList());
             }
             
             //perfList.AddRange(webAppRepo.FsScomConfiguration.GetDbPerformanceList());

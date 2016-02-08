@@ -7,11 +7,12 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace FsWeb.Repository.Helpers.Nagios
+namespace FsWeb.Repository.Nagios.Helpers
 {
     #region
 
     using System;
+    using System.Collections.Generic;
     using System.Reflection;
 
     using Foreshow.Helper;
@@ -23,10 +24,6 @@ namespace FsWeb.Repository.Helpers.Nagios
     using global::FsDashboard.Repository.Models;
 
     using log4net;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using FSHelper.Nagios.Repository.Helper;
 
     #endregion
 
@@ -97,7 +94,7 @@ namespace FsWeb.Repository.Helpers.Nagios
 
         public FsDbPerformanceList GetAllNagiosPerformanceData()
         {
-            return GetAllNagiosPerformanceData(new List<NagiosServiceStateFilter> { new NagiosServiceStateFilter() });
+            return this.GetAllNagiosPerformanceData(new List<NagiosServiceStateFilter> { new NagiosServiceStateFilter() });
         }
 
         public FsDbPerformanceList GetAllNagiosPerformanceData(NagiosServiceStateFilter filter)
@@ -109,7 +106,7 @@ namespace FsWeb.Repository.Helpers.Nagios
     using (var nagiosRepo = new NagiosRepository(this._configuration))
             {
                 var nagiosData = nagiosRepo.GetPerformanceRawViews(filters);
-                return nagiosData.ToFsDbPerformanceList(_configuration);
+                return nagiosData.ToFsDbPerformanceList(this._configuration);
             }
 
         }
@@ -143,5 +140,6 @@ namespace FsWeb.Repository.Helpers.Nagios
                 return this._configuration;
             }
         }
+
     }
 }

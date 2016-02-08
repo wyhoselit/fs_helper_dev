@@ -53,12 +53,15 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="IConnectorStatus.cs" />
     <Compile Include="Log4netDebug.cs" />
     <Compile Include="NagiosConnectorConfiguration.cs" />
     <Compile Include="NagiosFilter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="FsConnectorConfiguration.cs" />
     <Compile Include="SchemaInfo.cs" />
+    <Compile Include="ScomConnectorConfiguration.cs" />
+    <Compile Include="ViewModels\NagiosConnectorConfigView.cs" />
     <Compile Include="WebAppRepositoryConfig.cs" />
     <Compile Include="WebAppSetting.cs" />
   </ItemGroup>

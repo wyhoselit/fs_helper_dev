@@ -10,7 +10,7 @@
 
     #endregion
 
-    public interface IWebAppRepository
+    public partial interface IWebAppRepository
     {
         List<WebAppRepositoryConfig> GetAllRepositoryConfigs();
 
@@ -20,18 +20,5 @@
 
         OperationStatus SaveWebAppRepositoryConfig(WebAppRepositoryConfig webAppConfig);
 
-        OperationStatus SaveNagiosConfiguration(NagiosConnectorConfiguration nagiosConfig);
-
-        List<NagiosConnectorConfiguration> GetAllNagiosConfigs();
-
-        NagiosConnectorConfiguration GetNagiosConfig(int configId);
-
-        OperationStatus DeleteNagiosConfig(NagiosConnectorConfiguration nagiosConfig);
-
-        OperationStatus GetNagiosConfigConnectionState(int configId);
-
-        OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration connectorConfig);
-
-        Dictionary<string, string> GetFsDashboardConfig();
     }
 }

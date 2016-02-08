@@ -55,7 +55,7 @@
             this.DefaultServiceStateFilters = new List<NagiosServiceStateFilter>();
         }
 
-        public string MySqlServer
+        public string MysqlServer
         {
             get
             {
@@ -63,7 +63,7 @@
             }
             set
             {
-                this.SetPropertyField("MySqlServer", ref this._mysqlServer, value);
+                this.SetPropertyField("MysqlServer", ref this._mysqlServer, value);
             }
         }
 
@@ -92,7 +92,7 @@
             }
         }
 
-        public string MySqlUsername
+        public string MysqlUsername
         {
             get
             {
@@ -100,7 +100,7 @@
             }
             set
             {
-                this.SetPropertyField("MySqlUsername", ref this._mysqlUserName, value);
+                this.SetPropertyField("MysqlUsername", ref this._mysqlUserName, value);
             }
         }
 
@@ -153,7 +153,7 @@
         {
             get
             {
-                return !(this.MySqlServer.IsEmpty() 
+                return !(this.MysqlServer.IsEmpty() 
                     || this.MysqlPort.IsNull() 
                     || this.MysqlDatabase.IsEmpty());
             }

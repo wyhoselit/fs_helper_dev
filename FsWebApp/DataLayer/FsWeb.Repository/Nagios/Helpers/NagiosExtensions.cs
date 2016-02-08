@@ -7,7 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace FsWeb.Repository.Helpers.Nagios
+namespace FsWeb.Repository.Nagios.Helpers
 {
     #region
 
@@ -19,7 +19,7 @@ namespace FsWeb.Repository.Helpers.Nagios
     using Foreshow.Helper;
 
     using FsWeb.Models;
-    using FsWeb.Repository.Helpers.FsDashboard;
+    using FsWeb.Repository.Helpers;
 
     using FSHelper.Nagios.Model;
 
@@ -36,27 +36,30 @@ namespace FsWeb.Repository.Helpers.Nagios
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        [Obsolete("Please Use: NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, FsNagiosConfiguration>(connector)")]
         public static FsNagiosConfiguration ToFsNagiosConfiguration(this NagiosConnectorConfiguration connector)
         {
             return new FsNagiosConfiguration(
-                server:connector.Server,
-                port:connector.Port,
-                database:connector.Database,
-                username:connector.UserName,
-                password:connector.Password.Decrypt()
+                server:connector.MysqlServer,
+                port:connector.MysqlPort,
+                database:connector.MysqlDatabase,
+                username:connector.MysqlUsername,
+                password:connector.MysqlPassword.Decrypt()
                 )
                        {
                            CacheDatabaseTime = TimeSpan.FromMinutes(connector.CacheDatabaseMinute) ,
                            //CacheFolder = connector.CacheFolder,
                        };
         }
+
+        [Obsolete("Please Use: NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConfiguration>(connecto)")]
         public static NagiosConfiguration ToNagiosConfiguration(this NagiosConnectorConfiguration connector)
         {
-            return new NagiosConfiguration(connector.Server,
-                connector.Port,
-                connector.Database,
-                connector.UserName,
-                connector.Password.Decrypt())
+            return new NagiosConfiguration(connector.MysqlServer,
+                connector.MysqlPort,
+                connector.MysqlDatabase,
+                connector.MysqlUsername,
+                connector.MysqlPassword.Decrypt())
             {
                 CacheDatabaseTime = TimeSpan.FromMinutes(connector.CacheDatabaseMinute),
                 CacheFolder = connector.CacheFolder,
@@ -130,7 +133,7 @@ namespace FsWeb.Repository.Helpers.Nagios
         /// </returns>
         public static string GetConfigId(this NagiosConfiguration config)
         {
-            return "{0}.{1}.{2}".FormatString(config.DbSetting.Server, config.DbSetting.Port, config.DbSetting.Database);
+            return "{0}.{1}.{2}".FormatString(config.MySql.Server, config.MySql.Port, config.MySql.Database);
         }
 
         /// <summary>
@@ -142,6 +145,7 @@ namespace FsWeb.Repository.Helpers.Nagios
         /// <param name="dbName">
         /// The db name.
         /// </param>
+        /// <param name="config"></param>
         /// <returns>
         /// The <see cref="FsDbHealthStateList"/>.
         /// </returns>

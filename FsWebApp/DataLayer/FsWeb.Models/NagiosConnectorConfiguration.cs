@@ -15,7 +15,7 @@
     #endregion
 
     [Table("NagiosConfiguration")]
-    public class NagiosConnectorConfiguration
+    public class NagiosConnectorConfiguration :IConnectorStatus
     {
         private string _server;
 
@@ -30,6 +30,10 @@
         private long _cacheDbMinute;
 
         private string _cacheFolder;
+
+        private bool _collectHealthState;
+
+        private bool _collectPerformance;
 
         //private int _webAppRepositoryConfigId;
 
@@ -50,7 +54,7 @@
         //    }
         //}
 
-        public string Server
+        public string MysqlServer
         {
             get
             {
@@ -65,7 +69,7 @@
         /// <summary>
         ///     Gets or sets the database.
         /// </summary>
-        public string Database
+        public string MysqlDatabase
         {
             get
             {
@@ -80,7 +84,7 @@
         /// <summary>
         ///     Gets or sets a value indicating whether integrated secuity.
         /// </summary>
-        public int Port
+        public int MysqlPort
         {
             get
             {
@@ -95,7 +99,7 @@
         /// <summary>
         ///     Gets or sets the user name.
         /// </summary>
-        public string UserName
+        public string MysqlUsername
         {
             get
             {
@@ -110,7 +114,7 @@
         /// <summary>
         ///     Gets or sets the password.
         /// </summary>
-        public string Password
+        public string MysqlPassword
         {
             get
             {
@@ -146,25 +150,6 @@
             }
         }
 
-        public DateTime LastUpdateTime
-        {
-            get
-            {
-                return _lastUpdateTime;
-            }
-            set
-            {
-                SetPropertyField("LastUpdateTime", ref _lastUpdateTime, value);
-            }
-        }
-
-        public int NumberOfStatus { get; set; }
-
-        public int NumberOfPerformance { get; set; }
-
-        public int NumberOfRetry { get; set; }
-
-        public bool CanConnect { get; set; }
 
         public bool Active
         {
@@ -177,14 +162,41 @@
                 SetPropertyField("Active", ref _active, value);
             }
         }
+
+        public bool CollectPerformance
+        {
+            get
+            {
+                return _collectPerformance;
+            }
+            set
+            {
+                SetPropertyField("CollectPerformance", ref _collectPerformance, value);
+            }
+        }
+
+        public bool CollectHealthState
+        {
+            get
+            {
+                return _collectHealthState;
+            }
+            set
+            {
+                SetPropertyField("CollectHealthState", ref _collectHealthState, value);
+            }
+        }
+
         [JsonIgnore]
         public virtual string ConfigId
         {
             get
             {
-                return "{0}{1}{2}{3}".FormatString(Server, Port, Database, UserName);
+                return "{0}{1}{2}{3}".FormatString(MysqlServer, MysqlPort, MysqlDatabase, MysqlUsername);
             }
         }
+
+        #region PropertyChanged
 
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
@@ -207,5 +219,27 @@
 
         public event PropertyChangedEventHandler PropertyChanged;
 
+        #endregion
+
+        public DateTime LastUpdateTime
+        {
+            get
+            {
+                return _lastUpdateTime;
+            }
+            set
+            {
+                SetPropertyField("LastUpdateTime", ref _lastUpdateTime, value);
+            }
+        }
+
+
+        public int NumberOfStatus { get; set; }
+
+        public int NumberOfPerformance { get; set; }
+
+        public int NumberOfRetry { get; set; }
+
+        public bool CanConnect { get; set; }
     }
 }
