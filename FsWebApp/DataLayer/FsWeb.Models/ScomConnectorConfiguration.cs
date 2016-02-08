@@ -24,7 +24,7 @@
 
         private string _scomPassword;
 
-        private TimeSpan _cacheDatabaseTime;
+        private long _cacheDbMinute;
 
         private string _cacheFolder = string.Empty;
 
@@ -102,15 +102,15 @@
             }
         }
 
-        public TimeSpan CacheDatabaseTime
+        public long CacheDatabaseMinute
         {
             get
             {
-                return this._cacheDatabaseTime;
+                return this._cacheDbMinute;
             }
             set
             {
-                this.SetPropertyField("CacheDatabaseTime", ref this._cacheDatabaseTime, value);
+                this.SetPropertyField("CacheDatabaseMinute", ref this._cacheDbMinute, value);
             }
         }
 
