@@ -18,6 +18,9 @@ namespace Foreshow.Helper
     using System.Linq.Expressions;
     using System.Reflection;
 
+    using log4net;
+    using System.Linq.Dynamic;
+
     #endregion
 
     /// <summary>
@@ -25,6 +28,41 @@ namespace Foreshow.Helper
     /// </summary>
     public static class IEnumerableExtensions
     {
+        /// <summary>
+        ///     The logger.
+        /// </summary>
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+
+        public static IQueryable<T> ApplySort<T>(this IQueryable<T> source, string sort, string splitBy=",")
+        {
+            //http://buffered.io/posts/net-fu-signing-an-unsigned-assembly-without-delay-signing/
+
+            if (source == null)
+            {
+                throw new ArgumentNullException("source");
+            }
+
+            if (sort == null)
+            {
+                return source;
+            }
+
+            // split the sort string
+            var lstSort = sort.Split(splitBy);
+
+            // run through the sorting options and apply them - in reverse
+            // order, otherwise results will come out sorted by the last 
+            // item in the string first!
+
+            return lstSort.Reverse()
+                            .Aggregate(
+                                    source, (current, sortOption) 
+                                        => 
+                                        sortOption.StartsWith("-") ? 
+                                                current.OrderBy(sortOption.Remove(0, 1) + " descending") 
+                                                : current.OrderBy(sortOption));
+        }
 
             private static readonly MethodInfo OrderByMethod =
                 typeof(Queryable).GetMethods()
@@ -40,7 +78,7 @@ namespace Foreshow.Helper
                 Expression orderByProperty = Expression.Property(parameter, propertyName);
 
                 LambdaExpression lambda = Expression.Lambda(orderByProperty, new[] { parameter });
-                Console.WriteLine(lambda);
+                Logger.Debug("lambda: ".Add(lambda));
                 MethodInfo genericMethod = OrderByMethod.MakeGenericMethod
                     (new[] { typeof(TSource), orderByProperty.Type });
                 object ret = genericMethod.Invoke(null, new object[] { source, lambda });

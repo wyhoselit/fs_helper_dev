@@ -1,3 +1,6 @@
 [submodule "FSHelper.Repository/Samples/Nancy"]
 	path = FSHelper.Repository/Samples/Nancy
 	url = https://github.com/NancyFx/Nancy.git
+[submodule "Foreshow.Helper/Opensources/System.Linq.Dynamic"]
+	path = Foreshow.Helper/Opensources/System.Linq.Dynamic
+	url = https://github.com/kahanu/System.Linq.Dynamic.git

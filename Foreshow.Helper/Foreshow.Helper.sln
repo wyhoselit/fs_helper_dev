@@ -110,6 +110,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Scom.RepositoryTes
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSHelper.Scom.Models", "FSHelper.SCOM\FSHelper.Scom.Models\FSHelper.Scom.Models.csproj", "{DD328759-911D-45CE-8C4B-F34498053207}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "System.Linq.Dynamic", "Opensources\System.Linq.Dynamic\Src\System.Linq.Dynamic\System.Linq.Dynamic.csproj", "{B6EDF157-6153-4684-A577-DE33896DBAA8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -300,6 +302,12 @@ Global
 		{DD328759-911D-45CE-8C4B-F34498053207}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DD328759-911D-45CE-8C4B-F34498053207}.Release|Any CPU.Build.0 = Release|Any CPU
 		{DD328759-911D-45CE-8C4B-F34498053207}.Release|x86.ActiveCfg = Release|Any CPU
+		{B6EDF157-6153-4684-A577-DE33896DBAA8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B6EDF157-6153-4684-A577-DE33896DBAA8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B6EDF157-6153-4684-A577-DE33896DBAA8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{B6EDF157-6153-4684-A577-DE33896DBAA8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B6EDF157-6153-4684-A577-DE33896DBAA8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B6EDF157-6153-4684-A577-DE33896DBAA8}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -344,6 +352,7 @@ Global
 		{DB3C6662-AE3B-42A5-A493-A1BA5AECE279} = {BA65BDBC-77D3-49CE-9A2A-24DF661E589D}
 		{77820B2E-6825-428D-8E25-AE3D6741E048} = {BA65BDBC-77D3-49CE-9A2A-24DF661E589D}
 		{DD328759-911D-45CE-8C4B-F34498053207} = {BA65BDBC-77D3-49CE-9A2A-24DF661E589D}
+		{B6EDF157-6153-4684-A577-DE33896DBAA8} = {554F79B2-36CC-4B34-BD9F-D27770092EBB}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		EnterpriseLibraryConfigurationToolBinariesPath = packages\Unity.2.1.505.2\lib\NET35
