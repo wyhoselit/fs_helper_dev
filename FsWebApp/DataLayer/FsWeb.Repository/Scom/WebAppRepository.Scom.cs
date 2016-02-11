@@ -135,5 +135,17 @@
                 return OperationStatus.CreateFromException("Delete Scom Error.".Add(ex.Message), ex);
             }
         }
+
+        public OperationStatus DeleteScomConfig(int configId)
+        {
+            var deleteConfig = GetScomConnectorView(configId);
+            if (deleteConfig.IsNull()) {
+                return OperationStatus.CreateFromException("Cannot Get config for id: " + configId,
+                  new NullReferenceException("Cannot Get Config for id: " + configId)
+                  );
+            }
+                return DeleteScomConfig(deleteConfig);
+
+        }
     }
 }

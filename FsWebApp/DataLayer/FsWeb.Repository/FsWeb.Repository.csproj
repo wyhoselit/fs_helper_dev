@@ -88,6 +88,7 @@
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
     <Compile Include="FsDashboardAutoMapperConfig.cs" />
     <Compile Include="FsDashboardRepository.cs" />
+    <Compile Include="Helpers\AutoMapperExtensions.cs" />
     <Compile Include="Helpers\FsDashboardEngine.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentions.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardGetDataExtension.cs" />

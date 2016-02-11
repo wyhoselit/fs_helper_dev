@@ -21,5 +21,6 @@
 
         OperationStatus DeleteScomConfig(ScomConnectorConfigView scomView);
 
+        OperationStatus DeleteScomConfig(int configId);
     }
 }
