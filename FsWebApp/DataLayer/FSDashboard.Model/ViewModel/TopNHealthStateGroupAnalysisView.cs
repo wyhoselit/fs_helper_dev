@@ -1,4 +1,4 @@
-﻿namespace FsDashboard.Repository.Models.ViewModel
+﻿namespace FsDashboard.Model.ViewModel
 {
     public class TopNHealthStateGroupAnalysisView : TopNGroupAnalysisView
     {

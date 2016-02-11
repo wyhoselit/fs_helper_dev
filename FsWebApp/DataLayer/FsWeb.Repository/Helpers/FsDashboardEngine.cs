@@ -23,7 +23,7 @@ namespace FsWeb.Repository.Helpers
 
     using FSHelper.Repo.SqLite;
 
-    using global::FsDashboard.Repository.Models;
+    using global::FsDashboard.Model;
 
     using log4net;
 

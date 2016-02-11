@@ -1,14 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.Repository
+﻿namespace FsWeb.Repository
 {
+    #region
+
+    using System.Collections.Generic;
+
+    using Foreshow.Helper.Model;
+
+    using FsWeb.Models;
+    using FsWeb.Models.ViewModels;
+
+    #endregion
+
     public partial interface IWebAppRepository
     {
-        Foreshow.Helper.Model.OperationStatus SaveScomConnectorConfig(Models.ScomConnectorConfiguration scomConnector);
- 
+        OperationStatus SaveScomConnectorConfig(ScomConnectorConfigView scomConnectorView);
+
+        List<ScomConnectorConfiguration> GetAllScomConnectorConfigurations();
+
+        ScomConnectorConfigView GetScomConnectorView(int configId);
+
+        OperationStatus DeleteScomConfig(ScomConnectorConfigView scomView);
+
     }
 }

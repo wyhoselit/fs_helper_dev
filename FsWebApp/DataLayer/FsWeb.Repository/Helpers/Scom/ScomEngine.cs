@@ -8,7 +8,7 @@
     using FSHelper.Scom.Repository;
     using FSHelper.Scom.Model;
 
-    using global::FsDashboard.Repository.Models;
+    using global::FsDashboard.Model;
 
     using log4net;
 

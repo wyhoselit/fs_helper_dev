@@ -7,11 +7,13 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace FsDashboard.Repository.Models.ViewModel
+namespace FsDashboard.Model.ViewModel
 {
     #region
 
     using Foreshow.Helper;
+
+    using FsDashboard.Model.ViewModel;
 
     #endregion
 

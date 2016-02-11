@@ -8,10 +8,9 @@
 
     using Foreshow.Helper;
 
-    using FsDashboard.Repository.Models;
-    using FsDashboard.Repository.Models.ViewModel;
+    using FsDashboard.Model;
+    using FsDashboard.Model.ViewModel;
 
-    using FsWeb.Models;
     using FsWeb.Repository.Helpers;
     using FsWeb.Repository.Helpers.FsDashboard;
 
@@ -27,7 +26,7 @@
 
         private FsDashboardEngine _dashboardEngine;
 
-        private static Dictionary<string, string> _fsdbConfig; 
+        private static Dictionary<string, string> _fsdbConfig;
 
         public FsDashboardRepository(IWebAppRepository webAppRepo)
         {
@@ -40,7 +39,6 @@
             _fsdbConfig = _webAppRepo.GetFsDashboardConfig();
         }
 
-       
         public TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView()
         {
             return this.GetTopNHealthStateAnalysisView(new FsDbHealthStateFilter());
@@ -55,7 +53,7 @@
         public TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView(List<FsDbHealthStateFilter> filters)
         {
             var healthstateList = _dashboardEngine.FsDbHealthStateFilter(filters);
-            
+
             return healthstateList.ToTopNStateAnalysisView();
         }
 
@@ -95,6 +93,6 @@
             {
                 return _fsdbConfig;
             }
-        } 
+        }
     }
 }

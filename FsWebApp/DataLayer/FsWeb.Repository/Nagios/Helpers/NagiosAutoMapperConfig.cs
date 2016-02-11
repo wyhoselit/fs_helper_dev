@@ -11,7 +11,7 @@
 
     using FSHelper.Nagios.Model;
 
-    using global::FsDashboard.Repository.Models;
+    using global::FsDashboard.Model;
 
     public static class NagiosAutoMapperConfig
     {

@@ -63,6 +63,8 @@
     </Compile>
     <Compile Include="Model\DbSetting.cs" />
     <Compile Include="Model\MultipleDbConfiguration.cs" />
+    <Compile Include="Model\RepositoryActionResult.cs" />
+    <Compile Include="Model\RepositoryActionState.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RepositoryBase.cs" />
     <Compile Include="ConnectionHelper.cs" />

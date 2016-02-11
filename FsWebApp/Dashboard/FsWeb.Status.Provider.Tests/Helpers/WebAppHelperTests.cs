@@ -9,7 +9,7 @@ namespace FsWeb.Status.Provider.Helpers.Tests
 {
     using Foreshow.Helper;
 
-    using FsDashboard.Repository.Models.ViewModel;
+    using FsDashboard.Model.ViewModel;
 
     [TestClass()]
     public class WebAppHelperTests

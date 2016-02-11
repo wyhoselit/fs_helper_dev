@@ -57,6 +57,9 @@
         [STAThread]
         private static void Main(string[] args)
         {
+
+            //http://buffered.io/posts/net-fu-signing-an-unsigned-assembly-without-delay-signing/
+            //http://aspdotnetfacts.blogspot.in/2015/06/how-to-sign-unsigned-third-party.html
             //https://github.com/NancyFx/Nancy/wiki/Accessing-the-client-certificate-when-using-SSL
 
             var webAppConfig = WebAppConfig.GetConfigFromRegistry();

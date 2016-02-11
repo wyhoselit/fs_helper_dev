@@ -21,7 +21,7 @@ namespace FsWeb.Repository.Nagios.Helpers
     using FSHelper.Nagios.Model;
     using FSHelper.Nagios.Repository;
 
-    using global::FsDashboard.Repository.Models;
+    using global::FsDashboard.Model;
 
     using log4net;
 

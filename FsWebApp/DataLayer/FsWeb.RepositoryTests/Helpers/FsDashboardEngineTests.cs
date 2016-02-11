@@ -9,7 +9,7 @@ namespace FsWeb.Repository.Helpers.Tests
 {
     using FSHelper.Nagios.Model;
 
-    using global::FsDashboard.Repository.Models;
+    using global::FsDashboard.Model;
 
     [TestClass()]
     public class FsDashboardEngineTests

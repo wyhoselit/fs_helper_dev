@@ -17,7 +17,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
     using Foreshow.Helper;
 
-    using global::FsDashboard.Repository.Models.ViewModel;
+    using global::FsDashboard.Model.ViewModel;
 
     #endregion
 

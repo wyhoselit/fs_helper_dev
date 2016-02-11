@@ -1,4 +1,4 @@
-﻿namespace FsDashboard.Repository.Models
+﻿namespace FsDashboard.Model
 {
     #region
 

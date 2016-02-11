@@ -17,7 +17,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using FsWeb.Models;
     using FsWeb.Repository.Helpers.Scom;
 
-    using global::FsDashboard.Repository.Models;
+    using global::FsDashboard.Model;
 
     using log4net;
     using AutoMapper;

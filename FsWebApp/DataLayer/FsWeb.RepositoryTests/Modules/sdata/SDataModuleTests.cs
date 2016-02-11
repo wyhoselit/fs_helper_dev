@@ -15,7 +15,7 @@ namespace FsWeb.WebApp.Modules.Tests
 
     using Foreshow.Helper;
 
-    using FsDashboard.Repository.Models.ViewModel;
+    using FsDashboard.Model.ViewModel;
 
     using FsWeb.Models;
     using FsWeb.Repository;

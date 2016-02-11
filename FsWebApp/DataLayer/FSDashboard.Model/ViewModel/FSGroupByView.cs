@@ -1,9 +1,11 @@
-﻿namespace FsDashboard.Repository.Models.ViewModel
+﻿namespace FsDashboard.Model.ViewModel
 {
     #region
 
     using System;
     using System.Collections.Generic;
+
+    using FsDashboard.Model.ViewModel;
 
     #endregion
 

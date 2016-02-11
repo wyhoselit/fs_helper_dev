@@ -11,7 +11,7 @@ namespace FsWeb.Status.Provider.DataItems
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
-    using FsDashboard.Repository.Models.ViewModel;
+    using FsDashboard.Model.ViewModel;
 
     using FsWeb.Status.Provider.Helpers;
 

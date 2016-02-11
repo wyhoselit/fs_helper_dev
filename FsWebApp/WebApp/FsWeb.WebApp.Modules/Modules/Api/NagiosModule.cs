@@ -69,8 +69,22 @@ namespace FsWeb.WebApp.Modules.Modules.Api
 
             Patch["/"] = _ =>
                 {
+                //https://github.com/KevinDockx/JsonPatch.Dynamic
                     //PluralSight Building and Securing a RESTful API for Multiple Clients in ASP.NET
                     //JsonPatch?
+                    //var expenseGroup = _repository.GetExpenseGroup(id);
+                    //if (expenseGroup == null)
+                    //{
+                    //    return NotFound();
+                    //}
+
+                    //// map
+                    //var eg = _expenseGroupFactory.CreateExpenseGroup(expenseGroup);
+
+                    //// apply changes to the DTO
+                    //expenseGroupPatchDocument.ApplyTo(eg);
+                    // map the DTO with applied changes to the entity, & update
+                    //var result = _repository.UpdateExpenseGroup(_expenseGroupFactory.CreateExpenseGroup(eg));
                     return null;
                 };
 

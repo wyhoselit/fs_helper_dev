@@ -12,7 +12,7 @@
 
     using FSHelper.Nagios.Model;
 
-    using global::FsDashboard.Repository.Models;
+    using global::FsDashboard.Model;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 

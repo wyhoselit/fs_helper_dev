@@ -19,6 +19,8 @@
 
         NagiosConnectorConfigView GetNagiosConfig(int configId);
 
+        List<NagiosConnectorConfiguration> GetAllNagiosConfigsWithFilters();
+
         OperationStatus DeleteNagiosConfig(NagiosConnectorConfigView nagiosConfig);
 
         OperationStatus GetNagiosConfigConnectionState(int configId);

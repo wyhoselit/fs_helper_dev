@@ -19,6 +19,7 @@
 	using AutoMapper.QueryableExtensions;
 
     using FSHelper.Nagios.Model;
+    using System.Data.Entity;
 
     #endregion
 
@@ -35,17 +36,72 @@
                         nagiosConfig);
                     
                 Logger.Debug("nagiosConfig Save:".Add(saveConfig.ToJsonNullIgnore()));
+                if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
+                {
+                    opStatus.Message = "Edit Nagios Connector for id:" + saveConfig.Id;
+                    //edit
+                    var existingConfig = DataContext.NagiosConfigurations
+                                                    .FirstOrDefault(c => c.Id == saveConfig.Id);
 
-                DataContext.NagiosConfigurations.AddOrUpdate(k => k.Id, saveConfig);
-                opStatus.RecordsAffected = DataContext.SaveChanges();
+                    if (existingConfig == null)
+                    {
+                        return OperationStatus.CreateFromException("Not Found Existing Config for id: ".Add(saveConfig.Id),
+                            new NullReferenceException("No Existing Config."));
+                    }
 
-                opStatus.Data = nagiosConfig;
-                return opStatus;
+                    // change the original entity status to detached; otherwise, we get an error on attach
+                    // as the entity is already in the dbSet
+
+                    // set original entity state to detached
+                    DataContext.Entry(existingConfig).State = EntityState.Detached;
+
+                    // attach & save
+                    DataContext.NagiosConfigurations.Attach(saveConfig);
+
+                    // set the updated entity state to modified, so it gets updated.
+                    DataContext.Entry(saveConfig).State = EntityState.Modified;
+
+                    opStatus.RecordsAffected = DataContext.SaveChanges();
+                    opStatus.Data = NagiosAutoMapperConfig.Mapper
+                                                   .Map<NagiosConnectorConfiguration,NagiosConnectorConfigView>(saveConfig);
+                    if (opStatus.RecordsAffected > 0)
+                   {
+                        return opStatus;
+                    }
+                    else
+                    {
+                        opStatus.Status = false;
+                        opStatus.Message = "No More Rule Affected on update.";
+                        return opStatus;
+                    }
+                }
+                else
+                {
+                    DataContext.NagiosConfigurations.Add(saveConfig);
+                    opStatus.RecordsAffected  = DataContext.SaveChanges();
+                    if (opStatus.RecordsAffected  > 0)
+                    {
+                        opStatus.Data = NagiosAutoMapperConfig
+                                                .Mapper.
+                                                Map<NagiosConnectorConfiguration, 
+                                                    NagiosConnectorConfigView>
+                                                (saveConfig);
+                        return opStatus;
+                    }
+                    else
+                    {
+                        opStatus.Status = false;
+                        opStatus.Message = "No Affected record after Add";
+                        return opStatus;
+                    }
+                }
+             
             }
             catch (Exception exp)
             {
                 Logger.Error("Save Nagios Config Error: ".Add(nagiosConfig.ToJsonNullIgnore(), exp.Message), exp);
-                return OperationStatus.CreateFromException("Save Nagios Error. ".Add(exp.Message), exp);
+                    //return new RepositoryActionResult<ExpenseGroup>(null, RepositoryActionStatus.Error, ex);
+                return OperationStatus.CreateFromException("Save Nagios Connector Error. ".Add(exp.Message), exp);
             }
         }
 
@@ -62,15 +118,37 @@
                 return new List<NagiosConnectorConfiguration>();
             }
         }
-
-        public NagiosConnectorConfigView GetNagiosConfig(int configId)
+        public List<NagiosConnectorConfiguration> GetAllNagiosConfigsWithFilters()
         {
             try
             {
                 var query = DataContext.NagiosConfigurations
-                    .ProjectTo<NagiosConnectorConfigView>(NagiosAutoMapperConfig.Config)
+                    //.Include;
+                    ;
+
+                return query.ToList();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllRepositoryConfigWithFilters Error: ".Add(exp.Message), exp);
+                return new List<NagiosConnectorConfiguration>();
+            }
+        }
+        public NagiosConnectorConfigView GetNagiosConfig(int configId)
+        {
+            try
+            {
+                //var query = DataContext.NagiosConfigurations
+                //    .Where(q => q.Id == configId)
+                //    .ProjectTo<NagiosConnectorConfigView>(NagiosAutoMapperConfig.Config)
+                //    .SingleOrDefault();
+                //return query;
+                var query = DataContext.NagiosConfigurations
                     .SingleOrDefault(q => q.Id == configId);
-                return query;
+
+                return NagiosAutoMapperConfig.Mapper
+                    .Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>
+                    (query);
             }
             catch (Exception ex)
             {
@@ -78,6 +156,8 @@
                 return null;
             }
         }
+
+        
 
         public OperationStatus DeleteNagiosConfig(NagiosConnectorConfigView nagiosView)
         {
@@ -89,12 +169,10 @@
                         nagiosView);
 
                 DataContext.NagiosConfigurations.Remove(nagiosConfig);
-                var numDeleted = DataContext.SaveChanges();
-                if (numDeleted > 0)
+                opStatus.RecordsAffected  = DataContext.SaveChanges();
+                if (opStatus.RecordsAffected  > 0)
                 {
-                    opStatus.RecordsAffected = DataContext.SaveChanges();
-
-                    opStatus.Data = nagiosConfig;
+                   opStatus.Data = nagiosConfig;
                 }
                 else
                 {

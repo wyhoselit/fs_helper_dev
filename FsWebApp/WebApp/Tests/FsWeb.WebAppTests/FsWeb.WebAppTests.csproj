@@ -114,6 +114,7 @@
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />
     <Compile Include="ModuleTestBase.cs" />
     <Compile Include="NagiosConfigTests.cs" />
+    <Compile Include="ScomConfigTests.cs" />
     <Compile Include="WebAppConfigTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -1,42 +1,48 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FsWeb.Repository;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-namespace FsWeb.Repository.Tests
+﻿namespace FsWeb.Repository.Tests
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
-    using FsDashboard.Repository.Models;
-    using FsDashboard.Repository.Models.ViewModel;
+    using FsDashboard.Model;
+    using FsDashboard.Model.ViewModel;
 
-    using FsWeb.Models;
     using FsWeb.Models.ViewModels;
     using FsWeb.Repository.Helpers.FsDashboard;
 
-    using MySql.Data.Entity;
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-    [TestClass()]
+    #endregion
+
+    [TestClass]
     public class FsDashboardRepositoryTests
     {
         private static IWebAppRepository _webAppRepo;
 
         private static IFsDashboardRepository _fsDashboardRepo;
+
         [TestInitialize]
         public void TestInitSetup()
         {
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            if (File.Exists(dbPath)) File.Delete(dbPath);
+            if (File.Exists(dbPath))
+            {
+                File.Delete(dbPath);
+            }
             _webAppRepo = new WebAppRepository(dbPath);
 
-            if (File.Exists(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath)) File.Delete(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath);
+            if (File.Exists(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath))
+            {
+                File.Delete(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath);
+            }
 
-           
-            var nagiosConnector = new NagiosConnectorConfigView()
+            var nagiosConnector = new NagiosConnectorConfigView
                                       {
                                           Active = true,
                                           //CacheFolder = _webAppRepo.Configuration.WebAppCachePath.GetFolder(),
@@ -55,7 +61,7 @@ namespace FsWeb.Repository.Tests
         public async Task GetFsDashboardStateTest()
         {
             TopNHealthStateAnalysisView stateAnalysisViews = _fsDashboardRepo.GetTopNHealthStateAnalysisView();
-        
+
             Assert.AreNotEqual(0, stateAnalysisViews.TotalCount);
             Console.WriteLine(stateAnalysisViews.TotalCount);
         }
@@ -64,7 +70,7 @@ namespace FsWeb.Repository.Tests
         public async Task GetFsDbHealthStateListTest()
         {
             FsDbHealthStateList stateList = _fsDashboardRepo.GetFsDbHealthStateList(new List<FsDbHealthStateFilter>());
-        
+
             Assert.AreNotEqual(0, stateList.Count);
 
             foreach (var state in stateList.Take(10))

@@ -24,8 +24,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using Foreshow.Helper.Statistics;
 
     using global::FsDashboard.Model;
-    using global::FsDashboard.Repository.Models;
-    using global::FsDashboard.Repository.Models.ViewModel;
+    using global::FsDashboard.Model.ViewModel;
 
     using log4net;
 

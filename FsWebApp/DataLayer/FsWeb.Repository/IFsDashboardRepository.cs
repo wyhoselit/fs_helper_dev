@@ -5,8 +5,8 @@ using System.Text;
 
 namespace FsWeb.Repository
 {
-    using FsDashboard.Repository.Models;
-    using FsDashboard.Repository.Models.ViewModel;
+    using FsDashboard.Model;
+    using FsDashboard.Model.ViewModel;
 
     public interface IFsDashboardRepository
     {

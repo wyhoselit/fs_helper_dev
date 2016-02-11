@@ -7,7 +7,7 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-namespace FsDashboard.Repository.Models.ViewModel
+namespace FsDashboard.Model.ViewModel
 {
     #region
 

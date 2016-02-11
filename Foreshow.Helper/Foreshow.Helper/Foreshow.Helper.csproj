@@ -120,6 +120,10 @@
       <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
       <Name>Foreshow.Helper.Model</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Opensources\System.Linq.Dynamic\Src\System.Linq.Dynamic\System.Linq.Dynamic.csproj">
+      <Project>{b6edf157-6153-4684-a577-de33896dbaa8}</Project>
+      <Name>System.Linq.Dynamic</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Content Include="FodyWeavers.xml">

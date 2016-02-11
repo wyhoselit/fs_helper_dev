@@ -5,8 +5,8 @@
 
     using Foreshow.Helper;
 
-    using global::FsDashboard.Repository.Models;
-    using global::FsDashboard.Repository.Models.ViewModel;
+    using global::FsDashboard.Model;
+    using global::FsDashboard.Model.ViewModel;
 
     using log4net;
 
