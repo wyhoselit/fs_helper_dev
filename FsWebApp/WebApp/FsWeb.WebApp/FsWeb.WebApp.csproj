@@ -178,6 +178,7 @@
   <ItemGroup>
     <Content Include="App_Readme\Elmah.txt" />
     <Content Include="wwwroot\imgs\fs_logo.png" />
+    <Content Include="wwwroot\Scripts\config\scomManageController.js" />
     <Content Include="wwwroot\Scripts\config\scomNewController.js" />
     <Content Include="wwwroot\Scripts\config\scomConfigController.js" />
     <Content Include="wwwroot\Scripts\config\nagiosNewController.js" />
@@ -193,6 +194,9 @@
     <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
     <Content Include="wwwroot\Views\waitCursor.html" />
     <Content Include="icon.png" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosFormTemplate.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomFormTemplate.html" />
+    <Content Include="wwwroot\Views\webappConfig\scomManage.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\scomForm.html" />
     <Content Include="wwwroot\Views\webappConfig\scomView.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\nagiosFilter.html" />
@@ -365,7 +369,7 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
   <Import Project="..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets" Condition="Exists('..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets')" />
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
+      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

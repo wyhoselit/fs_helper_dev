@@ -39,63 +39,9 @@
                                 <span class="progress-description"></span>
 
                                 <form class="progress-description" role="form" novalidate name="UpdateNagios" ng-submit="vm.updateNagios()">
-                                    <div class="box-body">
-                                        <div class="row">
-                                            <div class="form-group">
-                                                <div class="col-xs-8">
-                                                    <label for="nagiosServer">Nagios Server</label>
-                                                    <input type="text" class="form-control"
-                                                           id="nagiosServer"
-                                                           placeholder="Enter Nagios Mysql Server"
-                                                           ng-model="vm.NagiosConnector.server"
-                                                           required>
-                                                </div>
-                                                <div class="col-xs-4">
-                                                    <label for="nagiosPort">Port</label>
-                                                    <input type="text" class="form-control"
-                                                           id="nagiosPort"
-                                                           placeholder="Port"
-                                                           ng-model="vm.NagiosConnector.port"
-                                                           required>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="nagiosDatabase">Nagios Database</label>
-                                            <input type="text" class="form-control"
-                                                   id="nagiosDatabase"
-                                                   placeholder="Enter Nagios Database"
-                                                   ng-model="vm.NagiosConnector.database"
-                                                   required>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="nagiosUsername">Db Username</label>
-                                            <input type="text" class="form-control"
-                                                   id="nagiosDatabase"
-                                                   placeholder="Enter Mysql Username"
-                                                   ng-model="vm.NagiosConnector.userName"
-                                                   required>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="nagiosDbPassword">Password</label>
-                                            <input type="password"
-                                                   class="form-control"
-                                                   id="nagiosDbPassword"
-                                                   ng-model="vm.NagiosConnector.password">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="nagiosCacheTimeInMinute">Cache Db Time (minutes)</label>
-                                            <input type="text" class="form-control"
-                                                   id="nagiosDatabase"
-                                                   placeholder="Enter Cache Time in minute"
-                                                   ng-model="vm.NagiosConnector.cacheDatabaseMinute"
-                                                   required>
-                                        </div>
-                                        <div class="checkbox">
-                                            <label>
-                                                <input type="checkbox" ng-model="vm.NagiosConnector.active"> Active
-                                            </label>
-                                        </div>
+                                    <div class="box-body"
+                                         ng-init="vm = vm.NagiosConnector;"
+                                         ng-include="'/views/webappConfig/partials/nagiosformtemplate.html'">
                                     </div>
                                     <!-- /.box-body -->
                                     <div class="box-footer">

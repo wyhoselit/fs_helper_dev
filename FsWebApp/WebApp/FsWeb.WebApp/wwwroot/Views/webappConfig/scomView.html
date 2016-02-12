@@ -35,8 +35,8 @@
                         <tr>
                             <th>Active</th>
                             <th>Datasource</th>
-                            <th>Integrated Auth</th>
                             <th>Database</th>
+                            <th>Integrated Auth</th>
                             <th>Username</th>
                             <th>Password</th>
                             <th>Cache in Minutes</th>
@@ -48,14 +48,14 @@
                                     <input type="checkbox" name="active" ng-model="scom.active" data-toggle="toggle">
                                
                             </td>
-                            <td> {{scom.datasource}}</td>
-                            <td>{{scom.intergrated}}</td>
-                            <td>{{scom.database}}</td>
-                            <td>{{scom.userName}}</td>
-                            <td>{{scom.password}}</td>
+                            <td> {{scom.scomDbDataSource}}</td>
+                            <td>{{scom.scomDbDatabase}}</td>
+                            <td>{{scom.scomDbIntegratedSerurity}}</td>
+                            <td>{{scom.scomDbUsername}}</td>
+                            <td>{{scom.scomDbPassword}}</td>
                             <td>{{scom.cacheDatabaseMinute}}</td>
                             <td>
-                                <a href="#/nagiosmanage/{{scom.id}}" class="btn btn-sm btn-primary">Manage</a>
+                                <a href="#/scommanage/{{scom.id}}" class="btn btn-sm btn-primary">Manage</a>
                             </td>
                         </tr>
                     </table>
