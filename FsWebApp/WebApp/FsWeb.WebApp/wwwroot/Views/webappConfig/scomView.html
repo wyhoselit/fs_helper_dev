@@ -1,0 +1,67 @@
+﻿<div class="row">
+
+    <div class="col-xs-12">
+        <div class="box box-default box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">Scom Connector Setting
+
+                </h3>
+                <div class="box-header">
+                    <button type="button" class="btn btn-primary btn-flat" ng-click=" vm.addScom(vm.newScom)">Add Scom Connector</button>
+
+                </div>
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <!-- /.box-tools -->
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="display: block;">
+                <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
+                <!-- Error Message-->
+                <div class="overlay" ng-show="vm.errorMessage">
+                    <div class=" alert alert-danger alert-dismissible" ng-show="vm.errorMessage">
+                        <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+                        <h4>
+                            <i class="icon fa fa-ban"></i> Error!
+                        </h4>
+                        {{ vm.errorMessage }}
+                    </div>
+                </div>
+
+                    <table class="table table-responsive table-striped">
+                        <tr>
+                            <th>Active</th>
+                            <th>Datasource</th>
+                            <th>Integrated Auth</th>
+                            <th>Database</th>
+                            <th>Username</th>
+                            <th>Password</th>
+                            <th>Cache in Minutes</th>
+                            <th></th>
+                        </tr>
+                        <tr ng-repeat="scom in vm.ScomConfigs">
+                            <td>
+                                
+                                    <input type="checkbox" name="active" ng-model="scom.active" data-toggle="toggle">
+                               
+                            </td>
+                            <td> {{scom.datasource}}</td>
+                            <td>{{scom.intergrated}}</td>
+                            <td>{{scom.database}}</td>
+                            <td>{{scom.userName}}</td>
+                            <td>{{scom.password}}</td>
+                            <td>{{scom.cacheDatabaseMinute}}</td>
+                            <td>
+                                <a href="#/nagiosmanage/{{scom.id}}" class="btn btn-sm btn-primary">Manage</a>
+                            </td>
+                        </tr>
+                    </table>
+                  </div>
+                <!-- /.box-body -->
+            </div>
+        </div>
+    </div>
+

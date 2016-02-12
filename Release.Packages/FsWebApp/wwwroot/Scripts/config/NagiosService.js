@@ -3,9 +3,9 @@
 
     angular
         .module('app-webAppConfig')
-        .service('NagiosService', NagiosService);
+        .service('nagiosService', nagiosService);
 
-    function NagiosService($http, $modal) {
+    function nagiosService($http, $modal) {
         return {
             removeCard: function (board, column, card) {
                 if (confirm('Are You sure to Delete?')) {

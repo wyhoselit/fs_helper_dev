@@ -178,11 +178,13 @@
   <ItemGroup>
     <Content Include="App_Readme\Elmah.txt" />
     <Content Include="wwwroot\imgs\fs_logo.png" />
+    <Content Include="wwwroot\Scripts\config\scomNewController.js" />
+    <Content Include="wwwroot\Scripts\config\scomConfigController.js" />
     <Content Include="wwwroot\Scripts\config\nagiosNewController.js" />
     <Content Include="wwwroot\Scripts\config\nagiosNewFilterController.js" />
     <Content Include="wwwroot\Scripts\config\model.js" />
     <Content Include="wwwroot\Scripts\config\nagiosManageController.js" />
-    <Content Include="wwwroot\Scripts\config\NagiosService.js" />
+    <Content Include="wwwroot\Scripts\config\nagiosService.js" />
     <Content Include="wwwroot\Scripts\config\netiqConfigController.js" />
     <Content Include="wwwroot\Scripts\config\nagiosConfigController.js" />
     <Content Include="wwwroot\Scripts\optMessageControls.js" />
@@ -191,6 +193,8 @@
     <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
     <Content Include="wwwroot\Views\waitCursor.html" />
     <Content Include="icon.png" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomForm.html" />
+    <Content Include="wwwroot\Views\webappConfig\scomView.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\nagiosFilter.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\nagiosFilterForm.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\nagiosForm.html" />
