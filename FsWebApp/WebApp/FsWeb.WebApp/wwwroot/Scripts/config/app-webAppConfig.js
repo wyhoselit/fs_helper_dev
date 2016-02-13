@@ -8,6 +8,7 @@
         'ngRoute',
         'as.sortable',
         'ui.bootstrap',
+        'dialogs.main',
         "simpleControls",
         "optMessageControls"
         ])

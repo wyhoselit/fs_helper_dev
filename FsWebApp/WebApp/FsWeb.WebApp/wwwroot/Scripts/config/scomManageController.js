@@ -7,7 +7,7 @@
         .module('app-webAppConfig')
         .controller("scomManageController", scomManageController);
 
-    function scomManageController($routeParams, $http, $scope, $uibModal, $q) {
+    function scomManageController($routeParams, $http, $scope,  $q) {
 
         var vm = this;
         

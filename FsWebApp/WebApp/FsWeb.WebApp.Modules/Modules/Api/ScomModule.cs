@@ -9,6 +9,7 @@
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
+    using FsWeb.Models;
     using FsWeb.Models.ViewModels;
     using FsWeb.Repository;
 
@@ -36,8 +37,8 @@
                 {
                     try
                     {
-                        var scomConfigView = this.Bind<ScomConnectorConfigView>();
-                        if (scomConfigView.IsNull())
+                        var scomConfig = this.Bind<ScomConnectorConfiguration>();
+                        if (scomConfig.IsNull())
                         {
                             return
                                 Response.AsJson(
@@ -46,7 +47,7 @@
                                         new NullReferenceException("Cannot bind to Scom Connector")),
                                     HttpStatusCode.BadRequest);
                         }
-                        var saveStatus = _webAppRepo.SaveScomConnectorConfig(scomConfigView);
+                        var saveStatus = _webAppRepo.SaveScomConnectorConfig(scomConfig);
 
                         var statusCode = saveStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
                         return Response.AsJson(saveStatus, statusCode);
@@ -73,7 +74,7 @@
                                     new ArgumentNullException("id cannot resolve")),
                                 HttpStatusCode.BadRequest);
                     }
-                    ScomConnectorConfigView scomConfig = _webAppRepo.GetScomConnectorView(configid);
+                    ScomConnectorConfiguration scomConfig = _webAppRepo.GetScomConnectorConfig(configid);
                     return Response.AsJson(scomConfig);
                 };
 

@@ -18,14 +18,14 @@
 
     public partial class WebAppRepository
     {
-        public OperationStatus SaveScomConnectorConfig(ScomConnectorConfigView scomConnectorView)
+        public OperationStatus SaveScomConnectorConfig(ScomConnectorConfiguration saveConfig)
         {
             var opStatus = new OperationStatus { Status = true };
             try
             {
-                var saveConfig =
-                    ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfigView, ScomConnectorConfiguration>(
-                        scomConnectorView);
+                //var saveConfig = scomConnectorView;
+                    //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfigView, ScomConnectorConfiguration>(
+                    //    scomConnectorView);
                 Logger.Debug("Scom Config Save: ".Add(saveConfig.ToJsonNullIgnore()));
                 if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                 {
@@ -50,8 +50,9 @@
                     DataContext.ScomConnectorConfigurations.Attach(saveConfig);
                     DataContext.Entry(saveConfig).State = EntityState.Modified;
                     opStatus.RecordsAffected = DataContext.SaveChanges();
-                    opStatus.Data =
-                        ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
+                    opStatus.Data = saveConfig;
+
+                        //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                     if (opStatus.RecordsAffected > 0)
                     {
                         return opStatus;
@@ -66,8 +67,8 @@
 
                 this.DataContext.ScomConnectorConfigurations.Add(saveConfig);
                 opStatus.RecordsAffected = this.DataContext.SaveChanges();
-                opStatus.Data =
-                    ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
+                opStatus.Data = saveConfig;
+                    //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                 if (opStatus.RecordsAffected > 0)
                 {
                     return opStatus;
@@ -78,7 +79,7 @@
             }
             catch (Exception ex)
             {
-                Logger.Error("Save Scom Connector Error".Add(scomConnectorView.ToJsonNullIgnore()));
+                Logger.Error("Save Scom Connector Error".Add(saveConfig.ToJsonNullIgnore()));
                 return OperationStatus.CreateFromException("Save Scom Error.", ex);
             }
         }
@@ -97,13 +98,15 @@
             }
         }
 
-        public ScomConnectorConfigView GetScomConnectorView(int configId)
+        public ScomConnectorConfiguration GetScomConnectorConfig(int configId)
         {
             try
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
-                var query = DataContext.ScomConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
-                return ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(query);
+                var query = DataContext.ScomConnectorConfigurations
+                    .SingleOrDefault(q => q.Id == configId);
+                return query;
+                //return ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(query);
                 //var data =
                 //    DataContext.ScomConnectorConfigurations
                 //    .ProjectTo<ScomConnectorConfiguration, ScomConnectorConfigView>()
@@ -117,15 +120,15 @@
             }
         }
 
-        public OperationStatus DeleteScomConfig(ScomConnectorConfigView scomView)
+        public OperationStatus DeleteScomConfig(ScomConnectorConfiguration scomConfig)
         {
             var opStatus = new OperationStatus { Status = true };
             try
             {
-                var existingConfig = DataContext.ScomConnectorConfigurations.FirstOrDefault(c => c.Id == scomView.Id);
+                var existingConfig = DataContext.ScomConnectorConfigurations.FirstOrDefault(c => c.Id == scomConfig.Id);
                 if(existingConfig.IsNull()){
                     return  OperationStatus
-                    .CreateFromException("Not Found Id: "+scomView.Id,
+                    .CreateFromException("Not Found Id: "+scomConfig.Id,
                     new NullReferenceException());
                 }
                 
@@ -142,14 +145,14 @@
             }
             catch (Exception ex)
             {
-                Logger.Error("Delete Scom Config Error. ".Add(scomView.ToJsonNullIgnore()), ex);
+                Logger.Error("Delete Scom Config Error. ".Add(scomConfig.ToJsonNullIgnore()), ex);
                 return OperationStatus.CreateFromException("Delete Scom Error.".Add(ex.Message), ex);
             }
         }
 
         public OperationStatus DeleteScomConfig(int configId)
         {
-            var deleteConfig = GetScomConnectorView(configId);
+            var deleteConfig = GetScomConnectorConfig(configId);
             if (deleteConfig.IsNull()) {
                 return OperationStatus.CreateFromException("Cannot Get config for id: " + configId,
                   new NullReferenceException("Cannot Get Config for id: " + configId)

@@ -79,7 +79,7 @@
         {
             var configId = 1;
 
-            var scomConfigView = _webAppRepo.GetScomConnectorView(configId);
+            var scomConfigView = _webAppRepo.GetScomConnectorConfig(configId);
 
             Assert.AreNotEqual(null, scomConfigView);
             Console.WriteLine(scomConfigView.ToJson());

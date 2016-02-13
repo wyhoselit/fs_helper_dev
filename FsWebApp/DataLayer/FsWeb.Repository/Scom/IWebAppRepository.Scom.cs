@@ -13,13 +13,13 @@
 
     public partial interface IWebAppRepository
     {
-        OperationStatus SaveScomConnectorConfig(ScomConnectorConfigView scomConnectorView);
+        OperationStatus SaveScomConnectorConfig(ScomConnectorConfiguration scomConnectorView);
 
         List<ScomConnectorConfiguration> GetAllScomConnectorConfigurations();
 
-        ScomConnectorConfigView GetScomConnectorView(int configId);
+        ScomConnectorConfiguration GetScomConnectorConfig(int configId);
 
-        OperationStatus DeleteScomConfig(ScomConnectorConfigView scomView);
+        OperationStatus DeleteScomConfig(ScomConnectorConfiguration scomView);
 
         OperationStatus DeleteScomConfig(int configId);
     }

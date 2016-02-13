@@ -45,6 +45,17 @@
             });
         }
 
+        vm.deleteItem = function (item) {
+            var msgbox = $uibModal.messageBox('Delete Item', 'Are you sure?',
+                [{ label: 'Yes, I\'m sure', result: 'yes' },
+                    { label: 'Nope', result: 'no' }]);
+            msgbox.open().then(function (result) {
+                if (result === 'yes') {
+                    //code to delete here
+                    console.log("deleting item " + item.id);
+                }
+            });
+        };
 
         ////add Nagios
         //vm.newScom = {};

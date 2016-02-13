@@ -7,7 +7,7 @@
     angular.module("app-webAppConfig")
        .controller("scomConfigController", scomConfigController);
 
-    function scomConfigController($http, $uibModal) {
+    function scomConfigController($http, $uibModal,dialogs) {
         var vm = this;
         vm.ScomConfigs = [];
         vm.isBusy = true;
@@ -45,6 +45,16 @@
             });
         }
 
+        vm.deleteItem = function (item) {
+            var dlg = dialogs.confirm();
+            dlg.result.then(function (btn) {
+                //$scope.confirmed = 'You confirmed "Yes."';
+                
+            }, function (btn) {
+                //$scope.confirmed = 'You confirmed "No."';
+            });
+
+        };
 
         ////add Nagios
         //vm.newScom = {};

@@ -5,7 +5,7 @@
         .module('app-webAppConfig')
         .controller('scomNewController', scomNewController);
     
-    function scomNewController($scope, $uibModalInstance, $http, newScom) {
+    function scomNewController($scope, $uibModalInstance, $http) {
         var vm = this;
         vm.title = "Add New Scom Connector."
         vm.errorMessage = "";
@@ -13,7 +13,7 @@
 
         vm.title = 'Add New Scom Connector';
         //add scom
-        vm.newScom = newScom;
+        vm.newScom = {};
         var url = "/api/config/Scom";
         vm.addScom = function () {
             vm.isBusy = true;

@@ -7,7 +7,7 @@
         .module('app-webAppConfig')
         .controller("scomManageController", scomManageController);
 
-    function scomManageController($routeParams, $http, $scope, $uibModal, $q) {
+    function scomManageController($routeParams, $http, $scope,  $q) {
 
         var vm = this;
         
@@ -33,7 +33,6 @@
                 angular.copy(responses[0].data, vm.scomConnector);
                 //vm.CheckConnection();
                        //vm.SummaryData();
-                       
                 //filter
                 if (responses[1]) {
                     angular.forEach(responses[1].data, function (value, key) {
