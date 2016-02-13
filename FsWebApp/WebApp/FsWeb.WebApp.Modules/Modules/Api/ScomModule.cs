@@ -1,18 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.WebApp.Modules.Modules.Api
+﻿namespace FsWeb.WebApp.Modules.Modules.Api
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
     using System.Reflection;
-    using System.Security.Cryptography.X509Certificates;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
-    using FsWeb.Models;
     using FsWeb.Models.ViewModels;
     using FsWeb.Repository;
 
@@ -21,21 +17,20 @@ namespace FsWeb.WebApp.Modules.Modules.Api
     using Nancy;
     using Nancy.ModelBinding;
 
-    public class ScomModule :NancyModule
-        
+    #endregion
+
+    public class ScomModule : NancyModule
+
     {
         private IWebAppRepository _webAppRepo;
+
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         public ScomModule(IWebAppRepository webRepo)
             : base("/api/config/scom")
         {
             _webAppRepo = webRepo;
-            Get["/"] = _ =>
-                {
-                    return Response.AsJson(_webAppRepo.GetAllScomConnectorConfigurations()); 
-                    
-                };
+            Get["/"] = _ => { return Response.AsJson(_webAppRepo.GetAllScomConnectorConfigurations()); };
 
             Post["/", true] = async (x, ctx) =>
                 {
@@ -44,9 +39,11 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                         var scomConfigView = this.Bind<ScomConnectorConfigView>();
                         if (scomConfigView.IsNull())
                         {
-                            return Response.AsJson(
-                                OperationStatus.CreateFromException("Bind ScomConnector Error",
-                                new NullReferenceException("Cannot bind to Scom Connector")),
+                            return
+                                Response.AsJson(
+                                    OperationStatus.CreateFromException(
+                                        "Bind ScomConnector Error",
+                                        new NullReferenceException("Cannot bind to Scom Connector")),
                                     HttpStatusCode.BadRequest);
                         }
                         var saveStatus = _webAppRepo.SaveScomConnectorConfig(scomConfigView);
@@ -64,13 +61,46 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                     }
                 };
 
-            Delete["/{id: int}"] = _ =>
+            Get["/{id:int}"] = _ =>
+                {
+                    var configid = _.id;
+                    if (configid == null)
+                    {
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException(
+                                    "Cannot Get Id?",
+                                    new ArgumentNullException("id cannot resolve")),
+                                HttpStatusCode.BadRequest);
+                    }
+                    ScomConnectorConfigView scomConfig = _webAppRepo.GetScomConnectorView(configid);
+                    return Response.AsJson(scomConfig);
+                };
+
+            Get["/{id:int}/filters"] = _ =>
+                {
+                    var configid = _.id;
+                    if (configid == null)
+                    {
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException(
+                                    "Cannot Get Id?",
+                                    new ArgumentNullException("id cannot resolve")),
+                                HttpStatusCode.BadRequest);
+                    }
+
+                    //ScomConnectorConfigView scomConfig = _webAppRepo.GetScomConnectorView(configid);
+                    return Response.AsJson(new List<string>());
+                };
+
+            Delete["/{id:int}"] = _ =>
                 {
                     try
                     {
                         var id = _.id;
 
-                        if (id.IsNull() )
+                        if (id == null)
                         {
                             return
                                 Response.AsJson(
@@ -89,13 +119,10 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                         Logger.Error("Delete  Scom Connector Error: " + ex.Message, ex);
                         return
                             Response.AsJson(
-                                OperationStatus.CreateFromException("Delete Scom Connector Error: "
-                                .Add(ex.Message), ex),
+                                OperationStatus.CreateFromException("Delete Scom Connector Error: ".Add(ex.Message), ex),
                                 HttpStatusCode.BadRequest);
                     }
                 };
-
-        
-        }//End ScomModule
+        } //End ScomModule
     }
 }

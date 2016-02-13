@@ -49,6 +49,11 @@
                             new NullReferenceException("No Existing Config."));
                     }
 
+                    if (existingConfig.MysqlPassword != saveConfig.MysqlPassword)
+                    {
+                        //password changed.
+                        saveConfig.MysqlPassword = saveConfig.MysqlPassword.Encrypt();
+                    }
                     // change the original entity status to detached; otherwise, we get an error on attach
                     // as the entity is already in the dbSet
 
@@ -77,6 +82,7 @@
                 }
                 else
                 {
+                    saveConfig.MysqlPassword = saveConfig.MysqlPassword.Encrypt();
                     DataContext.NagiosConfigurations.Add(saveConfig);
                     opStatus.RecordsAffected  = DataContext.SaveChanges();
                     if (opStatus.RecordsAffected  > 0)
@@ -192,7 +198,8 @@
         public OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfigView nagiosView)
         {
             var nagiosConfig =
-                NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfigView, NagiosConfiguration>(nagiosView);
+                NagiosAutoMapperConfig.Mapper
+                .Map<NagiosConnectorConfigView, NagiosConfiguration>(nagiosView);
 
             NagiosEngine engine = new NagiosEngine(nagiosConfig);
 

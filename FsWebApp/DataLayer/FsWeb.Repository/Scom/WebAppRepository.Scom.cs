@@ -32,12 +32,20 @@
                     opStatus.Message = "Edit Scom Connector for id: " + saveConfig.Id;
                     var existingConfig =
                         DataContext.ScomConnectorConfigurations.FirstOrDefault(i => i.Id == saveConfig.Id);
+                   
+                    
                     if (existingConfig.IsNull())
                     {
                         return OperationStatus.CreateFromException(
                             "Not Found Existing Config id: ".Add(saveConfig.Id),
                             new NullReferenceException("No Existing Config"));
                     }
+                    if (existingConfig.ScomDbPassword != saveConfig.ScomDbPassword)
+                    {
+                        //password changed and not encrypted.
+                        saveConfig.ScomDbPassword = saveConfig.ScomDbPassword.Encrypt();
+                    }
+
                     DataContext.Entry(existingConfig).State = EntityState.Detached;
                     DataContext.ScomConnectorConfigurations.Attach(saveConfig);
                     DataContext.Entry(saveConfig).State = EntityState.Modified;
@@ -53,6 +61,9 @@
                     opStatus.Message = "No more Rule Affected on update";
                     return opStatus;
                 }
+                //is new password need encrypt.
+                saveConfig.ScomDbPassword = saveConfig.ScomDbPassword.Encrypt();
+
                 this.DataContext.ScomConnectorConfigurations.Add(saveConfig);
                 opStatus.RecordsAffected = this.DataContext.SaveChanges();
                 opStatus.Data =

@@ -13,7 +13,7 @@
 
         vm.title = 'Add New Nagios Filter';
         //add Nagios
-        vm.newNagios = { "mysqlPort": 3306 };
+        vm.newNagios = {};
         var url = "/api/config/nagios";
         vm.addNagios = function () {
             vm.isBusy = true;
@@ -22,7 +22,7 @@
                 .then(function (response) {
                     //success
                     vm.message = response.data.message;
-                    vm.newNagios = {"mysqlPort":3306}
+                    vm.newNagios = {}
                     $uibModalInstance.close(response.data.data);
                 },
                 function (error) {

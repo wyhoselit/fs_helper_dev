@@ -194,6 +194,7 @@
     <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
     <Content Include="wwwroot\Views\waitCursor.html" />
     <Content Include="icon.png" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomDataSummary.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\nagiosFormTemplate.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\scomFormTemplate.html" />
     <Content Include="wwwroot\Views\webappConfig\scomManage.html" />

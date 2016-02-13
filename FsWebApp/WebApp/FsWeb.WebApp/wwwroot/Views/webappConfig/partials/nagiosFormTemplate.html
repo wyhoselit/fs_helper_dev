@@ -1,5 +1,4 @@
 ﻿
-        <div>
             <div class="row">
                 <div class="form-group">
                     <div class="col-xs-8">
@@ -7,7 +6,7 @@
                         <input type="text" class="form-control"
                                id="nagiosServer"
                                placeholder="Enter Nagios Mysql Server"
-                               ng-model="vm.mysqlServer"
+                               ng-model="ngvm.mysqlServer"
                                required>
                     </div>
                     <div class="col-xs-4">
@@ -15,7 +14,8 @@
                         <input type="text" class="form-control"
                                id="nagiosPort"
                                placeholder="Port"
-                               ng-model="vm.mysqlPort"
+                               ng-model="ngvm.mysqlPort"
+                               value="3306"
                                required>
                     </div>
                 </div>
@@ -25,7 +25,7 @@
                 <input type="text" class="form-control"
                        id="nagiosDatabase"
                        placeholder="Enter Nagios Database"
-                       ng-model="vm.mysqlDatabase"
+                       ng-model="ngvm.mysqlDatabase"
                        required>
             </div>
             <div class="form-group">
@@ -33,7 +33,7 @@
                 <input type="text" class="form-control"
                        id="nagiosUsername"
                        placeholder="Enter Mysql Username"
-                       ng-model="vm.mysqlUsername"
+                       ng-model="ngvm.mysqlUsername"
                        required>
             </div>
             <div class="form-group">
@@ -41,21 +41,19 @@
                 <input type="password"
                        class="form-control"
                        id="nagiosDbPassword"
-                       ng-model="vm.mysqlPassword">
+                       ng-model="ngvm.mysqlPassword">
             </div>
             <div class="form-group">
                 <label for="nagiosCacheTime">Cache Db Time (minutes)</label>
                 <input type="text" class="form-control"
                        id="nagiosCacheTime"
                        placeholder="Enter Cache Time in minute"
-                       ng-model="vm.cacheDatabaseMinute"
+                       ng-model="ngvm.cacheDatabaseMinute"
                        required>
             </div>
             <div class="checkbox">
                 <label>
-                    <input type="checkbox" ng-model="vm.active"> Active
+                    <input type="checkbox" ng-model="ngvm.active"> Active
                 </label>
             </div>
-        </div>
-        <!-- /.box-body -->
  

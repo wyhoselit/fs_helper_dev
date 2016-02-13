@@ -31,7 +31,7 @@ namespace FsWeb.Repository.Scom.Helpers
                     cfg =>
                         {
                             cfg.CreateMap<ScomConnectorConfiguration, DbSetting>()
-                                    .ForMember(d => d.Database, o => o.MapFrom(m => m.ScomDbDatabase))
+                                .ForMember(d => d.Database, o => o.MapFrom(m => m.ScomDbDatabase))
                                 .ForMember(d => d.DataSource, o => o.MapFrom(m => m.ScomDbDataSource))
                                 .ForMember(d => d.IntegratedSecuity, o => o.MapFrom(m =>m.ScomDbIntegratedSerurity))
                                 .ForMember(d => d.UserName, o => o.MapFrom(m => m.ScomDbUsername))
@@ -86,10 +86,10 @@ namespace FsWeb.Repository.Scom.Helpers
                                     //.IgnoreAllNonExisting()
                                     ;
                             cfg.CreateMap<ScomConnectorConfiguration, ScomConnectorConfigView>()
-                                .ForMember(d => d.ScomDbPassword, o => o.MapFrom(m => m.ScomDbPassword.Decrypt(m.ScomDbDataSource)))
+                                //.ForMember(d => d.ScomDbPassword, o => o.MapFrom(m => m.ScomDbPassword.Decrypt(m.ScomDbDataSource)))
                                 //.IgnoreAllNonExisting()
                                 .ReverseMap()
-                                .ForMember(d =>d.ScomDbPassword, o => o.MapFrom(m => m.ScomDbPassword.Encrypt(m.ScomDbDataSource)))
+                                //.ForMember(d =>d.ScomDbPassword, o => o.MapFrom(m => m.ScomDbPassword.Encrypt(m.ScomDbDataSource)))
                                 //.IgnoreAllNonExisting()
                                 ;
 

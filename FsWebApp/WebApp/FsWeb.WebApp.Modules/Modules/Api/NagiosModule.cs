@@ -98,11 +98,26 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                                 OperationStatus.CreateFromException("id is null? ", new ArgumentNullException()),
                                 HttpStatusCode.BadRequest);
                     }
-                    NagiosConnectorConfiguration nagiosConfig = _webAppRepo.GetNagiosConfig(configId);
-                    nagiosConfig.MysqlPassword = nagiosConfig.MysqlPassword.Decrypt();
+                    NagiosConnectorConfigView nagiosConfig = _webAppRepo.GetNagiosConfig(configId);
                     return Response.AsJson(nagiosConfig);
                 };
 
+            Delete["/{id:int}"] = _ =>
+                {
+                    var configid = _.id;
+                    if (configid == null)
+                    {
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException(
+                                    "Delete error, no id?",
+                                    new NullReferenceException("cannot get id")),
+                                HttpStatusCode.BadRequest);
+                    }
+                    OperationStatus deleteStatus = _webAppRepo.DeleteNagiosConfig(configid);
+                    var statusCode = deleteStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
+                    return Response.AsJson(deleteStatus, statusCode);
+                };
             Get["/{id:int}/configtest"] = _ =>
                 {
                     var configId = _.id;

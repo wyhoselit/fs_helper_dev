@@ -61,10 +61,11 @@
                     cfg =>
                         {
                             cfg.CreateMap<NagiosConnectorConfiguration, NagiosConnectorConfigView>()
-                                .ForMember(d => d.MysqlPassword, o => o.MapFrom(m => m.MysqlPassword.Decrypt(null)))
+                                //.ForMember(d => d.MysqlPassword, o => o.MapFrom(m => m.MysqlPassword.Decrypt(null)))
                                 .ForMember(d => d.ConfigId, o => o.Ignore())
                                 .ReverseMap()
-                                .ForMember(d => d.MysqlPassword, o => o.MapFrom(m => m.MysqlPassword.Encrypt(null)));
+                                //.ForMember(d => d.MysqlPassword, o => o.MapFrom(m => m.MysqlPassword.Encrypt(null)))
+                                ;
                        
                         cfg.CreateMap<NagiosConnectorConfiguration, NagiosConfiguration>()
                             .ForMember(d => d.CacheDatabaseTime, o => o.MapFrom(m => TimeSpan.FromMinutes(m.CacheDatabaseMinute)))

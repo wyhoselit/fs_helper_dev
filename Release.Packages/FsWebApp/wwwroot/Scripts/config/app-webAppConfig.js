@@ -44,6 +44,12 @@
                 controllerAs: "vm",
                 templateUrl: "/Views/webappConfig/scomView.html"
             });
+            $routeProvider.when("/scommanage/:id", {
+                controller: "scomManageController",
+                controllerAs: "vm",
+                templateUrl: "/Views/webappConfig/scomManage.html"
+            });
+
 
             $routeProvider.otherwise(
                 {

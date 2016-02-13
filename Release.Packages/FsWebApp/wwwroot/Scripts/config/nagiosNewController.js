@@ -5,7 +5,7 @@
         .module('app-webAppConfig')
         .controller('nagiosNewController', nagiosNewController);
     
-    function nagiosNewController($scope, $uibModalInstance, $http, newNagios) {
+    function nagiosNewController($scope, $uibModalInstance, $http) {
         var vm = this;
         vm.title = "Add New Nagios Connector."
         vm.errorMessage = "";
@@ -13,7 +13,7 @@
 
         vm.title = 'Add New Nagios Filter';
         //add Nagios
-        vm.newNagios = newNagios;
+        vm.newNagios = {};
         var url = "/api/config/nagios";
         vm.addNagios = function () {
             vm.isBusy = true;
