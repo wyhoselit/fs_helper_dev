@@ -7,7 +7,7 @@
     angular.module("app-webAppConfig")
        .controller("scomConfigController", scomConfigController);
 
-    function scomConfigController($http, $uibModal) {
+    function scomConfigController($http, $uibModal,dialogs) {
         var vm = this;
         vm.ScomConfigs = [];
         vm.isBusy = true;
@@ -46,42 +46,33 @@
         }
 
         vm.deleteItem = function (item) {
-            var msgbox = $uibModal.messageBox('Delete Item', 'Are you sure?',
-                [{ label: 'Yes, I\'m sure', result: 'yes' },
-                    { label: 'Nope', result: 'no' }]);
-            msgbox.open().then(function (result) {
-                if (result === 'yes') {
-                    //code to delete here
-                    console.log("deleting item " + item.id);
-                }
+            vm.isBusy = true;
+            //dialogs.confirm(header, msg, opts)
+            var dlg = dialogs.confirm("Please Confirm delete",
+                "Delete " + item.id
+                + " <br/>Datasource:" + item.scomDbDataSource
+                + " <br/> Database:" + item.scomDbDatabase);
+            dlg.result.then(function (btn) {
+                //$scope.confirmed = 'You confirmed "Yes."';
+                $http.delete(scomModule + "/" + item.id)
+                        .then(function (response) {
+                            //Success
+                            var index = vm.ScomConfig.indexOf(item);
+                            vm.ScomConfig.splice(index, 1);
+                        }, function (error) {
+                            //Failure
+                            vm.errorMessage = "Failed to Delete Data." + error;
+                        }
+                        ).finally(function () {
+                            vm.isBusy = false;
+                        });
+            }, function (btn) {
+                //$scope.confirmed = 'You confirmed "No."';
+                vm.isBusy = false;
             });
+
         };
-
-        ////add Nagios
-        //vm.newScom = {};
-
-        //vm.addScom = function () {
-        //    vm.isBusy = true;
-        //    vm.errorMessage = "";
-        //    $http.post(scomModule, vm.newScom)
-        //        .then(function (response) {
-        //            //success
-        //            vm.message = response.data.message;
-
-        //            vm.ScomConfigs.push(response.data.data);
-        //            vm.newScom = {}
-        //        },
-        //        function (error) {
-        //            //failure
-        //            vm.errorMessage = "Failed to Load NetIQ Connector."+ error;
-        //        })
-        //        .finally(function () {
-        //            vm.isBusy = false;
-        //        }
-        //        );
-        //};
-
-        
+                
     };
 
 

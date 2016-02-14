@@ -7,12 +7,13 @@
     angular.module("app-webAppConfig")
        .controller("nagiosConfigController", nagiosConfigController);
 
-    function nagiosConfigController($http, $uibModal) {
+    function nagiosConfigController($http, $uibModal, dialogs) {
         var vm = this;
         vm.NagiosConfigs = [];
         vm.isBusy = true;
         var nagiosModule = "/api/config/nagios"
         vm.errorMessage = "";
+        vm.errorState = {};
         $http.get(nagiosModule)
         .then(function (response) {
             //Success
@@ -46,29 +47,34 @@
         }
 
 
-        ////add Nagios
-        //vm.newNagios = {};
+        vm.deleteItem = function (item) {
+            vm.isBusy = true;
+            //dialogs.confirm(header, msg, opts)
+            var dlg = dialogs.confirm("Please Confirm delete",
+                "Delete " + item.id
+                + " <br/>Server:" + item.mysqlServer +":"+item.mysqlPort
+                + " <br/> Database:" + item.mysqlDatabase);
+            dlg.result.then(function (btn) {
+                //$scope.confirmed = 'You confirmed "Yes."';
+                $http.delete(nagiosModule + "/" + item.id)
+                        .then(function (response) {
+                            //Success
+                            var index = vm.NagiosConfigs.indexOf(item);
+                            vm.NagiosConfigs.splice(index, 1);
+                        }, function (error) {
+                            //Failure
+                            vm.errorState = error;
+                            //vm.errorMessage = "Failed to Delete Data." + error;
+                        }
+                        ).finally(function () {
+                            vm.isBusy = false;
+                        });
+            }, function (btn) {
+                //$scope.confirmed = 'You confirmed "No."';
+                vm.isBusy = false;
+            });
 
-        //vm.addNagios = function () {
-        //    vm.isBusy = true;
-        //    vm.errorMessage = "";
-        //    $http.post(nagiosModule, vm.newNagios)
-        //        .then(function (response) {
-        //            //success
-        //            vm.message = response.data.message;
-
-        //            vm.NagiosConfigs.push(response.data.data);
-        //            vm.newNagios = {}
-        //        },
-        //        function (error) {
-        //            //failure
-        //            vm.errorMessage = "Failed to Load NetIQ Connector."+ error;
-        //        })
-        //        .finally(function () {
-        //            vm.isBusy = false;
-        //        }
-        //        );
-        //};
+        };
 
         
     };

@@ -20,6 +20,7 @@
 
     using FSHelper.Nagios.Model;
     using System.Data.Entity;
+    using System.Net;
 
     #endregion
 
@@ -163,24 +164,34 @@
             }
         }
 
+        public OperationStatus DeleteNagiosConfig(int configId)
+        {
+            var deleteConfig = GetNagiosConfig(configId);
+            if (deleteConfig.IsNull())
+            {
+                return OperationStatus.CreateFromException("Cannot Get config for id:" + configId,
+                    new NullReferenceException("Get Config id not found: Id " +configId));
+            }
+            return DeleteNagiosConfig(deleteConfig);
+        }
         
-
         public OperationStatus DeleteNagiosConfig(NagiosConnectorConfigView nagiosView)
         {
             var opStatus = new OperationStatus { Status = true };
             try
             {
-                var nagiosConfig =
-                    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfigView, NagiosConnectorConfiguration>(
-                        nagiosView);
+                var existingConfig = DataContext.NagiosConfigurations.FirstOrDefault(i => i.Id == nagiosView.Id);
 
-                DataContext.NagiosConfigurations.Remove(nagiosConfig);
-                opStatus.RecordsAffected  = DataContext.SaveChanges();
-                if (opStatus.RecordsAffected  > 0)
+                if (existingConfig.IsNull())
                 {
-                   opStatus.Data = nagiosConfig;
+                    return OperationStatus.CreateFromException(
+                        "Not Found Id "+ nagiosView.Id,
+                        new NullReferenceException("Cannot found id" + nagiosView.Id));
                 }
-                else
+                DataContext.NagiosConfigurations.Remove(existingConfig);
+                opStatus.RecordsAffected = DataContext.SaveChanges();
+                opStatus.Data = existingConfig;
+                if (opStatus.RecordsAffected  <=0)
                 {
                     opStatus.Status = false;
                     opStatus.Message = "No Data Deleted.";

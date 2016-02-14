@@ -21,6 +21,11 @@
             <div class="box-body" style="display: block;">
                 <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
                 <!-- Error Message-->
+                <!-- Error Message-->
+                <div ng-show="angular.isObject(vm.errorState)">
+                    <opt-message data="vm.errorState" title="Error Message"></opt-message>
+                </div>
+
                 <div class="overlay" ng-show="vm.errorMessage">
                     <div class=" alert alert-danger alert-dismissible" ng-show="vm.errorMessage">
                         <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
@@ -56,7 +61,7 @@
                             <td>{{scom.cacheDatabaseMinute}}</td>
                             <td>
                                 <a href="#/scommanage/{{scom.id}}" class="btn btn-sm btn-primary">Manage</a>
-                                <button class="btn btn-small" type="button"
+                                <button class="btn btn-small btn-danger" type="button"
                                         ng-click="vm.deleteItem(scom)">
                                     Delete
                                 </button>

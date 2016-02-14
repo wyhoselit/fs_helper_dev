@@ -9,6 +9,7 @@
         var vm = this;
         vm.title = "Add New Nagios Connector."
         vm.errorMessage = "";
+        vm.OperationState = {};
         vm.isBusy = true;
 
         vm.title = 'Add New Nagios Filter';

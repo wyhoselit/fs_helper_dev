@@ -114,10 +114,40 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                                     new NullReferenceException("cannot get id")),
                                 HttpStatusCode.BadRequest);
                     }
-                    OperationStatus deleteStatus = _webAppRepo.DeleteNagiosConfig(configid);
+                    OperationStatus deleteStatus = _webAppRepo
+                        .DeleteNagiosConfig(configid);
                     var statusCode = deleteStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
                     return Response.AsJson(deleteStatus, statusCode);
                 };
+            Delete["/", true] = async (x, ctx) =>
+            {
+                    try
+                    {
+                        var nagiosConfig = this.Bind<NagiosConnectorConfigView>();
+                        if (nagiosConfig.IsNull())
+                        {
+                            return
+                                Response.AsJson(
+                                    OperationStatus.CreateFromException("Bind error: ", new NullReferenceException()),
+                                    HttpStatusCode.BadRequest);
+                        }
+               
+                OperationStatus deleteStatus = _webAppRepo
+                    .DeleteNagiosConfig(nagiosConfig);
+                var statusCode = deleteStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
+                return Response.AsJson(deleteStatus, statusCode);
+                    }
+                    catch (Exception ex)
+                    {
+                        Logger.Error("Post Nagios Error: " + ex.Message, ex);
+                        return
+                            Response.AsJson(
+                                OperationStatus.CreateFromException("Post Nagios Error: ".Add(ex.Message), ex),
+                                HttpStatusCode.BadRequest);
+                    }
+
+            };
+
             Get["/{id:int}/configtest"] = _ =>
                 {
                     var configId = _.id;

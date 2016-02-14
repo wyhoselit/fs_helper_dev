@@ -9,6 +9,7 @@
         var vm = this;
         vm.title = "Add New Nagios Connector."
         vm.errorMessage = "";
+        vm.errorState = {};
         vm.isBusy = true;
 
         vm.title = 'Add New Nagios Filter';
@@ -27,7 +28,9 @@
                 },
                 function (error) {
                     //failure
-                    vm.errorMessage = "Failed to Add new Nagios Connector." + error;
+                    vm.errorState = error;
+
+                    //vm.errorMessage = "Failed to Add new Nagios Connector." + error;
                 })
                 .finally(function () {
                     vm.isBusy = false;
