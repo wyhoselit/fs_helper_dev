@@ -13,6 +13,7 @@
     using FsDashboard.Model;
     using FsDashboard.Model.ViewModel;
 
+    using FsWeb.Models;
     using FsWeb.Models.ViewModels;
     using FsWeb.Repository.Helpers.FsDashboard;
 
@@ -51,9 +52,20 @@
                                           MysqlServer = "localhost",
                                           MysqlPort = 3306,
                                           MysqlUsername = "nagios",
-                                          MysqlPassword = "nagios"
+                                          MysqlPassword = "nagios",
                                       };
             _webAppRepo.SaveNagiosConfiguration(nagiosConnector);
+            var scomConnector = new ScomConnectorConfiguration
+                                    {
+                                        Active = true,
+                                        ScomDbDataSource = ".",
+                                        ScomDbDatabase = "OperationsManagerTrend",
+                                        ScomDbIntegratedSerurity = false,
+                                        ScomDbUsername = "dashboard",
+                                        ScomDbPassword = "dashboard"
+                                    };
+            _webAppRepo.SaveScomConnectorConfig(scomConnector);
+
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
         }
 
@@ -64,6 +76,39 @@
 
             Assert.AreNotEqual(0, stateAnalysisViews.TotalCount);
             Console.WriteLine(stateAnalysisViews.TotalCount);
+        }
+
+        [TestMethod]
+        public async Task GetFsDashboardPerfTest()
+        {
+            var perfAnalysisView = _fsDashboardRepo.GetTopNPerformanceAnalysisView();
+
+            Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
+            Console.WriteLine(perfAnalysisView.TotalCount);
+        }
+
+        [TestMethod]
+        public async Task GetFsDashboardPerfFiltersTest()
+        {
+            var filters = new List<FsDbPerformanceFilter>()
+                              {
+                                  new FsDbPerformanceFilter()
+                                      {
+                                          //DisplayName = ""
+                                          ObjectName = "processor cpu"
+                                      }
+                              };
+            var perfAnalysisView = _fsDashboardRepo.GetTopNPerformanceAnalysisView(filters);
+
+            Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
+            Console.WriteLine(perfAnalysisView.TotalCount);
+
+            foreach (var perf in perfAnalysisView.PerformanceView.Take(10))
+            {
+                Console.WriteLine(perf.ToJsonNullIgnore());
+                
+            }
+
         }
 
         [TestMethod]

@@ -18,27 +18,27 @@ namespace FsWeb.Repository.Nagios.Helpers
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
+    using FsDashboard.Model;
+
     using FSHelper.Nagios.Model;
     using FSHelper.Nagios.Repository;
-
-    using global::FsDashboard.Model;
 
     using log4net;
 
     #endregion
 
     /// <summary>
-    /// The nagios engine.
+    ///     The nagios engine.
     /// </summary>
     public class NagiosEngine
     {
         /// <summary>
-        /// The logger.
+        ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
-        /// The _configuration.
+        ///     The _configuration.
         /// </summary>
         private readonly NagiosConfiguration _configuration;
 
@@ -51,8 +51,8 @@ namespace FsWeb.Repository.Nagios.Helpers
                     return nagiosRepo.GetDatabaseStatus;
                 }
             }
-            
         }
+
         public OperationStatus DbConnectionStatus
         {
             get
@@ -62,26 +62,25 @@ namespace FsWeb.Repository.Nagios.Helpers
                     return nagiosRepo.DbConnectionStatus;
                 }
             }
-            
         }
 
         public FsDbHealthStateList GetAllNagiosHealthStateData()
         {
-            return this.GetAllNagiosHealthStateData(new List<NagiosServiceStateFilter> { new NagiosServiceStateFilter() });
-         }
+            return
+                this.GetAllNagiosHealthStateData(new List<NagiosServiceStateFilter> { new NagiosServiceStateFilter() });
+        }
 
         /// <summary>
-        /// The get all nagios health state data.
+        ///     The get all nagios health state data.
         /// </summary>
         /// <returns>
-        /// The <see cref="FsDbHealthStateList"/>.
+        ///     The <see cref="FsDbHealthStateList" />.
         /// </returns>
         public FsDbHealthStateList GetAllNagiosHealthStateData(NagiosServiceStateFilter filter)
         {
-            
             return this.GetAllNagiosHealthStateData(new List<NagiosServiceStateFilter> { filter });
-            
         }
+
         public FsDbHealthStateList GetAllNagiosHealthStateData(List<NagiosServiceStateFilter> filters)
         {
             using (var nagiosRepo = new NagiosRepository(this._configuration))
@@ -94,28 +93,29 @@ namespace FsWeb.Repository.Nagios.Helpers
 
         public FsDbPerformanceList GetAllNagiosPerformanceData()
         {
-            return this.GetAllNagiosPerformanceData(new List<NagiosServiceStateFilter> { new NagiosServiceStateFilter() });
+            return
+                this.GetAllNagiosPerformanceData(new List<NagiosServiceStateFilter> { new NagiosServiceStateFilter() });
         }
 
         public FsDbPerformanceList GetAllNagiosPerformanceData(NagiosServiceStateFilter filter)
         {
             return this.GetAllNagiosPerformanceData(new List<NagiosServiceStateFilter> { filter });
         }
+
         public FsDbPerformanceList GetAllNagiosPerformanceData(List<NagiosServiceStateFilter> filters)
         {
-    using (var nagiosRepo = new NagiosRepository(this._configuration))
+            using (var nagiosRepo = new NagiosRepository(this._configuration))
             {
                 var nagiosData = nagiosRepo.GetPerformanceRawViews(filters);
                 return nagiosData.ToFsDbPerformanceList(this._configuration);
             }
-
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NagiosEngine"/> class.
+        ///     Initializes a new instance of the <see cref="NagiosEngine" /> class.
         /// </summary>
         /// <param name="configuration">
-        /// The configuration.
+        ///     The configuration.
         /// </param>
         /// <exception cref="ArgumentNullException">
         /// </exception>
@@ -131,7 +131,7 @@ namespace FsWeb.Repository.Nagios.Helpers
         }
 
         /// <summary>
-        /// Gets the configuration.
+        ///     Gets the configuration.
         /// </summary>
         public virtual NagiosConfiguration Configuration
         {
@@ -140,6 +140,5 @@ namespace FsWeb.Repository.Nagios.Helpers
                 return this._configuration;
             }
         }
-
     }
 }

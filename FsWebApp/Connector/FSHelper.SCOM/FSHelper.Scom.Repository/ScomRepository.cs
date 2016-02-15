@@ -14,9 +14,8 @@
     using Foreshow.Helper.Repository;
 
     using FSHelper.Repo.SqLite;
-    using FSHelper.Scom.Repository.Helper;
-
     using FSHelper.Scom.Model;
+    using FSHelper.Scom.Repository.Helper;
 
     using log4net;
 
@@ -44,24 +43,28 @@
 
         public ScomPerformanceDataViews GetPerformanceDataViews()
         {
-            return GetPerformanceDataViews(null);
+            return GetPerformanceDataViews(new ScomPerformanceDataFilter());
         }
 
-        public ScomPerformanceDataViews GetPerformanceDataViews(ScomPerformanceDataFilter filter)
+        public ScomPerformanceDataViews GetPerformanceDataViews(List<ScomPerformanceDataFilter> filters)
         {
             return _cacheData.GetOrSet(
                 () =>
                     {
                         var perfDataDb = GetAllPerformanceDataViewsFromDb();
-                        if (filter.IsNull())
+                        foreach (var filter in filters)
                         {
-                            return perfDataDb;
+                            perfDataDb = perfDataDb.Filter(filter);
                         }
-
-                        return perfDataDb.Filter(filter);
+                        return perfDataDb;
                     },
-                this.GetType().FullName + GetSqlConnectionString,
+                this.GetType().FullName + filters.ToJsonNullIgnore() + GetSqlConnectionString,
                 _cacheTimeSpan);
+        }
+
+        public ScomPerformanceDataViews GetPerformanceDataViews(ScomPerformanceDataFilter filter)
+        {
+            return this.GetPerformanceDataViews(new List<ScomPerformanceDataFilter> { filter });
         }
 
         public ScomPerformanceDataViews GetAllPerformanceDataViews()
@@ -72,102 +75,93 @@
                 _cacheTimeSpan);
         }
 
-        public ScomPerformanceDataViews GetAllPerformanceDataViewsFromDb()
+        public ScomPerformanceDataViews GetAllPerformanceDataViewsFromCache()
         {
             //http://stackoverflow.com/questions/32372167/convert-sql-server-query-to-linq-query/32372420#32372420
             return _sqlLiteCache.GetOrSet(
-                () =>
-                    {
-                        try
-                        {
-                            var performanceCounterViews = DataContext.PerformanceCounterViews;
-                            var baseManagedEntities = DataContext.BaseManagedEntities;
-                            var managedEntityGenericViews = DataContext.ManagedEntityGenericViews;
-                            //var ruleViews = DataContext.RuleViews;
-                            var perfInsertData = DataContext.PerformanceDataInsertViews;
-
-                            var scomPerfDataList = (from perfCounter in performanceCounterViews
-                                                    join baseEntity in baseManagedEntities on
-                                                        perfCounter.ManagedEntityId equals
-                                                        baseEntity.BaseManagedEntityId
-                                                    let lastData =
-                                                        perfInsertData.Where(
-                                                            p =>
-                                                            p.PerformanceSourceInternalId
-                                                            == perfCounter.PerformanceSourceInternalId)
-                                                        .OrderByDescending(o => o.TimeSampled)
-                                                        .FirstOrDefault()
-                                                    join topLevelHostEntity in baseManagedEntities on
-                                                        baseEntity.TopLevelHostEntityId equals
-                                                        topLevelHostEntity.BaseManagedEntityId
-                                                    let entityView =
-                                                        managedEntityGenericViews.Where(
-                                                            m => m.Id == perfCounter.ManagedEntityId)
-                                                        .OrderByDescending(o => o.StateLastModified)
-                                                        .FirstOrDefault()
-                                                    //    perfCounter.ManagedEntityId equals entityView.Id
-                                                    where baseEntity.IsDeleted == false && lastData != null
-                                                    select
-                                                        new ScomDbPerformanceDataLastDataView
-                                                            {
-                                                                PerformanceCounterView
-                                                                    = perfCounter,
-                                                                BasemanagedEntity =
-                                                                    baseEntity,
-                                                                EntityGenericView =
-                                                                    entityView,
-                                                                PerformanceDataInsertView
-                                                                    = lastData,
-                                                                TopLevelHostEntity =
-                                                                    topLevelHostEntity
-                                                                    ?? baseEntity
-                                                            })
-                                .ToList();
-                            Logger.Debug("scomPerfDataList #" + scomPerfDataList.Count);
-
-                            //var GroupList = GetRelationshipGenericViews;
-                            //http://stackoverflow.com/questions/807797/linq-select-an-object-and-change-some-properties-without-creating-a-new-object
-                            var perfList = from perf in scomPerfDataList
-                                           join r in GetRuleViews on 
-                                                            perf.PerformanceCounterView.RuleId equals  r.Id
-                                            where r.Enabled == 4
-                                           select ((Func<ScomDbPerformanceDataLastDataView>)(() =>
-                                               {
-                                                   perf.RuleView = r;
-                                                   return perf;
-                                               }))();
-
-                            var performanceDataViews = perfList.ToScomPerformanceDataViews();
-
-                            if (performanceDataViews.Any())
-                            {
-                                var topLevelHostGroup = GetTopLevelHostGroups.ToList();
-                                performanceDataViews = new ScomPerformanceDataViews(
-                                    from p in performanceDataViews
-                                    from g in
-                                        topLevelHostGroup.Where(g => g.TopLevelHostId == p.TopLevelHostEntityId)
-                                        .DefaultIfEmpty()
-                                    // <== makes join left join
-                                    select ((Func<ScomPerformanceDataView>)(() =>
-                                        {
-                                            p.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
-                                            return p;
-                                        }))());
-
-                                Logger.Debug("Get Data From Db. # " + performanceDataViews.Count());
-                                _cacheData = new InMemoryCache();
-                                return performanceDataViews;
-                            }
-                            Logger.Info("Cannot Get data from db.".Add(_scomConfiguration.ToJsonNullIgnore()));
-                        }
-                        catch (Exception exp)
-                        {
-                            Logger.Error("Scom Db Error".Add(_scomConfiguration.ToJsonNullIgnore()), exp);
-                        }
-                        return new ScomPerformanceDataViews();
-                    },
+                () => { return GetAllPerformanceDataViewsFromDb(); },
                 this.GetType().FullName + GetSqlConnectionString,
                 _scomConfiguration.CacheDatabaseTime);
+        }
+
+        public ScomPerformanceDataViews GetAllPerformanceDataViewsFromDb()
+        {
+            try
+            {
+                var performanceCounterViews = DataContext.PerformanceCounterViews;
+                var baseManagedEntities = DataContext.BaseManagedEntities;
+                var managedEntityGenericViews = DataContext.ManagedEntityGenericViews;
+                //var ruleViews = DataContext.RuleViews;
+                var perfInsertData = DataContext.PerformanceDataInsertViews;
+
+                var scomPerfDataList = (from perfCounter in performanceCounterViews
+                                        join baseEntity in baseManagedEntities on perfCounter.ManagedEntityId equals
+                                            baseEntity.BaseManagedEntityId
+                                        let lastData =
+                                            perfInsertData.Where(
+                                                p =>
+                                                p.PerformanceSourceInternalId == perfCounter.PerformanceSourceInternalId)
+                                            .OrderByDescending(o => o.TimeSampled)
+                                            .FirstOrDefault()
+                                        join topLevelHostEntity in baseManagedEntities on
+                                            baseEntity.TopLevelHostEntityId equals
+                                            topLevelHostEntity.BaseManagedEntityId
+                                        let entityView =
+                                            managedEntityGenericViews.Where(m => m.Id == perfCounter.ManagedEntityId)
+                                            .OrderByDescending(o => o.StateLastModified)
+                                            .FirstOrDefault()
+                                        //    perfCounter.ManagedEntityId equals entityView.Id
+                                        where baseEntity.IsDeleted == false && lastData != null
+                                        select
+                                            new ScomDbPerformanceDataLastDataView
+                                                {
+                                                    PerformanceCounterView = perfCounter,
+                                                    BasemanagedEntity = baseEntity,
+                                                    EntityGenericView = entityView,
+                                                    PerformanceDataInsertView = lastData,
+                                                    TopLevelHostEntity =
+                                                        topLevelHostEntity ?? baseEntity
+                                                }).ToList();
+                Logger.Debug("scomPerfDataList #" + scomPerfDataList.Count);
+
+                //var GroupList = GetRelationshipGenericViews;
+                //http://stackoverflow.com/questions/807797/linq-select-an-object-and-change-some-properties-without-creating-a-new-object
+                var perfList = from perf in scomPerfDataList
+                               join r in GetRuleViews on perf.PerformanceCounterView.RuleId equals r.Id
+                               where r.Enabled == 4
+                               select ((Func<ScomDbPerformanceDataLastDataView>)(() =>
+                                   {
+                                       perf.RuleView = r;
+                                       return perf;
+                                   }))();
+
+                var performanceDataViews = perfList.ToScomPerformanceDataViews();
+
+                if (performanceDataViews.Any())
+                {
+                    var topLevelHostGroup = GetTopLevelHostGroups.ToList();
+                    performanceDataViews = new ScomPerformanceDataViews(
+                        from p in performanceDataViews
+                        from g in
+                            topLevelHostGroup.Where(g => g.TopLevelHostId == p.TopLevelHostEntityId).DefaultIfEmpty()
+                        // <== makes join left join
+                        select ((Func<ScomPerformanceDataView>)(() =>
+                            {
+                                p.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
+                                return p;
+                            }))());
+
+                    Logger.Debug("Get Data From Db. # " + performanceDataViews.Count());
+                    _cacheData = new InMemoryCache();
+                    return performanceDataViews;
+                }
+                Logger.Info("Cannot Get data from db.".Add(_scomConfiguration.ToJsonNullIgnore()));
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("Scom Db Error".Add(_scomConfiguration.ToJsonNullIgnore()), exp);
+            }
+            return new ScomPerformanceDataViews();
         }
 
         public IEnumerable<ScomDbTopLevelHostGroupView> GetTopLevelHostGroups
@@ -226,7 +220,8 @@
             get
             {
                 return
-                    DataContext.Database.SqlQuery<ScomDbFnRuleView>("SELECT * FROM [fn_RuleView] ('CHT','ENU') ")
+                    DataContext.Database.SqlQuery<ScomDbFnRuleView>
+                    ("SELECT * FROM [fn_RuleView] ('CHT','ENU') ")
                         .ToRuleView();
             }
         }
@@ -268,9 +263,6 @@
             {
                 _sqlLiteCache.SqLiteConfiguration.DbPath = _scomConfiguration.ScomCachePath;
                 _sqlLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _scomConfiguration.CacheDatabaseTime;
-                //Logger.Debug("SQLiteConfiguration.".Add(
-                //_sqlLiteCache.SqLiteConfiguration.ToJsonNullIgnore()
-                //));
             }
         }
 

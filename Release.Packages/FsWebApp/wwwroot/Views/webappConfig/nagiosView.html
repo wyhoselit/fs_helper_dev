@@ -21,8 +21,8 @@
             <div class="box-body" style="display: block;">
                 <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
                 <!-- Error Message-->
-                <div ng-show="vm.OperationState">
-                    <opt-message data="vm.OperationState" title="Error Message"></opt-message>
+                <div ng-show="angular.isObject(vm.errorState)">
+                    <opt-message data="vm.errorState" title="Error Message"></opt-message>
                 </div>
 
                 <div class="overlay" ng-show="vm.errorMessage">

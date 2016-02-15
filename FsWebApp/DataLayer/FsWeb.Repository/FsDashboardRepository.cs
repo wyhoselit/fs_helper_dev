@@ -57,6 +57,24 @@
             return healthstateList.ToTopNStateAnalysisView();
         }
 
+        public TopNPerfAnalysisView GetTopNPerformanceAnalysisView()
+        {
+            var perfList = _dashboardEngine.GetAllFsDbPerformanceList;
+            return perfList.ToTopNPerfAnalysisView();
+        }
+
+        public TopNPerfAnalysisView GetTopNPerformanceAnalysisView(FsDbPerformanceFilter filter)
+        {
+            var perfList = _dashboardEngine.FsDbPerformanceFilter(filter);
+            return perfList.ToTopNPerfAnalysisView();
+        }
+
+        public TopNPerfAnalysisView GetTopNPerformanceAnalysisView(List<FsDbPerformanceFilter> filters)
+        {
+            var perfList = _dashboardEngine.FsDbPerformanceFilter(filters);
+            return perfList.ToTopNPerfAnalysisView();
+        }
+
         public FsDbHealthStateList GetFsDbHealthStateList()
         {
             return this.GetFsDbHealthStateList(new FsDbHealthStateFilter());

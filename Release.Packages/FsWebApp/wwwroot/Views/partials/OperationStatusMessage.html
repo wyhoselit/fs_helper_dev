@@ -1,6 +1,6 @@
 ﻿
 
-<div class="box box-solid">
+<div class="box box-solid" ng-show="angular.isObject(opState)">
     <div class="box-header with-border">
         <h3 class="box-title">{{title}} {{opState.status ? 'Success': 'Error' }} @ {{opState.checktime | date:'HH:mm:ss' }}</h3>
     </div>

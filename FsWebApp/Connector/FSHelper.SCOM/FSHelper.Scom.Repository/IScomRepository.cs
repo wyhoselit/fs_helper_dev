@@ -2,6 +2,8 @@
 {
     #region
 
+    using System.Collections.Generic;
+
     using FSHelper.Scom.Model;
 
     #endregion
@@ -17,5 +19,7 @@
         ScomPerformanceDataViews GetAllPerformanceDataViewsFromDb();
 
         ScomConfiguration ScomConfiguration { get; }
+
+        ScomPerformanceDataViews GetPerformanceDataViews(List<ScomPerformanceDataFilter> filters);
     }
 }

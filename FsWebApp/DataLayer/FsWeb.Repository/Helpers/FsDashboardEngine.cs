@@ -142,7 +142,7 @@ namespace FsWeb.Repository.Helpers
 
                         return perfList;
                     },
-                filters.ToJsonNullIgnore(),
+                this.GetType().FullName + filters.ToJsonNullIgnore(),
                 this._configuration.CacheRepoTime);
         }
 

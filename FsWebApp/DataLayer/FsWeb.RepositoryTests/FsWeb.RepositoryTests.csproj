@@ -48,6 +48,9 @@
     <Reference Include="EntityFramework">
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\EntityFramework.dll</HintPath>
     </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Scom.Repo\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="Foreshow.Helper">
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>

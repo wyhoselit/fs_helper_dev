@@ -1,10 +1,15 @@
 ﻿namespace FsWeb.Repository.Helpers.Scom
 {
+    using System;
+    using System.Collections.Generic;
     using System.Linq;
     using System.Reflection;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Repository.Model;
+
+    using FsWeb.Models;
+    using FsWeb.Repository.Scom.Helpers;
 
     using FSHelper.Scom.Model;
 
@@ -17,14 +22,31 @@
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        
-        public static FsDbPerformanceList GetDbPerformanceList(this FsScomConfiguration config)
+        public static FsDbHealthStateList GetHealthStateList(
+            this ScomConnectorConfiguration config,
+            IWebAppRepository webRepo)
+        {
+            var healthStateList = new FsDbHealthStateList();
+            if (config.IsComplete)
+            {
+                var scomConfig = ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
+                var scomEngine = new ScomEngine(scomConfig);
+                var filters = new List<ScomPerformanceDataFilter>();
+                //Todo: Get All healthState;
+                //healthStateList.AddRange();
+            }
+            return healthStateList;
+        }
+
+        public static FsDbPerformanceList GetDbPerformanceList(this ScomConnectorConfiguration config, IWebAppRepository webAppRepo)
         {
             var perfList = new FsDbPerformanceList();
             if (config.IsComplete)
             {
-                var scomEngine = new ScomEngine(config.ToScomConfiguration());
-                var scomPerfData = scomEngine.GetAllScomPerformance(config.DefaultPerformanceFilter);
+                var scomConfig = ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
+                var scomEngine = new ScomEngine(scomConfig);
+                var filters = new List<ScomPerformanceDataFilter>();
+                var scomPerfData = scomEngine.GetAllScomPerformance(filters);
                 if (scomPerfData.IsNotNull() && scomPerfData.Any())
                 {
                     perfList.AddRange(scomPerfData);
@@ -83,6 +105,7 @@
                        };
         }
 
+        [Obsolete("Use ScomAutoMapperConfig")]
         public static ScomConfiguration ToScomConfiguration(this FsScomConfiguration fsConfig)
         {
             if(fsConfig.IsNull() || !fsConfig.IsComplete) return null;

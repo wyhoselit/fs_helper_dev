@@ -56,6 +56,13 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             {
                 healthStateList.AddRange(connector.GetHealthStateList(webAppRepo));
             }
+
+            foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
+                                                                            .Where(a => a.Active))
+            {
+                healthStateList.AddRange(connector.GetHealthStateList(webAppRepo));
+            }
+
             // Logger.Debug("GetAllFsDbHealthStateFromRepo:" + healthStateList.Count);
             return healthStateList;
         }
@@ -79,7 +86,13 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             {
                perfList.AddRange(nagiosConnector.GetDbPerformanceList(webAppRepo));
             }
-            
+            foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
+                                                                .Where(a => a.Active))
+            {
+                perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
+            }
+
+
             //perfList.AddRange(webAppRepo.FsScomConfiguration.GetDbPerformanceList());
             return perfList;
         }

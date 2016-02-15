@@ -1,6 +1,7 @@
 ﻿namespace FsWeb.Repository.Helpers.Scom
 {
     using System;
+    using System.Collections.Generic;
     using System.Reflection;
 
     using Foreshow.Helper;
@@ -18,7 +19,23 @@
 
         private readonly ScomConfiguration _configuartion;
 
-        
+        public FsDbPerformanceList GetAllScomPerformance(List<ScomPerformanceDataFilter> filters)
+        {
+            using (var scomRepo = new ScomRepository(this._configuartion))
+            {
+                var scomPerfData = scomRepo.GetPerformanceDataViews(filters);
+                return scomPerfData.ToFsDbPerformanceList(this._configuartion);
+            }
+        }
+
+        public FsDbPerformanceList GetAllScomPerformance()
+        {
+            using (var scomRepo = new ScomRepository(this._configuartion))
+            {
+                var scomPerfData = scomRepo.GetPerformanceDataViews();
+                return scomPerfData.ToFsDbPerformanceList(this._configuartion);
+            }
+        }
         public FsDbPerformanceList GetAllScomPerformance(ScomPerformanceDataFilter filter)
         {
             using (var scomRepo = new ScomRepository(this._configuartion))

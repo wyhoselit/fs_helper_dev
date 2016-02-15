@@ -27,6 +27,15 @@
                                         Database = "OperationsManagerTrend",
                                         IntegratedSecuity = true
                                     };
+                dbSetting = new DbSetting()
+                {
+                    DataSource = ".",
+                    Database = "OperationsManagerTrend",
+                    IntegratedSecuity = false,
+                    UserName = "dashboard",
+                    Password = "dashboard"
+                };
+
                 //dbSetting = new DbSetting()
                 //{
                 //    DataSource = "10.2.0.15",

@@ -93,6 +93,7 @@ namespace FSHelper.Nagios.Repository
                     () =>
                         {
                             var alldata = this.GetAllServiceData;
+                            
                             foreach (var filter in filters)
                             {
                                 alldata = alldata.Filter(filter);

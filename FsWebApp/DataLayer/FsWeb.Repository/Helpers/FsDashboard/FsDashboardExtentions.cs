@@ -862,6 +862,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         public static TopNPerfAnalysisView ToTopNPerfAnalysisView(
             this FsDbPerformanceList dbPerformance)
         {
+            var config = FsDashboardRepository.FsDbConfig;
             var analysisView = new TopNPerfAnalysisView();
             if (dbPerformance.IsNull())
             {
@@ -869,12 +870,21 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             }
             analysisView.LastUpdateTime = dbPerformance.Max(t => t.ModificationTime);
             analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
-            analysisView.AlertState =
-                dbPerformance.OrderBy(o => (double)o.AlertState).Select(s => (double)s.AlertState).First();
-            analysisView.AnalysisValue = dbPerformance.Select(s => (double)s.AlertState).GetAnalysisData();
+            var alertState = dbPerformance.OrderBy(o => (int)o.AlertState.Value).FirstOrDefault().AlertState;
 
+            analysisView.AlertState = (double) alertState.Value;
+            analysisView.AnalysisValue = dbPerformance.Select(s => (double)s.AlertState).GetAnalysisData();
+            analysisView.AlertStateColor = config[alertState + "Color"];
+
+            analysisView.TotalCount = dbPerformance.Count;
+            analysisView.AnalysisValue.TimeRange = DateRange.Range(
+                dbPerformance.OrderBy(t => t.ModificationTime).First().ModificationTime,
+                dbPerformance.OrderBy(t => t.ModificationTime).Last().ModificationTime
+                );
+            //analysisView.HealthStateSummary
             analysisView.MaintenanceCount = dbPerformance.Select(m => m.IsMaintenance == true).Count();
             return analysisView;
+            
         }
 
         /// <summary>
@@ -920,15 +930,14 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         ///     The <see cref="TopNHealthStateGroupAnalysisView" />.
         /// </returns>
         public static TopNHealthStateGroupAnalysisView ToTopNHealthStateGroupAnalysisView(
-            this FsDbHealthStateList healthState,
-            IWebAppRepository repo)
+            this FsDbHealthStateList healthState)
         {
             var analysisView = new TopNHealthStateGroupAnalysisView();
             if (healthState.IsNull() || !healthState.Any())
             {
                 return analysisView;
             }
-            var config = repo.GetFsDashboardConfig();
+            var config = FsDashboardRepository.FsDbConfig;
             analysisView.LastUpdateTime = healthState.Max(t => t.ModificationTime);
 
             analysisView.AlertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState
