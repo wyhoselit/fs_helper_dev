@@ -106,6 +106,7 @@
     <Compile Include="IWebAppRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Scom\Helpers\ScomAutoMapperConfig.cs" />
+    <Compile Include="Scom\Helpers\ScomExtensions.cs" />
     <Compile Include="Scom\IWebAppRepository.Scom.cs" />
     <Compile Include="Scom\WebAppRepository.Scom.cs" />
     <Compile Include="WebAppDbContext.cs" />

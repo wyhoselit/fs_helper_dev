@@ -336,9 +336,9 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>xcopy /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
-xcopy /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
-xcopy /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+    <PostBuildEvent>xcopy /d /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
 md "$(TargetDir)FsLibs\"
 echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
@@ -346,7 +346,7 @@ move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
 move "$(TargetDir)FsLibs\FsWeb.WebApp.Modules.dll" "$(TargetDir)"
 move "$(TargetDir)*.xml" "$(TargetDir)FsLibs\"
 
-xcopy  /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\Logs\*.log"
@@ -370,7 +370,7 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
   <Import Project="..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets" Condition="Exists('..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets')" />
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
+      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />
@@ -381,5 +381,9 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
   </Target>
   <Target Name="AfterBuild">
   </Target>
+  http://www.codeproject.com/Tips/1077253/Visual-Studio-Share-Files-in-Web-Application
   -->
+  <Target Name="CopyLinkedContentFiles" BeforeTargets="Build">
+    <Copy SourceFiles="%(Content.Identity)" DestinationFiles="%(Content.Link)" SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" Condition="'%(Content.Link)' != ''" />
+  </Target>
 </Project>

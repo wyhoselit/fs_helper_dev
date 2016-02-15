@@ -72,44 +72,12 @@
         [TestMethod]
         public async Task GetFsDashboardStateTest()
         {
-            TopNHealthStateAnalysisView stateAnalysisViews = _fsDashboardRepo.GetTopNHealthStateAnalysisView();
+            var stateAnalysisViews = _fsDashboardRepo.GetTopNHealthStateAnalysisView();
 
             Assert.AreNotEqual(0, stateAnalysisViews.TotalCount);
             Console.WriteLine(stateAnalysisViews.TotalCount);
         }
 
-        [TestMethod]
-        public async Task GetFsDashboardPerfTest()
-        {
-            var perfAnalysisView = _fsDashboardRepo.GetTopNPerformanceAnalysisView();
-
-            Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
-            Console.WriteLine(perfAnalysisView.TotalCount);
-        }
-
-        [TestMethod]
-        public async Task GetFsDashboardPerfFiltersTest()
-        {
-            var filters = new List<FsDbPerformanceFilter>()
-                              {
-                                  new FsDbPerformanceFilter()
-                                      {
-                                          //DisplayName = ""
-                                          ObjectName = "processor cpu"
-                                      }
-                              };
-            var perfAnalysisView = _fsDashboardRepo.GetTopNPerformanceAnalysisView(filters);
-
-            Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
-            Console.WriteLine(perfAnalysisView.TotalCount);
-
-            foreach (var perf in perfAnalysisView.PerformanceView.Take(10))
-            {
-                Console.WriteLine(perf.ToJsonNullIgnore());
-                
-            }
-
-        }
 
         [TestMethod]
         public async Task GetFsDbHealthStateListTest()

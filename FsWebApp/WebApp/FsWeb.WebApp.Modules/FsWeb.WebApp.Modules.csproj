@@ -87,6 +87,8 @@
     <Compile Include="Modules\Api\NagiosModule.cs" />
     <Compile Include="Modules\Api\PerformanceModule.cs" />
     <Compile Include="Modules\Api\ScomModule.cs" />
+    <Compile Include="Modules\sdata\SDataPerformanceModule.cs" />
+    <Compile Include="Modules\sdata\SDataHealthStateModule.cs" />
     <Compile Include="Modules\sdata\SDataModule.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

@@ -22,7 +22,10 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using log4net;
     using AutoMapper;
 
+    using Foreshow.Helper;
+
     using FsWeb.Repository.Nagios.Helpers;
+    using FsWeb.Repository.Scom.Helpers;
 
     #endregion
 
@@ -54,12 +57,14 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             foreach (var connector in webAppRepo.GetAllNagiosConfigs()
                                                                     .Where(w => w.Active))
             {
+                Logger.Debug("Get Health From ".Add(connector.ConfigId));
                 healthStateList.AddRange(connector.GetHealthStateList(webAppRepo));
             }
 
             foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
                                                                             .Where(a => a.Active))
             {
+                Logger.Debug("Get Health From ".Add(connector.ConfigId()));
                 healthStateList.AddRange(connector.GetHealthStateList(webAppRepo));
             }
 
@@ -84,11 +89,14 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 .Where(w => w.Active)
                 )
             {
+                Logger.Debug("Get Performance From ".Add(nagiosConnector.ConfigId));
                perfList.AddRange(nagiosConnector.GetDbPerformanceList(webAppRepo));
             }
+
             foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
                                                                 .Where(a => a.Active))
             {
+                Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
                 perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
             }
 

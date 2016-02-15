@@ -1,0 +1,161 @@
+﻿namespace FsWeb.WebAppTests
+{
+    #region
+
+    using System;
+    using System.Collections.Generic;
+    using System.Data.Entity.Core.Metadata.Edm;
+    using System.IO;
+    using System.Linq;
+    using System.Threading.Tasks;
+
+    using Foreshow.Helper;
+    using Foreshow.Helper.Model;
+
+    using FsDashboard.Model.ViewModel;
+
+    using FsWeb.Models;
+    using FsWeb.Models.ViewModels;
+    using FsWeb.Repository;
+    using FsWeb.WebApp.Modules;
+    using FsWeb.WebApp.Modules.Modules.Api;
+
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    using Nancy;
+    using Nancy.Testing;
+
+    #endregion
+
+    [TestClass]
+    public class SDataPerformanceModuleTests
+    {
+        private static IWebAppRepository _webAppRepo;
+
+        private static IFsDashboardRepository _fsdbRepo;
+
+        private Browser _browser;
+
+        [TestInitialize]
+        public void TestInitSetup()
+        {
+            var dbPath = String.Empty;
+            ;dbPath = Path.Combine("App_Data", "webAppConfig.db");
+            dbPath = @"E:\WebApp\FsWebApp\App_Data\webAppDb.db";
+            
+
+            //if (File.Exists(dbPath)) File.Delete(dbPath);
+            _webAppRepo= new WebAppRepository(dbPath);
+            
+            _fsdbRepo = new FsDashboardRepository(_webAppRepo);
+            var bootStrapper = new ConfigurableBootstrapper(
+                w =>
+                    {
+                        w.Module<SDataPerformanceModule>();
+                        w.Dependencies(_webAppRepo);
+                        w.Dependencies(_fsdbRepo);
+                        
+                    }
+                );
+            Nancy.Json.JsonSettings.MaxJsonLength = int.MaxValue;
+            _browser = new Browser(bootStrapper);
+        }
+
+        [TestMethod]
+        public async Task GettopNPerfAnalysisViewTest()
+        {
+            var response = _browser.Get("/sdata/performance/topNPerfAnalysisView");
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            //
+            //Console.WriteLine(response.Body.AsString());
+
+
+            var dataItem = response.Body.AsString().FromJson<StatusDataItem>();
+
+            var data = dataItem.Value.ToString().FromJson<TopNPerfAnalysisView>();
+            
+            Console.WriteLine(data.TotalCount);
+            foreach (var perfView in data.PerformanceView.Take(10))
+            {
+                
+                Console.WriteLine(perfView.ToJsonNullIgnore());
+            }
+            
+        }
+        [TestMethod]
+        public async Task GettopNPerfAnalysisViewTestRequestBindTest()
+        {
+            var response = _browser.Get("/sdata/performance/topNPerfAnalysisView", with =>
+                                            {
+                                                with.HttpRequest();
+                                                with.Query("sort", "-value,-modificationTime");
+                                                with.Query("pagesize", "100");
+                                            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<StatusDataItem>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+
+            var data = dataItem.Value.ToString().FromJson<TopNPerfAnalysisView>();
+
+            Console.WriteLine(data.TotalCount);
+            foreach (var perfView in data.PerformanceView.Take(10))
+            {
+                Console.WriteLine(perfView.ToJsonNullIgnore());
+            }
+
+        }
+
+        [TestMethod]
+        public async Task GettopNPerfAnalysisViewGetPropTestRequestBindTest()
+        {
+            var response = _browser.Get("/sdata/performance/topNPerfAnalysisView/Title", with =>
+            {
+                with.HttpRequest();
+                with.Query("title", "This is title.");
+                with.Query("sort", "-value,-modificationTime");
+                with.Query("pagesize", "100");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<StatusDataItem>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+
+            var data = dataItem.Value.ToString();
+
+            Console.WriteLine(data);
+
+        }
+
+
+        [TestMethod]
+        public async Task GettopNPerfAnalysisViewGetPropTopTestRequestBindTest()
+        {
+            var response = _browser.Get("/sdata/performance/topNPerfAnalysisView/PerformanceView_10.ObjectName", with =>
+            {
+                with.HttpRequest();
+                with.Query("sort", "-value,-modificationTime");
+                with.Query("pagesize", "100");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<StatusDataItem>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+
+            var data = dataItem.Value.ToString();
+
+            Console.WriteLine(data);
+
+        }
+
+    }//ScomConfigTests
+}

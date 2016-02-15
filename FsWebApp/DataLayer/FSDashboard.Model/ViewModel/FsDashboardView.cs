@@ -43,7 +43,6 @@ namespace FsDashboard.Model.ViewModel
             this.SourceConnector = string.Empty;
             this.Url = string.Empty;
             this.AlertState = -1;
-            this.Config = new Dictionary<string, string>();
         }
 
         /// <summary>
@@ -227,6 +226,7 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets or sets the raw data.
         /// </summary>
+        [JsonIgnore]
         public string RawData { get; set; }
 
         /// <summary>
@@ -239,6 +239,5 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public string SourceConnector { get; set; }
 
-        public Dictionary<string, string> Config { get; set; }
     }
 }

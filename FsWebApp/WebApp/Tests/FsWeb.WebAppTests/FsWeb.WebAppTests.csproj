@@ -49,6 +49,9 @@
     <Reference Include="EntityFramework">
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\EntityFramework.dll</HintPath>
     </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Scom.Repo\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
     <Reference Include="Foreshow.Helper">
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.dll</HintPath>
     </Reference>
@@ -111,6 +114,8 @@
     <Compile Include="CustomRootPathProvider.cs" />
     <Compile Include="FunctionTests.cs" />
     <Compile Include="HostServices\RazorConfigTests.cs" />
+    <Compile Include="Modules\sdata\SDataPerformanceModuleTests.cs" />
+    <Compile Include="Modules\sdata\SDataHealthStateModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />
     <Compile Include="ModuleTestBase.cs" />
     <Compile Include="NagiosConfigTests.cs" />
@@ -123,6 +128,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
+      <Name>FsDashboard.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
       <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
       <Name>FsWeb.Models</Name>

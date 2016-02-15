@@ -109,7 +109,9 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="FsDbRepoHealthStateTests.cs" />
     <Compile Include="FsDashboardRepositoryTests.cs" />
+    <Compile Include="FsDbRepoPerformanceTests.cs" />
     <Compile Include="Helpers\FsDashboardEngineTests.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentionsTests.cs" />
     <Compile Include="Helpers\Nagios\NagiosEngineTests.cs" />

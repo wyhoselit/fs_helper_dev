@@ -75,6 +75,21 @@
             return perfList.ToTopNPerfAnalysisView();
         }
 
+        public List<FsPerformanceView> GetFsPerformanceViews()
+        {
+            return _dashboardEngine.GetAllFsDbPerformanceList.ToFsPerformanceViews();
+        }
+
+        public List<FsPerformanceView> GetFsPerformanceViews(FsDbPerformanceFilter filter)
+        {
+            return _dashboardEngine.FsDbPerformanceFilter(filter).ToFsPerformanceViews();
+        }
+
+        public List<FsPerformanceView> GetFsPerformanceViews(List<FsDbPerformanceFilter> filters)
+        {
+            return _dashboardEngine.FsDbPerformanceFilter(filters).ToFsPerformanceViews();
+        }
+
         public FsDbHealthStateList GetFsDbHealthStateList()
         {
             return this.GetFsDbHealthStateList(new FsDbHealthStateFilter());

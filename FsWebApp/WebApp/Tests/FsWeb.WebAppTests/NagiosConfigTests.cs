@@ -31,7 +31,7 @@ namespace FsWeb.WebAppTests
         {
             var dbPath = string.Empty;
             //var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            dbPath = @"E:\WebApp\FsWebApp\App_Data\webAppDb.db";
+            //dbPath = @"E:\WebApp\FsWebApp\App_Data\webAppDb.db";
             dbPath = @"E:\Projects\FSHelper.Dev\FsWebApp\DataLayer\FsWeb.RepositoryTests\bin\Debug\App_Data\webAppConfig.db";
             if (File.Exists(dbPath)) File.Delete(dbPath);
             

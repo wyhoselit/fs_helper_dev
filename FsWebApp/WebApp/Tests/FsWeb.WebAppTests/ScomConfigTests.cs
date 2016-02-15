@@ -65,10 +65,10 @@
                                      Active = true,
                                      CacheDatabaseMinute = 3,
                                      ScomDbDataSource = ".",
-                                     ScomDbDatabase = "OperationManager",
+                                     ScomDbDatabase = "OperationsManagerTrend",
                                      ScomDbIntegratedSerurity = false,
-                                     ScomDbUsername = "sa",
-                                     ScomDbPassword = "sa"
+                                     ScomDbUsername = "dashboard",
+                                     ScomDbPassword = "dashboard"
                                  };
             var added = _browser.Post(
                 "/api/config/scom",
