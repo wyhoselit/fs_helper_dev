@@ -357,7 +357,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                             Logger.Error(
                                 "Disk convert error: ".Add(
                                     perfViews.Where(w => w.ObjectName.Contains("#4") || w.ObjectName.Contains("#1"))
-                                        .Select(s => new { s.ObjectName, s.MeasureUnit, s.Description })
+                                        .Select(s => new { s.ObjectName, MeasureUnit = s.MeasureUnit(), s.Description })
                                         .Take(10)
                                         .ToJsonNullIgnore()),
                                 exp);
@@ -380,6 +380,68 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             return statusItem;
         }
 
+        public static Measurable MeasureUnit(this FsPerformanceView perfData)
+        {
+            try
+                {
+                    if (!UnitConversionLib.Unit.ArealyRegistered("b"))
+                    {
+                        Unit bit = UnitConversionLib.Unit.CreateNew("b");
+                        Unit B = bit * 8;
+                        UnitConversionLib.Unit.Register(ref B, "B");
+                        Unit Kb = bit * 1000;
+                        UnitConversionLib.Unit.Register(ref Kb, "Kb");
+                        Unit KB = B * 1000;
+                        UnitConversionLib.Unit.Register(ref KB, "KB");
+
+                        Unit Mb = Kb * 1000;
+                        UnitConversionLib.Unit.Register(ref Mb, "Mb");
+
+                        Unit MB = KB * 1000;
+                        UnitConversionLib.Unit.Register(ref MB, "MB");
+
+                        Unit Gb = Mb * 1000;
+                        UnitConversionLib.Unit.Register(ref Gb, "Gb");
+
+                        Unit GB = MB * 1000;
+                        UnitConversionLib.Unit.Register(ref GB, "GB");
+                    }
+
+                    if (perfData.Unit.IsNotNull() && !UnitConversionLib.Unit.ArealyRegistered(perfData.Unit))
+                    {
+                        UnitConversionLib.Unit.CreateNew(perfData.Unit);
+                    }
+                    if (!double.IsNaN(perfData.Value))
+                    {
+                        return Measurable.Parse(perfData.Value + " " + perfData.Unit);
+                    }
+                    return Measurable.Parse(0 +" "+ perfData.Unit);
+                }
+                catch (Exception exp)
+                {
+                    //Todo:
+                    //                 System.InvalidOperationException: Unit 'Gb' is not convertible to 'MB'
+                    //at UnitConversionLib.Measurable.ConvertTo(Unit unt)
+                    //at FsDashboard.Repository.Helper.FsDashboardExtentions.<GetTStartTelDataItem>b__13(Measurable m)
+                    //at System.Linq.Enumerable.<>c__DisplayClass12`3.<CombineSelectors>b__11(TSource x)
+                    //at System.Linq.Enumerable.WhereSelectListIterator`2.MoveNext()
+                    //at System.Linq.Enumerable.Sum(IEnumerable`1 source)
+                    //at System.Linq.Enumerable.Sum[TSource](IEnumerable`1 source, Func`2 selector)
+                    //at FsDashboard.Repository.Helper.FsDashboardExtentions.GetTStartTelDataItem(List`1 perfViews, FsDashboardQuery dashboardQuery)
+
+                    Logger.Error("UnitConversion Error: ".Add(perfData.Value + perfData.Unit, exp.Message), exp);
+
+                    if (!UnitConversionLib.Unit.ArealyRegistered("#"))
+                    {
+                        UnitConversionLib.Unit.CreateNew("#");
+                    }
+                     if (!double.IsNaN(perfData.Value))
+                    {
+                        return Measurable.Parse(perfData.Value + " " + perfData.Unit);
+                    }
+                    return Measurable.Parse(0 + " #");
+                }
+        }
         /// <summary>
         ///     The get value.
         /// </summary>
@@ -864,7 +926,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         {
             var config = FsDashboardRepository.FsDbConfig;
             var analysisView = new TopNPerfAnalysisView();
-            if (dbPerformance.IsNull())
+            if (dbPerformance.IsNull() || !dbPerformance.Any())
             {
                 return analysisView;
             }

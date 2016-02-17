@@ -57,9 +57,7 @@
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
             //https://github.com/OmniSharp/omnisharp-server/blob/master/OmniSharp/Bootstrapper.cs
-
-
-
+            Nancy.Json.JsonSettings.MaxJsonLength = int.MaxValue;
 
             //fantastic example of logging incoming and outgoing web requests.
             pipelines.BeforeRequest += this.StopWatchStart;

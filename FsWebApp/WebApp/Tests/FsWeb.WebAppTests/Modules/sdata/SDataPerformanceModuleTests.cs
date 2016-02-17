@@ -110,6 +110,61 @@
         }
 
         [TestMethod]
+        public async Task GettopNPerfAnalysisViewFilterTestRequestBindTest()
+        {
+            var response = _browser.Get("/sdata/performance/topNPerfAnalysisView", with =>
+            {
+                with.HttpRequest();
+                with.Query("sort", "-value,-modificationTime");
+                with.Query("pagesize", "100");
+                with.Query("sourceConnector","scom");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<StatusDataItem>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+
+            var data = dataItem.Value.ToString().FromJson<TopNPerfAnalysisView>();
+
+            Console.WriteLine(data.TotalCount);
+            foreach (var perfView in data.PerformanceView.Take(10))
+            {
+                Console.WriteLine(perfView.ToJsonNullIgnore());
+            }
+
+        }
+
+        [TestMethod]
+        public async Task GettopNPerfAnalysisViewFilterNullTestRequestBindTest()
+        {
+            var response = _browser.Get("/sdata/performance/topNPerfAnalysisView", with =>
+            {
+                with.HttpRequest();
+                with.Query("sort", "-value,-modificationTime");
+                with.Query("pagesize", "100");
+                with.Query("sourceConnector", "dddd");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<StatusDataItem>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+
+            var data = dataItem.Value.ToString().FromJson<TopNPerfAnalysisView>();
+
+            Console.WriteLine(data.TotalCount);
+            foreach (var perfView in data.PerformanceView.Take(10))
+            {
+                Console.WriteLine(perfView.ToJsonNullIgnore());
+            }
+
+        }
+        [TestMethod]
         public async Task GettopNPerfAnalysisViewGetPropTestRequestBindTest()
         {
             var response = _browser.Get("/sdata/performance/topNPerfAnalysisView/Title", with =>

@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.Status.Provider.DataItems
+﻿namespace FsWeb.Status.Provider.DataItems
 {
+    #region
+
+    using System;
     using System.Reflection;
 
     using Foreshow.Helper;
-    using Foreshow.Helper.Model;
 
     using FsDashboard.Model.ViewModel;
 
@@ -19,14 +15,17 @@ namespace FsWeb.Status.Provider.DataItems
 
     using log4net;
 
+    #endregion
+
     public class FsDashboardItem : DataItem
-    {/// <summary>
+    {
+        /// <summary>
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private WebAppHelper _webAppHelper;
-        
+
         public FsDashboardItem(ref WebAppHelper webAppHelper, string displayName, string id)
             : base(displayName, id)
         {
@@ -48,24 +47,22 @@ namespace FsWeb.Status.Provider.DataItems
             // todo: update from scriptions.
             try
             {
-                if (!_webAppHelper.CanConnect) return false;
-                
+                if (!_webAppHelper.CanConnect)
+                {
+                    return false;
+                }
+
                 var isModified = false;
 
                 var opData = _webAppHelper.GetData(this.Id);
 
                 if (!opData.Status)
                 {
-                    Logger.Warn("cannot get ".Add(
-                        Id,
-                        opData.ToJsonNullIgnore())
-                        );
+                    Logger.Warn("cannot get ".Add(Id, opData.ToJsonNullIgnore()));
                     return isModified;
                 }
 
                 var dataItem = opData.Data.ToString().FromJson<StatusDataItem>();
-
-                
 
                 //// getdata;
                 //var thisVal = this.dashboardRepo.GetDashboardDataItem(Id);
@@ -83,6 +80,8 @@ namespace FsWeb.Status.Provider.DataItems
                 if (!this.Value.IsEqual(dataItem.Value))
                 {
                     isModified = true;
+                    Logger.Debug("Value Update for ".Add(Id, dataItem.Value.ToJsonNullIgnore()));
+
                 }
                 this.Value = dataItem.Value;
                 //this.DisplayName = dataItem.DisplayName;
@@ -95,7 +94,7 @@ namespace FsWeb.Status.Provider.DataItems
                 Logger.Error(
                     "Get value Error:".Add(
                         exp.Message,
-                    //dashboardRepo.Configuration.ToJsonNullIgnore(JsonFormatting.Indented),
+                        //dashboardRepo.Configuration.ToJsonNullIgnore(JsonFormatting.Indented),
                         "Id: " + Id),
                     exp);
             }

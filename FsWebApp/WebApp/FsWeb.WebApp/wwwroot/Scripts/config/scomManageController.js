@@ -15,6 +15,8 @@
         vm.scomConnector = {};
         vm.scomFilters = [];
         vm.errorMessage = "";
+        vm.optMessage = {};
+
         vm.isBusy = true;
 
         vm.newFilter = {};
@@ -111,8 +113,8 @@
        vm.updateScom = function () {
            vm.isBusy = true;
            vm.errorMessage = "";
+           vm.optMessage = {}; //reset;
            console.log("Update Scom.");
-
 
            $http.post(url, vm.scomConnector)
                .then(function (response) {
@@ -120,13 +122,14 @@
                    vm.message = response.data.message;
                    console.log("Update Scom." + response.data.message );
                    vm.scomConnector = response.data.data;
-                   vm.SummaryData();
+                   vm.optMessage = response.data;
+                   //vm.SummaryData();
                    //vm.CheckConnection();
                },
                function (error) {
                    //failure
                    console.log("Update Scom Error." + error.message);
-                   vm.errorMessage = "Failed to Add new Scom Connector." + error.message;
+                   vm.optMessage = error.data;
                })
                .finally(function () {
                    vm.isBusy = false;

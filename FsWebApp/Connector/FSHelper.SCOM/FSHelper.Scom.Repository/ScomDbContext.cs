@@ -30,6 +30,8 @@ namespace FSHelper.Scom.Repository
 
         public DbSet<ScomDbBaseManagedEntity> BaseManagedEntities { get; set; }
 
+        
+
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             Database.SetInitializer<ScomDbContext>(null);

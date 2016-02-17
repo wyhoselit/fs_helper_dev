@@ -30,14 +30,16 @@
                id="scomUsername"
                placeholder="Enter Db Username"
                ng-model="ngvm.scomDbUsername"
-               required>
+               ng-readonly="ngvm.scomDbIntegratedSerurity">
     </div>
     <div class="form-group">
         <label for="scomDbPassword">Password</label>
         <input type="password"
                class="form-control"
                id="scomDbPassword"
-               ng-model="ngvm.scomDbPassword">
+               ng-model="ngvm.scomDbPassword"
+               ng-readonly="ngvm.scomDbIntegratedSerurity"
+               >
     </div>
     <div class="form-group">
         <label for="scomCacheTime">Cache Db Time (minutes)</label>
@@ -52,3 +54,10 @@
             <input type="checkbox" ng-model="ngvm.active"> Active
         </label>
     </div>
+    <div class="checkbox">
+        <label>
+            <input type="checkbox" ng-model="ngvm.collectPerformance"> Collect Performance Data</label>
+    </div>
+        <div class="checkbox ">
+            <label><input type="checkbox" ng-model="ngvm.collectHealthState"> Collect Health State Data</label>
+        </div>

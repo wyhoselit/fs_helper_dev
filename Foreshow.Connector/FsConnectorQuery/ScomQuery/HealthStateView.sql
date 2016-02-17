@@ -14,7 +14,7 @@ FROM         StateView INNER JOIN
                       ManagedEntityGenericView  WITH (NOLOCK) ON ManagedEntityGenericView.Id = StateView.BaseManagedEntityId INNER JOIN
                       MPElementView  WITH (NOLOCK) ON MPElementView.MPElementId = ManagedEntityGenericView.MonitoringClassId
 					  INNER JOIN
-                      DisplayStringView  WITH (NOLOCK) ON DisplayStringView.MPElementId = MPElementView.MPElementId
+                      DisplayStringView  WITH (NOLOCK) ON DisplayStringView.LanguageCode = 'ENU' and  DisplayStringView.MPElementId = MPElementView.MPElementId
                        inner JOIN dbo.BaseManagedEntity AS BME WITH (NOLOCK)
                       ON BME.BaseManagedEntityId = ManagedEntityGenericView.Id
 ) as StateView

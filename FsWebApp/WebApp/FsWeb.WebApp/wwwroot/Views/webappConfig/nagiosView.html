@@ -35,38 +35,53 @@
                     </div>
                 </div>
 
-                    <table class="table table-responsive table-striped">
-                        <tr>
-                            <th>Active</th>
-                            <th>Server</th>
-                            <th>Port</th>
-                            <th>Database</th>
-                            <th>Username</th>
-                            <th>Password</th>
-                            <th>Cache in Minutes</th>
-                            <th></th>
-                        </tr>
-                        <tr ng-repeat="nagios in vm.NagiosConfigs">
-                            <td>
-                                
-                                    <input type="checkbox" name="active" ng-model="nagios.active" data-toggle="toggle">
-                               
-                            </td>
-                            <td> {{nagios.mysqlServer}}</td>
-                            <td>{{nagios.mysqlPort}}</td>
-                            <td>{{nagios.mysqlDatabase}}</td>
-                            <td>{{nagios.mysqlUsername}}</td>
-                            <td>{{nagios.mysqlPassword}}</td>
-                            <td>{{nagios.cacheDatabaseMinute}}</td>
-                            <td>
-                                <a href="#/nagiosmanage/{{nagios.id}}" class="btn btn-sm btn-primary">Manage</a>
-                                <button class="btn btn-small btn-danger" type="button"
-                                        ng-click="vm.deleteItem(nagios)">
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-                    </table>
+                <table class="table table-responsive table-striped">
+                    <tr>
+                        <th></th>
+                        <th colspan="2" class="text-center">Collect</th>
+                        <th colspan="4" class="text-center"> Server Setting</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                    <tr>
+                        <th>Active</th>
+
+                        <th>Performance</th>
+
+                        <th>Health State</th>
+                        <th>Server</th>
+                        <th>Port</th>
+                        <th>Database</th>
+                        <th>Username</th>
+                        <th>Cache in Minutes</th>
+                        <th></th>
+                    </tr>
+                    <tr ng-repeat="nagios in vm.NagiosConfigs">
+                        <td>
+
+                            <input type="checkbox" ng-model="nagios.active" ng-disabled="true">
+
+                        </td>
+                        <td>
+                            <input type="checkbox" ng-model="nagios.collectPerformance" ng-disabled="true" >
+                        </td>
+                        <td>
+                            <input type="checkbox" ng-model="nagios.collectHealthState" ng-disabled="true">
+                        </td>
+                        <td> {{nagios.mysqlServer}}</td>
+                        <td>{{nagios.mysqlPort}}</td>
+                        <td>{{nagios.mysqlDatabase}}</td>
+                        <td>{{nagios.mysqlUsername}}</td>
+                        <td>{{nagios.cacheDatabaseMinute}}</td>
+                        <td>
+                            <a href="#/nagiosmanage/{{nagios.id}}" class="btn btn-sm btn-primary">Manage</a>
+                            <button class="btn btn-small btn-danger" type="button"
+                                    ng-click="vm.deleteItem(nagios)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                </table>
                   </div>
                 <!-- /.box-body -->
             </div>

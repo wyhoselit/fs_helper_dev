@@ -16,6 +16,7 @@
         vm.nagiosFilters = [];
         vm.errorMessage = "";
         vm.isBusy = true;
+        vm.optMessage = {};
 
         vm.newFilter = {};
 
@@ -104,8 +105,8 @@
        vm.updateNagios = function () {
            vm.isBusy = true;
            vm.errorMessage = "";
+           vm.optMessage = {}; //reset;
            console.log("Update Nagios.");
-
 
            $http.post(url, vm.NagiosConnector)
                .then(function (response) {
@@ -113,13 +114,16 @@
                    vm.message = response.data.message;
                    console.log("Update Nagios." + response.data.message );
                    vm.NagiosConnector = response.data.data;
-                   vm.SummaryData();
+                   vm.optMessage = response.data;
+                   //vm.SummaryData();
+                   
                    //vm.CheckConnection();
                },
                function (error) {
                    //failure
-                   console.log("Update Nagios Error." + error.message);
-                   vm.errorMessage = "Failed to Add new Nagios Connector." + error.message;
+                   //console.log("Update Nagios Error." + error.message);
+                   vm.optMessage = error.data;
+                   //vm.errorMessage = "Failed to Add new Nagios Connector." + error.message;
                })
                .finally(function () {
                    vm.isBusy = false;

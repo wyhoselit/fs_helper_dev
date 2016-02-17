@@ -55,14 +55,16 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
             //ToDo: Async version.
             foreach (var connector in webAppRepo.GetAllNagiosConfigs()
-                                                                    .Where(w => w.Active))
+                                                                    .Where(w => w.Active 
+                                                                        && w.CollectHealthState))
             {
                 Logger.Debug("Get Health From ".Add(connector.ConfigId));
                 healthStateList.AddRange(connector.GetHealthStateList(webAppRepo));
             }
 
             foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
-                                                                            .Where(a => a.Active))
+                                                                            .Where(w => w.Active 
+                                                                                && w.CollectHealthState))
             {
                 Logger.Debug("Get Health From ".Add(connector.ConfigId()));
                 healthStateList.AddRange(connector.GetHealthStateList(webAppRepo));
@@ -86,7 +88,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             var perfList = new FsDbPerformanceList();
             //todo: MultiTrace
             foreach (var nagiosConnector in webAppRepo.GetAllNagiosConfigs()
-                .Where(w => w.Active)
+                .Where(w => w.Active && w.CollectPerformance)
                 )
             {
                 Logger.Debug("Get Performance From ".Add(nagiosConnector.ConfigId));
@@ -94,7 +96,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             }
 
             foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
-                                                                .Where(a => a.Active))
+                                                                .Where(w => w.Active && w.CollectPerformance))
             {
                 Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
                 perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));

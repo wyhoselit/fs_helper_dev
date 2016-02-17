@@ -17,6 +17,8 @@
             <div class="box-body" style="display: block;">
                 <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
                 <!-- Error Message-->
+                
+
                 <div class="overlay" ng-show="vm.errorMessage">
                     <div class=" alert alert-danger alert-dismissible" ng-show="vm.errorMessage">
                         <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
@@ -55,7 +57,7 @@
                                     </div>
                                 </form>
 
-
+                                <opt-message data="vm.optMessage" title="Operation Status"></opt-message>
                             </div>
                             <!-- /.info-box-content -->
                         </div>

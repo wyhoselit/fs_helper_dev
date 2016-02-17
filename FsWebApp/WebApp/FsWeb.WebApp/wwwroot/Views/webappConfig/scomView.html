@@ -36,38 +36,55 @@
                     </div>
                 </div>
 
-                    <table class="table table-responsive table-striped">
-                        <tr>
-                            <th>Active</th>
-                            <th>Datasource</th>
-                            <th>Database</th>
-                            <th>Integrated Auth</th>
-                            <th>Username</th>
-                            <th>Password</th>
-                            <th>Cache in Minutes</th>
-                            <th></th>
-                        </tr>
-                        <tr ng-repeat="scom in vm.ScomConfigs">
-                            <td>
-                                
-                                    <input type="checkbox" name="active" ng-model="scom.active" data-toggle="toggle">
-                               
-                            </td>
-                            <td> {{scom.scomDbDataSource}}</td>
-                            <td>{{scom.scomDbDatabase}}</td>
-                            <td>{{scom.scomDbIntegratedSerurity}}</td>
-                            <td>{{scom.scomDbUsername}}</td>
-                            <td>{{scom.scomDbPassword}}</td>
-                            <td>{{scom.cacheDatabaseMinute}}</td>
-                            <td>
-                                <a href="#/scommanage/{{scom.id}}" class="btn btn-sm btn-primary">Manage</a>
-                                <button class="btn btn-small btn-danger" type="button"
-                                        ng-click="vm.deleteItem(scom)">
-                                    Delete
-                                </button>
-                            </td>
-                        </tr>
-                    </table>
+                <table class="table table-responsive table-striped">
+                    <tr>
+                        <th></th>
+                        <th colspan="2" class="text-center">Collect</th>
+                        <th colspan="4" class="text-center"> Server Setting</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+
+                    <tr>
+                        <th>Active</th>
+                        <th>Performance</th>
+                        <th>Health State</th>
+
+                        <th>Datasource</th>
+                        <th>Database</th>
+                        <th>Integrated Auth</th>
+                        <th>Username</th>
+
+                        <th>Cache in Minutes</th>
+                        <th></th>
+                    </tr>
+                    <tr ng-repeat="scom in vm.ScomConfigs">
+                        <td>
+
+                            <input type="checkbox" ng-model="scom.active" ng-disabled="true">
+
+                        </td>
+                        <td>
+                            <input type="checkbox" ng-model="scom.collectPerformance" ng-disabled="true">
+                        </td>
+                        <td>
+                            <input type="checkbox" ng-model="scom.collectHealthState" ng-disabled="true">
+                        </td>
+
+                        <td> {{scom.scomDbDataSource}}</td>
+                        <td>{{scom.scomDbDatabase}}</td>
+                        <td>{{scom.scomDbIntegratedSerurity}}</td>
+                        <td>{{scom.scomDbUsername}}</td>
+                        <td>{{scom.cacheDatabaseMinute}}</td>
+                        <td>
+                            <a href="#/scommanage/{{scom.id}}" class="btn btn-sm btn-primary">Manage</a>
+                            <button class="btn btn-small btn-danger" type="button"
+                                    ng-click="vm.deleteItem(scom)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                </table>
                   </div>
                 <!-- /.box-body -->
             </div>
