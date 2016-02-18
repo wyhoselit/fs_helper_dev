@@ -116,7 +116,7 @@ namespace FsWeb.RepositoryTests
         [TestMethod()]
         public async Task GetNagiosConfigConnectionTest()
         {
-            var nagiosConfig = _webAppRepo.GetNagiosConfigConnectionState(5);
+            var nagiosConfig = _webAppRepo.GetNagiosConfigConnectionState(1);
             Assert.AreNotEqual(false, nagiosConfig.Status, nagiosConfig.ToJson());
             Console.WriteLine(nagiosConfig.ToJson());
         }

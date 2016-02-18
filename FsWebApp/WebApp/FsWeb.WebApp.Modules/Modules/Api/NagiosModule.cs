@@ -99,6 +99,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                                 HttpStatusCode.BadRequest);
                     }
                     NagiosConnectorConfigView nagiosConfig = _webAppRepo.GetNagiosConfig(configId);
+                    
                     return Response.AsJson(nagiosConfig);
                 };
 

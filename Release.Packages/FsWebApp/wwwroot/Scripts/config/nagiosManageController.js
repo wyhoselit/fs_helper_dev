@@ -18,6 +18,18 @@
         vm.isBusy = true;
         vm.optMessage = {};
 
+        //http://ngmodules.org/modules/ng-knob
+
+        vm.knobOptions = {
+            //size: 60,
+            unit: "%",
+            readOnly: true,
+            trackWidth: 40,
+            barwidth: 25,
+            trackColor: '#656D7F',
+            barColor: '#2CC185'
+            //other options
+        };
         vm.newFilter = {};
 
         vm.connectionStatus = {};
@@ -30,8 +42,8 @@
             .then( function(responses){
                 //config
                 angular.copy(responses[0].data, vm.NagiosConnector);
-                //vm.CheckConnection();
-                       vm.SummaryData();
+                vm.CheckConnection();
+                vm.SummaryData();
                        
                 //filter
                        angular.forEach(responses[1].data, function (value, key) {
@@ -82,7 +94,7 @@
                         //Success
                         angular.copy(response.data, vm.connectionStatus);
                         vm.connectionStatus.checktime = new Date();
-                        //vm.GetConfig();
+                        vm.GetConfig();
                     }, function (error) {
                         //Failure
                         vm.errorMessage = "Failed to Check Connection." + error;
@@ -115,9 +127,9 @@
                    console.log("Update Nagios." + response.data.message );
                    vm.NagiosConnector = response.data.data;
                    vm.optMessage = response.data;
-                   //vm.SummaryData();
+                   vm.SummaryData();
                    
-                   //vm.CheckConnection();
+                   vm.CheckConnection();
                },
                function (error) {
                    //failure
@@ -144,6 +156,7 @@
                   vm.newFilter = {};
               }, function (err) {
                   // failure
+
                   vm.errorMessage = "Failed to add new Filter " + err.message;
               })
               .finally(function () {

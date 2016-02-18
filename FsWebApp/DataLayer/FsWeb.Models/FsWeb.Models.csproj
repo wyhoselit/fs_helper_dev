@@ -53,6 +53,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="NetIQConnectorConfiguration.cs" />
     <Compile Include="ViewModels\ApiRequestConfig.cs" />
     <Compile Include="IConnectorStatus.cs" />
     <Compile Include="Log4netDebug.cs" />

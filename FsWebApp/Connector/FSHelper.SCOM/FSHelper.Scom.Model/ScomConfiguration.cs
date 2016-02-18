@@ -35,7 +35,7 @@
 
         public ScomConfiguration(DbSetting dbSetting)
         {
-            if (_scomDb.IsNull())
+            if (dbSetting.IsNull())
             {
                 Logger.Error("ScomConfiguration: Db Setting is null?");
                 throw new ArgumentException("DbSetting not defined.");
@@ -131,7 +131,7 @@
                     "{0}-{1}-{2}.db".FormatString(
                         _cacheFileName,
                         _scomDb.DataSource.GetValidPath(),
-                        ScomDb.Database));
+                        _scomDb.Database));
             }
         }
 

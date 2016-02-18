@@ -11,7 +11,8 @@
         "bootstrap": "~3.3.6",
         "ionicons": "~2.0.1",
         "font-awesome": "~4.5.0",
-        "angular-dialog-service": "5.2.11"
+        "angular-dialog-service": "5.2.11",
+        "ng-knob": "~0.1.2"
     },
   "resolutions": {
     "angular": "~1.5.x",

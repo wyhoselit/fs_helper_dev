@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{39D5BC83-2391-4101-AA1F-DF860B3BBEA0}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NetiqDbCodeFirst</RootNamespace>
+    <AssemblyName>NetiqDbCodeFirst</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Tables\ActionBaseScript.cs" />
+    <Compile Include="Tables\ActionHistory.cs" />
+    <Compile Include="Tables\ActionParentProperty.cs" />
+    <Compile Include="Tables\ActionTmpl.cs" />
+    <Compile Include="Tables\AgentKey.cs" />
+    <Compile Include="Tables\Agent_IPAddress.cs" />
+    <Compile Include="Tables\AMComponent.cs" />
+    <Compile Include="Tables\AMHeartbeat.cs" />
+    <Compile Include="Tables\ArcAvgDailyData.cs" />
+    <Compile Include="Tables\ArcAvgDailyDataHeader.cs" />
+    <Compile Include="Tables\ArcAvgHourlyData.cs" />
+    <Compile Include="Tables\ArcAvgHourlyDataHeader.cs" />
+    <Compile Include="Tables\ArcAvgMonthlyData.cs" />
+    <Compile Include="Tables\ArcAvgMonthlyDataHeader.cs" />
+    <Compile Include="Tables\ArchiveData.cs" />
+    <Compile Include="Tables\ArchiveDataHeader.cs" />
+    <Compile Include="Tables\ArchiveDataPreserveLegend.cs" />
+    <Compile Include="Tables\ArchiveDataPreserveList.cs" />
+    <Compile Include="Tables\ArchiveEvent.cs" />
+    <Compile Include="Tables\ArchiveEventDetail.cs" />
+    <Compile Include="Tables\blob.cs" />
+    <Compile Include="Tables\blobBACKUP.cs" />
+    <Compile Include="Tables\CCSMV_ServerForTree.cs" />
+    <Compile Include="Tables\CC_CacheManager.cs" />
+    <Compile Include="Tables\CC_CMLastModFetchTime.cs" />
+    <Compile Include="Tables\CC_CMMGLastRetrievalTimeProfile.cs" />
+    <Compile Include="Tables\CC_CMMGLastRetrievalTime_Event.cs" />
+    <Compile Include="Tables\CC_CMMGLastRetrievalTime_Job.cs" />
+    <Compile Include="Tables\CC_CMMGLastRetrievalTime_ObjType.cs" />
+    <Compile Include="Tables\CC_CMMGLastRetrievalTime_Server.cs" />
+    <Compile Include="Tables\CC_CommandExecuted.cs" />
+    <Compile Include="Tables\CC_DeletedKS.cs" />
+    <Compile Include="Tables\CC_FetchTrace.cs" />
+    <Compile Include="Tables\CC_FetchTrace_Event.cs" />
+    <Compile Include="Tables\CC_ManagementGroup.cs" />
+    <Compile Include="Tables\CC_MGMember.cs" />
+    <Compile Include="Tables\CC_MGServer.cs" />
+    <Compile Include="Tables\CC_MonitoringPolicy.cs" />
+    <Compile Include="Tables\CC_MPCCMPMapping.cs" />
+    <Compile Include="Tables\CC_OCDeletedMGMember.cs" />
+    <Compile Include="Tables\CC_OCMPToDelete.cs" />
+    <Compile Include="Tables\CC_Parameter.cs" />
+    <Compile Include="Tables\CC_RefreshTime.cs" />
+    <Compile Include="Tables\CC_SGServerObject.cs" />
+    <Compile Include="Tables\CC_SrvEventJobCount.cs" />
+    <Compile Include="Tables\CC_TempTxtFiller.cs" />
+    <Compile Include="Tables\CC_ViewCCSG_Modtime.cs" />
+    <Compile Include="Tables\CC_ViewWithServerMembershipChange.cs" />
+    <Compile Include="Tables\Component.cs" />
+    <Compile Include="Tables\ComponentCurrentVersion.cs" />
+    <Compile Include="Tables\ComponentVersionHistory.cs" />
+    <Compile Include="Tables\CustomActionSchedule.cs" />
+    <Compile Include="Tables\DataHeader.cs" />
+    <Compile Include="Tables\DataHeaderRetry.cs" />
+    <Compile Include="Tables\DataLogon.cs" />
+    <Compile Include="Tables\DataSource.cs" />
+    <Compile Include="Tables\Datum.cs" />
+    <Compile Include="Tables\DeletedMachJob.cs" />
+    <Compile Include="Tables\DeletedObject.cs" />
+    <Compile Include="Tables\DiscoveryChecksum.cs" />
+    <Compile Include="Tables\DiscoveryEventStatu.cs" />
+    <Compile Include="Tables\DPL_AppDetectCheckParam.cs" />
+    <Compile Include="Tables\DPL_AppDetectCheckType.cs" />
+    <Compile Include="Tables\DPL_AppDetection.cs" />
+    <Compile Include="Tables\DPL_AppDetectResult.cs" />
+    <Compile Include="Tables\DPL_CheckSum.cs" />
+    <Compile Include="Tables\Event.cs" />
+    <Compile Include="Tables\EventDetail.cs" />
+    <Compile Include="Tables\EventDetailAction.cs" />
+    <Compile Include="Tables\EventHistory.cs" />
+    <Compile Include="Tables\EventLock.cs" />
+    <Compile Include="Tables\EventTransition.cs" />
+    <Compile Include="Tables\GlobalPref.cs" />
+    <Compile Include="Tables\HealthCheckJobsDownForEachM.cs" />
+    <Compile Include="Tables\icon.cs" />
+    <Compile Include="Tables\Job.cs" />
+    <Compile Include="Tables\JobErrorCount.cs" />
+    <Compile Include="Tables\JobHistory.cs" />
+    <Compile Include="Tables\JobObject.cs" />
+    <Compile Include="Tables\K.cs" />
+    <Compile Include="Tables\KPW.cs" />
+    <Compile Include="Tables\KSHistory.cs" />
+    <Compile Include="Tables\KSScript.cs" />
+    <Compile Include="Tables\KSStringDef.cs" />
+    <Compile Include="Tables\KS_ObjectType.cs" />
+    <Compile Include="Tables\licensekey.cs" />
+    <Compile Include="Tables\licensemapping.cs" />
+    <Compile Include="Tables\licensesql.cs" />
+    <Compile Include="Tables\licensesum.cs" />
+    <Compile Include="Tables\licensesumBundle.cs" />
+    <Compile Include="Tables\Logon.cs" />
+    <Compile Include="Tables\machineinfo.cs" />
+    <Compile Include="Tables\MachineMntHistory.cs" />
+    <Compile Include="Tables\MCVersLang.cs" />
+    <Compile Include="Tables\modtime.cs" />
+    <Compile Include="Tables\MonitoringPolicy.cs" />
+    <Compile Include="Tables\MProperty.cs" />
+    <Compile Include="Tables\MPropertyEntityType.cs" />
+    <Compile Include="Tables\MPropertyLastSync.cs" />
+    <Compile Include="Tables\MPropertyValueBinary.cs" />
+    <Compile Include="Tables\MPropertyValueDatetime.cs" />
+    <Compile Include="Tables\MPropertyValueFloat.cs" />
+    <Compile Include="Tables\MPropertyValueInt.cs" />
+    <Compile Include="Tables\MPropertyValueString.cs" />
+    <Compile Include="Tables\MPropertyValueText.cs" />
+    <Compile Include="Tables\MPropertyValueType.cs" />
+    <Compile Include="Tables\MSDesignation.cs" />
+    <Compile Include="Tables\MSStatu.cs" />
+    <Compile Include="Tables\ndNewObj.cs" />
+    <Compile Include="NetIQModel.cs" />
+    <Compile Include="Tables\Object.cs" />
+    <Compile Include="Tables\ObjectProp.cs" />
+    <Compile Include="Tables\ObjectType.cs" />
+    <Compile Include="Tables\ObjectType20.cs" />
+    <Compile Include="Tables\ParameterOverride.cs" />
+    <Compile Include="Tables\ParentJobProperty.cs" />
+    <Compile Include="Tables\ParentJobScript.cs" />
+    <Compile Include="Tables\PortalJobSummary.cs" />
+    <Compile Include="Tables\PortalMasterEventSummary.cs" />
+    <Compile Include="Tables\PortalSeverityEventSummary.cs" />
+    <Compile Include="Tables\Preference.cs" />
+    <Compile Include="Tables\Prop.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Tables\QDW_ArchiveData.cs" />
+    <Compile Include="Tables\QDW_DTSTracking.cs" />
+    <Compile Include="Tables\QDW_Map_TypeLeafLevel.cs" />
+    <Compile Include="Tables\QDW_Map_TypeObjectApp.cs" />
+    <Compile Include="Tables\QDW_Object.cs" />
+    <Compile Include="Tables\QDW_ObjectProperty.cs" />
+    <Compile Include="Tables\QDW_ServerGroupTable.cs" />
+    <Compile Include="Tables\QDW_VKSObjectApp.cs" />
+    <Compile Include="Tables\QDW_VKSObjectType.cs" />
+    <Compile Include="Tables\QLogonoffHistory.cs" />
+    <Compile Include="Tables\Query.cs" />
+    <Compile Include="Tables\REMachineFact.cs" />
+    <Compile Include="Tables\rpInfoGroup.cs" />
+    <Compile Include="Tables\rpObjectDispName.cs" />
+    <Compile Include="Tables\Rule.cs" />
+    <Compile Include="Tables\SExRight.cs" />
+    <Compile Include="Tables\Site.cs" />
+    <Compile Include="Tables\SqlAgentJob.cs" />
+    <Compile Include="Tables\SRole.cs" />
+    <Compile Include="Tables\SRoleK.cs" />
+    <Compile Include="Tables\SRoleRight.cs" />
+    <Compile Include="Tables\SRoleView.cs" />
+    <Compile Include="Tables\Ssp.cs" />
+    <Compile Include="Tables\Style.cs" />
+    <Compile Include="Tables\SUser.cs" />
+    <Compile Include="Tables\SUserLookup.cs" />
+    <Compile Include="Tables\SUserRole.cs" />
+    <Compile Include="Tables\sysdiagram.cs" />
+    <Compile Include="Tables\TextPt.cs" />
+    <Compile Include="Tables\timezone.cs" />
+    <Compile Include="Tables\tmpJobObj.cs" />
+    <Compile Include="Tables\tmpMatchingObjList.cs" />
+    <Compile Include="Tables\TmpObj.cs" />
+    <Compile Include="Tables\TmpSJI.cs" />
+    <Compile Include="Tables\tmp_actions.cs" />
+    <Compile Include="Tables\tmp_MonitoringPolicy.cs" />
+    <Compile Include="Tables\tmp_rootmach.cs" />
+    <Compile Include="Tables\tmp_ViewHierarchy.cs" />
+    <Compile Include="Tables\tmp_WebAncestorGroups.cs" />
+    <Compile Include="Tables\tmp_WebChildrenEvent.cs" />
+    <Compile Include="Tables\tmp_WebChildrenJob.cs" />
+    <Compile Include="Tables\tmp_WebParentEvent.cs" />
+    <Compile Include="Tables\tmp_WebParentEvent2.cs" />
+    <Compile Include="Tables\tmp_WebParentJob.cs" />
+    <Compile Include="Tables\tmp_WebParentJob2.cs" />
+    <Compile Include="Views\VDailyAverageData.cs" />
+    <Compile Include="Views\vData.cs" />
+    <Compile Include="Views\vData2.cs" />
+    <Compile Include="Views\vDataHeader.cs" />
+    <Compile Include="Views\vDataHeaderXML.cs" />
+    <Compile Include="Views\Version.cs" />
+    <Compile Include="Views\vEvent.cs" />
+    <Compile Include="Views\VHourlyAverageData.cs" />
+    <Compile Include="Views\View.cs" />
+    <Compile Include="Views\ViewHierarchy.cs" />
+    <Compile Include="Views\ViewServerObject.cs" />
+    <Compile Include="Views\VirtualJob.cs" />
+    <Compile Include="Views\VirtualK.cs" />
+    <Compile Include="Views\VMonthlyAverageData.cs" />
+    <Compile Include="Views\vtimezone.cs" />
+    <Compile Include="Views\vViewServer.cs" />
+    <Compile Include="Views\vwVirtualKSReconciled.cs" />
+    <Compile Include="Tables\WebRunningJobForView.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

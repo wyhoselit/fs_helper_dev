@@ -9,6 +9,7 @@
         'as.sortable',
         'ui.bootstrap',
         'dialogs.main',
+        'ui.knob',
         "simpleControls",
         "optMessageControls"
         ])

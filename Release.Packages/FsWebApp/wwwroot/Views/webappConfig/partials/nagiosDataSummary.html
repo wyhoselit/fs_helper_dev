@@ -26,48 +26,20 @@
                 </div>
 
             </div>
+            <!--http://radmie.github.io/ng-knob/-->
 
             <div class="col-xs-4 text-center" style="border-right: 1px solid #f4f4f4">
-                <div class="box-title"># Status Data</div>
-                <div style="display:inline;width:60px;height:60px;">
-                    <canvas width="60" height="60"></canvas>
-                    <input type="text" class="knob" data-readonly="true"
-                           value="{{vm.statusPercent | number: 0}}"
-                           data-width="60"
-                           data-height="60"
-                           data-fgcolor="#39CCCC"
-                           readonly="readonly"
-                           style="width: 34px; height: 20px; position: absolute; vertical-align: middle; margin-top: 20px; margin-left: -47px; border: 0px; font-weight: bold; font-style: normal; font-variant: normal; font-stretch: normal; font-size: 12px; line-height: normal; font-family: Arial; text-align: center; color: rgb(57, 204, 204); padding: 0px; -webkit-appearance: none; background: none;">
+                <div class="box-title"># Status Data {{vm.NagiosConnector.numberOfStatus}}</div>
+                    <ui-knob value="vm.statusPercent" options="vm.knobOptions"></ui-knob>
+                
                 </div>
-                <div class="knob-label">{{vm.NagiosConnector.numberOfStatus}}</div>
-
-            </div>
             <div class="col-xs-4 text-center" style="border-right: 1px solid #f4f4f4">
-                <div class="box-title"># Performance Data</div>
-                <div style="display:inline;width:60px;height:60px;">
-                    <canvas width="60" height="60"></canvas>
-                    <input type="text" class="knob" data-readonly="true"
-                           value="{{vm.perfPercent | number: 0}}"
-                           data-width="60"
-                           data-height="60"
-                           data-fgcolor="#39CCCC"
-                           readonly="readonly"
-                           style="width: 34px; height: 20px; position: absolute; vertical-align: middle; margin-top: 20px; margin-left: -47px; border: 0px; font-weight: bold; font-style: normal; font-variant: normal; font-stretch: normal; font-size: 12px; line-height: normal; font-family: Arial; text-align: center; color: rgb(57, 204, 204); padding: 0px; -webkit-appearance: none; background: none;">
-                </div>
-                <div class="knob-label">{{vm.NagiosConnector.numberOfPerformance}}</div>
+                <div class="box-title"># Performance Data ({{vm.NagiosConnector.numberOfPerformance}})</div>
+
+                <ui-knob value="vm.perfPercent" options="vm.knobOptions"></ui-knob>
 
             </div>
         </div>
         </div>
     <!-- /.box-body -->
 </div>
-
-<script language="javascript">
-    $(function () {
-
-        "use strict";
-        /* jQueryKnob */
-        $(".knob").knob();
-
-    });
-</script>
