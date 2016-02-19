@@ -7,7 +7,7 @@
     angular.module("app-webAppConfig")
        .controller("scomConfigController", scomConfigController);
 
-    function scomConfigController($http, $uibModal,dialogs) {
+    function scomConfigController($http, $uibModal,dialogs, $scope, $modal) {
         var vm = this;
         vm.ScomConfigs = [];
         vm.isBusy = true;
@@ -28,6 +28,31 @@
             ).finally(function () {
                 vm.isBusy = false;
             });
+
+        //https://github.com/mgcrea/angular-strap/issues/14
+        //https://github.com/mgcrea/angular-strap/issues/692
+        //http://plnkr.co/edit/KnRMGw5Avz2MW3TnzuVT?p=preview
+        var addModal = $modal(
+                                            {
+                                                scope: $scope,
+                                                templateUrl: '/views/webappConfig/partials/scomForm.html',
+                                                show: false,
+                                                controller: 'scomNewController',
+                                                controllerAs: 'vm' });
+        vm.showAddModal = function (newScom) {
+            addModal.$promise.then(addModal.show);
+            //addModal.resolve: {
+            //    newScom: function () {
+            //        return newScom;
+            //    }
+            //};
+            //addModel.result.then(function (newScom) {
+            //    if (newScom) {
+            //        vm.ScomConfigs.push(newScom);
+            //    }
+            //});
+            addModal.$promise.then(addModal.hide)
+        };
 
         vm.newScom = {};
         vm.addScom = function (newScom) {

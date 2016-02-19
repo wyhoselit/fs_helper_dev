@@ -1,23 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FSHelper.Scom.Repository
+﻿namespace FSHelper.Scom.Repository
 {
+    #region
+
     using System.Data.Entity;
 
     using Foreshow.Helper.Repository.Model;
 
     using FSHelper.Scom.Model;
 
+    #endregion
+
     [DbConfigurationType(typeof(MultipleDbConfiguration))]
     public class ScomDbContext : DbContext
     {
-        public ScomDbContext() : base (
-            ScomRepository.GetSqlDbConnection    
-            , true)
+        public ScomDbContext()
+            : base(ScomRepository.GetSqlDbConnection, true)
         {
             this.Configuration.LazyLoadingEnabled = false;
         }
@@ -25,12 +22,12 @@ namespace FSHelper.Scom.Repository
         public DbSet<ScomDbManagedEntityGenericView> ManagedEntityGenericViews { get; set; }
 
         public DbSet<ScomDbPerformanceCounterView> PerformanceCounterViews { get; set; }
+
         public DbSet<ScomDbPerformanceDataInsertView> PerformanceDataInsertViews { get; set; }
+
         public DbSet<ScomDbRuleView> RuleViews { get; set; }
 
         public DbSet<ScomDbBaseManagedEntity> BaseManagedEntities { get; set; }
-
-        
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

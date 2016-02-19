@@ -228,11 +228,11 @@
     <Compile Include="Views\Version.cs" />
     <Compile Include="Views\vEvent.cs" />
     <Compile Include="Views\VHourlyAverageData.cs" />
-    <Compile Include="Views\View.cs" />
-    <Compile Include="Views\ViewHierarchy.cs" />
-    <Compile Include="Views\ViewServerObject.cs" />
-    <Compile Include="Views\VirtualJob.cs" />
-    <Compile Include="Views\VirtualK.cs" />
+    <Compile Include="Tables\View.cs" />
+    <Compile Include="Tables\ViewHierarchy.cs" />
+    <Compile Include="Tables\ViewServerObject.cs" />
+    <Compile Include="Tables\VirtualJob.cs" />
+    <Compile Include="Tables\VirtualK.cs" />
     <Compile Include="Views\VMonthlyAverageData.cs" />
     <Compile Include="Views\vtimezone.cs" />
     <Compile Include="Views\vViewServer.cs" />

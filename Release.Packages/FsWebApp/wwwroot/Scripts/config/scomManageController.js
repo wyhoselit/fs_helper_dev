@@ -125,6 +125,7 @@
                    vm.optMessage = response.data;
                    //vm.SummaryData();
                    //vm.CheckConnection();
+                   //http://mgcrea.github.io/angular-strap/#/alerts
                },
                function (error) {
                    //failure

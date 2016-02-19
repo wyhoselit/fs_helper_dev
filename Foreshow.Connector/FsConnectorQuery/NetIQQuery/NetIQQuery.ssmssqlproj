@@ -3,6 +3,18 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
+        <ConnectionNode Name="W7DEV2013:dashboard">
+          <Created>2016-02-19T20:57:18.3618543+08:00</Created>
+          <Type>SQL</Type>
+          <Server>W7DEV2013</Server>
+          <UserName>dashboard</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="W7DEV2013:W7DEV2013\slowhand_huang">
           <Created>2015-11-11T16:34:47.1644224+08:00</Created>
           <Type>SQL</Type>
@@ -19,6 +31,12 @@
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
+        <FileNode Name="ObjectProp.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>ObjectProp.sql</FullPath>
+        </FileNode>
         <FileNode Name="Performance.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
@@ -30,6 +48,96 @@
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
           <AssociatedConnUserName />
           <FullPath>PerformanceGauge.sql</FullPath>
+        </FileNode>
+        <FileNode Name="PortalMasterEventSummary.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>PortalMasterEventSummary.sql</FullPath>
+        </FileNode>
+        <FileNode Name="PortalSeverityEventSummary.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>PortalSeverityEventSummary.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery1.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>SQLQuery1.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery2.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>SQLQuery2.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery3.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>SQLQuery3.sql</FullPath>
+        </FileNode>
+        <FileNode Name="VDailyAverageData.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>VDailyAverageData.sql</FullPath>
+        </FileNode>
+        <FileNode Name="vData.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>vData.sql</FullPath>
+        </FileNode>
+        <FileNode Name="vData2.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>vData2.sql</FullPath>
+        </FileNode>
+        <FileNode Name="vDataHeader.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>vDataHeader.sql</FullPath>
+        </FileNode>
+        <FileNode Name="vDataHeaderXML.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>vDataHeaderXML.sql</FullPath>
+        </FileNode>
+        <FileNode Name="vEvent.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>vEvent.sql</FullPath>
+        </FileNode>
+        <FileNode Name="VMonthlyAverageData.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>VMonthlyAverageData.sql</FullPath>
+        </FileNode>
+        <FileNode Name="vTimeZone.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>vTimeZone.sql</FullPath>
+        </FileNode>
+        <FileNode Name="vViewServer.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>vViewServer.sql</FullPath>
+        </FileNode>
+        <FileNode Name="vwVirtualKSReconciled.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>vwVirtualKSReconciled.sql</FullPath>
         </FileNode>
       </Items>
     </LogicalFolder>

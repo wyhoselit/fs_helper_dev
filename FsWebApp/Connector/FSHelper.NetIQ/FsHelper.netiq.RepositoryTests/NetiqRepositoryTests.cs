@@ -1,0 +1,181 @@
+﻿namespace FsHelper.Netiq.Repository.Tests
+{
+    #region
+
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Threading.Tasks;
+
+    using Foreshow.Helper;
+    using Foreshow.Helper.Repository.Model;
+
+    using FsHelper.Netiq.Model;
+
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    #endregion
+
+    [TestClass]
+    public class NetiqRepositoryTests
+    {
+        private INetiqRepository _netiqRepo;
+
+        [TestInitialize]
+        public void RepoInit()
+        {
+            _netiqRepo = new NetiqRepository(GetConfig);
+        }
+
+        public NetiqConfiguration GetConfig
+        {
+            get
+            {
+                var dbsetting = new DbSetting { DataSource = ".", Database = "QDBDemo", IntegratedSecuity = true };
+                dbsetting = new DbSetting
+                                {
+                                    DataSource = ".",
+                                    Database = "QDBDemo",
+                                    IntegratedSecuity = false,
+                                    UserName = "dashboard",
+                                    Password = "dashboard"
+                                };
+                return new NetiqConfiguration(dbsetting);
+            }
+        }
+
+        [TestMethod]
+        public async Task GetAllPerformanceDataViewsTest()
+        {
+            var allPerf = _netiqRepo.GetAllPerformanceDataViewsFromDb;
+            Assert.AreNotEqual(0, allPerf.Count);
+
+            Console.WriteLine("All Perf Count:" + allPerf.Count);
+
+            Assert.AreNotEqual(0, allPerf.Count(v => !v.Views.IsEmpty()));
+
+            Console.WriteLine("With InMaintainance.");
+            foreach (var netiqPerf in allPerf.Where(v => v.InMaintenanceMode).Take(10))
+            {
+                Console.WriteLine(netiqPerf.ToJsonNullIgnore());
+            }
+            Console.WriteLine("With View.");
+            foreach (var netiqPerf in allPerf.Where(v => !v.Views.IsEmpty()).Take(10))
+            {
+                Console.WriteLine(netiqPerf.ToJsonNullIgnore());
+            }
+
+            Console.WriteLine("All Data.");
+            foreach (var netiqPerf in allPerf.Take(10))
+            {
+                Console.WriteLine(netiqPerf.ToJsonNullIgnore());
+            }
+        }
+
+        [TestMethod]
+        public async Task GetPerformanceDataViewsTest()
+        {
+            var getPerf = _netiqRepo.GetPerformanceDataViews();
+            Assert.AreNotEqual(0, getPerf.Count);
+            foreach (var netiqPerf in getPerf.Take(10))
+            {
+                Console.WriteLine(netiqPerf.ToJsonNullIgnore());
+            }
+        }
+
+        [TestMethod]
+        public async Task GetPerformanceDataViewsFilterTest()
+        {
+            var getPerf = _netiqRepo.GetPerformanceDataViews();
+            Assert.AreNotEqual(0, getPerf.Count);
+            foreach (var netiqPerf in getPerf.Take(10))
+            {
+                Console.WriteLine(netiqPerf.ToJsonNullIgnore());
+            }
+        }
+
+        public void CheckMaintenanceMode(int value)
+        {
+            Console.WriteLine("value check: {0} - {1}" , value, IsMaintainanceMode(value));
+            Console.WriteLine();
+            Console.WriteLine("MC_MACHINE_BLACKOUT: {0}", (value & 0x00004000));
+            Console.WriteLine("MC_MACHINE_SCHED_MACHINE_MAINT: {0}", (value & 0x00000100));
+            Console.WriteLine("MC_MACHINE_SCHED_SERVER_MAINT: {0}", (value & 0x00000200));
+            Console.WriteLine("====================");
+        }
+
+        public bool IsMaintainanceMode(int objStatus)
+        {
+            return (objStatus & 0x00004000) > 0 || (objStatus & 0x00000100) > 0;
+        }
+
+        [TestMethod]
+        public async Task CheckBitwiseTest()
+        {
+            var checklist = new List<int>
+                                {
+                                    268451846,
+                                    268435462,
+                                    0,
+                                    -1879048124,
+                                    268435462,
+                                    335544320,
+                                    268435460,
+                                    335548416,
+                                    -1711259644,
+                                    -1879048192,
+                                    268451908,
+                                    268435524,
+                                    402653184,
+                                    268435456,
+                                    1073741824,
+                                    
+                                };
+            foreach (var i in checklist)
+            {
+                CheckMaintenanceMode(i);
+            }
+
+            Console.WriteLine(0x80000000);
+            //Console.WriteLine("{0}--> ", 0x40);
+            //Console.WriteLine("{0}--> ", 0x08000000);
+            //Console.WriteLine(0x00080000);
+            //Console.WriteLine(0x00004000);
+
+            //Console.WriteLine(0x00000100);
+            //Console.WriteLine(0x00000200);
+            //Console.WriteLine(0xFF);
+            //Console.WriteLine(0x1);
+            //Console.WriteLine(0x2);
+            //Console.WriteLine(0x8);
+            //Console.WriteLine(0x20);
+            //Console.WriteLine(0x100);
+
+            //Byte[] bytes1 = { 0xEC, 0x00, 0x00, 0x00 };
+            //Console.WriteLine("{0}--> 0x{1:X4} ({1:N0})", FormatBytes(bytes1),
+            //                                BitConverter.ToInt32(bytes1, 0));
+            //// Create an Integer from the upper four bytes of a byte array.
+            //Byte[] bytes2 = BitConverter.GetBytes(Int64.MaxValue / 2);
+            //Console.WriteLine("{0}--> 0x{1:X4} ({1:N0})", FormatBytes(bytes2),
+            //                                BitConverter.ToInt32(bytes2, 4));
+
+            //// Round-trip an integer value.
+            //int original = (int)Math.Pow(16, 3);
+            //Byte[] bytes3 = BitConverter.GetBytes(original);
+            //int restored = BitConverter.ToInt32(bytes3, 0);
+            //Console.WriteLine("0x{0:X4} ({0:N0}) --> {1} --> 0x{2:X4} ({2:N0})", original,
+            //                  FormatBytes(bytes3), restored);
+        }
+
+        private static string FormatBytes(Byte[] bytes)
+        {
+            string value = "";
+            foreach (var byt in bytes)
+            {
+                value += String.Format("{0:X2} ", byt);
+            }
+
+            return value;
+        }
+    }
+}

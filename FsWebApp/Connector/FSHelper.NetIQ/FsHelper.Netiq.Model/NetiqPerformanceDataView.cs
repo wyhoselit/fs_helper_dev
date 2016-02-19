@@ -1,43 +1,38 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsHelper.Netiq.Model
+﻿namespace FsHelper.Netiq.Model
 {
+    #region
+
+    using System;
+
+    using Foreshow.Helper;
+
+    #endregion
+
     public class NetiqPerformanceDataView
     {
-
         public int DataID { get; set; }
 
-       
         public int JobID { get; set; }
-
 
         public int? JobStatus { get; set; }
 
+        public virtual string JobStatusView { get; set; }
+
         public DateTime? JobLastRunTime { get; set; }
 
-
         public string RawKSName { get; set; }
-
 
         public string ModKSName { get; set; }
 
         public string ModLegend { get; set; }
 
-
         public string KSLegend { get; set; }
 
         public string Units { get; set; }
 
-
         public string MachineName { get; set; }
 
-
         public string ServerName { get; set; }
-
 
         public string ObjectName { get; set; }
 
@@ -71,6 +66,13 @@ namespace FsHelper.Netiq.Model
 
         public string ReservedVarchar1 { get; set; }
 
+        public string Views { get; set; }
 
+        public bool InMaintenanceMode { get; set; }
+
+        public override string ToString()
+        {
+            return this.ToJsonNullIgnore();
+        }
     }
 }

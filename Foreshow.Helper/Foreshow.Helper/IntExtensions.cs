@@ -166,6 +166,13 @@ namespace Foreshow.Helper
             }
         }
 
+        public static double ToDouble(this int val)
+        {
+            if(val.IsNull()) return Double.NaN;
+
+            return val;
+        }
+
         /// <summary>
         /// Tries the get double.
         /// </summary>

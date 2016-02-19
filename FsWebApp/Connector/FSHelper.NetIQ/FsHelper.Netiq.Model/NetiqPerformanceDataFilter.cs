@@ -6,13 +6,13 @@ using System.Threading.Tasks;
 
 namespace FsHelper.Netiq.Model
 {
-    class NetiqPerformanceDataFilter :NetiqPerformanceDataView
+    public class NetiqPerformanceDataFilter :NetiqPerformanceDataView
     {
         public NetiqPerformanceDataFilter()
         {
             SplitBy = "|";
         }
-
+        public string Age { get; set; }
         public string SplitBy { get; set; }
     }
 }

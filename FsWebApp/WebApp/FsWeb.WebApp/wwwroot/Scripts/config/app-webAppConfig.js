@@ -4,8 +4,10 @@
 
     "use strict";
     //Creating the module
+    //http://mgcrea.github.io/angular-strap/#/getting-started
     angular.module("app-webAppConfig", [
         'ngRoute',
+        'mgcrea.ngStrap', 
         'as.sortable',
         'ui.bootstrap',
         'dialogs.main',

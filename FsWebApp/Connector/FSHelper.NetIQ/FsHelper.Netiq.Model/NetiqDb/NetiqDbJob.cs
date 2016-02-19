@@ -1,4 +1,4 @@
-namespace NetiqDbCodeFirst
+namespace FsHelper.Netiq.Model
 {
     #region
 
@@ -10,6 +10,7 @@ namespace NetiqDbCodeFirst
     [Table("Job")]
     public class NetiqDbJob
     {
+        [Key]
         public int JobID { get; set; }
 
         [Required]

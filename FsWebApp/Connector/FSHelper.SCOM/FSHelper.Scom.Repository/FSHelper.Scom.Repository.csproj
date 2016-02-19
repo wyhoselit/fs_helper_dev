@@ -84,7 +84,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Helper\ScomDbHelper.cs" />
     <Compile Include="Helper\ScomExtensions.cs" />
     <Compile Include="IScomRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -1,11 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace FsHelper.Netiq.Model
 {
+    using System.Collections.Generic;
+
     using Foreshow.Helper;
 
     public class NetiqPerformanceDataViews : List<NetiqPerformanceDataView>
@@ -21,7 +17,7 @@ namespace FsHelper.Netiq.Model
             {
                 return;
             }
-            AddRange(perfList);
+            this.AddRange(perfList);
         }
 
         public NetiqPerformanceDataViews(params NetiqPerformanceDataView[] perfList)
@@ -31,7 +27,7 @@ namespace FsHelper.Netiq.Model
                 return;
             }
 
-            AddRange(perfList);
+            this.AddRange(perfList);
         }
 
     }

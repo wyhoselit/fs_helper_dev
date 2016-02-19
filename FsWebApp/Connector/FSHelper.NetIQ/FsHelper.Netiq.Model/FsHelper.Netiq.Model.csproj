@@ -58,10 +58,17 @@
     <Compile Include="NetiqConfiguration.cs" />
     <Compile Include="NetiqDb\NetiqDbJob.cs" />
     <Compile Include="NetiqDb\NetiqDbDataHeader.cs" />
+    <Compile Include="NetiqDb\NetiqDbPerformanceView.cs" />
+    <Compile Include="NetiqDb\NetiqDbServerObjViews.cs" />
     <Compile Include="NetiqDb\NetiqDbvDataHeader.cs" />
+    <Compile Include="NetiqDb\NetiqDbObject.cs" />
+    <Compile Include="NetiqDb\NetiqDbViews.cs" />
+    <Compile Include="NetiqDb\NetiqDbViewHierarchy.cs" />
+    <Compile Include="NetiqDb\NetiqVTimezone.cs" />
+    <Compile Include="NetiqDb\NetiqDbvViewServer.cs" />
     <Compile Include="NetiqPerformanceDataFilter.cs" />
     <Compile Include="NetiqPerformanceDataView.cs" />
-    <Compile Include="NetiqPerformanceDataViews.cs" />
+    <Compile Include="NetiqPerformanceRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

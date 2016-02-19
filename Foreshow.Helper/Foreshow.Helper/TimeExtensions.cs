@@ -6,6 +6,7 @@
 //   Time Extensions
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
+
 namespace Foreshow.Helper
 {
     #region
@@ -34,7 +35,6 @@ namespace Foreshow.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-
         public static TimeSpan ToTimeSpan(this long ticks)
         {
             return TimeSpan.FromTicks(ticks);
@@ -45,18 +45,34 @@ namespace Foreshow.Helper
             return timeSpan.Ticks;
         }
 
+        public static DateTime ToLocalDateTime(this DateTime datetime, DateTimeKind orgTimeKind = DateTimeKind.Utc)
+        {
+            return DateTime.SpecifyKind(datetime, orgTimeKind).ToLocalTime();
+        }
+
+        public static DateTime UnixTimestampToDateTime(this long unixTime)
+        {
+            return new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime().AddSeconds(unixTime);
+        }
+
+        public static DateTime UnixTimestampToDateTime(this int unixTime)
+        {
+            return new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime().AddSeconds(unixTime);
+        }
+
         public static DateTime UnixTimestampToDateTime(this double unixTime)
         {
             return new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime().AddSeconds(unixTime);
         }
+
         /// <summary>
-        /// The date time to unix timestamp.
+        ///     The date time to unix timestamp.
         /// </summary>
         /// <param name="dateTime">
-        /// The date time.
+        ///     The date time.
         /// </param>
         /// <returns>
-        /// The <see cref="double"/>.
+        ///     The <see cref="double" />.
         /// </returns>
         public static double DateTimeToUnixTimestamp(this DateTime dateTime)
         {
@@ -64,7 +80,7 @@ namespace Foreshow.Helper
             // create Timespan by subtracting the value provided from
             // the Unix Epoch
             TimeSpan span = TimeZoneInfo.ConvertTimeToUtc(dateTime)
-                             - new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime();
+                            - new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime();
 
             // return the total seconds (which is a UNIX timestamp)
             return span.TotalSeconds;
@@ -72,17 +88,17 @@ namespace Foreshow.Helper
 
         // dt1 == {11/08/2011 17:00:00}
         /// <summary>
-        /// Rounds up div.
+        ///     Rounds up div.
         ///     var dt1 = RoundUp(DateTime.Parse("2011-08-11 16:59"), TimeSpan.FromMinutes(15));
         /// </summary>
         /// <param name="dt">
-        /// DateTime
+        ///     DateTime
         /// </param>
         /// <param name="d">
-        /// TimeSpan
+        ///     TimeSpan
         /// </param>
         /// <returns>
-        /// RoundUp DateTime
+        ///     RoundUp DateTime
         /// </returns>
         public static DateTime RoundUpDiv(this DateTime dt, TimeSpan d)
         {
@@ -90,16 +106,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Usage: var roundedUp = date.RoundUp(TimeSpan.FromMinutes(15));
+        ///     Usage: var roundedUp = date.RoundUp(TimeSpan.FromMinutes(15));
         /// </summary>
         /// <param name="dt">
-        /// DateTime
+        ///     DateTime
         /// </param>
         /// <param name="d">
-        /// TimeSpan
+        ///     TimeSpan
         /// </param>
         /// <returns>
-        /// RoundUp DateTime
+        ///     RoundUp DateTime
         /// </returns>
         public static DateTime RoundUp(this DateTime dt, TimeSpan d)
         {
@@ -109,16 +125,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// var roundedDown = date.RoundDown(TimeSpan.FromMinutes(15)); // 2010/02/05 10:30:00
+        ///     var roundedDown = date.RoundDown(TimeSpan.FromMinutes(15)); // 2010/02/05 10:30:00
         /// </summary>
         /// <param name="dt">
-        /// DateTime
+        ///     DateTime
         /// </param>
         /// <param name="d">
-        /// TimeSpan
+        ///     TimeSpan
         /// </param>
         /// <returns>
-        /// RoundUp DateTime
+        ///     RoundUp DateTime
         /// </returns>
         public static DateTime RoundDown(this DateTime dt, TimeSpan d)
         {
@@ -127,17 +143,17 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Rounds to nearest.
+        ///     Rounds to nearest.
         ///     Usage: var roundedToNearest = date.RoundToNearest(TimeSpan.FromMinutes(15)); // 2010/02/05 10:30:00
         /// </summary>
         /// <param name="dt">
-        /// DateTime
+        ///     DateTime
         /// </param>
         /// <param name="d">
-        /// TimeSpan
+        ///     TimeSpan
         /// </param>
         /// <returns>
-        /// RoundUp DateTime
+        ///     RoundUp DateTime
         /// </returns>
         public static DateTime RoundToNearest(this DateTime dt, TimeSpan d)
         {
@@ -148,13 +164,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// The round to minute.
+        ///     The round to minute.
         /// </summary>
         /// <param name="time">
-        /// The time.
+        ///     The time.
         /// </param>
         /// <returns>
-        /// The <see cref="DateTime"/>.
+        ///     The <see cref="DateTime" />.
         /// </returns>
         public static DateTime RoundToMinute(this DateTime time)
         {
@@ -163,13 +179,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the time range.
+        ///     To the time range.
         /// </summary>
         /// <param name="dateRange">
-        /// The date range.
+        ///     The date range.
         /// </param>
         /// <returns>
-        /// The <see cref="TimeRange"/>.
+        ///     The <see cref="TimeRange" />.
         /// </returns>
         public static TimeRange ToTimeRange(this DateRange dateRange)
         {
@@ -182,16 +198,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the time range.
+        ///     To the time range.
         /// </summary>
         /// <param name="startTime">
-        /// The start time.
+        ///     The start time.
         /// </param>
         /// <param name="endTime">
-        /// The end time.
+        ///     The end time.
         /// </param>
         /// <returns>
-        /// The <see cref="TimeRange"/>.
+        ///     The <see cref="TimeRange" />.
         /// </returns>
         public static TimeRange ToTimeRange(this DateTime startTime, DateTime endTime)
         {
@@ -199,19 +215,19 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Ins the range.
+        ///     Ins the range.
         /// </summary>
         /// <param name="dateToCheck">
-        /// The date to check.
+        ///     The date to check.
         /// </param>
         /// <param name="startDate">
-        /// The start date.
+        ///     The start date.
         /// </param>
         /// <param name="endDate">
-        /// The end date.
+        ///     The end date.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public static bool InRange(this DateTime dateToCheck, DateTime startDate, DateTime endDate)
         {
@@ -223,37 +239,37 @@ namespace Foreshow.Helper
         // http://msdn.microsoft.com/en-us/library/system.diagnostics.stopwatch.elapsed(v=vs.110).aspx
 
         /// <summary>
-        /// To the elapsed time.
+        ///     To the elapsed time.
         /// </summary>
         /// <param name="timeSpan">
-        /// The time span.
+        ///     The time span.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string ToElapsedTime(this TimeSpan timeSpan)
         {
             return "{0:00} D:{1:00}:{2:00}:{3:00}.{4:00}".FormatString(
-                timeSpan.Days, 
-                timeSpan.Hours, 
-                timeSpan.Minutes, 
-                timeSpan.Seconds, 
+                timeSpan.Days,
+                timeSpan.Hours,
+                timeSpan.Minutes,
+                timeSpan.Seconds,
                 timeSpan.Milliseconds / 10);
         }
 
         /// <summary>
-        /// Compares a supplied date to the current date and generates a friendly English
+        ///     Compares a supplied date to the current date and generates a friendly English
         ///     comparison ("5 days ago", "5 days from now")
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="approximate">
-        /// When off, calculate timespan down to the second.
+        ///     When off, calculate timespan down to the second.
         ///     When on, approximate to the largest round unit of time.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string ToRelativeDateString(this DateTime value, bool approximate = true)
         {
@@ -276,9 +292,9 @@ namespace Foreshow.Helper
             if (timeSpan.Hours > 0)
             {
                 sb.AppendFormat(
-                    "{0}{1} {2}", 
-                    (sb.Length > 0) ? ", " : string.Empty, 
-                    timeSpan.Hours, 
+                    "{0}{1} {2}",
+                    (sb.Length > 0) ? ", " : string.Empty,
+                    timeSpan.Hours,
                     (timeSpan.Hours > 1) ? "hours" : "hour");
                 if (approximate)
                 {
@@ -289,9 +305,9 @@ namespace Foreshow.Helper
             if (timeSpan.Minutes > 0)
             {
                 sb.AppendFormat(
-                    "{0}{1} {2}", 
-                    (sb.Length > 0) ? ", " : string.Empty, 
-                    timeSpan.Minutes, 
+                    "{0}{1} {2}",
+                    (sb.Length > 0) ? ", " : string.Empty,
+                    timeSpan.Minutes,
                     (timeSpan.Minutes > 1) ? "minutes" : "minute");
                 if (approximate)
                 {
@@ -302,9 +318,9 @@ namespace Foreshow.Helper
             if (timeSpan.Seconds > 0)
             {
                 sb.AppendFormat(
-                    "{0}{1} {2}", 
-                    (sb.Length > 0) ? ", " : string.Empty, 
-                    timeSpan.Seconds, 
+                    "{0}{1} {2}",
+                    (sb.Length > 0) ? ", " : string.Empty,
+                    timeSpan.Seconds,
                     (timeSpan.Seconds > 1) ? "seconds" : "second");
                 if (approximate)
                 {
@@ -322,16 +338,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the friendly display.
+        ///     To the friendly display.
         /// </summary>
         /// <param name="timeSpan">
-        /// The time span.
+        ///     The time span.
         /// </param>
         /// <param name="maxNrOfElements">
-        /// The maximum nr of elements.
+        ///     The maximum nr of elements.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string ToFriendlyDisplay(this TimeSpan timeSpan, int maxNrOfElements = 3)
         {
@@ -348,34 +364,34 @@ namespace Foreshow.Helper
             var parts =
                 new[]
                     {
-                        Tuple.Create(TimeSpanElement.Day, timeSpan.Days), 
-                        Tuple.Create(TimeSpanElement.Hour, timeSpan.Hours), 
-                        Tuple.Create(TimeSpanElement.Minute, timeSpan.Minutes), 
-                        Tuple.Create(TimeSpanElement.Second, timeSpan.Seconds), 
+                        Tuple.Create(TimeSpanElement.Day, timeSpan.Days),
+                        Tuple.Create(TimeSpanElement.Hour, timeSpan.Hours),
+                        Tuple.Create(TimeSpanElement.Minute, timeSpan.Minutes),
+                        Tuple.Create(TimeSpanElement.Second, timeSpan.Seconds),
                         Tuple.Create(TimeSpanElement.Millisecond, timeSpan.Milliseconds)
                     }.SkipWhile(i => i.Item2 <= 0)
                     .Take(maxNrOfElements);
 
             return string.Join(
-                ", ", 
+                ", ",
                 parts.Select(p => string.Format("{0} {1}{2}", p.Item2, p.Item1, p.Item2 > 1 ? "s" : string.Empty)));
         }
 
         /// <summary>
-        /// To the readable string.
+        ///     To the readable string.
         /// </summary>
         /// <param name="span">
-        /// The span.
+        ///     The span.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string ToReadableString(this TimeSpan span)
         {
             var formatted = string.Format(
-                "{0}{1}{2}", 
-                (span.Days / 7) > 0 ? string.Format("{0:0} weeks, ", span.Days / 7) : string.Empty, 
-                span.Days % 7 > 0 ? string.Format("{0:0} days, ", span.Days % 7) : string.Empty, 
+                "{0}{1}{2}",
+                (span.Days / 7) > 0 ? string.Format("{0:0} weeks, ", span.Days / 7) : string.Empty,
+                span.Days % 7 > 0 ? string.Format("{0:0} days, ", span.Days % 7) : string.Empty,
                 span.Hours > 0 ? string.Format("{0:0} hours, ", span.Hours) : string.Empty);
 
             if (formatted.EndsWith(", "))
@@ -387,13 +403,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the readable timespan.
+        ///     Gets the readable timespan.
         /// </summary>
         /// <param name="ts">
-        /// The ts.
+        ///     The ts.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string GetReadableTimespan(this TimeSpan ts)
         {
@@ -401,9 +417,9 @@ namespace Foreshow.Helper
             // formats and its cutoffs based on totalseconds
             var cutoff = new SortedList<long, string>
                              {
-                                 { 60, "{3:S}" }, 
-                                 { 60 * 60, "{2:M}, {3:S}" }, 
-                                 { 24 * 60 * 60, "{1:H}, {2:M}" }, 
+                                 { 60, "{3:S}" },
+                                 { 60 * 60, "{2:M}, {3:S}" },
+                                 { 24 * 60 * 60, "{1:H}, {2:M}" },
                                  { long.MaxValue, "{0:D}, {1:H}" }
                              };
 
@@ -415,11 +431,11 @@ namespace Foreshow.Helper
 
             // use custom formatter to get the string
             return string.Format(
-                new HMSFormatter(), 
-                cutoff[cutoff.Keys[near]], 
-                ts.Days, 
-                ts.Hours, 
-                ts.Minutes, 
+                new HMSFormatter(),
+                cutoff[cutoff.Keys[near]],
+                ts.Days,
+                ts.Hours,
+                ts.Minutes,
                 ts.Seconds);
         }
 
@@ -448,13 +464,13 @@ namespace Foreshow.Helper
             }
 
             /// <summary>
-            /// Initializes a new instance of the <see cref="HMSFormatter"/> class.
+            ///     Initializes a new instance of the <see cref="HMSFormatter" /> class.
             /// </summary>
             /// <param name="plural">
-            /// The plural.
+            ///     The plural.
             /// </param>
             /// <param name="singular">
-            /// The singular.
+            ///     The singular.
             /// </param>
             private HMSFormatter(string plural, string singular)
             {
@@ -463,21 +479,21 @@ namespace Foreshow.Helper
             }
 
             /// <summary>
-            /// Converts the value of a specified object to an equivalent string representation using specified format and
+            ///     Converts the value of a specified object to an equivalent string representation using specified format and
             ///     culture-specific formatting information.
             /// </summary>
             /// <param name="format">
-            /// A format string containing formatting specifications.
+            ///     A format string containing formatting specifications.
             /// </param>
             /// <param name="arg">
-            /// An object to format.
+            ///     An object to format.
             /// </param>
             /// <param name="formatProvider">
-            /// An object that supplies format information about the current instance.
+            ///     An object that supplies format information about the current instance.
             /// </param>
             /// <returns>
-            /// The string representation of the value of <paramref name="arg"/>, formatted as specified by
-            ///     <paramref name="format"/> and <paramref name="formatProvider"/>.
+            ///     The string representation of the value of <paramref name="arg" />, formatted as specified by
+            ///     <paramref name="format" /> and <paramref name="formatProvider" />.
             /// </returns>
             public string Format(string format, object arg, IFormatProvider formatProvider)
             {
@@ -514,14 +530,14 @@ namespace Foreshow.Helper
             }
 
             /// <summary>
-            /// Returns an object that provides formatting services for the specified type.
+            ///     Returns an object that provides formatting services for the specified type.
             /// </summary>
             /// <param name="formatType">
-            /// An object that specifies the type of format object to return.
+            ///     An object that specifies the type of format object to return.
             /// </param>
             /// <returns>
-            /// An instance of the object specified by <paramref name="formatType"/>, if the
-            ///     <see cref="T:System.IFormatProvider"/> implementation can supply that type of object; otherwise, null.
+            ///     An instance of the object specified by <paramref name="formatType" />, if the
+            ///     <see cref="T:System.IFormatProvider" /> implementation can supply that type of object; otherwise, null.
             /// </returns>
             public object GetFormat(Type formatType)
             {
@@ -536,22 +552,22 @@ namespace Foreshow.Helper
             /// <summary>
             ///     The millisecond.
             /// </summary>
-            Millisecond, 
+            Millisecond,
 
             /// <summary>
             ///     The second.
             /// </summary>
-            Second, 
+            Second,
 
             /// <summary>
             ///     The minute.
             /// </summary>
-            Minute, 
+            Minute,
 
             /// <summary>
             ///     The hour.
             /// </summary>
-            Hour, 
+            Hour,
 
             /// <summary>
             ///     The day.
