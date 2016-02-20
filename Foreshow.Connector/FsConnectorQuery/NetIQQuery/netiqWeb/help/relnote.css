@@ -1,0 +1,238 @@
+/* Default style for links */
+a:active  { color: #ff9933}
+a:hover   { color: #FF9933}
+a:link    { color: #6666CC}
+a:visited { color: #3366CC}
+
+
+/* Footnote numbers style */
+span.Footnote
+{
+  font-size: small;
+  vertical-align: super
+}
+
+/* Default style */
+BODY  {
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-style : normal;
+	font-size : 8pt;
+	margin-top: -1;
+	background-color : #ffffff;
+}
+
+IMG.banner {
+	margin-left: -.1in;
+}
+
+/* NetIQ Document Styles */
+p.pBODY  {
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-style : normal;
+	color : Black;
+	text-align : left;
+	text-decoration : none;
+	margin-right : .1in;
+	margin-left : 0;
+	margin-top : .2;
+	font-size : 9pt;
+	}
+div.pNumberedSmartList1
+	{
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 9pt;
+	margin-left:    -.09in;
+	margin-top:     .75em;	
+	margin-bottom:  0em;
+	}	
+div.pBulletSmartList1
+	{
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 9pt;
+	list-style:     square;
+	margin-left:    -.12in;
+	margin-top:     .75em;	
+	margin-bottom:  0em;	
+	}
+div.pCellBulletSmartList1
+	{
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 8pt;
+	list-style:     square;
+	margin-left:    -.12in;
+	margin-top:     .25em;	
+	margin-bottom:  .15em;	
+	}
+.pBulletText
+	{
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.pCellBody
+	{
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 8pt;
+	margin-top:      .15em;	
+	margin-bottom:   .25em;	
+	}
+.pCellCode
+	{
+	font-family: Lucida Console, Courier New, Courier;
+	}
+
+.pCellHeading
+	{  
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 8pt;
+	font-weight: bold; 
+	}
+.pCellStep
+	{
+	margin-left:    -.15in;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.pPreformatted
+	{
+	font-family: Lucida Console, Courier New, Courier;
+	font-size: 8pt;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+.pCode
+	{
+	font-family: Lucida Console, Courier New, Courier;
+	font-size: 90%;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+h2.pHeading1
+	{
+	font-family : 	Verdana, Arial, Helvetica, sans-serif;
+	font-size : 	13pt;
+	font-weight : 	bold;
+	margin-top:	12.pt;
+	margin-left : 	0;
+	margin-bottom : 6pt;
+	}
+
+h3.pHeading2
+	{
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 10pt;
+	font-weight : bold;
+	margin-left : 0in;
+	margin-top : 12pt;
+	margin-bottom : 6pt;
+	}
+
+h3.pHeading2SameTopic
+	{
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 10pt;
+	font-weight : bold;
+	margin-left : 0in;
+	margin-top : 12pt;
+	margin-bottom : 6pt;
+	}
+h4.pHeading3  {
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 9pt;
+	font-weight : bold;
+	margin-left : 0in;
+	margin-top : 14pt;
+	margin-bottom : 6pt;
+	}
+.legal	{
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size: 8pt;
+	}
+p.pNote
+	{ 
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 9pt;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.pPreformatted
+	{
+	font-family: Lucida Console, Courier New, Courier;
+	font-size: 100%;
+	margin-top: 0em;	
+	margin-bottom: 0em;	
+	}
+ul.pStepBullet
+	{
+	list-style:     square;
+	margin-left:    0in;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+p.pStepCode
+	{ 
+	font-family: Lucida Console, Courier New, Courier;
+	margin-left:    -.09in;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.pStepNote
+	{ 
+	margin-top:      .75em;	
+	margin-left:    -.09in;
+	margin-bottom:  0em;	
+	}
+.pStepTip
+	{ 
+	margin-left:    -.09in;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.pStepText
+	{ 
+	margin-left:    -.09in;
+	margin-top:      .75em;	
+	margin-bottom:  0em;	
+	}
+.pTOC1
+	{
+	color : #636563;
+	font-family : verdana, arial, helvetica, sans-serif;
+	font-size : 8pt;
+	font-weight : bold;
+	margin-top: 4pt;
+	margin-bottom: 6pt;
+	margin-left : .1in;
+	text-decoration : none;
+	}
+
+.pTOC2
+	{  font-size: 8pt}
+.pTOC3
+	{  font-size: 8pt}
+.pTOC4
+	{  font-size: 8pt}
+
+
+/* Character Styles */
+
+.cBold
+	{ 
+	font-weight: bold; 
+	}
+.cBookTitle
+	{ 
+	font-style: italic; 
+	}
+.ccell-code 
+	{
+	font-size: 6pt
+	font-family: Lucida Console, Courier New, Courier;
+	}
+.cCode {
+	font-family: Lucida Console, Courier New, Courier;
+	}
+.cCodeEmphasis { font-style: italic }
+.cCodeStrong { font-weight: bold }
+.cEmphasis { font-style: italic }
+.cstep_number { font-weight: bold }

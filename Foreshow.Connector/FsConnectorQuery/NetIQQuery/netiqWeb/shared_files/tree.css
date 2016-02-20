@@ -1,0 +1,55 @@
+<style>
+BODY
+{
+    CURSOR: default;
+    FONT-FAMILY: arial, Verdana;
+    FONT-SIZE: small;
+    FONT-WEIGHT: normal
+}
+H1
+{
+    COLOR: paleturquoise;
+    FONT-SIZE: small;
+    FONT-WEIGHT: normal;
+    MARGIN-BOTTOM: 0px;
+    MARGIN-TOP: 10px
+}
+UL#ulRoot
+{
+    DISPLAY: list-item;
+    FONT-FAMILY: arial;
+    FONT-SIZE: small;
+    FONT-WEIGHT: normal;
+    MARGIN-LEFT: 8px;
+    MARGIN-RIGHT: 15px;
+    MARGIN-TOP: 5px
+}
+UL.clsShown
+{
+    DISPLAY: list-item;
+    FONT-SIZE: small
+}
+A
+{
+    COLOR: black;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: xx-small;
+    FONT-WEIGHT: normal;
+    TEXT-DECORATION: none
+}
+A:hover
+{
+    COLOR: mediumblue;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: xx-small;
+    FONT-WEIGHT: normal;
+    TEXT-DECORATION: underline
+}
+.highlight_old
+{
+    COLOR: mediumblue;
+    FONT-FAMILY: Arial, Verdana;
+    FONT-SIZE: larger;
+    TEXT-DECORATION: underline
+}
+</style>");

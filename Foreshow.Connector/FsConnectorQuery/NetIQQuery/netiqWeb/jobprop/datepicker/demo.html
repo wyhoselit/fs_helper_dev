@@ -1,0 +1,58 @@
+<html>
+<head>
+<title></title>
+<link type="text/css" rel="StyleSheet" href="css/datepicker.css">
+<script type="text/javascript" src="js/datepicker.js"></script>
+
+</head>
+<body>
+
+<script type="text/javascript">
+/*
+var dstring = "2/30/75";
+var dstring2 = "2/3/76";
+
+var j = new Date(dstring);
+var j2 = new Date(dstring2);
+
+if (j > j2)
+	alert("day1 is bigger");
+else if (j2 > j)
+	alert("day2 is bigger");
+else
+	alert("day2 is equal to day1");
+*/	
+//alert(j.toUTCString());
+var d = new Date();
+var dp = new DatePicker(d);
+dp.setShowNone(false);
+dp.setShowToday(false);
+document.body.appendChild(dp.create());
+dp.onchange = datePickerChanged;
+
+function datePickerChanged()
+{
+	szDate = toMMDDYY(dp.getDate());
+alert(szDate);
+	//update the date field
+	try
+	{
+	}
+	catch(e)
+	{
+	}
+
+}
+function toMMDDYY(d)
+{
+  var szDate;
+  //alert(d);
+  szDate = (d.getMonth() + 1) + "/";
+  szDate += d.getDate() + "/";
+  szDate += d.getFullYear();
+  return(szDate);
+}
+</script>
+<INPUT id=button1 type=button value=Button name=button1>
+</body>
+</html>

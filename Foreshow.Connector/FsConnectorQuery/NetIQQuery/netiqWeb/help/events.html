@@ -1,0 +1,424 @@
+
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <meta name="GENERATOR" content="Quadralay WebWorks Publisher 2003 for FrameMaker 8.0.8.2296" />
+    <meta name="TEMPLATEBASE" content="Release Notes ORANGE Template Version 3.0" />
+    <title>AppManager Web Console Help</title>
+    <link rel="StyleSheet" href="relnote.css" type="text/css" />
+  </head>
+
+<!-- BEGIN BODY --------------------------------------------------------- -->
+
+<body bgcolor="#ffffff">
+<table border="0" width="430" cellspacing="0" cellpadding="0">
+<!-- Content ------------------------------------------------------------ -->
+<tr><td></td></tr>
+<tr>
+<td width="430">
+<a name="wp1048753"> </a><h2 class="pHeading1">
+Events Page 
+</h2>
+<hr>
+<a name="wp1049336"> </a><p class="pBody">
+The Events page lists all events related to the active view. For example, if the Master view is active, all events are listed; if the IIS view is active, only events raised by IIS Knowledge Script jobs are listed. 
+</p>
+<a name="wp1049941"> </a><p class="pBody">
+Subtopics include:
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1049939"> </a><div class="pBulletSmartList1"><li><a  href="events.html#wp1049559">Connecting to a repository</a></li></div>
+<a name="wp1049955"> </a><div class="pBulletSmartList1"><li><a  href="events.html#wp1049583">Selecting a view</a></li></div>
+<a name="wp1049960"> </a><div class="pBulletSmartList1"><li><a  href="events.html#wp1049588">How list items are displayed</a></li></div>
+<a name="wp1049965"> </a><div class="pBulletSmartList1"><li><a  href="events.html#wp1049644">Filtering list items</a></li></div>
+<a name="wp1049970"> </a><div class="pBulletSmartList1"><li><a  href="events.html#wp1049762">Viewing event details</a></li></div>
+<a name="wp1049975"> </a><div class="pBulletSmartList1"><li><a  href="events.html#wp1049841">Initiating actions</a></li></div>
+</ul></div>
+<a name="wp1049332"> </a><p class="pBody">
+The initial view of the Events page displays a list of parent events and provides eleven columns of information: </p><div align="left">
+<table border="1" cellpadding="2" cellspacing="1">
+  <caption></caption>
+  <tr align="left" valign="baseline">    <th class="pCellHeading"><a name="wp1049355"> </a>
+This Column
+
+</th>
+    <th class="pCellHeading"><a name="wp1049357"> </a>
+Lists this information
+
+</th>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049359"> </a><p>
+Count
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049549"> </a><p>
+The number of child events under each parent event. 
+
+</p>
+<a name="wp1049550"> </a><p>
+The first event raised by a Knowledge Script job generates a 
+parent event entry and a child event entry. Subsequent 
+events raised by the same job generate additional child event 
+entries under the same parent event. 
+
+</p>
+<a name="wp1049361"> </a><p>
+Click the (+) sign or the number to display the list of child 
+events for a parent event entry. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049363"> </a><p>
+Severity
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049365"> </a><p>
+The severity level of the events, including the graphical and 
+numerical indicators. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049367"> </a><p>
+Event ID
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049529"> </a><p>
+The ID number of the parent event. Click the parent ID 
+number to display a list of the child events and IDs.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049371"> </a><p>
+Comments
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049512"> </a><p>
+Whether a comment exists for the parent event and/or any of 
+its children. The icon contains an exclamation mark (!) if a 
+comment exists. 
+
+</p>
+<a name="wp1049373"> </a><p>
+Click the Comment icon to display a list of child events. Edit 
+the comments field as necessary.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049375"> </a><p>
+Job ID
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049501"> </a><p>
+The Job ID of the Knowledge Script job that raised the event. 
+
+</p>
+<a name="wp1049377"> </a><p>
+Click the Job ID number to display a list of child jobs, and the 
+details of the parent job. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049379"> </a><p>
+Computer
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049488"> </a><p>
+The computer where the event was raised. Click the 
+computer name to list detailed information about that 
+computer. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049383"> </a><p>
+Knowledge Script
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049385"> </a><p>
+Knowledge Script that raised the event.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049417"> </a><p>
+Last Occurred
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049419"> </a><p>
+Most recent occurrence of the event. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049387"> </a><p>
+Last Message
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049389"> </a><p>
+Most recent message explaining why the event was raised. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049391"> </a><p>
+Status
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049451"> </a><p>
+The current state of the event. An event can have the 
+following states: 
+
+</p>
+<div class="pCellBulletSmartList1"><ul class="pCellBulletSmartList1">
+<a name="wp1049452"> </a><div class="pCellBulletSmartList1"><li><b class="cBold">Open</b>: the event has been detected, and no one has responded by acknowledging the event </li></div>
+<a name="wp1049453"> </a><div class="pCellBulletSmartList1"><li><b class="cBold">Acknowledged</b>: the event has been acknowledged </li></div>
+<a name="wp1049393"> </a><div class="pCellBulletSmartList1"><li><b class="cBold">Closed</b>: the event was acknowledged, and then closed </li></div>
+</ul></div>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049395"> </a><p>
+Actions
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049434"> </a><p>
+Button to acknowledge or close the event. Check box to 
+select the event for inclusion in multiple actions. 
+
+</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp1049559"> </a><h3 class="pHeading2SameTopic">
+Connecting to a repository 
+</h3>
+
+<a name="wp1049346"> </a><p class="pBody">
+The Repository menu allows you to connect to a different AppManager repository. You can choose from repositories to which you have already established connections, or you can initiate a connection to a new repository. </p><div align="left"><img src="Images/ReposMenub.gif" height="106" width="391" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp1049576"> </a><p class="pBody">
+To reconnect to a repository: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1049577"> </a><div class="pNumberedSmartList1"><li>Click the Selection arrow on the Repository menu. </li></div>
+<a name="wp1049578"> </a><div class="pNumberedSmartList1"><li>Click the repository name. </li></div>
+</ol></div>
+<a name="wp1049579"> </a><p class="pBody">
+To establish a connection to a new repository: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1049580"> </a><div class="pNumberedSmartList1"><li>Click the Selection arrow on the Repository menu. </li></div>
+<a name="wp1049581"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">Configure</b> to start the Configure Repositories wizard. </li></div>
+</ol></div>
+<a name="wp1049583"> </a><h3 class="pHeading2SameTopic">
+Selecting a view 
+</h3>
+
+<a name="wp1049584"> </a><p class="pBody">
+To select a different view: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1049585"> </a><div class="pNumberedSmartList1"><li>Click the Selection arrow on the View menu. </li></div>
+<a name="wp1049586"> </a><div class="pNumberedSmartList1"><li>Click the view name. </li></div>
+</ol></div>
+<a name="wp1049588"> </a><h3 class="pHeading2SameTopic">
+How list items are displayed 
+</h3>
+
+<a name="wp1049589"> </a><p class="pBody">
+By default, the Events page lists only the first ten items in any view. If a view contains more items than can be displayed at one time based on the preference setting, use the links below the list to display additional information. 
+</p>
+<a name="wp1049347"> </a><p class="pBody">
+Click <b class="cBold">preferences</b> on the Navigation bar to set preferences for the number of rows to be displayed at one time. 
+</p>
+<a name="wp1049644"> </a><h3 class="pHeading2SameTopic">
+Filtering list items 
+</h3>
+
+<a name="wp1049645"> </a><p class="pBody">
+You can filter list items for the Events page in order to view specific subsets of the data available to this page. For example, the Events list can be filtered by event status, event severity, and computers on which events were raised. 
+</p>
+<a name="wp1049348"> </a><p class="pBody">
+By default, the Filtered by menu provides two commands: </p><div align="left">
+<table border="1" cellpadding="2" cellspacing="1">
+  <caption></caption>
+  <tr align="left" valign="baseline">    <th class="pCellHeading"><a name="wp1049659"> </a>
+This command
+
+</th>
+    <th class="pCellHeading"><a name="wp1049661"> </a>
+Does this
+
+</th>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049663"> </a><p>
+Show All
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049665"> </a><p>
+Removes all filtering from the list.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049667"> </a><p>
+Edit Filters
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049669"> </a><p>
+Opens the Edit Filters dialog box.
+
+</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp1049688"> </a><p class="pBody">
+To create a new filter: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1049689"> </a><div class="pNumberedSmartList1"><li>From the Filtered by menu, select <b class="cBold">Edit Filters</b>. </li></div>
+<a name="wp1049690"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">Add. </b></li></div>
+<a name="wp1049691"> </a><div class="pNumberedSmartList1"><li>Type a name for the new filter. </li></div>
+<a name="wp1049692"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+<a name="wp1049693"> </a><div class="pNumberedSmartList1"><li>Select filtering criteria (click either the checkbox or link for each criterion you want to apply). </li></div>
+<a name="wp1049694"> </a><div class="pNumberedSmartList1"><li>Select values for the filtering criteria. For example, if you are filtering the list by event status, possible values are Open, Acknowledged and Closed. </li></div>
+<a name="wp1049695"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+<a name="wp1049696"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+</ol></div>
+<a name="wp1049697"> </a><p class="pBody">
+The new filter is added to the Filtered by menu. 
+</p>
+<a name="wp1049698"> </a><p class="pBody">
+To edit an existing filter: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1049699"> </a><div class="pNumberedSmartList1"><li>From the Filtered by menu, select <b class="cBold">Edit Filters</b>. </li></div>
+<a name="wp1049700"> </a><div class="pNumberedSmartList1"><li>From the Filters menu, select the filter you want to edit. </li></div>
+<a name="wp1049701"> </a><div class="pNumberedSmartList1"><li>Deselect a criterion to remove it from the filter. </li></div>
+<a name="wp1049702"> </a><div class="pNumberedSmartList1"><li>Click the link in the criterion to change it&#39;s value. Select any new value you want to apply. Deselect any value you want to remove. </li></div>
+<a name="wp1049703"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b> to close each open dialog box. </li></div>
+</ol></div>
+<a name="wp1049704"> </a><p class="pBody">
+To delete an existing filter: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1049705"> </a><div class="pNumberedSmartList1"><li>From the Filtered by menu, select <b class="cBold">Edit Filters</b>. </li></div>
+<a name="wp1049706"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">Delete</b>. </li></div>
+<a name="wp1049707"> </a><div class="pNumberedSmartList1"><li>From the Filters menu, select the filter you want to delete. </li></div>
+<a name="wp1049708"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+<a name="wp1049349"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+</ol></div>
+<a name="wp1049750"> </a><p class="pBody">
+To apply a filter: 
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1049350"> </a><div class="pBulletSmartList1"><li>From the Filtered by menu, select the filter you want to apply to the list. </li></div>
+</ul></div>
+<a name="wp1049762"> </a><h3 class="pHeading2SameTopic">
+Viewing event details 
+</h3>
+
+<a name="wp1049763"> </a><p class="pBody">
+The first event raised by a Knowledge Script job generates a parent event entry and one child event entry. Subsequent events raised by the same job generate additional child event entries under the same parent event. The Count column includes a number indicating how many child events exist under each parent. The number serves as a link to the list of child events. 
+</p>
+<a name="wp1049764"> </a><p class="pBody">
+To view the details of event entries: 
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1049765"> </a><div class="pBulletSmartList1"><li>In the count column, click either <span style="font-weight: bold">+</span> or <b class="cBold">the number link</b>. </li></div>
+</ul></div>
+<a name="wp1050048"> </a><p class="pBody">
+A page opens listing the child events of that parent, and the details of the parent event.</p><div align="left"><img src="Images/eventsPage1.gif" height="359" width="548" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp1050059"> </a><p class="pBody">
+To the right of it appear the details of the parent event and any comments you care to add about this event..</p><div align="left"><img src="Images/eventsPage24.gif" height="531" width="357" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp1049798"> </a><p class="pBody">
+To view the details of a child event: 
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1049799"> </a><div class="pBulletSmartList1"><li>Click either the <b class="cBold">Event ID number</b> or the <b class="cBold">Comment icon</b>. </li></div>
+</ul></div>
+<a name="wp1049813"> </a><p class="pBody">
+The event is highlighted, and the details of the event are displayed in the right pane.
+</p>
+<a name="wp1049825"> </a><p class="pBody">
+To add comments to an event: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1049826"> </a><div class="pNumberedSmartList1"><li>Type comments in the Comments field. </li></div>
+<a name="wp1049352"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">Update Comments</b>. </li></div>
+</ol></div>
+<a name="wp1049841"> </a><h3 class="pHeading2SameTopic">
+Initiating actions 
+</h3>
+
+<a name="wp1049842"> </a><p class="pBody">
+The Events page allows you to acknowledge, close, and delete events. Those actions may be initiated against single or multiple events. 
+</p>
+<a name="wp1049843"> </a><p class="pBody">
+An open event must be acknowledged before any further action can be initiated against it. An acknowledged event must be closed before any further action can be initiated against it. A closed event may be deleted. 
+</p>
+<a name="wp1049844"> </a><p class="pBody">
+Actions can be initiated against single events by clicking the appropriate icon in the Actions column, or by selecting the event and clicking one of the commands below the list. 
+</p>
+<a name="wp1049794"> </a><p class="pBody">
+Actions can be initiated against multiple events by selecting the events and clicking one of the commands below the list or the corresponding icon in the Actions column</p><div align="left"><img src="Images/eventsPage34.gif" height="224" width="530" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp1049795"> </a><p class="pBody">
+
+</p>
+<a name="wp1049796"> </a><p class="pBody">
+
+</p>
+<hr>
+   </td>
+</tr>
+<!-- Logo ------------------------------------------------------------- -->
+<table border="0" width="430" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com" target="_blank">NetIQ Corporation</a><br>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br>
+     <p class="legal">Copyright ©1995-2004 NetIQ Corporation.
+All rights reserved. <a href="legal.html">Legal notice</a></p>
+    </span>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
+

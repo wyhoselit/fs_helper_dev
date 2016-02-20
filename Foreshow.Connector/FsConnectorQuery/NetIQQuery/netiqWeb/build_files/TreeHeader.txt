@@ -1,0 +1,25 @@
+<% 
+	Response.CacheControl = "Private" 
+	Response.Buffer = FALSE
+	Response.Expires = 0 
+%>
+
+<SCRIPT RUNAT="SERVER" LANGUAGE="VBScript">	    	
+    'response.Expires = 0
+    'response.Buffer  = False
+    'response.Clear
+    'response.contentType = Session("ImageType")
+    'response.BinaryWrite Session("ImageBytes")
+    'Session("ImageType") = ""
+    'Session("ImageBytes") = ""
+    'response.End
+</SCRIPT>
+
+<html>
+<SCRIPT language=JScript src="foldernav.js" type=text/javascript></SCRIPT>
+<link MEDIA="print,screen" rel=Stylesheet href="%%REPLACESTYLESHEET%%">
+<head>
+
+<title>%%TITLE%%</title>
+</head>
+

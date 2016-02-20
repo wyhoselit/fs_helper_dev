@@ -1,0 +1,51 @@
+/* Default Style for Links */
+a:active  { color: #ff9933}
+a:hover   { color: #ff9933}
+
+A.nav1 {
+	color : #636563;
+	font-family : verdana, arial, helvetica, sans-serif;
+	font-size : 8pt;
+	font-weight : bold;
+	text-decoration : none;
+}
+
+.nav1:hover {
+	color : #ff9933;
+}
+
+/* Default Style */
+body
+{
+	font-family : Verdana, Arial, Helvetica, sans-serif;
+	font-size : 8pt;
+	background-color : #ffffff;
+}
+
+/* NetIQ Document Styles */
+
+.pTOC1
+	{
+	color : #636563;
+	font-family : verdana, arial, helvetica, sans-serif;
+	font-size : 8pt;
+	font-weight : bold;
+	margin-top: 4pt;
+	margin-bottom: 6pt;
+	margin-left : .1in;
+	text-decoration : none;
+	}
+.pTOC2
+	{  font-size: 8pt}
+.pTOC3
+	{  font-size: 8pt}
+.pTOC4
+	{  font-size: 8pt}
+
+
+/* Character Styles */
+
+.cBold
+	{ 
+	font-weight: bold; 
+	}

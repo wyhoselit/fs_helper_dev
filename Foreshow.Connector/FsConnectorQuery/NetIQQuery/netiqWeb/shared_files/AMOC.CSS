@@ -1,0 +1,131 @@
+<style>
+TABLE
+{
+    mso-displayed-decimal-separator: "\.";
+    mso-displayed-thousand-separator: "\,"
+}
+COL
+{
+    mso-width-source: auto
+}
+BR
+{
+    mso-data-placement: same-cell
+}
+.TableHeader
+{
+    BACKGROUND-COLOR: #0073aa;
+    BACKGROUND-IMAGE: none;
+    BACKGROUND-REPEAT: repeat;
+    BORDER-BOTTOM: #bfbfbf thin groove;
+    BORDER-LEFT: #bfbfbf thin groove;
+    BORDER-RIGHT: #bfbfbf thin groove;
+    BORDER-TOP: #bfbfbf thin groove;
+    COLOR: white;
+    FONT-FAMILY: Verdana, Arial;
+    FONT-SIZE: smaller;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: bold;
+    MARGIN: 0px 0px 0pt;
+    PADDING-BOTTOM: 1pt;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 2px;
+    PADDING-TOP: 1px;
+    TEXT-ALIGN: left;
+    mso-style-parent: style0;
+    mso-pattern: #9999FF none
+}
+.BoldText
+{
+    BACKGROUND-COLOR: black;
+    COLOR: white;
+    FONT-FAMILY: Verdana, Arial;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    TEXT-DECORATION: underline
+}
+.Header1
+{
+    COLOR: blue;
+    FONT-FAMILY: Verdana, Arial;
+    MARGIN-BOTTOM: 8pt
+}
+.Header2
+{
+    COLOR: black;
+    FONT-FAMILY: Verdana, Arial;
+    FONT-STYLE: italic;
+    FONT-WEIGHT: bold;
+    MARGIN-BOTTOM: -4pt
+}
+.TableBodyEven
+{
+    BACKGROUND-COLOR: whitesmoke;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Verdana, Arial;
+    FONT-SIZE: smaller;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.TableBodyOdd
+{
+    BACKGROUND-COLOR: lightgrey;
+    BORDER-BOTTOM: #7f7f7f 1pt solid;
+    BORDER-LEFT: #7f7f7f 1pt solid;
+    BORDER-RIGHT: #7f7f7f 1pt solid;
+    BORDER-TOP: #7f7f7f 1pt solid;
+    COLOR: black;
+    FONT-FAMILY: Verdana, Arial;
+    FONT-SIZE: smaller;
+    FONT-WEIGHT: normal;
+    MARGIN-LEFT: 0px;
+    MARGIN-RIGHT: 0px;
+    PADDING-BOTTOM: 2px;
+    PADDING-LEFT: 2px;
+    PADDING-RIGHT: 5px;
+    PADDING-TOP: 2px;
+    TEXT-ALIGN: right
+}
+.SummaryStyle
+{
+    BACKGROUND-COLOR: oldlace;
+    BORDER-BOTTOM: gray 1pt ridge;
+    BORDER-LEFT: gray 1pt ridge;
+    BORDER-RIGHT: gray 1pt ridge;
+    BORDER-TOP: gray 1pt ridge;
+    FONT-FAMILY: Arial;
+    PADDING-TOP: 5px
+}
+H1
+{
+    FONT-FAMILY: Verdana;
+    FONT-SIZE: larger
+}
+.Table
+{
+    BACKGROUND-COLOR: transparent;
+    BORDER-BOTTOM: silver outset;
+    BORDER-LEFT: silver outset;
+    BORDER-RIGHT: silver outset;
+    BORDER-TOP: silver outset;
+    FONT-FAMILY: Arial, sans-serif;
+    FONT-STYLE: normal;
+    FONT-WEIGHT: normal;
+    MARGIN: 0px;
+    PADDING-BOTTOM: 0px;
+    PADDING-LEFT: 0px;
+    PADDING-RIGHT: 0px;
+    PADDING-TOP: 0px;
+    mso-style-parent: style0;
+    mso-font-charset: 0
+}
+</style>");

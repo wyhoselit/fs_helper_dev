@@ -1,0 +1,8 @@
+
+<html>
+<link MEDIA="print,screen" rel=Stylesheet href=%%REPLACESTYLESHEET%%>
+<head>
+
+<title>%%TITLE%%</title>
+</head>
+

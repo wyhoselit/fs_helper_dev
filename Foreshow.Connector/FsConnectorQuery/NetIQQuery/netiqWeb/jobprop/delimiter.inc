@@ -1,0 +1,5 @@
+<%
+DELIMITER=Chr(6)
+DELIMITER2=Chr(7)
+DELIMITER3=Chr(8)
+%>

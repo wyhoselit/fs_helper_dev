@@ -1,0 +1,384 @@
+
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <meta name="GENERATOR" content="Quadralay WebWorks Publisher 2003 for FrameMaker 8.0.8.2296" />
+    <meta name="TEMPLATEBASE" content="Release Notes ORANGE Template Version 3.0" />
+    <title>AppManager Web Console Help</title>
+    <link rel="StyleSheet" href="relnote.css" type="text/css" />
+  </head>
+
+<!-- BEGIN BODY --------------------------------------------------------- -->
+
+<body bgcolor="#ffffff">
+<table border="0" width="430" cellspacing="0" cellpadding="0">
+<!-- Content ------------------------------------------------------------ -->
+<tr><td></td></tr>
+<tr>
+<td width="430">
+<a name="wp1049796"> </a><h2 class="pHeading1">
+Jobs Page 
+</h2>
+<hr>
+<a name="wp1049950"> </a><p class="pBody">
+The Jobs page provides access to all Knowledge Script jobs listed in the AppManager repository to which you are connected. 
+</p>
+<a name="wp1050293"> </a><p class="pBody">
+Subtopics include:
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1050291"> </a><div class="pBulletSmartList1"><li><a  href="jobs.html#wp1050119">Connecting to a repository</a></li></div>
+<a name="wp1050307"> </a><div class="pBulletSmartList1"><li><a  href="jobs.html#wp1050130">Selecting a view</a></li></div>
+<a name="wp1050312"> </a><div class="pBulletSmartList1"><li><a  href="jobs.html#wp1050137">How list items are displayed</a></li></div>
+<a name="wp1050317"> </a><div class="pBulletSmartList1"><li><a  href="jobs.html#wp1050145">Filtering list items</a></li></div>
+<a name="wp1050329"> </a><div class="pBulletSmartList1"><li><a  href="jobs.html#wp1050208">Viewing job details</a></li></div>
+<a name="wp1050334"> </a><div class="pBulletSmartList1"><li><a  href="jobs.html#wp1050246">Initiating actions</a></li></div>
+<a name="wp1050339"> </a><div class="pBulletSmartList1"><li><a  href="jobs.html#wp1050272">Starting a Knowledge Script job</a></li></div>
+</ul></div>
+<a name="wp1049951"> </a><p class="pBody">
+The Jobs page lists all Knowledge Script jobs related to the active view. For example, If the Master view is active, all Knowledge Script jobs are listed; if the SQL view is active, only SQL Knowledge Script jobs are listed. 
+</p>
+<a name="wp1050022"> </a><p class="pBody">
+The initial view of the Jobs page displays a list of parent jobs and provides eight columns of information: </p><div align="left">
+<table border="1" cellpadding="2" cellspacing="1">
+  <caption></caption>
+  <tr align="left" valign="baseline">    <th class="pCellHeading"><a name="wp1049968"> </a>
+This Column
+
+</th>
+    <th class="pCellHeading"><a name="wp1049970"> </a>
+Lists this information
+
+</th>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049972"> </a><p>
+Count
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049974"> </a><p>
+The number of child events under each parent event. 
+
+</p>
+<a name="wp1049975"> </a><p>
+The first event raised by a Knowledge Script job generates a 
+parent event entry and a child event entry. Subsequent 
+events raised by the same job generate additional child event 
+entries under the same parent event. 
+
+</p>
+<a name="wp1049976"> </a><p>
+Click the (+) sign or the number to display the list of child 
+events for a parent event entry. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049978"> </a><p>
+Status
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050029"> </a><p>
+The status of the job: 
+
+</p>
+<div class="pCellBulletSmartList1"><ul class="pCellBulletSmartList1">
+<a name="wp1050030"> </a><div class="pCellBulletSmartList1"><li>Running: the job is currently running </li></div>
+<a name="wp1050031"> </a><div class="pCellBulletSmartList1"><li>Stopped: the job is currently stopped </li></div>
+<a name="wp1050032"> </a><div class="pCellBulletSmartList1"><li>Pending: the job is waiting to start, or paused before stopping </li></div>
+<a name="wp1050033"> </a><div class="pCellBulletSmartList1"><li>Error: the job has encountered an error </li></div>
+<a name="wp1049980"> </a><div class="pCellBulletSmartList1"><li>Closed: the job is no longer in use. Closed jobs are available for historical purposes, and can be reopened </li></div>
+</ul></div>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1049982"> </a><p>
+Job ID
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1049984"> </a><p>
+The ID number of the parent job. Click the parent ID number 
+to display a list of the child jobs and IDs.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050000"> </a><p>
+Knowledge Script
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050002"> </a><p>
+The name of the Knowledge Script that describes the job 
+parameters.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050062"> </a><p>
+Submitted
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050064"> </a><p>
+Date and time when the job was first started. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050066"> </a><p>
+Stopped
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050087"> </a><p>
+Date and time the job was stopped. Jobs that are running 
+with a regular schedule display n/a as the stop time. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050012"> </a><p>
+User
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050014"> </a><p>
+The account name that was used to login to the AppManager 
+repository for the session during which the job was started. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050019"> </a><p>
+Actions
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050021"> </a><p>
+Button to acknowledge or close the event. Check box to 
+select the event for inclusion in multiple actions. 
+
+</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp1050119"> </a><h3 class="pHeading2SameTopic">
+Connecting to a repository 
+</h3>
+
+<a name="wp1050120"> </a><p class="pBody">
+The Repository menu allows you to connect to a different AppManager repository. You can choose from repositories to which you have already established connections, or you can initiate a connection to a new repository. </p><div align="left"><img src="Images/ReposMenu.gif" height="106" width="391" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp1050124"> </a><p class="pBody">
+To reconnect to a repository: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050125"> </a><div class="pNumberedSmartList1"><li>Click the Selection arrow on the Repository menu. </li></div>
+<a name="wp1050126"> </a><div class="pNumberedSmartList1"><li>Click the repository name. </li></div>
+</ol></div>
+<a name="wp1050127"> </a><p class="pBody">
+To establish a connection to a new repository: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050128"> </a><div class="pNumberedSmartList1"><li>Click the Selection arrow on the Repository menu. </li></div>
+<a name="wp1050129"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">Configure</b> to start the Configure Repositories wizard. </li></div>
+</ol></div>
+<a name="wp1050130"> </a><h3 class="pHeading2SameTopic">
+Selecting a view 
+</h3>
+
+<a name="wp1050131"> </a><p class="pBody">
+To select a different view: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050132"> </a><div class="pNumberedSmartList1"><li>Click the Selection arrow on the View menu. </li></div>
+<a name="wp1050136"> </a><div class="pNumberedSmartList1"><li>Click the view name. </li></div>
+</ol></div>
+<a name="wp1050137"> </a><h3 class="pHeading2SameTopic">
+How list items are displayed 
+</h3>
+
+<a name="wp1050138"> </a><p class="pBody">
+By default, the Jobs page lists only the first 10 items in any view. If a view contains more items than can be displayed at one time based on the preference setting, use the links below the list to display additional information. 
+</p>
+<a name="wp1050139"> </a><p class="pBody">
+Click <b class="cBold">preferences</b> on the Navigation bar to set preferences for the number of rows to be displayed at one time. 
+</p>
+<a name="wp1050145"> </a><h3 class="pHeading2SameTopic">
+Filtering list items 
+</h3>
+
+<a name="wp1050146"> </a><p class="pBody">
+You can filter list items for the Jobs page in order to view specific subsets of the data available to this page. For example, the Jobs list can be filtered by job state, computers on which the jobs are running, and the Knowledge Scripts which initiated the jobs.
+</p>
+<a name="wp1050160"> </a><p class="pBody">
+By default, the Filtered by menu provides two commands: </p><div align="left">
+<table border="1" cellpadding="2" cellspacing="1">
+  <caption></caption>
+  <tr align="left" valign="baseline">    <th class="pCellHeading"><a name="wp1050149"> </a>
+This command
+
+</th>
+    <th class="pCellHeading"><a name="wp1050151"> </a>
+Does this
+
+</th>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050153"> </a><p>
+Show All
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050155"> </a><p>
+Removes all filtering from the list.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050157"> </a><p>
+Edit Filters
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050159"> </a><p>
+Opens the Edit Filters dialog box.
+
+</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp1050161"> </a><p class="pBody">
+To create a new filter: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050162"> </a><div class="pNumberedSmartList1"><li>From the Filtered by menu, select <b class="cBold">Edit Filters</b>. </li></div>
+<a name="wp1050163"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">Add. </b></li></div>
+<a name="wp1050164"> </a><div class="pNumberedSmartList1"><li>Type a name for the new filter. </li></div>
+<a name="wp1050165"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+<a name="wp1050166"> </a><div class="pNumberedSmartList1"><li>Select filtering criteria (click either the checkbox or link for each criterion you want to apply). </li></div>
+<a name="wp1050186"> </a><div class="pNumberedSmartList1"><li>Select values for the filtering criteria. For example, if you are filtering the list by event status, possible values are Open, Acknowledged and Closed. </li></div>
+<a name="wp1050187"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+<a name="wp1050188"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+</ol></div>
+<a name="wp1050189"> </a><p class="pBody">
+The new filter is added to the Filtered by menu. 
+</p>
+<a name="wp1050190"> </a><p class="pBody">
+To edit an existing filter: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050191"> </a><div class="pNumberedSmartList1"><li>From the Filtered by menu, select <b class="cBold">Edit Filters</b>. </li></div>
+<a name="wp1050192"> </a><div class="pNumberedSmartList1"><li>From the Filters menu, select the filter you want to edit. </li></div>
+<a name="wp1050193"> </a><div class="pNumberedSmartList1"><li>Deselect a criterion to remove it from the filter. </li></div>
+<a name="wp1050194"> </a><div class="pNumberedSmartList1"><li>Click the link in the criterion to change it&#39;s value. Select any new value you want to apply. Deselect any value you want to remove. </li></div>
+<a name="wp1050195"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b> to close each open dialog box. </li></div>
+</ol></div>
+<a name="wp1050196"> </a><p class="pBody">
+To delete an existing filter: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050197"> </a><div class="pNumberedSmartList1"><li>From the Filtered by menu, select <b class="cBold">Edit Filters</b>. </li></div>
+<a name="wp1050198"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">Delete</b>. </li></div>
+<a name="wp1050199"> </a><div class="pNumberedSmartList1"><li>From the Filters menu, select the filter you want to delete. </li></div>
+<a name="wp1050200"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+<a name="wp1050201"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+</ol></div>
+<a name="wp1050202"> </a><p class="pBody">
+To apply a filter: 
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1050203"> </a><div class="pBulletSmartList1"><li>From the Filtered by menu, select the filter you want to apply to the list. </li></div>
+</ul></div>
+<a name="wp1050208"> </a><h3 class="pHeading2SameTopic">
+Viewing job details 
+</h3>
+
+<a name="wp1050209"> </a><p class="pBody">
+The first instance of a Knowledge Script job generates a parent job entry and one child job entry. Additional instances of the same job generate additional child entries under the same parent job (for example, if you run a single Knowledge Script job on a server group, there is one child job for each server in the group). The Count column includes a number indicating how many child jobs exist under each parent. The number servers as a link to the list of child jobs. 
+</p>
+<a name="wp1050210"> </a><p class="pBody">
+To view the details of job entries: 
+</p>
+<a name="wp1050211"> </a><p class="pBody">
+In the count column, click either <span style="font-weight: bold">+</span> or <span style="font-weight: bold">the number link</span>. 
+</p>
+<a name="wp1049948"> </a><p class="pBody">
+A page opens listing the child jobs of that parent, and the details of the parent job. </p><div align="left"><img src="Images/jobsPage12.gif" height="208" width="616" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp1050231"> </a><p class="pBody">
+To view the details of a child job: 
+</p>
+<a name="wp1050232"> </a><p class="pBody">
+Click the <span style="font-weight: bold">Job ID number</span>. 
+</p>
+<a name="wp1049961"> </a><p class="pBody">
+The job is highlighted, and the details of the job are displayed in the right pane. Note that if an override value is configured for a parameter, the <b class="cBold">Override</b> column displays the custom property that overrides the value.</p><div align="left"><img src="Images/jobsPage23.gif" height="421" width="431" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp1050244"> </a><p class="pBody">
+Click the <b class="cBold">Event ID number</b> to see the details of the parent event raised by the Knowledge Script job. 
+</p>
+<a name="wp1050246"> </a><h3 class="pHeading2SameTopic">
+Initiating actions 
+</h3>
+
+<a name="wp1050247"> </a><p class="pBody">
+The Jobs page allows you to start, stop, and delete jobs. Those actions may be initiated against single or multiple jobs. 
+</p>
+<a name="wp1050248"> </a><p class="pBody">
+Actions may be initiated against single jobs by clicking the appropriate icon in the Actions column, or by selecting the job and clicking one of the commands below the list. </p><div align="left"><img src="Images/jobsPage34.gif" height="411" width="810" border="0" hspace="0" vspace="0"/>
+</div><p class="pBody">
+</p>
+<a name="wp1050249"> </a><p class="pBody">
+Actions may be initiated against multiple jobs by selecting the jobs and clicking one of the commands below the list. 
+</p>
+<a name="wp1049962"> </a><p class="pBody">
+Actions cannot be initiated against policy-based jobs. A policy-based job is distinguished by a dimmed checkbox in the Actions column. 
+</p>
+<a name="wp1050272"> </a><h3 class="pHeading2SameTopic">
+Starting a Knowledge Script job 
+</h3>
+
+<a name="wp1050273"> </a><p class="pBody">
+To start a Knowledge Script job: 
+</p>
+<a name="wp1050274"> </a><p class="pBody">
+Click <span style="font-weight: bold">Create New Job</span> to start the Create New Job wizard. 
+</p>
+<a name="wp1049964"> </a><p class="pBody">
+<span style="font-weight: bold">Note</span> You cannot start a Report Script job from the Operator Web Console. 
+</p>
+<hr>
+   </td>
+</tr>
+<!-- Logo ------------------------------------------------------------- -->
+<table border="0" width="430" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com" target="_blank">NetIQ Corporation</a><br>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br>
+     <p class="legal">Copyright ©1995-2004 NetIQ Corporation.
+All rights reserved. <a href="legal.html">Legal notice</a></p>
+    </span>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
+

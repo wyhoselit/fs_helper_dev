@@ -1,0 +1,532 @@
+
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+    <meta http-equiv="Content-Style-Type" content="text/css" />
+    <meta name="GENERATOR" content="Quadralay WebWorks Publisher 2003 for FrameMaker 8.0.8.2296" />
+    <meta name="TEMPLATEBASE" content="Release Notes ORANGE Template Version 3.0" />
+    <title>AppManager Web Console Help</title>
+    <link rel="StyleSheet" href="relnote.css" type="text/css" />
+  </head>
+
+<!-- BEGIN BODY --------------------------------------------------------- -->
+
+<body bgcolor="#ffffff">
+<table border="0" width="430" cellspacing="0" cellpadding="0">
+<!-- Content ------------------------------------------------------------ -->
+<tr><td></td></tr>
+<tr>
+<td width="430">
+<a name="wp1048283"> </a><h2 class="pHeading1">
+Java Charts page
+</h2>
+<hr>
+<a name="wp1050043"> </a><p class="pBody">
+The Charts page loads a Java version of the AppManager Chart Console if you are using the Netscape or Mozilla Web browsers. The Chart Console lets you generate and view charts of data streams you have collected using Knowledge Script jobs. 
+</p>
+<a name="wp1050605"> </a><p class="pBody">
+Subtopics include:
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1050612"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050047">Chart Console panes</a></li></div>
+<a name="wp1050620"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050041">Using the toolbar</a></li></div>
+<a name="wp1050625"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050100">Grouping charts</a></li></div>
+<a name="wp1050630"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050072">Creating a chart</a></li></div>
+<a name="wp1050635"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050073">Viewing a chart</a></li></div>
+<a name="wp1050640"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050258">Viewing a portion of a timeline</a></li></div>
+<a name="wp1050645"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050286">Data point details</a></li></div>
+<a name="wp1050650"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050305">Chart properties</a></li></div>
+</ul></div>
+<a name="wp1050044"> </a><p class="pBody">
+Each stream in a chart is tied to a particular data stream in an AppManager repository and initially represents all the data points that have been collected. You can limit the range of a data stream in a chart by date and time. You can also show any number of different data streams in a chart, for example, physical memory use for a collection of Exchange servers or all the CPU-related data for a specific server. 
+</p>
+<a name="wp1050045"> </a><p class="pBody">
+To view charts from the Operator Web Console, you must have the Java Plug-in installed along with Netscape. If you do not have the Java Plug-in installed, when you open the Charts page you will be redirected to the Web site from which you can download it. 
+</p>
+<a name="wp1050047"> </a><h3 class="pHeading2SameTopic">
+Chart Console panes 
+</h3>
+
+<a name="wp1050094"> </a><p class="pBody">
+Information about the charts you are managing is grouped in panes: </p><div align="left">
+<table border="1" cellpadding="2" cellspacing="1">
+  <caption></caption>
+  <tr align="left" valign="baseline">    <th class="pCellHeading"><a name="wp1050078"> </a>
+This Pane
+
+</th>
+    <th class="pCellHeading"><a name="wp1050080"> </a>
+Does this
+
+</th>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050083"> </a><p>
+Tree
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050085"> </a><p>
+Displays a list of available charts in one or more groups. Use this 
+pane to create charts, organize them into groups, and select the 
+charts you want to view.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050087"> </a><p>
+Chart
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050089"> </a><p>
+Provides an area for displaying chart data in graphical form. Toolbars 
+are available inside the Chart pane to customize how a chart appears: 
+
+</p>
+<div class="pCellBulletSmartList1"><ul class="pCellBulletSmartList1">
+<a name="wp1050090"> </a><div class="pCellBulletSmartList1"><li><b class="cBold">Aggregate</b> Aggregates the chart data and provides an at-a-glance view of all the data points in the chart. Click to select the aggregation interval (by default, aggregation is disabled) you want from the list. To view all data points in the chart at the same time, click to select Fit data to window. </li></div>
+<a name="wp1050092"> </a><div class="pCellBulletSmartList1"><li><b class="cBold">Legend</b> Provides an easy way to manage the data streams in the chart, including:<br />· Viewing a list of the data streams in the active chart.<br />· Changing the properties for a particular data stream. To do this, right-click a data stream and click <b class="cBold">Properties</b>. <br />· Viewing the most recent data point in a data stream. To do this, right-click a data stream and click <b class="cBold">Scroll To</b>. </li></div>
+<a name="wp1050093"> </a><div class="pCellBulletSmartList1"><li><b class="cBold">Time frame</b> Configures the range of chart data to display. Click to select the range you want from the list. </li></div>
+</ul></div>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp1050041"> </a><h3 class="pHeading2SameTopic">
+Using the toolbar
+</h3>
+
+<a name="wp1050103"> </a><p class="pBody">
+The toolbar contains buttons for quick access to frequently-used Chart Console commands. </p><div align="left">
+<table border="1" cellpadding="2" cellspacing="1">
+  <caption></caption>
+  <tr align="left" valign="baseline">    <th class="pCellHeading"><a name="wp1050106"> </a>
+Click
+
+</th>
+    <th class="pCellHeading"><a name="wp1050108"> </a>
+To
+
+</th>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050113"> </a><p>
+<img src="Images/CC_TBDeleteDataa.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050115"> </a><p>
+Create a new chart.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050120"> </a><p>
+<img src="Images/CC_TBAddGroup.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050122"> </a><p>
+Delete a selected chart from the Tree pane, or selected series from the 
+Legend pane.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050127"> </a><p>
+<img src="Images/CC_TBZoomIn.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050129"> </a><p>
+Zoom in on a chart.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050134"> </a><p>
+<img src="Images/CC_TBZoomOut.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050136"> </a><p>
+Zoom out on a chart.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050141"> </a><p>
+<img src="Images/CC_TBZoomNorm.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050144"> </a><p>
+Reset your view of a chart to the default zoom.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050149"> </a><p>
+<img src="Images/CC_TBAreaChart.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050151"> </a><p>
+Set the series style for the active chart as Area.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050163"> </a><p>
+<img src="Images/CC_TBBarChart.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050165"> </a><p>
+Set the series style for the active chart as Bar.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050191"> </a><p>
+<img src="Images/CC_TBLineChart.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050193"> </a><p>
+Set the series style for the active chart as Line With Points.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050205"> </a><p>
+<img src="Images/pie.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050207"> </a><p>
+Set the series style for the active chart as Pie.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050226"> </a><p>
+<img src="Images/CC_TBChartProperties.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050228"> </a><p>
+Open the Chart Properties dialog box.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050233"> </a><p>
+<img src="Images/CC_TBUpdate.gif" height="24" width="24" border="0" hspace="0" vspace="0"/>
+
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050236"> </a><p>
+Update the chart snapshots or the series in the active chart.
+
+</p>
+</td>
+</tr>
+</table>
+</div>
+<p class="pBody">
+</p>
+<a name="wp1050100"> </a><h3 class="pHeading2SameTopic">
+Grouping charts
+</h3>
+
+<a name="wp1050244"> </a><p class="pBody">
+You have the option to create groups for your charts either before or after you generate the charts. Groups are useful to organize charts according to the location of the computers from which data is collected and the type of data collected. A group can contain any number of nested groups, letting you create exactly the sort of hierarchical structure that meets your organizational needs. Charts can be dragged from one group to another. Group folders can be dragged from one folder to another. 
+</p>
+<a name="wp1050245"> </a><p class="pBody">
+To create a group: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050246"> </a><div class="pNumberedSmartList1"><li>In the Tree pane, right-click the folder in which you want to create the new group, and click <b class="cBold">Add Group</b>. </li></div>
+<a name="wp1050247"> </a><div class="pNumberedSmartList1"><li>Type a name for the group. </li></div>
+<a name="wp1050248"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">OK</b>. </li></div>
+</ol></div>
+<a name="wp1050249"> </a><p class="pBody">
+To delete a group: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050250"> </a><div class="pNumberedSmartList1"><li>In the Tree pane, right-click the group folder you want to delete, and click <b class="cBold">Delete Group</b>. </li></div>
+<a name="wp1050251"> </a><div class="pNumberedSmartList1"><li>Click <b class="cBold">Yes</b>. </li></div>
+</ol></div>
+<a name="wp1050072"> </a><h3 class="pHeading2SameTopic">
+Creating a chart
+</h3>
+
+<a name="wp1050262"> </a><p class="pBody">
+The Chart Console utilizes the Add Data wizard to create new charts and add data streams to existing charts. The Add Data wizard lets you create a chart containing any number of data streams based on existing data headers. 
+</p>
+<a name="wp1050263"> </a><p class="pBody">
+To create a new chart: 
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1050264"> </a><div class="pBulletSmartList1"><li>In the Tree pane, right-click the folder in which you want to create the new chart, and click <b class="cBold">Create Chart</b> to start the Add Data wizard. </li></div>
+</ul></div>
+<a name="wp1050265"> </a><p class="pBody">
+A snapshot of the new chart appears in the Chart pane. 
+</p>
+<a name="wp1050266"> </a><p class="pBody">
+To add data to an existing chart: 
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1050267"> </a><div class="pBulletSmartList1"><li>In the Tree pane, right-click the chart to which you want to add data, and click <b class="cBold">Add to Chart</b> to start the Add Data wizard. </li></div>
+</ul></div>
+<a name="wp1050268"> </a><p class="pBody">
+To delete a data stream from a chart: 
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1050269"> </a><div class="pBulletSmartList1"><li>Right-click a data stream in the Legend pane, and click <b class="cBold">Delete</b>. </li></div>
+</ul></div>
+<a name="wp1050073"> </a><h3 class="pHeading2SameTopic">
+Viewing a chart
+</h3>
+
+<a name="wp1050276"> </a><p class="pBody">
+A chart comprises one or more graphical representations of specific data streams, measured against a grid. The X axis of the grid shows the timeline of the data; the Y axis shows the value of the data. 
+</p>
+<a name="wp1050257"> </a><p class="pBody">
+To view a chart, select its name in the Tree pane. 
+</p>
+<a name="wp1050258"> </a><h3 class="pHeading2SameTopic">
+Viewing a portion of a timeline
+</h3>
+
+<a name="wp1050291"> </a><p class="pBody">
+To view data collected during a specific time period, you can simply scroll through the data visible in the chart, or you can specify a range of data (by date and time) to be displayed in the chart. 
+</p>
+<a name="wp1050292"> </a><p class="pBody">
+To specify the range of data for the chart: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050293"> </a><div class="pNumberedSmartList1"><li>Right-click in the Chart pane, then click <b class="cBold">Properties</b>. </li></div>
+<a name="wp1050294"> </a><div class="pNumberedSmartList1"><li>Click the <b class="cBold">Range</b> tab. </li></div>
+<a name="wp1050295"> </a><div class="pNumberedSmartList1"><li>Select <b class="cBold">Specify start date</b>. </li></div>
+<a name="wp1050296"> </a><div class="pNumberedSmartList1"><li>Set a date and time for the beginning of your chart. </li></div>
+<a name="wp1050297"> </a><div class="pNumberedSmartList1"><li>Select <b class="cBold">Specify end date</b>. </li></div>
+<a name="wp1050298"> </a><div class="pNumberedSmartList1"><li>Set a date and time for the end of your chart. </li></div>
+</ol></div>
+<a name="wp1050299"> </a><p class="pBody">
+The data streams in the chart show only data collected between the dates and times you specified. 
+</p>
+<a name="wp1050286"> </a><h3 class="pHeading2SameTopic">
+Data point details
+</h3>
+
+<a name="wp1050308"> </a><p class="pBody">
+You can view the details of data points three ways: 
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1050316"> </a><div class="pBulletSmartList1"><li>In the <a  href="java_chart.html#wp1050332">Graph Data Details dialog box</a></li></div>
+<a name="wp1050320"> </a><div class="pBulletSmartList1"><li>In the <a  href="java_chart.html#wp1050337">Data Viewer</a></li></div>
+</ul></div>
+<a name="wp1050332"> </a><h4 class="pHeading3SameTopic">
+Graph Data Details dialog box 
+</h4>
+<a name="wp1050334"> </a><p class="pBody">
+To see details of a data point with the Graph Data Details dialog box, double-click the data point. 
+</p>
+<a name="wp1050335"> </a><p class="pBody">
+The Graph Data Details dialog box lets you navigate between different points in a data stream using the <b class="cBold">Previous</b> and <b class="cBold">Next</b> buttons, and between different data streams in a chart using the <b class="cBold">Previous Stream</b> and <b class="cBold">Next Stream</b> buttons.
+</p>
+<a name="wp1050337"> </a><h4 class="pHeading3SameTopic">
+Data Viewer 
+</h4>
+<a name="wp1050339"> </a><p class="pBody">
+The Data Viewer uses a columnar format to list the values for each point in each data stream in a chart. The column for each data stream reflects the interval at which data has been collected. Each column head reflects the color of the corresponding data stream. 
+</p>
+<a name="wp1050340"> </a><p class="pBody">
+To open the Data Viewer, right-click in the Chart pane and click <b class="cBold">Data Viewer</b>. 
+</p>
+<a name="wp1050305"> </a><h3 class="pHeading2SameTopic">
+Chart properties
+</h3>
+
+<a name="wp1050373"> </a><p class="pBody">
+The appearance of each chart is governed by the parameters you set in the Chart Properties dialog box. 
+</p>
+<a name="wp1050375"> </a><p class="pBody">
+To change the parameters that define chart: 
+</p>
+<div class="pNumberedSmartList1"><ol type="1" class="pNumberedSmartList1">
+<a name="wp1050376"> </a><div class="pNumberedSmartList1"><li>Right-click in the Chart pane, then click <b class="cBold">Properties</b>. </li></div>
+<a name="wp1050377"> </a><div class="pNumberedSmartList1"><li>Use the options on the General, Colors, Data Streams, and Range tabs to change chart properties such as frame rate, graphical style and color scheme, threshold values and colors, and dates and times for which data is displayed. </li></div>
+</ol></div>
+<a name="wp1050378"> </a><p class="pBody">
+Tab topics:
+</p>
+<div class="pBulletSmartList1"><ul class="pBulletSmartList1">
+<a name="wp1050382"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050430">General tab</a></li></div>
+<a name="wp1050390"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050528">Data Streams tab</a></li></div>
+<a name="wp1050394"> </a><div class="pBulletSmartList1"><li><a  href="java_chart.html#wp1050544">Range Tab</a></li></div>
+</ul></div>
+<a name="wp1050430"> </a><h4 class="pHeading3SameTopic">
+General tab</h4><div align="left">
+<table border="1" cellpadding="2" cellspacing="1">
+  <caption></caption>
+  <tr align="left" valign="baseline">    <th class="pCellHeading"><a name="wp1050398"> </a>
+This option
+
+</th>
+    <th class="pCellHeading"><a name="wp1050400"> </a>
+Does this
+
+</th>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050402"> </a><p>
+Title
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050405"> </a><p>
+Lets you specify a title for the chart. 
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050408"> </a><p>
+Y-Axis label
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050410"> </a><p>
+Lets you specify a label for the Y axis of the chart.
+
+</p>
+</td>
+</tr>
+</table>
+</div>
+<h4 class="pHeading3SameTopic">
+</h4>
+<a name="wp1050528"> </a><h4 class="pHeading3SameTopic">
+Data Streams tab</h4><div align="left">
+<table border="1" cellpadding="2" cellspacing="1">
+  <caption></caption>
+  <tr align="left" valign="baseline">    <th class="pCellHeading"><a name="wp1050482"> </a>
+This option
+
+</th>
+    <th class="pCellHeading"><a name="wp1050484"> </a>
+Does this
+
+</th>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050486"> </a><p>
+Stream
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050488"> </a><p>
+Select a data stream from the chart to which you will make 
+changes.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050503"> </a><p>
+Scale
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050505"> </a><p>
+Select a scale for the data stream. The data stream scales in 
+the Y axis relative to its original scale of 1.0. The 3D grid is 
+not affected. 
+
+</p>
+</td>
+</tr>
+</table>
+</div>
+<h4 class="pHeading3SameTopic">
+</h4>
+<a name="wp1050544"> </a><h4 class="pHeading3SameTopic">
+Range Tab</h4><div align="left">
+<table border="1" cellpadding="2" cellspacing="1">
+  <caption></caption>
+  <tr align="left" valign="baseline">    <th class="pCellHeading"><a name="wp1050533"> </a>
+This option
+
+</th>
+    <th class="pCellHeading"><a name="wp1050535"> </a>
+Does this
+
+</th>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050537"> </a><p>
+Specify start date 
+and time
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050539"> </a><p>
+Select this option to specify a date and time start limit for the 
+selected data stream.
+
+</p>
+</td>
+</tr>
+  <tr align="left" valign="baseline">    <td class="pCellBody"> <a name="wp1050541"> </a><p>
+Specify end date and 
+time
+
+</p>
+</td>
+    <td class="pCellBody"> <a name="wp1050543"> </a><p>
+Select this option to specify a date and time end limit for the 
+selected data stream.
+
+</p>
+</td>
+</tr>
+</table>
+</div>
+<h4 class="pHeading3SameTopic">
+</h4>
+<a name="wp1050287"> </a><p class="pBody">
+
+</p>
+<hr>
+   </td>
+</tr>
+<!-- Logo ------------------------------------------------------------- -->
+<table border="0" width="430" cellspacing="0" cellpadding="0">
+  <tr>
+    <td align="right">
+    <span style="font-size: 10px">
+    <a href="http://www.netiq.com" target="_blank">NetIQ Corporation</a><br>
+    <a href="mailto:support@netiq.com">support@netiq.com</a><br>
+     <p class="legal">Copyright ©1995-2004 NetIQ Corporation.
+All rights reserved. <a href="legal.html">Legal notice</a></p>
+    </span>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
+

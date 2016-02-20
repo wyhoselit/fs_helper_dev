@@ -1,0 +1,306 @@
+body {
+	background-color: #FFFFFF;
+	font-family: Arial, Helvetica, sans-serif; 
+	font-size: 9pt; 
+	color: #000000; 
+	text-decoration: none;
+}
+
+
+A {  
+	font-family: Arial, Helvetica, sans-serif; 
+	color: #3333cc; 
+	text-decoration: none; 
+}
+
+	A:hover {
+		text-decoration: underline;
+	}
+
+	.white {
+		color: #FFFFFF; 
+	}
+	
+	.black {
+		color: #000000; 
+	}
+
+	.gray {
+		color: #999999; 
+	}
+
+	.reallyBig {
+		font-size: 16pt; 
+	}
+
+TD {
+	font-family: Arial, Helvetica, sans-serif; 
+	font-size: 9pt; 
+	line-height: 12pt; 
+	color: #000000; 
+}
+
+	.navhead_bl {
+		background-color: #6666CC;
+		background-image: url(images/bg_bl.jpg);
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 10pt; 
+		color: #000000; 
+		text-decoration: none;
+	}
+	
+	.navhead_or {
+		background-color: #FF9933;
+		background-image: url(images/bg_or.jpg);
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 10pt; 
+		color: #000000; 
+		text-decoration: none;
+	}
+	
+	.navhead_gr {
+		background-color: #99CC33;
+		background-image: url(images/bg_gr.jpg);
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 10pt; 
+		color: #000000; 
+		text-decoration: none;
+	}
+	
+	.tablehead1 {
+		background-color: #6666CC;
+		font-family: Arial, Helvetica, sans-serif; 
+		line-height: 9pt; 
+		font-size: 10pt; 
+		color: #000000; 
+		text-decoration: none;
+	}
+
+	.head1break {
+		background-color: #6666CC;
+		background-image: url(images/head1break.gif);
+		background-repeat: repeat-y;
+	}
+
+	.tableheadmute {
+		background-color: #9999cc;
+		font-family: Arial, Helvetica, sans-serif; 
+		line-height: 9pt; 
+		font-size: 10pt; 
+		color: #000000; 
+		text-decoration: none;
+	}
+
+	.headmutebreak {
+		background-color: #9999cc;
+		background-image: url(images/alt2break.gif);
+		background-repeat: repeat-y;
+	}
+
+	.tablehead2 {
+		background-color: #FF9933;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 10pt; 
+		color: #000000; 
+		text-decoration: none;
+	}
+	
+	.head2break {
+		background-color: #FF9933;
+		background-image: url(images/head2break.gif);
+		background-repeat: repeat-y;
+	}
+
+	
+	.normrow {
+		background-color: #FFFFFF;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 9pt; 
+		color: #000000; 
+		text-decoration: none;
+	}
+
+	.altrow1 {
+		background-color: #EEEEEE;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 9pt; 
+		color: #000000; 
+		text-decoration: none;
+	}
+
+	.alt1break {
+		background-color: #eeeeee;
+		background-image: url(images/alt1break.gif);
+		background-repeat: repeat-y;
+	}
+	
+	.altrow2 {
+		background-color: #CCCCCC;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 11pt; 
+		color: #000000; 
+		font-weight:bold;
+		text-decoration: none;
+	}
+	
+	.alt2break {
+		background-color: #cccccc;
+		background-image: url(images/alt2break.gif);
+		background-repeat: repeat-y;
+	}
+	
+
+	.button {
+		background-color: #ffffff;
+		background-image: url(images/buttonbg.jpg);
+		background-repeat: repeat-x;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 10pt; 
+		font-weight:bold;
+		color: #000000; 
+		text-decoration: none;
+	}
+	.hotbutton {
+		background-color: #ffffff;
+		background-image: url(images/buttonbg.jpg);
+		background-repeat: repeat-x;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 10pt; 
+		font-weight:bold;
+		color: #000000; 
+		text-decoration: none;
+		CURSOR: hand;
+	}
+	
+	.button2 {
+		background-color: #FFEECC;
+		background-repeat: repeat-x;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 9pt; 
+		font-weight:bold;
+		color: #000000; 
+		text-decoration: none;
+	}
+	.btn2top {
+		background-color: #FFEECC;
+		background-image: url(images/btn2_top.jpg);
+		background-repeat: repeat-x;
+	}
+	.btn2bottom {
+		background-color: #ffffff;
+		background-image: url(images/btn2_bottom.jpg);
+		background-repeat: repeat-x;
+	}
+	.btn2right {
+		background-color: #ffffff;
+		background-image: url(images/btn2_right.jpg);
+		background-repeat: repeat-y;
+	}
+	.btn2left {
+		background-color: #FFEECC;
+		background-image: url(images/btn2_left.jpg);
+		background-repeat: repeat-y;
+	}
+	.btn2top {
+		background-color: #ffffff;
+		background-image: url(images/btn2_top.jpg);
+		background-repeat: repeat-x;
+	}
+	.singlelinebutton {
+		background-color: #ffffff;
+		background-image: url(images/button2bg.jpg);
+		background-repeat: repeat-x;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 10pt; 
+		font-weight:bold;
+		color: #000000; 
+		text-decoration: none;
+	}
+	.quickfind {
+		background-color: #000000;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-size: 9pt; 
+		color: #FFFFFF; 
+		text-decoration: none;
+	}
+	
+	.ecs_red {
+		background-color: #FF3333;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-weight:bold;
+		font-size: 8pt; 
+		color: #FFFFFF; 
+		CURSOR: hand;
+		TEXT-DECORATION: none
+	}
+
+	.ecs_yellow {
+		background-color: #FF9933;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-weight:bold;
+		font-size: 8pt; 
+		color: #FFFFFF; 
+		CURSOR: hand;
+		TEXT-DECORATION: none
+	}
+
+	.ecs_green {
+		background-color: #33CC33;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-weight:bold;
+		font-size: 8pt; 
+		color: #FFFFFF; 
+		CURSOR: hand;
+		TEXT-DECORATION: none
+	}
+
+	.ecs_blue {
+		background-color: #3366CC;
+		font-family: Arial, Helvetica, sans-serif; 
+		font-weight:bold;
+		font-size: 8pt; 
+		color: #FFFFFF; 
+		CURSOR: hand;
+		TEXT-DECORATION: none
+	}
+	.blueSubTitle
+	{
+		BACKGROUND-COLOR: #6666CC;
+	    	color: white; 
+	}
+
+
+BLOCKQUOTE {
+	font-family: Arial, Helvetica, sans-serif; 
+	margin-top:0;
+	margin-bottom:2;
+	margin-left: 12;
+	margin-right: 0;
+}
+
+	.halfindent {
+		font-family: Arial, Helvetica, sans-serif; 
+		margin-top:0;
+		margin-bottom:2;
+		margin-left: 6;
+		margin-right: 0;
+	}	
+
+INPUT {
+	font-family: Arial, Helvetica, sans-serif; 
+	font-size: 10pt; 
+	margin-top:4;
+}
+
+SMALL {
+	font-family: Arial, Helvetica, sans-serif; 
+	font-size: 7pt; 
+}
+
+.xpand {
+	border:0px;
+	border-width:0px;
+	visibility: hidden;
+	position: static;
+}
+

@@ -1,0 +1,9 @@
+BODY
+{
+}
+SPAN.hotlink
+{
+    COLOR: purple;
+    CURSOR: hand;
+    TEXT-DECORATION: underline
+}

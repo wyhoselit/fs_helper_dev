@@ -1,0 +1,21 @@
+<style>
+TABLE
+{
+    mso-displayed-decimal-separator: "\.";
+    mso-displayed-thousand-separator: "\,"
+}
+COL
+{
+    mso-width-source: auto
+}
+BR
+{
+    mso-data-placement: same-cell
+}
+
+.DarkHeader
+{
+	COLOR: white;
+	BACKGROUND-COLOR: black;
+}
+</style>
