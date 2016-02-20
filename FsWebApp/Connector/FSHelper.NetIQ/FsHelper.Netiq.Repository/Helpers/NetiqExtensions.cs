@@ -81,6 +81,9 @@
                             || filter.StreamName.Trim().Split(filter.SplitBy).Any(f => p.StreamName.Match(f)))
                         && (filter.LastVal.IsNull() || filter.LastVal == p.LastVal)
                         //todo: Age val range..
+                        && (filter.InMaintenanceMode.IsNull() || 
+                            filter.InMaintenanceMode == p.InMaintenanceMode
+                        )
                         && ((filter.Views.IsNull() || !filter.Views.Any())
                             || filter.Views.Trim().Split(filter.SplitBy).Any(f => p.Views.Match(f))));
                 return new NetiqPerformanceDataViews(filterPerf);
