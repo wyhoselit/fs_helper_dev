@@ -42,7 +42,7 @@
                     }
 
                     DataContext.Entry(existingConfig).State = EntityState.Detached;
-                    DataContext.ScomConnectorConfigurations.Attach(config);
+                    DataContext.NetiqConnectorConfigurations.Attach(config);
                     DataContext.Entry(config).State = EntityState.Modified;
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                     opStatus.Data = config;

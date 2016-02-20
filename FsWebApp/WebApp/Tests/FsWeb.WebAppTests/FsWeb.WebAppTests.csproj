@@ -114,13 +114,14 @@
     <Compile Include="CustomRootPathProvider.cs" />
     <Compile Include="FunctionTests.cs" />
     <Compile Include="HostServices\RazorConfigTests.cs" />
+    <Compile Include="Modules\Api\NetiqModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />
     <Compile Include="ModuleTestBase.cs" />
-    <Compile Include="NagiosConfigTests.cs" />
-    <Compile Include="ScomConfigTests.cs" />
-    <Compile Include="WebAppConfigTests.cs" />
+    <Compile Include="Modules\Api\NagiosConfigTests.cs" />
+    <Compile Include="Modules\Api\ScomConfigTests.cs" />
+    <Compile Include="Modules\Api\WebAppConfigTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

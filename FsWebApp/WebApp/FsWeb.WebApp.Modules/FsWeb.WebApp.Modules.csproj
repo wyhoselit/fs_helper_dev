@@ -85,6 +85,7 @@
     <Compile Include="Modules\Api\ConfigurationModule.cs" />
     <Compile Include="Modules\Api\HealthStateModule.cs" />
     <Compile Include="Modules\Api\NagiosModule.cs" />
+    <Compile Include="Modules\Api\NetiqModule.cs" />
     <Compile Include="Modules\Api\PerformanceModule.cs" />
     <Compile Include="Modules\Api\ScomModule.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModule.cs" />

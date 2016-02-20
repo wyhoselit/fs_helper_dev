@@ -1,9 +1,17 @@
-﻿<div class="row" >
+﻿<div class="row">
+
     <div class="col-xs-12">
         <div class="box box-default box-solid">
             <div class="box-header with-border">
-                <h3 class="box-title">{{vm.title }}</h3>
+                <h3 class="box-title">
+                    Netiq Connector Setting
 
+                </h3>
+                <div class="box-header">
+                    <!--ng-click=" vm.showAddModal(vm.newNetiq)"-->
+                    <button type="button" class="btn btn-primary btn-flat" ng-click="vm.addNetiq(vm.newNetiq)">Add Netiq Connector</button>
+
+                </div>
                 <div class="box-tools pull-right">
                     <button type="button" class="btn btn-box-tool" data-widget="collapse">
                         <i class="fa fa-minus"></i>
@@ -13,164 +21,75 @@
             </div>
             <!-- /.box-header -->
             <div class="box-body" style="display: block;">
-                <div class="overlay" ng-show="vm.isbusy">
-                    <i class="fa fa-refresh fa-spin"></i>
-                </div>
+                <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
                 <!-- Error Message-->
+                <!-- Error Message-->
+                <div ng-show="angular.isObject(vm.errorState)">
+                    <opt-message data="vm.errorState" title="Error Message"></opt-message>
+                </div>
+
                 <div class="overlay" ng-show="vm.errorMessage">
                     <div class=" alert alert-danger alert-dismissible" ng-show="vm.errorMessage">
                         <button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
-                        <h4><i class="icon fa fa-ban"></i> Error! </h4>
+                        <h4>
+                            <i class="icon fa fa-ban"></i> Error!
+                        </h4>
                         {{ vm.errorMessage }}
                     </div>
-
-
-                    <table class="table table-responsive table-striped">
-                        <tr>
-                            <th>Active</th>
-                            <th>Server</th>
-                            <th>Port</th>
-                            <th>Database</th>
-                            <th>Username</th>
-                            <th>Password</th>
-                            <th>Cache in Minutes</th>
-                            <th></th>
-                        </tr>
-                        <tr ng-repeat="config in vm.NetiqConfigs">
-                            <td>
-                                <label class="">
-                                    <div class="icheckbox_minimal-blue checked"
-                                         aria-checked="true"
-                                         aria-disabled="false" style="position: relative;">
-                                        <input type="checkbox" ng-model="nagios.active" class="minimal" style="position: absolute; opacity: 0;">
-                                        <ins class="iCheck-helper" style="position: absolute; top: 0%; left: 0%; display: block; width: 100%; height: 100%; margin: 0px; padding: 0px; border: 0px; opacity: 0; background: rgb(255, 255, 255);"></ins>
-                                    </div>
-                                </label>
-
-                                <label class="checkbox-inline">
-                                    <input type="checkbox" name="active" ng-model="config.active" data-toggle="toggle">
-                                </label>
-                            </td>
-                            <td> {{config.server}}</td>
-                            <td>{{config.port}}</td>
-                            <td>{{config.database}}</td>
-                            <td>{{config.userName}}</td>
-                            <td>{{config.password}}</td>
-                            <td>{{config.cacheDatabaseMinute}}</td>
-                            <td><a href="#" class="btn btn-sm btn-primary">Manage</a></td>
-                        </tr>
-                    </table>
-
-                    <div class="col-md-3">
-                        <div class="box box-default collapsed-box box-solid">
-                            <div class="box-header with-border">
-                                <h3 class="box-title">Add New Connector</h3>
-
-                                <div class="box-tools pull-right">
-                                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
-                                        <i class="fa fa-plus"></i>
-                                    </button>
-                                </div>
-                                <!-- /.box-tools -->
-                            </div>
-                            <!-- /.box-header -->
-                            <div class="box-body">
-                                <div class="overlay" ng-show="vm.isbusy">
-                                    <i class="fa fa-refresh fa-spin"></i>
-                                </div>
-                                <form role="form" novalidate name="newForm" ng-submit="vm.addNetiq()">
-                                    <div class="box-body">
-                                        <div class="row">
-                                            <div class="form-group">
-                                                <div class="col-xs-8">
-                                                    <label for="dbServer">NetIQ Server</label>
-                                                    <input type="text" class="form-control"
-                                                           id="dbServer"
-                                                           placeholder="Enter NetIQ Db Server"
-                                                           ng-model="vm.newNetiq.server"
-                                                           required>
-                                                </div>
-                                                <div class="col-xs-4">
-                                                    <label for="dbPort">Port</label>
-                                                    <input type="text" class="form-control"
-                                                           id="dbPort"
-                                                           placeholder="Port"
-                                                           ng-model="vm.newNetiq.port"
-                                                           required>
-                                                </div>
-                                            </div>
-
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label for="database">Nagios Database</label>
-                                            <input type="text" class="form-control"
-                                                   id="database"
-                                                   placeholder="Enter NetIQ Database"
-                                                   ng-model="vm.newNetiq.database"
-                                                   required>
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label for="dbUsername">Db Username</label>
-                                            <input type="text" class="form-control"
-                                                   id="dbUsername"
-                                                   placeholder="Enter Db Username"
-                                                   ng-model="vm.newNetiq.userName"
-                                                   required>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="dbPassword">Password</label>
-                                            <input type="password"
-                                                   class="form-control"
-                                                   id="dbPassword"
-                                                   ng-model="vm.newNetiq.password">
-                                        </div>
-
-                                        <div class="form-group">
-                                            <label for="CacheTimeInMinute">Cache Db Time (minutes)</label>
-                                            <input type="text" class="form-control"
-                                                   id="CacheTimeInMinute"
-                                                   placeholder="Enter Cache Time in minute"
-                                                   ng-model="vm.newNetiq.cacheDatabaseMinute"
-                                                   required>
-                                        </div>
-
-                                        <div class="checkbox">
-                                            <label>
-                                                <input type="checkbox" ng-model="vm.newNetiq.active"> Active
-                                            </label>
-                                        </div>
-                                    </div>
-                                    <!-- /.box-body -->
-                                    <div class="direct-chat-msg right" ng-show="vm.errorMessage">
-                                        <!-- /.direct-chat-info -->
-                                        <div class="direct-chat-text">
-                                            {{vm.errorMessage}}
-                                        </div>
-                                        <!-- /.direct-chat-text -->
-                                    </div>
-
-                                    <div class="box-footer">
-                                        <input type="submit"
-                                               class="btn btn-primary btn-success"
-                                               value="Add"
-                                               ng-disabled="newForm.$invalid" />
-                                    </div>
-                                </form>
-
-                                <!--body-->
-                            </div>
-                            <!-- /.box-body -->
-                        </div>
-                        <!-- /.box -->
-                    </div>
-
-
-
                 </div>
+
+                <table class="table table-responsive table-striped">
+                    <tr>
+                        <th></th>
+                        <th colspan="2" class="text-center">Collect</th>
+                        <th colspan="4" class="text-center"> Server Setting</th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+
+                    <tr>
+                        <th>Active</th>
+                        <th>Performance</th>
+                        <th>Health State</th>
+
+                        <th>Datasource</th>
+                        <th>Database</th>
+                        <th>Integrated Auth</th>
+                        <th>Username</th>
+
+                        <th>Cache in Minutes</th>
+                        <th></th>
+                    </tr>
+                    <tr ng-repeat="netiq in vm.NetiqConfigs">
+                        <td>
+
+                            <input type="checkbox" ng-model="netiq.active" ng-disabled="true">
+
+                        </td>
+                        <td>
+                            <input type="checkbox" ng-model="netiq.collectPerformance" ng-disabled="true">
+                        </td>
+                        <td>
+                            <input type="checkbox" ng-model="netiq.collectHealthState" ng-disabled="true">
+                        </td>
+
+                        <td> {{netiq.netiqDbDataSource}}</td>
+                        <td>{{netiq.netiqDbDatabase}}</td>
+                        <td>{{netiq.netiqDbIntegratedSerurity}}</td>
+                        <td>{{netiq.netiqDbUsername}}</td>
+                        <td>{{netiq.cacheDatabaseMinute}}</td>
+                        <td>
+                            <a href="#/netiqmanage/{{netiq.id}}" class="btn btn-sm btn-primary">Manage</a>
+                            <button class="btn btn-small btn-danger" type="button"
+                                    ng-click="vm.deleteItem(netiq)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
             <!-- /.box-body -->
         </div>
-
     </div>
 </div>
+

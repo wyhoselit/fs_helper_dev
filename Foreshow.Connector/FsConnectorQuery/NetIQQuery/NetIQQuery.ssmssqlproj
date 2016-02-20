@@ -37,6 +37,12 @@
           <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>ObjectProp.sql</FullPath>
         </FileNode>
+        <FileNode Name="ObjectStatusBitwise.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>ObjectStatusBitwise.sql</FullPath>
+        </FileNode>
         <FileNode Name="Performance.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
@@ -60,24 +66,6 @@
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
           <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>PortalSeverityEventSummary.sql</FullPath>
-        </FileNode>
-        <FileNode Name="SQLQuery1.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
-          <FullPath>SQLQuery1.sql</FullPath>
-        </FileNode>
-        <FileNode Name="SQLQuery2.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
-          <FullPath>SQLQuery2.sql</FullPath>
-        </FileNode>
-        <FileNode Name="SQLQuery3.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
-          <FullPath>SQLQuery3.sql</FullPath>
         </FileNode>
         <FileNode Name="VDailyAverageData.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>

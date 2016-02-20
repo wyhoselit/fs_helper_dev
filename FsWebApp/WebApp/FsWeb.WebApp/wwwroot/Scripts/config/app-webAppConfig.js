@@ -42,6 +42,11 @@
                 controllerAs: "vm",
                 templateUrl: "/Views/webappConfig/netiqView.html"
             });
+            $routeProvider.when("/netiqmanage/:id", {
+                controller: "netiqManageController",
+                controllerAs: "vm",
+                templateUrl: "/Views/webappConfig/netiqManage.html"
+            });
 
             $routeProvider.when("/scom", {
                 controller: "scomConfigController",

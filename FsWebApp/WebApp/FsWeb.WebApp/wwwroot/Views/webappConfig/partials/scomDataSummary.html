@@ -1,6 +1,6 @@
 ﻿<div class="box">
     <div class="box-header with-border">
-        <h3 class="box-title">Nagios Data Summary #{{vm.totalNumberData}}</h3>
+        <h3 class="box-title">Scom Data Summary #{{vm.totalNumberData}}</h3>
     </div>
     <!-- /.box-header -->
     <div class="box-body">
@@ -10,9 +10,9 @@
 
             <div class="col-xs-4" style="border-right: 1px solid #f4f4f4">
 
-                <div class="small-box bg-{{vm.NagiosConnector.numberOfRetry >0 ? 'red': 'green'}}">
+                <div class="small-box bg-{{vm.ScomConnector.numberOfRetry >0 ? 'red': 'green'}}">
                     <div class="inner">
-                        <h3 ng-bind="vm.NagiosConnector.numberOfRetry"></h3>
+                        <h3 ng-bind="vm.ScomConnector.numberOfRetry"></h3>
 
                         <p>Number of Retry</p>
                     </div>

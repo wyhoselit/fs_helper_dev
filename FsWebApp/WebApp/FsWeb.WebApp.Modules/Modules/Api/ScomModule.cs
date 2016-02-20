@@ -10,7 +10,6 @@
     using Foreshow.Helper.Model;
 
     using FsWeb.Models;
-    using FsWeb.Models.ViewModels;
     using FsWeb.Repository;
 
     using log4net;

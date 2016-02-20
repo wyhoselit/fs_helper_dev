@@ -12,7 +12,7 @@
 
     #endregion
 
-    public class NetIQConnectorConfiguration : IConnectorStatus
+    public class NetiqConnectorConfiguration : IConnectorStatus
     {
         private string _netiqDbDataSource;
 
