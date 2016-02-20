@@ -1,4 +1,4 @@
-﻿namespace FsWeb.Repository.Scom.Helpers
+﻿namespace FsWeb.Repository.Netiq.Helpers
 {
     #region
 

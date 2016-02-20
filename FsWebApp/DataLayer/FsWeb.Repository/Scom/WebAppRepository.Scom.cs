@@ -11,8 +11,6 @@
     using Foreshow.Helper.Model;
 
     using FsWeb.Models;
-    using FsWeb.Models.ViewModels;
-    using FsWeb.Repository.Scom.Helpers;
 
     #endregion
 
@@ -24,16 +22,15 @@
             try
             {
                 //var saveConfig = scomConnectorView;
-                    //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfigView, ScomConnectorConfiguration>(
-                    //    scomConnectorView);
+                //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfigView, ScomConnectorConfiguration>(
+                //    scomConnectorView);
                 Logger.Debug("Scom Config Save: ".Add(saveConfig.ToJsonNullIgnore()));
                 if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                 {
                     opStatus.Message = "Edit Scom Connector for id: " + saveConfig.Id;
                     var existingConfig =
                         DataContext.ScomConnectorConfigurations.FirstOrDefault(i => i.Id == saveConfig.Id);
-                   
-                    
+
                     if (existingConfig.IsNull())
                     {
                         return OperationStatus.CreateFromException(
@@ -52,7 +49,7 @@
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                     opStatus.Data = saveConfig;
 
-                        //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
+                    //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                     if (opStatus.RecordsAffected > 0)
                     {
                         return opStatus;
@@ -68,7 +65,7 @@
                 this.DataContext.ScomConnectorConfigurations.Add(saveConfig);
                 opStatus.RecordsAffected = this.DataContext.SaveChanges();
                 opStatus.Data = saveConfig;
-                    //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
+                //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                 if (opStatus.RecordsAffected > 0)
                 {
                     return opStatus;
@@ -103,8 +100,7 @@
             try
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
-                var query = DataContext.ScomConnectorConfigurations
-                    .SingleOrDefault(q => q.Id == configId);
+                var query = DataContext.ScomConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
                 return query;
                 //return ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(query);
                 //var data =
@@ -126,15 +122,15 @@
             try
             {
                 var existingConfig = DataContext.ScomConnectorConfigurations.FirstOrDefault(c => c.Id == scomConfig.Id);
-                if(existingConfig.IsNull()){
-                    return  OperationStatus
-                    .CreateFromException("Not Found Id: "+scomConfig.Id,
-                    new NullReferenceException());
+                if (existingConfig.IsNull())
+                {
+                    return OperationStatus.CreateFromException(
+                        "Not Found Id: " + scomConfig.Id,
+                        new NullReferenceException());
                 }
-                
 
                 DataContext.ScomConnectorConfigurations.Remove(existingConfig);
-                opStatus.RecordsAffected= DataContext.SaveChanges();
+                opStatus.RecordsAffected = DataContext.SaveChanges();
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
                 {
@@ -153,13 +149,13 @@
         public OperationStatus DeleteScomConfig(int configId)
         {
             var deleteConfig = GetScomConnectorConfig(configId);
-            if (deleteConfig.IsNull()) {
-                return OperationStatus.CreateFromException("Cannot Get config for id: " + configId,
-                  new NullReferenceException("Cannot Get Config for id: " + configId)
-                  );
+            if (deleteConfig.IsNull())
+            {
+                return OperationStatus.CreateFromException(
+                    "Cannot Get config for id: " + configId,
+                    new NullReferenceException("Cannot Get Config for id: " + configId));
             }
-                return DeleteScomConfig(deleteConfig);
-
+            return DeleteScomConfig(deleteConfig);
         }
     }
 }
