@@ -1,4 +1,4 @@
-﻿namespace FsWeb.Repository.Helpers.Scom
+﻿namespace FsWeb.Repository.Scom.Helpers
 {
     using System;
     using System.Collections.Generic;
@@ -6,8 +6,8 @@
 
     using Foreshow.Helper;
 
-    using FSHelper.Scom.Repository;
     using FSHelper.Scom.Model;
+    using FSHelper.Scom.Repository;
 
     using global::FsDashboard.Model;
 

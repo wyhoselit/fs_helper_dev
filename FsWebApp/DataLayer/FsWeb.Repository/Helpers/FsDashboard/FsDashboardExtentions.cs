@@ -21,6 +21,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
     using Foreshow.Helper.Repository;
+    using Foreshow.Helper.Repository.Model;
     using Foreshow.Helper.Statistics;
 
     using global::FsDashboard.Model;
@@ -37,6 +38,13 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     /// </summary>
     public static class FsDashboardExtentions
     {
+        public static string GetConfigId(this DbSetting config)
+        {
+            return "{0}.{1}.{2}".FormatString(
+                config.DataSource, 
+                config.Database, 
+                config.IntegratedSecuity? "Integrated": config.UserName);
+        }
         /// <summary>
         ///     The logger.
         /// </summary>

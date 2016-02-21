@@ -6,14 +6,19 @@
     //Creating the module
     //http://mgcrea.github.io/angular-strap/#/getting-started
     angular.module("app-webAppConfig", [
+        //Angular modules
         'ngRoute',
+        'ui.bootstrap',
+
+        // Custom modules        
+        "simpleControls",
+        "optMessageControls",
+
+        //3rd Party Modules
         'mgcrea.ngStrap', 
         'as.sortable',
-        'ui.bootstrap',
         'dialogs.main',
         'ui.knob',
-        "simpleControls",
-        "optMessageControls"
         ])
         .config(['$compileProvider', function ($compileProvider) {
               $compileProvider.debugInfoEnabled(true); // testing issue #144
@@ -42,6 +47,11 @@
                 controllerAs: "vm",
                 templateUrl: "/Views/webappConfig/netiqView.html"
             });
+            $routeProvider.when("/netiqmanage/:id", {
+                controller: "netiqManageController",
+                controllerAs: "vm",
+                templateUrl: "/Views/webappConfig/netiqManage.html"
+            });
 
             $routeProvider.when("/scom", {
                 controller: "scomConfigController",
@@ -60,8 +70,8 @@
                     redirectTo: "/"
                 }
                 );
-        }]).
-        controller('webAppController', ['$scope', '$location', function ($scope, $location) {
+        }])
+        .controller('webAppController', ['$scope', '$location', function ($scope, $location) {
             $scope.isActive = function (viewLocation) {
                 var active = false;
                 if ($location.$$path.endsWith(viewLocation)) {

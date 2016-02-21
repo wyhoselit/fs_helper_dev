@@ -15,7 +15,6 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using System.Reflection;
 
     using FsWeb.Models;
-    using FsWeb.Repository.Helpers.Scom;
 
     using global::FsDashboard.Model;
 

@@ -17,7 +17,9 @@
 
         private AlertState? _alertHealthState;
 
-        public Guid Id { get; set; }
+        public Guid Guid { get; set; }
+
+        public int IntId { get; set; }
 
         public string Group { get; set; }
 

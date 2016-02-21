@@ -160,6 +160,7 @@
     <Compile Include="HostServices\TopshelfInstaller.cs" />
     <Compile Include="Models\WebAppConfig.cs" />
     <Compile Include="Modules\AdminLTE2\AdminLTE2Module.cs" />
+    <Compile Include="Modules\FsDashboardModule.cs" />
     <Compile Include="Modules\ConfigurationModule.cs" />
     <Compile Include="Modules\ConnectorModule.cs" />
     <Compile Include="Modules\IndexModule.cs" />
@@ -193,8 +194,12 @@
     <Content Include="wwwroot\Scripts\config\nagiosService.js" />
     <Content Include="wwwroot\Scripts\config\netiqConfigController.js" />
     <Content Include="wwwroot\Scripts\config\nagiosConfigController.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\app-fsDashboard.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\fsdbController.js" />
     <Content Include="wwwroot\Scripts\optMessageControls.js" />
     <Content Include="wwwroot\Scripts\_references.js" />
+    <Content Include="wwwroot\Views\fsDashboard\configView.html" />
+    <Content Include="wwwroot\Views\fsDashboard\partials\perfTable.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusModal.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
     <Content Include="wwwroot\Views\waitCursor.html" />
@@ -246,6 +251,7 @@
     <None Include="Logs\FsWeblog4net.db">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <EmbeddedResource Include="Views\FsDashboard\index.cshtml" />
     <None Include="wwwroot\Scripts\mixins.less" />
     <None Include="wwwroot\Scripts\sb-admin-2.less" />
     <None Include="wwwroot\Scripts\variables.less" />
@@ -379,7 +385,7 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
   <Import Project="..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets" Condition="Exists('..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets')" />
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
+      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

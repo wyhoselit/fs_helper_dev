@@ -11,7 +11,6 @@
 
     using FsWeb.Models;
     using FsWeb.Models.ViewModels;
-    using FsWeb.Repository.Helpers.Scom;
     using FsWeb.Repository.Nagios.Helpers;
     using FsWeb.Repository.Scom.Helpers;
 
