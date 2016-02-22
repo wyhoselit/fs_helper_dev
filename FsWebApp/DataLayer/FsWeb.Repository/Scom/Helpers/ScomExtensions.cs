@@ -108,7 +108,7 @@
                        {
                            Guid = scomPerfView.ManagedEntityId,
                            IsAvailable = scomPerfView.EntityIsAvailable,
-                           IsMaintenance = scomPerfView.EntityInMaintenanceMode,
+                           InMaintenance = scomPerfView.EntityInMaintenanceMode,
                            Group = scomPerfView.GroupDisplayNames,
                            DisplayName = scomPerfView.EntityDisplayName,
                            AlertState = scomPerfView.EntityHealthState.ToAlertState(),

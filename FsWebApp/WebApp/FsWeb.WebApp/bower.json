@@ -15,7 +15,10 @@
         "font-awesome": "~4.5.0",
         "angular-dialog-service": "5.2.11",
         "ng-knob": "~0.1.2",
-        "ng-table": "~0.8.3"
+        "ng-table": "~0.8.3",
+        "angular-xeditable": "~0.1.10",
+        "angucomplete-alt": "~2.2.0"
+
     },
   "resolutions": {
     "angular": "~1.5.x",

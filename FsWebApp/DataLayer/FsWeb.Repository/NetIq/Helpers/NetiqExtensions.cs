@@ -6,16 +6,66 @@ using System.Threading.Tasks;
 
 namespace FsWeb.Repository.Netiq.Helpers
 {
+    using System.Reflection;
+
     using Foreshow.Helper;
 
     using FsDashboard.Model;
 
     using FsHelper.Netiq.Model;
 
+    using FsWeb.Models;
     using FsWeb.Repository.Helpers.FsDashboard;
+
+    using log4net;
 
     public static class NetiqExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static string ConfigId(this NetiqConnectorConfiguration config)
+        {
+            return "{0}{1}{2}".FormatString(
+                config.NetiqDbDataSource,
+                config.NetiqDbDatabase,
+                config.NetiqDbIntegratedSerurity ? "Integrated" : config.NetiqDbUsername);
+        }
+
+        public static FsDbHealthStateList GetHealthStateList(
+           this NetiqConnectorConfiguration config,
+           IWebAppRepository webRepo)
+        {
+            var healthStateList = new FsDbHealthStateList();
+            if (config.IsComplete)
+            {
+                var netiqConfig = NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
+                var scomEngine = new NetiqEngine(netiqConfig);
+                var filters = new List<NetiqPerformanceDataFilter>();
+                //Todo: Get All healthState;
+                //healthStateList.AddRange();
+            }
+            return healthStateList;
+        }
+
+        public static FsDbPerformanceList GetDbPerformanceList(
+            this NetiqConnectorConfiguration config,
+            IWebAppRepository webAppRepo)
+        {
+            var perfList = new FsDbPerformanceList();
+            if (config.IsComplete)
+            {
+                var netiqConfig = NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
+                var netiqEngine = new NetiqEngine(netiqConfig);
+                var filters = new List<NetiqPerformanceDataFilter>();
+                var perfData = netiqEngine.GetAllPerformance(filters);
+                if (perfData.IsNotNull() && perfData.Any())
+                {
+                    perfList.AddRange(perfData);
+                }
+            }
+            return perfList;
+        }
+
         public static FsDbPerformanceList ToFsDbPerformanceList(
             this NetiqPerformanceDataViews netiqPerfViews,
             NetiqConfiguration config)
@@ -40,7 +90,7 @@ namespace FsWeb.Repository.Netiq.Helpers
                        {
                            IntId = perfView.DataID,
                            IsAvailable = perfView.JobStatusView.Match("running"),
-                           IsMaintenance = perfView.InMaintenanceMode,
+                           InMaintenance = perfView.InMaintenanceMode,
                            Group = perfView.Views,
                            DisplayName = perfView.MachineName + ":"+ perfView.ModLegend,
                            //AlertState = perfView.EntityHealthState.ToAlertState(),

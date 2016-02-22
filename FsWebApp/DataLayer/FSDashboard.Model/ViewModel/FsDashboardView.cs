@@ -43,6 +43,7 @@ namespace FsDashboard.Model.ViewModel
             this.SourceConnector = string.Empty;
             this.Url = string.Empty;
             this.AlertState = -1;
+            this.InMaintenance = false;
         }
 
         /// <summary>
@@ -177,7 +178,7 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets or sets a value indicating whether is maintenance.
         /// </summary>
-        public bool? IsMaintenance { get; set; }
+        public bool? InMaintenance { get; set; }
 
         /// <summary>
         ///     Gets or sets a value indicating whether is available.

@@ -1,17 +1,21 @@
 ﻿namespace FsWeb.Repository.Scom.Helpers
 {
+    #region
+
     using System;
     using System.Collections.Generic;
     using System.Reflection;
 
     using Foreshow.Helper;
 
+    using FsDashboard.Model;
+
     using FSHelper.Scom.Model;
     using FSHelper.Scom.Repository;
 
-    using global::FsDashboard.Model;
-
     using log4net;
+
+    #endregion
 
     public class ScomEngine
     {
@@ -36,19 +40,20 @@
                 return scomPerfData.ToFsDbPerformanceList(this._configuartion);
             }
         }
+
         public FsDbPerformanceList GetAllScomPerformance(ScomPerformanceDataFilter filter)
         {
             using (var scomRepo = new ScomRepository(this._configuartion))
             {
                 var scomPerfData = scomRepo.GetPerformanceDataViews(filter);
                 return scomPerfData.ToFsDbPerformanceList(this._configuartion);
-              }
+            }
         }
 
-
         public ScomEngine()
-            :this(new ScomConfiguration())
-        {}
+            : this(new ScomConfiguration())
+        {
+        }
 
         public ScomEngine(ScomConfiguration configuration)
         {
@@ -58,7 +63,6 @@
                 throw new ArgumentException("Configuration null");
             }
             this._configuartion = configuration;
-
         }
 
         public virtual ScomConfiguration Configuration
@@ -66,7 +70,6 @@
             get
             {
                 return this._configuartion;
-                
             }
         }
     }

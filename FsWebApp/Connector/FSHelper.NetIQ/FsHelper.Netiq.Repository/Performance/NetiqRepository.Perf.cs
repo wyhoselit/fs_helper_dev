@@ -72,6 +72,7 @@
                                                         //&&
                                                           dh.Status == 0
                                                           && !((obj.Status & s1) == s1 && (obj.Status & s2) == 0)
+                                                          &&(dh.LastVal !=null && dh.LastVal >=0) 
                                                       select
                                                           new NetiqDbPerformanceView
                                                               {
@@ -90,7 +91,9 @@
                                     perfDataViews = new NetiqPerformanceDataViews(
                                         from pdv in perfDataViews
                                         from v in
-                                            serverView.Where(v => v.ServerObjID == pdv.MachineObjID).DefaultIfEmpty()
+                                            serverView
+                                                .Where(v => v.ServerObjID == pdv.MachineObjID)
+                                                .DefaultIfEmpty()
                                         select ((Func<NetiqPerformanceDataView>)(() =>
                                             {
                                                 pdv.Views = (v.IsNull()) ? string.Empty : v.Views;

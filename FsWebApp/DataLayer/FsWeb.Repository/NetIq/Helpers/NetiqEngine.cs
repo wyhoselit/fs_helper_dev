@@ -22,6 +22,26 @@ namespace FsWeb.Repository.Netiq.Helpers
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly NetiqConfiguration _configuartion;
 
+        public FsDbPerformanceList GetAllPerformance()
+        {
+            using (var netiqRepo = new NetiqRepository(_configuartion))
+            {
+                var filters = new List<NetiqPerformanceDataFilter>();
+                var perfData = netiqRepo.GetPerformanceDataViews(filters);
+                return perfData.ToFsDbPerformanceList(_configuartion);
+            }
+        }
+
+        public FsDbPerformanceList GetAllPerformance(NetiqPerformanceDataFilter filter)
+        {
+            using (var netiqRepo = new NetiqRepository(_configuartion))
+            {
+                var filters = new List<NetiqPerformanceDataFilter>(){filter};
+                var perfData = netiqRepo.GetPerformanceDataViews(filters);
+                return perfData.ToFsDbPerformanceList(_configuartion);
+            }
+        }
+
         public FsDbPerformanceList GetAllPerformance(List<NetiqPerformanceDataFilter> filters)
         {
             using (var netiqRepo = new NetiqRepository(_configuartion))

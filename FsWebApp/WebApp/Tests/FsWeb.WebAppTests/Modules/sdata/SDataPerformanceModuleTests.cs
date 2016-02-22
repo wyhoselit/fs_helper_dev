@@ -117,7 +117,7 @@
                 with.HttpRequest();
                 with.Query("sort", "-value,-modificationTime");
                 with.Query("pagesize", "100");
-                with.Query("sourceConnector","scom");
+                with.Query("sourceConnector","netiq");
             });
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
 

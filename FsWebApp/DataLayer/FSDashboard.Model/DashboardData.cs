@@ -102,7 +102,7 @@
 
         public DateTime ModificationTime { get; set; }
 
-        public bool? IsMaintenance { get; set; }
+        public bool? InMaintenance { get; set; }
 
         public bool? IsAvailable { get; set; }
 

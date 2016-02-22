@@ -786,7 +786,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                             || filter.RuleName.Trim().Split(filter.SplitBy).Any(f => s.RuleName.Match(f)))
                         && (filter.Description.IsNull() || !filter.Description.Any()
                             || filter.Description.Trim().Split(filter.SplitBy).Any(f => s.Description.Match(f)))
-                        && (filter.IsMaintenance.IsNull() || s.IsMaintenance == filter.IsMaintenance)
+                        && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                         && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
                         && (filter.ObjectName.IsNull() || !filter.ObjectName.Any()
                             || filter.ObjectName.Trim().Split(filter.SplitBy).Any(f => s.ObjectName.Match(f)))
@@ -861,7 +861,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                             || filter.RuleName.Trim().Split(filter.SplitBy).Any(f => s.RuleName.Match(f)))
                         && (filter.Description.IsNull() || !filter.Description.Any()
                             || filter.Description.Trim().Split(filter.SplitBy).Any(f => s.Description.Match(f)))
-                        && (filter.IsMaintenance.IsNull() || s.IsMaintenance == filter.IsMaintenance)
+                        && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                         && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
 
                         // && ( //todo: problem
@@ -940,11 +940,27 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             }
             analysisView.LastUpdateTime = dbPerformance.Max(t => t.ModificationTime);
             analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
-            var alertState = dbPerformance.OrderBy(o => (int)o.AlertState.Value).FirstOrDefault().AlertState;
+            var alertState = dbPerformance
+                                .Where(a => a.AlertState.HasValue)
+                                .OrderBy(o => (int)o.AlertState.Value)
+                                .DefaultIfEmpty(new FsDbPerformance(){AlertState = new AlertState()})
+                                .First()
+                                .AlertState
+                ;
 
             analysisView.AlertState = (double) alertState.Value;
-            analysisView.AnalysisValue = dbPerformance.Select(s => (double)s.AlertState).GetAnalysisData();
-            analysisView.AlertStateColor = config[alertState + "Color"];
+            try
+            {
+                analysisView.AlertStateColor = config[alertState + "Color"];
+
+            }
+            catch (Exception)
+            {
+                analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
+            }
+            
+
+            analysisView.AnalysisValue = dbPerformance.Select(s => s.Value).GetAnalysisData();
 
             analysisView.TotalCount = dbPerformance.Count;
             analysisView.AnalysisValue.TimeRange = DateRange.Range(
@@ -952,7 +968,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 dbPerformance.OrderBy(t => t.ModificationTime).Last().ModificationTime
                 );
             //analysisView.HealthStateSummary
-            analysisView.MaintenanceCount = dbPerformance.Select(m => m.IsMaintenance == true).Count();
+            analysisView.MaintenanceCount = dbPerformance
+                .Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value );
             return analysisView;
             
         }
@@ -979,8 +996,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                                 AlertStateColor = g.OrderBy(o => o.AlertState).First().AlertStateColor,
                                 ModificationTime = g.Max(m => m.ModificationTime),
                                 TotalCount = g.Count(),
-                                IsMaintenance = g.Any(s => s.IsMaintenance == true),
-                                MaintenanceCount = g.Count(s => s.IsMaintenance == true),
+                                InMaintenance = g.Any(s => s.InMaintenance == true),
+                                MaintenanceCount = g.Count(s => s.InMaintenance == true),
                                 HealthStateView = g.OrderBy(o => o.MonitorName).ToList()
                             })
                     .ToList();
@@ -1023,7 +1040,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
             analysisView.FsGroupByViews = healthState.ToFsHealthStateViews().ToGroupByViews();
 
-            analysisView.MaintenanceCount = analysisView.FsGroupByViews.Count(m => m.IsMaintenance == true);
+            analysisView.MaintenanceCount = analysisView.FsGroupByViews
+                .Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value);
 
             return analysisView;
         }
@@ -1054,8 +1072,16 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
             var alertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState;
             analysisView.AlertState = (double)alertState.Value;
+
+            analysisView.AlertStateColor = config[AlertState.Unknown+"Color"];
             
-            analysisView.AlertStateColor = config[alertState + "Color"];
+            try
+            {
+                analysisView.AlertStateColor = config[alertState + "Color"];
+            }
+            catch (Exception)
+            {
+            }
 
             analysisView.AnalysisValue = healthState.Select(s => (double)s.AlertState).GetAnalysisData();
             analysisView.TotalCount = healthState.Count;
@@ -1065,7 +1091,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                     healthState.OrderBy(t => t.ModificationTime).Last().ModificationTime);
             analysisView.HealthStateSummary = healthState.GetHealthStateSummary();
 
-            analysisView.MaintenanceCount = healthState.Select(m => m.IsMaintenance == true).Count();
+            analysisView.MaintenanceCount = healthState.Count(
+                m => m.InMaintenance.HasValue && m.InMaintenance.Value);
 
             return analysisView;
         }
@@ -1140,11 +1167,20 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             try
             {
                 var config = FsDashboardRepository.FsDbConfig;
+                var alertStateColor = config[AlertState.Unknown + "Color"];
+                try
+                {
+                    alertStateColor = config[perfData.AlertState.Value + "Color"];
+                }
+                catch (Exception)
+                {
+                }
                 return new FsPerformanceView
                            {
                                Group = perfData.Group,
-                               AlertState = (int)perfData.AlertState,
-                               AlertStateColor = config[perfData.AlertState.Value +"Color"],
+                               AlertState = perfData.AlertState.HasValue ? 
+                                                            (int)perfData.AlertState.Value : (int) AlertState.Unknown,
+                               AlertStateColor = alertStateColor,
                                Description = perfData.Description,
                                DisplayName = perfData.DisplayName,
                                Host = perfData.Host,
@@ -1152,7 +1188,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                                HostAlias = perfData.HostAlias,
                                HostPath = perfData.HostPath,
                                IsAvailable = perfData.IsAvailable,
-                               IsMaintenance = perfData.IsMaintenance,
+                               InMaintenance = perfData.InMaintenance,
                                ModificationTime = perfData.ModificationTime,
                                RawData = perfData.RawData,
                                MonitorName = perfData.RuleName,
@@ -1203,12 +1239,20 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             this FsDbHealthState healthState)
         {
            
-            var config = FsDashboardRepository.FsDbConfig; 
-            return new FsHealthStateView
+            var config = FsDashboardRepository.FsDbConfig;
+            var alertStateColor = config[AlertState.Unknown + "Color"];
+            try
+            {
+                alertStateColor = config[healthState.AlertState.Value + "Color"];
+            }
+            catch (Exception)
+            {
+            }
+             return new FsHealthStateView
                        {
                            Group = healthState.Group,
-                           AlertState = (int)healthState.AlertState.Value,
-                           AlertStateColor =config[healthState.AlertState.Value+"Color"] ,
+                           AlertState = healthState.AlertState.HasValue ? (int)healthState.AlertState.Value : (int) AlertState.Unknown,
+                           AlertStateColor = alertStateColor,
                            Value = (int)healthState.AlertState.Value,
                            Description = healthState.Description,
                            DisplayName = healthState.DisplayName,
@@ -1217,7 +1261,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                            HostAlias = healthState.HostAlias,
                            HostPath = healthState.HostPath,
                            IsAvailable = healthState.IsAvailable,
-                           IsMaintenance = healthState.IsMaintenance,
+                           InMaintenance = healthState.InMaintenance,
                            IsHidden = false,
                            ModificationTime = healthState.ModificationTime,
                            RawData = healthState.RawData,

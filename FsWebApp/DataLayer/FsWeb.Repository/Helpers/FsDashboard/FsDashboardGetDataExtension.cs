@@ -24,6 +24,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using Foreshow.Helper;
 
     using FsWeb.Repository.Nagios.Helpers;
+    using FsWeb.Repository.Netiq.Helpers;
     using FsWeb.Repository.Scom.Helpers;
 
     #endregion
@@ -101,6 +102,12 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
             }
 
+            foreach (var connector in webAppRepo.GetAllNetiqConnectorConfigurations()
+                                                                .Where(w => w.Active && w.CollectPerformance))
+            {
+                Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
+            }
 
             //perfList.AddRange(webAppRepo.FsScomConfiguration.GetDbPerformanceList());
             return perfList;

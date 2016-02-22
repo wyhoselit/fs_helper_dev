@@ -13,7 +13,8 @@
         var vm = this;
         vm.title = 'Foreshow Dashboard Configuration';
 
-
+        //http://vitalets.github.io/angular-xeditable/#editable-row
+        //angular - xeditable
 
         activate();
 

@@ -74,7 +74,10 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                return this.CriticalCount.Percent(this.TotalCount);
+                if(CriticalCount > 0 && TotalCount > 0)
+                    return this.CriticalCount.Percent(this.TotalCount);
+
+                return 0;
             }
         }
 
@@ -85,7 +88,9 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                return this.WarningCount.Percent(this.TotalCount);
+                if (WarningCount > 0 && TotalCount > 0)
+                    return this.WarningCount.Percent(this.TotalCount);
+                return 0;
             }
         }
 
@@ -96,7 +101,9 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                return this.InformationCount.Percent(this.TotalCount);
+                if (InformationCount > 0 && TotalCount > 0)
+                    return this.InformationCount.Percent(this.TotalCount);
+                return 0;
             }
         }
 
@@ -107,7 +114,9 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                return this.OnLineCount.Percent(this.TotalCount);
+                if (OnLineCount > 0 && TotalCount > 0)
+                    return this.OnLineCount.Percent(this.TotalCount);
+                return 0;
             }
         }
 
@@ -118,7 +127,9 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                return this.OffLineCount.Percent(this.TotalCount);
+                if(OffLineCount > 0 && TotalCount > 0)
+                    return this.OffLineCount.Percent(this.TotalCount);
+                return 0;
             }
         }
 
@@ -129,7 +140,9 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                return this.UnKnownCount.Percent(this.TotalCount);
+                if(UnKnownCount > 0 && TotalCount > 0)
+                    return this.UnKnownCount.Percent(this.TotalCount);
+                return 0;
             }
         }
 

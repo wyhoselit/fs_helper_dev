@@ -117,12 +117,17 @@
     <Compile Include="Helpers\Nagios\NagiosEngineTests.cs" />
     <Compile Include="Helpers\Scom\ScomEngineTests.cs" />
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />
+    <Compile Include="Netiq\Helpers\NetiqEngineTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="NagiosConnectorTests.cs" />
     <Compile Include="ScomConnectorTests.cs" />
     <Compile Include="WebAppRepositoryTests.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Connector\FSHelper.NetIQ\FsHelper.Netiq.Model\FsHelper.Netiq.Model.csproj">
+      <Project>{25648887-e0e9-4571-b197-b2489e20799d}</Project>
+      <Name>FsHelper.Netiq.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Connector\FSHelper.SCOM\FSHelper.Scom.Model\FSHelper.Scom.Model.csproj">
       <Project>{dd328759-911d-45ce-8c4b-f34498053207}</Project>
       <Name>FSHelper.Scom.Model</Name>

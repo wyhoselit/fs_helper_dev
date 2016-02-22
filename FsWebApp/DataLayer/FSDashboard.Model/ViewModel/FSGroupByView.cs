@@ -17,7 +17,7 @@
             this.TotalCount = 0;
             this.MaintenanceCount = 0;
             this.AlertState = 0;
-            this.IsMaintenance = false;
+            this.InMaintenance = false;
         }
 
         public string GroupByName { get; set; }
@@ -32,7 +32,7 @@
 
         public int MaintenanceCount { get; set; }
 
-        public bool? IsMaintenance { get; set; }
+        public bool? InMaintenance { get; set; }
 
         public List<FsHealthStateView> HealthStateView { get; set; }
 

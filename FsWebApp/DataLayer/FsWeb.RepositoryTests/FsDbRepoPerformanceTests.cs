@@ -51,6 +51,7 @@ namespace FsWeb.RepositoryTests
                 MysqlPort = 3306,
                 MysqlUsername = "nagios",
                 MysqlPassword = "nagios",
+                CollectHealthState = true
             };
             _webAppRepo.SaveNagiosConfiguration(nagiosConnector);
             var scomConnector = new ScomConnectorConfiguration
@@ -60,9 +61,22 @@ namespace FsWeb.RepositoryTests
                 ScomDbDatabase = "OperationsManagerTrend",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
-                ScomDbPassword = "dashboard"
+                ScomDbPassword = "dashboard",
+                CollectPerformance = true
             };
             _webAppRepo.SaveScomConnectorConfig(scomConnector);
+
+            var netiqConnector = new NetiqConnectorConfiguration
+            {
+                Active = true,
+                NetiqDbDataSource = ".",
+                NetiqDbDatabase = "QDBDemo",
+                NetiqDbIntegratedSerurity = false,
+                NetiqDbUsername = "dashboard",
+                NetiqDbPassword = "dashboard",
+                CollectPerformance = true
+            };
+            _webAppRepo.SaveNetiqConnectorConfig(netiqConnector);
 
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
         }//TestInit

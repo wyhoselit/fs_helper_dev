@@ -21,6 +21,9 @@
         //    scope.details = '';
         //}
 
+        
+        //https://github.com/ghiden/angucomplete-alt
+
         vm.addNagiosFilter = function () {
             if (!$scope.addNagiosFilterForm.$valid) {
                 return false;
