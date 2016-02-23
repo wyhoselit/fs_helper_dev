@@ -34,7 +34,7 @@ namespace FsWeb.WebAppTests
             var bootStrapper = new ConfigurableBootstrapper(
                 w =>
                 {
-                    w.Module<ConfigurationApiModule>();
+                    w.Module<ApiConfigurationModule>();
                     w.Dependencies<IWebAppRepository>(_webAppRepo);
                 }
             );

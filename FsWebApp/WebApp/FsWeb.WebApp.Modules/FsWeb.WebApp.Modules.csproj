@@ -82,11 +82,12 @@
   <ItemGroup>
     <Compile Include="Helper\NancyConfigHelper.cs" />
     <Compile Include="Modules\Admin\AdminModule.cs" />
-    <Compile Include="Modules\Api\ConfigurationModule.cs" />
-    <Compile Include="Modules\Api\HealthStateModule.cs" />
+    <Compile Include="Modules\Api\ApiFsDashboardConfigModule.cs" />
+    <Compile Include="Modules\Api\ApiConfigurationModule.cs" />
+    <Compile Include="Modules\Api\ApiHealthStateModule.cs" />
     <Compile Include="Modules\Api\NagiosModule.cs" />
     <Compile Include="Modules\Api\NetiqModule.cs" />
-    <Compile Include="Modules\Api\PerformanceModule.cs" />
+    <Compile Include="Modules\Api\ApiPerformanceModule.cs" />
     <Compile Include="Modules\Api\ScomModule.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModule.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModule.cs" />

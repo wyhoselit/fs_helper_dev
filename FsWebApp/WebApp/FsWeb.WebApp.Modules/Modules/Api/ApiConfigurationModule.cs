@@ -1,11 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.WebApp.Modules.Api
+﻿namespace FsWeb.WebApp.Modules.Api
 {
+    #region
+
+    using System;
     using System.Reflection;
 
     using Foreshow.Helper;
@@ -13,29 +10,27 @@ namespace FsWeb.WebApp.Modules.Api
 
     using FsWeb.Models;
     using FsWeb.Repository;
-    using FsWeb.WebApp.Modules.Helper;
 
     using log4net;
-    using log4net.Config;
 
     using Nancy;
     using Nancy.ModelBinding;
     using Nancy.Responses;
 
-    public class ConfigurationApiModule :NancyModule
+    #endregion
+
+    public class ApiConfigurationModule : NancyModule
     {
         private IWebAppRepository _webAppRepo;
+
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public ConfigurationApiModule(IWebAppRepository repository)
+        public ApiConfigurationModule(IWebAppRepository repository)
             : base("/api/config")
         {
             _webAppRepo = repository;
 
-            Get["/"] = _ =>
-                {
-                    return Response.AsJson(_webAppRepo.GetRepositoryConfig()); 
-                };
+            Get["/"] = _ => { return Response.AsJson(_webAppRepo.GetRepositoryConfig()); };
 
             Put["/", true] = async (x, ctx) =>
                 {
@@ -45,19 +40,18 @@ namespace FsWeb.WebApp.Modules.Api
                         var webAppConfig = this.Bind<WebAppRepositoryConfig>();
                         if (webAppConfig.IsNull())
                         {
-                            return new JsonResponse(
-                                "Bindng is null?",
-                                new DefaultJsonSerializer())
-                            {
-                                StatusCode = HttpStatusCode.BadRequest
-                            };
+                            return new JsonResponse("Bindng is null?", new DefaultJsonSerializer())
+                                       {
+                                           StatusCode =
+                                               HttpStatusCode
+                                               .BadRequest
+                                       };
                         }
                         var saveConfig = _webAppRepo.SaveWebAppRepositoryConfig(webAppConfig);
-                        
+
                         var statusCode = saveConfig.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
 
                         return Response.AsJson(saveConfig, statusCode);
-
                     }
                     catch (Exception exp)
                     {
@@ -66,14 +60,8 @@ namespace FsWeb.WebApp.Modules.Api
                             Response.AsJson(
                                 OperationStatus.CreateFromException("Save WebApp Config error" + exp.Message, exp),
                                 HttpStatusCode.BadRequest);
-
                     }
-                    
-                    
                 };
-
-            
         }
-        
     }
 }

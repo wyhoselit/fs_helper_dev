@@ -1168,13 +1168,17 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             {
                 var config = FsDashboardRepository.FsDbConfig;
                 var alertStateColor = config[AlertState.Unknown + "Color"];
-                try
+                if (perfData.AlertState.HasValue)
                 {
-                    alertStateColor = config[perfData.AlertState.Value + "Color"];
+                    try
+                    {
+                        alertStateColor = config[perfData.AlertState.Value + "Color"];
+                    }
+                    catch (Exception)
+                    {
+                    }
                 }
-                catch (Exception)
-                {
-                }
+                
                 return new FsPerformanceView
                            {
                                Group = perfData.Group,
@@ -1240,20 +1244,25 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         {
            
             var config = FsDashboardRepository.FsDbConfig;
+
             var alertStateColor = config[AlertState.Unknown + "Color"];
-            try
+            if (healthState.AlertState.HasValue)
             {
-                alertStateColor = config[healthState.AlertState.Value + "Color"];
+                try
+                {
+                    alertStateColor = config[healthState.AlertState.Value + "Color"];
+                }
+                catch (Exception)
+                {
+                }
             }
-            catch (Exception)
-            {
-            }
+            
              return new FsHealthStateView
                        {
                            Group = healthState.Group,
                            AlertState = healthState.AlertState.HasValue ? (int)healthState.AlertState.Value : (int) AlertState.Unknown,
                            AlertStateColor = alertStateColor,
-                           Value = (int)healthState.AlertState.Value,
+                           Value = healthState.AlertState.HasValue? (int)healthState.AlertState.Value : (int) AlertState.Unknown,
                            Description = healthState.Description,
                            DisplayName = healthState.DisplayName,
                            Host = healthState.Host,

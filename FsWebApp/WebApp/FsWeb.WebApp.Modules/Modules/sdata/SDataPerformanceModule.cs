@@ -40,7 +40,7 @@
 
                     //Default Value;
                     var dataItem = new StatusDataItem();
-                    requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                    requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
                     
                     var perfView = fsDbRepo
                                 .GetFsPerformanceViews(filter)
@@ -126,6 +126,8 @@
                 //dataItem.ItemType = analysisView.GetType();
                 return Response.AsJson(dataItem);
             };
+
+           
 
             this.Get["/topNPerfAnalysisView/{getProp}"] = _ =>
                 {
