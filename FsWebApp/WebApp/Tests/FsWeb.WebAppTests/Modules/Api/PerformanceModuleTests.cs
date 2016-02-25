@@ -63,8 +63,11 @@ namespace FsWeb.WebApp.Modules.Api.Tests
                 with.HttpRequest();
                 //with.Query("sort", "-value,-modificationTime");
                 //with.Query("pagesize", "100");
+                with.Query("page","2");
             });
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            Console.WriteLine(response.Headers.ToJsonNullIgnore());
+
 
             var perfViews = response
                                         .Body
@@ -157,5 +160,19 @@ namespace FsWeb.WebApp.Modules.Api.Tests
             //Console.WriteLine(response.Body.AsString());
             Console.WriteLine(dataItem.ToJsonNullIgnore());
         }
-    }
+        [TestMethod]
+        public async Task GetUrlTest()
+        {
+            var response = _browser.Get(_baseUrl+ "/urlTest" , with =>
+            {
+                with.HttpRequest();
+                with.Query("sort", "-value,-modificationTime");
+                with.Query("pagesize", "100");
+            });
+
+            Console.WriteLine(response.Body.AsString());
+           
+        }
+        }
+        
 }

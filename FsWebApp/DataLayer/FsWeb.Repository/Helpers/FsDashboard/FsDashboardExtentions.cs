@@ -775,7 +775,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         {
             try
             {
-                if (filter.IsEmpty)
+                if (filter.IsEmpty || filter.Equals(new FsDbPerformanceFilter()))
                 {
                     return perfList;
                 }
@@ -785,26 +785,26 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                         s =>(
                             s.Group.StringFilter(filter.Group, filter.SplitBy) 
                             || s.Group.StringFilter(filter.Search, filter.SplitBy)
-                            ) 
-                        && (s.HostAlias.StringFilter(filter.HostAlias,filter.SplitBy)
+                            )
+                        && (s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)
                             || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
-                            ) 
-                        &&(
-                        s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy) 
-                        ) 
+                            )
                         && (
-                        s.FullName.StringFilter(filter.FullName,filter.SplitBy) ||
+                        s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy)
+                        )
+                        && (
+                        s.FullName.StringFilter(filter.FullName, filter.SplitBy) ||
                         s.FullName.StringFilter(filter.Search, filter.SplitBy)
                         )
-                        &&(
+                        && (
                         s.Host.StringFilter(filter.Host, filter.SplitBy)
                         || s.Host.StringFilter(filter.Search, filter.SplitBy)
-                        ) 
+                        )
                         && (
                         s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
                         || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
                         )
-                        && ( s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
+                        && (s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
                         || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
                         )
                         && (s.Description.StringFilter(filter.Description, filter.SplitBy)
@@ -812,32 +812,36 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                         )
                         && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                         && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
-                        && ( s.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
+                        && (s.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
                         || s.ObjectName.StringFilter(filter.Search, filter.SplitBy)
                         )
-                        // && ( //todo: problem
-                        // filter.AlertState.IsNull()
-                        // || s.AlertState == filter.AlertState
-                        // )
-                        && s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter,filter.SplitBy)
-                       && (s.RawData.StringFilter(filter.RawData, filter.SplitBy)
-                        || s.RawData.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                       && (s.Url.StringFilter(filter.Url, filter.SplitBy)
-                        || s.Url.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
-                        || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
-                        &&  s.ModificationTime.AgeFilter(filter.AgeFilter)
-                        && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value)));
+                       // // && ( //todo: problem
+                       // // filter.AlertState.IsNull()
+                       // // || s.AlertState == filter.AlertState
+                       // // )
+                             &&(
+                                !s.AlertState.HasValue || s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter, filter.SplitBy)
+                             ) 
+                    && (s.RawData.StringFilter(filter.RawData, filter.SplitBy)
+                     || s.RawData.StringFilter(filter.Search, filter.SplitBy)
+                     )
+                    && (s.Url.StringFilter(filter.Url, filter.SplitBy)
+                     || s.Url.StringFilter(filter.Search, filter.SplitBy)
+                     )
+                     && (s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
+                     || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)
+                     )
+                     && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
+                     && s.ModificationTime.AgeFilter(filter.AgeFilter)
+                     && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value))
+                        
+                        );
                 return filterPerf.ToList().ToFsDbPerformanceList();
             }
             catch (Exception exp)
             {
                 Logger.Error("Filter: Error" + exp.Message, exp);
-                return new FsDbPerformanceList();
+                return perfList;
             }
         }
 
@@ -870,24 +874,45 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
                 var filterState =
                     stateList.Where(
-                     s => s.Group.StringFilter(filter.Group, filter.SplitBy)
-                        && s.HostAlias.StringFilter(filter.HostAlias,filter.SplitBy)
-                        && s.DisplayName.StringFilter(filter.DisplayName,filter.SplitBy) 
-                        && s.FullName.StringFilter(filter.FullName,filter.SplitBy)
-                        && s.Host.StringFilter(filter.Host, filter.SplitBy)
-                        && s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
-                        && s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
-                        && s.Description.StringFilter(filter.Description, filter.SplitBy)
+                     s =>( s.Group.StringFilter(filter.Group, filter.SplitBy)
+                        || s.Group.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        && (s.HostAlias.StringFilter(filter.HostAlias,filter.SplitBy)
+                        || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        && (s.DisplayName.StringFilter(filter.DisplayName,filter.SplitBy)
+                        || s.DisplayName.StringFilter(filter.Search, filter.SplitBy)
+                        ) 
+                        &&( s.FullName.StringFilter(filter.FullName,filter.SplitBy)
+                        || s.FullName.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        && (s.SourceConnector.StringFilter(filter.Host, filter.SplitBy)
+                        || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        && (s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
+                        || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        && (s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
+                        || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        && (s.Description.StringFilter(filter.Description, filter.SplitBy)
+                        || s.Description.StringFilter(filter.Search, filter.SplitBy)
+                        )
                         && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                         && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
                         // && ( //todo: problem
                         // filter.AlertState.IsNull()
                         // || s.AlertState == filter.AlertState
                         // )
-                        && s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter,filter.SplitBy)
-                       && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
-                       && s.Url.StringFilter(filter.Url, filter.SplitBy)
-                        && s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
+                        && (s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter,filter.SplitBy)
+                        || s.AlertState.Value.ToString().StringFilter(filter.Search, filter.SplitBy)
+                        )
+                       && (s.RawData.StringFilter(filter.RawData, filter.SplitBy)
+                        || s.RawData.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                       && (s.Url.StringFilter(filter.Url, filter.SplitBy)
+                        || s.Url.StringFilter(filter.Search, filter.SplitBy)
+                        )
                         && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
                         &&  s.ModificationTime.AgeFilter(filter.AgeFilter)
                         && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value)));
