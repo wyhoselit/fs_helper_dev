@@ -19,11 +19,13 @@ namespace FsWeb.Models
             PageSize= 10;
             Page = 1;
             NumFormat = "##.#";
+            Formula = "val";
         }
         public string Sort { get; set; }
         public int Page { get; set; }
         public int PageSize { get; set; }
         public string Replace { get; set; }
         public string NumFormat { get; set; }
+        public string Formula { get; set; }
     }
 }

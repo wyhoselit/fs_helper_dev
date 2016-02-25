@@ -16,11 +16,11 @@ namespace FsWeb.Repository.Helpers.FsDashboard
     using System.Drawing;
     using System.Linq;
     using System.Reflection;
-    using System.Runtime.CompilerServices;
+
+    using ExpressionEvaluator;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
-    using Foreshow.Helper.Repository;
     using Foreshow.Helper.Repository.Model;
     using Foreshow.Helper.Statistics;
 
@@ -41,10 +41,11 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         public static string GetConfigId(this DbSetting config)
         {
             return "{0}.{1}.{2}".FormatString(
-                config.DataSource, 
-                config.Database, 
-                config.IntegratedSecuity? "Integrated": config.UserName);
+                config.DataSource,
+                config.Database,
+                config.IntegratedSecuity ? "Integrated" : config.UserName);
         }
+
         /// <summary>
         ///     The logger.
         /// </summary>
@@ -56,51 +57,58 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         private static ICache _cacheData = new InMemoryCache();
 
 
-        public static Theme GetTheme(this IWebAppRepository webAppRepo)
+        public static void ApplyFormula(this FsDbPerformanceList perfList,  string formula)
         {
-            return _cacheData.GetOrSet(
-                () =>
-                {
-                    var config = webAppRepo.GetFsDashboardConfig();
+            if (formula.IsEmpty()) return;
 
-                    return new Theme
+           perfList = 
+               perfList.Select(
+                p =>
                     {
-                        OnLine = config["OnLineColor"],
-                        Critical = config["CriticalColor"],
-                        Warning = config["WarningColor"],
-                        Unknown = config["Unknown"],
-                        Information = config["InformationColor"],
-                        OffLine = config["OffLineColor"],
-                        ItemForeground = config["ItemForeground"],
-                        GagetBackground = config["GagetBackground"],
-                        ItemBackground = config["ItemBackground"],
-                        Background = config["Background"]
-                    };
-                },
-                    "Theme",
-                    TimeSpan.FromSeconds(1)
-                );
+                        var val = p.Value;
+                    try
+                    {
+                        val = new CompiledExpression<double>(formula.RegReplace("val", p.Value.ToString())).Eval();
+                        
+                    }
+                    catch (Exception)
+                    {
+                        
+                    }
+                        p.Value = val;
+                    return p;
+                })
+                .ToList()
+                .ToFsDbPerformanceList();
+
+            var t = string.Empty;
+
         }
+
 
         public static DashboardConfiguration ToDashboardConfiguration(this IWebAppRepository webAppRepo)
         {
             return _cacheData.GetOrSet(
                 () =>
                     {
-                                                var config = webAppRepo.GetFsDashboardConfig();
-
-                        return new DashboardConfiguration
-                                      {
-                                          CacheRepoTime = TimeSpan.FromMinutes(config["RepoCacheMinute"].ToInteger()) ,
-                                          CacheFolder = config["CachePath"],
-                                          CacheFileName = config["CacheFileName"],
-                                      };
+                        var config = webAppRepo.GetFsDashboardConfigCache();
+                        if (config.Any())
+                        {
+                            return new DashboardConfiguration
+                            {
+                                CacheRepoTime =
+                                    TimeSpan.FromMinutes(
+                                        config["RepoCacheMinute"].ToInteger()),
+                                CacheFolder = config["CachePath"],
+                                CacheFileName = config["CacheFileName"]
+                            };
+                        }
+                        return new DashboardConfiguration();
+                        
                     },
-                    "FsDashboardConfig",
-                    TimeSpan.FromSeconds(1)
-                );
+                "FsDashboardConfig",
+                TimeSpan.FromSeconds(1));
         }
-
 
         public static Measurable GetMeasurable(this FsPerformanceView perfView)
         {
@@ -173,19 +181,18 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             switch (state)
             {
                 case AlertState.Critical:
-                    //return config.AlertStateColor.CriticalColor.HtmlColor();
+                //return config.AlertStateColor.CriticalColor.HtmlColor();
                 case AlertState.OnLine:
-                    //return config.AlertStateColor.OnLineColor.HtmlColor();
+                //return config.AlertStateColor.OnLineColor.HtmlColor();
                 case AlertState.Information:
-                    //return config.AlertStateColor.InformationColor.HtmlColor();
+                //return config.AlertStateColor.InformationColor.HtmlColor();
                 case AlertState.OffLine:
-                    //return config.AlertStateColor.OffLineColor.HtmlColor();
+                //return config.AlertStateColor.OffLineColor.HtmlColor();
                 case AlertState.Unknown:
                 default:
-                   return string.Empty;
+                    return string.Empty;
                 //return config.AlertStateColor.Unknown.HtmlColor();
             }
-           
         }
 
         /// <summary>
@@ -201,7 +208,11 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         {
             try
             {
-                return ColorTranslator.ToHtml(color);
+                //http://stackoverflow.com/questions/2395438/convert-system-drawing-color-to-rgb-and-hex-value
+                return ColorTranslator.ToHtml(Color.FromArgb(color.ToArgb()));
+                //return string.Format("{0:x6}", color.ToArgb());
+
+                //return ColorTranslator.ToHtml(color);
             }
             catch (Exception)
             {
@@ -391,65 +402,66 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         public static Measurable MeasureUnit(this FsPerformanceView perfData)
         {
             try
+            {
+                if (!Unit.ArealyRegistered("b"))
                 {
-                    if (!UnitConversionLib.Unit.ArealyRegistered("b"))
-                    {
-                        Unit bit = UnitConversionLib.Unit.CreateNew("b");
-                        Unit B = bit * 8;
-                        UnitConversionLib.Unit.Register(ref B, "B");
-                        Unit Kb = bit * 1000;
-                        UnitConversionLib.Unit.Register(ref Kb, "Kb");
-                        Unit KB = B * 1000;
-                        UnitConversionLib.Unit.Register(ref KB, "KB");
+                    Unit bit = Unit.CreateNew("b");
+                    Unit B = bit * 8;
+                    Unit.Register(ref B, "B");
+                    Unit Kb = bit * 1000;
+                    Unit.Register(ref Kb, "Kb");
+                    Unit KB = B * 1000;
+                    Unit.Register(ref KB, "KB");
 
-                        Unit Mb = Kb * 1000;
-                        UnitConversionLib.Unit.Register(ref Mb, "Mb");
+                    Unit Mb = Kb * 1000;
+                    Unit.Register(ref Mb, "Mb");
 
-                        Unit MB = KB * 1000;
-                        UnitConversionLib.Unit.Register(ref MB, "MB");
+                    Unit MB = KB * 1000;
+                    Unit.Register(ref MB, "MB");
 
-                        Unit Gb = Mb * 1000;
-                        UnitConversionLib.Unit.Register(ref Gb, "Gb");
+                    Unit Gb = Mb * 1000;
+                    Unit.Register(ref Gb, "Gb");
 
-                        Unit GB = MB * 1000;
-                        UnitConversionLib.Unit.Register(ref GB, "GB");
-                    }
-
-                    if (perfData.Unit.IsNotNull() && !UnitConversionLib.Unit.ArealyRegistered(perfData.Unit))
-                    {
-                        UnitConversionLib.Unit.CreateNew(perfData.Unit);
-                    }
-                    if (!double.IsNaN(perfData.Value))
-                    {
-                        return Measurable.Parse(perfData.Value + " " + perfData.Unit);
-                    }
-                    return Measurable.Parse(0 +" "+ perfData.Unit);
+                    Unit GB = MB * 1000;
+                    Unit.Register(ref GB, "GB");
                 }
-                catch (Exception exp)
+
+                if (perfData.Unit.IsNotNull() && !Unit.ArealyRegistered(perfData.Unit))
                 {
-                    //Todo:
-                    //                 System.InvalidOperationException: Unit 'Gb' is not convertible to 'MB'
-                    //at UnitConversionLib.Measurable.ConvertTo(Unit unt)
-                    //at FsDashboard.Repository.Helper.FsDashboardExtentions.<GetTStartTelDataItem>b__13(Measurable m)
-                    //at System.Linq.Enumerable.<>c__DisplayClass12`3.<CombineSelectors>b__11(TSource x)
-                    //at System.Linq.Enumerable.WhereSelectListIterator`2.MoveNext()
-                    //at System.Linq.Enumerable.Sum(IEnumerable`1 source)
-                    //at System.Linq.Enumerable.Sum[TSource](IEnumerable`1 source, Func`2 selector)
-                    //at FsDashboard.Repository.Helper.FsDashboardExtentions.GetTStartTelDataItem(List`1 perfViews, FsDashboardQuery dashboardQuery)
-
-                    Logger.Error("UnitConversion Error: ".Add(perfData.Value + perfData.Unit, exp.Message), exp);
-
-                    if (!UnitConversionLib.Unit.ArealyRegistered("#"))
-                    {
-                        UnitConversionLib.Unit.CreateNew("#");
-                    }
-                     if (!double.IsNaN(perfData.Value))
-                    {
-                        return Measurable.Parse(perfData.Value + " " + perfData.Unit);
-                    }
-                    return Measurable.Parse(0 + " #");
+                    Unit.CreateNew(perfData.Unit);
                 }
+                if (!double.IsNaN(perfData.Value))
+                {
+                    return Measurable.Parse(perfData.Value + " " + perfData.Unit);
+                }
+                return Measurable.Parse(0 + " " + perfData.Unit);
+            }
+            catch (Exception exp)
+            {
+                //Todo:
+                //                 System.InvalidOperationException: Unit 'Gb' is not convertible to 'MB'
+                //at UnitConversionLib.Measurable.ConvertTo(Unit unt)
+                //at FsDashboard.Repository.Helper.FsDashboardExtentions.<GetTStartTelDataItem>b__13(Measurable m)
+                //at System.Linq.Enumerable.<>c__DisplayClass12`3.<CombineSelectors>b__11(TSource x)
+                //at System.Linq.Enumerable.WhereSelectListIterator`2.MoveNext()
+                //at System.Linq.Enumerable.Sum(IEnumerable`1 source)
+                //at System.Linq.Enumerable.Sum[TSource](IEnumerable`1 source, Func`2 selector)
+                //at FsDashboard.Repository.Helper.FsDashboardExtentions.GetTStartTelDataItem(List`1 perfViews, FsDashboardQuery dashboardQuery)
+
+                Logger.Error("UnitConversion Error: ".Add(perfData.Value + perfData.Unit, exp.Message), exp);
+
+                if (!Unit.ArealyRegistered("#"))
+                {
+                    Unit.CreateNew("#");
+                }
+                if (!double.IsNaN(perfData.Value))
+                {
+                    return Measurable.Parse(perfData.Value + " " + perfData.Unit);
+                }
+                return Measurable.Parse(0 + " #");
+            }
         }
+
         /// <summary>
         ///     The get value.
         /// </summary>
@@ -746,6 +758,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             return perfList.Except(perfList.Filter(filter)).ToList().ToFsDbPerformanceList();
         }
 
+
         /// <summary>
         ///     The filter.
         /// </summary>
@@ -769,42 +782,55 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
                 var filterPerf =
                     perfList.Where(
-                        s =>
-                        (filter.Group.IsNull() || !filter.Group.Any()
-                         || filter.Group.Trim().Split(filter.SplitBy).Any(f => s.Group.Match(f)))
-                        && (filter.HostAlias.IsNull() || !filter.HostAlias.Any()
-                            || filter.HostAlias.Trim().Split(filter.SplitBy).Any(f => s.HostAlias.Match(f)))
-                        && (filter.DisplayName.IsNull() || !filter.DisplayName.Any()
-                            || filter.DisplayName.Trim().Split(filter.SplitBy).Any(f => s.DisplayName.Match(f)))
-                        && (filter.FullName.IsNull() || !filter.FullName.Any()
-                            || filter.FullName.Trim().Split(filter.SplitBy).Any(f => s.FullName.Match(f)))
-                        && (filter.Host.IsNull() || !filter.Host.Any()
-                            || filter.Host.Trim().Split(filter.SplitBy).Any(f => s.Host.Match(f)))
-                        && (filter.HostPath.IsNull() || !filter.HostPath.Any()
-                            || filter.HostPath.Trim().Split(filter.SplitBy).Any(f => s.HostPath.Match(f)))
-                        && (filter.RuleName.IsNull() || !filter.RuleName.Any()
-                            || filter.RuleName.Trim().Split(filter.SplitBy).Any(f => s.RuleName.Match(f)))
-                        && (filter.Description.IsNull() || !filter.Description.Any()
-                            || filter.Description.Trim().Split(filter.SplitBy).Any(f => s.Description.Match(f)))
+                        s =>(
+                            s.Group.StringFilter(filter.Group, filter.SplitBy) 
+                            || s.Group.StringFilter(filter.Search, filter.SplitBy)
+                            ) 
+                        && (s.HostAlias.StringFilter(filter.HostAlias,filter.SplitBy)
+                            || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
+                            ) 
+                        &&(
+                        s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy) 
+                        ) 
+                        && (
+                        s.FullName.StringFilter(filter.FullName,filter.SplitBy) ||
+                        s.FullName.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        &&(
+                        s.Host.StringFilter(filter.Host, filter.SplitBy)
+                        || s.Host.StringFilter(filter.Search, filter.SplitBy)
+                        ) 
+                        && (
+                        s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
+                        || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        && ( s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
+                        || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        && (s.Description.StringFilter(filter.Description, filter.SplitBy)
+                        || s.Description.StringFilter(filter.Search, filter.SplitBy)
+                        )
                         && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                         && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
-                        && (filter.ObjectName.IsNull() || !filter.ObjectName.Any()
-                            || filter.ObjectName.Trim().Split(filter.SplitBy).Any(f => s.ObjectName.Match(f)))
+                        && ( s.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
+                        || s.ObjectName.StringFilter(filter.Search, filter.SplitBy)
+                        )
                         // && ( //todo: problem
                         // filter.AlertState.IsNull()
                         // || s.AlertState == filter.AlertState
                         // )
-                        && (filter.AlertStateFilter.IsNull() || !filter.AlertStateFilter.Any()
-                            || filter.AlertStateFilter.Trim()
-                                   .Split(filter.SplitBy)
-                                   .Any(f => s.AlertState.ToString().Match(f)))
-                        && (filter.RawData.IsNull() || !filter.RawData.Any()
-                            || filter.RawData.Trim().Split(filter.SplitBy).Any(f => s.RawData.Match(f)))
-                        && (filter.Url.IsNull() || !filter.Url.Any()
-                            || filter.Url.Trim().Split(filter.SplitBy).Any(f => s.Url.Match(f)))
-                        && (filter.SourceConnector.IsNull() || !filter.SourceConnector.Any()
-                            || filter.SourceConnector.Trim().Split(filter.SplitBy).Any(f => s.SourceConnector.Match(f)))
+                        && s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter,filter.SplitBy)
+                       && (s.RawData.StringFilter(filter.RawData, filter.SplitBy)
+                        || s.RawData.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                       && (s.Url.StringFilter(filter.Url, filter.SplitBy)
+                        || s.Url.StringFilter(filter.Search, filter.SplitBy)
+                        )
+                        && (s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
+                        || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)
+                        )
                         && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
+                        &&  s.ModificationTime.AgeFilter(filter.AgeFilter)
                         && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value)));
                 return filterPerf.ToList().ToFsDbPerformanceList();
             }
@@ -844,42 +870,29 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
                 var filterState =
                     stateList.Where(
-                        s =>
-                        (filter.Group.IsNull() || !filter.Group.Any()
-                         || filter.Group.Trim().Split(filter.SplitBy).Any(f => s.Group.Match(f)))
-                        && (filter.HostAlias.IsNull() || !filter.HostAlias.Any()
-                            || filter.HostAlias.Trim().Split(filter.SplitBy).Any(f => s.HostAlias.Match(f)))
-                        && (filter.DisplayName.IsNull() || !filter.DisplayName.Any()
-                            || filter.DisplayName.Trim().Split(filter.SplitBy).Any(f => s.DisplayName.Match(f)))
-                        && (filter.FullName.IsNull() || !filter.FullName.Any()
-                            || filter.FullName.Trim().Split(filter.SplitBy).Any(f => s.FullName.Match(f)))
-                        && (filter.Host.IsNull() || !filter.Host.Any()
-                            || filter.Host.Trim().Split(filter.SplitBy).Any(f => s.Host.Match(f)))
-                        && (filter.HostPath.IsNull() || !filter.HostPath.Any()
-                            || filter.HostPath.Trim().Split(filter.SplitBy).Any(f => s.HostPath.Match(f)))
-                        && (filter.RuleName.IsNull() || !filter.RuleName.Any()
-                            || filter.RuleName.Trim().Split(filter.SplitBy).Any(f => s.RuleName.Match(f)))
-                        && (filter.Description.IsNull() || !filter.Description.Any()
-                            || filter.Description.Trim().Split(filter.SplitBy).Any(f => s.Description.Match(f)))
+                     s => s.Group.StringFilter(filter.Group, filter.SplitBy)
+                        && s.HostAlias.StringFilter(filter.HostAlias,filter.SplitBy)
+                        && s.DisplayName.StringFilter(filter.DisplayName,filter.SplitBy) 
+                        && s.FullName.StringFilter(filter.FullName,filter.SplitBy)
+                        && s.Host.StringFilter(filter.Host, filter.SplitBy)
+                        && s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
+                        && s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
+                        && s.Description.StringFilter(filter.Description, filter.SplitBy)
                         && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                         && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
-
                         // && ( //todo: problem
                         // filter.AlertState.IsNull()
                         // || s.AlertState == filter.AlertState
                         // )
-                        && (filter.AlertStateFilter.IsNull() || !filter.AlertStateFilter.Any()
-                            || filter.AlertStateFilter.Trim()
-                                   .Split(filter.SplitBy)
-                                   .Any(f => s.AlertState.ToString().Match(f)))
-                        && (filter.RawData.IsNull() || !filter.RawData.Any()
-                            || filter.RawData.Trim().Split(filter.SplitBy).Any(f => s.RawData.Match(f)))
-                        && (filter.Url.IsNull() || !filter.Url.Any()
-                            || filter.Url.Trim().Split(filter.SplitBy).Any(f => s.Url.Match(f)))
-                        && (filter.SourceConnector.IsNull() || !filter.SourceConnector.Any()
-                            || filter.SourceConnector.Trim().Split(filter.SplitBy).Any(f => s.SourceConnector.Match(f)))
+                        && s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter,filter.SplitBy)
+                       && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
+                       && s.Url.StringFilter(filter.Url, filter.SplitBy)
+                        && s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
                         && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
+                        &&  s.ModificationTime.AgeFilter(filter.AgeFilter)
                         && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value)));
+
+
                 return filterState.ToList().ToFsDbHealthStateList();
             }
             catch (Exception exp)
@@ -929,8 +942,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// <returns>
         ///     The <see cref="TopNPerfAnalysisView" />.
         /// </returns>
-        public static TopNPerfAnalysisView ToTopNPerfAnalysisView(
-            this FsDbPerformanceList dbPerformance)
+        public static TopNPerfAnalysisView ToTopNPerfAnalysisView(this FsDbPerformanceList dbPerformance)
         {
             var config = FsDashboardRepository.FsDbConfig;
             var analysisView = new TopNPerfAnalysisView();
@@ -940,38 +952,33 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             }
             analysisView.LastUpdateTime = dbPerformance.Max(t => t.ModificationTime);
             analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
-            var alertState = dbPerformance
-                                .Where(a => a.AlertState.HasValue)
-                                .OrderBy(o => (int)o.AlertState.Value)
-                                .DefaultIfEmpty(new FsDbPerformance(){AlertState = new AlertState()})
-                                .First()
-                                .AlertState
-                ;
+            var alertState =
+                dbPerformance.Where(a => a.AlertState.HasValue)
+                    .OrderBy(o => (int)o.AlertState.Value)
+                    .DefaultIfEmpty(new FsDbPerformance { AlertState = new AlertState() })
+                    .First()
+                    .AlertState;
 
-            analysisView.AlertState = (double) alertState.Value;
+            analysisView.AlertState = (double)alertState.Value;
             try
             {
                 analysisView.AlertStateColor = config[alertState + "Color"];
-
             }
             catch (Exception)
             {
                 analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
             }
-            
 
             analysisView.AnalysisValue = dbPerformance.Select(s => s.Value).GetAnalysisData();
 
             analysisView.TotalCount = dbPerformance.Count;
-            analysisView.AnalysisValue.TimeRange = DateRange.Range(
-                dbPerformance.OrderBy(t => t.ModificationTime).First().ModificationTime,
-                dbPerformance.OrderBy(t => t.ModificationTime).Last().ModificationTime
-                );
+            analysisView.AnalysisValue.TimeRange =
+                DateRange.Range(
+                    dbPerformance.OrderBy(t => t.ModificationTime).First().ModificationTime,
+                    dbPerformance.OrderBy(t => t.ModificationTime).Last().ModificationTime);
             //analysisView.HealthStateSummary
-            analysisView.MaintenanceCount = dbPerformance
-                .Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value );
+            analysisView.MaintenanceCount = dbPerformance.Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value);
             return analysisView;
-            
         }
 
         /// <summary>
@@ -1029,7 +1036,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
             analysisView.AlertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState
                                       ?? AlertState.Unknown;
-            analysisView.AlertStateColor = config[analysisView.AlertState+"Color"];
+            analysisView.AlertStateColor = config[analysisView.AlertState + "Color"];
             analysisView.AnalysisValue = healthState.Select(s => (double)s.AlertState).GetAnalysisData();
             analysisView.AnalysisValue.TimeRange =
                 DateRange.Range(
@@ -1040,8 +1047,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
             analysisView.FsGroupByViews = healthState.ToFsHealthStateViews().ToGroupByViews();
 
-            analysisView.MaintenanceCount = analysisView.FsGroupByViews
-                .Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value);
+            analysisView.MaintenanceCount =
+                analysisView.FsGroupByViews.Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value);
 
             return analysisView;
         }
@@ -1058,8 +1065,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// <returns>
         ///     The <see cref="TopNHealthStateAnalysisView" />.
         /// </returns>
-        public static TopNHealthStateAnalysisView ToTopNStateAnalysisView(
-            this FsDbHealthStateList healthState)
+        public static TopNHealthStateAnalysisView ToTopNStateAnalysisView(this FsDbHealthStateList healthState)
         {
             var analysisView = new TopNHealthStateAnalysisView();
             if (healthState.IsNull() || !healthState.Any())
@@ -1073,8 +1079,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             var alertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState;
             analysisView.AlertState = (double)alertState.Value;
 
-            analysisView.AlertStateColor = config[AlertState.Unknown+"Color"];
-            
+            analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
+
             try
             {
                 analysisView.AlertStateColor = config[alertState + "Color"];
@@ -1091,8 +1097,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                     healthState.OrderBy(t => t.ModificationTime).Last().ModificationTime);
             analysisView.HealthStateSummary = healthState.GetHealthStateSummary();
 
-            analysisView.MaintenanceCount = healthState.Count(
-                m => m.InMaintenance.HasValue && m.InMaintenance.Value);
+            analysisView.MaintenanceCount = healthState.Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value);
 
             return analysisView;
         }
@@ -1139,8 +1144,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// <returns>
         ///     The <see cref="List" />.
         /// </returns>
-        public static List<FsPerformanceView> ToFsPerformanceViews(
-            this FsDbPerformanceList perfList)
+        public static List<FsPerformanceView> ToFsPerformanceViews(this FsDbPerformanceList perfList)
         {
             return perfList.Select(s => s.ToFsPerformanceView()).ToList();
         }
@@ -1157,8 +1161,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// <returns>
         ///     The <see cref="FsPerformanceView" />.
         /// </returns>
-        public static FsPerformanceView ToFsPerformanceView(
-            this FsDbPerformance perfData)
+        public static FsPerformanceView ToFsPerformanceView(this FsDbPerformance perfData)
         {
             if (perfData.IsNull())
             {
@@ -1178,12 +1181,14 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                     {
                     }
                 }
-                
+
                 return new FsPerformanceView
                            {
                                Group = perfData.Group,
-                               AlertState = perfData.AlertState.HasValue ? 
-                                                            (int)perfData.AlertState.Value : (int) AlertState.Unknown,
+                               AlertState =
+                                   perfData.AlertState.HasValue
+                                       ? (int)perfData.AlertState.Value
+                                       : (int)AlertState.Unknown,
                                AlertStateColor = alertStateColor,
                                Description = perfData.Description,
                                DisplayName = perfData.DisplayName,
@@ -1223,8 +1228,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// <returns>
         ///     The <see cref="List" />.
         /// </returns>
-        public static List<FsHealthStateView> ToFsHealthStateViews(
-            this FsDbHealthStateList stateList)
+        public static List<FsHealthStateView> ToFsHealthStateViews(this FsDbHealthStateList stateList)
         {
             return stateList.Select(s => s.ToFsHealthStateView()).ToList();
         }
@@ -1239,10 +1243,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// <returns>
         ///     The <see cref="FsHealthStateView" />.
         /// </returns>
-        public static FsHealthStateView ToFsHealthStateView(
-            this FsDbHealthState healthState)
+        public static FsHealthStateView ToFsHealthStateView(this FsDbHealthState healthState)
         {
-           
             var config = FsDashboardRepository.FsDbConfig;
 
             var alertStateColor = config[AlertState.Unknown + "Color"];
@@ -1256,13 +1258,19 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 {
                 }
             }
-            
-             return new FsHealthStateView
+
+            return new FsHealthStateView
                        {
                            Group = healthState.Group,
-                           AlertState = healthState.AlertState.HasValue ? (int)healthState.AlertState.Value : (int) AlertState.Unknown,
+                           AlertState =
+                               healthState.AlertState.HasValue
+                                   ? (int)healthState.AlertState.Value
+                                   : (int)AlertState.Unknown,
                            AlertStateColor = alertStateColor,
-                           Value = healthState.AlertState.HasValue? (int)healthState.AlertState.Value : (int) AlertState.Unknown,
+                           Value =
+                               healthState.AlertState.HasValue
+                                   ? (int)healthState.AlertState.Value
+                                   : (int)AlertState.Unknown,
                            Description = healthState.Description,
                            DisplayName = healthState.DisplayName,
                            Host = healthState.Host,

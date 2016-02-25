@@ -35,6 +35,20 @@ namespace Foreshow.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+
+        public static bool AgeFilter(this DateTime dateTime, string age, string format="c")
+        {
+            if (age.IsEmpty()) return true;
+            TimeSpan interval;
+
+            if (TimeSpan.TryParseExact(age, format, null, out interval))
+            {
+                return DateTime.Now.Subtract(dateTime).TotalMinutes < interval.TotalMinutes;
+            }
+            return true;
+        }
+
+
         public static TimeSpan ToTimeSpan(this long ticks)
         {
             return TimeSpan.FromTicks(ticks);
@@ -255,6 +269,69 @@ namespace Foreshow.Helper
                 timeSpan.Minutes,
                 timeSpan.Seconds,
                 timeSpan.Milliseconds / 10);
+        }
+
+        public static string ToRelativeShortString(this DateTime value, bool approximate = true)
+        {
+            // http://stackoverflow.com/questions/11/how-do-i-calculate-relative-time?page=1&tab=votes#tab-top
+            var sb = new StringBuilder();
+
+            var suffix = (value > DateTime.Now) ? "-" : "";
+
+            var timeSpan = new TimeSpan(Math.Abs(DateTime.Now.Subtract(value).Ticks));
+
+            if (timeSpan.Days > 0)
+            {
+                sb.AppendFormat("{0}{1}", timeSpan.Days.ToDisplayNumber("",1000),"D");
+                if (approximate)
+                {
+                        return suffix +sb + ((timeSpan.Hours > 0) ?"+":"");
+                }
+            }
+
+            if (timeSpan.Hours > 0)
+            {
+                sb.AppendFormat(
+                    "{0}{1}",
+                    timeSpan.Hours,
+                    "H");
+                if (approximate)
+                {
+                    return suffix + sb + ((timeSpan.Minutes > 0) ? "+" : "");
+                    
+                }
+            }
+
+            if (timeSpan.Minutes > 0)
+            {
+                sb.AppendFormat(
+                    "{0}{1}",
+                    timeSpan.Minutes,
+                    "m");
+                if (approximate)
+                {
+                    return suffix + sb + ((timeSpan.Seconds > 0) ? "+" : "");
+                }
+            }
+
+            if (timeSpan.Seconds > 0)
+            {
+                sb.AppendFormat(
+                    "{0}{1}",
+                    timeSpan.Seconds,
+                    "s");
+                if (approximate)
+                {
+                    return suffix + sb + ((timeSpan.Minutes > 0) ? "+" : "");
+                }
+            }
+
+            if (sb.Length == 0)
+            {
+                return "";
+            }
+
+          return suffix + sb;
         }
 
         /// <summary>

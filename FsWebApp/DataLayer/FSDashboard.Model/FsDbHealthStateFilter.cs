@@ -30,6 +30,8 @@ namespace FsDashboard.Model
         /// </summary>
         private string _splitBy = " ";
 
+        private string _search;
+
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public string Title { get; set; }
 
@@ -39,6 +41,7 @@ namespace FsDashboard.Model
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public DateRange ModifiDateRange { get; set; }
 
+        public string AgeFilter { get; set; }
         /// <summary>
         ///     Gets or sets the value range.
         /// </summary>
@@ -50,6 +53,29 @@ namespace FsDashboard.Model
         /// </summary>
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public string AlertStateFilter { get; set; }
+
+
+        public string Search
+        {
+            get
+            {
+                return _search;
+            }
+            set
+            {
+                _search = value;
+            }
+        }
+
+        public string S
+        {
+            get { return _search;
+            }
+            set
+            {
+                _search = value;
+            }
+        }
 
         /// <summary>
         ///     Gets or sets the split by.

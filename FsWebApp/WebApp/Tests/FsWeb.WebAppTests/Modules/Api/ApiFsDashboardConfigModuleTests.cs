@@ -10,6 +10,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api.Tests
     using System.IO;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
 
     using FsWeb.Repository;
     using FsWeb.WebApp.Modules.Api;
@@ -54,7 +55,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api.Tests
         }
 
         [TestMethod()]
-        public void ApiFsDashboardConfigModuleTest()
+        public void GetFsDashboardConfigTest()
         {
             var response = _browser.Get(
                 _baseUrl,
@@ -66,5 +67,40 @@ namespace FsWeb.WebApp.Modules.Modules.Api.Tests
             var result = response.Body.AsString().FromJson<Dictionary<string, string>>();
             Console.WriteLine(result.ToJsonNullIgnore());
         }
+
+        [TestMethod()]
+        public void SaveFsDashboardConfigTest()
+        {
+            var response = _browser.Get(
+                _baseUrl,
+                with =>
+                {
+                    with.HttpRequest();
+                });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            
+            Console.WriteLine(response.Body.AsString());
+
+            var resultDic = response.Body.AsString().FromJson<Dictionary<string, string>>();
+            
+            var config = new Dictionary<string,string>(resultDic,StringComparer.OrdinalIgnoreCase);
+
+            config["RepoCacheMinute"] = (config["RepoCacheMinute"].ToInt32()+1).ToString();
+
+
+            var saved = _browser.Post(
+                _baseUrl,
+                with =>
+                    {
+                        with.JsonBody(config);
+                    });
+            var updateStatus = saved.Body.AsString().FromJson<OperationStatus>();
+
+            Assert.AreEqual(true, updateStatus.Status, updateStatus.Message);
+
+            Console.WriteLine(updateStatus.Data.ToJsonNullIgnore());
+        }
+
+
     }
 }

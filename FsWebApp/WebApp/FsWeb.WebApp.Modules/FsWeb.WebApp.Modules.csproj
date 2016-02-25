@@ -80,7 +80,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\DynamicModelBinder.cs" />
     <Compile Include="Helper\NancyConfigHelper.cs" />
+    <Compile Include="Helper\StringDictionaryBinder.cs" />
     <Compile Include="Modules\Admin\AdminModule.cs" />
     <Compile Include="Modules\Api\ApiFsDashboardConfigModule.cs" />
     <Compile Include="Modules\Api\ApiConfigurationModule.cs" />

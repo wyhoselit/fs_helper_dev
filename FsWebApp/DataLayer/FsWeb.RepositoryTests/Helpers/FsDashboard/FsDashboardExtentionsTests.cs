@@ -77,5 +77,31 @@ namespace FsWeb.Repository.Helpers.FsDashboard.Tests
             return result;
         }
 
+        [TestMethod()]
+        public void HtmlColorTest()
+        {
+            Console.WriteLine(Color.LimeGreen.HtmlColor());
+            Console.WriteLine(Color.MediumVioletRed.HtmlColor());
+            Console.WriteLine(Color.DarkOrange.HtmlColor());
+            Console.WriteLine(Color.Gray.HtmlColor());
+            Console.WriteLine(Color.DodgerBlue.HtmlColor());
+            Console.WriteLine(Color.Crimson.HtmlColor());
+
+        }
+
+        [TestMethod()]
+        public void AgeFIlterTest()
+        {
+            
+            var checktime = DateTime.Now.AddHours(-3);
+
+            Assert.AreEqual(false, checktime.AgeFilter("1:0"));
+            Assert.AreEqual(true, checktime.AgeFilter("3:1"));
+
+            Assert.AreEqual(false, checktime.AgeFilter("-1.0:10"));
+        }
+
+
+
     }
 }

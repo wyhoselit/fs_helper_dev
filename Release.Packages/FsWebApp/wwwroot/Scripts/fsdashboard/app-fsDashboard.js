@@ -12,6 +12,8 @@
 
         // 3rd Party Modules
         "ngTable",
+        "xeditable", // https://vitalets.github.io/angular-xeditable/
+        'cgBusy', // https://github.com/cgross/angular-busy
         //"ngTableDemos"
     ])
         .config(['$routeProvider', function ($routeProvider) {
@@ -38,6 +40,10 @@
                         redirectTo: "/"
                     }
                     );
-            }])
+        }])
+    .run(function( editableOptions){
+        editableOptions.theme = "bs3" // bootstrap3 theme. Can be also 'bs2', 'default'
+    }
+    )            
         ;
 })();

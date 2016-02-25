@@ -74,6 +74,8 @@ namespace FsWeb.Repository.Helpers
                     {
                         var stateList = this.GetAllFsDbHealthStateList;
                         stateList = filters.Aggregate(stateList, (current, filter) => current.Filter(filter));
+
+                        //replace
                         if (!stateList.Any())
                         {
                             if (this.isDataChanged)
@@ -131,6 +133,7 @@ namespace FsWeb.Repository.Helpers
                         foreach (var filter in filters)
                         {
                             perfList = perfList.Filter(filter);
+                            perfList.ApplyFormula(filter.Formula);
                         }
                         if (!perfList.Any())
                         {

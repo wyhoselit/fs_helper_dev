@@ -101,6 +101,7 @@
         public string Description { get; set; }
 
         public DateTime ModificationTime { get; set; }
+        
 
         public bool? InMaintenance { get; set; }
 

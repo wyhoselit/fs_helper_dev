@@ -28,10 +28,17 @@ namespace FsDashboard.Model
         /// </summary>
         private string _splitBy = " ";
 
+        private string _search;
+
         /// <summary>
         ///     Gets or sets the title.
         /// </summary>
         public string Title { get; set; }
+
+
+        public string Formula { get; set; }
+
+        public string AgeFilter { get; set; }
 
         /// <summary>
         ///     Gets or sets the modifi date range.
@@ -47,7 +54,29 @@ namespace FsDashboard.Model
         ///     Gets or sets the alert state filter.
         /// </summary>
         public string AlertStateFilter { get; set; }
+        public string Search
+        {
+            get
+            {
+                return _search;
+            }
+            set
+            {
+                _search = value;
+            }
+        }
 
+        public string S
+        {
+            get
+            {
+                return _search;
+            }
+            set
+            {
+                _search = value;
+            }
+        }
         /// <summary>
         ///     Gets or sets the split by.
         /// </summary>

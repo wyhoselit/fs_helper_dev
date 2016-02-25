@@ -44,6 +44,16 @@ namespace Foreshow.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+
+        public static bool StringFilter(this string value, string filter, string splitBy="")
+        {
+            //if(value.IsEmpty()) return true;
+            
+            if (splitBy.IsEmpty())
+                return (filter.IsNull() || !filter.Any() || value.Match(filter));
+            return (filter.IsNull() || !filter.Any() || filter.Trim().Split(splitBy).Any(f => value.Match(f)));
+        }
+
         public static string TruncString(this string org, int threshold)
         {
             return (org.Length > threshold) ? org.Substring(0, threshold) + "..." : org;

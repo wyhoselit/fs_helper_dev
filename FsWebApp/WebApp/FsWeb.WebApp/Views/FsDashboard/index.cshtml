@@ -7,6 +7,9 @@
     <script src="/lib/angular-route/angular-route.min.js"></script>
     <script src="/lib/ng-table/dist/ng-table.min.js"></script>
     <script src="/lib/angular-resource/angular-resource.min.js"></script>
+
+    <script src="/lib/angular-busy/dist/angular-busy.min.js"></script>
+    <script src="/lib/angular-xeditable/dist/js/xeditable.min.js"></script>
     @*<script src="/lib/angular-strap/dist/angular-strap.min.js"></script>
     <script src="/lib/angular-strap/dist/angular-strap.tpl.min.js"></script>
 
@@ -29,6 +32,7 @@
 
     <script src="/scripts/simplecontrols.js"></script>
     <script src="/scripts/optmessagecontrols.js"></script>
+    <link href="/lib/angular-xeditable/dist/css/xeditable.min.css" rel="stylesheet" />
 }
 
 @section Styles{
@@ -36,27 +40,31 @@
     <link href="/lib/angular-ui/build/angular-ui.min.css" rel="stylesheet"/>
     @*<link href="/lib/ng-sortable/dist/ng-sortable.min.css" rel="stylesheet"/>
     <link href="/lib/ng-sortable/dist/ng-sortable.style.min.css" rel="stylesheet"/>*@
-    <link href="/lib/ng-table/dist/ng-table.min.css" rel="stylesheet" />
+    <link href="/lib/ng-table/dist/ng-table.min.css" rel="stylesheet"/>
+    <link href="/lib/angular-busy/dist/angular-busy.min.css" rel="stylesheet"/>
+    <link href="/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
 }
 <!-- Content Header (Page header) -->
-<section class="content-header">
-    <h1>
-        Foreshow WebApp @ViewBag.Title
-        <small>{{vm.title}}</small>
-    </h1>
-    <ol class="breadcrumb">
-        <li>
-            <a href="/"><i class="fa fa-dashboard"></i> Home</a>
-        </li>
-        <li class="active">Configuration</li>
-    </ol>
-</section>
-<!-- Main content -->
+<div ng-app="app-fsDashboard">
+    <section class="content-header">
+        <h1>
+            Foreshow WebApp @ViewBag.Title 
+        </h1>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/"><i class="fa fa-dashboard"></i> Home</a>
+            </li>
+            <li class="active">{{vm.title}}</li>
+        </ol>
+    </section>
+    <!-- Main content -->
 
 
-<section class="content" ng-app="app-fsDashboard">
-    <!-- Your Page Content Here -->
-    <div ng-view></div>
+    <section class="content">
+        <!-- Your Page Content Here -->
+        <div ng-view></div>
 
-</section>
-<!-- /.content -->
+    </section>
+    <!-- /.content -->
+
+</div>

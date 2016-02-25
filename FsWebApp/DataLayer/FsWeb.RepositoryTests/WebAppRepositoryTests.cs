@@ -23,7 +23,7 @@ namespace FsWeb.Repository.Tests
         public void TestInitSetup()
         {
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            if (File.Exists(dbPath)) File.Delete(dbPath);
+            //if (File.Exists(dbPath)) File.Delete(dbPath);
             _webAppRepo = new WebAppRepository(dbPath);
 
         }
@@ -31,7 +31,7 @@ namespace FsWeb.Repository.Tests
         [TestMethod]
         public async Task GetFsDashboardConfigTest()
         {
-            Dictionary<string,string> config = _webAppRepo.GetFsDashboardConfig();
+            Dictionary<string,string> config = _webAppRepo.GetFsDashboardConfigCache();
             foreach (var keylist in config)
             {
                 Console.WriteLine(keylist.Key + ":" + keylist.Value);
@@ -57,6 +57,20 @@ namespace FsWeb.Repository.Tests
             Assert.AreEqual(true, saved.Status, saved.Message);
             Console.WriteLine(_webAppRepo.GetRepositoryConfig().ToJsonNullIgnore());
 
+        }
+
+        [TestMethod()]
+        public void SaveFsDashboardConfigTest()
+        {
+            var config = _webAppRepo.GetFsDashboardConfig();
+            Console.WriteLine(config.ToJsonNullIgnore());
+            config["RepoCacheMinute"] = (config["RepoCacheMinute"].ToInt32()+1).ToString();
+
+            var saved = _webAppRepo.SaveFsDashboardConfig(config);
+
+            Assert.AreEqual(true, saved.Status, saved.Message);
+
+            Console.WriteLine(saved.Data.ToJsonNullIgnore());
         }
 
 

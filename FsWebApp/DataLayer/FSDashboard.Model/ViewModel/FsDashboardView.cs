@@ -166,12 +166,20 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the modification time display.
         /// </summary>
-        [JsonIgnore]
+        
         public string ModificationTimeDisplay
         {
             get
             {
                 return this.ModificationTime.ToRelativeDateString();
+            }
+        }
+
+        public double AgeInSecond
+        {
+            get
+            {
+                return DateTime.Now.Subtract(ModificationTime).TotalSeconds;
             }
         }
 

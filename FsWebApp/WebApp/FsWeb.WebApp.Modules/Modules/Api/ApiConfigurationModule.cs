@@ -40,12 +40,10 @@
                         var webAppConfig = this.Bind<WebAppRepositoryConfig>();
                         if (webAppConfig.IsNull())
                         {
-                            return new JsonResponse("Bindng is null?", new DefaultJsonSerializer())
-                                       {
-                                           StatusCode =
-                                               HttpStatusCode
-                                               .BadRequest
-                                       };
+                            return Response.AsJson(
+                                OperationStatus.CreateFromException("Config isnull?", new ArgumentNullException("Not define config.")),
+                                HttpStatusCode.BadRequest);
+
                         }
                         var saveConfig = _webAppRepo.SaveWebAppRepositoryConfig(webAppConfig);
 

@@ -36,7 +36,7 @@
             }
             _webAppRepo = webAppRepo;
             _dashboardEngine = new FsDashboardEngine(_webAppRepo);
-            _fsdbConfig = _webAppRepo.GetFsDashboardConfig();
+            _fsdbConfig = _webAppRepo.GetFsDashboardConfigCache();
         }
 
         public TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView()

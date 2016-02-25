@@ -56,69 +56,71 @@
                 so => so.Name,
                 new FsDashboardConfig
                 {
-                    Name = "CachePath",
+                    Name = "CachePath".ToLower(),
                     Value = Path.Combine(dbFileName.GetFolder(), ".Cache"),
                     UpdateOn = DateTime.Now
                 },
                 new FsDashboardConfig
                 {
-                    Name = "CacheFileName",
+                    Name = "CacheFileName".ToLower(),
                     Value = "FsDashboard",
                     UpdateOn = DateTime.Now
                 },
                 new FsDashboardConfig
                     {
-                        Name = "RepoCacheMinute", Value = "2", UpdateOn = DateTime.Now
+                        Name = "RepoCacheMinute".ToLower(),
+                        Value = "2",
+                        UpdateOn = DateTime.Now
                     },
                 new FsDashboardConfig
                 {
-                    Name = "Version",
+                    Name = "Version".ToLower(),
                     Value = typeof(FsDashboardRepository).Assembly.GetVersion().ToString(),
                     UpdateOn = DateTime.Now
                 },
                 new FsDashboardConfig
                     {
-                        Name = "OnLineColor",
+                        Name = "OnLineColor".ToLower(),
                         Value = Color.LimeGreen.HtmlColor()
                     },
                 new FsDashboardConfig
                     {
-                        Name = "CriticalColor",
+                        Name = "CriticalColor".ToLower(),
                         Value = Color.MediumVioletRed.HtmlColor()
                     },
                     new FsDashboardConfig
                     {
-                        Name = "WarningColor",
+                        Name = "WarningColor".ToLower(),
                         Value = Color.DarkOrange.HtmlColor()
                     },
                     new FsDashboardConfig
                     {
-                        Name = "UnknownColor",
+                        Name = "UnknownColor".ToLower(),
                         Value = Color.Gray.HtmlColor()
                     },
                     new FsDashboardConfig
                     {
-                        Name = "InformationColor",
+                        Name = "InformationColor".ToLower(),
                         Value = Color.DodgerBlue.HtmlColor()
                     },
                     new FsDashboardConfig
                     {
-                        Name = "OffLineColor",
+                        Name = "OffLineColor".ToLower(),
                         Value = Color.Crimson.HtmlColor()
                     },
                     new FsDashboardConfig
                         {
-                            Name = "ItemForeground",
+                            Name = "ItemForeground".ToLower(),
                             Value= "#DCD8CF"
                         },
                         new FsDashboardConfig
                             {
-                                Name = "GagetBackground",
+                                Name = "WidgetBackground".ToLower(),
                                 Value = "#282827"
                             },
                         new FsDashboardConfig
                         {
-                            Name = "GagetForeground",
+                            Name = "WidgetForeground".ToLower(),
                             Value = "#E25D33"
                         }
 

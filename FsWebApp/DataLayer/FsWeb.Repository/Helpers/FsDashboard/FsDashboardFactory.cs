@@ -4,11 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FsWeb.Repository
+namespace FsWeb.Repository.Helpers.FsDashboard
 {
-    public partial interface IWebAppRepository
+    public class FsDashboardFactory
     {
-        Dictionary<string, string> GetFsDashboardConfig();
-
     }
 }

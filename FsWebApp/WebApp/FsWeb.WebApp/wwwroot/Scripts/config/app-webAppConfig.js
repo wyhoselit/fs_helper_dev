@@ -19,6 +19,7 @@
         'as.sortable',
         'dialogs.main',
         'ui.knob',
+        'cgBusy',
         ])
         .config(['$compileProvider', function ($compileProvider) {
               $compileProvider.debugInfoEnabled(true); // testing issue #144

@@ -114,6 +114,32 @@ namespace FsWeb.RepositoryTests
             }
 
         }
+        [TestMethod()]
+        public async Task ApplyFormulaTest()
+        {
+            var filters = new List<FsDbPerformanceFilter>()
+                              {
+                                  new FsDbPerformanceFilter()
+                                      {
+                                          //DisplayName = ""
+                                          MonitorName = "free",
+                                          Formula = "val"
+                                      }
+                              };
+            var perfAnalysisView = _fsDashboardRepo.GetTopNPerformanceAnalysisView(filters);
 
+            Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
+            Console.WriteLine(perfAnalysisView.TotalCount);
+
+            Console.WriteLine(perfAnalysisView.AnalysisValue.ToJsonNullIgnore());
+
+            foreach (var perf in perfAnalysisView.PerformanceView.OrderByDescending(s => s.Value).Take(10))
+            {
+                Console.WriteLine(perf.Value);
+
+                //Console.WriteLine(perf.ToJsonNullIgnore());
+
+            }
+        }
     }// class
 }
