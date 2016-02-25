@@ -50,7 +50,7 @@
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Scom.Repo\EntityFramework.SqlServer.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper">
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.dll</HintPath>

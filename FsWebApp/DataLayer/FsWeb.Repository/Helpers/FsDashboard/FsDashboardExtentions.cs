@@ -1178,7 +1178,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                     {
                     }
                 }
-
+                
                 return new FsPerformanceView
                            {
                                Group = perfData.Group,
@@ -1194,7 +1194,13 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                                HostAlias = perfData.HostAlias,
                                HostPath = perfData.HostPath,
                                IsAvailable = perfData.IsAvailable,
+                               IsAvailableColor = perfData.IsAvailable.Value ? 
+                                                                            config.ContainsKey("notAvailableColor") ? config["notAvailableColor"] : Color.CadetBlue.HtmlColor() 
+                                                                            : "",
                                InMaintenance = perfData.InMaintenance,
+                               InMaintenanceColor = perfData.InMaintenance.Value ? 
+                                                                                config.ContainsKey("notAvailableColor") ? config["MaintenanceColor"] : Color.CornflowerBlue.HtmlColor()
+                                                                                : "",
                                ModificationTime = perfData.ModificationTime,
                                RawData = perfData.RawData,
                                MonitorName = perfData.RuleName,
@@ -1275,7 +1281,13 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                            HostAlias = healthState.HostAlias,
                            HostPath = healthState.HostPath,
                            IsAvailable = healthState.IsAvailable,
-                           InMaintenance = healthState.InMaintenance,
+                               IsAvailableColor = healthState.IsAvailable.Value ? 
+                                                                            config.ContainsKey("notAvailableColor") ? config["notAvailableColor"] : Color.CadetBlue.HtmlColor() 
+                                                                            : "",
+                               InMaintenance = healthState.InMaintenance,
+                               InMaintenanceColor = healthState.InMaintenance.Value ? 
+                                                                                config.ContainsKey("notAvailableColor") ? config["MaintenanceColor"] : Color.CornflowerBlue.HtmlColor()
+                                                                                : "",
                            IsHidden = false,
                            ModificationTime = healthState.ModificationTime,
                            RawData = healthState.RawData,

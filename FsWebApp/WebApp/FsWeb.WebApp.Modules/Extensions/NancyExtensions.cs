@@ -41,7 +41,7 @@ namespace FsWeb.WebApp.Modules.Helper
             var prevLink = requestConfig.Page > 1
                                ? HttpUtility.UrlEncode(
                                    string.Format(
-                                       requestUrl.BasePath + "?{0}",
+                                       requestUrl.BasePath+requestUrl.Path + "?{0}",
                                        string.Join(
                                            "&",
                                            query.Select(kvp => string.Format("{0}={1}", kvp.Key, kvp.Value)))))
@@ -51,7 +51,7 @@ namespace FsWeb.WebApp.Modules.Helper
             var nextLink = requestConfig.Page < totalPages
                                ? HttpUtility.UrlEncode(
                                    string.Format(
-                                       requestUrl.BasePath + "?{0}",
+                                       requestUrl.BasePath + requestUrl.Path + "?{0}",
                                        string.Join(
                                            "&",
                                            query.Select(kvp => string.Format("{0}={1}", kvp.Key, kvp.Value)))))

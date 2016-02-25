@@ -65,8 +65,9 @@
     <Reference Include="Foreshow.Helper.Repository">
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
-    <Reference Include="FSHelper.Repo.SqLite">
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Repo.SqLite.dll</HintPath>
+    <Reference Include="FSHelper.Repo.SqLite, Version=1.2016.16056.948, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repo.SQLite\FSHelper.Repo.SqLite.dll</HintPath>
     </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
@@ -74,7 +75,7 @@
     </Reference>
     <Reference Include="SQLite.CodeFirst, Version=1.1.11.0, Culture=neutral, PublicKeyToken=eb96ba0a78d831a7, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\SQLite.CodeFirst.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repository\SQLite.CodeFirst.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />

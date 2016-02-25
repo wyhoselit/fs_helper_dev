@@ -74,7 +74,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="EntityFramework">
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\EntityFramework.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repository\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer">
       <HintPath>..\..\..\Release.Packages\FsLibs.Scom.Repo\EntityFramework.SqlServer.dll</HintPath>
@@ -86,7 +86,7 @@
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Repository">
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\Foreshow.Helper.Repository.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>

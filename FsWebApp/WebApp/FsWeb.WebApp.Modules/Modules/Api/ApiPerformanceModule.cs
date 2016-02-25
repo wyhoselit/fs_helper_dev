@@ -22,7 +22,6 @@
     using log4net;
 
     using Nancy;
-    using Nancy.Helpers;
     using Nancy.ModelBinding;
 
     #endregion
@@ -46,33 +45,32 @@
 
             Get["/urlTest"] = _ =>
                 {
-                //http://stackoverflow.com/questions/17002179/get-nancy-request-information
-                    var responseThing =
-                        new
-                            {
-                                this.Request.Headers,
-                                this.Request.Query,
-                                this.Request.Form,
-                                //this.Request.Session,
-                                this.Request.Method,
-                                this.Request.Url,
-                                this.Request.Path
-                            };
-                    
-//    "query": {
-//        "sort": "-value,-modificationTime",
-//        "pagesize": "100"
-//    },
-//    "url": {
-//        "scheme": "http",
-//        "hostName": "",
-//        "port": null,
-//        "basePath": "",
-//        "path": "/api/performance/urlTest",
-//        "query": "?sort=-value%2c-modificationTime&pagesize=100",
-//        "siteBase": "http://",
-//        "isSecure": false
-//    },
+                    //http://stackoverflow.com/questions/17002179/get-nancy-request-information
+                    var responseThing = new
+                                            {
+                                                this.Request.Headers,
+                                                this.Request.Query,
+                                                this.Request.Form,
+                                                //this.Request.Session,
+                                                this.Request.Method,
+                                                this.Request.Url,
+                                                this.Request.Path
+                                            };
+
+                    //    "query": {
+                    //        "sort": "-value,-modificationTime",
+                    //        "pagesize": "100"
+                    //    },
+                    //    "url": {
+                    //        "scheme": "http",
+                    //        "hostName": "",
+                    //        "port": null,
+                    //        "basePath": "",
+                    //        "path": "/api/performance/urlTest",
+                    //        "query": "?sort=-value%2c-modificationTime&pagesize=100",
+                    //        "siteBase": "http://",
+                    //        "isSecure": false
+                    //    },
                     return Response.AsJson(responseThing);
                 };
 
@@ -86,32 +84,26 @@
 
                     requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
 
-                    var perfView =
-                        fsDbRepo.GetFsPerformanceViews(filter)
-                            .AsQueryable()
-                            .ApplySort(requestConfig.Sort)
-                            ;
+                    var perfView = fsDbRepo.GetFsPerformanceViews(filter).AsQueryable().ApplySort(requestConfig.Sort);
 
                     if (!perfView.Any())
                     {
                         return Response.AsJson(new List<FsPerformanceView>(), HttpStatusCode.NotFound);
                     }
                     // ensure the page size isn't larger than the maximum.
-                //if (pageSize > maxPageSize)
-                //{
-                //    pageSize = maxPageSize;
-                //}
-          
-                 // calculate data for metadata
-                 var totalCount = perfView.Count();
+                    //if (pageSize > maxPageSize)
+                    //{
+                    //    pageSize = maxPageSize;
+                    //}
 
-                    
+                    // calculate data for metadata
+                    var totalCount = perfView.Count();
+
                     if (requestConfig.ColorRangeScheme.IsNull() || !requestConfig.ColorRangeScheme.Any())
                     {
-                        requestConfig.ColorRangeScheme = new []
+                        requestConfig.ColorRangeScheme = new[]
                                                              {
-                                                                 dbConfig["informationcolor"],
-                                                                 dbConfig["warningcolor"],
+                                                                 dbConfig["informationcolor"], dbConfig["warningcolor"],
                                                                  dbConfig["criticalcolor"]
                                                              };
                     }
@@ -122,17 +114,13 @@
                             .Take(requestConfig.PageSize)
                             .ToList()
                             .ApplyReplace(requestConfig)
-                            .ApplyColor(analysisValue, requestConfig)
-                            ;
-
+                            .ApplyColor(analysisValue, requestConfig);
 
                     return Response.AsJson(returnView)
-                            .WithHeader("X-Pagination",
+                        .WithHeader(
+                            "X-Pagination",
                             this.BindTo(new Dictionary<string, string>())
-                                    .GetPaginationHeader(Request.Url, requestConfig, totalCount)
-                        
-                        )
-                            ;
+                                .GetPaginationHeader(Request.Url, requestConfig, totalCount));
                 };
 
             Post["/"] = _ => { return HttpStatusCode.NotImplemented; };
@@ -184,9 +172,6 @@
                                 .Where(s => search.IsEmpty() || s.ToString().Match(search, RegexOptions.IgnoreCase))
                                 .Take(requestConfig.PageSize)
                                 .ToList();
-
-
-
 
                         return Response.AsJson(propList);
                     }

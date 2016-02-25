@@ -107,6 +107,16 @@
                     {
                         Name = "OffLineColor".ToLower(),
                         Value = Color.Crimson.HtmlColor()
+                    }, 
+                    new FsDashboardConfig
+                    {
+                        Name = "MaintenanceColor".ToLower(),
+                        Value = Color.CadetBlue.HtmlColor()
+                    },
+                    new FsDashboardConfig
+                    {
+                        Name = "notAvailableColor".ToLower(),
+                        Value = Color.DarkSlateGray.HtmlColor()
                     },
                     new FsDashboardConfig
                         {

@@ -196,6 +196,7 @@ namespace Foreshow.Helper
             //            "(" + String.Join("|", replacements.Keys.ToArray()) + ")",
             //            delegate(Match m) { return replacements[m.Value]; }
             //            );
+            if (replacements.IsNull() || !replacements.Any()) return text;
 
             string retVal = text;
             foreach (string textToReplace in replacements.Keys)
