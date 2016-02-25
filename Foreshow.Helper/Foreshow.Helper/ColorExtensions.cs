@@ -21,7 +21,8 @@
         public static string HtmlColor(this Color color)
         {
             try
-            {
+            {   
+                //http://www.hexcolortool.com
                 //http://stackoverflow.com/questions/2395438/convert-system-drawing-color-to-rgb-and-hex-value
                 return ColorTranslator.ToHtml(Color.FromArgb(color.ToArgb()));
                 //return string.Format("{0:x6}", color.ToArgb());

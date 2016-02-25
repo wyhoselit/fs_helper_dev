@@ -115,13 +115,14 @@
                                                                  dbConfig["criticalcolor"]
                                                              };
                     }
+                    var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
 
                     var returnView =
                         perfView.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
                             .ToList()
                             .ApplyReplace(requestConfig)
-                            .ApplyColor(requestConfig)
+                            .ApplyColor(analysisValue, requestConfig)
                             ;
 
 

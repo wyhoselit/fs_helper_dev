@@ -1,26 +1,31 @@
 ﻿namespace FsWeb.WebApp.Modules.Extensions
 {
+    #region
+
     using System.Collections.Generic;
-    using System.Diagnostics.Eventing.Reader;
     using System.Linq;
 
     using Foreshow.Helper;
-    using Foreshow.Helper.Statistics;
+    using Foreshow.Helper.Model;
 
     using FsDashboard.Model.ViewModel;
 
     using FsWeb.Models;
     using FsWeb.WebApp.Modules.Helper;
 
+    #endregion
+
     public static class FsPerformanceViewExtensions
     {
-
         public static List<FsPerformanceView> ApplyReplace(
             this List<FsPerformanceView> perfViews,
             ApiRequestConfig config)
         {
-           var replace = config.Replace.ReplaceDictionary(config.SplitBy);
-            if(replace.IsNull()) return perfViews;
+            var replace = config.Replace.ReplaceDictionary(config.SplitBy);
+            if (replace.IsNull())
+            {
+                return perfViews;
+            }
 
             return perfViews.Select(
                 p =>
@@ -38,65 +43,47 @@
                         p.Owner = p.Owner.MultipleReplace(replace);
                         p.SourceConnector = p.SourceConnector.MultipleReplace(replace);
                         return p;
-                    })
-                    .ToList();
+                    }).ToList();
         }
 
-        public static List<FsPerformanceView> ApplyColor(this List<FsPerformanceView> perfViews, ApiRequestConfig config)
+        public static string GetValueColor(this double value, AnalysisValue analysisVal, ApiRequestConfig config)
         {
-            var analysisVal = perfViews.Select(s => s.Value).ToList().GetAnalysisData();
-                
             if (config.ColorRange.IsNull() || !config.ColorRange.Any())
             {
-                config.ColorRange = new[]
-                                                       {
-                                                           analysisVal.Avg,
-                                                           analysisVal.ThirdQuartile,
-                                                       };
-
+                config.ColorRange = new[] { analysisVal.Avg, analysisVal.ThirdQuartile };
             }
-            
+            if (config.ColorRange.Count() > 1)
+            {
+                return (value <= config.ColorRange[1])
+                           ? value.GetBlendedColor(
+                               config.ColorRange[1],
+                               config.ColorRangeScheme[0],
+                               config.ColorRangeScheme[1])
+                           : value.GetBlendedColor(
+                               analysisVal.Max,
+                               config.ColorRangeScheme[1],
+                               config.ColorRangeScheme[2]);
+            }
+            return (value <= config.ColorRange[0])
+                       ? value.GetBlendedColor(
+                           config.ColorRange[0],
+                           config.ColorRangeScheme[0],
+                           config.ColorRangeScheme[1])
+                       : value.GetBlendedColor(analysisVal.Max, config.ColorRangeScheme[1], config.ColorRangeScheme[2]);
+        }
+
+        public static List<FsPerformanceView> ApplyColor(
+            this List<FsPerformanceView> perfViews,
+            AnalysisValue analysisVal,
+            ApiRequestConfig config)
+        {
             return perfViews.Select(
                 p =>
                     {
-                        if (config.ColorRange.Count() > 1)
-                        {
-                         
-                        p.ValueColor = (p.Value <= config.ColorRange[1])
-                                     ?
-                                     p.Value.GetBlendedColor(
-                                    config.ColorRange[1],
-                                     config.ColorRangeScheme[0] ,
-                                    config.ColorRangeScheme[1])
-                                    :
-                                    p.Value.GetBlendedColor(
-                                    analysisVal.Max,
-                                    config.ColorRangeScheme[1],
-                                    config.ColorRangeScheme[2]);
+                        p.ValueColor = p.Value.GetValueColor(analysisVal, config);
 
-                        }
-                        else
-                        {
-                            p.ValueColor = (p.Value <= config.ColorRange[0])
-                                               ? p.Value.GetBlendedColor(
-                                                   config.ColorRange[0],
-                                                   config.ColorRangeScheme[0],
-                                                   config.ColorRangeScheme[1])
-                                               : p.Value.GetBlendedColor(
-                                                   analysisVal.Max,
-                                                   config.ColorRangeScheme[1],
-                                                   config.ColorRangeScheme[2])
-                                               ;
-                        }
-                           
-                        
                         return p;
-
-                    }
-                )
-                .ToList()
-                ;
+                    }).ToList();
         }
-
     }
 }
