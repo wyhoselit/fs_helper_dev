@@ -188,6 +188,11 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public bool? InMaintenance { get; set; }
 
+
+        public string InMaintenanceColor { get; set; }
+
+        public string IsAvailableColor { get; set; }
+
         /// <summary>
         ///     Gets or sets a value indicating whether is available.
         /// </summary>

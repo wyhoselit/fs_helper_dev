@@ -80,9 +80,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Extensions\FsHealStateViewExtensions.cs" />
     <Compile Include="Helper\DynamicModelBinder.cs" />
+    <Compile Include="Extensions\FsPerformanceViewExtensions.cs" />
     <Compile Include="Helper\NancyConfigHelper.cs" />
-    <Compile Include="Helper\NancyExtensions.cs" />
+    <Compile Include="Extensions\NancyExtensions.cs" />
     <Compile Include="Helper\StringDictionaryBinder.cs" />
     <Compile Include="Modules\Admin\AdminModule.cs" />
     <Compile Include="Modules\Api\ApiFsDashboardConfigModule.cs" />

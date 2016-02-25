@@ -40,6 +40,8 @@ namespace FsDashboard.Model.ViewModel
 
         public string ObjectName { get; set; }
 
+        public string ValueColor { get; set; }
+
         /// <summary>
         ///     Gets or sets the unit.
         /// </summary>

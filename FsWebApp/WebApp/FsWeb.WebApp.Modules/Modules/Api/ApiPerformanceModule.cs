@@ -9,11 +9,15 @@
     using System.Text.RegularExpressions;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Statistics;
 
     using FsDashboard.Model;
+    using FsDashboard.Model.ViewModel;
 
     using FsWeb.Models;
     using FsWeb.Repository;
+    using FsWeb.WebApp.Modules.Extensions;
+    using FsWeb.WebApp.Modules.Helper;
 
     using log4net;
 
@@ -27,7 +31,7 @@
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public ApiPerformanceModule(IFsDashboardRepository fsDbRepo)
+        public ApiPerformanceModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/api/performance")
         {
             //this.RequiresAuthentication();
@@ -37,6 +41,8 @@
             //http://alexboyd.me/2014/03/nancyfx-ef-crud/
             //http://www.codeproject.com/Articles/680119/Creating-a-REST-Server-for-a-CRUD-Web-Application
             //http://www.c-sharpcorner.com/UploadFile/g_arora/crud-operations-in-nancyfx-using-Asp-Net-and-fluentnhibernat/
+
+            var dbConfig = webAppRepo.GetFsDashboardConfigCache();
 
             Get["/urlTest"] = _ =>
                 {
@@ -85,6 +91,11 @@
                             .AsQueryable()
                             .ApplySort(requestConfig.Sort)
                             ;
+
+                    if (!perfView.Any())
+                    {
+                        return Response.AsJson(new List<FsPerformanceView>(), HttpStatusCode.NotFound);
+                    }
                     // ensure the page size isn't larger than the maximum.
                 //if (pageSize > maxPageSize)
                 //{
@@ -93,41 +104,33 @@
           
                  // calculate data for metadata
                  var totalCount = perfView.Count();
-                 var totalPages = (int)Math.Ceiling((double)totalCount / requestConfig.PageSize);
 
-
-
-                    var query = this.BindTo(new Dictionary<string, string>());;
-                    query["Page"] = (requestConfig.Page - 1).ToString();
                     
+                    if (requestConfig.ColorRangeScheme.IsNull() || !requestConfig.ColorRangeScheme.Any())
+                    {
+                        requestConfig.ColorRangeScheme = new []
+                                                             {
+                                                                 dbConfig["informationcolor"],
+                                                                 dbConfig["warningcolor"],
+                                                                 dbConfig["criticalcolor"]
+                                                             };
+                    }
 
-                    var prevLink =requestConfig.Page > 1?  HttpUtility.UrlEncode(
-                        string.Format(Request.Url.BasePath + "?{0}",
-                        string.Join("&", query.Select(kvp => 
-                            string.Format("{0}={1}", kvp.Key,kvp.Value)
-                        ))
-                        ))
-                        :"";
-                    query["Page"] = (requestConfig.Page + 1).ToString();
-
-                    var nextLink = requestConfig.Page < totalPages ?HttpUtility.UrlEncode(
-                        string.Format(Request.Url.BasePath + "?{0}",
-                        string.Join("&", query.Select(kvp =>
-                            string.Format("{0}={1}", kvp.Key, kvp.Value)
-                        ))
-                        ))
-                        :"";
-                    
-                    return Response.AsJson(perfView
-                        .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                    var returnView =
+                        perfView.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
-                            .ToList())
-                            .WithHeader("currentPage", requestConfig.Page.ToString())
-                            .WithHeader("pageSize", requestConfig.PageSize.ToString())
-                            .WithHeader("totalCount", totalCount.ToString())
-                            .WithHeader("totalPages", totalPages.ToString())
-                            .WithHeader("previousPageLink", prevLink)
-                            .WithHeader("nextPageLink", nextLink)
+                            .ToList()
+                            .ApplyReplace(requestConfig)
+                            .ApplyColor(requestConfig)
+                            ;
+
+
+                    return Response.AsJson(returnView)
+                            .WithHeader("X-Pagination",
+                            this.BindTo(new Dictionary<string, string>())
+                                    .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                        
+                        )
                             ;
                 };
 
@@ -167,7 +170,13 @@
                             .AsQueryable()
                             .ApplySort(requestConfig.Sort);
                         //c.GetType().GetProperty(getProp).GetValue(c, null)
+                        var totalcount = perfList.Count();
 
+                        if (!perfList.Any())
+                        {
+                            var data = new List<string>();
+                            Response.AsJson(data, HttpStatusCode.NoContent);
+                        }
                         var propList =
                             perfList.GroupBy(c => c.GetPropertyValue(getProp))
                                 .Select(t => t.Key)

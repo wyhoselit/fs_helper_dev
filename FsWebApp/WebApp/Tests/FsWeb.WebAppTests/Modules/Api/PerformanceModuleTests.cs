@@ -63,7 +63,35 @@ namespace FsWeb.WebApp.Modules.Api.Tests
                 with.HttpRequest();
                 //with.Query("sort", "-value,-modificationTime");
                 //with.Query("pagesize", "100");
-                with.Query("page","2");
+                //with.Query("page","2");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            Console.WriteLine(response.Headers.ToJsonNullIgnore());
+
+
+            var perfViews = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<List<FsPerformanceView>>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+            //Console.WriteLine(response.Body.AsString());
+            Console.WriteLine(perfViews.ToJsonNullIgnore());
+
+        }
+
+
+        [TestMethod]
+        public async Task GetPerformanceListReplaceTest()
+        {
+            var response = _browser.Get(_baseUrl, with =>
+            {
+                with.HttpRequest();
+                //with.Query("sort", "-value,-modificationTime");
+                //with.Query("pagesize", "100");
+                //with.Query("page","2");
+                with.Query("replace", @"(.*)\.SCOMLAB\.local:$1");
+                with.Query("replace", @"Microsoft.Windows.OperatingSystem:");
+
             });
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
             Console.WriteLine(response.Headers.ToJsonNullIgnore());

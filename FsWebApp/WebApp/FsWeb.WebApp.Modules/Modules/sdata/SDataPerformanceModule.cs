@@ -3,6 +3,7 @@
     #region
 
     using System;
+    using System.Collections.Generic;
     using System.Linq;
     using System.Reflection;
 
@@ -13,11 +14,12 @@
 
     using FsWeb.Models;
     using FsWeb.Repository;
-    using FsWeb.Repository.Helpers.FsDashboard;
+    using FsWeb.WebApp.Modules.Helper;
 
     using log4net;
 
     using Nancy;
+    using Nancy.Helpers;
     using Nancy.ModelBinding;
 
     #endregion
@@ -31,7 +33,7 @@
         {
             this.Get["/topNPerfView"] = _ =>
                 {
-
+                   
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
                     Logger.Debug("filter: " + filter.ToJsonNullIgnore());
 
@@ -41,173 +43,120 @@
                     //Default Value;
                     var dataItem = new StatusDataItem();
                     requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
+
+                    var perfView = fsDbRepo.GetFsPerformanceViews(filter).AsQueryable().ApplySort(requestConfig.Sort);
+                    var totalCount = perfView.Count();
+                    if (!perfView.Any())
+                    {
+                        dataItem.Value = new List<FsPerformanceView>();
+
+                        return Response.AsJson(dataItem, HttpStatusCode.NoContent);
+                    }
                     
-                    var perfView = fsDbRepo
-                                .GetFsPerformanceViews(filter)
-                                .AsQueryable()
-                                .ApplySort(requestConfig.Sort)
-                                .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                                .Take(requestConfig.PageSize)
-                                .ToList();
-                                ;
-                                dataItem.TimeStamp = perfView.OrderBy(o => o.ModificationTime).Last().ModificationTime;
-                                dataItem.Value = perfView;
-                                //dataItem.ItemType = analysisView.GetType();
-                                return Response.AsJson(dataItem);
+                    dataItem.TimeStamp = perfView.OrderBy(o => o.ModificationTime).Last().ModificationTime;
+                    dataItem.Value =
+                        perfView.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .ToList();
+                    //dataItem.ItemType = analysisView.GetType();
+                    return Response
+                        .AsJson(dataItem)
+                            .WithHeader("X-Pagination",
+                            this.BindTo(new Dictionary<string, string>())
+                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                            )
+                            ;
                 };
 
             this.Get["/topNPerfAnalysisView"] = _ =>
-            {
-                //Binding Request.
+                {
+                    //Binding Request.
 
-                FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
-                Logger.Debug("filter: " + filter.ToJsonNullIgnore());
+                    FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
+                    Logger.Debug("filter: " + filter.ToJsonNullIgnore());
 
-                ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
-                Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
+                    ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
+                    Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
 
-                //Default Value;
-                var dataItem = new StatusDataItem();
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                    //Default Value;
+                    var dataItem = new StatusDataItem();
+                    requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
 
-                
-                var analysisView = fsDbRepo
-                                .GetTopNPerformanceAnalysisView(filter)
-                                ;
-                var totalCount = analysisView.PerformanceView.Count();
-                var totalPages = (int)Math.Ceiling((double)totalCount / requestConfig.PageSize);
+                    var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
+                    if (!analysisView.PerformanceView.Any())
+                    {
+                        return Response.AsJson(analysisView, HttpStatusCode.NoContent);
+                    }
 
-                analysisView.PerformanceView = analysisView.PerformanceView
-                                                        .AsQueryable()
-                                                        .ApplySort(requestConfig.Sort)
-                                                        .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                                                        .Take(requestConfig.PageSize)
-                                                        .ToList();
-                // calculate data for metadata
-
-                //var urlHelper = new UrlHelper(Request);
-                //var prevLink = page > 1 ? urlHelper.Link("ExpenseGroupsList",
-                //    new
-                //    {
-                //        page = page - 1,
-                //        pageSize = pageSize,
-                //        sort = sort
-                //    ,
-                //        status = status,
-                //        userId = userId
-                //    }) : "";
-                //var nextLink = page < totalPages ? urlHelper.Link("ExpenseGroupsList",
-                //    new
-                //    {
-                //        page = page + 1,
-                //        pageSize = pageSize,
-                //        sort = sort
-                //    ,
-                //        status = status,
-                //        userId = userId
-                //    }) : "";
-
-
-                //var paginationHeader = new
-                //{
-                //    currentPage = page,
-                //    pageSize = pageSize,
-                //    totalCount = totalCount,
-                //    totalPages = totalPages,
-                //    previousPageLink = prevLink,
-                //    nextPageLink = nextLink
-                //};
-
-                //HttpContext.Current.Response.Headers.Add("X-Pagination",
-                //   Newtonsoft.Json.JsonConvert.SerializeObject(paginationHeader));
-
-                dataItem.TimeStamp = analysisView.LastUpdateTime;
-                dataItem.Value = analysisView;
-                //dataItem.ItemType = analysisView.GetType();
-                return Response.AsJson(dataItem);
-            };
-
-           
+                    var totalCount = analysisView.PerformanceView.Count();
+                    
+                    analysisView.PerformanceView =
+                        analysisView.PerformanceView.AsQueryable()
+                            .ApplySort(requestConfig.Sort)
+                            .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .ToList();
+                   
+                    dataItem.TimeStamp = analysisView.LastUpdateTime;
+                    dataItem.Value = analysisView;
+                    //dataItem.ItemType = analysisView.GetType();
+                    return Response.AsJson(dataItem)
+                        .WithHeaders(
+                        this.BindTo(new Dictionary<string, string>())
+                        .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                        )
+                        ;
+                };
 
             this.Get["/topNPerfAnalysisView/{getProp}"] = _ =>
                 {
                     //var model = this.Bind<DynamicDictionary>();
                     //Logger.Debug("Bind Model. "+ model.ToJson());
-                    
 
                     //Binding request.
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
                     Logger.Debug("filter: " + filter.ToJsonNullIgnore());
                     ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
                     Logger.Debug("requestConfig: " + requestConfig.ToJsonNullIgnore());
-                    
+
                     string getProp = _.getProp;
                     Logger.Debug("getProp: " + getProp);
-                    
-                   
+
                     //Default Value;
                     var dataItem = new StatusDataItem();
                     requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
-
 
                     if (getProp.Match("title"))
                     {
                         dataItem.Value = filter.Title;
                         return Response.AsJson(dataItem);
                     }
+
+                    var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
                     
-                    var analysisView = fsDbRepo
-                                    .GetTopNPerformanceAnalysisView(filter)
-                                    ;
-                    var totalCount = analysisView.PerformanceView.Count();
-                    var totalPages = (int)Math.Ceiling((double)totalCount / requestConfig.PageSize);
-
-                    analysisView.PerformanceView = analysisView.PerformanceView
-                                                            .AsQueryable()
-                                                            .ApplySort(requestConfig.Sort)
-                                                            .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                                                            .Take(requestConfig.PageSize)
-                                                            .ToList();
-                    // calculate data for metadata
+                    analysisView.PerformanceView =
+                        analysisView.PerformanceView
+                        
+                        .AsQueryable()
+                            .ApplySort(requestConfig.Sort)
+                            //.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                            //.Take(requestConfig.PageSize)
+                            .ToList();
+                    // apply replace.
+                    //https://github.com/NancyFx/Nancy/wiki/Model-binding
                     
-                    //var urlHelper = new UrlHelper(Request);
-                    //var prevLink = page > 1 ? urlHelper.Link("ExpenseGroupsList",
-                    //    new
-                    //    {
-                    //        page = page - 1,
-                    //        pageSize = pageSize,
-                    //        sort = sort
-                    //    ,
-                    //        status = status,
-                    //        userId = userId
-                    //    }) : "";
-                    //var nextLink = page < totalPages ? urlHelper.Link("ExpenseGroupsList",
-                    //    new
-                    //    {
-                    //        page = page + 1,
-                    //        pageSize = pageSize,
-                    //        sort = sort
-                    //    ,
-                    //        status = status,
-                    //        userId = userId
-                    //    }) : "";
 
 
-                    //var paginationHeader = new
-                    //{
-                    //    currentPage = page,
-                    //    pageSize = pageSize,
-                    //    totalCount = totalCount,
-                    //    totalPages = totalPages,
-                    //    previousPageLink = prevLink,
-                    //    nextPageLink = nextLink
-                    //};
-
-                    //HttpContext.Current.Response.Headers.Add("X-Pagination",
-                    //   Newtonsoft.Json.JsonConvert.SerializeObject(paginationHeader));
-
+                    
 
                     var propValue = analysisView.GetPropertyValue(getProp);
+                    
+                    // replace all @ apply replace
+                    //if (propValue is string && !requestConfig.Replace.IsEmpty())
+                    //{
+                    //    var replaceDictionary = requestConfig.Replace.ReplaceDictionary("|", "=");
+                    //    propValue = propValue.ToString().MultipleReplace(replaceDictionary);
+                    //}
 
                     if (propValue.IsNull())
                     {
@@ -215,11 +164,7 @@
                         return Response.AsJson(dataItem, HttpStatusCode.BadRequest);
                     }
 
-                    if (propValue is string && !requestConfig.Replace.IsEmpty() )
-                    {
-                        var replaceDictionary = requestConfig.Replace.ReplaceDictionary("|", "=");
-                        propValue = propValue.ToString().MultipleReplace(replaceDictionary);
-                    }
+                   
                     if (propValue.IsNumeric())
                     {
                         //formula
@@ -230,7 +175,7 @@
                     }
                     if (propValue is DateTime)
                     {
-                        dataItem.DisplayName = ((DateTime)propValue).ToRelativeDateString();
+                        dataItem.DisplayName = ((DateTime)propValue).ToRelativeShortString();
                     }
 
                     dataItem.TimeStamp = analysisView.LastUpdateTime;

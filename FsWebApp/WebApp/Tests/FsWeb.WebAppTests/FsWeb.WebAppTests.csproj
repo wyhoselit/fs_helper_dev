@@ -58,8 +58,9 @@
     <Reference Include="Foreshow.Helper.Model">
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
-    <Reference Include="Foreshow.Helper.Repository">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Nagios\Foreshow.Helper.Repository.dll</HintPath>
+    <Reference Include="Foreshow.Helper.Repository, Version=1.2016.16056.758, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
     <Reference Include="Moq, Version=4.2.1510.2205, Culture=neutral, PublicKeyToken=69f491c39445e920, processorArchitecture=MSIL">
       <HintPath>..\..\..\packages\Moq.4.2.1510.2205\lib\net40\Moq.dll</HintPath>

@@ -61,8 +61,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         {
             if (formula.IsEmpty()) return;
 
-           perfList = 
-               perfList.Select(
+           perfList.Select(
                 p =>
                     {
                         var val = p.Value;
@@ -80,8 +79,6 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 })
                 .ToList()
                 .ToFsDbPerformanceList();
-
-            var t = string.Empty;
 
         }
 
@@ -192,31 +189,6 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 default:
                     return string.Empty;
                 //return config.AlertStateColor.Unknown.HtmlColor();
-            }
-        }
-
-        /// <summary>
-        ///     The html color.
-        /// </summary>
-        /// <param name="color">
-        ///     The color.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="string" />.
-        /// </returns>
-        public static string HtmlColor(this Color color)
-        {
-            try
-            {
-                //http://stackoverflow.com/questions/2395438/convert-system-drawing-color-to-rgb-and-hex-value
-                return ColorTranslator.ToHtml(Color.FromArgb(color.ToArgb()));
-                //return string.Format("{0:x6}", color.ToArgb());
-
-                //return ColorTranslator.ToHtml(color);
-            }
-            catch (Exception)
-            {
-                return color.ToString();
             }
         }
 
