@@ -5,6 +5,7 @@
         // Angular modules
         'ngRoute',
         "ngResource",
+        'ngSanitize',
 
         // Custom modules
         "simpleControls",

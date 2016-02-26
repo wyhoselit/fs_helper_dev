@@ -195,9 +195,13 @@
     <Content Include="wwwroot\Scripts\config\netiqConfigController.js" />
     <Content Include="wwwroot\Scripts\config\nagiosConfigController.js" />
     <Content Include="wwwroot\Scripts\fsdashboard\app-fsDashboard.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\fsdbHealthStateController.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\fsdbPerformanceController.js" />
     <Content Include="wwwroot\Scripts\fsdashboard\fsdbController.js" />
     <Content Include="wwwroot\Scripts\optMessageControls.js" />
     <Content Include="wwwroot\Scripts\_references.js" />
+    <Content Include="wwwroot\Views\fsDashboard\healthstateView.html" />
+    <Content Include="wwwroot\Views\fsDashboard\performanceView.html" />
     <Content Include="wwwroot\Views\fsDashboard\configView.html" />
     <Content Include="wwwroot\Views\fsDashboard\partials\perfTable.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusModal.html" />
@@ -385,7 +389,7 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
   <Import Project="..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets" Condition="Exists('..\..\packages\System.Data.SQLite.Core.1.0.99.0\build\net45\System.Data.SQLite.Core.targets')" />
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
+      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />
