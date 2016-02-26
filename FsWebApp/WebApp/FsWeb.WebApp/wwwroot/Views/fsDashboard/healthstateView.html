@@ -1,8 +1,21 @@
 ﻿
-<table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped">
-    <tr ng-repeat="row in $data">
-        <td data-title="'Name'" filter="{name: 'text'}" sortable="'name'">{{row.name}}</td>
-        <td data-title="'Age'" filter="{age: 'number'}" sortable="'age'">{{row.age}}</td>
-        <td data-title="'Money'" filter="{money: 'number'}" sortable="'money'">{{row.money}}</td>
-    </tr>
-</table>
+<div loading-container="vm.tableParams.settings().$loading">
+    <table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped">
+        <tr ng-repeat="issue in $data">
+            <td data-title="'#'">
+                <a target="_blank" ng-href="{{issue.html_url}}">{{issue.number}}</a>
+            </td>
+            <td data-title="'Theme'">{{issue.title}}</td>
+            <td data-title="'Opened by'">
+                <a target="_blank" ng-href="{{issue.user.url}}">
+                    <nobr>
+                        <img width="16" height="16" ng-src="{{issue.user.avatar_url}}" /> {{issue.user.login}}
+                    </nobr>
+                </a>
+            </td>
+            <td data-title="'Updated'">
+                <nobr>{{issue.updated_at | date:'medium'}}</nobr>
+            </td>
+        </tr>
+    </table>
+</div>
