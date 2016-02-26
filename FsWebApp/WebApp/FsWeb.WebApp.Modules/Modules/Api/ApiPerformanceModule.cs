@@ -84,7 +84,9 @@
 
                     requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
 
-                    var perfView = fsDbRepo.GetFsPerformanceViews(filter).AsQueryable().ApplySort(requestConfig.Sort);
+                    var perfView = fsDbRepo.GetFsPerformanceViews(filter)
+                        .AsQueryable()
+                        .ApplySort(requestConfig.Sort);
 
                     if (!perfView.Any())
                     {

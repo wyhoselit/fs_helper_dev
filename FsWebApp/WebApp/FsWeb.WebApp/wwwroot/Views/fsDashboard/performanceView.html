@@ -1,0 +1,21 @@
+﻿<div loading-container="vm.tableParams.settings().$loading">
+<table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped">
+        <tr ng-repeat="perf in $data">
+            <td data-title="'monitorName'">
+                {{perf.monitorName}}
+            </td>
+            <td data-title="'hostAlias'">{{perf.hostAlias}}</td>
+            <td data-title="'fullName'">
+                {{perf.fullName}}
+            </td>
+            <td data-title="'displayName'">{{perf.displayName}}</td>
+            <td data-title="'Value'">
+                <span pull-right badge style="background-color: {{perf.valueColor}}"><nobr>{{perf.valueDisplay}}{{perf.unit}}</nobr></span>
+            </td>
+            <td data-title="'modificationTime'">
+                <nobr>{{perf.modificationTime | date:'medium'}}</nobr>
+            </td>
+        </tr>
+    </table>
+
+</div>

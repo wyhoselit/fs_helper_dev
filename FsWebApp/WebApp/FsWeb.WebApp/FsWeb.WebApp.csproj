@@ -197,6 +197,7 @@
     <Content Include="wwwroot\Scripts\fsdashboard\app-fsDashboard.js" />
     <Content Include="wwwroot\Scripts\fsdashboard\fsdbHealthStateController.js" />
     <Content Include="wwwroot\Scripts\fsdashboard\fsdbPerformanceController.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\apiService.js" />
     <Content Include="wwwroot\Scripts\fsdashboard\fsdbController.js" />
     <Content Include="wwwroot\Scripts\optMessageControls.js" />
     <Content Include="wwwroot\Scripts\_references.js" />
