@@ -1,12 +1,12 @@
-﻿
-
-<div class="row">
+﻿<div class="row">
     <div class="col-md-6">
         <div class="box box-success box-solid">
             <div class="box-header with-border">
                 <h3 class="box-title">Filters</h3>
                 <div class="box-tools pull-right">
-                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-times"></i></button>
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
                 </div>
                 <!-- /.box-tools -->
             </div>
@@ -19,11 +19,11 @@
 
                 </span>
                 <span>
-    MonitorName: <a href="#"
-             editable-text="vm.Filter.monitorName"
-             onaftersave="vm.updateConfig()">{{ vm.Filter.monitorName || 'empty' }}</a>
+                    MonitorName: <a href="#"
+                             editable-text="vm.Filter.monitorName"
+                             onaftersave="vm.updateConfig()">{{ vm.Filter.monitorName || 'empty' }}</a>
 
-</span>
+                </span>
                 <span>
                     Host: <a href="#"
                               editable-text="vm.Filter.host"
@@ -54,15 +54,17 @@
                 <h3 class="box-title">Configuration</h3>
 
                 <div class="box-tools pull-right">
-                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-times"></i></button>
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
                 </div>
                 <!-- /.box-tools -->
             </div>
             <!-- /.box-header -->
             <div class="box-body">
                 Sort: <a href="#"
-   editable-text="vm.ApiConfig.sort"
-   onaftersave="vm.updateConfig()">{{ vm.ApiConfig.sort || 'empty' }}</a>
+                         editable-text="vm.ApiConfig.sort"
+                         onaftersave="vm.updateConfig()">{{ vm.ApiConfig.sort || 'empty' }}</a>
 
             </div>
             <!-- /.box-body -->
@@ -70,29 +72,44 @@
         <!-- /.box -->
     </div>
 </div>
-    <div loading-container="vm.tableParams.settings().$loading" class="col-md-12">
-        <table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped">
-            <tr ng-repeat="perf in $data">
-                <td data-title="'Group'">
-                    {{perf.group}}
-                </td>
-                <td data-title="'hostAlias'">
-                    <span style="background-color: {{perf.inMaintenanceColor}}">{{perf.hostAlias}}</span>
-                </td>
-                <td data-title="'monitorName'">
-                    {{perf.monitorName}}
-                </td>
-                <td data-title="'fullName'">
-                    {{perf.fullName}}
-                </td>
-                <td data-title="'displayName'">{{perf.displayName}}</td>
-                <td data-title="'Value'">
-                    <span pull-right badge style="background-color: {{perf.valueColor}}"><nobr>{{perf.valueDisplay}}({{perf.unit}})</nobr></span>
-                </td>
-                <td data-title="'modificationTime'">
-                    <nobr>{{perf.modificationTime | date:'medium'}}</nobr>
-                </td>
-            </tr>
-        </table>
+<div loading-container="vm.tableParams.settings().$loading" class="col-md-12">
+    <table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped">
+        <tr ng-repeat="perf in $data">
+            <td data-title="'Group'">
+                <textarea ng-model="perf.group"></textarea>
+            </td>
+            <td data-title="'monitorName'">
+                <span ng-bind="perf.monitorName"></span>
+            </td>
+            <td data-title="'hostAlias'">
+                <nobr><i class="fa fa-fw fa-circle" style="color: {{perf.alertStateColor}}"></i>
+                <span style="background-color: {{perf.inMaintenanceColor}}" ng-bind="perf.hostAlias"></span>
+                </nobr>
+                
+            </td>
+            <td data-title="'displayName'">
+                <span badge ng-bind="perf.displayName"></span>
+            </td>
+            <td data-title="'Object Name'">
+                <span badge ng-bind="perf.objectName"></span>
+            </td>
+            <td data-title="'Value'">
+                <nobr>
+                    <span class="badge" style="background-color: {{perf.valueColor}}">
+                        {{perf.valueDisplay}}
+                    </span>{{perf.unit ? perf.unit : ""}}
+                </nobr>
+            </td>
+            <td data-title="'modificationTime'">
+                {{perf.modificationTimeDisplay}} (<nobr>{{perf.modificationTime | date:'yyyy-MM-dd HH:mm'}}</nobr>)
+            </td>
+            <td data-title="'fullName'">
+                <textarea ng-model="perf.fullName"></textarea>
+            </td>
+            <td data-title="sourceConnector">
+                <span ng-bind="perf.sourceConnector"></span>
+            </td>
+        </tr>
+    </table>
 
-    </div>
+</div>

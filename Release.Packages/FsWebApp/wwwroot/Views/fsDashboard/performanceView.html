@@ -6,7 +6,7 @@
             <div class="box-header with-border">
                 <h3 class="box-title">Filters</h3>
                 <div class="box-tools pull-right">
-                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-times"></i></button>
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
                 </div>
                 <!-- /.box-tools -->
             </div>
@@ -54,7 +54,7 @@
                 <h3 class="box-title">Configuration</h3>
 
                 <div class="box-tools pull-right">
-                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-times"></i></button>
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse"><i class="fa fa-minus"></i></button>
                 </div>
                 <!-- /.box-tools -->
             </div>
@@ -76,11 +76,11 @@
                 <td data-title="'Group'">
                     {{perf.group}}
                 </td>
-                <td data-title="'hostAlias'">
-                    <span style="background-color: {{perf.inMaintenanceColor}}">{{perf.hostAlias}}</span>
-                </td>
                 <td data-title="'monitorName'">
                     {{perf.monitorName}}
+                </td>
+                <td data-title="'hostAlias'">
+                    <span style="background-color: {{perf.inMaintenanceColor}}">{{perf.hostAlias}}</span>
                 </td>
                 <td data-title="'fullName'">
                     {{perf.fullName}}
@@ -90,7 +90,7 @@
                     <span pull-right badge style="background-color: {{perf.valueColor}}"><nobr>{{perf.valueDisplay}}({{perf.unit}})</nobr></span>
                 </td>
                 <td data-title="'modificationTime'">
-                    <nobr>{{perf.modificationTime | date:'medium'}}</nobr>
+                    {{perf.modificationTimeDisplay}} (<nobr>{{perf.modificationTime | date:'medium'}}</nobr>)
                 </td>
             </tr>
         </table>

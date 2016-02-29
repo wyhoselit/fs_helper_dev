@@ -282,10 +282,10 @@ namespace Foreshow.Helper
 
             if (timeSpan.Days > 0)
             {
-                sb.AppendFormat("{0}{1}", timeSpan.Days.ToDisplayNumber("",1000),"D");
+                sb.AppendFormat("{0}{1}", timeSpan.Days.ToDisplayNumber("",1000,0),"D");
                 if (approximate)
                 {
-                        return suffix +sb + ((timeSpan.Hours > 0) ?"+":"");
+                        return suffix +sb + ((timeSpan.Hours > 0 ) ?"+":"");
                 }
             }
 

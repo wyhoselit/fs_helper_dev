@@ -667,7 +667,7 @@ namespace Foreshow.Helper
         /// <returns>
         ///     The <see cref="string" />.
         /// </returns>
-        public static string ToDisplayNumber(this object value, string type = "b/s", double rateBy = 1024)
+        public static string ToDisplayNumber(this object value, string type = "b/s", double rateBy = 1024, int round=  2)
         {
             try
             {
@@ -685,7 +685,7 @@ namespace Foreshow.Helper
                     if (rateBy == 1)
                     {
                         return "{0} {1}{2}".FormatString(
-                            Math.Round(rate, 2, MidpointRounding.AwayFromZero),
+                            Math.Round(rate, round, MidpointRounding.AwayFromZero),
                             ordinals[0],
                             type);
                     }
@@ -698,7 +698,7 @@ namespace Foreshow.Helper
                     }
 
                     return "{0} {1}{2}".FormatString(
-                        Math.Round(rate, 2, MidpointRounding.AwayFromZero),
+                        Math.Round(rate, round, MidpointRounding.AwayFromZero),
                         ordinals[ordinal],
                         type);
                 }

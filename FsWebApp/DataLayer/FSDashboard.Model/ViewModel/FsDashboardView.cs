@@ -171,7 +171,7 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                return this.ModificationTime.ToRelativeDateString();
+                return this.ModificationTime.ToRelativeShortString();
             }
         }
 

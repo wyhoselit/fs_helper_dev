@@ -984,8 +984,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                                 AlertStateColor = g.OrderBy(o => o.AlertState).First().AlertStateColor,
                                 ModificationTime = g.Max(m => m.ModificationTime),
                                 TotalCount = g.Count(),
-                                InMaintenance = g.Any(s => s.InMaintenance == true),
-                                MaintenanceCount = g.Count(s => s.InMaintenance == true),
+                                InMaintenance = g.Any(s => s.InMaintenance.Value == true),
+                                MaintenanceCount = g.Count(s => s.InMaintenance.Value == true),
                                 HealthStateView = g.OrderBy(o => o.MonitorName).ToList()
                             })
                     .ToList();
