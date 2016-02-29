@@ -6,7 +6,6 @@
     using System.Linq;
 
     using Foreshow.Helper;
-    using Foreshow.Helper.Model;
 
     using FsDashboard.Model.ViewModel;
 
@@ -46,41 +45,80 @@
                     }).ToList();
         }
 
-        public static string GetValueColor(this double value, AnalysisValue analysisVal, ApiRequestConfig config)
+        public static string GetValueColor(this double value, ApiRequestConfig config)
         {
-            if (config.ColorRange.IsNull() || !config.ColorRange.Any())
+            if (config.InfoRange.Range().Includes(value))
             {
-                config.ColorRange = new[] { analysisVal.Avg, analysisVal.ThirdQuartile };
+                return config.InfoColor;
+                //return value.GetBlendedColor(config.InfoRange.Max.Value, config.InfoColor, config.WarnColor);
             }
-            if (config.ColorRange.Count() > 1)
+            if (config.WarnRange.Range().Includes(value))
             {
-                return (value <= config.ColorRange[1])
-                           ? value.GetBlendedColor(
-                               config.ColorRange[1],
-                               config.ColorRangeScheme[0],
-                               config.ColorRangeScheme[1])
-                           : value.GetBlendedColor(
-                               analysisVal.Max,
-                               config.ColorRangeScheme[1],
-                               config.ColorRangeScheme[2]);
+                return value.GetBlendedColor(config.WarnRange.Max.Value, config.InfoColor, config.WarnColor);
             }
-            return (value <= config.ColorRange[0])
-                       ? value.GetBlendedColor(
-                           config.ColorRange[0],
-                           config.ColorRangeScheme[0],
-                           config.ColorRangeScheme[1])
-                       : value.GetBlendedColor(analysisVal.Max, config.ColorRangeScheme[1], config.ColorRangeScheme[2]);
+            if (config.CriticalRange.Range().Includes(value))
+            {
+                return value.GetBlendedColor(config.CriticalRange.Max.Value, config.WarnColor, config.CriticalColor);
+            }
+            if (value > config.CriticalRange.Max.Value)
+            {
+                return config.CriticalColor;
+            }
+
+            foreach (var colorRange in config.ColorRanges)
+            {
+                if (colorRange.Range().Includes(value))
+                {
+                    return colorRange.HtmlColor;
+                }
+            }
+
+            return config.UnkownColor;
         }
+
+        //public static string GetValueColor(this double value, 
+        //    AnalysisValue analysisVal, 
+        //    ApiRequestConfig config)
+        //{
+        //    if (config.InfoRange.IsNull())
+        //    {
+        //        config.InfoRange = new ColorRange(
+        //            analysisVal.Min
+        //            ,analysisVal.Median
+        //            ,config.InfoColor);
+        //    }
+        //    if (config.ColorRange.IsNull() || !config.ColorRange.Any())
+        //    {
+        //        config.ColorRange = new[] { analysisVal.Avg, analysisVal.ThirdQuartile };
+        //    }
+        //    if (config.ColorRange.Count() > 1)
+        //    {
+        //        return (value <= config.ColorRange[1])
+        //                   ? value.GetBlendedColor(
+        //                       config.ColorRange[1],
+        //                       config.ColorRangeScheme[0],
+        //                       config.ColorRangeScheme[1])
+        //                   : value.GetBlendedColor(
+        //                       analysisVal.Max,
+        //                       config.ColorRangeScheme[1],
+        //                       config.ColorRangeScheme[2]);
+        //    }
+        //    return (value <= config.ColorRange[0])
+        //               ? value.GetBlendedColor(
+        //                   config.ColorRange[0],
+        //                   config.ColorRangeScheme[0],
+        //                   config.ColorRangeScheme[1])
+        //               : value.GetBlendedColor(analysisVal.Max, config.ColorRangeScheme[1], config.ColorRangeScheme[2]);
+        //}
 
         public static List<FsPerformanceView> ApplyColor(
             this List<FsPerformanceView> perfViews,
-            AnalysisValue analysisVal,
             ApiRequestConfig config)
         {
             return perfViews.Select(
                 p =>
                     {
-                        p.ValueColor = p.Value.GetValueColor(analysisVal, config);
+                        p.ValueColor = p.Value.GetValueColor(config);
 
                         return p;
                     }).ToList();

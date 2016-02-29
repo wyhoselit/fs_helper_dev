@@ -39,11 +39,11 @@
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Foreshow.Helper">
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\Foreshow.Helper.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Model, Version=1.2015.15345.117, Culture=neutral, PublicKeyToken=3b6a29bc85a413b3, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\Foreshow.Helper.Model.dll</HintPath>
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
     <Reference Include="log4net">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>

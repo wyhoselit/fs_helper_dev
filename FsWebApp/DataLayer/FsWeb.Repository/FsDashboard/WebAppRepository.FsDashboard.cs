@@ -5,6 +5,8 @@
     using System;
     using System.Collections.Generic;
     using System.Data.Entity.Migrations;
+    using System.Drawing;
+    using System.Dynamic;
     using System.Linq;
 
     using Foreshow.Helper;
@@ -20,11 +22,33 @@
         {
             try
             {
-                return
-                    new Dictionary<string, string>(
+                var isDirty = false;
+                var config =new Dictionary<string, string>(
                         DataContext.FsDashboardConfigs.ToDictionary(k => k.Name, k => k.Value),
                         StringComparer.OrdinalIgnoreCase);
-                ;
+                var check = new[]
+                                {
+                                    "OnlineColor", "CriticalColor",
+                                    "WarningColor","UnknownColor",
+                                    "InformationColor", "OffLineColor",
+                                    "MaintenanceColor", "NotAvailableColor",
+                                    "ItemForeground", "WidgetBackground",
+                                    "WidgetForeground"
+                                };
+                foreach (var s in check)
+                {
+                    if (!config.ContainsKey(s))
+                    {
+                        isDirty = true;
+
+                        config.Add(s.ToLower(),Color.Gray.HtmlColor());
+                    }
+                }
+                if (isDirty)
+                {
+                    SaveFsDashboardConfig(config);
+                }
+                return config;
             }
             catch (Exception)
             {
@@ -40,6 +64,16 @@
                 TimeSpan.FromMinutes(1));
         }
 
+        public ExpandoObject GetFsDashboardConfigObject()
+        {
+            return cacheMemory.GetOrSet(
+                () => { 
+                    return GetFsDashboardConfig()
+                    .ToExpando(); 
+                },
+                this.GetType().FullName,
+                TimeSpan.FromMinutes(1));
+        }
         public OperationStatus SaveFsDashboardConfig(Dictionary<string, object> dbConfig)
         {
             return SaveFsDashboardConfig(dbConfig.ToDictionary(p => p.Key, p => p.Value.ToString()));

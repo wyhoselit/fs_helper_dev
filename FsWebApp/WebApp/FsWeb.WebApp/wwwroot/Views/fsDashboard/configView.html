@@ -123,6 +123,33 @@
                             </a>
                         </div>
                     </div>
+
+                    <div class="row">
+                        <div class="col-md-4"><span class="pull-right">Mainteinance Color:</span> </div>
+                        <div class="col-md-8">
+                            <a href="#"
+                               editable-color="vm.fsdbConfig.maintenancecolor"
+                               e-required
+                               style="background-color:{{ vm.fsdbConfig.maintenancecolor}};"
+                               onaftersave="vm.updateConfig()">
+                                {{ vm.fsdbConfig.maintenancecolor || 'empty' }}
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-4"><span class="pull-right">Not Available Color:</span> </div>
+                        <div class="col-md-8">
+                            <a href="#"
+                               editable-color="vm.fsdbConfig.notavailablecolor"
+                               e-required
+                               style="background-color:{{ vm.fsdbConfig.notavailablecolor}};"
+                               onaftersave="vm.updateConfig()">
+                                {{ vm.fsdbConfig.notavailablecolor || 'empty' }}
+                            </a>
+                        </div>
+                    </div>
+
                     <div class="row">
                         <div class="col-md-4"><span class="pull-right">Item Foreground Color:</span> </div>
                         <div class="col-md-8">

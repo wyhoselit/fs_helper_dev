@@ -50,10 +50,10 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Foreshow.Helper">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repo.SQLite\Foreshow.Helper.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Model">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repo.SQLite\Foreshow.Helper.Model.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Repository">
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repo.SQLite\Foreshow.Helper.Repository.dll</HintPath>
@@ -62,7 +62,7 @@
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repo.SQLite\FSHelper.Repo.SqLite.dll</HintPath>
     </Reference>
     <Reference Include="Itenso.TimePeriod">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repo.SQLite\Itenso.TimePeriod.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Itenso.TimePeriod.dll</HintPath>
     </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
@@ -70,12 +70,12 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="MySql.Data, Version=6.9.8.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repo.SQLite\MySql.Data.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.dll</HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>True</Private>
     </Reference>
     <Reference Include="MySql.Data.Entity.EF6, Version=6.9.8.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repo.SQLite\MySql.Data.Entity.EF6.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.Entity.EF6.dll</HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>True</Private>
     </Reference>

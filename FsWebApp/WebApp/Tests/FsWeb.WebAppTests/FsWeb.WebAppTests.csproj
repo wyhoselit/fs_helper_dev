@@ -118,7 +118,7 @@
     <Compile Include="Modules\Api\ApiFsDashboardConfigModuleTests.cs" />
     <Compile Include="Modules\Api\ApiHealthStateModuleTests.cs" />
     <Compile Include="Modules\Api\NetiqModuleTests.cs" />
-    <Compile Include="Modules\Api\PerformanceModuleTests.cs" />
+    <Compile Include="Modules\Api\ApiPerformanceModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />

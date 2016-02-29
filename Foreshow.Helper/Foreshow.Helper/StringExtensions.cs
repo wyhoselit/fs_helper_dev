@@ -44,14 +44,39 @@ namespace Foreshow.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-
-        public static bool StringFilter(this string value, string filter, string splitBy="")
+        public static bool StringFilter(this string value, string filter, string splitBy = "")
         {
             //if(value.IsEmpty()) return true;
-            
-            if (splitBy.IsEmpty())
-                return (filter.IsNull() || !filter.Any() || value.Match(filter));
-            return (filter.IsNull() || !filter.Any() || filter.Trim().Split(splitBy).Any(f => value.Match(f)));
+           if(filter.IsNull() || !filter.Any() ) return true;
+
+            if (splitBy.Equals(string.Empty))
+            {
+                    return  (filter.StartsWith("!")) ? !value.Match(filter): (value.Match(filter));
+            }
+            var trueFilter = filter.Trim().Split(splitBy).Where(s => !s.StartsWith("!")).ToList();
+            var notFilter = filter.Trim()
+                .Split(splitBy)
+                .Where(s => s.StartsWith("!"))
+                .Select(s => s.TrimStart('!'))
+                .ToList();
+            if (notFilter.Any() && trueFilter.Any())
+            {
+                if (!trueFilter.Any(f => value.Match(f)))
+                {
+                    return false;
+                }
+               
+                return notFilter.Any(f => !value.Match(f));
+            }
+            if (trueFilter.Any())
+            {
+                return trueFilter.Any(f => value.Match(f));
+            }
+            if (notFilter.Any())
+            {
+                return notFilter.Any(f => !value.Match(f));
+            }
+            return false;
         }
 
         public static string TruncString(this string org, int threshold)
@@ -63,16 +88,14 @@ namespace Foreshow.Helper
         {
             try
             {
-                return (org.Length > threshold) ?
-                org.Substring(0, threshold - last) + "..." +
-                org.Substring(org.Length - last, last)
-                : org;
+                return (org.Length > threshold)
+                           ? org.Substring(0, threshold - last) + "..." + org.Substring(org.Length - last, last)
+                           : org;
             }
             catch (Exception)
             {
                 return org.TruncString(threshold);
             }
-            
         }
 
         public static string ToUtf8(this string str)
@@ -81,6 +104,7 @@ namespace Foreshow.Helper
             byte[] bytes = Encoding.UTF8.GetBytes(str);
             return encoder.GetString(bytes);
         }
+
         public static string Utf16ToUtf8FillByte(this string utf16String)
         {
             /**************************************************************
@@ -129,7 +153,7 @@ namespace Foreshow.Helper
 
         public static string Utf16ToUtf8(this string utf16String)
         {
-        //http://stackoverflow.com/questions/6198744/convert-string-utf-16-to-utf-8-in-c-sharp
+            //http://stackoverflow.com/questions/6198744/convert-string-utf-16-to-utf-8-in-c-sharp
             // Get UTF16 bytes and convert UTF16 bytes to UTF8 bytes
             byte[] utf16Bytes = Encoding.Unicode.GetBytes(utf16String);
             byte[] utf8Bytes = Encoding.Convert(Encoding.Unicode, Encoding.UTF8, utf16Bytes);
@@ -140,7 +164,7 @@ namespace Foreshow.Helper
 
         public static string UnicodeToUTF8(this string strFrom)
         {
-        //http://stackoverflow.com/questions/8707759/how-to-convert-a-string-to-utf8
+            //http://stackoverflow.com/questions/8707759/how-to-convert-a-string-to-utf8
             byte[] bytSrc;
             byte[] bytDestination;
             string strTo = String.Empty;
@@ -158,11 +182,17 @@ namespace Foreshow.Helper
             string subSplit = ",")
         {
             Dictionary<string, string> stringsToReplace = new Dictionary<string, string>();
-            if (replaceList.IsEmpty()) return stringsToReplace;
+            if (replaceList.IsEmpty())
+            {
+                return stringsToReplace;
+            }
 
             foreach (var replace   in replaceList.Split(mainSplit))
             {
-                if (replace.IsEmpty()) continue;
+                if (replace.IsEmpty())
+                {
+                    continue;
+                }
                 int position = replace.IndexOf(subSplit);
                 var key = replace;
                 var value = string.Empty;
@@ -172,21 +202,24 @@ namespace Foreshow.Helper
                     key = replace.Substring(0, position);
                     value = replace.Substring(position + 1);
                 }
-                stringsToReplace.Add(key,value);
+                stringsToReplace.Add(key, value);
             }
             return stringsToReplace;
         }
 
-        public static string MultipleReplace(this string text, 
-            string replacements, 
-            string mainSplit = ":", 
-            string subSplit = ",", 
+        public static string MultipleReplace(
+            this string text,
+            string replacements,
+            string mainSplit = ":",
+            string subSplit = ",",
             RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
-            return text.MultipleReplace(replacements.ReplaceDictionary(mainSplit, subSplit),regOptions);
+            return text.MultipleReplace(replacements.ReplaceDictionary(mainSplit, subSplit), regOptions);
         }
-        public static string MultipleReplace(this string text, 
-            Dictionary<string, string> replacements, 
+
+        public static string MultipleReplace(
+            this string text,
+            Dictionary<string, string> replacements,
             RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
             //https://github.com/ChrisEelmaa/StackOverflow/blob/master/FastReplacer.cs
@@ -196,33 +229,35 @@ namespace Foreshow.Helper
             //            "(" + String.Join("|", replacements.Keys.ToArray()) + ")",
             //            delegate(Match m) { return replacements[m.Value]; }
             //            );
-            if (replacements.IsNull() || !replacements.Any()) return text;
+            if (replacements.IsNull() || !replacements.Any())
+            {
+                return text;
+            }
 
             string retVal = text;
             foreach (string textToReplace in replacements.Keys)
             {
-                retVal = retVal.RegReplace(textToReplace, replacements[textToReplace],regOptions);
+                retVal = retVal.RegReplace(textToReplace, replacements[textToReplace], regOptions);
             }
             return retVal;
-
-
         }
+
         /// <summary>
-        /// The join format.
+        ///     The join format.
         /// </summary>
         /// <param name="list">
-        /// The list.
+        ///     The list.
         /// </param>
         /// <param name="separator">
-        /// The separator.
+        ///     The separator.
         /// </param>
         /// <param name="formatString">
-        /// The format string.
+        ///     The format string.
         /// </param>
         /// <typeparam name="T">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string JoinFormat<T>(this IEnumerable<T> list, string separator, string formatString)
         {
@@ -232,13 +267,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// The add spaces to sentence reg.
+        ///     The add spaces to sentence reg.
         /// </summary>
         /// <param name="text">
-        /// The text.
+        ///     The text.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string AddSpacesToSentenceReg(this string text)
         {
@@ -246,13 +281,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// The add spaces tosentence linq.
+        ///     The add spaces tosentence linq.
         /// </summary>
         /// <param name="text">
-        /// The text.
+        ///     The text.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string AddSpacesTosentenceLinq(this string text)
         {
@@ -260,13 +295,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// The add spaces to sentence.
+        ///     The add spaces to sentence.
         /// </summary>
         /// <param name="text">
-        /// The text.
+        ///     The text.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string AddSpacesToSentence(this string text)
         {
@@ -292,13 +327,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// The to not empty lines.
+        ///     The to not empty lines.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="string[]"/>.
+        ///     The <see cref="string[]" />.
         /// </returns>
         public static string[] ToNotEmptyLines(this string value)
         {
@@ -306,13 +341,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// The trim string array.
+        ///     The trim string array.
         /// </summary>
         /// <param name="array">
-        /// The array.
+        ///     The array.
         /// </param>
         /// <returns>
-        /// The <see cref="string[]"/>.
+        ///     The <see cref="string[]" />.
         /// </returns>
         public static string[] TrimStringArray(this IEnumerable<string> array)
         {
@@ -320,19 +355,19 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Determines whether the specified soure list is equal.
+        ///     Determines whether the specified soure list is equal.
         /// </summary>
         /// <param name="soureList">
-        /// The soure list.
+        ///     The soure list.
         /// </param>
         /// <param name="targetList">
-        /// The target list.
+        ///     The target list.
         /// </param>
         /// <param name="stringComparer">
-        /// The string comparer.
+        ///     The string comparer.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public static bool IsEqual(this List<string> soureList, List<string> targetList, StringComparer stringComparer)
         {
@@ -346,19 +381,19 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Determines whether [contains] [the specified target].
+        ///     Determines whether [contains] [the specified target].
         /// </summary>
         /// <param name="target">
-        /// The target.
+        ///     The target.
         /// </param>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="comparison">
-        /// The comparison.
+        ///     The comparison.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public static bool Contains(this string target, string value, StringComparison comparison)
         {
@@ -367,16 +402,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Labels the by left percent.
+        ///     Labels the by left percent.
         /// </summary>
         /// <param name="strList">
-        /// The string list.
+        ///     The string list.
         /// </param>
         /// <param name="leftPercent">
-        /// The left percent.
+        ///     The left percent.
         /// </param>
         /// <returns>
-        /// The <see cref="List"/>.
+        ///     The <see cref="List" />.
         /// </returns>
         public static List<LabeledString> LabelByLeftPercent(this List<string> strList, int leftPercent)
         {
@@ -391,16 +426,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Labels the by left character.
+        ///     Labels the by left character.
         /// </summary>
         /// <param name="strList">
-        /// The string list.
+        ///     The string list.
         /// </param>
         /// <param name="numleftChar">
-        /// The numleft character.
+        ///     The numleft character.
         /// </param>
         /// <returns>
-        /// The <see cref="List"/>.
+        ///     The <see cref="List" />.
         /// </returns>
         public static List<LabeledString> LabelByLeftChar(this List<string> strList, int numleftChar)
         {
@@ -414,16 +449,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Splits the specified string.
+        ///     Splits the specified string.
         /// </summary>
         /// <param name="str">
-        /// The string.
+        ///     The string.
         /// </param>
         /// <param name="splitter">
-        /// The splitter.
+        ///     The splitter.
         /// </param>
         /// <returns>
-        /// The <see cref="string[]"/>.
+        ///     The <see cref="string[]" />.
         /// </returns>
         public static string[] Split(this string str, string splitter)
         {
@@ -432,13 +467,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Determines whether [is path rooted] [the specified path].
+        ///     Determines whether [is path rooted] [the specified path].
         /// </summary>
         /// <param name="path">
-        /// The path.
+        ///     The path.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public static bool IsPathRooted(this string path)
         {
@@ -446,70 +481,79 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the folder.
+        ///     Gets the folder.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string GetFolder(this string value)
         {
-            if (value.IsEmpty()) return string.Empty;
+            if (value.IsEmpty())
+            {
+                return string.Empty;
+            }
             // http://msdn.microsoft.com/en-us/library/system.io.path.getdirectoryname(v=vs.110).aspx
             return Path.GetDirectoryName(value);
         }
 
         /// <summary>
-        /// Gets the name of the file.
+        ///     Gets the name of the file.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="splitWith">
-        /// The split with.
+        ///     The split with.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string GetFileName(this string value, string splitWith = @"\")
         {
-            if (value.IsEmpty()) return string.Empty;
+            if (value.IsEmpty())
+            {
+                return string.Empty;
+            }
             // http://msdn.microsoft.com/en-us/library/system.io.path.getfilename.aspx
             return Path.GetFileName(value.Replace(splitWith, @"/"));
         }
 
         /// <summary>
-        /// The get file name without extension.
+        ///     The get file name without extension.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="splitWith">
-        /// The split with.
+        ///     The split with.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string GetFileNameWithoutExtension(this string value, string splitWith = @"\")
         {
-            if (value.IsEmpty()) return string.Empty;
+            if (value.IsEmpty())
+            {
+                return string.Empty;
+            }
             // http://msdn.microsoft.com/en-us/library/system.io.path.getfilename.aspx
             return Path.GetFileNameWithoutExtension(value.Replace(splitWith, @"/"));
         }
 
         /// <summary>
-        /// Ends the with.
+        ///     Ends the with.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="values">
-        /// The values.
+        ///     The values.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public static bool EndWith(this string value, IEnumerable<string> values)
         {
@@ -519,15 +563,15 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Converts the specified input.
+        ///     Converts the specified input.
         /// </summary>
         /// <typeparam name="T">
         /// </typeparam>
         /// <param name="input">
-        /// The input.
+        ///     The input.
         /// </param>
         /// <returns>
-        /// The <see cref="T"/>.
+        ///     The <see cref="T" />.
         /// </returns>
         public static T Convert<T>(this string input)
         {
@@ -541,39 +585,41 @@ namespace Foreshow.Helper
 
             return default(T);
         }
+
         public static TOut ParseOrDefault<TOut>(this string input)
         {
-        //http://stackoverflow.com/questions/1654871/generic-tryparse-extension-method
+            //http://stackoverflow.com/questions/1654871/generic-tryparse-extension-method
             return input.ParseOrDefault(default(TOut));
         }
+
         public static TOut ParseOrDefault<TOut>(this string input, TOut defaultValue)
         {
             Type type = typeof(TOut);
-            MethodInfo parseMethod = type.GetMethod("Parse", new Type[] { typeof(string) });
+            MethodInfo parseMethod = type.GetMethod("Parse", new[] { typeof(string) });
 
             if (parseMethod != null)
             {
-                var value = parseMethod.Invoke(null, new string[] { input });
+                var value = parseMethod.Invoke(null, new[] { input });
                 return (value is TOut ? (TOut)value : defaultValue);
             }
-            else { return defaultValue; }
+            return defaultValue;
         }
+
         public static bool TryParseOrDefault<TOut>(this string input, out TOut output)
         {
             return input.TryParseOrDefault(out output, default(TOut));
         }
+
         public static bool TryParseOrDefault<TOut>(this string input, out TOut output, TOut defaultValue)
         {
             output = defaultValue;
 
             Type type = typeof(TOut);
-            MethodInfo parseMethod = type.GetMethod(
-                "TryParse",
-                new Type[] { typeof(string), typeof(TOut).MakeByRefType() });
+            MethodInfo parseMethod = type.GetMethod("TryParse", new[] { typeof(string), typeof(TOut).MakeByRefType() });
 
             if (parseMethod != null)
             {
-                object[] parameters = new object[] { input, output };
+                object[] parameters = { input, output };
                 var value = parseMethod.Invoke(null, parameters);
 
                 if (value is bool)
@@ -590,16 +636,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the display bandwidth.
+        ///     To the display bandwidth.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string ToDisplayBandwidth(this object value, string type = "b/s")
         {
@@ -607,19 +653,19 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// The to display number.
+        ///     The to display number.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="type">
-        /// The type.
+        ///     The type.
         /// </param>
         /// <param name="rateBy">
-        /// The rate by.
+        ///     The rate by.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string ToDisplayNumber(this object value, string type = "b/s", double rateBy = 1024)
         {
@@ -629,7 +675,7 @@ namespace Foreshow.Helper
                 {
                     return string.Empty;
                 }
-                
+
                 // http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
                 var ordinals = new[] { string.Empty, "K", "M", "G", "T", "P", "E" };
                 double rate;
@@ -652,8 +698,8 @@ namespace Foreshow.Helper
                     }
 
                     return "{0} {1}{2}".FormatString(
-                        Math.Round(rate, 2, MidpointRounding.AwayFromZero), 
-                        ordinals[ordinal], 
+                        Math.Round(rate, 2, MidpointRounding.AwayFromZero),
+                        ordinals[ordinal],
                         type);
                 }
 
@@ -666,13 +712,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the bytes.
+        ///     Gets the bytes.
         /// </summary>
         /// <param name="str">
-        /// The string.
+        ///     The string.
         /// </param>
         /// <returns>
-        /// The <see cref="byte[]"/>.
+        ///     The <see cref="byte[]" />.
         /// </returns>
         public static byte[] GetBytes(this string str)
         {
@@ -683,13 +729,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Gets the string.
+        ///     Gets the string.
         /// </summary>
         /// <param name="bytes">
-        /// The bytes.
+        ///     The bytes.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string GetString(this byte[] bytes)
         {
@@ -699,16 +745,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Adds the string.
+        ///     Adds the string.
         /// </summary>
         /// <param name="str">
-        /// The string.
+        ///     The string.
         /// </param>
         /// <param name="args">
-        /// The arguments.
+        ///     The arguments.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string AddString(this string str, params object[] args)
         {
@@ -723,16 +769,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Adds the specified string.
+        ///     Adds the specified string.
         /// </summary>
         /// <param name="str">
-        /// The string.
+        ///     The string.
         /// </param>
         /// <param name="args">
-        /// The arguments.
+        ///     The arguments.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string Add(this string str, params object[] args)
         {
@@ -749,16 +795,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Repeats the specified string.
+        ///     Repeats the specified string.
         /// </summary>
         /// <param name="str">
-        /// The string.
+        ///     The string.
         /// </param>
         /// <param name="multiplier">
-        /// The multiplier.
+        ///     The multiplier.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string Repeat(this string str, int multiplier)
         {
@@ -766,13 +812,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Jsons to list.
+        ///     Jsons to list.
         /// </summary>
         /// <param name="str">
-        /// The string.
+        ///     The string.
         /// </param>
         /// <returns>
-        /// The <see cref="List"/>.
+        ///     The <see cref="List" />.
         /// </returns>
         public static List<string> JsonToList(this string str)
         {
@@ -780,13 +826,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the formatting.
+        ///     To the formatting.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="Formatting"/>.
+        ///     The <see cref="Formatting" />.
         /// </returns>
         public static Formatting ToFormatting(this JsonFormatting value)
         {
@@ -800,7 +846,6 @@ namespace Foreshow.Helper
             }
         }
 
-
         public static NullValueHandling ToNullValueHandling(this JsonNullValueHandling value)
         {
             switch (value)
@@ -812,7 +857,6 @@ namespace Foreshow.Helper
                     return NullValueHandling.Include;
             }
         }
-
 
         public static string ToJsonNullIgnore(this object obj, JsonFormatting format = JsonFormatting.None)
         {
@@ -829,31 +873,33 @@ namespace Foreshow.Helper
             catch (Exception ex)
             {
                 var optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
-                
+
                 return "Obj Type: {0}\nError: {1}\n".FormatString(obj.GetType().Name, ex.Message);
             }
         }
 
         /// <summary>
-        /// To the json.
+        ///     To the json.
         /// </summary>
         /// <param name="obj">
-        /// The object.
+        ///     The object.
         /// </param>
         /// <param name="format">
-        /// The format.
+        ///     The format.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string ToJson(this object obj, JsonFormatting format = JsonFormatting.None)
         {
             try
             {
                 JsonSerializerSettings settings = new JsonSerializerSettings
-                {
-                    ContractResolver = new CamelCasePropertyNamesContractResolver()
-                };
+                                                      {
+                                                          ContractResolver =
+                                                              new CamelCasePropertyNamesContractResolver
+                                                              ()
+                                                      };
 
                 return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, format.ToFormatting(), settings);
             }
@@ -869,31 +915,33 @@ namespace Foreshow.Helper
             try
             {
                 JsonSerializerSettings settings = new JsonSerializerSettings
-                {
-                    ContractResolver = new CamelCasePropertyNamesContractResolver()
-                };
+                                                      {
+                                                          ContractResolver =
+                                                              new CamelCasePropertyNamesContractResolver
+                                                              ()
+                                                      };
 
                 return (jsonString.IsEmpty()) ? new T() : JsonConvert.DeserializeObject<T>(jsonString, settings);
             }
             catch (Exception ex)
             {
                 var optStatus = OperationStatus.CreateFromException("Json Deserialize Exception", ex);
-               return new T();
+                return new T();
                 //return "Obj Type: {0}\nError: {1}\n".FormatString(jsonString , optStatus.ToJson());
             }
         }
 
         /// <summary>
-        /// Randoms the specified string.
+        ///     Randoms the specified string.
         /// </summary>
         /// <param name="str">
-        /// The string.
+        ///     The string.
         /// </param>
         /// <param name="number">
-        /// The number.
+        ///     The number.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string Random(this string str, int number)
         {
@@ -904,13 +952,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the secure.
+        ///     To the secure.
         /// </summary>
         /// <param name="current">
-        /// The current.
+        ///     The current.
         /// </param>
         /// <returns>
-        /// The <see cref="SecureString"/>.
+        ///     The <see cref="SecureString" />.
         /// </returns>
         public static SecureString ToSecure(this string current)
         {
@@ -932,13 +980,13 @@ namespace Foreshow.Helper
         // The first parameter takes the "this" modifier
         // and specifies the type for which the method is defined.
         /// <summary>
-        /// Trims the and reduce.
+        ///     Trims the and reduce.
         /// </summary>
         /// <param name="str">
-        /// The string.
+        ///     The string.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string TrimAndReduce(this string str)
         {
@@ -946,13 +994,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Converts the whitespaces to single spaces.
+        ///     Converts the whitespaces to single spaces.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string ConvertWhitespacesToSingleSpaces(this string value)
         {
@@ -960,16 +1008,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Joins the specified s list.
+        ///     Joins the specified s list.
         /// </summary>
         /// <param name="sList">
-        /// The s list.
+        ///     The s list.
         /// </param>
         /// <param name="joinBy">
-        /// The join by.
+        ///     The join by.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string Join(this List<string> sList, string joinBy = ",")
         {
@@ -984,16 +1032,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Lefts the specified s.
+        ///     Lefts the specified s.
         /// </summary>
         /// <param name="s">
-        /// The s.
+        ///     The s.
         /// </param>
         /// <param name="count">
-        /// The count.
+        ///     The count.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string Left(this string s, int count)
         {
@@ -1001,16 +1049,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Rights the specified s.
+        ///     Rights the specified s.
         /// </summary>
         /// <param name="s">
-        /// The s.
+        ///     The s.
         /// </param>
         /// <param name="count">
-        /// The count.
+        ///     The count.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string Right(this string s, int count)
         {
@@ -1025,19 +1073,19 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Mids the specified s.
+        ///     Mids the specified s.
         /// </summary>
         /// <param name="s">
-        /// The s.
+        ///     The s.
         /// </param>
         /// <param name="index">
-        /// The index.
+        ///     The index.
         /// </param>
         /// <param name="count">
-        /// The count.
+        ///     The count.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string Mid(this string s, int index, int count)
         {
@@ -1052,13 +1100,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the integer.
+        ///     To the integer.
         /// </summary>
         /// <param name="s">
-        /// The s.
+        ///     The s.
         /// </param>
         /// <returns>
-        /// The <see cref="int"/>.
+        ///     The <see cref="int" />.
         /// </returns>
         public static int ToInteger(this string s)
         {
@@ -1068,13 +1116,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Determines whether the specified s is integer.
+        ///     Determines whether the specified s is integer.
         /// </summary>
         /// <param name="s">
-        /// The s.
+        ///     The s.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public static bool IsInteger(this string s)
         {
@@ -1083,13 +1131,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Determines whether the specified s is empty.
+        ///     Determines whether the specified s is empty.
         /// </summary>
         /// <param name="s">
-        /// The s.
+        ///     The s.
         /// </param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
         public static bool IsEmpty(this string s)
         {
@@ -1102,13 +1150,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Changes the new line.
+        ///     Changes the new line.
         /// </summary>
         /// <param name="s">
-        /// The s.
+        ///     The s.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string ChangeNewLine(this string s)
         {
@@ -1116,16 +1164,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Formats the string.
+        ///     Formats the string.
         /// </summary>
         /// <param name="format">
-        /// The format.
+        ///     The format.
         /// </param>
         /// <param name="args">
-        /// The arguments.
+        ///     The arguments.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string FormatString(this string format, params object[] args)
         {
@@ -1140,13 +1188,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Simple text to HTML format.
+        ///     Simple text to HTML format.
         /// </summary>
         /// <param name="s">
-        /// The sting to convert.
+        ///     The sting to convert.
         /// </param>
         /// <returns>
-        /// html coded string.
+        ///     html coded string.
         /// </returns>
         public static string ToHtml(this string s)
         {
@@ -1164,19 +1212,19 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Formats the specified format.
+        ///     Formats the specified format.
         /// </summary>
         /// <param name="format">
-        /// The format.
+        ///     The format.
         /// </param>
         /// <param name="provider">
-        /// The provider.
+        ///     The provider.
         /// </param>
         /// <param name="args">
-        /// The arguments.
+        ///     The arguments.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string Format(this string format, IFormatProvider provider, params object[] args)
         {
@@ -1184,16 +1232,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Formats the invariant.
+        ///     Formats the invariant.
         /// </summary>
         /// <param name="format">
-        /// The format.
+        ///     The format.
         /// </param>
         /// <param name="args">
-        /// The arguments.
+        ///     The arguments.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string FormatInvariant(this string format, params object[] args)
         {
@@ -1201,16 +1249,16 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Formats the current.
+        ///     Formats the current.
         /// </summary>
         /// <param name="format">
-        /// The format.
+        ///     The format.
         /// </param>
         /// <param name="args">
-        /// The arguments.
+        ///     The arguments.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string FormatCurrent(this string format, params object[] args)
         {
@@ -1222,7 +1270,11 @@ namespace Foreshow.Helper
             string pattern,
             RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
-            var regex = new Regex(pattern,options:regOptions);
+            if (value == null)
+            {
+                value = string.Empty;
+            }
+            var regex = new Regex(pattern, regOptions);
             return regex.Match(value);
         }
 
@@ -1231,46 +1283,59 @@ namespace Foreshow.Helper
             string pattern,
             RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
-            var regex = new Regex(pattern, options: regOptions);
+            if (value == null)
+            {
+                value = string.Empty;
+            }
+            var regex = new Regex(pattern, regOptions);
             return regex.Matches(value);
         }
+
         /// <summary>
-        /// Matches the specified value.
+        ///     Matches the specified value.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="pattern">
-        /// The pattern.
+        ///     The pattern.
         /// </param>
         /// <param name="regOptions"></param>
         /// <returns>
-        /// The <see cref="bool"/>.
+        ///     The <see cref="bool" />.
         /// </returns>
-        public static bool Match(this string value, string pattern,
-            RegexOptions regOptions = RegexOptions.IgnoreCase)
+        public static bool Match(this string value, string pattern, RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
-            var regex = new Regex(pattern, options: regOptions);
+            if (value == null)
+            {
+                value = string.Empty;
+            }
+
+            var regex = new Regex(pattern, regOptions);
             return regex.IsMatch(value);
         }
 
         /// <summary>
-        /// Regs the replace.
+        ///     Regs the replace.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="pattern">
-        /// The pattern.
+        ///     The pattern.
         /// </param>
         /// <param name="replacement">
-        /// The replacement.
+        ///     The replacement.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string RegReplace(this string value, string pattern, string replacement)
         {
+            if (value == null)
+            {
+                value = string.Empty;
+            }
             try
             {
                 var regex = new Regex(pattern);
@@ -1280,62 +1345,61 @@ namespace Foreshow.Helper
             {
                 return value;
             }
-            
         }
 
         /// <summary>
-        /// The reg replace.
+        ///     The reg replace.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <param name="pattern">
-        /// The pattern.
+        ///     The pattern.
         /// </param>
         /// <param name="replacement">
-        /// The replacement.
+        ///     The replacement.
         /// </param>
         /// <param name="regOptions">
-        /// The reg options.
+        ///     The reg options.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string RegReplace(
-            this string value, 
-            string pattern, 
-            string replacement, 
+            this string value,
+            string pattern,
+            string replacement,
             RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
             return Regex.Replace(value, pattern, replacement, regOptions);
         }
 
         /// <summary>
-        /// Extensions the specified value.
+        ///     Extensions the specified value.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string Extension(this string value)
         {
             var extension = Path.GetExtension(value);
-            return extension != null ? extension: string.Empty;
+            return extension != null ? extension : string.Empty;
         }
 
         /// <summary>
-        /// Pathes the combine.
+        ///     Pathes the combine.
         /// </summary>
         /// <param name="path">
-        /// The path.
+        ///     The path.
         /// </param>
         /// <param name="path2">
-        /// The path2.
+        ///     The path2.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string PathCombine(this string path, string path2)
         {
@@ -1343,13 +1407,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// MIMEs the type.
+        ///     MIMEs the type.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string MimeType(this string value)
         {
@@ -1368,13 +1432,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// The get mime mapping.
+        ///     The get mime mapping.
         /// </summary>
         /// <param name="fileName">
-        /// The file name.
+        ///     The file name.
         /// </param>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         public static string GetMimeMapping(this string fileName)
         {

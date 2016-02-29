@@ -3,6 +3,7 @@
     #region
 
     using System.Collections.Generic;
+    using System.Dynamic;
 
     using Foreshow.Helper.Model;
 
@@ -22,5 +23,7 @@
         OperationStatus DeleteScomConfig(ScomConnectorConfiguration scomView);
 
         OperationStatus DeleteScomConfig(int configId);
+
+        ExpandoObject GetFsDashboardConfigObject();
     }
 }

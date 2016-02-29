@@ -4,21 +4,21 @@
 
 @section Scripts {
     <script src="/lib/angular/angular.min.js"></script>
-    <script src="/lib/angular-route/angular-route.min.js"></script>
-    <script src="/lib/ng-table/dist/ng-table.min.js"></script>
+<script src="/lib/angular-sanitize/angular-sanitize.min.js"></script>
     <script src="/lib/angular-resource/angular-resource.min.js"></script>
+<script src="/lib/angular-route/angular-route.min.js"></script>
+    <script src="/lib/ng-table/dist/ng-table.min.js"></script>
 
     <script src="/lib/angular-busy/dist/angular-busy.min.js"></script>
     <script src="/lib/angular-xeditable/dist/js/xeditable.min.js"></script>
+<script src="/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
+<script src="/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
     @*<script src="/lib/angular-strap/dist/angular-strap.min.js"></script>
     <script src="/lib/angular-strap/dist/angular-strap.tpl.min.js"></script>
 
 
-    <script src="/lib/angular-sanitize/angular-sanitize.min.js"></script>
     <script src="/lib/angular-dialog-service/dist/dialogs.min.js"></script>
 
-    <script src="/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
-    <script src="/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
     <script src="/lib/ng-sortable/dist/ng-sortable.min.js"></script>
 
     <script src="/lib/angular-ui/build/angular-ui.min.js"></script>
@@ -28,11 +28,14 @@
     *@
 
     <script src="/scripts/fsdashboard/app-fsDashboard.js"></script>
+    <script src="/scripts/fsdashboard/apiservice.js"></script>
     <script src="/scripts/fsdashboard/fsdbcontroller.js"></script>
+
+    <script src="/scripts/fsdashboard/fsdbperformancecontroller.js"></script>
+    <script src="/scripts/fsdashboard/fsdbhealthstatecontroller.js"></script>
 
     <script src="/scripts/simplecontrols.js"></script>
     <script src="/scripts/optmessagecontrols.js"></script>
-    <link href="/lib/angular-xeditable/dist/css/xeditable.min.css" rel="stylesheet" />
 }
 
 @section Styles{
@@ -42,7 +45,9 @@
     <link href="/lib/ng-sortable/dist/ng-sortable.style.min.css" rel="stylesheet"/>*@
     <link href="/lib/ng-table/dist/ng-table.min.css" rel="stylesheet"/>
     <link href="/lib/angular-busy/dist/angular-busy.min.css" rel="stylesheet"/>
-    <link href="/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    @*<link href="/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />*@
+    @*<link href="/lib/adminlte/bootstrap/css/bootstrap.min.css" rel="stylesheet" />*@
+    <link href="/lib/angular-xeditable/dist/css/xeditable.min.css" rel="stylesheet" />
 }
 <!-- Content Header (Page header) -->
 <div ng-app="app-fsDashboard">

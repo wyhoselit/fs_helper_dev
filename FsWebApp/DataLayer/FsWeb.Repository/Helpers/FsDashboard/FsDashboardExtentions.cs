@@ -56,32 +56,28 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// </summary>
         private static ICache _cacheData = new InMemoryCache();
 
-
-        public static void ApplyFormula(this FsDbPerformanceList perfList,  string formula)
+        public static void ApplyFormula(this FsDbPerformanceList perfList, string formula)
         {
-            if (formula.IsEmpty()) return;
+            if (formula.IsEmpty())
+            {
+                return;
+            }
 
-           perfList.Select(
+            perfList.Select(
                 p =>
                     {
                         var val = p.Value;
-                    try
-                    {
-                        val = new CompiledExpression<double>(formula.RegReplace("val", p.Value.ToString())).Eval();
-                        
-                    }
-                    catch (Exception)
-                    {
-                        
-                    }
+                        try
+                        {
+                            val = new CompiledExpression<double>(formula.RegReplace("val", p.Value.ToString())).Eval();
+                        }
+                        catch (Exception)
+                        {
+                        }
                         p.Value = val;
-                    return p;
-                })
-                .ToList()
-                .ToFsDbPerformanceList();
-
+                        return p;
+                    }).ToList().ToFsDbPerformanceList();
         }
-
 
         public static DashboardConfiguration ToDashboardConfiguration(this IWebAppRepository webAppRepo)
         {
@@ -92,16 +88,15 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                         if (config.Any())
                         {
                             return new DashboardConfiguration
-                            {
-                                CacheRepoTime =
-                                    TimeSpan.FromMinutes(
-                                        config["RepoCacheMinute"].ToInteger()),
-                                CacheFolder = config["CachePath"],
-                                CacheFileName = config["CacheFileName"]
-                            };
+                                       {
+                                           CacheRepoTime =
+                                               TimeSpan.FromMinutes(
+                                                   config["RepoCacheMinute"].ToInteger()),
+                                           CacheFolder = config["CachePath"],
+                                           CacheFileName = config["CacheFileName"]
+                                       };
                         }
                         return new DashboardConfiguration();
-                        
                     },
                 "FsDashboardConfig",
                 TimeSpan.FromSeconds(1));
@@ -730,7 +725,6 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             return perfList.Except(perfList.Filter(filter)).ToList().ToFsDbPerformanceList();
         }
 
-
         /// <summary>
         ///     The filter.
         /// </summary>
@@ -752,63 +746,56 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                     return perfList;
                 }
 
-                var filterPerf =
-                    perfList.Where(
-                        s =>(
-                            s.Group.StringFilter(filter.Group, filter.SplitBy) 
-                            || s.Group.StringFilter(filter.Search, filter.SplitBy)
-                            )
-                        && (s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)
+                var filterPerf = perfList.ToList();
+                if (!filter.Search.IsEmpty())
+                {
+                    //apply search;
+                    filterPerf =
+                        filterPerf.Where(
+                            s =>
+                            s.Group.StringFilter(filter.Search, filter.SplitBy)
                             || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
-                            )
-                        && (
-                        s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy)
-                        )
-                        && (
-                        s.FullName.StringFilter(filter.FullName, filter.SplitBy) ||
-                        s.FullName.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (
-                        s.Host.StringFilter(filter.Host, filter.SplitBy)
-                        || s.Host.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (
-                        s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
-                        || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
-                        || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (s.Description.StringFilter(filter.Description, filter.SplitBy)
-                        || s.Description.StringFilter(filter.Search, filter.SplitBy)
-                        )
+                            || s.FullName.StringFilter(filter.Search, filter.SplitBy)
+                            || s.Host.StringFilter(filter.Search, filter.SplitBy)
+                            || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
+                            || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
+                            || s.Description.StringFilter(filter.Search, filter.SplitBy)
+                            || s.ObjectName.StringFilter(filter.Search, filter.SplitBy)
+                            || s.RawData.StringFilter(filter.Search, filter.SplitBy)
+                            || s.Url.StringFilter(filter.Search, filter.SplitBy)
+                            || s.Unit.StringFilter(filter.Search, filter.SplitBy)
+                            || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)).ToList();
+                }
+
+                filterPerf =
+                    filterPerf.Where(
+                        s =>
+                        s.Group.StringFilter(filter.Group, filter.SplitBy)
+                        && s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)
+                        && s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy)
+                        && s.FullName.StringFilter(filter.FullName, filter.SplitBy)
+                        && s.Host.StringFilter(filter.Host, filter.SplitBy)
+                        && s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
+                        && s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
+                        && s.Description.StringFilter(filter.Description, filter.SplitBy)
                         && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                         && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
-                        && (s.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
-                        || s.ObjectName.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                       // // && ( //todo: problem
-                       // // filter.AlertState.IsNull()
-                       // // || s.AlertState == filter.AlertState
-                       // // )
-                             &&(
-                                !s.AlertState.HasValue || s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter, filter.SplitBy)
-                             ) 
-                    && (s.RawData.StringFilter(filter.RawData, filter.SplitBy)
-                     || s.RawData.StringFilter(filter.Search, filter.SplitBy)
-                     )
-                    && (s.Url.StringFilter(filter.Url, filter.SplitBy)
-                     || s.Url.StringFilter(filter.Search, filter.SplitBy)
-                     )
-                     && (s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
-                     || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)
-                     )
-                     && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
-                     && s.ModificationTime.AgeFilter(filter.AgeFilter)
-                     && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value))
-                        
-                        );
-                return filterPerf.ToList().ToFsDbPerformanceList();
+                        && s.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
+                        // // && ( //todo: problem
+                        // // filter.AlertState.IsNull()
+                        // // || s.AlertState == filter.AlertState
+                        // // )
+                        //&&(
+                        //   !s.AlertState.HasValue || s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter, filter.SplitBy)
+                        //) 
+                        && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
+                        && s.Url.StringFilter(filter.Url, filter.SplitBy)
+                        && s.Unit.StringFilter(filter.Unit, filter.SplitBy)
+                        && s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
+                        && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
+                        && s.ModificationTime.AgeFilter(filter.AgeFilter)
+                        && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value))).ToList();
+                return filterPerf.ToFsDbPerformanceList();
             }
             catch (Exception exp)
             {
@@ -844,53 +831,50 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                     return stateList;
                 }
 
-                var filterState =
-                    stateList.Where(
-                     s =>( s.Group.StringFilter(filter.Group, filter.SplitBy)
-                        || s.Group.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (s.HostAlias.StringFilter(filter.HostAlias,filter.SplitBy)
-                        || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (s.DisplayName.StringFilter(filter.DisplayName,filter.SplitBy)
-                        || s.DisplayName.StringFilter(filter.Search, filter.SplitBy)
-                        ) 
-                        &&( s.FullName.StringFilter(filter.FullName,filter.SplitBy)
-                        || s.FullName.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (s.SourceConnector.StringFilter(filter.Host, filter.SplitBy)
-                        || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
-                        || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
-                        || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                        && (s.Description.StringFilter(filter.Description, filter.SplitBy)
-                        || s.Description.StringFilter(filter.Search, filter.SplitBy)
-                        )
+                var filterState = stateList.ToList();
+                if (!filter.Search.IsEmpty())
+                {
+                    //apply search;
+                    filterState =
+                        filterState.Where(
+                            s =>
+                            s.Group.StringFilter(filter.Search, filter.SplitBy)
+                            || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
+                            || s.FullName.StringFilter(filter.Search, filter.SplitBy)
+                            || s.Host.StringFilter(filter.Search, filter.SplitBy)
+                            || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
+                            || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
+                            || s.Description.StringFilter(filter.Search, filter.SplitBy)
+                            || s.RawData.StringFilter(filter.Search, filter.SplitBy)
+                            || s.Url.StringFilter(filter.Search, filter.SplitBy)
+                            || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)).ToList();
+                }
+
+                filterState =
+                    filterState.Where(
+                        s =>
+                        s.Group.StringFilter(filter.Group, filter.SplitBy)
+                        && s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)
+                        && s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy)
+                        && s.FullName.StringFilter(filter.FullName, filter.SplitBy)
+                        && s.SourceConnector.StringFilter(filter.Host, filter.SplitBy)
+                        && s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
+                        && s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
+                        && s.Description.StringFilter(filter.Description, filter.SplitBy)
                         && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                         && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
                         // && ( //todo: problem
                         // filter.AlertState.IsNull()
                         // || s.AlertState == filter.AlertState
                         // )
-                        && (s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter,filter.SplitBy)
-                        || s.AlertState.Value.ToString().StringFilter(filter.Search, filter.SplitBy)
-                        )
-                       && (s.RawData.StringFilter(filter.RawData, filter.SplitBy)
-                        || s.RawData.StringFilter(filter.Search, filter.SplitBy)
-                        )
-                       && (s.Url.StringFilter(filter.Url, filter.SplitBy)
-                        || s.Url.StringFilter(filter.Search, filter.SplitBy)
-                        )
+                        && s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter, filter.SplitBy)
+                        && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
+                        && s.Url.StringFilter(filter.Url, filter.SplitBy)
                         && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
-                        &&  s.ModificationTime.AgeFilter(filter.AgeFilter)
-                        && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value)));
+                        && s.ModificationTime.AgeFilter(filter.AgeFilter)
+                        && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value))).ToList();
 
-
-                return filterState.ToList().ToFsDbHealthStateList();
+                return filterState.ToFsDbHealthStateList();
             }
             catch (Exception exp)
             {
@@ -1178,7 +1162,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                     {
                     }
                 }
-                
+
                 return new FsPerformanceView
                            {
                                Group = perfData.Group,
@@ -1194,13 +1178,19 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                                HostAlias = perfData.HostAlias,
                                HostPath = perfData.HostPath,
                                IsAvailable = perfData.IsAvailable,
-                               IsAvailableColor = perfData.IsAvailable.Value ? 
-                                                                            config.ContainsKey("notAvailableColor") ? config["notAvailableColor"] : Color.CadetBlue.HtmlColor() 
-                                                                            : "",
+                               IsAvailableColor =
+                                   perfData.IsAvailable.Value
+                                       ? config.ContainsKey("notAvailableColor")
+                                             ? config["notAvailableColor"]
+                                             : Color.CadetBlue.HtmlColor()
+                                       : "",
                                InMaintenance = perfData.InMaintenance,
-                               InMaintenanceColor = perfData.InMaintenance.Value ? 
-                                                                                config.ContainsKey("notAvailableColor") ? config["MaintenanceColor"] : Color.CornflowerBlue.HtmlColor()
-                                                                                : "",
+                               InMaintenanceColor =
+                                   perfData.InMaintenance.Value
+                                       ? config.ContainsKey("notAvailableColor")
+                                             ? config["MaintenanceColor"]
+                                             : Color.CornflowerBlue.HtmlColor()
+                                       : "",
                                ModificationTime = perfData.ModificationTime,
                                RawData = perfData.RawData,
                                MonitorName = perfData.RuleName,
@@ -1281,13 +1271,19 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                            HostAlias = healthState.HostAlias,
                            HostPath = healthState.HostPath,
                            IsAvailable = healthState.IsAvailable,
-                               IsAvailableColor = healthState.IsAvailable.Value ? 
-                                                                            config.ContainsKey("notAvailableColor") ? config["notAvailableColor"] : Color.CadetBlue.HtmlColor() 
-                                                                            : "",
-                               InMaintenance = healthState.InMaintenance,
-                               InMaintenanceColor = healthState.InMaintenance.Value ? 
-                                                                                config.ContainsKey("notAvailableColor") ? config["MaintenanceColor"] : Color.CornflowerBlue.HtmlColor()
-                                                                                : "",
+                           IsAvailableColor =
+                               healthState.IsAvailable.Value
+                                   ? config.ContainsKey("notAvailableColor")
+                                         ? config["notAvailableColor"]
+                                         : Color.CadetBlue.HtmlColor()
+                                   : "",
+                           InMaintenance = healthState.InMaintenance,
+                           InMaintenanceColor =
+                               healthState.InMaintenance.Value
+                                   ? config.ContainsKey("notAvailableColor")
+                                         ? config["MaintenanceColor"]
+                                         : Color.CornflowerBlue.HtmlColor()
+                                   : "",
                            IsHidden = false,
                            ModificationTime = healthState.ModificationTime,
                            RawData = healthState.RawData,

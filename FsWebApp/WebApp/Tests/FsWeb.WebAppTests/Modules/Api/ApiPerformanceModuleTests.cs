@@ -19,7 +19,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
     using Nancy.Testing;
 
     [TestClass()]
-    public class PerformanceModuleTests
+    public class ApiPerformanceModuleTests
     {
 
         private static IWebAppRepository _webAppRepo;
@@ -54,6 +54,19 @@ namespace FsWeb.WebApp.Modules.Api.Tests
             _browser = new Browser(bootStrapper);
         }
 
+        [TestMethod]
+        public async Task GetPropertyTest()
+        {
+            var response = _browser.Get(
+                _baseUrl+"/Property",
+                with =>
+                    {
+                        with.HttpRequest();
+                    });
+            Console.WriteLine(response.Body.AsString());
+
+        }
+
 
         [TestMethod]
         public async Task GetPerformanceListTest()
@@ -79,6 +92,109 @@ namespace FsWeb.WebApp.Modules.Api.Tests
 
         }
 
+        [TestMethod]
+        public async Task GetPerformanceListFilterTest()
+        {
+            var response = _browser.Get(_baseUrl, with =>
+            {
+                with.HttpRequest();
+                //with.Query("sort", "-value,-modificationTime");
+                //with.Query("pagesize", "100");
+                //with.Query("page","2");
+                with.Query("group", "{vm}");
+                with.Query("monitorName","cpu");
+                with.Query("unit","%");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            Console.WriteLine(response.Headers.ToJsonNullIgnore());
+
+
+            var perfViews = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<List<FsPerformanceView>>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+            //Console.WriteLine(response.Body.AsString());
+            Console.WriteLine(perfViews.ToJsonNullIgnore());
+
+        }
+
+
+        [TestMethod]
+        public async Task GetPerformanceListFilterNotFoundTest()
+        {
+            var response = _browser.Get(_baseUrl, with =>
+            {
+                with.HttpRequest();
+                //with.Query("sort", "-value,-modificationTime");
+                //with.Query("pagesize", "100");
+                //with.Query("page","2");
+                with.Query("group", "nothgings");
+            });
+            Assert.AreEqual(HttpStatusCode.NoContent, response.StatusCode);
+            //Console.WriteLine(response.Headers.ToJsonNullIgnore());
+
+
+            var perfViews = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<List<FsPerformanceView>>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+            //Console.WriteLine(response.Body.AsString());
+            Console.WriteLine(perfViews.ToJsonNullIgnore());
+
+        }
+
+
+        [TestMethod]
+        public async Task GetPerformanceListSearchFilterTest()
+        {
+            var response = _browser.Get(_baseUrl, with =>
+            {
+                with.HttpRequest();
+                //with.Query("sort", "-value,-modificationTime");
+                //with.Query("pagesize", "100");
+                //with.Query("page","2");
+                with.Query("search", "{vm}");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            Console.WriteLine(response.Headers.ToJsonNullIgnore());
+
+
+            var perfViews = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<List<FsPerformanceView>>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+            //Console.WriteLine(response.Body.AsString());
+            Console.WriteLine(perfViews.ToJsonNullIgnore());
+
+        }
+
+        [TestMethod]
+        public async Task GetPerformanceListSearchNotFilterTest()
+        {
+            var response = _browser.Get(_baseUrl, with =>
+            {
+                with.HttpRequest();
+                //with.Query("sort", "-value,-modificationTime");
+                //with.Query("pagesize", "100");
+                //with.Query("page","2");
+                with.Query("group", "!{vm}");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            Console.WriteLine(response.Headers.ToJsonNullIgnore());
+
+
+            var perfViews = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<List<FsPerformanceView>>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+            //Console.WriteLine(response.Body.AsString());
+            Console.WriteLine(perfViews.ToJsonNullIgnore());
+
+        }
 
         [TestMethod]
         public async Task GetPerformanceListReplaceTest()

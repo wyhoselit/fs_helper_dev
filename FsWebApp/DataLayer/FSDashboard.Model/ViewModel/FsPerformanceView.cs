@@ -38,6 +38,19 @@ namespace FsDashboard.Model.ViewModel
             this.Unit = string.Empty;
         }
 
+        public FsPerformanceView(string initString)
+        {
+            var objInfo = this.GetProperties();
+
+            foreach (var propertyInfo in objInfo)
+            {
+                if (propertyInfo.PropertyType == typeof(string) && propertyInfo.CanWrite)
+                {
+                    propertyInfo.SetValue(this, initString);
+                }
+            }
+
+        }
         public string ObjectName { get; set; }
 
         public string ValueColor { get; set; }

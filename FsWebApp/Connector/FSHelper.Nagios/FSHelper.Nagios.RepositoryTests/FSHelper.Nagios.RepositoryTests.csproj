@@ -39,38 +39,38 @@
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Nagios\EntityFramework.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\EntityFramework.dll</HintPath>
     </Reference>
     <Reference Include="EntityFramework.SqlServer">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Nagios\EntityFramework.SqlServer.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Model">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Model.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Repository">
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Data">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Nagios\MySql.Data.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.dll</HintPath>
     </Reference>
     <Reference Include="MySql.Data.Entity.EF6">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Nagios\MySql.Data.Entity.EF6.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.Entity.EF6.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Data.Entity" />
     <Reference Include="System.Data.SQLite, Version=1.0.81.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Nagios\System.Data.SQLite.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\System.Data.SQLite.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.SQLite.EF6">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Nagios\System.Data.SQLite.EF6.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\System.Data.SQLite.EF6.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.SQLite.Linq">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Nagios\System.Data.SQLite.Linq.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\System.Data.SQLite.Linq.dll</HintPath>
     </Reference>
     <Reference Include="UnitConversionLib">
       <HintPath>..\..\..\..\Release.Packages\UnitConversionLib\UnitConversionLib.dll</HintPath>

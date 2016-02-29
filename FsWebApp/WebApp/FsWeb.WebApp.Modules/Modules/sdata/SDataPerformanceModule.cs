@@ -60,19 +60,10 @@
                     
                     dataItem.TimeStamp = perfView.OrderBy(o => o.ModificationTime).Last().ModificationTime;
 
-
-                    if (requestConfig.ColorRangeScheme.IsNull() || !requestConfig.ColorRangeScheme.Any())
-                    {
-                        requestConfig.ColorRangeScheme = new[]
-                                                             {
-                                                                 dbConfig["informationcolor"],
-                                                                 dbConfig["warningcolor"],
-                                                                 dbConfig["criticalcolor"]
-                                                             };
-                    }
                     var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
-
-
+                    requestConfig = requestConfig
+                                                .ApplyColorSchema(webAppRepo)
+                                                .ApplyColorRange(analysisValue);
                     
                     dataItem.Value =
                         perfView
@@ -80,7 +71,7 @@
                             .Take(requestConfig.PageSize)
                             .ToList()
                             .ApplyReplace(requestConfig)
-                            .ApplyColor(analysisValue, requestConfig);
+                            .ApplyColor(requestConfig);
 
                     return Response
                         .AsJson(dataItem)
@@ -112,15 +103,10 @@
                     }
 
                     var totalCount = analysisView.PerformanceView.Count();
-                    if (requestConfig.ColorRangeScheme.IsNull() || !requestConfig.ColorRangeScheme.Any())
-                    {
-                        requestConfig.ColorRangeScheme = new[]
-                                                             {
-                                                                 dbConfig["informationcolor"],
-                                                                 dbConfig["warningcolor"],
-                                                                 dbConfig["criticalcolor"]
-                                                             };
-                    }
+                    requestConfig = requestConfig
+                            .ApplyColorSchema(webAppRepo)
+                            .ApplyColorRange(analysisView.AnalysisValue);
+
 
                     analysisView.PerformanceView =
                         analysisView.PerformanceView.AsQueryable()
@@ -129,7 +115,7 @@
                             .Take(requestConfig.PageSize)
                             .ToList()
                             .ApplyReplace(requestConfig)
-                            .ApplyColor(analysisView.AnalysisValue, requestConfig);
+                            .ApplyColor(requestConfig);
                    
                     dataItem.TimeStamp = analysisView.LastUpdateTime;
                     dataItem.Value = analysisView;
@@ -180,17 +166,12 @@
                     object propValue;
                     if (getProp.Match("valueColor"))
                     {
-                        if (requestConfig.ColorRangeScheme.IsNull() || !requestConfig.ColorRangeScheme.Any())
-                        {
-                            requestConfig.ColorRangeScheme = new []
-                                                                 {
-                                                                     dbConfig["informationcolor"],
-                                                                     dbConfig["warningcolor"],
-                                                                     dbConfig["criticalcolor"]
-                                                                 };
-                        }
+                        requestConfig = requestConfig
+                                                    .ApplyColorSchema(webAppRepo)
+                                                    .ApplyColorRange(analysisView.AnalysisValue);
+
                         double value = (double) analysisView.GetPropertyValue(getProp.Replace("valuecolor","value"));
-                        propValue = value.GetValueColor(analysisView.AnalysisValue, requestConfig);
+                        propValue = value.GetValueColor(requestConfig);
                     }
                     else
                     {

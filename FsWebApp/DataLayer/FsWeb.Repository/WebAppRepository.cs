@@ -16,9 +16,6 @@
 
     using FsWeb.Models;
 
-    using AutoMapper;
-    using AutoMapper.QueryableExtensions;
-
     using log4net;
 
     #endregion
@@ -28,6 +25,7 @@
         private static readonly object CacheLockObject = new object();
 
         private static InMemoryCache cacheMemory = new InMemoryCache();
+
         private static WebAppRepositoryConfig _configuration;
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
@@ -147,7 +145,5 @@
                 return OperationStatus.CreateFromException("Save Configuration Error. ".Add(exp.Message), exp);
             }
         }
-        
-
     }
 }

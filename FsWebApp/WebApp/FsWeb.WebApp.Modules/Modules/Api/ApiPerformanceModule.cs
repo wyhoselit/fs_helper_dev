@@ -73,7 +73,17 @@
                     //    },
                     return Response.AsJson(responseThing);
                 };
+            Get["/Property"] = _ =>
+                {
+                    var filter = new FsPerformanceView();
+                    var requestConfig = new ApiRequestConfig();
+                    return Response.AsJson(new
+                                               {
+                                                   filter, 
+                                                   requestConfig
+                                               });
 
+                };
             Get["/"] = _ =>
                 {
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
@@ -90,8 +100,17 @@
 
                     if (!perfView.Any())
                     {
-                        return Response.AsJson(new List<FsPerformanceView>(), HttpStatusCode.NotFound);
+                        return Response.AsJson(new List<FsPerformanceView>()
+                                                   {
+                                                       new FsPerformanceView("NA")
+                                                   }, 
+                            HttpStatusCode.NoContent);
                     }
+                    var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
+
+                    requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
+                    requestConfig = requestConfig.ApplyColorRange(analysisValue);
+
                     // ensure the page size isn't larger than the maximum.
                     //if (pageSize > maxPageSize)
                     //{
@@ -101,22 +120,22 @@
                     // calculate data for metadata
                     var totalCount = perfView.Count();
 
-                    if (requestConfig.ColorRangeScheme.IsNull() || !requestConfig.ColorRangeScheme.Any())
-                    {
-                        requestConfig.ColorRangeScheme = new[]
-                                                             {
-                                                                 dbConfig["informationcolor"], dbConfig["warningcolor"],
-                                                                 dbConfig["criticalcolor"]
-                                                             };
-                    }
-                    var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
+                    //if (requestConfig.ColorRangeScheme.IsNull() || !requestConfig.ColorRangeScheme.Any())
+                    //{
+                    //    requestConfig.ColorRangeScheme = new[]
+                    //                                         {
+                    //                                             dbConfig["informationcolor"], dbConfig["warningcolor"],
+                    //                                             dbConfig["criticalcolor"]
+                    //                                         };
+                    //}
+                    
 
                     var returnView =
                         perfView.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
                             .ToList()
                             .ApplyReplace(requestConfig)
-                            .ApplyColor(analysisValue, requestConfig);
+                            .ApplyColor(requestConfig);
 
                     return Response.AsJson(returnView)
                         .WithHeader(

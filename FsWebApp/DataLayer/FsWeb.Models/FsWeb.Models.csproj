@@ -35,6 +35,10 @@
     <Reference Include="Foreshow.Helper">
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
+    <Reference Include="Foreshow.Helper.Model, Version=1.2016.16058.509, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
@@ -63,6 +67,7 @@
     <Compile Include="FsConnectorConfiguration.cs" />
     <Compile Include="SchemaInfo.cs" />
     <Compile Include="ScomConnectorConfiguration.cs" />
+    <Compile Include="ViewModels\ColorRange.cs" />
     <Compile Include="ViewModels\NagiosConnectorConfigView.cs" />
     <Compile Include="ViewModels\ScomConnectorConfigView.cs" />
     <Compile Include="WebAppRepositoryConfig.cs" />

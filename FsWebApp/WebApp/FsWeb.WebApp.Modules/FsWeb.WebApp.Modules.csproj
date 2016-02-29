@@ -80,6 +80,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Extensions\ApiRequestExtensions.cs" />
     <Compile Include="Extensions\FsHealStateViewExtensions.cs" />
     <Compile Include="Helper\DynamicModelBinder.cs" />
     <Compile Include="Extensions\FsPerformanceViewExtensions.cs" />

@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 
 namespace FsWeb.Models
 {
+    using FsWeb.Models.ViewModels;
+
     public class ApiRequestConfig
     {
         //private int _currentPage;
@@ -21,7 +23,11 @@ namespace FsWeb.Models
             NumFormat = "##.#";
             Formula = "val";
             SplitBy = ":";
-
+            ColorRanges = new List<ColorRange>();
+            CriticalRange = new ColorRange();
+            WarnRange = new ColorRange();
+            CriticalRange = new ColorRange();
+            InfoRange = new ColorRange();
         }
         public string Sort { get; set; }
         public int Page { get; set; }
@@ -41,8 +47,21 @@ namespace FsWeb.Models
 
         public string[] Replace { get; set; }
         public string SplitBy { get; set; }
-        public double[] ColorRange { get; set; }
-        public string[] ColorRangeScheme { get; set; }
 
+        public ColorRange InfoRange { get; set; }
+        public ColorRange WarnRange { get; set; }
+        public ColorRange CriticalRange { get; set; }
+
+        public List<ColorRange> ColorRanges { get; set; }
+
+
+        public string InfoColor { get; set; }
+        public string WarnColor { get; set; }
+        public string CriticalColor { get; set; }
+        public string OnLineColor { get; set; }
+        public string OffLineColor { get; set; }
+        public string UnkownColor { get; set; }
+        public string MaColor { get; set; }
+        public string NaColor { get; set; }
     }
 }

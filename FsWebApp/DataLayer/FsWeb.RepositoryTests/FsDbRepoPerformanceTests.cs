@@ -114,6 +114,39 @@ namespace FsWeb.RepositoryTests
             }
 
         }
+
+
+        [TestMethod]
+        public async Task GetFsDashboardPerfNotFiltersTest()
+        {
+            var filters = new List<FsDbPerformanceFilter>()
+                              {
+                                  new FsDbPerformanceFilter()
+                                      {
+                                          Group ="!{vm}"
+                                          //DisplayName = ""
+                                          //ObjectName = "processor cpu"
+                                      }
+                              };
+            var perfViews = _fsDashboardRepo
+                                            .GetFsPerformanceViews(filters);
+
+            Assert.AreNotEqual(0, perfViews.Count);
+            Console.WriteLine(perfViews.Count);
+
+            foreach (var perf in perfViews.Take(10))
+            {
+                Console.WriteLine(perf.ToJsonNullIgnore());
+
+            }
+
+            foreach (var result in perfViews.GroupBy(g => g.Group).Select(g => g.Key))
+            {
+                Console.WriteLine(result);
+            }
+
+        }
+
         [TestMethod()]
         public async Task ApplyFormulaTest()
         {

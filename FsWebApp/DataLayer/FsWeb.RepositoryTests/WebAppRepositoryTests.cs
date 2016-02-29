@@ -7,6 +7,7 @@ using FsWeb.Repository;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace FsWeb.Repository.Tests
 {
+    using System.Dynamic;
     using System.IO;
 
     using Foreshow.Helper;
@@ -73,6 +74,20 @@ namespace FsWeb.Repository.Tests
             Console.WriteLine(saved.Data.ToJsonNullIgnore());
         }
 
+        [TestMethod()]
+        public void GetFsDashboardConfigCacheTest()
+        {
+            var config = _webAppRepo.GetFsDashboardConfigCache();
+            Console.WriteLine(config.ToJsonNullIgnore());
+            
+        }
+        [TestMethod()]
+        public void GetFsDashboardConfigObjectTest()
+        {
+            ExpandoObject config = _webAppRepo.GetFsDashboardConfigObject() as ExpandoObject;
+            Console.WriteLine(config.ToJsonNullIgnore());
+            //Console.WriteLine(config.version);
+        }
 
     }
 }
