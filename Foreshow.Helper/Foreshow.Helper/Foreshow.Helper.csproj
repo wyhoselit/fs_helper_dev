@@ -76,6 +76,7 @@
     <Compile Include="LoggerExtensions.cs" />
     <Compile Include="MediaExtensions.cs" />
     <Compile Include="ObjectExtensions.cs" />
+    <Compile Include="ParseHelpers.cs" />
     <Compile Include="Statistics\AnalysisExtensions.cs" />
     <Compile Include="Statistics\ProbabilityExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -568,7 +568,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
                 if (property.Match("HealthStateView") || property.Match("StateSummary"))
                 {
-                    statusDataItem.Value = stateView.HealthStateSummary.GetPropertyValue(attribute);
+                    statusDataItem.Value = stateView.AlertSummary.GetPropertyValue(attribute);
 
                     return statusDataItem;
                 }
@@ -644,7 +644,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
                 if (property.Match("HealthStateView") || property.Match("StateSummary"))
                 {
-                    return stateView.HealthStateSummary.GetPropertyValue(attribute);
+                    return stateView.AlertSummary.GetPropertyValue(attribute);
                 }
                 //Other value in first level.
                 var propVal = stateView.GetPropertyValue(property);
@@ -1081,7 +1081,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 DateRange.Range(
                     healthState.OrderBy(t => t.ModificationTime).First().ModificationTime,
                     healthState.OrderBy(t => t.ModificationTime).Last().ModificationTime);
-            analysisView.HealthStateSummary = healthState.GetHealthStateSummary();
+            analysisView.AlertSummary = healthState.GetHealthStateSummary();
 
             analysisView.MaintenanceCount = healthState.Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value);
 

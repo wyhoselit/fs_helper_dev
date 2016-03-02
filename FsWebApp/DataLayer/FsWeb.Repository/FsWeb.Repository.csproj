@@ -123,6 +123,10 @@
     <Compile Include="Scom\Helpers\ScomExtensions.cs" />
     <Compile Include="Scom\IWebAppRepository.Scom.cs" />
     <Compile Include="Scom\WebAppRepository.Scom.cs" />
+    <Compile Include="Status\StatusExtensions.cs" />
+    <Compile Include="Status\StatusMappingExtensions.cs" />
+    <Compile Include="Status\StatusMappingHelper.Performance.cs" />
+    <Compile Include="Status\StatusMappingHelper.HealthState.cs" />
     <Compile Include="WebAppDbContext.cs" />
     <Compile Include="WebAppRepository.cs" />
   </ItemGroup>
@@ -132,6 +136,7 @@
     <None Include="packages.config" />
     <Compile Include="FsDashboard\WebAppRepository.FsDashboard.cs" />
     <Compile Include="Nagios\WebAppRepository.Nagios.cs" />
+    <Compile Include="Status\FsDashboardRepository.Status.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Connector\FSHelper.Nagios\FSHelper.Nagios.Model\FSHelper.Nagios.Model.csproj">

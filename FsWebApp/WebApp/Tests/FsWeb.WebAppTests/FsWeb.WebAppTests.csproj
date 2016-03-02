@@ -117,6 +117,7 @@
     <Compile Include="HostServices\RazorConfigTests.cs" />
     <Compile Include="Modules\Api\ApiFsDashboardConfigModuleTests.cs" />
     <Compile Include="Modules\Api\ApiHealthStateModuleTests.cs" />
+    <Compile Include="Modules\Api\ApiStatusModuleTests.cs" />
     <Compile Include="Modules\Api\NetiqModuleTests.cs" />
     <Compile Include="Modules\Api\ApiPerformanceModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModuleTests.cs" />

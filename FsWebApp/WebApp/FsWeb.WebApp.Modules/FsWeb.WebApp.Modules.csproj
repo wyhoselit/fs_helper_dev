@@ -91,6 +91,7 @@
     <Compile Include="Modules\Api\ApiFsDashboardConfigModule.cs" />
     <Compile Include="Modules\Api\ApiConfigurationModule.cs" />
     <Compile Include="Modules\Api\ApiHealthStateModule.cs" />
+    <Compile Include="Modules\Api\ApiStatusModule.cs" />
     <Compile Include="Modules\Api\NagiosModule.cs" />
     <Compile Include="Modules\Api\NetiqModule.cs" />
     <Compile Include="Modules\Api\ApiPerformanceModule.cs" />

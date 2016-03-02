@@ -20,7 +20,7 @@
 
     #endregion
 
-    public class FsDashboardRepository : IFsDashboardRepository
+    public partial class FsDashboardRepository : IFsDashboardRepository
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 

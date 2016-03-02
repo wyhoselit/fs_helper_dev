@@ -10,7 +10,7 @@ namespace FsWeb.Repository
     using FsDashboard.Model;
     using FsDashboard.Model.ViewModel;
 
-    public interface IFsDashboardRepository
+    public partial interface IFsDashboardRepository
     {
         TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView();
         TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView(FsDbHealthStateFilter filter);

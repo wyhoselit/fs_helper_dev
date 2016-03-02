@@ -120,6 +120,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="NagiosConnectorTests.cs" />
     <Compile Include="ScomConnectorTests.cs" />
+    <Compile Include="Status\FsDashboardRepositoryStatusTests.cs" />
+    <Compile Include="Status\StatusMappingHelperTests.cs" />
     <Compile Include="Twm\TwmContactTests.cs" />
     <Compile Include="WebAppRepositoryTests.cs" />
   </ItemGroup>

@@ -31,8 +31,7 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public TopNAnalysisView()
         {
-            this.HealthStateSummary = new HealthStateSummary();
-            this.AnalysisValue = new AnalysisValue();
+            this.AlertSummary = new HealthStateSummary();
             this.HealthStateView = new List<FsHealthStateView>();
             this.PerformanceView = new List<FsPerformanceView>();
             this.AlertAnalysisView = new List<AlertAnalysisView>();
@@ -85,7 +84,7 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     The health state summary.
         /// </summary>
-        public HealthStateSummary HealthStateSummary;
+        public HealthStateSummary AlertSummary;
 
         /// <summary>
         ///     Gets or sets the analysis value.

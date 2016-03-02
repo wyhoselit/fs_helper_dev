@@ -74,8 +74,10 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                if(CriticalCount > 0 && TotalCount > 0)
+                if (CriticalCount > 0 && TotalCount > 0)
+                {
                     return this.CriticalCount.Percent(this.TotalCount);
+                }
 
                 return 0;
             }
@@ -89,7 +91,9 @@ namespace FsDashboard.Model.ViewModel
             get
             {
                 if (WarningCount > 0 && TotalCount > 0)
+                {
                     return this.WarningCount.Percent(this.TotalCount);
+                }
                 return 0;
             }
         }
@@ -102,7 +106,9 @@ namespace FsDashboard.Model.ViewModel
             get
             {
                 if (InformationCount > 0 && TotalCount > 0)
+                {
                     return this.InformationCount.Percent(this.TotalCount);
+                }
                 return 0;
             }
         }
@@ -115,7 +121,9 @@ namespace FsDashboard.Model.ViewModel
             get
             {
                 if (OnLineCount > 0 && TotalCount > 0)
+                {
                     return this.OnLineCount.Percent(this.TotalCount);
+                }
                 return 0;
             }
         }
@@ -127,8 +135,10 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                if(OffLineCount > 0 && TotalCount > 0)
+                if (OffLineCount > 0 && TotalCount > 0)
+                {
                     return this.OffLineCount.Percent(this.TotalCount);
+                }
                 return 0;
             }
         }
@@ -140,8 +150,10 @@ namespace FsDashboard.Model.ViewModel
         {
             get
             {
-                if(UnKnownCount > 0 && TotalCount > 0)
+                if (UnKnownCount > 0 && TotalCount > 0)
+                {
                     return this.UnKnownCount.Percent(this.TotalCount);
+                }
                 return 0;
             }
         }

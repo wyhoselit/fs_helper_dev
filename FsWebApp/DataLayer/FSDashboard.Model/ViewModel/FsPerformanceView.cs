@@ -11,16 +11,11 @@ namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using System;
     using System.Reflection;
 
     using Foreshow.Helper;
 
     using log4net;
-
-    using Newtonsoft.Json;
-
-    using UnitConversionLib;
 
     #endregion
 
@@ -49,8 +44,8 @@ namespace FsDashboard.Model.ViewModel
                     propertyInfo.SetValue(this, initString);
                 }
             }
-
         }
+
         public string ObjectName { get; set; }
 
         public string ValueColor { get; set; }
@@ -64,8 +59,5 @@ namespace FsDashboard.Model.ViewModel
         {
             return this.ToJsonNullIgnore();
         }
-        
-        
-        }
+    }
 }
-        
