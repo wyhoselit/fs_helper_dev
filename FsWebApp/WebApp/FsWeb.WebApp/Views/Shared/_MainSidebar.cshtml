@@ -43,25 +43,38 @@
                             <li><a href="/Admin/Configuration#/scom"><i class="fa fa-link"></i> <span>SCOM Connector</span></a></li>
                         </ul>
                     </li>
-                    <li class="header">Foreshow Dashboard</li>
 
                     <li class="treeview active">
-                    <a href="#"><i class="fa fa-link"></i> <span>Dashboard Config</span></a>
-
-                        <ul class="treeview-menu">
-                            <li><a href="/fsdashboard"><i class="fa fa-link"></i>Config</a></li>
-                            <li><a href="/fsdashboard#/healthstate"><i class="fa fa-link"></i> <span>Health State Data</span></a></li>
-                            <li><a href="/fsdashboard#/performance"><i class="fa fa-link"></i> <span>Performance Data</span></a></li>
+                        <a href="#">
+                            <i class="fa fa-share"></i> <span>Foreshow Dashboard</span>
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu menu-open" style="display: block;">
+                            <li><a href="/fsdashboard"><i class="fa fa-link"></i>Dashboard Config</a></li>
+                            <li class="active">
+                                <a href="#"><i class="fa fa-circle-o"></i>Dashboard Data
+                                                        <i class="fa fa-angle-left pull-right"></i></a>
+                                <ul class="treeview-menu menu-open" style="display: block;">
+                                    <li><a href="/fsdashboard#/healthstate"><i class="fa fa-link"></i> <span>Health State Data</span></a></li>
+                                    <li><a href="/fsdashboard#/performance"><i class="fa fa-link"></i> <span>Performance Data</span></a></li>
+                                </ul>
+                            </li>
                         </ul>
-                    </li>
-                    <li class="treeview">
-                        <a href="#"><i class="fa fa-link"></i> <span>Widgets Config</span></a>
-
-                        <ul class="treeview-menu">
-                            <li><a href="/fsdashboard#/filter"><i class="fa fa-link"></i> <span>Filters</span></a></li>
-                            <li><a href="/fsdashboard#/mapping"><i class="fa fa-link"></i> <span>Mapping</span></a></li>
-                            <li><a href="/fsdashboard#/guage"><i class="fa fa-link"></i> <span>Gauges</span></a></li>
+                        <ul class="treeview-menu menu-open" style="display: block;">
+                            <li><a href="/fsdashboard"><i class="fa fa-link"></i>Widgets Config</a></li>
+                            <li class="active">
+                                <a href="#">
+                                    <i class="fa fa-circle-o"></i>Widgets Setting
+                                    <i class="fa fa-angle-left pull-right"></i>
+                                </a>
+                                <ul class="treeview-menu menu-open" style="display: block;">
+                                    <li><a href="/fsdashboard#/filter"><i class="fa fa-link"></i> <span>Filters</span></a></li>
+                                    <li><a href="/fsdashboard#/mapping"><i class="fa fa-link"></i> <span>Mapping</span></a></li>
+                                    <li><a href="/fsdashboard#/guage"><i class="fa fa-link"></i> <span>Gauges</span></a></li>
+                                 </ul>
+                            </li>
                         </ul>
+
                     </li>
 
                     <li class="header">HEADER</li>

@@ -94,9 +94,9 @@
 
                     //Default Value;
                     var dataItem = new StatusDataItem();
-                    requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                    requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
 
-                    var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
+                    TopNPerfAnalysisView analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
                     if (!analysisView.PerformanceView.Any())
                     {
                         return Response.AsJson(analysisView, HttpStatusCode.NoContent);
@@ -148,43 +148,72 @@
 
                     if (getProp.Match("title"))
                     {
-                        dataItem.Value = filter.Title;
+                        dataItem.Value = requestConfig.Title;
                         return Response.AsJson(dataItem);
                     }
 
                     var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
-                    
+
+                    if (getProp.Match(@"PerformanceView\."))
+                    {
+                        getProp = getProp.ToLower()
+                                        .Replace("PerformanceView.".ToLower(), "PerformanceView_0.");
+                        
+                    }
+                    var totalCount = analysisView.PerformanceView.Count();
+                   
+                    requestConfig = requestConfig
+                                                .ApplyColorSchema(webAppRepo)
+                                                .ApplyColorRange(analysisView.AnalysisValue);
+
+
                     analysisView.PerformanceView =
                         analysisView.PerformanceView
-                        
                         .AsQueryable()
                             .ApplySort(requestConfig.Sort)
-                            //.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                            //.Take(requestConfig.PageSize)
-                            .ToList();
+                            .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .ToList()
+                            .ApplyReplace(requestConfig)
+                            .ApplyColor(requestConfig);
 
                     object propValue;
-                    if (getProp.Match("valueColor"))
-                    {
-                        requestConfig = requestConfig
-                                                    .ApplyColorSchema(webAppRepo)
-                                                    .ApplyColorRange(analysisView.AnalysisValue);
 
-                        double value = (double) analysisView.GetPropertyValue(getProp.Replace("valuecolor","value"));
-                        propValue = value.GetValueColor(requestConfig);
+                    if (getProp.Match(","))
+                    {
+                        string thisValue = string.Empty;
+                        foreach (var thisProp in getProp.Split(","))
+                        {
+                            thisValue = thisValue.AddString(analysisView.GetPropertyValue(thisProp).ToString() +" ");
+                        }
+                        propValue = thisValue;
                     }
                     else
                     {
                         propValue = analysisView.GetPropertyValue(getProp);
                     }
+                   
+                    //if (getProp.Match("valueColor"))
+                    //{
+                    //    requestConfig = requestConfig
+                    //                                .ApplyColorSchema(webAppRepo)
+                    //                                .ApplyColorRange(analysisView.AnalysisValue);
+
+                    //    double value = (double) analysisView.GetPropertyValue(getProp.Replace("valuecolor","value"));
+                    //    propValue = value.GetValueColor(requestConfig);
+                    //}
+                    //else
+                    //{
+                    //    propValue = analysisView.GetPropertyValue(getProp);
+                    //}
                     
 
                     
-                        if (propValue is string)
-                        {
-                            propValue = propValue.ToString()
-                                .MultipleReplace(requestConfig.Replace.ReplaceDictionary(requestConfig.SplitBy));
-                        }
+                    //    if (propValue is string)
+                    //    {
+                    //        propValue = propValue.ToString()
+                    //            .MultipleReplace(requestConfig.Replace.ReplaceDictionary(requestConfig.ReplaceSplit));
+                    //    }
 
                     if (propValue.IsNull())
                     {
@@ -206,11 +235,19 @@
                     {
                         dataItem.DisplayName = ((DateTime)propValue).ToRelativeShortString();
                     }
-
+                    if (propValue is List<FsPerformanceView>)
+                    {
+                        propValue = (propValue as List<FsPerformanceView>).ToArray();
+                    }
                     dataItem.TimeStamp = analysisView.LastUpdateTime;
                     dataItem.Value = propValue;
-                    dataItem.ItemType = propValue.GetType();
-                    return Response.AsJson(dataItem);
+                    //dataItem.ItemType = propValue.GetType();
+                    return Response.AsJson(dataItem)
+                        //.WithHeaders(
+                        //this.BindTo(new Dictionary<string, string>())
+                        //.GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                        //)
+                    ;
                 };
         }
     }

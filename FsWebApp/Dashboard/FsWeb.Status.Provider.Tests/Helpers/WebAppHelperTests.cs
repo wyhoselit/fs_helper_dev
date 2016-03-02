@@ -34,6 +34,7 @@ namespace FsWeb.Status.Provider.Helpers.Tests
            var healthStateview =  "/sdata/healthstate/topNstateAnalysisView/healthStateView_2.displayName";
             healthStateview +=
                 "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
+
             var opStaus = _webHelper.GetData(healthStateview);
             Assert.AreEqual(true, opStaus.Status);
             Console.WriteLine(opStaus.Data.ToJson());
@@ -44,6 +45,23 @@ namespace FsWeb.Status.Provider.Helpers.Tests
             Console.WriteLine(dataitem.TimeStamp);
 
         }
+        [TestMethod]
+        public async Task GetTopNPerfAnalysisViewTest()
+        {
+            var perfAnalysisView = "/sdata/performance/topNPerfAnalysisView/PerformanceView_0.DisplayName";
+            //healthStateview +=
+            //    "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
+            perfAnalysisView += "?unit=%&page=2&pagesize=1";
 
+            var opStaus = _webHelper.GetData(perfAnalysisView);
+            Assert.AreEqual(true, opStaus.Status);
+            Console.WriteLine(opStaus.Data.ToJson());
+            var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
+
+            Console.WriteLine(dataitem.DisplayName);
+            Console.WriteLine(dataitem.Value);
+            Console.WriteLine(dataitem.TimeStamp);
+
+        }
     }
 }

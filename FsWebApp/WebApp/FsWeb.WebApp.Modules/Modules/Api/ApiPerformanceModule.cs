@@ -87,9 +87,34 @@
             Get["/"] = _ =>
                 {
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
-                    Logger.Debug("filter: " + filter.ToJsonNullIgnore());
 
+                    //if (Request.Query["filter"])
+                    //{
+                    //    try
+                    //    {
+                    //        var queryFilter = Request.Query["filter"].ToString().FromJson<FsDbPerformanceFilter>();
+                    //        filter = queryFilter.IsNull() ? filter : queryFilter;
+                    //    }
+                    //    catch (Exception)
+                    //    {
+                    //     }
+                        
+                       
+                    //}
+                    Logger.Debug("filter: " + filter.ToJsonNullIgnore());
                     ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
+                    //if (Request.Query["config"])
+                    //{
+                    //    try
+                    //    {
+                    //        var queryConfig = Request
+                    //    }
+                    //    catch (Exception)
+                    //    {
+                            
+                    //    }
+                    //}
+
                     Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
 
                     requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";

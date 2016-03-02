@@ -24,7 +24,8 @@
             //Success
                 angular.copy(response.data, vm.fsdbConfig);
                 vm.fsdbConfig.repocacheminute = parseInt(vm.fsdbConfig.repocacheminute, 10);
-
+                vm.fsdbConfig.autoupdatecache = (vm.fsdbConfig.autoupdatecache == "True")? true: false;
+                vm.fsdbConfig.autoupdateratesec = parseInt(vm.fsdbConfig.autoupdateratesec, 10);
         }, function (error) {
             //Failure
             vm.errorMessage = "Failed to Load Data." + error;

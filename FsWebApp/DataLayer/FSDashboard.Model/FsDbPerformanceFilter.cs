@@ -30,12 +30,6 @@ namespace FsDashboard.Model
 
         private string _search;
 
-        /// <summary>
-        ///     Gets or sets the title.
-        /// </summary>
-        public string Title { get; set; }
-
-
         public string Formula { get; set; }
 
         public string AgeFilter { get; set; }

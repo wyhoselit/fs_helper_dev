@@ -69,7 +69,12 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                         var val = p.Value;
                         try
                         {
-                            val = new CompiledExpression<double>(formula.RegReplace("val", p.Value.ToString())).Eval();
+                            val = new CompiledExpression<double>(
+                                formula
+                                .RegReplace("val", p.Value.ToString())
+                                .Replace("v",p.Value.ToString())
+                                
+                                ).Eval();
                         }
                         catch (Exception)
                         {

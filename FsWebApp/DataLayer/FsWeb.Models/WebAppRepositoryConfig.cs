@@ -18,9 +18,16 @@
 
         private long _dbCacheMinute;
 
+        private long _updateCacheSecond;
+
+        private bool _autoCacheStart;
+
+
         public WebAppRepositoryConfig()
         {
             //NagiosConfigurations = new List<NagiosConnectorConfiguration>();
+            _updateCacheSecond = 60;
+            _autoCacheStart = false;
         }
 
         [Key]
@@ -50,7 +57,31 @@
             }
         }
 
-        //public virtual List<NagiosConnectorConfiguration> NagiosConfigurations { get; set; }
+
+        public bool AutoCacheStart
+        {
+            get
+            {
+                return _autoCacheStart;
+            }
+            set
+            {
+                SetPropertyField("AutoCacheStart", ref _autoCacheStart, value);
+            }
+        }
+
+        public long UpdateCacheSecond
+        {
+            get
+            {
+                return _updateCacheSecond;
+            }
+            set
+            {
+                SetPropertyField("UpdateCacheSecond", ref _updateCacheSecond, value);
+            }
+        }
+
 
         //http://stackoverflow.com/questions/8503825/what-is-the-correct-sql-type-to-store-a-net-timespan-with-values-240000
 

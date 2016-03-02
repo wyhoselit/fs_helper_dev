@@ -33,14 +33,24 @@
                                     "InformationColor", "OffLineColor",
                                     "MaintenanceColor", "NotAvailableColor",
                                     "ItemForeground", "WidgetBackground",
-                                    "WidgetForeground"
+                                    "WidgetForeground",
+                                    "AutoUpdateCache", "AutoUpdateRateSec"
                                 };
                 foreach (var s in check)
                 {
                     if (!config.ContainsKey(s))
                     {
                         isDirty = true;
-
+                        if (s.Match("AutoUpdateCache"))
+                        {
+                            config.Add(s.ToLower(), false.ToString());
+                            continue;
+                        }
+                        if (s.Match("AutoUpdateRateSec"))
+                        {
+                            config.Add(s.ToLower(),"60");
+                            continue;
+                        }
                         config.Add(s.ToLower(),Color.Gray.HtmlColor());
                     }
                 }

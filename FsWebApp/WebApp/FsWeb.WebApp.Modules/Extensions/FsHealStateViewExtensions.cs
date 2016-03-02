@@ -17,7 +17,7 @@
             this List<FsHealthStateView> stateViews,
             ApiRequestConfig config)
         {
-           var replace = config.Replace.ReplaceDictionary(config.SplitBy);
+           var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
             if(replace.IsNull()) return;
 
             stateViews.Select(

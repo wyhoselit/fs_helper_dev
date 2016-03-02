@@ -5,6 +5,8 @@ using System.Text;
 
 namespace FsWeb.Repository
 {
+    using Foreshow.Helper.Model;
+
     using FsDashboard.Model;
     using FsDashboard.Model.ViewModel;
 
@@ -30,7 +32,11 @@ namespace FsWeb.Repository
         List<FsPerformanceView> GetFsPerformanceViews(FsDbPerformanceFilter filter);
         List<FsPerformanceView> GetFsPerformanceViews(List<FsDbPerformanceFilter> filters);
 
+        OperationStatus UpdateCache();
+        
+        void StartUpdateCache();
 
+        void StopUpdateCache();
 
     }
 }

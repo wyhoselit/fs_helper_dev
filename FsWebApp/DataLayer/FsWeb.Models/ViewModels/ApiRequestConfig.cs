@@ -22,13 +22,15 @@ namespace FsWeb.Models
             Page = 1;
             NumFormat = "##.#";
             Formula = "val";
-            SplitBy = ":";
+            ReplaceSplit = ":";
             ColorRanges = new List<ColorRange>();
             CriticalRange = new ColorRange();
             WarnRange = new ColorRange();
             CriticalRange = new ColorRange();
             InfoRange = new ColorRange();
         }
+
+        public string Title { get; set; }
         public string Sort { get; set; }
         public int Page { get; set; }
         public int PageSize { get; set; }
@@ -46,7 +48,9 @@ namespace FsWeb.Models
 
 
         public string[] Replace { get; set; }
-        public string SplitBy { get; set; }
+        public string ReplaceSplit { get; set; }
+
+        public string[] Fields { get; set; }
 
         public ColorRange InfoRange { get; set; }
         public ColorRange WarnRange { get; set; }

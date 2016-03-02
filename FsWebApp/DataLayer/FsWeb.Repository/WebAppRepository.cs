@@ -9,6 +9,7 @@
     using System.IO;
     using System.Linq;
     using System.Reflection;
+    using System.Timers;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
@@ -29,6 +30,8 @@
         private static WebAppRepositoryConfig _configuration;
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+
 
         #region ctor Init
 
@@ -55,6 +58,7 @@
             _configuration = configuration;
         }
 
+        
         public WebAppRepository(string dbPath)
             : this(new WebAppRepositoryConfig { WebAppRepositoryDbPath = dbPath })
         {

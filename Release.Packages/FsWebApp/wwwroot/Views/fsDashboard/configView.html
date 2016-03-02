@@ -46,6 +46,29 @@
                         </a>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-4">Auto Update Cache: </div>
+                    <div class="col-md-8">
+                        <a href="#" editable-checkbox="vm.fsdbConfig.autoupdatecache" e-title="AutoUpdate?">
+                            {{ vm.fsdbConfig.autoupdatecache && "Auto Update" || "Manual Update" }}
+                        </a>
+
+                        
+                    </div>
+                </div>
+            <div class="row">
+                <div class="col-md-4">Cache in Minutes: </div>
+                <div class="col-md-8">
+                    <a href="#"
+                       editable-checkbox="vm.fsdbConfig.autoupdateratesec"
+                       e-min="1"
+                       e-required
+                       onaftersave="vm.updateConfig()">
+                        {{ vm.fsdbConfig.autoupdateratesec || 'empty' }}
+                    </a>
+                </div>
+            </div>
+
                 <div class="box box-primary">
                     <div class="box-header with-border">
                         <h3 class="box-title">Color Schema</h3>

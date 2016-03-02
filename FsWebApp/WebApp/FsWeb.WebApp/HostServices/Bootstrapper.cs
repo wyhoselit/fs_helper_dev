@@ -5,6 +5,7 @@
     using System.Diagnostics;
     using System.IO;
     using System.Reflection;
+    using System.Timers;
     using System.Web;
 
     using Foreshow.Helper;
@@ -35,6 +36,8 @@
         //http://www.philliphaydon.com/category/nancyfx/
         //http://simoncropp.com/embeddingviewsasresourcesinnancyfx
         //http://colinmackay.scot/2013/05/02/configuring-the-nancy-to-use-views-in-a-separate-assembly/
+
+        private IFsDashboardRepository _fsdbRepo;
 
         protected override IRootPathProvider RootPathProvider
         {
@@ -80,6 +83,11 @@
             //Elmahlogging.Enable(pipelines, "elmah", new string[0], new HttpStatusCode[] { HttpStatusCode.NotFound, HttpStatusCode.InsufficientStorage, });
 
             XmlConfigurator.Configure();
+
+            //todo timer update fsdashboard;
+
+            _fsdbRepo.StartUpdateCache();
+
         }
 
         public Response LogRequest(NancyContext ctx)
@@ -155,9 +163,9 @@
             base.ConfigureApplicationContainer(container);
 
             var webAppRepo = new WebAppRepository(NancyConfigHelper.GetWebAppDbPath);
-            var fsDbRepo = new FsDashboardRepository(webAppRepo);
+            _fsdbRepo = new FsDashboardRepository(webAppRepo);
             container.Register<IWebAppRepository>((c, p) => webAppRepo);
-            container.Register<IFsDashboardRepository>((c, p) => fsDbRepo);
+            container.Register<IFsDashboardRepository>((c, p) => _fsdbRepo);
 
             //http://www.philhack.com/wire-up-log4net-to-nancy/
             container.Register(typeof(ILog), (c, p) => LogManager.GetLogger(typeof(Bootstrapper)));

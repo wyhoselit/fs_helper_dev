@@ -71,6 +71,18 @@
                         Value = typeof(FsDashboardRepository).Assembly.GetVersion().ToString(),
                         UpdateOn = DateTime.Now
                     },
+                    new FsDashboardConfig
+                    {
+                        Name = "AutoUpdateCache".ToLower(),
+                        Value = false.ToString(),
+                        UpdateOn = DateTime.Now
+                    },
+                    new FsDashboardConfig
+                    {
+                        Name = "AutoUpdateRateSec".ToLower(),
+                        Value = "60",
+                        UpdateOn = DateTime.Now
+                    },
                 new FsDashboardConfig { Name = "OnLineColor".ToLower(), Value = Color.LimeGreen.HtmlColor() },
                 new FsDashboardConfig { Name = "CriticalColor".ToLower(), Value = Color.MediumVioletRed.HtmlColor() },
                 new FsDashboardConfig { Name = "WarningColor".ToLower(), Value = Color.DarkOrange.HtmlColor() },
