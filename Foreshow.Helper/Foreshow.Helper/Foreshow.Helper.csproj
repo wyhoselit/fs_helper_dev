@@ -73,6 +73,7 @@
     <Compile Include="ICommonHelper.cs" />
     <Compile Include="IEnumerableExtensions.cs" />
     <Compile Include="IntExtensions.cs" />
+    <Compile Include="JsonExtensions.cs" />
     <Compile Include="LoggerExtensions.cs" />
     <Compile Include="MediaExtensions.cs" />
     <Compile Include="ObjectExtensions.cs" />

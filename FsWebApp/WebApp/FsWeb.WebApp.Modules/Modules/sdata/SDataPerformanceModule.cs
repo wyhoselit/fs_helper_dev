@@ -2,27 +2,22 @@
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Reflection;
-
     using Foreshow.Helper;
     using Foreshow.Helper.Statistics;
-
     using FsDashboard.Model;
     using FsDashboard.Model.ViewModel;
-
     using FsWeb.Models;
     using FsWeb.Repository;
     using FsWeb.WebApp.Modules.Extensions;
     using FsWeb.WebApp.Modules.Helper;
-
     using log4net;
-
     using Nancy;
-    using Nancy.Helpers;
     using Nancy.ModelBinding;
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Reflection;
+    using System.Text.RegularExpressions;
 
     #endregion
 
@@ -33,12 +28,8 @@
         public SDataPerformanceModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/performance")
         {
-            var dbConfig = webAppRepo.GetFsDashboardConfigCache();
-
-
             this.Get["/topNPerfView"] = _ =>
                 {
-                   
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
                     Logger.Debug("filter: " + filter.ToJsonNullIgnore());
 
@@ -57,14 +48,14 @@
 
                         return Response.AsJson(dataItem, HttpStatusCode.NoContent);
                     }
-                    
+
                     dataItem.TimeStamp = perfView.OrderBy(o => o.ModificationTime).Last().ModificationTime;
 
                     var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
                     requestConfig = requestConfig
                                                 .ApplyColorSchema(webAppRepo)
                                                 .ApplyColorRange(analysisValue);
-                    
+
                     dataItem.Value =
                         perfView
                             .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
@@ -107,7 +98,6 @@
                             .ApplyColorSchema(webAppRepo)
                             .ApplyColorRange(analysisView.AnalysisValue);
 
-
                     analysisView.PerformanceView =
                         analysisView.PerformanceView.AsQueryable()
                             .ApplySort(requestConfig.Sort)
@@ -116,15 +106,15 @@
                             .ToList()
                             .ApplyReplace(requestConfig)
                             .ApplyColor(requestConfig);
-                   
+
                     dataItem.TimeStamp = analysisView.LastUpdateTime;
                     dataItem.Value = analysisView;
                     //dataItem.ItemType = analysisView.GetType();
                     return Response.AsJson(dataItem)
-                        .WithHeaders(
-                        this.BindTo(new Dictionary<string, string>())
-                        .GetPaginationHeader(Request.Url, requestConfig, totalCount)
-                        )
+                        .WithHeader(
+                            "X-Pagination",
+                            this.BindTo(new Dictionary<string, string>())
+                                .GetPaginationHeader(Request.Url, requestConfig, totalCount));
                         ;
                 };
 
@@ -158,14 +148,53 @@
                     {
                         getProp = getProp.ToLower()
                                         .Replace("PerformanceView.".ToLower(), "PerformanceView_0.");
-                        
                     }
+                    var pattern = @"^(.*)\[(\d+)\]|(.*)_(\d+)";
+                    if (getProp.Match(","))
+                    {
+                        foreach (var thisProp in getProp.Split(","))
+                        {
+                            if (thisProp.Match(pattern))
+                            {
+                                var matches = thisProp.RegMatchs(pattern);
+                                Match match = matches[0];
+                                int index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value); //the regex guarantees that the second group is an integer, so no further check is needed
+                                if (index > 0)
+                                {
+                                    //from 0
+                                    if (requestConfig.PageSize <= index)
+                                    {
+                                            requestConfig.PageSize = index + 1;
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (getProp.Match(pattern))
+                        {
+                            var matches = getProp.RegMatchs(pattern);
+                            Match match = matches[0];
+                            int index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value); //the regex guarantees that the second group is an integer, so no further check is needed
+                            if (index > 0)
+                            {
+                                //from 0
+                                if (requestConfig.PageSize <= index)
+                                {
+                                    requestConfig.PageSize = index + 1;
+                                }
+                            }
+
+                        }
+                    }
+                    
                     var totalCount = analysisView.PerformanceView.Count();
-                   
+
                     requestConfig = requestConfig
                                                 .ApplyColorSchema(webAppRepo)
                                                 .ApplyColorRange(analysisView.AnalysisValue);
-
 
                     analysisView.PerformanceView =
                         analysisView.PerformanceView
@@ -177,22 +206,32 @@
                             .ApplyReplace(requestConfig)
                             .ApplyColor(requestConfig);
 
-                    object propValue;
+                    object propValue = null;
+                    Logger.Debug("GetProp:" + getProp);
 
-                    if (getProp.Match(","))
+                    try
                     {
-                        string thisValue = string.Empty;
-                        foreach (var thisProp in getProp.Split(","))
+                        if (getProp.Match(","))
                         {
-                            thisValue = thisValue.AddString(analysisView.GetPropertyValue(thisProp).ToString() +" ");
+                            string thisValue = string.Empty;
+                            foreach (var thisProp in getProp.Split(","))
+                            {
+                                thisValue = thisValue.AddString(analysisView.GetPropertyValue(thisProp).ToString() + " ");
+                            }
+                            propValue = thisValue;
                         }
-                        propValue = thisValue;
+                        else
+                        {
+                            propValue = analysisView.GetPropertyValue(getProp);
+                        }
                     }
-                    else
+                    catch (Exception)
                     {
-                        propValue = analysisView.GetPropertyValue(getProp);
+                        
+                        //throw;
                     }
                    
+
                     //if (getProp.Match("valueColor"))
                     //{
                     //    requestConfig = requestConfig
@@ -206,9 +245,7 @@
                     //{
                     //    propValue = analysisView.GetPropertyValue(getProp);
                     //}
-                    
 
-                    
                     //    if (propValue is string)
                     //    {
                     //        propValue = propValue.ToString()
@@ -221,14 +258,21 @@
                         return Response.AsJson(dataItem, HttpStatusCode.BadRequest);
                     }
 
-                    
-                   
                     if (propValue.IsNumeric())
                     {
                         //formula
                         if (!requestConfig.NumFormat.IsEmpty())
                         {
-                            propValue = ((double)propValue).ToString(requestConfig.NumFormat);
+                            try
+                            {
+                                double num = Convert.ToDouble(propValue);
+                                num =  Convert.ToDouble(num.ToString(requestConfig.NumFormat));
+                                
+                            }
+                            catch (Exception)
+                            {
+                             }
+                            
                         }
                     }
                     if (propValue is DateTime)
@@ -243,10 +287,10 @@
                     dataItem.Value = propValue;
                     //dataItem.ItemType = propValue.GetType();
                     return Response.AsJson(dataItem)
-                        //.WithHeaders(
-                        //this.BindTo(new Dictionary<string, string>())
-                        //.GetPaginationHeader(Request.Url, requestConfig, totalCount)
-                        //)
+                       .WithHeader(
+                            "X-Pagination",
+                            this.BindTo(new Dictionary<string, string>())
+                                .GetPaginationHeader(Request.Url, requestConfig, totalCount));
                     ;
                 };
         }

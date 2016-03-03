@@ -22,7 +22,7 @@ namespace FsWeb.Models
             Page = 1;
             NumFormat = "##.#";
             Formula = "val";
-            ReplaceSplit = ":";
+            ReplaceSplit = "||";
             ColorRanges = new List<ColorRange>();
             CriticalRange = new ColorRange();
             WarnRange = new ColorRange();

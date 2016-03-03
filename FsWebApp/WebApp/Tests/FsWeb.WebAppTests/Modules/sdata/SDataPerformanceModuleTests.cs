@@ -280,5 +280,64 @@
 
         }
 
+        [TestMethod]
+        public async Task GettopNPerfAnalysisViewGetPropTopMultiMixTypeTestRequestBindTest()
+        {
+            var response = _browser.Get(
+                "/sdata/performance/topNPerfAnalysisView/"
+                //+ "performanceView_2.ObjectName,performanceView_2.fullName,analysisValue.median"
+                + "performanceView_11.displayName,analysisValue.median"
+                , with =>
+            {
+                with.HttpRequest();
+                with.Query("sort", "-value,-modificationTime");
+                //with.Query("pagesize", "100");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<StatusDataItem>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+
+            var data = dataItem.Value.ToString();
+
+            Console.WriteLine(data);
+
+        }
+
+        [TestMethod]
+        public async Task GettopNPerfAnalysisViewProblemTest()
+        {
+            var response = _browser.Get(
+                "/sdata/performance/topNPerfAnalysisView/"
+                //+ "performanceView_2.ObjectName,performanceView_2.fullName,analysisValue.median"
+                + "maintenanceCount"
+                , with =>
+                {
+                    with.HttpRequest();
+                    with.Query("sort", "-value,-modificationTime");
+                    with.Query("title","CPU Usage");
+                    with.Query("serviceName","CpuLoaded");
+                    with.Query("unit","%");
+                    with.Query("replace",":PROCESSOR.*");
+
+                    //with.Query("pagesize", "100");
+                });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<StatusDataItem>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+
+            var data = dataItem.Value.ToString();
+
+            Console.WriteLine(data);
+
+        }
+
     }//ScomConfigTests
 }

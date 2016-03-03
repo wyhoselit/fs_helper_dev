@@ -26,7 +26,12 @@ namespace FsWeb.WebApp.Modules.Helper
         public static Dictionary<string, string> ReplaceDictionary(this string[] replace, string splitBy)
         {
             if (replace.IsNull() || !replace.Any()) return null;
-            return replace.JoinFormat("::", "").ReplaceDictionary("::", splitBy);
+            var replaceDic = new Dictionary<string, string>();
+            foreach (var thisReplace in replace)
+            {
+              replaceDic.AddRange(thisReplace.ToDictionary(splitBy));
+            }
+            return replaceDic;
         } 
 
         public static string GetPaginationHeader(this Dictionary<string, string> query, 
@@ -36,8 +41,15 @@ namespace FsWeb.WebApp.Modules.Helper
         {
             var totalPages = (int)Math.Ceiling((double)totalCount / requestConfig.PageSize);
 
-            query["Page"] = (requestConfig.Page - 1).ToString();
+            var currentLink =
+                HttpUtility.UrlEncode(
+                    string.Format(
+                        requestUrl.BasePath + requestUrl.Path + "?{0}",
+                        string.Join("&", query.Select(kvp => string.Format("{0}={1}", kvp.Key, kvp.Value)))));
 
+
+            query["Page"] = (requestConfig.Page - 1).ToString();
+            
             var prevLink = requestConfig.Page > 1
                                ? HttpUtility.UrlEncode(
                                    string.Format(
@@ -64,6 +76,7 @@ namespace FsWeb.WebApp.Modules.Helper
                     totalCount,
                     totalPages,
                     previousPageLink = prevLink,
+                    currentPageLInk = currentLink,
                     nextPageLink = nextLink
                 };
 

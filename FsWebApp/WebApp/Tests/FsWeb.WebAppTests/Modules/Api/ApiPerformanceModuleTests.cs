@@ -205,8 +205,8 @@ namespace FsWeb.WebApp.Modules.Api.Tests
                 //with.Query("sort", "-value,-modificationTime");
                 //with.Query("pagesize", "100");
                 //with.Query("page","2");
-                with.Query("replace", @"(.*)\.SCOMLAB\.local:$1");
-                with.Query("replace", @"Microsoft.Windows.OperatingSystem:");
+                with.Query("replace", @"(.*)\.SCOMLAB\.local||$1");
+                with.Query("replace", @"Microsoft.Windows.OperatingSystem");
 
             });
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);

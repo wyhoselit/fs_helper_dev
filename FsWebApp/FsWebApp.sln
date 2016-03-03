@@ -78,6 +78,11 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsHelper.Twm.Repository", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsHelper.Twm.RepositoryTests", "Connector\FsHelper.Twm\FsHelper.Twm.RepositoryTests\FsHelper.Twm.RepositoryTests.csproj", "{73A5ED4A-CFF6-4E37-820C-FBF1C01960B7}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{ACC96B8C-7EEB-4AB3-BFFB-D0C2E80018AA}"
+	ProjectSection(SolutionItems) = preProject
+		WE-Palette.css = WE-Palette.css
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU

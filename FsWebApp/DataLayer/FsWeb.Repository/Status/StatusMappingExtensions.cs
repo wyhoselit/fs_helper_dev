@@ -110,6 +110,27 @@ namespace FsWeb.Repository.Status
                         && except.Split(",").Any(ef => w.Contains(ef, StringComparison.OrdinalIgnoreCase)))).ToList();
         }
 
+        public static List<string> GetPropertyTopPageToList(
+            this object obj,
+            int top,
+            string name = "Top",
+            string except = "")
+        {
+            var objProp = obj.GetProperties();
+            var topList = new List<string>();
+            for (var t = 0; t < top; t++)
+            {
+                topList.AddRange(
+                    objProp.Select(propertyInfo => "{0}_{1}.{2}".FormatString(name, t, propertyInfo.Name)));
+            }
+
+            return
+                topList.Except(
+                    topList.Where(
+                        w =>
+                        !except.IsEmpty()
+                        && except.Split(",").Any(ef => w.Contains(ef, StringComparison.OrdinalIgnoreCase)))).ToList();
+        }
         public static List<string> GetPropertyTopGroupToList(
             this object obj,
             int top,

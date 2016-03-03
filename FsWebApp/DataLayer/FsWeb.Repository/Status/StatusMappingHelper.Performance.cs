@@ -95,14 +95,14 @@
         {
             query = query.TrimStart('?');
             var replacePath = new Dictionary<string, string>();
-            replacePath.Add(@"\.value", "");
+            //replacePath.Add(@"\.value", "");
             //replacePath.Add("StateSummary", "Alert");
-            replacePath.Add(@"\.", "");
+            replacePath.Add(@"\.", "_");
 
             var finalFixed = new Dictionary<string, string>();
 
-            finalFixed.Add("AlertStateColor/Value", "AlertLevel/Description");
-            finalFixed.Add("AlertState/Value", "AlertLevel/Value");
+            finalFixed.Add("AlertStateColor/Value", "AlertState/Description");
+            finalFixed.Add("AlertState/Value", "AlertState/Value");
 
             finalFixed.Add("DisplayName/Value", "DisplayName/Description");
             finalFixed.Add("HostAlias/Value", "DisplayName/Value");
@@ -119,7 +119,7 @@
 
             finalFixed.Add("Visibility/Value", "Visibility/Description");
             finalFixed.Add("Opacity/Value", "Visibility/Value");
-
+            finalFixed.Add("performanceView_", "Top");
             var mapping =
                 GetTopNPerformanceViewProperties(top)
                     .Select(
@@ -136,8 +136,8 @@
                     .ToList();
             var notUse = new[]
                              {
-                                 "Group", "RawData", "IsAvailable", "Server", "Description/", "IsMaintenance", "isHidden",
-                                 "Url", "AnalysisValue", "Rulename", "ServiceName", "HealthState", "Host", "Location",
+                                 "Group", "RawData", "IsAvailable", "Server", "Description/", "isHidden",
+                                 "Url",  "Rulename", "ServiceName", "Host", "Location",
                                  "Owner", "SourceConnector"
                              };
 
@@ -157,16 +157,24 @@
             return this.TopNPerformanceAnalysisViewMapping(serverPath, dpPath, query, top).ToCsvFormat();
         }
 
-        private static List<string> GetTopNPerformanceViewProperties(int topN, string name = "Top", string except = "")
+        private static List<string> GetTopNPerformanceViewProperties(int topN, string name = "performanceView", string except = "")
         {
-            string summaryValue = "Title,AlertState,AlertStateColor,MaintenanceCount,TotalCount";
-            var mappingList = summaryValue.Split(",").Select(prop => prop + ".Value").ToList();
-            mappingList.AddRange(new AnalysisValue().GetPropertyToList("AnalysisValue"));
+            var obj = new TopNPerfAnalysisView();
 
-            mappingList.AddRange(new HealthStateSummary().GetPropertyToList("AlertSummary"));
-            mappingList.AddRange(new FsPerformanceView().GetPropertyTopToList(topN, name, except));
+            for (var top = 0; top < topN; top++)
+            {
+                obj.PerformanceView.Add(new FsPerformanceView());
+            }
+            var jsonDic = obj.ParseJsonProperties();
 
-            return mappingList;
+            //string summaryValue = "Title,AlertState,AlertStateColor,MaintenanceCount,TotalCount";
+            //var mappingList = summaryValue.Split(",").Select(prop => prop).ToList();
+            //mappingList.AddRange(new AnalysisValue().GetPropertyToList("AnalysisValue"));
+
+            //mappingList.AddRange(new HealthStateSummary().GetPropertyToList("AlertSummary"));
+            //mappingList.AddRange(new FsPerformanceView().GetPropertyTopToList(topN, name, except));
+
+            return jsonDic.Select(s => s.Key).ToList();
         }
 
         public List<string> GetTopNPerformanceGroupViewProperties(

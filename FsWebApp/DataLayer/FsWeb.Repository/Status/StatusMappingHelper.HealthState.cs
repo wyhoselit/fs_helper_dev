@@ -35,7 +35,7 @@
         {
             query = query.TrimStart('?');
             var replacePath = new Dictionary<string, string>();
-            replacePath.Add(@"\.value", "");
+            //replacePath.Add(@"\.value", "");
             replacePath.Add("StateSummary", "Alert");
             replacePath.Add(@"\.", "");
             replacePath.Add(@"\]\[0\]", @"]");

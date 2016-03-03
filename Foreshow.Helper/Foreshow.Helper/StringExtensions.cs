@@ -1,6 +1,6 @@
 ﻿// --------------------------------------------------------------------------------------------------------------------
 // <copyright file="StringExtensions.cs" company="">
-//   
+//
 // </copyright>
 // <summary>
 //   String Extensions
@@ -11,6 +11,9 @@ namespace Foreshow.Helper
 {
     #region
 
+    using Foreshow.Helper.Model;
+    using log4net;
+    using Microsoft.Win32;
     using System;
     using System.Collections.Generic;
     using System.ComponentModel;
@@ -24,15 +27,6 @@ namespace Foreshow.Helper
     using System.Text.RegularExpressions;
     using System.Web;
 
-    using Foreshow.Helper.Model;
-
-    using log4net;
-
-    using Microsoft.Win32;
-
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Serialization;
-
     #endregion
 
     /// <summary>
@@ -44,7 +38,6 @@ namespace Foreshow.Helper
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
 
         public static string GetUniqueUpperKey(this int maxSize)
         {
@@ -89,11 +82,11 @@ namespace Foreshow.Helper
         public static bool StringFilter(this string value, string filter, string splitBy = "")
         {
             //if(value.IsEmpty()) return true;
-           if(filter.IsNull() || !filter.Any() ) return true;
+            if (filter.IsNull() || !filter.Any()) return true;
 
             if (splitBy.Equals(string.Empty))
             {
-                    return  (filter.StartsWith("!")) ? !value.Match(filter): (value.Match(filter));
+                return (filter.StartsWith("!")) ? !value.Match(filter) : (value.Match(filter));
             }
             var trueFilter = filter.Trim().Split(splitBy).Where(s => !s.StartsWith("!")).ToList();
             var notFilter = filter.Trim()
@@ -107,7 +100,7 @@ namespace Foreshow.Helper
                 {
                     return false;
                 }
-               
+
                 return notFilter.Any(f => !value.Match(f));
             }
             if (trueFilter.Any())
@@ -218,6 +211,44 @@ namespace Foreshow.Helper
             return strTo;
         }
 
+        public static void AddRange<T, S>(this Dictionary<T, S> source, Dictionary<T, S> collection)
+        {
+            //http://stackoverflow.com/questions/3982448/adding-a-dictionary-to-another
+            if (collection == null)
+            {
+                return;
+                throw new ArgumentNullException("Collection is null");
+            }
+
+            foreach (var item in collection)
+            {
+                if (!source.ContainsKey(item.Key))
+                {
+                    source.Add(item.Key, item.Value);
+                }
+                else
+                {
+                    // handle duplicate key issue here
+                }
+            }
+        }
+
+        public static Dictionary<string, string> ToDictionary(this string replace, string splitby = ":")
+        {
+            Dictionary<string, string> stringsToReplace = new Dictionary<string, string>();
+
+            if (replace.IsEmpty())
+            {
+                return stringsToReplace;
+            }
+            var replaceSplit = replace.Split(splitby);
+
+            var key = replaceSplit[0];
+            var value = (replaceSplit.Count() > 1) ? replace.Replace(key + splitby, "") : string.Empty;
+            stringsToReplace.Add(key, value);
+            return stringsToReplace;
+        }
+
         public static Dictionary<string, string> ReplaceDictionary(
             this string replaceList,
             string mainSplit = ":",
@@ -229,22 +260,9 @@ namespace Foreshow.Helper
                 return stringsToReplace;
             }
 
-            foreach (var replace   in replaceList.Split(mainSplit))
+            foreach (var replace in replaceList.Split(mainSplit))
             {
-                if (replace.IsEmpty())
-                {
-                    continue;
-                }
-                int position = replace.IndexOf(subSplit);
-                var key = replace;
-                var value = string.Empty;
-
-                if (position > 0)
-                {
-                    key = replace.Substring(0, position);
-                    value = replace.Substring(position + 1);
-                }
-                stringsToReplace.Add(key, value);
+                stringsToReplace.AddRange(replace.ToDictionary(subSplit));
             }
             return stringsToReplace;
         }
@@ -709,7 +727,7 @@ namespace Foreshow.Helper
         /// <returns>
         ///     The <see cref="string" />.
         /// </returns>
-        public static string ToDisplayNumber(this object value, string type = "b/s", double rateBy = 1024, int round=  2)
+        public static string ToDisplayNumber(this object value, string type = "b/s", double rateBy = 1024, int round = 2)
         {
             try
             {
@@ -851,126 +869,6 @@ namespace Foreshow.Helper
         public static string Repeat(this string str, int multiplier)
         {
             return string.Concat(Enumerable.Repeat(str, multiplier));
-        }
-
-        /// <summary>
-        ///     Jsons to list.
-        /// </summary>
-        /// <param name="str">
-        ///     The string.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="List" />.
-        /// </returns>
-        public static List<string> JsonToList(this string str)
-        {
-            return str.IsNull() ? new List<string>() : JsonConvert.DeserializeObject<List<string>>(str);
-        }
-
-        /// <summary>
-        ///     To the formatting.
-        /// </summary>
-        /// <param name="value">
-        ///     The value.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="Formatting" />.
-        /// </returns>
-        public static Formatting ToFormatting(this JsonFormatting value)
-        {
-            switch (value)
-            {
-                case JsonFormatting.Indented:
-                    return Formatting.Indented;
-                case JsonFormatting.None:
-                default:
-                    return Formatting.None;
-            }
-        }
-
-        public static NullValueHandling ToNullValueHandling(this JsonNullValueHandling value)
-        {
-            switch (value)
-            {
-                case JsonNullValueHandling.Ignore:
-                    return NullValueHandling.Ignore;
-                case JsonNullValueHandling.Include:
-                default:
-                    return NullValueHandling.Include;
-            }
-        }
-
-        public static string ToJsonNullIgnore(this object obj, JsonFormatting format = JsonFormatting.None)
-        {
-            try
-            {
-                //http://stackoverflow.com/questions/6507889/how-to-ignore-a-property-in-class-if-null-using-json-net
-                JsonSerializerSettings settings = new JsonSerializerSettings();
-                settings.NullValueHandling = NullValueHandling.Ignore;
-                settings.Formatting = format.ToFormatting();
-                settings.ContractResolver = new CamelCasePropertyNamesContractResolver();
-
-                return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, settings);
-            }
-            catch (Exception ex)
-            {
-                var optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
-
-                return "Obj Type: {0}\nError: {1}\n".FormatString(obj.GetType().Name, ex.Message);
-            }
-        }
-
-        /// <summary>
-        ///     To the json.
-        /// </summary>
-        /// <param name="obj">
-        ///     The object.
-        /// </param>
-        /// <param name="format">
-        ///     The format.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="string" />.
-        /// </returns>
-        public static string ToJson(this object obj, JsonFormatting format = JsonFormatting.None)
-        {
-            try
-            {
-                JsonSerializerSettings settings = new JsonSerializerSettings
-                                                      {
-                                                          ContractResolver =
-                                                              new CamelCasePropertyNamesContractResolver
-                                                              ()
-                                                      };
-
-                return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, format.ToFormatting(), settings);
-            }
-            catch (Exception ex)
-            {
-                var optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
-                return "Obj Type: {0}\nError: {1}\n".FormatString(obj.GetType().Name, optStatus.ToJson());
-            }
-        }
-
-        public static T FromJson<T>(this string jsonString) where T : new()
-        {
-            try
-            {
-                JsonSerializerSettings settings = new JsonSerializerSettings
-                                                      {
-                                                          ContractResolver =
-                                                              new CamelCasePropertyNamesContractResolver
-                                                              ()
-                                                      };
-
-                return (jsonString.IsEmpty()) ? new T() : JsonConvert.DeserializeObject<T>(jsonString, settings);
-            }
-            catch (Exception ex)
-            {
-                var optStatus = OperationStatus.CreateFromException("Json Deserialize Exception", ex);
-                return new T();
-                //return "Obj Type: {0}\nError: {1}\n".FormatString(jsonString , optStatus.ToJson());
-            }
         }
 
         /// <summary>
