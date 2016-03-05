@@ -76,7 +76,7 @@ namespace FsWeb.WebApp.Modules.Helper
                     totalCount,
                     totalPages,
                     previousPageLink = prevLink,
-                    currentPageLInk = currentLink,
+                    currentPageLink = currentLink,
                     nextPageLink = nextLink
                 };
 

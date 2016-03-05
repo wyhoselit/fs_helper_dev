@@ -134,7 +134,7 @@
 
                     //Default Value;
                     var dataItem = new StatusDataItem();
-                    requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                    requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
 
                     if (getProp.Match("title"))
                     {
@@ -265,9 +265,8 @@
                         {
                             try
                             {
-                                double num = Convert.ToDouble(propValue);
-                                num =  Convert.ToDouble(num.ToString(requestConfig.NumFormat));
-                                
+                                double num = propValue.ToString().ParseOrDefault<double>();
+                                propValue = num.ToString(requestConfig.NumFormat).ParseOrDefault(num);
                             }
                             catch (Exception)
                             {

@@ -4,6 +4,7 @@
 
     using System;
     using System.Collections.Generic;
+    using System.Globalization;
     using System.IO;
     using System.Linq;
 
@@ -91,6 +92,7 @@
             string serverPath = @"Objects/User View/",
             string dpPath = @"/sdata/Performance/topNPerfAnalysisView/",
             string query = "",
+            List<string> browseList = null, 
             int top = 10)
         {
             query = query.TrimStart('?');
@@ -110,11 +112,13 @@
 
             finalFixed.Add("ModificationTimeDisplay/Value", "ModificationTime/Description");
 
-            finalFixed.Add(@"\]/Value", "]Value/Value");
-            finalFixed.Add("MonitorName/Value", "Value/Description");
+            //finalFixed.Add(@"\]/Value", "]Value/Value");
+            finalFixed.Add("ValueColor/Value", "Value/Description");
+            //finalFixed.Add("MonitorName/Value", "Value/Description");
+
             finalFixed.Add("Display/Value", "Value/DisplayName");
 
-            finalFixed.Add("Group/Value", "Description/Value");
+            //finalFixed.Add("Group/Value", "Description/Value");
             finalFixed.Add("FullName/Value", "Description/Description");
 
             finalFixed.Add("Visibility/Value", "Visibility/Description");
@@ -134,30 +138,44 @@
                                 DataProviderBrowsePath = Path.Combine(dpPath, s) + "?" + query
                             })
                     .ToList();
-            var notUse = new[]
+            if (browseList.IsNull())
+            {
+                return mapping;
+                browseList = new List<string>()
                              {
-                                 "Group", "RawData", "IsAvailable", "Server", "Description/", "isHidden",
-                                 "Url",  "Rulename", "ServiceName", "Host", "Location",
-                                 "Owner", "SourceConnector"
+                                 "Group"
+                                 //"Group", "RawData", "IsAvailable", "Server", "Description/", "isHidden",
+                                 //"Url",  "Rulename", "ServiceName", "Host", "Location",
+                                 //"Owner", "SourceConnector"
                              };
+            }
+            return mapping.Where(
+                w => browseList.Any(f => w.ServerItemBrowsePath.Match(f+"/"))
+                ).ToList();
 
-            return
-                mapping.Except(
-                    mapping.Where(
-                        w => notUse.Any(f => w.ServerItemBrowsePath.Contains(f, StringComparison.OrdinalIgnoreCase))))
-                    .ToList();
+
+            //return
+            //    mapping.Except(
+            //        mapping.Where(
+            //            w => notUse.Any(f => w.ServerItemBrowsePath.Match(f))))
+            //        .ToList();
         }
 
         public string TopNPerformanceAnalysisViewMappingCsv(
             string serverPath = @"Objects/User View/",
             string dpPath = @"/sdata/Performance/topNPerfAnalysisView/",
             string query = "",
+            List<string> browseList = null, 
             int top = 10)
         {
-            return this.TopNPerformanceAnalysisViewMapping(serverPath, dpPath, query, top).ToCsvFormat();
+            return this.TopNPerformanceAnalysisViewMapping(serverPath, 
+                dpPath, 
+                query,
+                browseList, 
+                top).ToCsvFormat();
         }
 
-        private static List<string> GetTopNPerformanceViewProperties(int topN, string name = "performanceView", string except = "")
+        public List<string> GetTopNPerformanceViewProperties(int topN)
         {
             var obj = new TopNPerfAnalysisView();
 
@@ -177,7 +195,7 @@
             return jsonDic.Select(s => s.Key).ToList();
         }
 
-        public List<string> GetTopNPerformanceGroupViewProperties(
+        public static List<string> GetTopNPerformanceGroupViewProperties(
             int topN,
             int group = 2,
             string name = "Top",

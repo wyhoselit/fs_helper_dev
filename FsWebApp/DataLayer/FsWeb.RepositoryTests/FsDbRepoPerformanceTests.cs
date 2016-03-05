@@ -115,6 +115,29 @@ namespace FsWeb.RepositoryTests
 
         }
 
+        [TestMethod]
+        public async Task GetFsDashboardPerfFiltersQuoteTest()
+        {
+            var filters = new List<FsDbPerformanceFilter>()
+                              {
+                                  new FsDbPerformanceFilter()
+                                      {
+                                          //DisplayName = ""
+                                          ObjectName = @"""free space"""
+                                      }
+                              };
+            var perfAnalysisView = _fsDashboardRepo.GetTopNPerformanceAnalysisView(filters);
+
+            Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
+            Console.WriteLine(perfAnalysisView.TotalCount);
+
+            foreach (var perf in perfAnalysisView.PerformanceView.Take(10))
+            {
+                Console.WriteLine(perf.ToJsonNullIgnore());
+
+            }
+
+        }
 
         [TestMethod]
         public async Task GetFsDashboardPerfNotFiltersTest()
@@ -155,8 +178,9 @@ namespace FsWeb.RepositoryTests
                                   new FsDbPerformanceFilter()
                                       {
                                           //DisplayName = ""
-                                          MonitorName = "free",
-                                          Formula = "val"
+                                          //MonitorName = "free",
+                                          Formula = "100-v",
+                                          Unit = "%"
                                       }
                               };
             var perfAnalysisView = _fsDashboardRepo.GetTopNPerformanceAnalysisView(filters);

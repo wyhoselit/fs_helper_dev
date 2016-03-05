@@ -3,6 +3,7 @@
     #region
 
     using System;
+    using System.CodeDom;
     using System.Collections.Generic;
     using System.Data.Entity.Core.Metadata.Edm;
     using System.IO;
@@ -60,6 +61,7 @@
             Nancy.Json.JsonSettings.MaxJsonLength = int.MaxValue;
             _browser = new Browser(bootStrapper);
         }
+
 
         [TestMethod]
         public async Task GettopNPerfAnalysisViewTest()
@@ -322,6 +324,55 @@
                     with.Query("serviceName","CpuLoaded");
                     with.Query("unit","%");
                     with.Query("replace",":PROCESSOR.*");
+
+                    //with.Query("pagesize", "100");
+                });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<StatusDataItem>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+
+            var data = dataItem.Value.ToString();
+
+            Console.WriteLine(data);
+
+
+        }
+
+        [TestMethod]
+        public async Task DoubleFormatTest()
+        {
+            object propValue = 3.234324;
+            //double propValue = 3.2324324;
+            //int propValue = 3;
+            Console.Write(propValue);
+            double num = propValue.ToString().ParseOrDefault<double>();
+            propValue = num.ToString("0.#").ParseOrDefault(num);
+
+            Console.WriteLine("= {0}", propValue);
+        }
+
+
+        [TestMethod]
+        public async Task GettopNPerfAnalysisViewValueFormatTest()
+        {
+            var response = _browser.Get(
+                "/sdata/performance/topNPerfAnalysisView/"
+                //+"performanceView_2.ObjectName,performanceView_2.fullName,performanceView_2.Value"
+                //+ "maintenanceCount"
+                + "performanceView_2.Value"
+                , with =>
+                {
+                    with.HttpRequest();
+                    with.Query("sort", "-value,-modificationTime");
+                    with.Query("title", "CPU Usage");
+                    with.Query("serviceName", "CpuLoaded");
+                    with.Query("unit", "%");
+                    with.Query("numFormat","0.#");
+                    with.Query("replace", ":PROCESSOR.*");
 
                     //with.Query("pagesize", "100");
                 });

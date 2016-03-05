@@ -69,15 +69,14 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                         var val = p.Value;
                         try
                         {
-                            val = new CompiledExpression<double>(
-                                formula
-                                .RegReplace("val", p.Value.ToString())
-                                .Replace("v",p.Value.ToString())
-                                
-                                ).Eval();
+                            var thisformula = formula.RegReplace("val", " " + p.Value.ToString() + " ")
+                                .RegReplace("v", " " + p.Value.ToString() + " ");
+
+                            val = new CompiledExpression<double>(thisformula).Eval();
                         }
-                        catch (Exception)
+                        catch (Exception exp)
                         {
+                            Logger.Warn("Apply Formula error: " + formula, exp);
                         }
                         p.Value = val;
                         return p;
@@ -989,8 +988,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                                 AlertStateColor = g.OrderBy(o => o.AlertState).First().AlertStateColor,
                                 ModificationTime = g.Max(m => m.ModificationTime),
                                 TotalCount = g.Count(),
-                                InMaintenance = g.Any(s => s.InMaintenance.Value == true),
-                                MaintenanceCount = g.Count(s => s.InMaintenance.Value == true),
+                                InMaintenance = g.Any(s => s.InMaintenance.Value),
+                                MaintenanceCount = g.Count(s => s.InMaintenance.Value),
                                 HealthStateView = g.OrderBy(o => o.MonitorName).ToList()
                             })
                     .ToList();

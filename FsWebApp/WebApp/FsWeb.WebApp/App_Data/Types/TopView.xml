@@ -1921,7 +1921,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>2B24F9566FF34ED985178EF254A27A11;3;s</NodeId>
-          <BrowseName>alertSummary_CriticalCount</BrowseName>
+          <BrowseName>AlertSummary_CriticalCount</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -1938,7 +1938,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>5DCB3D2426E841C0BD7A6D43BEA7934A;3;s</NodeId>
-          <BrowseName>alertSummary_CriticalPercent</BrowseName>
+          <BrowseName>AlertSummary_CriticalPercent</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -1955,7 +1955,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>12378F499BAD4B72898918F135B33A73;3;s</NodeId>
-          <BrowseName>alertSummary_InformationCount</BrowseName>
+          <BrowseName>AlertSummary_InformationCount</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -1972,7 +1972,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>F1CD26378AD7401587C78CB7BE4F8A83;3;s</NodeId>
-          <BrowseName>alertSummary_InformationPercent</BrowseName>
+          <BrowseName>AlertSummary_InformationPercent</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -1989,7 +1989,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>B48A23F330F04DA983E82CB909E1448A;3;s</NodeId>
-          <BrowseName>alertSummary_OffLineCount</BrowseName>
+          <BrowseName>AlertSummary_OffLineCount</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -2006,7 +2006,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>118879237B874B60A0823F8834608E8F;3;s</NodeId>
-          <BrowseName>alertSummary_OffLinePercent</BrowseName>
+          <BrowseName>AlertSummary_OffLinePercent</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -2023,7 +2023,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>A46509511A4945AB85C7734E7E56FCE2;3;s</NodeId>
-          <BrowseName>alertSummary_OnLineCount</BrowseName>
+          <BrowseName>AlertSummary_OnLineCount</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -2040,7 +2040,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>1D56545D28EF4397AF3B027FEB6947A2;3;s</NodeId>
-          <BrowseName>alertSummary_OnLinePercent</BrowseName>
+          <BrowseName>AlertSummary_OnLinePercent</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -2057,7 +2057,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>C43C131869AE4C5199478D8FB2B94132;3;s</NodeId>
-          <BrowseName>alertSummary_TotalCount</BrowseName>
+          <BrowseName>AlertSummary_TotalCount</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -2074,7 +2074,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>6F0996746E3F48B5B90ADC7D51288099;3;s</NodeId>
-          <BrowseName>alertSummary_UnKnownCount</BrowseName>
+          <BrowseName>AlertSummary_UnKnownCount</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -2091,7 +2091,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>C3A85FD2E34A47B8ABC5454BAF44686D;3;s</NodeId>
-          <BrowseName>alertSummary_UnKnownPercent</BrowseName>
+          <BrowseName>AlertSummary_UnKnownPercent</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -2108,7 +2108,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>9D5C8B3D71194C5B9F31E95F79B476E8;3;s</NodeId>
-          <BrowseName>alertSummary_WarningCount</BrowseName>
+          <BrowseName>AlertSummary_WarningCount</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -2125,7 +2125,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>4259A33AD3044B3AB5F27ADEA3FF290C;3;s</NodeId>
-          <BrowseName>alertSummary_WarningPercent</BrowseName>
+          <BrowseName>AlertSummary_WarningPercent</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
@@ -2159,12 +2159,13 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>33F5ECC177CB4049A4DD2A085A93338C;3;s</NodeId>
-          <BrowseName>analysisValue_firstQuartile</BrowseName>
+          <BrowseName>AnalysisValue_FirstQuartile</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
           <IsReadOnly>false</IsReadOnly>
           <IsOptionalModellingRule>false</IsOptionalModellingRule>
+          <Value />
           <DataItemType>DataItem</DataItemType>
           <Low>0</Low>
           <High>0</High>
@@ -2175,12 +2176,13 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>552778FC0E6D4BFEB839836DCE272F1C;3;s</NodeId>
-          <BrowseName>analysisValue_interQuartileRange</BrowseName>
+          <BrowseName>AnalysisValue_InterQuartileRange</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
           <IsReadOnly>false</IsReadOnly>
           <IsOptionalModellingRule>false</IsOptionalModellingRule>
+          <Value />
           <DataItemType>DataItem</DataItemType>
           <Low>0</Low>
           <High>0</High>
@@ -2208,12 +2210,13 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>6D010664537B4D74A025BF55F9D5641C;3;s</NodeId>
-          <BrowseName>analysisValue_median</BrowseName>
+          <BrowseName>AnalysisValue_Median</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
           <IsReadOnly>false</IsReadOnly>
           <IsOptionalModellingRule>false</IsOptionalModellingRule>
+          <Value />
           <DataItemType>DataItem</DataItemType>
           <Low>0</Low>
           <High>0</High>
@@ -2241,12 +2244,13 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>13157A67F5224B5D9E49CB32B074A16C;3;s</NodeId>
-          <BrowseName>analysisValue_thirdQuartile</BrowseName>
+          <BrowseName>AnalysisValue_ThirdQuartile</BrowseName>
           <DataType>12;0;i</DataType>
           <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
           <IsReadOnly>false</IsReadOnly>
           <IsOptionalModellingRule>false</IsOptionalModellingRule>
+          <Value />
           <DataItemType>DataItem</DataItemType>
           <Low>0</Low>
           <High>0</High>
@@ -2257,7 +2261,7 @@
         </ExportDataItem>
         <ExportDataItem>
           <NodeId>F4C201DBF9354A0B811AB4378471A126;3;s</NodeId>
-          <BrowseName>lastUpdateTime</BrowseName>
+          <BrowseName>LastUpdateTime</BrowseName>
           <DataType>13;0;i</DataType>
           <IsHistorizing>true</IsHistorizing>
           <IsVolatile>false</IsVolatile>

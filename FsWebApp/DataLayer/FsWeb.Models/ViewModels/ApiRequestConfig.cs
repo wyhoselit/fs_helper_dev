@@ -20,7 +20,7 @@ namespace FsWeb.Models
         {
             PageSize= 10;
             Page = 1;
-            NumFormat = "##.#";
+            NumFormat = "0.#";
             Formula = "val";
             ReplaceSplit = "||";
             ColorRanges = new List<ColorRange>();

@@ -52,6 +52,8 @@
 
         private uint _updateRate;
 
+        private uint _webApiCacheSec;
+
         private string _webApiUrl;
 
         // worker thread
@@ -67,16 +69,26 @@
         public FsWebProvider()
         {
             _updateRate = 10;
+            _webApiCacheSec = 60;
+
             //read config.
-            _webApiUrl = WebAppHelper.GetWebUrlFromRegistry();
-            webAppHelper = new WebAppHelper(_webApiUrl);
+            try
+            {
+                _webApiUrl = WebAppHelper.GetWebUrlFromRegistry();
+                webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec);
+            }
+            catch (Exception exp)
+            {
+                Logger.Debug("Init Error", exp);
+            }
+
             this.PropertyChanged += FsWebProvider_PropertyChanged;
             _timer.Elapsed += _timer_Elapsed;
         }
 
         void FsWebProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            webAppHelper = new WebAppHelper(_webApiUrl);
+            webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec);
         }
 
         private void _timer_Elapsed(object sender, ElapsedEventArgs e)
@@ -99,7 +111,8 @@
                         {
                             //todo: need onvalue change property
                             changedItems.Add(dataItemSubscription.DataItem);
-                        }
+                        } 
+                        //changedItems.Add(dataItemSubscription.DataItem);
                     }
 
                     if (_isSuspended == false && _dataItemSubscriptions.Any())
@@ -111,7 +124,7 @@
                             //Update to db.
                             //OnDataItemsChanged(changedItems);
                             //all dataitem to update.
-                            OnDataItemsChanged(_dataItemSubscriptions.Select(d => d.DataItem).ToList());
+                            OnDataItemsChanged(changedItems.ToList());
                         }
                     }
                 }
@@ -256,6 +269,27 @@
             return SResult.Good;
         }
 
+        public uint WebApiCacheSec
+        {
+            get
+            {
+                return _webApiCacheSec;
+            }
+            set
+            {
+                if (value > 0)
+                {
+                    this.SetPropertyField("WebApiCacheSec", ref this._webApiCacheSec, value);
+                }
+                else
+                {
+                    throw SResult.Create(
+                       StatusCodes.BadInvalidArgument,
+                       "Cache sec must greater than 0.",
+                       value).Exception;
+                }
+            }
+        }
         public uint UpdateRate
         {
             get

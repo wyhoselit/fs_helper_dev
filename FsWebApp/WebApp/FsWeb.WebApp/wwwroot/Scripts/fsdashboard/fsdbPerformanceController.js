@@ -60,7 +60,7 @@
 
                 var total = pagination.totalCount ? pagination.totalCount : params.count();
 
-                vm.query = unescape(pagination.nextPageLink);
+                vm.query = unescape(pagination.currentPageLink);
                 params.total(total);
                 return data;
             }).$promise

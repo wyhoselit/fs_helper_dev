@@ -32,7 +32,12 @@
         public WebAppHelper(string baseUrl)
         {
             _baseUrl = baseUrl;
-            _cacheTime = TimeSpan.FromSeconds(3);
+            _cacheTime = TimeSpan.FromSeconds(60);
+        }
+        public WebAppHelper(string baseUrl, int cacheInSec)
+        {
+            _baseUrl = baseUrl;
+            _cacheTime = TimeSpan.FromSeconds(cacheInSec);
         }
 
         public OperationStatus GetData(string id)
@@ -46,7 +51,7 @@
                         return url.GetAsyncOperationStatus(query).Result;
                     },
                 _baseUrl + id,
-                this.CacheTime);
+                _cacheTime);
         }
 
         //public OperationStatus GetData(FsDashboardItem item)
@@ -101,40 +106,50 @@
 
         public static string GetWebUrlFromRegistry()
         {
-            var regHelper = new RegistryHelper();
-            var configFile = string.Empty;
-            var configFolder = string.Empty;
-            var webapiurl = string.Empty;
+            try
+            {
+                var regHelper = new RegistryHelper();
+                var configFile = string.Empty;
+                var configFolder = string.Empty;
+                var webapiurl = string.Empty;
 
-            var regStatus = regHelper.RegistryRead(Registry.LocalMachine, @"SOFTWARE\FsWebApp", "ConfigFile");
-            if (regStatus.Status)
-            {
-                configFile = regStatus.OperationID as string;
-            }
+                var regStatus = regHelper.RegistryRead(Registry.LocalMachine, @"SOFTWARE\FsWebApp", "ConfigFile");
+                if (regStatus.Status)
+                {
+                    configFile = regStatus.OperationID as string;
+                }
 
-            regStatus = regHelper.RegistryRead(Registry.LocalMachine, @"SOFTWARE\FsWebApp", "ConfigFolder");
-            if (regStatus.Status)
-            {
-                configFolder = regStatus.OperationID as string;
-            }
-            if (configFile.IsEmpty() || configFolder.IsEmpty())
-            {
+                regStatus = regHelper.RegistryRead(Registry.LocalMachine, @"SOFTWARE\FsWebApp", "ConfigFolder");
+                if (regStatus.Status)
+                {
+                    configFolder = regStatus.OperationID as string;
+                }
+                if (configFile.IsEmpty() || configFolder.IsEmpty())
+                {
+                    return webapiurl;
+                }
+
+                var configPath = Path.Combine(configFolder, configFile);
+                if (!File.Exists(configPath))
+                {
+                    return webapiurl;
+                }
+
+                var config = configPath.ReadJsonFile<WebAppConfig>();
+                if (config.IsNotNull())
+                {
+                    return "http://{0}:{1}".FormatString(config.Host, config.Port);
+                }
+
                 return webapiurl;
             }
-
-            var configPath = Path.Combine(configFolder, configFile);
-            if (!File.Exists(configPath))
+            catch (Exception exp)
             {
-                return webapiurl;
+              
+                Logger.Error("Read Registry Error",exp);
+                return "";
             }
-
-            var config = configPath.ReadJsonFile<WebAppConfig>();
-            if (config.IsNotNull())
-            {
-                return "http://{0}:{1}".FormatString(config.Host, config.Port);
-            }
-
-            return webapiurl;
+            
         }
 
         #region PropertyChanged

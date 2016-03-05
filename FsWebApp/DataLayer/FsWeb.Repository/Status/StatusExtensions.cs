@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 
 namespace FsWeb.Repository.Status
 {
+    using System.IO;
+
     using Foreshow.Helper;
 
     using FsDashboard.Model.status;
@@ -29,8 +31,31 @@ namespace FsWeb.Repository.Status
             return browseName.ToList();
         }
 
-        
+        public static ExportType GetExportTypeFromFile(this string filePath)
+        {
+            try
+            {
+                var xml = File.ReadAllText(filePath);
+                var exportType = xml.ParseXML<ExportType>();
+                return exportType;
+            }
+            catch (Exception)
+            {
+                return new ExportType();
+            }
+        }
 
-
+        public static ExportType GetExportTypeFromString(this string xmlString)
+        {
+            try
+            {
+                var exportType = xmlString.ParseXML<ExportType>();
+                return exportType;
+            }
+            catch (Exception)
+            {
+                return new ExportType();
+            }
+        }
     }
 }

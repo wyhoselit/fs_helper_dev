@@ -36,7 +36,7 @@
         public FsDashboardItem(ref WebAppHelper webAppHelper, string id)
         {
             _webAppHelper = webAppHelper;
-            DisplayName = id.Split('/')[1];
+            DisplayName = id.Split("?")[0].GetFileName();  // id.Split('/')[1];
             Id = id;
             Quality = 0;
         }
@@ -61,6 +61,8 @@
                     Logger.Warn("cannot get ".Add(Id, opData.ToJsonNullIgnore()));
                     return isModified;
                 }
+                //Logger.Debug("check this:" + this.ToJson());
+                //:{"displayName":"sdata","value":"327 D+","id":"/sdata/performance/topNPerfAnalysisView/PerformanceView_8.ModificationTimeDisplay?title=CPU Usage&serviceName=CpuLoaded&unit=%&replace=:PROCESSOR.*","quality":0,"timeStamp":"2015-04-14T07:38:51Z","hasInitialValue":false,"guaranteedDelivery":false,"itemType":null,"hasInitialSubscriptionChange":false,"status":0,"mappingId":101}
 
                 var dataItem = opData.Data.ToString().FromJson<StatusDataItem>();
 
@@ -72,20 +74,29 @@
                 //    return isModified;
                 //}
                 ////todo: need onvalue change property
+                
+                //demo
 
-                if (!this.TimeStamp.IsEqual(dataItem.TimeStamp))
-                {
-                    isModified = true;
-                }
+                //if (!this.TimeStamp.IsEqual(dataItem.TimeStamp))
+                //{
+                //    isModified = true;
+                //}
                 if (!this.Value.IsEqual(dataItem.Value))
                 {
                     isModified = true;
-                    Logger.Debug("Value Update for ".Add(Id, dataItem.Value.ToJsonNullIgnore()));
 
+                }
+
+                if (isModified)
+                {
+                    Logger.Debug("Value Update for ".Add(Id, dataItem.Value.ToJsonNullIgnore()));
                 }
                 this.Value = dataItem.Value;
                 //this.DisplayName = dataItem.DisplayName;
-                this.TimeStamp = dataItem.TimeStamp;
+                //demo
+                this.TimeStamp = DateTime.Now; //dataItem.TimeStamp;
+
+
                 return isModified;
             }
             catch (Exception exp)

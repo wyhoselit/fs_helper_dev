@@ -169,7 +169,7 @@ foreach (var item in filesToCleanup)
     <CosturaCleanup Config="FodyWeavers.xml" Files="@(ReferenceCopyLocalPaths->'$(OutDir)%(DestinationSubDirectory)%(Filename)%(Extension)')" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)\..\Release.Packages\FsWebProvider\DataProviderAssemblies\"
+    <PostBuildEvent>xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)\..\Release.Packages\FsWebProvider\Fsdashboard\DataProviderAssemblies\"
 
 </PostBuildEvent>
   </PropertyGroup>

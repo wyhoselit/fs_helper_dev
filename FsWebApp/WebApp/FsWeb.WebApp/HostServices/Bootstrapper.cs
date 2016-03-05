@@ -92,37 +92,38 @@
 
         public Response LogRequest(NancyContext ctx)
         {
-            Logger.Debug("************ Request ************");
-            Logger.Debug("{0} - {1}".FormatString(ctx.Request.Method, ctx.Request.Path));
-            Logger.Debug("************ Headers ************");
-            Logger.Debug(ctx.Request.Headers.ToJsonNullIgnore());
-            Logger.Debug("************  Body ************");
-            using (var reader = new StreamReader(ctx.Request.Body))
-            {
-                var content = reader.ReadToEnd();
-                Logger.Debug(HttpUtility.UrlDecode(content));
-            }
-            ctx.Request.Body.Position = 0;
+            //Logger.Debug("************ Request ************");
+            Logger.Debug("Request: {0} - {1}".FormatString(ctx.Request.Method, ctx.Request.Path));
+            //Logger.Debug("************ Headers ************");
+            //Logger.Debug(ctx.Request.Headers.ToJsonNullIgnore());
+            //Logger.Debug("************  Body ************");
+            //using (var reader = new StreamReader(ctx.Request.Body))
+            //{
+            //    var content = reader.ReadToEnd();
+            //    Logger.Debug(HttpUtility.UrlDecode(content));
+            //}
+            //ctx.Request.Body.Position = 0;
             return null;
         }
 
         private void LogResponse(NancyContext ctx)
         {
-            Logger.Debug("************  Response ************ ");
+            //Logger.Debug("************  Response ************ ");
 
-            var stream = new MemoryStream();
-
+            
             ctx.Response.WithHeader("Access-Control-Allow-Origin", "*")
                 .WithHeader("Access-Control-Allow-Methods", "POST,GET")
                 .WithHeader("Access-Control-Allow-Headers", "Accept, Origin, Content-type");
-            ctx.Response.Contents.Invoke(stream);
+            //var stream = new MemoryStream();
 
-            stream.Position = 0;
-            using (var reader = new StreamReader(stream))
-            {
-                var content = reader.ReadToEnd();
-                Logger.Debug(content.TruncString(200));
-            }
+            //ctx.Response.Contents.Invoke(stream);
+
+            //stream.Position = 0;
+            //using (var reader = new StreamReader(stream))
+            //{
+            //    var content = reader.ReadToEnd();
+            //    Logger.Debug(content.TruncString(200));
+            //}
         }
 
         private void StopWatchStop(NancyContext ctx)
