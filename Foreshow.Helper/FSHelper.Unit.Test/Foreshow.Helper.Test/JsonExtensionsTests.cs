@@ -21,8 +21,8 @@ namespace Foreshow.Helper.Tests
 
             string jsonInput = @"
             {
-                ""car"": {
-                    ""type"": [{
+                ""Car"": {
+                    ""Type"": [{
                         ""sedan"": {
                             ""make"": ""honda"",
                             ""model"": ""civic""

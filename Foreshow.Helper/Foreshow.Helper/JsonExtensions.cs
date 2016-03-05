@@ -134,11 +134,11 @@
         }
 
         public static Dictionary<string, string> ParseJsonProperties(
-            this object jObject,
+            this object obj,
             string paramName = "",
             string splitWith = ".")
         {
-            return JObject.Parse(jObject.ToJson()).ParseJsonProperties(paramName, splitWith);
+            return obj.ToJObject().ParseJsonProperties(paramName, splitWith);
         }
 
         public static Dictionary<string, string> ParseJsonProperties(
@@ -146,7 +146,7 @@
             string paramName = "",
             string splitWith = ".")
         {
-            return JObject.Parse(jsonString).ParseJsonProperties(paramName, splitWith);
+            return jsonString.ToJObject().ParseJsonProperties(paramName, splitWith);
         }
 
         public static Dictionary<string, string> ParseJsonProperties(
@@ -218,6 +218,7 @@
             paramName = currentParamName;
             return jsonKeyValues;
         }
+
         /// <summary>
         ///     To the formatting.
         /// </summary>
@@ -240,6 +241,10 @@
             }
         }
 
+        public static JObject ToJObject(this object obj)
+        {
+            return JObject.FromObject(obj);
+        }
         /// <summary>
         ///     To the json.
         /// </summary>

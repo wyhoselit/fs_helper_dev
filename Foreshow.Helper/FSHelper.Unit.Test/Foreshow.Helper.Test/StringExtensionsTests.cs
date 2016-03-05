@@ -1,4 +1,6 @@
-﻿ // --------------------------------------------------------------------------------------------------------------------
+﻿using Foreshow.Helper;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+ // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="StringExtensionsTests.cs" company="">
 //   
 // </copyright>
@@ -90,6 +92,24 @@ namespace Foreshow.Helper.Tests
             Type t = ItemType;
             Console.WriteLine(Convert.ChangeType("", t));
             Console.WriteLine(Convert.ChangeType("1", t));
+        }
+
+        [TestMethod()]
+        public void SplitQuoteTest()
+        {
+            Console.WriteLine("test dets cjkldw sdf".SplitQuote().ToJson());
+
+            Console.WriteLine(@"test dets ""cjkldw sdf""".SplitQuote().ToJson());
+
+        }
+
+        [TestMethod()]
+        public void SplitRegTest()
+        {
+            Console.WriteLine("test dets cjkldw sdf".SplitReg().ToJson());
+
+            Console.WriteLine(@"test dets ""cjkldw sdf""".SplitReg().ToJson());
+            Console.WriteLine(@"test dets (cjkldw sdf)".SplitReg().ToJson());
         }
     }
 }
