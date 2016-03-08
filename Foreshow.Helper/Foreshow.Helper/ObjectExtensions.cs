@@ -37,6 +37,33 @@ namespace Foreshow.Helper
     public static class ObjectExtensions
     {
 
+        public static object CreateDataShapedObject(this Object source, params string[] lstOfFields)
+        {
+
+            if (lstOfFields.IsNull() || !lstOfFields.Any())
+            {
+                return source;
+            }
+            else
+            {
+                
+                // create a new ExpandoObject & dynamically create the properties for this object
+
+                ExpandoObject objectToReturn = new ExpandoObject();
+                foreach (var field in lstOfFields)
+                {
+                    // need to include public and instance, b/c specifying a binding flag overwrites the
+                    // already-existing binding flags.
+
+                    var fieldValue = source.GetPropertyValue(field);
+                    // add the field to the ExpandoObject
+                    ((IDictionary<String, Object>)objectToReturn).Add(field, fieldValue);
+                }
+
+                return objectToReturn;
+            }
+        }
+
         public static Version GetVersion(this Assembly assembly)
         {
             // assembly = Assembly.GetEntryAssembly();
@@ -358,27 +385,31 @@ namespace Foreshow.Helper
 
                 foreach (var s in propertyName.Split('.'))
                 {
+                    object matchObj = null;
 
                     if (s.Match(@"^(.*)\[(\d+)\]|(.*)_(\d+)"))
                     {
-                        obj = obj.GetEnumerablePropertyValue(s);
+                        matchObj = obj.GetEnumerablePropertyValue(s);
                     }
                     else
                     {
                         var prop = obj.GetType().GetProperty(s, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.IgnoreCase);
                         if (prop.IsNotNull())
                         {
-                            obj = prop.GetValue(obj, null);
+                            matchObj = prop.GetValue(obj, null);
                         }
                         if (prop.IsNull())
                         {
                             var type = obj.GetType().GetField(s, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.IgnoreCase);
                             if (type.IsNotNull())
-                                obj = type.GetValue(obj);
+                                matchObj = type.GetValue(obj);
                         }
                         
                     }
-                    if (obj.IsNull()) return null;
+                    //no property match @ current.
+                    if (matchObj.IsNull()) return null;
+                    obj = matchObj;
+
                 }
                 if (obj.IsNotNull())
                 {
@@ -386,7 +417,7 @@ namespace Foreshow.Helper
                 } 
                     
 
-                return obj;
+                return null;
                 
                 //http://stackoverflow.com/questions/264745/bindingflags-ignorecase-not-working-for-type-getproperty
                 

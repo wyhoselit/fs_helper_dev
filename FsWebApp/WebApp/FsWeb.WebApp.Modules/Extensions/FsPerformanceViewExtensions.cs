@@ -6,6 +6,7 @@
     using System.Linq;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
 
     using FsDashboard.Model.ViewModel;
 
@@ -111,6 +112,21 @@
         //               : value.GetBlendedColor(analysisVal.Max, config.ColorRangeScheme[1], config.ColorRangeScheme[2]);
         //}
 
+        public static AnalysisValue ApplyFormat(this AnalysisValue analysisValue, ApiRequestConfig config)
+        {
+            foreach (var propertyInfo in analysisValue.GetAllPropertInfo())
+            {
+                if (propertyInfo.CanWrite && propertyInfo.PropertyType == typeof(double))
+                {
+                    double num = propertyInfo.GetValue(analysisValue , null).ToString().ParseOrDefault<double>();
+                    num =  num.ToString(config.NumFormat).ParseOrDefault(num);
+
+                    propertyInfo.SetValue(analysisValue,num,null);
+                }
+            }
+            return analysisValue;
+        }
+
         public static List<FsPerformanceView> ApplyColor(
             this List<FsPerformanceView> perfViews,
             ApiRequestConfig config)
@@ -119,7 +135,9 @@
                 p =>
                     {
                         p.ValueColor = p.Value.GetValueColor(config);
-
+                        //apply numformat
+                        double num = p.Value;
+                        p.Value = p.Value.ToString(config.NumFormat).ParseOrDefault(num);
                         return p;
                     }).ToList();
         }

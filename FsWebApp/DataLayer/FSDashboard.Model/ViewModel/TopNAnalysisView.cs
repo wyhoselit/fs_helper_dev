@@ -101,6 +101,8 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public List<FsPerformanceView> PerformanceView { get; set; }
 
+
+        public List<object> TopNArray { get; set; } 
         /// <summary>
         ///     Gets or sets the alert analysis view.
         /// </summary>

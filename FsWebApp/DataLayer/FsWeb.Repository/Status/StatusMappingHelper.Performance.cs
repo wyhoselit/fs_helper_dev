@@ -135,7 +135,7 @@
                                         serverPath,
                                         s.MultipleReplace(replacePath) + "/Value")
                                     .MultipleReplace(finalFixed),
-                                DataProviderBrowsePath = Path.Combine(dpPath, s) + "?" + query
+                                DataProviderBrowsePath = dpPath + "?" + query + "@@" + s.Replace("PerformanceView", "TopNArray")
                             })
                     .ToList();
             if (browseList.IsNull())

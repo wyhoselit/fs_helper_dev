@@ -110,5 +110,17 @@ namespace Foreshow.Helper.Tests
             }
 
         }
+
+        [TestMethod()]
+        public void CheckAbsoluteUriTest()
+        {
+            var baseUrl = "http://localhost:55555";
+
+            Assert.AreEqual(true,  baseUrl.CheckAbsoluteUri() );
+            Assert.AreEqual(true, (baseUrl+ "/test").CheckAbsoluteUri());
+            Assert.AreEqual(true, (baseUrl+ "/test?test").CheckAbsoluteUri());
+            Assert.AreEqual(true, (baseUrl+"/test/templ.dwe,gklewer,sdjfle?test@@getvalue").CheckAbsoluteUri());
+
+        }
     }
 }

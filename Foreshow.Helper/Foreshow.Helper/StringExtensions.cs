@@ -1022,11 +1022,18 @@ namespace Foreshow.Helper
         public static List<string> SplitQuote(this string input, string splitby = " ")
         {
             //tring input = "one \"two two\" three \"four four\" five six";
+            var replace = new char[] { '"', '\'' };
             var parts =
-                Regex.Matches(input, @"[\""].+?[\""]|[^ ]+")
+                Regex.Matches(input, @"[\""'].+?[\""']|[^ ]+")
                     .Cast<Match>()
-                    .Select(m => m.Value.TrimStart('"').TrimEnd('"'))
+                    .Select(m => m.Value.Trim(replace))
                     .ToList();
+
+            //var parts =
+            //    Regex.Matches(input, @"[\""].+?[\""]|[^ ]+")
+            //        .Cast<Match>()
+            //        .Select(m => m.Value.TrimStart('"').TrimEnd('"'))
+            //        .ToList();
             return parts;
         }
 
@@ -1034,8 +1041,12 @@ namespace Foreshow.Helper
         {
             if (splitter.IsEmpty()) return new []{str};
             //http://stackoverflow.com/questions/4780728/regex-split-string-preserving-quotes/4780801#4780801
+            var replace = new char[] { '"', '\'', '[', ']', '(', ')', '|','#'};
+
             return 
-                Regex.Split(str, "(?<=^[^\"]*(?:\"[^\"]*\"[^\"]*)*)"+splitter+"(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
+                Regex.Split(str, "(?<=^[^\"]*(?:\"[^\"]*\"[^\"]*)*)"+splitter+"(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)")
+                .Select(s => s.Trim(replace))
+                .ToArray();
                 // (?<=      # Assert that it's possible to match this before the current position (positive lookbehind):
                 // ^        # The start of the string
                 // [^"]*    # Any number of non-quote characters
@@ -1308,7 +1319,7 @@ namespace Foreshow.Helper
             return (org.Length > threshold) ? org.Substring(0, threshold) + "..." : org;
         }
 
-        public static string TruncStringWithLast(this string org, int threshold, int last)
+        public static string TruncStringWithLast(this string org, int threshold, int last=5)
         {
             try
             {

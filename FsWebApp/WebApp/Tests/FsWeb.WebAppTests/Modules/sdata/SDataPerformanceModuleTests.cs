@@ -26,6 +26,9 @@
     using Nancy;
     using Nancy.Testing;
 
+    using Newtonsoft.Json;
+    using Newtonsoft.Json.Linq;
+
     #endregion
 
     [TestClass]
@@ -62,6 +65,24 @@
             _browser = new Browser(bootStrapper);
         }
 
+        [TestMethod]
+        public async Task GettopNPerfViewTest()
+        {
+            var response = _browser.Get("/sdata/performance/topNPerfView");
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            //
+            Console.WriteLine(response.Body.AsString());
+
+
+            var dataItem = response.Body.AsString().FromJson<StatusDataItem>();
+
+            var data = dataItem.Value.ToString();
+            var dataDic = data.FromJson<string[,]>();
+
+            Console.WriteLine(dataDic.ToJson());
+
+        }
+
 
         [TestMethod]
         public async Task GettopNPerfAnalysisViewTest()
@@ -77,11 +98,13 @@
             var data = dataItem.Value.ToString().FromJson<TopNPerfAnalysisView>();
             
             Console.WriteLine(data.TotalCount);
-            foreach (var perfView in data.PerformanceView.Take(10))
-            {
+            //foreach (var perfView in data.PerformanceView.Take(10))
+            //{
                 
-                Console.WriteLine(perfView.ToJsonNullIgnore());
-            }
+            //    Console.WriteLine(perfView.ToJsonNullIgnore());
+            //}
+
+            Console.WriteLine(data.TopNArray.ToJson());
             
         }
         [TestMethod]
@@ -360,19 +383,56 @@
         public async Task GettopNPerfAnalysisViewValueFormatTest()
         {
             var response = _browser.Get(
-                "/sdata/performance/topNPerfAnalysisView/"
+                "/sdata/performance/topNPerfAnalysisView"
                 //+"performanceView_2.ObjectName,performanceView_2.fullName,performanceView_2.Value"
                 //+ "maintenanceCount"
-                + "performanceView_2.Value"
+                //+ "performanceView_2.Value"
                 , with =>
                 {
                     with.HttpRequest();
                     with.Query("sort", "-value,-modificationTime");
                     with.Query("title", "CPU Usage");
-                    with.Query("serviceName", "CpuLoaded");
+                    //with.Query("serviceName", "CpuLoaded");
                     with.Query("unit", "%");
                     with.Query("numFormat","0.#");
-                    with.Query("replace", ":PROCESSOR.*");
+                    with.Query("formula","100-v");
+                    //with.Query("replace", ":PROCESSOR.*");
+
+                    //with.Query("pagesize", "100");
+                });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response
+                                        .Body
+                                        .AsString()
+                                        .FromJson<StatusDataItem>();
+            //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+
+            var data = dataItem.Value.ToString();
+
+            Console.WriteLine(data);
+
+        }
+
+        [TestMethod]
+        public async Task GettopNPerfAnalysisViewValueFormat2Test()
+        {
+            var response = _browser.Get(
+                "/sdata/performance/topNPerfAnalysisView"
+                //+"performanceView_2.ObjectName,performanceView_2.fullName,performanceView_2.Value"
+                //+ "maintenanceCount"
+                //+ "performanceView_2.Value"
+                , with =>
+                {
+                    with.HttpRequest();
+                    with.Query("sort", "-value,-modificationTime");
+                    with.Query("title", "CPU Usage");
+                    //with.Query("serviceName", "CpuLoaded");
+                    //with.Query("unit", "%");
+                    with.Query("objectName", @"""Free Space \(%\)""");
+                    with.Query("numFormat", "0.#");
+                    with.Query("formula", "100 - v");
+                    //with.Query("replace", ":PROCESSOR.*");
 
                     //with.Query("pagesize", "100");
                 });

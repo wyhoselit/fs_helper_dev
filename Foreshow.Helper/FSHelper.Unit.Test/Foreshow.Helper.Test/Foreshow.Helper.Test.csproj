@@ -61,6 +61,7 @@
     <Compile Include="DB\SqlHelperTests.cs" />
     <Compile Include="DoubleRangeTests.cs" />
     <Compile Include="HttpClientExtensionsTests.cs" />
+    <Compile Include="IEnumerableExtensionsTests.cs" />
     <Compile Include="IntExtensionsTests.cs" />
     <Compile Include="JsonExtensionsTests.cs" />
     <Compile Include="ObjectExtensionsTests.cs" />

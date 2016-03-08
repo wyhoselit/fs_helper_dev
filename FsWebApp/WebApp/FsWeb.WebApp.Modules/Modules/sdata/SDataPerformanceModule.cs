@@ -19,6 +19,8 @@
     using System.Reflection;
     using System.Text.RegularExpressions;
 
+    using FsWeb.Repository.Status;
+
     #endregion
 
     public class SDataPerformanceModule : NancyModule
@@ -40,11 +42,14 @@
                     var dataItem = new StatusDataItem();
                     requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
 
-                    var perfView = fsDbRepo.GetFsPerformanceViews(filter).AsQueryable().ApplySort(requestConfig.Sort);
+                    var perfView = fsDbRepo
+                        .GetFsPerformanceViews(filter).AsQueryable()
+                        .ApplySort(requestConfig.Sort);
+                    
                     var totalCount = perfView.Count();
                     if (!perfView.Any())
                     {
-                        dataItem.Value = new List<FsPerformanceView>();
+                        dataItem.Value = (new List<FsPerformanceView>()).ToArray();
 
                         return Response.AsJson(dataItem, HttpStatusCode.NoContent);
                     }
@@ -55,14 +60,15 @@
                     requestConfig = requestConfig
                                                 .ApplyColorSchema(webAppRepo)
                                                 .ApplyColorRange(analysisValue);
-
+                    
                     dataItem.Value =
                         perfView
                             .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
                             .ToList()
                             .ApplyReplace(requestConfig)
-                            .ApplyColor(requestConfig);
+                            .ApplyColor(requestConfig)
+                            .DataShapedObject(requestConfig.Fields);
 
                     return Response
                         .AsJson(dataItem)
@@ -92,11 +98,14 @@
                     {
                         return Response.AsJson(analysisView, HttpStatusCode.NoContent);
                     }
+                    analysisView.Title = requestConfig.Title;
 
                     var totalCount = analysisView.PerformanceView.Count();
                     requestConfig = requestConfig
                             .ApplyColorSchema(webAppRepo)
                             .ApplyColorRange(analysisView.AnalysisValue);
+
+                    analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
 
                     analysisView.PerformanceView =
                         analysisView.PerformanceView.AsQueryable()
@@ -106,6 +115,26 @@
                             .ToList()
                             .ApplyReplace(requestConfig)
                             .ApplyColor(requestConfig);
+
+                    if (requestConfig.Fields.IsNotNull())
+                    {
+                        analysisView.TopNArray = analysisView
+                                                            .PerformanceView
+                                                            .DataShapedObject(requestConfig.Fields)
+                                                            ;
+                    }
+                    else
+                    {
+                        analysisView.TopNArray = analysisView
+                            .PerformanceView
+                            .DataShapedObject();
+                    }
+
+                    if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("PerformanceView")))
+                    {
+                        //default 
+                        analysisView.PerformanceView = new List<FsPerformanceView>();
+                    }
 
                     dataItem.TimeStamp = analysisView.LastUpdateTime;
                     dataItem.Value = analysisView;
@@ -195,7 +224,10 @@
                     requestConfig = requestConfig
                                                 .ApplyColorSchema(webAppRepo)
                                                 .ApplyColorRange(analysisView.AnalysisValue);
+                    
+                    analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
 
+                    
                     analysisView.PerformanceView =
                         analysisView.PerformanceView
                         .AsQueryable()
@@ -205,6 +237,18 @@
                             .ToList()
                             .ApplyReplace(requestConfig)
                             .ApplyColor(requestConfig);
+                    if (requestConfig.Fields.IsNotNull())
+                    {
+                        analysisView.TopNArray = analysisView
+                                                            .PerformanceView
+                                                            .DataShapedObject(requestConfig.Fields);
+                    }
+                    else
+                    {
+                        analysisView.TopNArray = analysisView
+                                                            .PerformanceView
+                                                            .DataShapedObject();
+                    }
 
                     object propValue = null;
                     Logger.Debug("GetProp:" + getProp);
@@ -231,49 +275,12 @@
                         //throw;
                     }
                    
-
-                    //if (getProp.Match("valueColor"))
-                    //{
-                    //    requestConfig = requestConfig
-                    //                                .ApplyColorSchema(webAppRepo)
-                    //                                .ApplyColorRange(analysisView.AnalysisValue);
-
-                    //    double value = (double) analysisView.GetPropertyValue(getProp.Replace("valuecolor","value"));
-                    //    propValue = value.GetValueColor(requestConfig);
-                    //}
-                    //else
-                    //{
-                    //    propValue = analysisView.GetPropertyValue(getProp);
-                    //}
-
-                    //    if (propValue is string)
-                    //    {
-                    //        propValue = propValue.ToString()
-                    //            .MultipleReplace(requestConfig.Replace.ReplaceDictionary(requestConfig.ReplaceSplit));
-                    //    }
-
                     if (propValue.IsNull())
                     {
                         dataItem.Value = -1;
                         return Response.AsJson(dataItem, HttpStatusCode.BadRequest);
                     }
 
-                    if (propValue.IsNumeric())
-                    {
-                        //formula
-                        if (!requestConfig.NumFormat.IsEmpty())
-                        {
-                            try
-                            {
-                                double num = propValue.ToString().ParseOrDefault<double>();
-                                propValue = num.ToString(requestConfig.NumFormat).ParseOrDefault(num);
-                            }
-                            catch (Exception)
-                            {
-                             }
-                            
-                        }
-                    }
                     if (propValue is DateTime)
                     {
                         dataItem.DisplayName = ((DateTime)propValue).ToRelativeShortString();
@@ -282,8 +289,14 @@
                     {
                         propValue = (propValue as List<FsPerformanceView>).ToArray();
                     }
+
+                    
                     dataItem.TimeStamp = analysisView.LastUpdateTime;
+                    
                     dataItem.Value = propValue;
+                    
+
+                   
                     //dataItem.ItemType = propValue.GetType();
                     return Response.AsJson(dataItem)
                        .WithHeader(

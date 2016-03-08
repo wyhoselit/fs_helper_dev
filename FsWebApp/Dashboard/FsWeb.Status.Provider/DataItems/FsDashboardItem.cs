@@ -47,10 +47,10 @@
             // todo: update from scriptions.
             try
             {
-                if (!_webAppHelper.CanConnect)
-                {
-                    return false;
-                }
+                //if (!_webAppHelper.CanConnect)
+                //{
+                //    return false;
+                //}
 
                 var isModified = false;
 
@@ -63,9 +63,23 @@
                 }
                 //Logger.Debug("check this:" + this.ToJson());
                 //:{"displayName":"sdata","value":"327 D+","id":"/sdata/performance/topNPerfAnalysisView/PerformanceView_8.ModificationTimeDisplay?title=CPU Usage&serviceName=CpuLoaded&unit=%&replace=:PROCESSOR.*","quality":0,"timeStamp":"2015-04-14T07:38:51Z","hasInitialValue":false,"guaranteedDelivery":false,"itemType":null,"hasInitialSubscriptionChange":false,"status":0,"mappingId":101}
-
-                var dataItem = opData.Data.ToString().FromJson<StatusDataItem>();
-
+                var dataItem = new StatusDataItem();
+                try
+                {
+                    dataItem = opData.Data as StatusDataItem;
+                    if (dataItem.IsNull())
+                    {
+                        Logger.Warn("No dataItem :".Add(
+                            opData.ToJsonNullIgnore()));
+                    }
+                }
+                catch (Exception exp )
+                {
+                    Logger.Error("Get Data Error".Add(
+                        opData.ToJsonNullIgnore()),exp);
+                }
+                
+                
                 //// getdata;
                 //var thisVal = this.dashboardRepo.GetDashboardDataItem(Id);
                 //if (thisVal.IsNull() || thisVal.Value.IsNull())
@@ -89,11 +103,11 @@
 
                 if (isModified)
                 {
-                    Logger.Debug("Value Update for ".Add(Id, dataItem.Value.ToJsonNullIgnore()));
+                    Logger.Debug("Value Update for ".Add(Id, dataItem.Value.ToJsonNullIgnore().TruncStringWithLast(500,50)));
                 }
                 this.Value = dataItem.Value;
                 //this.DisplayName = dataItem.DisplayName;
-                //demo
+                //demo if same datetime not update value.
                 this.TimeStamp = DateTime.Now; //dataItem.TimeStamp;
 
 

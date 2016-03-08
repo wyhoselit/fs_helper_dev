@@ -14,6 +14,8 @@ namespace Foreshow.Helper.Tests
     #region
 
     using System;
+    using System.Linq;
+    using System.Text.RegularExpressions;
 
     using Foreshow.Helper.Model;
 
@@ -106,10 +108,36 @@ namespace Foreshow.Helper.Tests
         [TestMethod()]
         public void SplitRegTest()
         {
+            var str = @"test dets ""cjkldw sdf""";
+            str = @"test dets 'cjkldw sdf'";
+            var splitter = " ";
+            var replace = new char[] { '"', '\'', '[', ']', '(', ')', '|','#'};
+
+           var rp =  Regex.Split(str, "(?<=^[^\"]*(?:\"[^\"]*\"[^\"]*)*)" + splitter + "(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
+            foreach (var s in rp)
+            {
+                Console.WriteLine(s+":"+s.Trim(replace));
+            }
+
+
             Console.WriteLine("test dets cjkldw sdf".SplitReg().ToJson());
 
             Console.WriteLine(@"test dets ""cjkldw sdf""".SplitReg().ToJson());
             Console.WriteLine(@"test dets (cjkldw sdf)".SplitReg().ToJson());
+
+        }
+
+        [TestMethod()]
+        public void SplitSingleQuoteTest()
+        {
+            string input = "one 'two two' three \"four four\" five six";
+            var replace = new char[] { '"','\'' };
+            var parts =
+                Regex.Matches(input, @"[\""'].+?[\""']|[^ ]+")
+                    .Cast<Match>()
+                    .Select(m => m.Value.Trim(replace))
+                    .ToList();
+            Console.WriteLine(parts.ToJson());
         }
     }
 }

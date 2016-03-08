@@ -9,11 +9,65 @@ namespace Foreshow.Helper.Tests
 {
     using Foreshow.Helper.Model;
 
+    using Newtonsoft.Json;
     using Newtonsoft.Json.Linq;
 
     [TestClass()]
     public class JsonExtensionsTests
     {
+
+        [TestMethod]
+        public void JsonMultiDArrayTest()
+        {
+            string[,] famousCouples = new string[,]
+                                                      {
+                                                        { "Adam", "Eve" },
+                                                        { "Bonnie", "Clyde" },
+                                                        { "Donald", "Daisy" },
+                                                        { "Han", "Leia" }
+                                                      };
+            Console.WriteLine(famousCouples.ToJson());
+
+            string json = JsonConvert.SerializeObject(famousCouples, Formatting.Indented);
+            Console.WriteLine(json);
+            // [
+            //   ["Adam", "Eve"],
+            //   ["Bonnie", "Clyde"],
+            //   ["Donald", "Daisy"],
+            //   ["Han", "Leia"]
+            // ]
+
+            string[,] deserialized = JsonConvert.DeserializeObject<string[,]>(json);
+
+            Console.WriteLine(deserialized[3, 0] + ", " + deserialized[3, 1]);
+
+        }
+
+        [TestMethod]
+        public void Json2DArrayTest()
+        {
+            string jsonInput = @"
+            {
+                ""Car"": {
+                    ""Type"": [{
+                        ""sedan"": {
+                            ""make"": ""honda"",
+                            ""model"": ""civic""
+                        }
+                    },
+                    {
+                        ""coupe"": {
+                            ""make"": ""ford"",
+                            ""model"": ""escort""
+                        }
+                    }]
+                }
+            }";
+            var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(jsonInput);
+            Console.WriteLine(dict.ToJson());
+
+        }
+
         [TestMethod()]
         public void ParseJsonPropertiesTest()
         {

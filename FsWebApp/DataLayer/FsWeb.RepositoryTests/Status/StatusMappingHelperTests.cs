@@ -68,7 +68,7 @@
             var helper = new StatusMappingHelper();
             var mapping = helper.TopNPerformanceAnalysisViewMapping(
                 assetPath ,
-                dpPath: "/sdata/performance/topNPerfAnalysisView/",
+                dpPath: "/sdata/performance/topNPerfAnalysisView",
                 query: query,
                 browseList: browsePath,
                 top: top);
@@ -109,25 +109,37 @@
                 "?title=CPU Usage"
                             + "&serviceName=Cpu"
                             + "&unit=%"
-                            + "&replace=:PROCESSOR.*",
+                            + "&replace=:PROCESSOR.*" 
+                            + "&pagesize=17",
                             savePath: Path.Combine(saveFolder, "TopNPerfData.csv")
                             ,top: 17
                             
                 );
-            
+
             CreatePerfAnalysisViewMapping(
                 assetPath + "/TopNAnalysisView/TopNTestData/",
                 "?title=Freespace To Usage"
-                    +@"&objectName=""Free+Space+\(%\)"""
-                           +"&formula=100-v"
-                            +@"&replace=.*\|(.*)||$1"
-                            +@"&replace=(.*?)\..*||$1",
-                            savePath: Path.Combine(saveFolder, "TopNTestData.csv")
+                    + "&objectName='Free Space .%'"
+                           + "&formula=100-v"
+                            + @"&replace=.*\|(.*)||$1"
+                            + @"&replace=(.*?)\..*||$1"
+                            + "&pagesize=20",
+                            savePath: Path.Combine(saveFolder, "TopNTestDataDebug.csv"),
+                            top: 20
                 );
 
 
-
-           
+            CreatePerfAnalysisViewMapping(
+                assetPath + "/TopNAnalysisView/TopNPercent/",
+                "?title=Memory Usage"
+                    + "&objectName=memory" 
+                    + "&unit=%"
+                    + @"&replace=:Mem(.*)Usage||($1)"
+                     +"&pagesize=17",
+                            savePath: Path.Combine(saveFolder, "TopNPercent.csv"),
+                            top:17
+                );
+            
         }
         private void SavetoFile(string path, string contents)
         {

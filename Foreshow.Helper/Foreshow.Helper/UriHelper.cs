@@ -14,6 +14,18 @@ namespace Foreshow.Helper
         ///http://stackoverflow.com/questions/659887/get-url-parameters-from-a-string-in-net
         /// 
 
+        ///
+        /// http://stackoverflow.com/questions/7578857/how-to-check-whether-a-string-is-a-valid-http-url
+        /// 
+        public static bool CheckAbsoluteUri(this string uriName)
+        {
+
+            Uri uriResult;
+            var result = Uri.TryCreate(uriName, UriKind.Absolute, out uriResult)
+                && (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps);
+            return result;
+        }
+
         public static Dictionary<string, string> DecodeQueryParameters(this Uri uri)
         {
             if (uri == null)

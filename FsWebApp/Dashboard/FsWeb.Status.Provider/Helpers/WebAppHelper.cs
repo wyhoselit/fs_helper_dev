@@ -3,6 +3,7 @@
     #region
 
     using System;
+    using System.Collections.Generic;
     using System.ComponentModel;
     using System.IO;
     using System.Reflection;
@@ -11,7 +12,7 @@
     using Foreshow.Helper.Model;
     using Foreshow.Helper.Windows;
 
-    using FsWeb.Status.Provider.DataItems;
+    using FsDashboard.Model.ViewModel;
 
     using log4net;
 
@@ -34,23 +35,98 @@
             _baseUrl = baseUrl;
             _cacheTime = TimeSpan.FromSeconds(60);
         }
+
         public WebAppHelper(string baseUrl, int cacheInSec)
         {
             _baseUrl = baseUrl;
             _cacheTime = TimeSpan.FromSeconds(cacheInSec);
         }
 
+        public OperationStatus GetServerData(string id)
+        {
+            var statusUrl = new StatusUrlFormat(_baseUrl, id);
+
+            return
+                _cacheData.GetOrSet(
+                    () =>
+                        {
+                            
+                            return statusUrl.BaseUrl.GetAsyncOperationStatus(statusUrl.Query).Result;
+                        },
+                    statusUrl.GetRequestId(),
+                    _cacheTime);
+        }
+
         public OperationStatus GetData(string id)
         {
+            var statusUrl = new StatusUrlFormat(_baseUrl, id);
+
             return _cacheData.GetOrSet(
                 () =>
                     {
-                        var query = id.GetQuery();
-                        var url = "{0}/{1}".FormatString(_baseUrl.TrimEnd('/'), id.GetUrl().TrimStart('/'));
+                        var result = GetServerData(id);
 
-                        return url.GetAsyncOperationStatus(query).Result;
+                        //no value.
+                        if (!result.Status)
+                        {
+                            return result;
+                        }
+
+                        if (statusUrl.GetValue.IsEmpty())
+                        {
+                            return result;
+                        }
+
+                        var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
+                        
+                        //get RequestValue
+                        if (dataItem.Value.ToString().IsEmpty())
+                        {
+                            result.Status = false;
+                            return result;
+                        }
+                        
+
+                        var resultDic = dataItem.Value.ToString().ParseJsonProperties();
+                        var allValue = new List<string>();
+                        string[,] resultArray =null;
+
+                        foreach (var valueKey in statusUrl.GetValue.Split(","))
+                        {
+                            if (resultDic.ContainsKey(valueKey))
+                            {
+                                var thisVal = resultDic[valueKey];
+                                if (thisVal.StartsWith("["))
+                                {
+                                    resultArray = thisVal.FromJson<List<Object>>().To2DArrayString();
+
+                                }
+                                allValue.Add(thisVal);
+                            }
+                            else
+                            {
+                                Logger.Warn(valueKey + " not Found");
+                            }
+                        }
+                        var returnData = new StatusDataItem()
+                                             {
+                                                 TimeStamp = dataItem.TimeStamp
+                                             };
+                        if (resultArray.IsNull())
+                        {
+                            returnData.Value = allValue.JoinFormat(" ", "");
+                        }
+                        else
+                        {
+                            returnData.Value = resultArray;
+                        }
+                        
+
+                        var getValue = new OperationStatus { Status = true, Data = returnData };
+
+                        return getValue;
                     },
-                _baseUrl + id,
+                statusUrl.GetUriId(),
                 _cacheTime);
         }
 
@@ -145,11 +221,9 @@
             }
             catch (Exception exp)
             {
-              
-                Logger.Error("Read Registry Error",exp);
+                Logger.Error("Read Registry Error", exp);
                 return "";
             }
-            
         }
 
         #region PropertyChanged

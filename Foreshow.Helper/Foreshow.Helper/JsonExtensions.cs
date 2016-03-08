@@ -16,7 +16,7 @@
 
     public static class JsonExtensions
     {
-        public static T FromJson<T>(this string jsonString) where T : new()
+        public static T FromJson<T>(this string jsonString) 
         {
             try
             {
@@ -26,16 +26,17 @@
                                                               new CamelCasePropertyNamesContractResolver
                                                               ()
                                                       };
-
-                return (jsonString.IsEmpty()) ? new T() : JsonConvert.DeserializeObject<T>(jsonString, settings);
+            //http://irisclasson.com/2012/09/07/stupid-question-39-why-cant-i-return-null-from-a-generic-method-and-what-should-i-return/
+                return (jsonString.IsEmpty()) ? default(T) : JsonConvert.DeserializeObject<T>(jsonString, settings);
             }
             catch (Exception ex)
             {
-                var optStatus = OperationStatus.CreateFromException("Json Deserialize Exception", ex);
-                return new T();
+                OperationStatus.CreateFromException("Json Deserialize Exception", ex);
+                return default(T); 
                 //return "Obj Type: {0}\nError: {1}\n".FormatString(jsonString , optStatus.ToJson());
             }
         }
+
 
         /// <summary>
         ///     Jsons to list.
@@ -56,7 +57,7 @@
             string paramName,
             string splitWith = ".")
         {
-            Dictionary<string, string> jsonKeyValues = new Dictionary<string, string>();
+            Dictionary<string, string> jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
 
             JArray jArray = (JArray)item.Value;
 
@@ -72,10 +73,20 @@
                     paramName = currentParamName;
 
                     paramName = paramName + "_" + i;
+                    
                     jsonKeyValues.Add(paramName, jArray.Values().ElementAt(i).ToString());
 
+                    var value = jArray[i].ToString();
+                    if (value.Substring(0, 1) == "[")
+                    {
+                        //todo: problem
+                    //http://stackoverflow.com/questions/18242429/how-to-deserialize-json-data
+                        //List<string[]> data = JsonConvert.DeserializeObject<List<string[]>>(jsonString);
+                       continue;
+                    }
+
                     JObject jo = new JObject();
-                    jo = JObject.Parse(jArray[i].ToString());
+                    jo = JObject.Parse(value);
                     IEnumerable<JProperty> jArrayEnum = jo.Properties();
 
                     foreach (JProperty jaItem in jArrayEnum)
@@ -122,7 +133,7 @@
 
         public static Dictionary<string, string> ParseJsonKeyValue(this JProperty item, string paramName)
         {
-            Dictionary<string, string> jsonKeyValues = new Dictionary<string, string>
+            Dictionary<string, string> jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase)
                                                            {
                                                                {
                                                                    paramName,
@@ -146,7 +157,17 @@
             string paramName = "",
             string splitWith = ".")
         {
-            return jsonString.ToJObject().ParseJsonProperties(paramName, splitWith);
+            //if (jsonString.StartsWith("{"))
+                return jsonString.FromJson<JObject>().ParseJsonProperties(paramName, splitWith);
+   
+            //if (jsonString.StartsWith("["))
+            //{
+            //    var jArray = JArray.Parse(jsonString);
+            //    foreach (var VARIABLE in jArray)
+            //    {
+                    
+            //    }
+            //}
         }
 
         public static Dictionary<string, string> ParseJsonProperties(
@@ -154,7 +175,7 @@
             string paramName = "",
             string splitWith = ".")
         {
-            Dictionary<string, string> jsonKeyValues = new Dictionary<string, string>();
+            Dictionary<string, string> jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
 
             //https://adevelopersnotes.wordpress.com/2013/11/10/parsing-json-to-key-value-pairs-with-json-net/
             IEnumerable<JProperty> jObject_Properties = jObject.Properties();
@@ -211,7 +232,7 @@
                 }
                 catch (Exception ex)
                 {
-                    throw;
+                    //throw;
                 }
             } // End of ForEach
 
@@ -243,7 +264,17 @@
 
         public static JObject ToJObject(this object obj)
         {
-            return JObject.FromObject(obj);
+            try
+            {
+                return JObject.FromObject(obj);
+            }
+            catch (Exception exp)
+            {
+                
+                throw new ArgumentOutOfRangeException(
+                    obj.ToJsonNullIgnore()+" cannot convert to JObject."
+                    ,exp);
+            }
         }
         /// <summary>
         ///     To the json.

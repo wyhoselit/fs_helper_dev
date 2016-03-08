@@ -30,5 +30,29 @@ namespace Foreshow.Helper.Tests
             Console.WriteLine(optStatus);
             Console.WriteLine(new OperationStatus().ToJson());
         }
+
+        [TestMethod()]
+        public void CreateDataShapedObjectTest()
+        {
+            var lines = new List<Line>();
+            lines.Add(new Line() { Id = 1, Name = "One", Age = 25 });
+            lines.Add(new Line() { Id = 2, Age = 35 });
+            lines.Add(new Line() { Id = 3, Name = "Three" });
+
+            foreach (var line in lines)
+            {
+                var range = line.CreateDataShapedObject("Name", "Ag");
+
+                Console.WriteLine(range.ToJson());
+            }
+            
+        }
+        class Line
+        {
+            public int Id { get; set; }
+            public string Name { get; set; }
+            public int Age { get; set; }
+        }
+
     }
 }

@@ -115,6 +115,7 @@
   <ItemGroup>
     <Compile Include="CustomRootPathProvider.cs" />
     <Compile Include="FunctionTests.cs" />
+    <Compile Include="Helpers\WebAppHelperTests.cs" />
     <Compile Include="HostServices\RazorConfigTests.cs" />
     <Compile Include="Modules\Api\ApiFsDashboardConfigModuleTests.cs" />
     <Compile Include="Modules\Api\ApiHealthStateModuleTests.cs" />
@@ -135,6 +136,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Dashboard\FsWeb.Status.Provider\FsWeb.Status.Provider.csproj">
+      <Project>{018F6EEF-DA37-42A1-A13B-3DF483EA1513}</Project>
+      <Name>FsWeb.Status.Provider</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>
