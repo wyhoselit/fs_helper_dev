@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 namespace FsWeb.RepositoryTests
 {
     using System.IO;
+    using System.Text.RegularExpressions;
+
+    using CsQuery.ExtensionMethods;
 
     using Foreshow.Helper;
 
@@ -41,36 +44,36 @@ namespace FsWeb.RepositoryTests
                 File.Delete(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath);
             }
 
-            var nagiosConnector = new NagiosConnectorConfigView
-            {
-                Active = true,
-                //CacheFolder = _webAppRepo.Configuration.WebAppCachePath.GetFolder(),
-                CacheDatabaseMinute = 2,
-                MysqlDatabase = "nagios",
-                MysqlServer = "localhost",
-                MysqlPort = 3306,
-                MysqlUsername = "nagios",
-                MysqlPassword = "nagios",
-                CollectHealthState = true
-            };
-            _webAppRepo.SaveNagiosConfiguration(nagiosConnector);
-            var scomConnector = new ScomConnectorConfiguration
-            {
-                Active = true,
-                ScomDbDataSource = ".",
-                ScomDbDatabase = "OperationsManagerTrend",
-                ScomDbIntegratedSerurity = false,
-                ScomDbUsername = "dashboard",
-                ScomDbPassword = "dashboard",
-                CollectPerformance = true
-            };
-            _webAppRepo.SaveScomConnectorConfig(scomConnector);
+            //var nagiosConnector = new NagiosConnectorConfigView
+            //{
+            //    Active = true,
+            //    //CacheFolder = _webAppRepo.Configuration.WebAppCachePath.GetFolder(),
+            //    CacheDatabaseMinute = 2,
+            //    MysqlDatabase = "nagios",
+            //    MysqlServer = "localhost",
+            //    MysqlPort = 3306,
+            //    MysqlUsername = "nagios",
+            //    MysqlPassword = "nagios",
+            //    CollectHealthState = true
+            //};
+            //_webAppRepo.SaveNagiosConfiguration(nagiosConnector);
+            //var scomConnector = new ScomConnectorConfiguration
+            //{
+            //    Active = true,
+            //    ScomDbDataSource = ".",
+            //    ScomDbDatabase = "OperationsManagerTrend",
+            //    ScomDbIntegratedSerurity = false,
+            //    ScomDbUsername = "dashboard",
+            //    ScomDbPassword = "dashboard",
+            //    CollectPerformance = true
+            //};
+            //_webAppRepo.SaveScomConnectorConfig(scomConnector);
 
             var netiqConnector = new NetiqConnectorConfiguration
             {
                 Active = true,
                 NetiqDbDataSource = ".",
-                NetiqDbDatabase = "QDBDemo",
+                NetiqDbDatabase = "QDBFPG",
                 NetiqDbIntegratedSerurity = false,
                 NetiqDbUsername = "dashboard",
                 NetiqDbPassword = "dashboard",
@@ -85,10 +88,63 @@ namespace FsWeb.RepositoryTests
         [TestMethod]
         public async Task GetFsDashboardPerfTest()
         {
-            var perfAnalysisView = _fsDashboardRepo.GetTopNPerformanceAnalysisView();
+            var perfAnalysisView = _fsDashboardRepo.GetFsPerformanceViews();
 
-            Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
-            Console.WriteLine(perfAnalysisView.TotalCount);
+            //Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
+            //Console.WriteLine(perfAnalysisView.TotalCount);
+            Console.WriteLine(perfAnalysisView.Count);
+
+            
+
+        }
+
+        [TestMethod]
+        public async Task GetFsDashboardWinrtPerfTest()
+        {
+            var filter = new FsDbPerformanceFilter()
+                             {
+                                 MonitorName = "FPG-WINRT.*Availability"
+                             };
+
+            var perfView = _fsDashboardRepo.GetFsPerformanceViews(filter);
+
+            //Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
+            //Console.WriteLine(perfAnalysisView.TotalCount);
+            Console.WriteLine(perfView.Count);
+            var pattern = @".*\(.*<Availability \((.*?)\)(.*?)>|.*\((.*?)\).*<Availability (.*?)>";
+
+                           
+            //FPG-WINRT(LE)_ERP-EnvTestU4r <Availability (LEAS13)Step 2: Run ERP env test report>
+            //FPG-WINRT(QS)_Notes-LeaveFormU1 <Availability Step 2: Select leave form function>
+
+            var winRtFormat = new List<object>();
+            perfView.Select(s => new { s.MonitorName, s.Value, s.ModificationTime }).ForEach(item =>
+            {
+                var matches = item.MonitorName.RegMatchs(pattern);
+                Match match = matches[0];
+                var group = match.Groups[1].Success? match.Groups[1].Value: match.Groups[3].Value;
+                var name = match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value;
+                AlertState alert = (item.Value == 0) ? AlertState.OffLine : AlertState.OnLine;
+
+                winRtFormat.Add(new {group,name,alert,item.ModificationTime});
+            });
+
+            winRtFormat.ForEach(s => Console.WriteLine(s.ToJSON()));
+
+            //var winRt = perfView.Select(s => new
+            //                         {
+                                        
+            //                            Displayname = s.MonitorName.Match(@"Availability \(")?
+            //                                                            s.MonitorName.RegexReplace(@".*Availability\((.*)\)","M$1"):
+            //                                                            s.MonitorName.RegexReplace(@".*\((.*?)\).*","$1")
+            //                                                            ,
+            //                            Group = s.MonitorName.Match(@"Availability \(.*")?
+            //                                        s.MonitorName.RegexReplace(@".*<Availability.*\)(.*)>.*", "M$1") :
+            //                                        s.MonitorName.RegexReplace(@".*Availability(.*)>", "$1"), 
+            //                             s.Value
+            //                         }).ToList();
+
+            //Console.WriteLine(winRt.ToJSON());
         }
 
         [TestMethod]
