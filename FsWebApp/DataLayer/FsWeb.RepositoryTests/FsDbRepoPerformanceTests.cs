@@ -9,11 +9,13 @@ namespace FsWeb.RepositoryTests
     using System.IO;
     using System.Text.RegularExpressions;
 
+    using CsQuery;
     using CsQuery.ExtensionMethods;
 
     using Foreshow.Helper;
 
     using FsDashboard.Model;
+    using FsDashboard.Model.ViewModel;
 
     using FsWeb.Models;
     using FsWeb.Models.ViewModels;
@@ -21,6 +23,8 @@ namespace FsWeb.RepositoryTests
     using FsWeb.Repository.Helpers.FsDashboard;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    using Newtonsoft.Json.Linq;
 
     [TestClass]
     public class FsDbRepoPerformanceTests
@@ -98,12 +102,32 @@ namespace FsWeb.RepositoryTests
 
         }
 
+
+        public class FpgWinRtAvailableView
+        {
+            public string DisplayName { get; set; }
+
+            public DateTime ModificationTime { get; set; }
+
+            public AlertState AlertState { get; set; }
+            public string Step1 { get; set; }
+
+            public AlertState Step1AlertState { get; set; }
+
+            public string Step2 { get; set; }
+            public AlertState Step2AlertState { get; set; }
+
+            public string Step3 { get; set; }
+
+            public AlertState Step3AlertState { get; set; }
+
+        }
         [TestMethod]
         public async Task GetFsDashboardWinrtPerfTest()
         {
             var filter = new FsDbPerformanceFilter()
                              {
-                                 MonitorName = "FPG-WINRT.*Availability"
+                                 MonitorName = "WINRT.*Availability"
                              };
 
             var perfView = _fsDashboardRepo.GetFsPerformanceViews(filter);
@@ -111,42 +135,78 @@ namespace FsWeb.RepositoryTests
             //Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
             //Console.WriteLine(perfAnalysisView.TotalCount);
             Console.WriteLine(perfView.Count);
-            var pattern = @".*\(.*<Availability \((.*?)\)(.*?)>|.*\((.*?)\).*<Availability (.*?)>";
+            var pattern = @".*\((.*)\)_(.*) <Availability \((.*?)\).*(Step.*?):(.*)>|.*\((.*)\)_(.*) <Availability.*(Step.*?):(.*)>";
 
                            
             //FPG-WINRT(LE)_ERP-EnvTestU4r <Availability (LEAS13)Step 2: Run ERP env test report>
             //FPG-WINRT(QS)_Notes-LeaveFormU1 <Availability Step 2: Select leave form function>
 
-            var winRtFormat = new List<object>();
-            perfView.Select(s => new { s.MonitorName, s.Value, s.ModificationTime }).ForEach(item =>
+            var winRtData = new List<dynamic>();
+            perfView
+                .Where(w => w.MonitorName.Match("WINRT.*Availability"))
+                .Select(s => new { s.MonitorName, s.Value, s.ModificationTime }).ForEach(item =>
             {
                 var matches = item.MonitorName.RegMatchs(pattern);
                 Match match = matches[0];
-                var group = match.Groups[1].Success? match.Groups[1].Value: match.Groups[3].Value;
-                var name = match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value;
+                var group = string.Empty;
+                var step = string.Empty;
+                var description = string.Empty;
+                if (match.Groups[3].Success)
+                {
+                    group = match.Groups[3].Value + "_" + match.Groups[2].Value;
+                    step = match.Groups[4].Value;
+                    description =  match.Groups[5].Value.Trim();
+                }
+                else
+                {
+                    group = match.Groups[6].Value + "_" + match.Groups[7].Value;
+                    step = match.Groups[8].Value;
+                    description = match.Groups[9].Value.Trim();
+                }
+                
                 AlertState alert = (item.Value == 0) ? AlertState.OffLine : AlertState.OnLine;
 
-                winRtFormat.Add(new {group,name,alert,item.ModificationTime});
+                winRtData.Add(new {group,step, description,AlertState = alert,item.ModificationTime,item.MonitorName});
             });
 
-            winRtFormat.ForEach(s => Console.WriteLine(s.ToJSON()));
+            //winRtData.ForEach(s => Console.WriteLine(s.ToJSON()));
 
-            //var winRt = perfView.Select(s => new
-            //                         {
-                                        
-            //                            Displayname = s.MonitorName.Match(@"Availability \(")?
-            //                                                            s.MonitorName.RegexReplace(@".*Availability\((.*)\)","M$1"):
-            //                                                            s.MonitorName.RegexReplace(@".*\((.*?)\).*","$1")
-            //                                                            ,
-            //                            Group = s.MonitorName.Match(@"Availability \(.*")?
-            //                                        s.MonitorName.RegexReplace(@".*<Availability.*\)(.*)>.*", "M$1") :
-            //                                        s.MonitorName.RegexReplace(@".*Availability(.*)>", "$1"), 
-            //                             s.Value
-            //                         }).ToList();
+            var winRtFormat = winRtData
+                
+                .GroupBy(s => new {s.group})
+                .Select(
+                g => new 
+                         {
+                             DisplayName = g.Key.group,
+                             Step1 = g.Where(s => s.step == "Step 1").Select(s =>s.description).FirstOrDefault(),
+                             Step1AlertState = g.Where(s => s.step == "Step 1")
+                                                            .Select(s => s.AlertState)
+                                                            .DefaultIfEmpty(AlertState.Unknown).First() ,
+                             Step2 = g.Where(s => s.step == "Step 2").Select(s => s.description).FirstOrDefault(),
+                             Step2AlertState = g.Where(s => s.step == "Step 2")
+                                                                .Select(s => s.AlertState).DefaultIfEmpty(AlertState.Unknown).First() ,
+                             Step3 = g.Where(s => s.step == "Step 3").Select(s => s.description).FirstOrDefault(),
+                             Step3AlertState = g.Where(s => s.step == "Step 3")
+                                                                            .Select(s => s.AlertState)
+                                                                            .DefaultIfEmpty(AlertState.Unknown).First(),
+                             ModificationTime = g.Max(m => m.ModificationTime),
+                             AlertState = g.Min(a => a.AlertState)?? AlertState.Unknown
+                         }
+                ).ToList();
+            
+            var topAnalysis = new TopNHealthStateAnalysisView();
+            topAnalysis.TotalCount = winRtFormat.Count();
+            topAnalysis.AlertState = winRtFormat.Min(a => (int) a.AlertState);
+            topAnalysis.AlertSummary.OnLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OnLine);
+            topAnalysis.AlertSummary.OffLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OffLine);
+            topAnalysis.AlertSummary.UnKnownCount = winRtFormat.Count(s => s.AlertState == AlertState.Unknown);
+            topAnalysis.AlertSummary.TotalCount = winRtFormat.Count();
 
-            //Console.WriteLine(winRt.ToJSON());
+            topAnalysis.TopNArray = winRtFormat.DataShapedObject();
+
+            Console.WriteLine(topAnalysis.ToJsonNullIgnore());
         }
-
+        
         [TestMethod]
         public async Task GetFsDashboardPerfFiltersTest()
         {
@@ -256,4 +316,18 @@ namespace FsWeb.RepositoryTests
             }
         }
     }// class
+
+    public static class Extensions
+    {
+        public static IEnumerable<IEnumerable<T>> Transpose<T>(this IEnumerable<IEnumerable<T>> source)
+            {
+
+                return from row in source
+                       from col in row.Select((x, i) => new KeyValuePair<int, T>(i, x))
+                       group col.Value by col.Key into c
+                       select c as IEnumerable<T>;
+            }
+
+
+    }
 }
