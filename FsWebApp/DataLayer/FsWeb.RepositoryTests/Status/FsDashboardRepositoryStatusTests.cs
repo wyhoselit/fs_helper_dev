@@ -1,34 +1,34 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FsWeb.Repository;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-namespace FsWeb.Repository.Tests
+﻿namespace FsWeb.Repository.Tests
 {
+    #region
+
+    using System;
     using System.IO;
 
     using Foreshow.Helper;
 
-    using FsDashboard.Model.status;
-
     using FsWeb.Repository.Status;
 
-    [TestClass()]
+    using global::FsDashboard.Model.status;
+
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    #endregion
+
+    [TestClass]
     public class FsDashboardRepositoryStatusTests
     {
-        [TestMethod()]
+        [TestMethod]
         public void GetExportTypeTest()
         {
-            string xml = File.ReadAllText(@"E:\Projects\FSDashboard\FsDashboardTemplates\StatusImport\ImportTypes\Types\TopView.xml");
+            string xml =
+                File.ReadAllText(
+                    @"E:\Projects\FSDashboard\FsDashboardTemplates\StatusImport\ImportTypes\Types\TopView.xml");
             var exportType = xml.ParseXML<ExportType>();
             foreach (var browseName in exportType.GetAllBrowserName())
             {
                 Console.WriteLine(browseName);
             }
-
-
         }
     }
 }

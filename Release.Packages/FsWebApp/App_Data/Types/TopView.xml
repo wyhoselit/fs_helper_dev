@@ -1882,7 +1882,7 @@
     </ExportDataItem>
     <ExportDataItem>
       <NodeId>FEC09E91AF664B0981F12412A92440D9;3;s</NodeId>
-      <BrowseName>TopArray</BrowseName>
+      <BrowseName>TopNArray</BrowseName>
       <DataType>12;0;i</DataType>
       <IsHistorizing>false</IsHistorizing>
       <IsVolatile>false</IsVolatile>
@@ -2263,7 +2263,7 @@
           <NodeId>F4C201DBF9354A0B811AB4378471A126;3;s</NodeId>
           <BrowseName>LastUpdateTime</BrowseName>
           <DataType>13;0;i</DataType>
-          <IsHistorizing>true</IsHistorizing>
+          <IsHistorizing>false</IsHistorizing>
           <IsVolatile>false</IsVolatile>
           <IsReadOnly>false</IsReadOnly>
           <IsOptionalModellingRule>false</IsOptionalModellingRule>

@@ -52,10 +52,11 @@
     <Reference Include="EntityFramework.SqlServer">
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
-    <Reference Include="Foreshow.Helper">
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.dll</HintPath>
+    <Reference Include="Foreshow.Helper, Version=1.2016.16068.1400, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
-    <Reference Include="Foreshow.Helper.Model, Version=1.2016.16063.1216, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+    <Reference Include="Foreshow.Helper.Model, Version=1.2016.16068.1148, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
@@ -88,6 +89,7 @@
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Data" />
     <Reference Include="System.Data.SQLite, Version=1.0.81.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=x86">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\System.Data.SQLite.dll</HintPath>
@@ -99,6 +101,7 @@
       <HintPath>..\..\..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="System.Xml" />
   </ItemGroup>
   <Choose>
     <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
@@ -122,6 +125,8 @@
     <Compile Include="Modules\Api\ApiStatusModuleTests.cs" />
     <Compile Include="Modules\Api\NetiqModuleTests.cs" />
     <Compile Include="Modules\Api\ApiPerformanceModuleTests.cs" />
+    <Compile Include="Modules\sdata\Fpg\FpgExtensionsTests.cs" />
+    <Compile Include="Modules\sdata\Fpg\SdataFpgModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />

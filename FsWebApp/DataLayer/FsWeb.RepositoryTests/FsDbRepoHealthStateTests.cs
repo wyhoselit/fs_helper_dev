@@ -10,12 +10,12 @@
 
     using Foreshow.Helper;
 
-    using FsDashboard.Model;
-    using FsDashboard.Model.ViewModel;
-
     using FsWeb.Models;
     using FsWeb.Models.ViewModels;
     using FsWeb.Repository.Helpers.FsDashboard;
+
+    using global::FsDashboard.Model;
+    using global::FsDashboard.Model.ViewModel;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -52,7 +52,7 @@
                                           MysqlServer = "localhost",
                                           MysqlPort = 3306,
                                           MysqlUsername = "nagios",
-                                          MysqlPassword = "nagios",
+                                          MysqlPassword = "nagios"
                                       };
             _webAppRepo.SaveNagiosConfiguration(nagiosConnector);
             var scomConnector = new ScomConnectorConfiguration
@@ -77,7 +77,6 @@
             Assert.AreNotEqual(0, stateAnalysisViews.TotalCount);
             Console.WriteLine(stateAnalysisViews.TotalCount);
         }
-
 
         [TestMethod]
         public async Task GetFsDbHealthStateListTest()

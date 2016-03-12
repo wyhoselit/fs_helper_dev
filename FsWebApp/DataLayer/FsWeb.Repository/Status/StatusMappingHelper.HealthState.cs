@@ -10,7 +10,7 @@
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
-    using FsDashboard.Model.ViewModel;
+    using global::FsDashboard.Model.ViewModel;
 
     #endregion
 

@@ -198,6 +198,16 @@ namespace Foreshow.Helper
             });
             return array;
         }
+        
+        public static IEnumerable<IEnumerable<T>> Transpose<T>(this IEnumerable<IEnumerable<T>> source)
+        {
+        //http://www.tek-tips.com/viewthread.cfm?qid=1676010
+        //http://sasa.svn.sourceforge.net/viewvc/sasa/trunk/Sasa/Linq/Enumerable.cs?view=markup
+            return from row in source
+                   from col in row.Select((x, i) => new KeyValuePair<int, T>(i, x))
+                   group col.Value by col.Key into c
+                   select c as IEnumerable<T>;
+        }
 
         //public static void ForEach<T>(this IEnumerable enumeration, Action action)
         //{
@@ -206,11 +216,89 @@ namespace Foreshow.Helper
         //        action(item);
         //    }
         //}
+        private static readonly MethodInfo GetValueMethod =
+       (from m in typeof(PropertyInfo).GetMethods()
+        where m.Name == "GetValue" && !m.IsAbstract
+        select m).First();
+
+        private static readonly ConstantExpression NullObjectArrayExpression =
+            Expression.Constant(null, typeof(object[]));
+
+        public static IEnumerable Transpose<T>(this IEnumerable<T> source)
+        {
+            if (source == null)
+            {
+                throw new ArgumentNullException("source");
+            }
+
+            return TransposeCore(source);
+        }
+
+        private static Delegate CreateSelectorFunc<T>(IEnumerable<T> source)
+        {
+            T[] list = source.ToArray();
+            DynamicProperty[] dynamicProperties =
+                list.Select(i => new DynamicProperty(i.ToString(), typeof(object))).ToArray();
+
+            Type transposedType = ClassFactory.Instance.GetDynamicClass(dynamicProperties);
+
+            ParameterExpression propParam = Expression.Parameter(typeof(PropertyInfo), "prop");
+
+            var bindings = new MemberBinding[list.Length];
+            for (int i = 0; i < list.Length; i++)
+            {
+                //bug "Incorrect number of arguments supplied for call to method 'System.Object GetValue(System.Object) /// with null value
+                try
+                {
+                    MethodCallExpression getter =
+                    Expression.Call(
+                        propParam,
+                        GetValueMethod,
+                        Expression.Constant(list[i]),
+                        NullObjectArrayExpression
+                        );
+
+                    bindings[i] = Expression.Bind(transposedType.GetProperty(dynamicProperties[i].Name), getter);
+                }
+                catch
+                {
+                    //bindings[i] = Expression.Bind(transposedType.GetProperty(dynamicProperties[i].Name),); ;
+                }
+            }
+
+            LambdaExpression selector =
+                Expression.Lambda(
+                    Expression.MemberInit(
+                        Expression.New(transposedType),
+                        bindings),
+                    propParam);
+
+            return selector.Compile();
+        }
+
+        private static IEnumerable TransposeCore<T>(IEnumerable<T> source)
+        {
+            List<PropertyInfo> properties = typeof(T).GetProperties().ToList();
+            Delegate selector = CreateSelectorFunc(source);
+
+            foreach (PropertyInfo property in properties)
+            {
+                yield return selector.DynamicInvoke(property);
+            }
+        }
+
+        /// <summary>
+        /// http://stackoverflow.com/questions/25633527/transpose-a-listt-using-c-sharp
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="source"></param>
+        /// <returns></returns>
 
         public static T[,] To2DArray<T>(this List<List<T>> source)
         {
         //http://stackoverflow.com/questions/678178/how-can-i-convert-a-list-to-a-multi-dimensional-array
         //http://stackoverflow.com/questions/9774901/how-to-convert-list-of-arrays-into-a-multidimensional-array
+
             if (source == null)
             {
                 throw new ArgumentNullException("source");

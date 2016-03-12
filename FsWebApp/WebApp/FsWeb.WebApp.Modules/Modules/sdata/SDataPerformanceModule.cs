@@ -54,7 +54,7 @@
                         return Response.AsJson(dataItem, HttpStatusCode.NoContent);
                     }
 
-                    dataItem.TimeStamp = perfView.OrderBy(o => o.ModificationTime).Last().ModificationTime;
+                    dataItem.TimeStamp = perfView.Max(o => o.ModificationTime);
 
                     var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
                     requestConfig = requestConfig

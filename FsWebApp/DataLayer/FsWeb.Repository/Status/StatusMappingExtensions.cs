@@ -17,7 +17,7 @@ namespace FsWeb.Repository.Status
 
     using Foreshow.Helper;
 
-    using FsDashboard.Model.ViewModel;
+    using global::FsDashboard.Model.ViewModel;
 
     #endregion
 
@@ -120,8 +120,7 @@ namespace FsWeb.Repository.Status
             var topList = new List<string>();
             for (var t = 0; t < top; t++)
             {
-                topList.AddRange(
-                    objProp.Select(propertyInfo => "{0}_{1}.{2}".FormatString(name, t, propertyInfo.Name)));
+                topList.AddRange(objProp.Select(propertyInfo => "{0}_{1}.{2}".FormatString(name, t, propertyInfo.Name)));
             }
 
             return
@@ -131,6 +130,7 @@ namespace FsWeb.Repository.Status
                         !except.IsEmpty()
                         && except.Split(",").Any(ef => w.Contains(ef, StringComparison.OrdinalIgnoreCase)))).ToList();
         }
+
         public static List<string> GetPropertyTopGroupToList(
             this object obj,
             int top,

@@ -8,10 +8,10 @@
 
     using Foreshow.Helper;
 
-    using FsDashboard.Model;
-
     using FSHelper.Scom.Model;
     using FSHelper.Scom.Repository;
+
+    using global::FsDashboard.Model;
 
     using log4net;
 

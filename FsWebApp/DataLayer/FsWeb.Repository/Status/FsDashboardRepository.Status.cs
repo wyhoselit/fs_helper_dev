@@ -2,7 +2,7 @@
 {
     #region
 
-    using FsDashboard.Model.status;
+    using global::FsDashboard.Model.status;
 
     #endregion
 

@@ -7,10 +7,10 @@
 
     using Foreshow.Helper.Repository.Model;
 
-    using FsDashboard.Model;
-
     using FsWeb.Models;
     using FsWeb.Repository.Configuration;
+
+    using global::FsDashboard.Model;
 
     using log4net;
 

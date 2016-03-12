@@ -41,8 +41,8 @@ using log4net.Config;
 //      Minor Version
 //      Build Number
 //      Revision
-[assembly: AssemblyVersion("1.2016.16068.1400")]
-[assembly: AssemblyFileVersion("1.2016.16068.1400")]
+[assembly: AssemblyVersion("1.2016.16072.1308")]
+[assembly: AssemblyFileVersion("1.2016.16072.1308")]
 
 // Log4Net configuration file location
 //http://stackoverflow.com/questions/1028375/how-do-you-configure-and-enable-log4net-for-a-stand-alone-class-library-assembly

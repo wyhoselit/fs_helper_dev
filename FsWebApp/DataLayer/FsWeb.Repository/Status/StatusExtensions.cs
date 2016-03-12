@@ -1,20 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.Repository.Status
+﻿namespace FsWeb.Repository.Status
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
     using System.IO;
+    using System.Linq;
 
     using Foreshow.Helper;
 
-    using FsDashboard.Model.status;
+    using global::FsDashboard.Model.status;
+
+    #endregion
 
     public static class StatusExtensions
     {
-
         public static List<string> GetAllBrowserName(this ExportType exportType)
         {
             var browseName = exportType.DataItems.Select(b => b.BrowseName).ToList();
@@ -23,9 +23,7 @@ namespace FsWeb.Repository.Status
             {
                 foreach (var subType in exportType.SubTypes)
                 {
-                    browseName.AddRange(
-                        subType.GetAllBrowserName()
-                        );
+                    browseName.AddRange(subType.GetAllBrowserName());
                 }
             }
             return browseName.ToList();

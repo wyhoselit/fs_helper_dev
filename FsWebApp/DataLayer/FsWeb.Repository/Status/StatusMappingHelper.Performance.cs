@@ -2,16 +2,14 @@
 {
     #region
 
-    using System;
     using System.Collections.Generic;
-    using System.Globalization;
     using System.IO;
     using System.Linq;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
-    using FsDashboard.Model.ViewModel;
+    using global::FsDashboard.Model.ViewModel;
 
     #endregion
 
@@ -92,7 +90,7 @@
             string serverPath = @"Objects/User View/",
             string dpPath = @"/sdata/Performance/topNPerfAnalysisView/",
             string query = "",
-            List<string> browseList = null, 
+            List<string> browseList = null,
             int top = 10)
         {
             query = query.TrimStart('?');
@@ -135,24 +133,23 @@
                                         serverPath,
                                         s.MultipleReplace(replacePath) + "/Value")
                                     .MultipleReplace(finalFixed),
-                                DataProviderBrowsePath = dpPath + "?" + query + "@@" + s.Replace("PerformanceView", "TopNArray")
+                                DataProviderBrowsePath =
+                                    dpPath + "?" + query + "@@"
+                                    + s.Replace("PerformanceView", "TopNArray")
                             })
                     .ToList();
             if (browseList.IsNull())
             {
                 return mapping;
-                browseList = new List<string>()
-                             {
-                                 "Group"
-                                 //"Group", "RawData", "IsAvailable", "Server", "Description/", "isHidden",
-                                 //"Url",  "Rulename", "ServiceName", "Host", "Location",
-                                 //"Owner", "SourceConnector"
-                             };
+                browseList = new List<string>
+                                 {
+                                     "Group"
+                                     //"Group", "RawData", "IsAvailable", "Server", "Description/", "isHidden",
+                                     //"Url",  "Rulename", "ServiceName", "Host", "Location",
+                                     //"Owner", "SourceConnector"
+                                 };
             }
-            return mapping.Where(
-                w => browseList.Any(f => w.ServerItemBrowsePath.Match(f+"/"))
-                ).ToList();
-
+            return mapping.Where(w => browseList.Any(f => w.ServerItemBrowsePath.Match(f + "/"))).ToList();
 
             //return
             //    mapping.Except(
@@ -165,14 +162,10 @@
             string serverPath = @"Objects/User View/",
             string dpPath = @"/sdata/Performance/topNPerfAnalysisView/",
             string query = "",
-            List<string> browseList = null, 
+            List<string> browseList = null,
             int top = 10)
         {
-            return this.TopNPerformanceAnalysisViewMapping(serverPath, 
-                dpPath, 
-                query,
-                browseList, 
-                top).ToCsvFormat();
+            return this.TopNPerformanceAnalysisViewMapping(serverPath, dpPath, query, browseList, top).ToCsvFormat();
         }
 
         public List<string> GetTopNPerformanceViewProperties(int topN)

@@ -1,25 +1,26 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.Repository.Netiq.Helpers
+﻿namespace FsWeb.Repository.Netiq.Helpers
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
     using System.Reflection;
 
     using Foreshow.Helper;
 
-    using FsDashboard.Model;
-
     using FsHelper.Netiq.Model;
     using FsHelper.Netiq.Repository;
 
+    using global::FsDashboard.Model;
+
     using log4net;
+
+    #endregion
 
     public class NetiqEngine
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         private readonly NetiqConfiguration _configuartion;
 
         public FsDbPerformanceList GetAllPerformance()
@@ -36,7 +37,7 @@ namespace FsWeb.Repository.Netiq.Helpers
         {
             using (var netiqRepo = new NetiqRepository(_configuartion))
             {
-                var filters = new List<NetiqPerformanceDataFilter>(){filter};
+                var filters = new List<NetiqPerformanceDataFilter> { filter };
                 var perfData = netiqRepo.GetPerformanceDataViews(filters);
                 return perfData.ToFsDbPerformanceList(_configuartion);
             }
@@ -51,13 +52,11 @@ namespace FsWeb.Repository.Netiq.Helpers
             }
         }
 
-
-#region Init
+        #region Init
 
         public NetiqEngine()
-            :this(new NetiqConfiguration())
+            : this(new NetiqConfiguration())
         {
-            
         }
 
         public NetiqEngine(NetiqConfiguration configuration)
@@ -77,7 +76,7 @@ namespace FsWeb.Repository.Netiq.Helpers
                 return this._configuartion;
             }
         }
-#endregion
 
+        #endregion
     }
 }

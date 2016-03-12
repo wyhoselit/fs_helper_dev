@@ -102,6 +102,14 @@
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
     <Compile Include="FsDashboardAutoMapperConfig.cs" />
     <Compile Include="FsDashboardRepository.cs" />
+    <Compile Include="FsDashboard\HealthState\FsDbHealthStateExtensions.cs" />
+    <Compile Include="FsDashboard\HealthState\HealthStateEngine.cs" />
+    <Compile Include="FsDashboard\HealthState\HealthStateRepo.cs" />
+    <Compile Include="FsDashboard\HealthState\IHealthStateRepo.cs" />
+    <Compile Include="FsDashboard\Performance\FsDbPerformanceExtensions.cs" />
+    <Compile Include="FsDashboard\Performance\IPerformanceRepo.cs" />
+    <Compile Include="FsDashboard\Performance\PerformanceEngine.cs" />
+    <Compile Include="FsDashboard\Performance\PerformanceRepo.cs" />
     <Compile Include="Helpers\AutoMapperExtensions.cs" />
     <Compile Include="Helpers\FsDashboardEngine.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentions.cs" />
@@ -113,6 +121,7 @@
     <Compile Include="Nagios\Helpers\NagiosEngine.cs" />
     <Compile Include="Nagios\Helpers\NagiosExtensions.cs" />
     <Compile Include="Netiq\Helpers\NetiqEngine.cs" />
+    <Compile Include="Plugins\TStartelExtensions.cs" />
     <Compile Include="Scom\Helpers\ScomEngine.cs" />
     <Compile Include="Helpers\WebAppContextHelper.cs" />
     <Compile Include="IFsDashboardRepository.cs" />
@@ -138,7 +147,7 @@
     <None Include="App.config" />
     <Compile Include="Netiq\WebAppRepository.Netiq.cs" />
     <None Include="packages.config" />
-    <Compile Include="FsDashboard\WebAppRepository.FsDashboard.cs" />
+    <Compile Include="FsDashboard\WebAppReposiotry.FsDashboard.cs" />
     <Compile Include="Nagios\WebAppRepository.Nagios.cs" />
     <Compile Include="Status\FsDashboardRepository.Status.cs" />
   </ItemGroup>

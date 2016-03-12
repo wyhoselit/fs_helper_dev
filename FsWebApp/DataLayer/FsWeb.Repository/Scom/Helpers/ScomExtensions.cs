@@ -10,13 +10,13 @@
     using Foreshow.Helper;
     using Foreshow.Helper.Repository.Model;
 
-    using FsDashboard.Model;
-    using FsDashboard.Repository;
-
     using FsWeb.Models;
     using FsWeb.Repository.Helpers.FsDashboard;
 
     using FSHelper.Scom.Model;
+
+    using global::FsDashboard.Model;
+    using global::FsDashboard.Repository;
 
     using log4net;
 
@@ -148,6 +148,5 @@
                            CacheFolder = fsConfig.CacheFolder
                        };
         }
-
     }
 }

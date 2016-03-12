@@ -1,16 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.RepositoryTests
+﻿namespace FsWeb.RepositoryTests
 {
-    using System.IO;
-    using System.Text.RegularExpressions;
+    #region
 
-    using CsQuery;
-    using CsQuery.ExtensionMethods;
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Linq;
+    using System.Text.RegularExpressions;
+    using System.Threading.Tasks;
+
 
     using Foreshow.Helper;
 
@@ -18,13 +16,12 @@ namespace FsWeb.RepositoryTests
     using FsDashboard.Model.ViewModel;
 
     using FsWeb.Models;
-    using FsWeb.Models.ViewModels;
     using FsWeb.Repository;
     using FsWeb.Repository.Helpers.FsDashboard;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-    using Newtonsoft.Json.Linq;
+    #endregion
 
     [TestClass]
     public class FsDbRepoPerformanceTests
@@ -74,20 +71,19 @@ namespace FsWeb.RepositoryTests
             //_webAppRepo.SaveScomConnectorConfig(scomConnector);
 
             var netiqConnector = new NetiqConnectorConfiguration
-            {
-                Active = true,
-                NetiqDbDataSource = ".",
-                NetiqDbDatabase = "QDBFPG",
-                NetiqDbIntegratedSerurity = false,
-                NetiqDbUsername = "dashboard",
-                NetiqDbPassword = "dashboard",
-                CollectPerformance = true
-            };
+                                     {
+                                         Active = true,
+                                         NetiqDbDataSource = ".",
+                                         NetiqDbDatabase = "QDBFPG",
+                                         NetiqDbIntegratedSerurity = false,
+                                         NetiqDbUsername = "dashboard",
+                                         NetiqDbPassword = "dashboard",
+                                         CollectPerformance = true
+                                     };
             _webAppRepo.SaveNetiqConnectorConfig(netiqConnector);
 
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
-        }//TestInit
-
+        } //TestInit
 
         [TestMethod]
         public async Task GetFsDashboardPerfTest()
@@ -97,11 +93,7 @@ namespace FsWeb.RepositoryTests
             //Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
             //Console.WriteLine(perfAnalysisView.TotalCount);
             Console.WriteLine(perfAnalysisView.Count);
-
-            
-
         }
-
 
         public class FpgWinRtAvailableView
         {
@@ -110,93 +102,106 @@ namespace FsWeb.RepositoryTests
             public DateTime ModificationTime { get; set; }
 
             public AlertState AlertState { get; set; }
+
             public string Step1 { get; set; }
 
             public AlertState Step1AlertState { get; set; }
 
             public string Step2 { get; set; }
+
             public AlertState Step2AlertState { get; set; }
 
             public string Step3 { get; set; }
 
             public AlertState Step3AlertState { get; set; }
-
         }
+
         [TestMethod]
         public async Task GetFsDashboardWinrtPerfTest()
         {
-            var filter = new FsDbPerformanceFilter()
-                             {
-                                 MonitorName = "WINRT.*Availability"
-                             };
+            var filter = new FsDbPerformanceFilter { MonitorName = "WINRT.*Availability" };
 
             var perfView = _fsDashboardRepo.GetFsPerformanceViews(filter);
 
             //Assert.AreNotEqual(0, perfAnalysisView.TotalCount);
             //Console.WriteLine(perfAnalysisView.TotalCount);
             Console.WriteLine(perfView.Count);
-            var pattern = @".*\((.*)\)_(.*) <Availability \((.*?)\).*(Step.*?):(.*)>|.*\((.*)\)_(.*) <Availability.*(Step.*?):(.*)>";
+            var pattern =
+                @".*\((.*)\)_(.*) <Availability \((.*?)\).*(Step.*?):(.*)>|.*\((.*)\)_(.*) <Availability.*(Step.*?):(.*)>";
 
-                           
             //FPG-WINRT(LE)_ERP-EnvTestU4r <Availability (LEAS13)Step 2: Run ERP env test report>
             //FPG-WINRT(QS)_Notes-LeaveFormU1 <Availability Step 2: Select leave form function>
 
             var winRtData = new List<dynamic>();
-            perfView
-                .Where(w => w.MonitorName.Match("WINRT.*Availability"))
-                .Select(s => new { s.MonitorName, s.Value, s.ModificationTime }).ForEach(item =>
+            foreach (var item in perfView.Where(w => w.MonitorName.Match("WINRT.*Availability"))
+                .Select(s => new { s.MonitorName, s.Value, s.ModificationTime }))
             {
                 var matches = item.MonitorName.RegMatchs(pattern);
-                Match match = matches[0];
-                var group = string.Empty;
-                var step = string.Empty;
-                var description = string.Empty;
-                if (match.Groups[3].Success)
-                {
-                    group = match.Groups[3].Value + "_" + match.Groups[2].Value;
-                    step = match.Groups[4].Value;
-                    description =  match.Groups[5].Value.Trim();
-                }
-                else
-                {
-                    group = match.Groups[6].Value + "_" + match.Groups[7].Value;
-                    step = match.Groups[8].Value;
-                    description = match.Groups[9].Value.Trim();
-                }
-                
-                AlertState alert = (item.Value == 0) ? AlertState.OffLine : AlertState.OnLine;
+                            Match match = matches[0];
+                            var group = string.Empty;
+                            var step = string.Empty;
+                            var description = string.Empty;
+                            if (match.Groups[3].Success)
+                            {
+                                group = match.Groups[3].Value + "_" + match.Groups[2].Value;
+                                step = match.Groups[4].Value;
+                                description = match.Groups[5].Value.Trim();
+                            }
+                            else
+                            {
+                                group = match.Groups[6].Value + "_" + match.Groups[7].Value;
+                                step = match.Groups[8].Value;
+                                description = match.Groups[9].Value.Trim();
+                            }
 
-                winRtData.Add(new {group,step, description,AlertState = alert,item.ModificationTime,item.MonitorName});
-            });
+                            AlertState alert = (item.Value == 0) ? AlertState.OffLine : AlertState.OnLine;
 
-            //winRtData.ForEach(s => Console.WriteLine(s.ToJSON()));
-
-            var winRtFormat = winRtData
-                
-                .GroupBy(s => new {s.group})
-                .Select(
-                g => new 
-                         {
-                             DisplayName = g.Key.group,
-                             Step1 = g.Where(s => s.step == "Step 1").Select(s =>s.description).FirstOrDefault(),
-                             Step1AlertState = g.Where(s => s.step == "Step 1")
-                                                            .Select(s => s.AlertState)
-                                                            .DefaultIfEmpty(AlertState.Unknown).First() ,
-                             Step2 = g.Where(s => s.step == "Step 2").Select(s => s.description).FirstOrDefault(),
-                             Step2AlertState = g.Where(s => s.step == "Step 2")
-                                                                .Select(s => s.AlertState).DefaultIfEmpty(AlertState.Unknown).First() ,
-                             Step3 = g.Where(s => s.step == "Step 3").Select(s => s.description).FirstOrDefault(),
-                             Step3AlertState = g.Where(s => s.step == "Step 3")
-                                                                            .Select(s => s.AlertState)
-                                                                            .DefaultIfEmpty(AlertState.Unknown).First(),
-                             ModificationTime = g.Max(m => m.ModificationTime),
-                             AlertState = g.Min(a => a.AlertState)?? AlertState.Unknown
-                         }
-                ).ToList();
+                            winRtData.Add(
+                                new
+                                    {
+                                        group,
+                                        step,
+                                        description,
+                                        AlertState = alert,
+                                        item.ModificationTime,
+                                        item.MonitorName
+                                    });
+            }
             
+
+            var winRtFormat =
+                winRtData.GroupBy(s => new { s.group })
+                    .Select(
+                        g =>
+                        new
+                            {
+                                DisplayName = g.Key.group,
+                                Step1 = g.Where(s => s.step == "Step 1").Select(s => s.description).FirstOrDefault(),
+                                Step1AlertState =
+                            g.Where(s => s.step == "Step 1")
+                            .Select(s => s.AlertState)
+                            .DefaultIfEmpty(AlertState.Unknown)
+                            .First(),
+                                Step2 = g.Where(s => s.step == "Step 2").Select(s => s.description).FirstOrDefault(),
+                                Step2AlertState =
+                            g.Where(s => s.step == "Step 2")
+                            .Select(s => s.AlertState)
+                            .DefaultIfEmpty(AlertState.Unknown)
+                            .First(),
+                                Step3 = g.Where(s => s.step == "Step 3").Select(s => s.description).FirstOrDefault(),
+                                Step3AlertState =
+                            g.Where(s => s.step == "Step 3")
+                            .Select(s => s.AlertState)
+                            .DefaultIfEmpty(AlertState.Unknown)
+                            .First(),
+                                ModificationTime = g.Max(m => m.ModificationTime),
+                                AlertState = g.Min(a => a.AlertState) ?? AlertState.Unknown
+                            })
+                    .ToList();
+
             var topAnalysis = new TopNHealthStateAnalysisView();
             topAnalysis.TotalCount = winRtFormat.Count();
-            topAnalysis.AlertState = winRtFormat.Min(a => (int) a.AlertState);
+            topAnalysis.AlertState = winRtFormat.Min(a => (int)a.AlertState);
             topAnalysis.AlertSummary.OnLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OnLine);
             topAnalysis.AlertSummary.OffLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OffLine);
             topAnalysis.AlertSummary.UnKnownCount = winRtFormat.Count(s => s.AlertState == AlertState.Unknown);
@@ -206,13 +211,13 @@ namespace FsWeb.RepositoryTests
 
             Console.WriteLine(topAnalysis.ToJsonNullIgnore());
         }
-        
+
         [TestMethod]
         public async Task GetFsDashboardPerfFiltersTest()
         {
-            var filters = new List<FsDbPerformanceFilter>()
+            var filters = new List<FsDbPerformanceFilter>
                               {
-                                  new FsDbPerformanceFilter()
+                                  new FsDbPerformanceFilter
                                       {
                                           //DisplayName = ""
                                           ObjectName = "processor cpu"
@@ -226,18 +231,15 @@ namespace FsWeb.RepositoryTests
             foreach (var perf in perfAnalysisView.PerformanceView.Take(10))
             {
                 Console.WriteLine(perf.ToJsonNullIgnore());
-
             }
-
         }
-        
 
         [TestMethod]
         public async Task GetFsDashboardPerfFiltersQuoteTest()
         {
-            var filters = new List<FsDbPerformanceFilter>()
+            var filters = new List<FsDbPerformanceFilter>
                               {
-                                  new FsDbPerformanceFilter()
+                                  new FsDbPerformanceFilter
                                       {
                                           //DisplayName = ""
                                           ObjectName = @"""free space"""
@@ -251,25 +253,22 @@ namespace FsWeb.RepositoryTests
             foreach (var perf in perfAnalysisView.PerformanceView.Take(10))
             {
                 Console.WriteLine(perf.ToJsonNullIgnore());
-
             }
-
         }
 
         [TestMethod]
         public async Task GetFsDashboardPerfNotFiltersTest()
         {
-            var filters = new List<FsDbPerformanceFilter>()
+            var filters = new List<FsDbPerformanceFilter>
                               {
-                                  new FsDbPerformanceFilter()
+                                  new FsDbPerformanceFilter
                                       {
-                                          Group ="!{vm}"
+                                          Group = "!{vm}"
                                           //DisplayName = ""
                                           //ObjectName = "processor cpu"
                                       }
                               };
-            var perfViews = _fsDashboardRepo
-                                            .GetFsPerformanceViews(filters);
+            var perfViews = _fsDashboardRepo.GetFsPerformanceViews(filters);
 
             Assert.AreNotEqual(0, perfViews.Count);
             Console.WriteLine(perfViews.Count);
@@ -277,22 +276,20 @@ namespace FsWeb.RepositoryTests
             foreach (var perf in perfViews.Take(10))
             {
                 Console.WriteLine(perf.ToJsonNullIgnore());
-
             }
 
             foreach (var result in perfViews.GroupBy(g => g.Group).Select(g => g.Key))
             {
                 Console.WriteLine(result);
             }
-
         }
 
-        [TestMethod()]
+        [TestMethod]
         public async Task ApplyFormulaTest()
         {
-            var filters = new List<FsDbPerformanceFilter>()
+            var filters = new List<FsDbPerformanceFilter>
                               {
-                                  new FsDbPerformanceFilter()
+                                  new FsDbPerformanceFilter
                                       {
                                           //DisplayName = ""
                                           //MonitorName = "free",
@@ -312,22 +309,19 @@ namespace FsWeb.RepositoryTests
                 Console.WriteLine(perf.Value);
 
                 //Console.WriteLine(perf.ToJsonNullIgnore());
-
             }
         }
-    }// class
+    } // class
 
     public static class Extensions
     {
         public static IEnumerable<IEnumerable<T>> Transpose<T>(this IEnumerable<IEnumerable<T>> source)
-            {
-
-                return from row in source
-                       from col in row.Select((x, i) => new KeyValuePair<int, T>(i, x))
-                       group col.Value by col.Key into c
-                       select c as IEnumerable<T>;
-            }
-
-
+        {
+            return from row in source
+                   from col in row.Select((x, i) => new KeyValuePair<int, T>(i, x))
+                   group col.Value by col.Key
+                   into c
+                   select c as IEnumerable<T>;
+        }
     }
 }

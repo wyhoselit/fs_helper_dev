@@ -195,5 +195,19 @@ namespace Foreshow.Helper.Tests
             public string Name { get; set; }
             public int Age { get; set; }
         }
+
+        [TestMethod()]
+        public void TransposeTest()
+        {
+            var lines = new List<Line>();
+            lines.Add(new Line() { Id = 1, Name = "One", Age = 25 });
+            lines.Add(new Line() { Id = 2, Age = 35 });
+            lines.Add(new Line() { Id = 3, Name = "Three" });
+
+            var test =  lines.AsQueryable().Transpose();
+            Console.WriteLine(test.ToJson());
+        }
+
+       
     }
 }

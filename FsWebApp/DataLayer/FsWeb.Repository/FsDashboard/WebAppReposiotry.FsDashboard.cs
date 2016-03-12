@@ -12,7 +12,7 @@
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
 
-    using FsDashboard.Model;
+    using global::FsDashboard.Model;
 
     #endregion
 
@@ -23,18 +23,15 @@
             try
             {
                 var isDirty = false;
-                var config =new Dictionary<string, string>(
+                var config =
+                    new Dictionary<string, string>(
                         DataContext.FsDashboardConfigs.ToDictionary(k => k.Name, k => k.Value),
                         StringComparer.OrdinalIgnoreCase);
                 var check = new[]
                                 {
-                                    "OnlineColor", "CriticalColor",
-                                    "WarningColor","UnknownColor",
-                                    "InformationColor", "OffLineColor",
-                                    "MaintenanceColor", "NotAvailableColor",
-                                    "ItemForeground", "WidgetBackground",
-                                    "WidgetForeground",
-                                    "AutoUpdateCache", "AutoUpdateRateSec"
+                                    "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
+                                    "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
+                                    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
                                 };
                 foreach (var s in check)
                 {
@@ -48,10 +45,10 @@
                         }
                         if (s.Match("AutoUpdateRateSec"))
                         {
-                            config.Add(s.ToLower(),"60");
+                            config.Add(s.ToLower(), "60");
                             continue;
                         }
-                        config.Add(s.ToLower(),Color.Gray.HtmlColor());
+                        config.Add(s.ToLower(), Color.Gray.HtmlColor());
                     }
                 }
                 if (isDirty)
@@ -77,13 +74,11 @@
         public ExpandoObject GetFsDashboardConfigObject()
         {
             return cacheMemory.GetOrSet(
-                () => { 
-                    return GetFsDashboardConfig()
-                    .ToExpando(); 
-                },
+                () => { return GetFsDashboardConfig().ToExpando(); },
                 this.GetType().FullName,
                 TimeSpan.FromMinutes(1));
         }
+
         public OperationStatus SaveFsDashboardConfig(Dictionary<string, object> dbConfig)
         {
             return SaveFsDashboardConfig(dbConfig.ToDictionary(p => p.Key, p => p.Value.ToString()));

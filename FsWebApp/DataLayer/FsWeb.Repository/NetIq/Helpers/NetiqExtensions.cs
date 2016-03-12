@@ -1,23 +1,23 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsWeb.Repository.Netiq.Helpers
+﻿namespace FsWeb.Repository.Netiq.Helpers
 {
+    #region
+
+    using System.Collections.Generic;
+    using System.Linq;
     using System.Reflection;
 
     using Foreshow.Helper;
-
-    using FsDashboard.Model;
 
     using FsHelper.Netiq.Model;
 
     using FsWeb.Models;
     using FsWeb.Repository.Helpers.FsDashboard;
 
+    using global::FsDashboard.Model;
+
     using log4net;
+
+    #endregion
 
     public static class NetiqExtensions
     {
@@ -32,13 +32,14 @@ namespace FsWeb.Repository.Netiq.Helpers
         }
 
         public static FsDbHealthStateList GetHealthStateList(
-           this NetiqConnectorConfiguration config,
-           IWebAppRepository webRepo)
+            this NetiqConnectorConfiguration config,
+            IWebAppRepository webRepo)
         {
             var healthStateList = new FsDbHealthStateList();
             if (config.IsComplete)
             {
-                var netiqConfig = NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
+                var netiqConfig =
+                    NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
                 var scomEngine = new NetiqEngine(netiqConfig);
                 var filters = new List<NetiqPerformanceDataFilter>();
                 //Todo: Get All healthState;
@@ -54,7 +55,8 @@ namespace FsWeb.Repository.Netiq.Helpers
             var perfList = new FsDbPerformanceList();
             if (config.IsComplete)
             {
-                var netiqConfig = NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
+                var netiqConfig =
+                    NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
                 var netiqEngine = new NetiqEngine(netiqConfig);
                 var filters = new List<NetiqPerformanceDataFilter>();
                 var perfData = netiqEngine.GetAllPerformance(filters);
@@ -70,14 +72,15 @@ namespace FsWeb.Repository.Netiq.Helpers
             this NetiqPerformanceDataViews netiqPerfViews,
             NetiqConfiguration config)
         {
-            if(netiqPerfViews.IsNull()) return null;
-            
+            if (netiqPerfViews.IsNull())
+            {
+                return null;
+            }
+
             var fsPerfView = new FsDbPerformanceList();
             if (netiqPerfViews.Any())
             {
-                fsPerfView.AddRange(
-                    netiqPerfViews.Select(s => s.ToFsDbPerformance(config))
-                    );
+                fsPerfView.AddRange(netiqPerfViews.Select(s => s.ToFsDbPerformance(config)));
             }
             return fsPerfView;
         }
@@ -92,21 +95,18 @@ namespace FsWeb.Repository.Netiq.Helpers
                            IsAvailable = perfView.JobStatusView.Match("running"),
                            InMaintenance = perfView.InMaintenanceMode,
                            Group = perfView.Views,
-                           DisplayName = perfView.MachineName + ":"+ perfView.ModLegend,
+                           DisplayName = perfView.MachineName + ":" + perfView.ModLegend,
                            //AlertState = perfView.EntityHealthState.ToAlertState(),
                            HostAlias = perfView.MachineName,
-                           FullName = perfView.ModKSName
-                                                    +"."+perfView.RawKSName
-                                                    +"."+perfView.ServerName,
+                           FullName =
+                               perfView.ModKSName + "." + perfView.RawKSName + "." + perfView.ServerName,
                            MonitorName = perfView.KSLegend,
-                           Description = ""
-                           ,
+                           Description = "",
                            Host = perfView.MachineName,
-                           HostPath = perfView.MachineName +":"+perfView.ServerName,
+                           HostPath = perfView.MachineName + ":" + perfView.ServerName,
                            Unit = perfView.Units,
                            Value = perfView.LastVal ?? -1,
-                           ObjectName =
-                               perfView.ObjectName ,
+                           ObjectName = perfView.ObjectName,
                            ModificationTime = perfView.ModificationTime,
                            SourceConnector = "NetIQRepo." + config.NetiqDb.GetConfigId()
                        };
@@ -139,6 +139,5 @@ namespace FsWeb.Repository.Netiq.Helpers
             //    "inMaintenanceMode": false
             //}
         }
-
     }
 }

@@ -1,20 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FsWeb.Repository.Helpers.FsDashboard;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-namespace FsWeb.Repository.Helpers.FsDashboard.Tests
+﻿namespace FsWeb.Repository.Helpers.FsDashboard.Tests
 {
+    #region
+
+    using System;
     using System.Drawing;
 
     using Foreshow.Helper;
 
-    [TestClass()]
+    using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    #endregion
+
+    [TestClass]
     public class FsDashboardExtentionsTests
     {
-        [TestMethod()]
+        [TestMethod]
         public void InterpolateTest()
         {
             double low = 0;
@@ -26,15 +26,14 @@ namespace FsWeb.Repository.Helpers.FsDashboard.Tests
                 //double thisPercent = i / high*100;
                 //var color = GetBlendedColor(thisPercent, Color.Green,Color.Yellow,Color.Red);
 
-                Console.WriteLine(i + " Color : " +i.GetBlendedColor(high,
-                    Color.Green.Name,Color.Yellow.Name,Color.Red.Name));
-                Console.WriteLine(i.Percent(high) + " Color : " + i.GetBlendedColor(high,
-                    Color.Green.Name, Color.Red.Name));
+                Console.WriteLine(
+                    i + " Color : " + i.GetBlendedColor(high, Color.Green.Name, Color.Yellow.Name, Color.Red.Name));
+                Console.WriteLine(
+                    i.Percent(high) + " Color : " + i.GetBlendedColor(high, Color.Green.Name, Color.Red.Name));
 
                 //var gColor = GetBlendedColor(i);
                 //Console.WriteLine(gColor.Name);
             }
-
         }
 
         public Color GetBlendedColor(double percentage, Color lowColor, Color middleColor, Color highColor)
@@ -42,10 +41,10 @@ namespace FsWeb.Repository.Helpers.FsDashboard.Tests
             if (percentage < 50)
             {
                 return lowColor.Interpolate(middleColor, percentage / 50.0);
-                
-                    //return Interpolate(Color.Red, Color.Yellow, percentage / 50.0);
+
+                //return Interpolate(Color.Red, Color.Yellow, percentage / 50.0);
             }
-            return middleColor.Interpolate(highColor, (percentage -50) / 50.0);
+            return middleColor.Interpolate(highColor, (percentage - 50) / 50.0);
             //return Interpolate(Color.Yellow, Color.Green, (percentage - 50) / 50.0);
         }
 
@@ -62,22 +61,27 @@ namespace FsWeb.Repository.Helpers.FsDashboard.Tests
             return d1 + (d2 - d1) * fraction;
         }
 
-        Color[] colors = new Color[] { Color.Black, Color.Blue, Color.Cyan, Color.Green, Color.Yellow, Color.Orange, Color.Red, Color.White, Color.Transparent };
+        private Color[] colors =
+            {
+                Color.Black, Color.Blue, Color.Cyan, Color.Green, Color.Yellow, Color.Orange,
+                Color.Red, Color.White, Color.Transparent
+            };
+
         public Color IntToColor(int i)
         {
             float scaled = (float)(i + 148) / 158 * 7;
             Color color0 = colors[(int)scaled];
             Color color1 = colors[(int)scaled + 1];
             float fraction = scaled - (int)scaled;
-            Color result = Color.FromArgb(255,
-                (byte)((1 - fraction) * (float)color0.R + fraction * (float)color1.R),
-                 (byte)((1 - fraction) * (float)color0.G + fraction * (float)color1.G),
-                 (byte)((1 - fraction) * (float)color0.B + fraction * (float)color1.B)
-                );
+            Color result = Color.FromArgb(
+                255,
+                (byte)((1 - fraction) * color0.R + fraction * color1.R),
+                (byte)((1 - fraction) * color0.G + fraction * color1.G),
+                (byte)((1 - fraction) * color0.B + fraction * color1.B));
             return result;
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void HtmlColorTest()
         {
             Console.WriteLine(Color.LimeGreen.HtmlColor());
@@ -86,13 +90,11 @@ namespace FsWeb.Repository.Helpers.FsDashboard.Tests
             Console.WriteLine(Color.Gray.HtmlColor());
             Console.WriteLine(Color.DodgerBlue.HtmlColor());
             Console.WriteLine(Color.Crimson.HtmlColor());
-
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void AgeFIlterTest()
         {
-            
             var checktime = DateTime.Now.AddHours(-3);
 
             Assert.AreEqual(false, checktime.AgeFilter("1:0"));
@@ -100,7 +102,5 @@ namespace FsWeb.Repository.Helpers.FsDashboard.Tests
 
             Assert.AreEqual(false, checktime.AgeFilter("-1.0:10"));
         }
-
-
     }
 }

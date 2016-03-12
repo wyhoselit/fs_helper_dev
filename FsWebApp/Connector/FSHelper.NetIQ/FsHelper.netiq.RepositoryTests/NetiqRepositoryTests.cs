@@ -40,6 +40,15 @@
                                     UserName = "dashboard",
                                     Password = "dashboard"
                                 };
+                dbsetting = new DbSetting
+                {
+                    DataSource = ".",
+                    Database = "QDBfpg",
+                    IntegratedSecuity = false,
+                    UserName = "dashboard",
+                    Password = "dashboard"
+                };
+
                 return new NetiqConfiguration(dbsetting);
             }
         }
