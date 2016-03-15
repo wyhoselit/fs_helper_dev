@@ -37,7 +37,7 @@
         {
             using (var scomRepo = new ScomRepository(this._configuartion))
             {
-                var scomPerfData = scomRepo.GetPerformanceDataViewsAsync(filters).Result;
+                var scomPerfData = await scomRepo.GetPerformanceDataViewsAsync(filters);
                 return  scomPerfData.ToFsDbPerformanceList(this._configuartion);
             }
         }

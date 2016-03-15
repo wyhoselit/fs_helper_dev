@@ -117,11 +117,15 @@
                 }
                 table.Rows.Add(row);
             }
+            var tableToList = table.AsDynamicEnumerable();
 
-            Console.WriteLine(table.ToJson());
+            Console.WriteLine(tableToList.ToJson());
 
+            var tableToDynamic = table.ToDynamic();
+            Console.WriteLine(tableToDynamic.ToJson());
+
+            //Console.WriteLine(table.ToJson());
             //List<DataRow> list = table.AsEnumerable().ToList();
-
             //Console.WriteLine(list);
         }
     }

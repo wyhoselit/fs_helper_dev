@@ -5,6 +5,7 @@
     using System;
     using System.Collections.Generic;
     using System.Data;
+    using System.Dynamic;
     using System.Linq;
     using System.Text.RegularExpressions;
 
@@ -189,8 +190,9 @@
 
             var winRtData = new List<dynamic>();
             foreach (var item in
-                perfView.Where(w => w.MonitorName.Match("WINRT.*Availability", RegexOptions.IgnoreCase))
-                    .ApplySort(config.Sort)
+                perfView
+                     .Where(w => 
+                    w.MonitorName.Match("WINRT.*Availability", RegexOptions.IgnoreCase))
                     .Select(s => new { s.MonitorName, s.Value, s.ModificationTime }))
             {
                 var matches = item.MonitorName.RegMatchs(pattern);
@@ -218,8 +220,8 @@
                     new
                         {
                             group = group.MultipleReplace(replace),
-                            step = group.MultipleReplace(replace),
-                            description = group.MultipleReplace(replace),
+                            step = step.MultipleReplace(replace),
+                            description = description.MultipleReplace(replace),
                             AlertState = alert,
                             AlertDescription = alert.ToString(),
                             AlertColor = alertColor,
@@ -228,39 +230,42 @@
                         });
             }
             //winRtData;
-
+            if (!winRtData.Any())
+            {
+                return new TopNAnalysisView();
+            }
+            
             var groupTable = new DataTable();
 
             groupTable.Columns.Add("DisplayName");
-            groupTable.Columns.Add("ModificationTime");
-            groupTable.Columns.Add("AlertState");
+            groupTable.Columns.Add("ModificationTime",typeof(DateTime));
+            groupTable.Columns.Add("AlertState",typeof(AlertState));
             groupTable.Columns.Add("AlertColor");
             groupTable.Columns.Add("AlertDescription");
 
-            foreach (var step in winRtData.GroupBy(s => s.step).Select(s => s.Key))
+            foreach (var step in winRtData.Select(s => s.step).Distinct())
             {
-                groupTable.Columns.Add(step);
+                groupTable.Columns.Add(step,step.GetType());
                 groupTable.Columns.Add(step + "AlertState");
                 groupTable.Columns.Add(step + "AlertColor");
                 groupTable.Columns.Add(step + "ModificationTime");
             }
 
-            foreach (var group in winRtData.GroupBy(d => d.group).Select(g => new { Group = g.Key, Data = g.ToList() }))
+            foreach (var group in winRtData
+                    .GroupBy(d => d.group)
+                    .Select(g => new { Group = g.Key, Data = g.ToList() }))
             {
                 var typed =
-                    group.Data.GroupBy(g => g.step).Select(s => new { Step = s.Key, value = s.ToList() }).ToList();
+                    group.Data.GroupBy(g => g.step)
+                    .Select(s => new { Step = s.Key, value = s.ToList() }).ToList();
 
-                //foreach (var type in typed)
-                //{
-                //    groupTable.Columns.Add(type.Step);
-                //}
                 var maxCount = typed.Max(t => t.value.Count);
                 for (var i = 0; i < maxCount; i++)
                 {
                     var row = groupTable.NewRow();
                     row["DisplayName"] = group.Group;
                     row["ModificationTime"] = group.Data.Max(m => m.ModificationTime);
-                    var thisAlert = group.Data.OrderByDescending(o => o.AlertState).First();
+                    var thisAlert = group.Data.OrderBy(o => o.AlertState).First();
                     row["AlertState"] = thisAlert.AlertState;
                     row["AlertDescription"] = thisAlert.AlertDescription;
                     row["AlertColor"] = thisAlert.AlertColor;
@@ -280,39 +285,8 @@
                     groupTable.Rows.Add(row);
                 }
             }
-            var winRtFormat = groupTable.AsEnumerable().ToList<dynamic>();
-
-            //var winRtFormat =
-            //    winRtData.OrderByDescending(o => o.ModificationTime)
-            //        .GroupBy(s => new { s.group })
-            //        .Select(
-            //            g =>
-            //            new
-            //                {
-            //                    DisplayName = g.Key.group,
-            //                    Step1 = g.Where(s => s.step == "Step 1").Select(s => s.description).FirstOrDefault(),
-            //                    Step1AlertState =
-            //                g.Where(s => s.step == "Step 1")
-            //                .Select(s => s.AlertState)
-            //                .DefaultIfEmpty(AlertState.Unknown)
-            //                .First(),
-            //                    Step2 = g.Where(s => s.step == "Step 2").Select(s => s.description).FirstOrDefault(),
-            //                    Step2AlertState =
-            //                g.Where(s => s.step == "Step 2")
-            //                .Select(s => s.AlertState)
-            //                .DefaultIfEmpty(AlertState.Unknown)
-            //                .First(),
-            //                    Step3 = g.Where(s => s.step == "Step 3").Select(s => s.description).FirstOrDefault(),
-            //                    Step3AlertState =
-            //                g.Where(s => s.step == "Step 3")
-            //                .Select(s => s.AlertState)
-            //                .DefaultIfEmpty(AlertState.Unknown)
-            //                .First(),
-            //                    ModificationTime = g.Max(m => m.ModificationTime),
-            //                    AlertState = g.Min(a => a.AlertState) ?? AlertState.Unknown
-            //                })
-            //        .ToList();
-
+            var winRtFormat = groupTable.ToDynamic();
+            
             var topAnalysis = new TopNAnalysisView
                                   {
                                       TotalCount = winRtFormat.Count(),
@@ -325,71 +299,21 @@
                                       AlertSummary =
                                           {
                                               OnLineCount =
-                                                  winRtData.Count(
-                                                      s => s.AlertState == AlertState.OnLine),
+                                                  winRtFormat.Count(
+                                                      s => s.AlertState == (int)AlertState.OnLine),
                                               OffLineCount =
-                                                  winRtData.Count(
-                                                      s => s.AlertState == AlertState.OffLine),
+                                                  winRtFormat.Count(
+                                                      s => s.AlertState == (int)AlertState.OffLine),
                                               UnKnownCount =
-                                                  winRtData.Count(
-                                                      s => s.AlertState == AlertState.Unknown),
-                                              TotalCount = winRtData.Count()
+                                                  winRtFormat.Count(
+                                                      s => s.AlertState == (int)AlertState.Unknown),
+                                              TotalCount = winRtFormat.Count()
                                           },
-                                      TopNArray = winRtFormat.DataShapedObject()
+                                      TopNArray = winRtFormat
+                                            .OrderBy(o => o.AlertState)
+                                            .ThenByDescending(o => o.ModificationTime)
+                                            .ToList()
 
-                                      //TopNArray =
-                                      //    winRtFormat.Select(
-                                      //        s =>
-                                      //        new FpgWinRtView
-                                      //            {
-                                      //                DisplayName = s.DisplayName.MultipleReplace(replace),
-                                      //                Step1 = s.Step1.MultipleReplace(replace),
-                                      //                Step1AlertState =
-                                      //                    s.Step1AlertState.ToString().MultipleReplace(replace),
-                                      //                Step1AlertColor =
-                                      //                    (s.Step1AlertState
-                                      //                     == AlertState.OffLine)
-                                      //                        ? config.OffLineColor
-                                      //                        : (s.Step1AlertState
-                                      //                           == AlertState.OnLine)
-                                      //                              ? config.OnLineColor
-                                      //                              : config.UnkownColor,
-                                      //                Step2 = s.Step2.MultipleReplace(replace),
-                                      //                Step2AlertState =
-                                      //                    s.Step2AlertState.ToString().MultipleReplace(replace),
-                                      //                Step2AlertColor =
-                                      //                    (s.Step2AlertState
-                                      //                     == AlertState.OffLine)
-                                      //                        ? config.OffLineColor
-                                      //                        : (s.Step2AlertState
-                                      //                           == AlertState.OnLine)
-                                      //                              ? config.OnLineColor
-                                      //                              : config.UnkownColor,
-                                      //                Step3 = s.Step3.MultipleReplace(replace),
-                                      //                Step3AlertState =
-                                      //                    s.Step3AlertState.ToString().MultipleReplace(replace),
-                                      //                Step3AlertColor =
-                                      //                    (s.Step3AlertState
-                                      //                     == AlertState.OffLine)
-                                      //                        ? config.OffLineColor
-                                      //                        : (s.Step3AlertState
-                                      //                           == AlertState.OnLine)
-                                      //                              ? config.OnLineColor
-                                      //                              : config.UnkownColor,
-                                      //                ModificationTime = s.ModificationTime,
-                                      //                AlertState = s.AlertState,
-                                      //                AlertColor =
-                                      //                    (s.Step1AlertState
-                                      //                     == AlertState.OffLine)
-                                      //                        ? config.OffLineColor
-                                      //                        : (s.Step1AlertState
-                                      //                           == AlertState.OnLine)
-                                      //                              ? config.OnLineColor
-                                      //                              : config.UnkownColor
-                                      //            })
-                                      //    .AsQueryable()
-                                      //    .ApplySort(config.Sort)
-                                      //    .DataShapedObject()
                                   };
 
             return topAnalysis;

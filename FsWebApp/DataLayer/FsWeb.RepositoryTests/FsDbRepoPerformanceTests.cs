@@ -58,29 +58,41 @@
             //    CollectHealthState = true
             //};
             //_webAppRepo.SaveNagiosConfiguration(nagiosConnector);
-            //var scomConnector = new ScomConnectorConfiguration
-            //{
-            //    Active = true,
-            //    ScomDbDataSource = ".",
-            //    ScomDbDatabase = "OperationsManagerTrend",
-            //    ScomDbIntegratedSerurity = false,
-            //    ScomDbUsername = "dashboard",
-            //    ScomDbPassword = "dashboard",
-            //    CollectPerformance = true
-            //};
-            //_webAppRepo.SaveScomConnectorConfig(scomConnector);
+            var scomConnector = new ScomConnectorConfiguration
+            {
+                Active = true,
+                ScomDbDataSource = ".",
+                ScomDbDatabase = "OperationsManagerTrend",
+                ScomDbIntegratedSerurity = false,
+                ScomDbUsername = "dashboard",
+                ScomDbPassword = "dashboard",
+                CollectPerformance = true
+            };
+            _webAppRepo.SaveScomConnectorConfig(scomConnector);
 
-            var netiqConnector = new NetiqConnectorConfiguration
-                                     {
-                                         Active = true,
-                                         NetiqDbDataSource = ".",
-                                         NetiqDbDatabase = "QDBFPG",
-                                         NetiqDbIntegratedSerurity = false,
-                                         NetiqDbUsername = "dashboard",
-                                         NetiqDbPassword = "dashboard",
-                                         CollectPerformance = true
-                                     };
-            _webAppRepo.SaveNetiqConnectorConfig(netiqConnector);
+            scomConnector = new ScomConnectorConfiguration
+            {
+                Active = true,
+                ScomDbDataSource = ".",
+                ScomDbDatabase = "OperationsManagerTPOM",
+                ScomDbIntegratedSerurity = false,
+                ScomDbUsername = "dashboard",
+                ScomDbPassword = "dashboard",
+                CollectPerformance = true
+            };
+            _webAppRepo.SaveScomConnectorConfig(scomConnector);
+
+            //var netiqConnector = new NetiqConnectorConfiguration
+            //                         {
+            //                             Active = true,
+            //                             NetiqDbDataSource = ".",
+            //                             NetiqDbDatabase = "QDBFPG",
+            //                             NetiqDbIntegratedSerurity = false,
+            //                             NetiqDbUsername = "dashboard",
+            //                             NetiqDbPassword = "dashboard",
+            //                             CollectPerformance = true
+            //                         };
+            //_webAppRepo.SaveNetiqConnectorConfig(netiqConnector);
 
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
         } //TestInit

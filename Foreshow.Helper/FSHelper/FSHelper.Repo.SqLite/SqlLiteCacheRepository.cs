@@ -18,6 +18,7 @@ namespace FSHelper.Repo.SqLite
     using System.Linq;
     using System.Linq.Expressions;
     using System.Reflection;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
@@ -39,6 +40,17 @@ namespace FSHelper.Repo.SqLite
         ///     The cache lock object.
         /// </summary>
         private static readonly object CacheLockObject = new object();
+
+        public async Task<T> GetOrSetAsync<T>(
+            Func<T> getItemCallBack,
+            object dependsOn,
+            TimeSpan duration,
+            bool isDataChanged = false) where T : class, new()
+        {
+            var getCache = Task.Run(() => this.GetOrSet(getItemCallBack, dependsOn, duration, isDataChanged));
+
+            return await getCache;
+        }
 
         /// <summary>
         ///     The get or set.

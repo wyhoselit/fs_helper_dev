@@ -2,8 +2,10 @@
 {
     #region
 
+    using System;
     using System.Collections.Generic;
     using System.Linq;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
@@ -11,6 +13,8 @@
     using FsWeb.Repository.Helpers.FsDashboard;
 
     using global::FsDashboard.Model;
+
+    using log4net.Repository;
 
     #endregion
 
@@ -77,6 +81,22 @@
             return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, this._configuration.CacheRepoTime);
         }
 
+        public FsDbPerformanceList GetFsDbPerformaceAsync()
+        {
+            try
+            {
+
+                return AsyncHelper.RunSync<FsDbPerformanceList>(
+                    () => _webAppRepo.GetAllFsDbPerfListFromRepoAsync()
+                    );
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("Get Performance Async Error.", exp);
+                return null;
+            }
+            
+        }
         /// <summary>
         ///     Gets the get all fs db performance list.
         /// </summary>
@@ -93,7 +113,11 @@
                                 () =>
                                     {
                                         this.isDataChanged = true;
-                                        return this._webAppRepo.GetAllFsDbPerformanceListFromRepoAsync().Result;
+                                        return GetFsDbPerformaceAsync();
+                                        //var result = _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
+                                        // //http://www.codeguru.com/csharp/.net/net_framework/performing-asynchronous-operations-using-entity-framework.htm
+                                        //result.Wait();
+                                        //return result.Result;
                                     },
                                 this.GetType().FullName,
                                 this._configuration.CacheRepoTime);

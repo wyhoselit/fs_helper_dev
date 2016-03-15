@@ -32,8 +32,7 @@
             TimeSpan duration,
             bool dataChanged = false) where T : class, new()
         {
-            var getCache = Task.Run(() => this.GetOrSet(getItemCallback, dependsOn, duration, dataChanged));
-            return await getCache;
+            return await Task.Run(() => this.GetOrSet(getItemCallback, dependsOn, duration, dataChanged));
         }
 
         public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)

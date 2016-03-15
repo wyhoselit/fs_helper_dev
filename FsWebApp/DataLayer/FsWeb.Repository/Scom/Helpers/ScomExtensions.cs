@@ -55,19 +55,7 @@
             this ScomConnectorConfiguration config,
             IWebAppRepository webAppRepo)
         {
-            var perfList = new FsDbPerformanceList();
-            if (config.IsComplete)
-            {
-                var scomConfig = ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
-                var scomEngine = new ScomEngine(scomConfig);
-                var filters = new List<ScomPerformanceDataFilter>();
-                var scomPerfData = scomEngine.GetAllScomPerformance(filters);
-                if (scomPerfData.IsNotNull() && scomPerfData.Any())
-                {
-                    perfList.AddRange(scomPerfData);
-                }
-            }
-            return perfList;
+            return GetDbPerformanceListAsync(config, webAppRepo).Result;
         }
 
         public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
@@ -79,8 +67,10 @@
             {
                 var scomConfig = ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
                 var scomEngine = new ScomEngine(scomConfig);
+                //Todo: get filter from webappRepo.
+
                 var filters = new List<ScomPerformanceDataFilter>();
-                var perfData =  scomEngine.GetAllScomPerformanceAsync(filters).Result;
+                var perfData = await  scomEngine.GetAllScomPerformanceAsync(filters);
                 config.NumberOfPerformance = perfData.Count;
                 if (perfData.IsNotNull() && perfData.Any())
                 {

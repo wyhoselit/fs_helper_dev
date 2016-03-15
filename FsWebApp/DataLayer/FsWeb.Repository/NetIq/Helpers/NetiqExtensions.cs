@@ -81,7 +81,7 @@
                     NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
                 var netiqEngine = new NetiqEngine(netiqConfig);
                 var filters = new List<NetiqPerformanceDataFilter>();
-                var perfData = netiqEngine.GetAllPerformanceAsync(filters).Result;
+                var perfData = await netiqEngine.GetAllPerformanceAsync(filters);
                 config.NumberOfPerformance = perfData.Count;
                 if (perfData.IsNotNull() && perfData.Any())
                 {

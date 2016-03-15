@@ -4,7 +4,10 @@
 
     using System;
     using System.Collections.Generic;
+    using System.Data.Entity;
     using System.Linq;
+    using System.Runtime.CompilerServices;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Repository;
@@ -44,6 +47,77 @@
                 _cacheTimeSpan);
         }
 
+        public async Task<NetiqPerformanceDataViews> GetPerformanceDataViewsAsync(List<NetiqPerformanceDataFilter> filters)
+        {
+            var perfDataDb = await GetAllPerformanceDataViewsFromDbAsync();
+            foreach (var filter in filters)
+            {
+                perfDataDb = perfDataDb.Filter(filter);
+            }
+            return perfDataDb;
+        }
+
+        public async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromDbAsync()
+        {
+                try
+                {
+                    var objects = DataContext.Objects;
+                    var vDataHeader = DataContext.VDataHeaders;
+                    var dataHeader = DataContext.DataHeaders;
+                    var job = DataContext.Jobs;
+                    var timezone = DataContext.VTimezones;
+
+                    var s1 = 0x40;
+                    var s2 = 0x08000000;
+
+                    var dbPerfDataList = (from vdh in vDataHeader
+                                          join dh in dataHeader on vdh.DataID equals dh.DataID
+                                          join jb in job on dh.JobID equals jb.JobID
+                                          join obj in objects on dh.MCMachineObjID equals obj.ObjID
+                                          join tz in timezone on dh.MCMachineObjID equals tz.objid
+                                          where
+                                              //(jb.Status & 0x10) > 0  //Get Only Running Jobs
+                                              //&&
+                                              dh.Status == 0 && !((obj.Status & s1) == s1 && (obj.Status & s2) == 0)
+                                              && (dh.LastVal != null && dh.LastVal >= 0)
+                                          select
+                                              new NetiqDbPerformanceView
+                                                  {
+                                                      DataHeader = dh,
+                                                      Job = jb,
+                                                      VDataHeader = vdh,
+                                                      Object = obj,
+                                                      VTimezone = tz
+                                                  }).ToListAsync();
+                    var perfResult = await dbPerfDataList;
+
+                    var perfDataViews = perfResult.ToNetiqPerformanceDataViews();
+
+                    if (perfDataViews.Any())
+                    {
+                        var serverView = GetServerObjectViews.ToList();
+                        perfDataViews = new NetiqPerformanceDataViews(
+                            from pdv in perfDataViews
+                            from v in serverView.Where(v => v.ServerObjID == pdv.MachineObjID).DefaultIfEmpty()
+                            select ((Func<NetiqPerformanceDataView>)(() =>
+                                {
+                                    pdv.Views = (v.IsNull()) ? string.Empty : v.Views;
+                                    return pdv;
+                                }))());
+                        Logger.Debug("Get Data From Db. # " + perfDataViews.Count());
+                        _cacheData = new InMemoryCache();
+                        return perfDataViews;
+                    }
+                    Logger.Info("Cannot Get data from db.".Add(_netiqConfiguration.ToJsonNullIgnore()));
+                }
+                catch (Exception ex)
+                {
+                    Logger.Error("Get NetIQ Db Error".Add(_netiqConfiguration.ToJsonNullIgnore()), ex);
+                }
+
+                return null;
+        }
+
         public NetiqPerformanceDataViews GetAllPerformanceDataViewsFromDb
         {
             get
@@ -68,11 +142,11 @@
                                                       join obj in objects on dh.MCMachineObjID equals obj.ObjID
                                                       join tz in timezone on dh.MCMachineObjID equals tz.objid
                                                       where
-                                                        //(jb.Status & 0x10) > 0  //Get Only Running Jobs
-                                                        //&&
+                                                          //(jb.Status & 0x10) > 0  //Get Only Running Jobs
+                                                          //&&
                                                           dh.Status == 0
                                                           && !((obj.Status & s1) == s1 && (obj.Status & s2) == 0)
-                                                          &&(dh.LastVal !=null && dh.LastVal >=0) 
+                                                          && (dh.LastVal != null && dh.LastVal >= 0)
                                                       select
                                                           new NetiqDbPerformanceView
                                                               {
@@ -91,9 +165,7 @@
                                     perfDataViews = new NetiqPerformanceDataViews(
                                         from pdv in perfDataViews
                                         from v in
-                                            serverView
-                                                .Where(v => v.ServerObjID == pdv.MachineObjID)
-                                                .DefaultIfEmpty()
+                                            serverView.Where(v => v.ServerObjID == pdv.MachineObjID).DefaultIfEmpty()
                                         select ((Func<NetiqPerformanceDataView>)(() =>
                                             {
                                                 pdv.Views = (v.IsNull()) ? string.Empty : v.Views;

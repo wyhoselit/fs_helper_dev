@@ -60,7 +60,7 @@
             var optStatus = new OperationStatus { Status = true };
             try
             {
-                var allPerf = _dashboardEngine.GetAllFsDbPerformanceList;
+                var allPerf = _dashboardEngine.GetFsDbPerformaceAsync();
                 var allHealth = _dashboardEngine.GetAllFsDbHealthStateList;
                 optStatus.Message = "Data Information ".Add(
                     "Number of Perf: " + allPerf.Count,

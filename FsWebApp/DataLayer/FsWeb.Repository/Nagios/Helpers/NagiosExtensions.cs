@@ -13,12 +13,16 @@ namespace FsWeb.Repository.Nagios.Helpers
 
     using System;
     using System.Collections.Generic;
+    using System.Data;
     using System.Linq;
     using System.Reflection;
+    using System.Runtime.Remoting.Messaging;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
     using FsWeb.Models;
+    using FsWeb.Models.ViewModels;
     using FsWeb.Repository.Helpers;
 
     using FSHelper.Nagios.Model;
@@ -71,25 +75,48 @@ namespace FsWeb.Repository.Nagios.Helpers
 
         public static FsDbPerformanceList GetDbPerformanceList(this NagiosConnectorConfiguration config, IWebAppRepository webAppRepo)
         {
+            return Task.Run(() => GetDbPerformanceListAsync(config, webAppRepo)).Result;
+         }
+
+        public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(this NagiosConnectorConfiguration config, IWebAppRepository webAppRepo)
+        {
             var perfList = new FsDbPerformanceList();
 
+            
             if (config.IsComplete())
             {
                 var nagiosConfig = NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConfiguration>(config);
-                var nagiosEngine = new NagiosEngine(nagiosConfig);
+               
+                 var nagiosEngine = new NagiosEngine(nagiosConfig);
                 //Todo: get filter from webappRepo.
                 var filters = new List<NagiosServiceStateFilter>();
 
                 var perfData = nagiosEngine.GetAllNagiosPerformanceData(filters);
+                config.NumberOfPerformance = perfData.Count;
+
                 if (perfData.IsNotNull() && perfData.Any())
                 {
+                    config.NumberOfRetry = 0;
                     perfList.AddRange(perfData);
                 }
+                else
+                {
+                    config.NumberOfRetry++;
+                }
             }
+            else
+            {
+                config.CanConnect = false;
+                config.NumberOfRetry++;
+            }
+            config.LastUpdateTime = DateTime.Now;
+            var nagisConfigView =
+                NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(
+                    config);
+            webAppRepo.SaveNagiosConfiguration(nagisConfigView);
 
             return perfList;
         }
-
 
         /// <summary>
         /// The get config id.

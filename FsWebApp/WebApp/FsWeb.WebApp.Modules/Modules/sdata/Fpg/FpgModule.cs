@@ -25,15 +25,33 @@
         public SdataFpgModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/fpg")
         {
-            this.Get["/winrt"] = _ =>
+
+            this.Get["/scomperf"] = _ =>
                 {
+                    
+                    //% Processor Time|_Total
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
                     ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
 
                     var dataItem = new StatusDataItem();
                     requestConfig.Sort = requestConfig.Sort ?? "alertstate,-modificationTime";
 
-                    var perfView = fsDbRepo.GetFsPerformanceViews(filter).AsQueryable().ApplySort(requestConfig.Sort);
+                    var filters = new List<FsDbPerformanceFilter>()
+                                      {
+                                          new FsDbPerformanceFilter()
+                                              {
+                                                  MonitorName = "WINRT.*Availability"
+                                              }
+                                      };
+
+                    if (filter.IsNotNull())
+                    {
+                        filters.Add(filter);
+                    }
+
+                    var perfView = fsDbRepo
+                        .GetFsPerformanceViews(filters)
+                        .AsQueryable().ApplySort(requestConfig.Sort);
                     if (!perfView.Any())
                     {
                         dataItem.Value = new TopNAnalysisView();
@@ -43,10 +61,73 @@
 
                     requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
 
-                    var topNAnalysis = perfView.ToWinRtFormat(requestConfig);
+                    var topNAnalysis = perfView.ToWinRtDataTableFormat(requestConfig);
 
-                    //topNAnalysis.TopNArray.AsQueryable()
-                    //    .ApplySort(requestConfig.Sort);
+                    topNAnalysis.TopNArray.AsQueryable()
+                        .ApplySort(requestConfig.Sort);
+
+                    var totalCount = topNAnalysis.TotalCount;
+
+                    if (requestConfig.Fields.IsNotNull())
+                    {
+                        topNAnalysis.TopNArray =
+                            topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                                .Take(requestConfig.PageSize)
+                                .DataShapedObject(requestConfig.Fields);
+                    }
+                    else
+                    {
+                        topNAnalysis.TopNArray =
+                            topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                                .Take(requestConfig.PageSize)
+                                .DataShapedObject();
+                    }
+
+                    dataItem.TimeStamp = topNAnalysis.LastUpdateTime;
+
+                    dataItem.Value = topNAnalysis;
+
+                    return Response.AsJson(dataItem)
+                        .WithHeader(
+                            "X-Pagination",
+                            this.BindTo(new Dictionary<string, string>())
+                                .GetPaginationHeader(Request.Url, requestConfig, totalCount));
+
+
+                };
+            this.Get["/winrt"] = _ =>
+                {
+                    FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
+                    ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
+
+                    var dataItem = new StatusDataItem();
+                    requestConfig.Sort = requestConfig.Sort ?? "alertstate,-modificationTime";
+                    var filters = new List<FsDbPerformanceFilter>()
+                                      {
+                                          new FsDbPerformanceFilter()
+                                              {
+                                                  MonitorName = "WINRT.*Availability"
+                                              }
+                                      };
+                    
+                    if (filter.IsNotNull())
+                    {
+                        filters.Add(filter);
+                    }
+                    var perfView = fsDbRepo.GetFsPerformanceViews(filters).AsQueryable().ApplySort(requestConfig.Sort);
+                    if (!perfView.Any())
+                    {
+                        dataItem.Value = new TopNAnalysisView();
+
+                        return this.Response.AsJson(dataItem, HttpStatusCode.NoContent);
+                    }
+
+                    requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
+
+                    var topNAnalysis = perfView.ToWinRtDataTableFormat(requestConfig);
+
+                    topNAnalysis.TopNArray.AsQueryable()
+                        .ApplySort(requestConfig.Sort);
 
                     var totalCount = topNAnalysis.TotalCount;
 

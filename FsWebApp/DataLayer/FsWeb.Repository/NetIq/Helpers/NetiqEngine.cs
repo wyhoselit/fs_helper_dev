@@ -55,8 +55,11 @@
 
         public async Task<FsDbPerformanceList> GetAllPerformanceAsync(List<NetiqPerformanceDataFilter> filters)
         {
-            var perfdata = Task.Run(() => { return this.GetAllPerformance(filters); });
-            return await perfdata;
+            using (var netiqRepo = new NetiqRepository(_configuartion))
+            {
+                var perfData = await netiqRepo.GetPerformanceDataViewsAsync(filters);
+                return perfData.ToFsDbPerformanceList(_configuartion);
+            }
         }
 
         #region Init
