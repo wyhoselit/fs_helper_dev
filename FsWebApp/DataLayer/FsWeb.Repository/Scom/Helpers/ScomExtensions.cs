@@ -6,6 +6,7 @@
     using System.Collections.Generic;
     using System.Linq;
     using System.Reflection;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Repository.Model;
@@ -69,6 +70,39 @@
             return perfList;
         }
 
+        public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
+            this ScomConnectorConfiguration config,
+            IWebAppRepository webAppRepo)
+        {
+            var perfList = new FsDbPerformanceList();
+            if (config.IsComplete)
+            {
+                var scomConfig = ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
+                var scomEngine = new ScomEngine(scomConfig);
+                var filters = new List<ScomPerformanceDataFilter>();
+                var perfData =  scomEngine.GetAllScomPerformanceAsync(filters).Result;
+                config.NumberOfPerformance = perfData.Count;
+                if (perfData.IsNotNull() && perfData.Any())
+                {
+                    config.NumberOfRetry = 0;
+                    perfList.AddRange(perfData);
+                }
+                else
+                {
+                    config.NumberOfRetry ++;
+                }
+            }
+            else
+            {
+                config.CanConnect = false;
+                config.NumberOfRetry++;
+            }
+            config.LastUpdateTime = DateTime.Now;
+           await webAppRepo.SaveScomConnectorConfigAsync(config);
+
+            return perfList;
+        }
+
         public static FsDbPerformanceList ToFsDbPerformanceList(
             this ScomPerformanceDataViews scomPerfViews,
             ScomConfiguration config)
@@ -84,6 +118,8 @@
             }
             return perfList;
         }
+       
+
 
         public static AlertState ToAlertState(this int healthState)
         {

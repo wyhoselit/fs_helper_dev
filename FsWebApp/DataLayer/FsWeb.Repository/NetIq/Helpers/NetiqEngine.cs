@@ -5,6 +5,7 @@
     using System;
     using System.Collections.Generic;
     using System.Reflection;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
@@ -50,6 +51,12 @@
                 var perfData = netiqRepo.GetPerformanceDataViews(filters);
                 return perfData.ToFsDbPerformanceList(_configuartion);
             }
+        }
+
+        public async Task<FsDbPerformanceList> GetAllPerformanceAsync(List<NetiqPerformanceDataFilter> filters)
+        {
+            var perfdata = Task.Run(() => { return this.GetAllPerformance(filters); });
+            return await perfdata;
         }
 
         #region Init

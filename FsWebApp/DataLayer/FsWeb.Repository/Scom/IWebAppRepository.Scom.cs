@@ -4,6 +4,7 @@
 
     using System.Collections.Generic;
     using System.Dynamic;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper.Model;
 
@@ -15,6 +16,8 @@
     public partial interface IWebAppRepository
     {
         OperationStatus SaveScomConnectorConfig(ScomConnectorConfiguration scomConnectorView);
+
+        Task<OperationStatus> SaveScomConnectorConfigAsync(ScomConnectorConfiguration scomConnectorView);
 
         List<ScomConnectorConfiguration> GetAllScomConnectorConfigurations();
 

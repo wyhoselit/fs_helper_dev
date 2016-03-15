@@ -2,9 +2,11 @@
 {
     #region
 
+    using System;
     using System.Collections.Generic;
     using System.Linq;
     using System.Reflection;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
@@ -65,6 +67,40 @@
                     perfList.AddRange(perfData);
                 }
             }
+            return perfList;
+        }
+
+        public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
+            this NetiqConnectorConfiguration config,
+            IWebAppRepository webAppRepo)
+        {
+            var perfList = new FsDbPerformanceList();
+            if (config.IsComplete)
+            {
+                var netiqConfig =
+                    NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
+                var netiqEngine = new NetiqEngine(netiqConfig);
+                var filters = new List<NetiqPerformanceDataFilter>();
+                var perfData = netiqEngine.GetAllPerformanceAsync(filters).Result;
+                config.NumberOfPerformance = perfData.Count;
+                if (perfData.IsNotNull() && perfData.Any())
+                {
+                    config.NumberOfRetry = 0;
+                    perfList.AddRange(perfData);
+                }
+                else
+                {
+                    config.NumberOfRetry++;
+                }
+            }
+            else
+            {
+                config.CanConnect = false;
+                config.NumberOfRetry++;
+            }
+            config.LastUpdateTime = DateTime.Now;
+            webAppRepo.SaveNetiqConnectorConfig(config);
+
             return perfList;
         }
 

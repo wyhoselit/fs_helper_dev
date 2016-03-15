@@ -6,6 +6,7 @@
     using System.Collections.Generic;
     using System.Data.Entity;
     using System.Linq;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
@@ -79,6 +80,12 @@
                 Logger.Error("Save Scom Connector Error".Add(saveConfig.ToJsonNullIgnore()));
                 return OperationStatus.CreateFromException("Save Scom Error.", ex);
             }
+        }
+
+        public async Task<OperationStatus> SaveScomConnectorConfigAsync(ScomConnectorConfiguration scomConnectorView)
+        {
+            var result = await Task.Run(()=> SaveScomConnectorConfig(scomConnectorView));
+            return result;
         }
 
         public List<ScomConnectorConfiguration> GetAllScomConnectorConfigurations()

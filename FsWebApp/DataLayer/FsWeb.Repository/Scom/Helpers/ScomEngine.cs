@@ -5,6 +5,7 @@
     using System;
     using System.Collections.Generic;
     using System.Reflection;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
@@ -29,6 +30,15 @@
             {
                 var scomPerfData = scomRepo.GetPerformanceDataViews(filters);
                 return scomPerfData.ToFsDbPerformanceList(this._configuartion);
+            }
+        }
+
+        public async Task<FsDbPerformanceList> GetAllScomPerformanceAsync(List<ScomPerformanceDataFilter> filters)
+        {
+            using (var scomRepo = new ScomRepository(this._configuartion))
+            {
+                var scomPerfData = scomRepo.GetPerformanceDataViewsAsync(filters).Result;
+                return  scomPerfData.ToFsDbPerformanceList(this._configuartion);
             }
         }
 

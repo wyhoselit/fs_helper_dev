@@ -11,8 +11,12 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 {
     #region
 
+    using System;
+    using System.Collections.Generic;
     using System.Linq;
     using System.Reflection;
+    using System.Threading;
+    using System.Threading.Tasks;
 
     using FsWeb.Models;
 
@@ -112,5 +116,52 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             //perfList.AddRange(webAppRepo.FsScomConfiguration.GetDbPerformanceList());
             return perfList;
         }
+
+
+        public static async Task<FsDbPerformanceList> GetAllFsDbPerformanceListFromRepoAsync(this IWebAppRepository webAppRepo)
+        {
+             List<Task<FsDbPerformanceList>> allTask = new List<Task<FsDbPerformanceList>>();
+
+            var perfList = new FsDbPerformanceList();
+            //todo: MultiTrace
+            foreach (var nagiosConnector in webAppRepo.GetAllNagiosConfigs()
+                .Where(w => w.Active && w.CollectPerformance)
+                )
+            {
+                Logger.Debug("Get Performance From ".Add(nagiosConnector.ConfigId));
+                perfList.AddRange(nagiosConnector.GetDbPerformanceList(webAppRepo));
+            }
+
+            foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
+                                                                .Where(w => w.Active && w.CollectPerformance))
+            {
+                Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                allTask.Add(connector.GetDbPerformanceListAsync(webAppRepo));
+            }
+
+            foreach (var connector in webAppRepo.GetAllNetiqConnectorConfigurations()
+                                                                .Where(w => w.Active && w.CollectPerformance))
+            {
+                Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                allTask.Add(connector.GetDbPerformanceListAsync(webAppRepo));
+            }
+
+            await Task.WhenAll(allTask);
+
+            foreach (var task in allTask)
+            {
+                perfList.AddRange(task.Result);
+            }
+            if (perfList.Any())
+            {
+                return perfList;
+            }
+            else
+            {
+                return null;
+            }
+        }
+
+
     }
 }

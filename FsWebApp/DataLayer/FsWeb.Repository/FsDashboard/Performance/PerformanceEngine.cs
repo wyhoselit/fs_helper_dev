@@ -35,7 +35,11 @@
             return _cacheData.GetOrSet(
                 () =>
                     {
-                        var perfList = this.GetAllFsDbPerformanceList;
+                        var perfList = this.GetAllFsDbPerformanceList; // may be null
+                        if (perfList.IsNull())
+                        {
+                            return new FsDbPerformanceList();
+                        }
 
                         foreach (var filter in filters)
                         {
@@ -81,7 +85,7 @@
             get
             {
                 this.isDataChanged = false;
-                return _cacheData.GetOrSet(
+                var cacheData = _cacheData.GetOrSet(
                     () =>
                         {
                             // Get From SQLiteCache
@@ -89,26 +93,26 @@
                                 () =>
                                     {
                                         this.isDataChanged = true;
-                                        return this._webAppRepo.GetAllFsDbPerformanceListFromRepo();
+                                        return this._webAppRepo.GetAllFsDbPerformanceListFromRepoAsync().Result;
                                     },
                                 this.GetType().FullName,
                                 this._configuration.CacheRepoTime);
 
-                            if (perfList.IsNull() || perfList.Count == 0)
-                            {
-                                _cacheData = new InMemoryCache();
-                                if (this.isDataChanged)
-                                {
-                                    Logger.Warn("No data found?".Add(this._configuration.ToJsonNullIgnore()));
-                                }
-                                perfList = new FsDbPerformanceList();
-                            }
-
-                            // Logger.Debug("GetAllFsDbHealthStateList:" + stateList.Count);
                             return perfList;
                         },
                     this.GetType().FullName,
                     this._configuration.CacheRepoTime);
+
+                if (cacheData.IsNull())
+                {
+                    if (this.isDataChanged)
+                    {
+                        Logger.Warn("No data found?".Add(this._configuration.ToJsonNullIgnore()));
+                    }
+                    return new FsDbPerformanceList();
+                }
+
+                return cacheData;
             }
         }
     }
