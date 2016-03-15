@@ -4,6 +4,7 @@
 
     using System;
     using System.Runtime.Caching;
+    using System.Threading.Tasks;
 
     #endregion
 
@@ -24,6 +25,16 @@
         //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
 
         private static readonly object CacheLockObject = new object();
+
+        public async Task<T> GetOrSetAsync<T>(
+            Func<T> getItemCallback,
+            object dependsOn,
+            TimeSpan duration,
+            bool dataChanged = false) where T : class, new()
+        {
+            var getCache = Task.Run(() => this.GetOrSet(getItemCallback, dependsOn, duration, dataChanged));
+            return await getCache;
+        }
 
         public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
             where T : class, new()

@@ -13,7 +13,6 @@ namespace FSHelper.Repo.SqLite
 
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
     using System.Data.SQLite;
     using System.Diagnostics;
     using System.Linq;
@@ -32,37 +31,37 @@ namespace FSHelper.Repo.SqLite
     #endregion
 
     /// <summary>
-    /// The sql lite cache repository.
+    ///     The sql lite cache repository.
     /// </summary>
     public class SqlLiteCacheRepository : RepositoryBase<SqlLiteCacheDbContext>, ISqlLiteCacheRepository
     {
         /// <summary>
-        /// The cache lock object.
+        ///     The cache lock object.
         /// </summary>
         private static readonly object CacheLockObject = new object();
 
-
         /// <summary>
-        /// The get or set.
+        ///     The get or set.
         /// </summary>
         /// <param name="getItemCallBack">
-        /// The get item call back.
+        ///     The get item call back.
         /// </param>
         /// <param name="dependsOn">
-        /// The depends on.
+        ///     The depends on.
         /// </param>
         /// <param name="duration">
-        /// The duration.
+        ///     The duration.
         /// </param>
         /// <typeparam name="T">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="T"/>.
+        ///     The <see cref="T" />.
         /// </returns>
-        public T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration, bool isDataChanged = false) where T : class, new()
+        public T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration, bool isDataChanged = false)
+            where T : class, new()
         {
             string cacheKey = GetCacheKey(getItemCallBack, dependsOn);
-            T item =(isDataChanged)?null: GetDbCacheData<T>(cacheKey) as T;
+            T item = (isDataChanged) ? null : GetDbCacheData<T>(cacheKey) as T;
             if (item == null)
             {
                 lock (CacheLockObject)
@@ -85,19 +84,19 @@ namespace FSHelper.Repo.SqLite
         }
 
         /// <summary>
-        /// The save db cache history key.
+        ///     The save db cache history key.
         /// </summary>
         /// <param name="cacheKey">
-        /// The cache key.
+        ///     The cache key.
         /// </param>
         /// <param name="cacheObj">
-        /// The cache obj.
+        ///     The cache obj.
         /// </param>
         /// <param name="duration">
-        /// The duration.
+        ///     The duration.
         /// </param>
         /// <returns>
-        /// The <see cref="OperationStatus"/>.
+        ///     The <see cref="OperationStatus" />.
         /// </returns>
         private OperationStatus SaveDbCacheHistoryKey<T>(string cacheKey, T cacheObj, TimeSpan duration)
             where T : class, new()
@@ -107,39 +106,37 @@ namespace FSHelper.Repo.SqLite
             {
                 if (duration.TotalSeconds <= 0)
                 {
-                    Logger.Warn("No Duration We dont save data. " + duration.TotalSeconds );
+                    Logger.Warn("No Duration We dont save data. " + duration.TotalSeconds);
                     optStatus.Message = "No need to save because of duration 0 s.";
                     return optStatus;
                 }
                 var cacheObject = cacheObj.ToCacheHistory(cacheKey, duration);
-                
+
                 DataContext.CacheHistory.Add(cacheObject);
                 DataContext.SaveChanges();
 
                 CacheHistoryDbClean(cacheKey);
 
-                Logger.Debug("SaveDbCacheHistoryKey: Cached " + cacheObject.DataType + " until: " + cacheObject.CacheToDateTime);
-               
+                Logger.Debug(
+                    "SaveDbCacheHistoryKey: Cached " + cacheObject.DataType + " until: " + cacheObject.CacheToDateTime);
+
                 return optStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveDbCacheHistoryKey Error".Add(
-                    exp.Message,
-                    _configuration.ToJsonNullIgnore()
-                    ));
+                Logger.Error("SaveDbCacheHistoryKey Error".Add(exp.Message, _configuration.ToJsonNullIgnore()));
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
         }
 
         /// <summary>
-        /// The save cache history.
+        ///     The save cache history.
         /// </summary>
         /// <param name="cacheObj">
-        /// The cache obj.
+        ///     The cache obj.
         /// </param>
         /// <returns>
-        /// The <see cref="OperationStatus"/>.
+        ///     The <see cref="OperationStatus" />.
         /// </returns>
         public OperationStatus SaveCacheHistory(object cacheObj)
         {
@@ -151,27 +148,28 @@ namespace FSHelper.Repo.SqLite
                 DataContext.SaveChanges();
                 CacheHistoryDbClean(cacheObject.GetType().Name);
 
-                Logger.Debug("Saved Cache " + cacheObject.DataType +" in "+ _configuration.DbPath + " until: " + cacheObject.CacheToDateTime);
+                Logger.Debug(
+                    "Saved Cache " + cacheObject.DataType + " in " + _configuration.DbPath + " until: "
+                    + cacheObject.CacheToDateTime);
                 return optStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveCacheHistory Error. ".Add(
-                    exp.Message
-                    ), exp);
+                Logger.Error("SaveCacheHistory Error. ".Add(exp.Message), exp);
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
         }
+
         /// <summary>
-        /// The get db cache data.
+        ///     The get db cache data.
         /// </summary>
         /// <param name="cacheKey">
-        /// The cache key.
+        ///     The cache key.
         /// </param>
         /// <typeparam name="T">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="object"/>.
+        ///     The <see cref="object" />.
         /// </returns>
         private object GetDbCacheData<T>(string cacheKey) where T : class, new()
         {
@@ -198,18 +196,18 @@ namespace FSHelper.Repo.SqLite
         }
 
         /// <summary>
-        /// The get cache key.
+        ///     The get cache key.
         /// </summary>
         /// <param name="getItemCallBack">
-        /// The get item call back.
+        ///     The get item call back.
         /// </param>
         /// <param name="dependsOn">
-        /// The depends on.
+        ///     The depends on.
         /// </param>
         /// <typeparam name="T">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="string"/>.
+        ///     The <see cref="string" />.
         /// </returns>
         private string GetCacheKey<T>(Func<T> getItemCallBack, object dependsOn) where T : class
         {
@@ -217,15 +215,15 @@ namespace FSHelper.Repo.SqLite
         }
 
         /// <summary>
-        /// The get last cache data.
+        ///     The get last cache data.
         /// </summary>
         /// <param name="cacheKey">
-        /// The cache key.
+        ///     The cache key.
         /// </param>
         /// <typeparam name="T">
         /// </typeparam>
         /// <returns>
-        /// The <see cref="object"/>.
+        ///     The <see cref="object" />.
         /// </returns>
         public object GetLastCacheData<T>(string cacheKey) where T : class, new()
         {
@@ -242,7 +240,6 @@ namespace FSHelper.Repo.SqLite
                 }
 
                 return lastCache.Data.FromJson<T>();
-                
             }
             catch (Exception)
             {
@@ -251,38 +248,37 @@ namespace FSHelper.Repo.SqLite
         }
 
         /// <summary>
-        /// The get all cache histories.
+        ///     The get all cache histories.
         /// </summary>
         /// <returns>
-        /// The <see cref="List"/>.
+        ///     The <see cref="List" />.
         /// </returns>
         public List<CacheHistory> GetAllCacheHistories()
         {
             return _cacheData.GetOrSet(
                 () =>
                     {
-                        Logger.Debug(this.GetType().FullName +" SQLite Config".Add(
-                                    _configuration.ToJsonNullIgnore()
-                                    ));
+                        Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
 
                         var cacheList = DataContext.CacheHistory.ToList();
 
                         Logger.Debug("# of Cache: " + cacheList.Count);
-                        Logger.Debug( _configuration.DbPath +" = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
+                        Logger.Debug(
+                            _configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
                         return cacheList;
-                    }, 
-                _configuration.DbPath+this.GetType().FullName, 
+                    },
+                _configuration.DbPath + this.GetType().FullName,
                 _configuration.CacheMemoryTimeSpan);
         }
 
         /// <summary>
-        /// The cache history db clean.
+        ///     The cache history db clean.
         /// </summary>
         /// <param name="dataType">
-        /// The data type.
+        ///     The data type.
         /// </param>
         /// <returns>
-        /// The <see cref="OperationStatus"/>.
+        ///     The <see cref="OperationStatus" />.
         /// </returns>
         public OperationStatus CacheHistoryDbClean(string dataType)
         {
@@ -290,9 +286,7 @@ namespace FSHelper.Repo.SqLite
             {
                 var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
 
-                return DeleteCacheHistories(r => r.DataType == dataType 
-                    && r.CacheToUnixTime < unixTime);
-                
+                return DeleteCacheHistories(r => r.DataType == dataType && r.CacheToUnixTime < unixTime);
             }
             catch (Exception exp)
             {
@@ -300,15 +294,14 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
-
         /// <summary>
-        /// The delete cache history.
+        ///     The delete cache history.
         /// </summary>
         /// <param name="historyId">
-        /// The history id.
+        ///     The history id.
         /// </param>
         /// <returns>
-        /// The <see cref="OperationStatus"/>.
+        ///     The <see cref="OperationStatus" />.
         /// </returns>
         public OperationStatus DeleteCacheHistory(long historyId)
         {
@@ -327,13 +320,13 @@ namespace FSHelper.Repo.SqLite
         }
 
         /// <summary>
-        /// The delete cache histories.
+        ///     The delete cache histories.
         /// </summary>
         /// <param name="predicate">
-        /// The predicate.
+        ///     The predicate.
         /// </param>
         /// <returns>
-        /// The <see cref="OperationStatus"/>.
+        ///     The <see cref="OperationStatus" />.
         /// </returns>
         public OperationStatus DeleteCacheHistories(Expression<Func<CacheHistory, bool>> predicate)
         {
@@ -356,24 +349,21 @@ namespace FSHelper.Repo.SqLite
                 if (records.Any())
                 {
                     optStatus.Message = "DeleteCacheHistories Will Delete # " + records.Count;
-                    
+
                     DataContext.CacheHistory.RemoveRange(records);
                     DataContext.SaveChanges();
 
                     // http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
                     //todo: tolong
                     //DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
-                    Logger.Debug("DeleteCacheHistories Deleted #"  + records.Count);
-
+                    Logger.Debug("DeleteCacheHistories Deleted #" + records.Count);
                 }
 
                 return optStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error(this.GetType().FullName + " Delete Error.".Add(
-                    exp.Message
-                    ),exp);
+                Logger.Error(this.GetType().FullName + " Delete Error.".Add(exp.Message), exp);
                 return OperationStatus.CreateFromException("DeleteCacheHistories error.".Add(exp.Message), exp);
             }
         }
@@ -381,22 +371,22 @@ namespace FSHelper.Repo.SqLite
         #region InitRepo
 
         /// <summary>
-        /// The logger.
+        ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
-        /// The _configuration.
+        ///     The _configuration.
         /// </summary>
         private static SqLiteConfiguration _configuration;
 
         /// <summary>
-        /// The _cache data.
+        ///     The _cache data.
         /// </summary>
         private ICache _cacheData = new InMemoryCache();
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SqlLiteCacheRepository"/> class.
+        ///     Initializes a new instance of the <see cref="SqlLiteCacheRepository" /> class.
         /// </summary>
         public SqlLiteCacheRepository()
             : this(new SqLiteConfiguration())
@@ -404,10 +394,10 @@ namespace FSHelper.Repo.SqLite
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SqlLiteCacheRepository"/> class.
+        ///     Initializes a new instance of the <see cref="SqlLiteCacheRepository" /> class.
         /// </summary>
         /// <param name="sqlLitePath">
-        /// The sql lite path.
+        ///     The sql lite path.
         /// </param>
         public SqlLiteCacheRepository(string sqlLitePath)
             : this(new SqLiteConfiguration(sqlLitePath))
@@ -415,10 +405,10 @@ namespace FSHelper.Repo.SqLite
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SqlLiteCacheRepository"/> class.
+        ///     Initializes a new instance of the <see cref="SqlLiteCacheRepository" /> class.
         /// </summary>
         /// <param name="configuration">
-        /// The configuration.
+        ///     The configuration.
         /// </param>
         /// <exception cref="ArgumentNullException">
         /// </exception>
@@ -429,9 +419,8 @@ namespace FSHelper.Repo.SqLite
                 Logger.Error("configuration is null?");
                 throw new ArgumentNullException("configuration");
             }
-            
+
             _configuration = configuration;
-            
         }
 
         public virtual string AssemblyFileVersion
@@ -441,8 +430,9 @@ namespace FSHelper.Repo.SqLite
                 return FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion;
             }
         }
+
         /// <summary>
-        /// Gets the sq lite configuration.
+        ///     Gets the sq lite configuration.
         /// </summary>
         public virtual SqLiteConfiguration SqLiteConfiguration
         {
@@ -453,7 +443,7 @@ namespace FSHelper.Repo.SqLite
         }
 
         /// <summary>
-        /// Gets the get connection string.
+        ///     Gets the get connection string.
         /// </summary>
         public static string GetConnectionString
         {
@@ -468,20 +458,24 @@ namespace FSHelper.Repo.SqLite
             get
             {
                 return new SQLiteConnection
-                {
-                    ConnectionString =
-                        new SQLiteConnectionStringBuilder
-                        {
-                            DataSource = _configuration.DbPath,
-                            ForeignKeys = true,
-                            DateTimeFormat =
-                                SQLiteDateFormats.UnixEpoch,
-                            DateTimeKind = DateTimeKind.Utc
-                        }
-                        .ConnectionString
-                };
+                           {
+                               ConnectionString =
+                                   new SQLiteConnectionStringBuilder
+                                       {
+                                           DataSource =
+                                               _configuration.DbPath,
+                                           ForeignKeys = true,
+                                           DateTimeFormat =
+                                               SQLiteDateFormats
+                                               .UnixEpoch,
+                                           DateTimeKind =
+                                               DateTimeKind.Utc
+                                       }
+                                   .ConnectionString
+                           };
             }
         }
+
         #endregion
     }
 }

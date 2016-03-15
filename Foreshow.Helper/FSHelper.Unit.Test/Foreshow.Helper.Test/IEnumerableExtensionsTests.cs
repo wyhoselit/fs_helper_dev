@@ -204,8 +204,8 @@ namespace Foreshow.Helper.Tests
             lines.Add(new Line() { Id = 2, Age = 35 });
             lines.Add(new Line() { Id = 3, Name = "Three" });
 
-            var test =  lines.AsQueryable().Transpose();
-            Console.WriteLine(test.ToJson());
+            //var test =  lines.AsQueryable().Transpose();
+            //Console.WriteLine(test.ToJson());
         }
 
        

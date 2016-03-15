@@ -37,48 +37,15 @@ namespace Foreshow.Helper
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
-        /// To2DArray(x => x.Id, x => x.Name, x=> x.Age)
-        /// http://www.itdevspace.com/2013/05/c-convert-list-ienumerable-to-2d-multi.html
+        ///     To2DArray(x => x.Id, x => x.Name, x=> x.Age)
+        ///     http://www.itdevspace.com/2013/05/c-convert-list-ienumerable-to-2d-multi.html
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="lines"></param>
         /// <param name="lambdas"></param>
         /// <param name="fields"></param>
         /// <returns></returns>
-        //public static object[,] To2DArray<T>(this IEnumerable<T> source, params Func<T, object>[] lambdas)
-        //{
-        //    if (source == null)
-        //    {
-        //        throw new ArgumentNullException("source");
-        //    }
-
-        //    var enumerable = source as T[] ?? source.ToArray();
-        //    var array = new object[enumerable.Count(), lambdas.Count()];
-        //    var itemCounter = 0;
-
-        //    enumerable.ToList().ForEach(item =>
-        //              {
-        //                for (var i = 0; i < lambdas.Length; i++)
-        //                {
-        //                  array[itemCounter, i] = lambdas[i](item);
-        //                }
-        //                itemCounter++;
-        //              });
-
-        //    //foreach (var item in source)
-        //    //{
-        //    //    for (int i = 0; i < lambdas.Length; i++)
-        //    //    {
-        //    //        array[itemCounter, i] = lambdas[i](item);
-        //    //    }
-        //    //    itemCounter++;
-        //    //}
-
-        //    return array;
-        //}
-
         /// <summary>
-        /// 
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="source"></param>
@@ -90,26 +57,19 @@ namespace Foreshow.Helper
             {
                 throw new ArgumentNullException("source");
             }
-            ExpandoObject objectToReturn = new ExpandoObject();
-
             var listToReturn = new List<Object>();
-            
+
             var enumerable = source as List<T> ?? source.ToList();
             var typeProperty = typeof(T).GetProperties().Select(s => s.Name).ToArray();
             if (lstOfFields.IsNull() || !lstOfFields.Any())
             {
-                lstOfFields = typeProperty;
+                lstOfFields = typeProperty.OrderBy(s => s).ToArray();
             }
-            enumerable.ForEach(
-                item =>
-                    {
-                        listToReturn.Add(item.CreateDataShapedObject(lstOfFields));
-                    });
+            enumerable.ForEach(item => { listToReturn.Add(item.CreateDataShapedObject(lstOfFields)); });
             return listToReturn;
         }
 
         /// <summary>
-        /// 
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="source"></param>
@@ -126,32 +86,32 @@ namespace Foreshow.Helper
             var typeProperty = typeof(T).GetProperties().Select(s => s.Name).ToArray();
             if (fields.IsNull() || !fields.Any())
             {
-                fields = typeProperty;
+                fields = typeProperty.OrderBy(s => s).ToArray();
             }
             var array = new object[enumerable.Count(), fields.Count()];
             var itemCounter = 0;
-            enumerable.ForEach(item =>
-                {
-                    var pCount = 0;
-                foreach (var property in fields)
-                {
-                    object thisValue = null;
-                    if (typeProperty.Any(a => a.Equals(property, StringComparison.OrdinalIgnoreCase)))
+            enumerable.ForEach(
+                item =>
                     {
-                        thisValue = item.GetPropertyValue(property);
-                    }
-                    array[itemCounter, pCount] = thisValue;
-                    pCount++;
-                }
+                        var pCount = 0;
+                        foreach (var property in fields)
+                        {
+                            object thisValue = null;
+                            if (typeProperty.Any(a => a.Equals(property, StringComparison.OrdinalIgnoreCase)))
+                            {
+                                thisValue = item.GetPropertyValue(property);
+                            }
+                            array[itemCounter, pCount] = thisValue;
+                            pCount++;
+                        }
 
-                itemCounter++;
-            });
-            
+                        itemCounter++;
+                    });
+
             return array;
         }
 
         /// <summary>
-        /// 
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="source"></param>
@@ -163,141 +123,139 @@ namespace Foreshow.Helper
             {
                 throw new ArgumentNullException("source");
             }
-            
 
             var enumerable = source as List<T> ?? source.ToList();
-            
+
             //var typeProperty = typeof(T).GetAllPropertInfo().Select(s => s.Name).ToArray();
             var typeProperty = enumerable[0].ParseJsonProperties().Select(s => s.Key).ToArray();
 
             if (fields.IsNull() || !fields.Any())
             {
-                fields = typeProperty;
+                fields = typeProperty.OrderBy(s => s).ToArray();
             }
             var array = new string[enumerable.Count(), fields.Count()];
             var itemCounter = 0;
-            
 
-            enumerable.ForEach(item =>
-            {
-                var pCount = 0;
-                var dataDic = item.ParseJsonProperties();
-
-                foreach (var property in fields)
-                {
-                    var thisValue = string.Empty;
-                    if (dataDic.ContainsKey(property))
+            enumerable.ForEach(
+                item =>
                     {
-                        thisValue = dataDic[property];
-                    }
-                    array[itemCounter, pCount] = thisValue;
-                    pCount++;
-                }
+                        var pCount = 0;
+                        var dataDic = item.ParseJsonProperties();
 
-                itemCounter++;
-            });
+                        foreach (var property in fields)
+                        {
+                            var thisValue = string.Empty;
+                            if (dataDic.ContainsKey(property))
+                            {
+                                thisValue = dataDic[property];
+                            }
+                            array[itemCounter, pCount] = thisValue;
+                            pCount++;
+                        }
+
+                        itemCounter++;
+                    });
             return array;
         }
-        
-        public static IEnumerable<IEnumerable<T>> Transpose<T>(this IEnumerable<IEnumerable<T>> source)
-        {
-        //http://www.tek-tips.com/viewthread.cfm?qid=1676010
-        //http://sasa.svn.sourceforge.net/viewvc/sasa/trunk/Sasa/Linq/Enumerable.cs?view=markup
-            return from row in source
-                   from col in row.Select((x, i) => new KeyValuePair<int, T>(i, x))
-                   group col.Value by col.Key into c
-                   select c as IEnumerable<T>;
-        }
 
-        //public static void ForEach<T>(this IEnumerable enumeration, Action action)
-        //{
-        //    foreach (T item in enumeration)
-        //    {
-        //        action(item);
-        //    }
-        //}
-        private static readonly MethodInfo GetValueMethod =
-       (from m in typeof(PropertyInfo).GetMethods()
-        where m.Name == "GetValue" && !m.IsAbstract
-        select m).First();
+        // public static IEnumerable<IEnumerable<T>> Transpose<T>(this IEnumerable<IEnumerable<T>> source)
+        // {
+        // //http://www.tek-tips.com/viewthread.cfm?qid=1676010
+        // //http://sasa.svn.sourceforge.net/viewvc/sasa/trunk/Sasa/Linq/Enumerable.cs?view=markup
+        //     return from row in source
+        //            from col in row.Select((x, i) => new KeyValuePair<int, T>(i, x))
+        //            group col.Value by col.Key into c
+        //            select c as IEnumerable<T>;
+        // }
 
-        private static readonly ConstantExpression NullObjectArrayExpression =
-            Expression.Constant(null, typeof(object[]));
+        // //public static void ForEach<T>(this IEnumerable enumeration, Action action)
+        // //{
+        // //    foreach (T item in enumeration)
+        // //    {
+        // //        action(item);
+        // //    }
+        // //}
+        // private static readonly MethodInfo GetValueMethod =
+        //(from m in typeof(PropertyInfo).GetMethods()
+        // where m.Name == "GetValue" && !m.IsAbstract
+        // select m).First();
 
-        public static IEnumerable Transpose<T>(this IEnumerable<T> source)
-        {
-            if (source == null)
-            {
-                throw new ArgumentNullException("source");
-            }
+        // private static readonly ConstantExpression NullObjectArrayExpression =
+        //     Expression.Constant(null, typeof(object[]));
 
-            return TransposeCore(source);
-        }
+        // public static IEnumerable Transpose<T>(this IEnumerable<T> source)
+        // {
+        //     if (source == null)
+        //     {
+        //         throw new ArgumentNullException("source");
+        //     }
 
-        private static Delegate CreateSelectorFunc<T>(IEnumerable<T> source)
-        {
-            T[] list = source.ToArray();
-            DynamicProperty[] dynamicProperties =
-                list.Select(i => new DynamicProperty(i.ToString(), typeof(object))).ToArray();
+        //     return TransposeCore(source);
+        // }
 
-            Type transposedType = ClassFactory.Instance.GetDynamicClass(dynamicProperties);
+        // private static Delegate CreateSelectorFunc<T>(IEnumerable<T> source)
+        // {
+        //     T[] list = source.ToArray();
+        //     DynamicProperty[] dynamicProperties =
+        //         list.Select(i => new DynamicProperty(i.ToString(), typeof(object))).ToArray();
 
-            ParameterExpression propParam = Expression.Parameter(typeof(PropertyInfo), "prop");
+        //     Type transposedType = ClassFactory.Instance.GetDynamicClass(dynamicProperties);
 
-            var bindings = new MemberBinding[list.Length];
-            for (int i = 0; i < list.Length; i++)
-            {
-                //bug "Incorrect number of arguments supplied for call to method 'System.Object GetValue(System.Object) /// with null value
-                try
-                {
-                    MethodCallExpression getter =
-                    Expression.Call(
-                        propParam,
-                        GetValueMethod,
-                        Expression.Constant(list[i]),
-                        NullObjectArrayExpression
-                        );
+        //     ParameterExpression propParam = Expression.Parameter(typeof(PropertyInfo), "prop");
 
-                    bindings[i] = Expression.Bind(transposedType.GetProperty(dynamicProperties[i].Name), getter);
-                }
-                catch
-                {
-                    //bindings[i] = Expression.Bind(transposedType.GetProperty(dynamicProperties[i].Name),); ;
-                }
-            }
+        //     var bindings = new MemberBinding[list.Length];
+        //     for (int i = 0; i < list.Length; i++)
+        //     {
+        //         //bug "Incorrect number of arguments supplied for call to method 'System.Object GetValue(System.Object) /// with null value
+        //         try
+        //         {
+        //             MethodCallExpression getter =
+        //             Expression.Call(
+        //                 propParam,
+        //                 GetValueMethod,
+        //                 Expression.Constant(list[i]),
+        //                 NullObjectArrayExpression
+        //                 );
 
-            LambdaExpression selector =
-                Expression.Lambda(
-                    Expression.MemberInit(
-                        Expression.New(transposedType),
-                        bindings),
-                    propParam);
+        //             bindings[i] = Expression.Bind(transposedType.GetProperty(dynamicProperties[i].Name), getter);
+        //         }
+        //         catch
+        //         {
+        //             //bindings[i] = Expression.Bind(transposedType.GetProperty(dynamicProperties[i].Name),); ;
+        //         }
+        //     }
 
-            return selector.Compile();
-        }
+        //     LambdaExpression selector =
+        //         Expression.Lambda(
+        //             Expression.MemberInit(
+        //                 Expression.New(transposedType),
+        //                 bindings),
+        //             propParam);
 
-        private static IEnumerable TransposeCore<T>(IEnumerable<T> source)
-        {
-            List<PropertyInfo> properties = typeof(T).GetProperties().ToList();
-            Delegate selector = CreateSelectorFunc(source);
+        //     return selector.Compile();
+        // }
 
-            foreach (PropertyInfo property in properties)
-            {
-                yield return selector.DynamicInvoke(property);
-            }
-        }
+        // private static IEnumerable TransposeCore<T>(IEnumerable<T> source)
+        // {
+        //     List<PropertyInfo> properties = typeof(T).GetProperties().ToList();
+        //     Delegate selector = CreateSelectorFunc(source);
+
+        //     foreach (PropertyInfo property in properties)
+        //     {
+        //         yield return selector.DynamicInvoke(property);
+        //     }
+        // }
 
         /// <summary>
-        /// http://stackoverflow.com/questions/25633527/transpose-a-listt-using-c-sharp
+        ///     http://stackoverflow.com/questions/25633527/transpose-a-listt-using-c-sharp
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="source"></param>
         /// <returns></returns>
-
         public static T[,] To2DArray<T>(this List<List<T>> source)
         {
-        //http://stackoverflow.com/questions/678178/how-can-i-convert-a-list-to-a-multi-dimensional-array
-        //http://stackoverflow.com/questions/9774901/how-to-convert-list-of-arrays-into-a-multidimensional-array
+            //http://stackoverflow.com/questions/678178/how-can-i-convert-a-list-to-a-multi-dimensional-array
+            //http://stackoverflow.com/questions/9774901/how-to-convert-list-of-arrays-into-a-multidimensional-array
 
             if (source == null)
             {
@@ -320,13 +278,12 @@ namespace Foreshow.Helper
         }
 
         private static readonly MethodInfo OrderByMethod =
-                    typeof(Queryable).GetMethods()
-                        .Where(method => method.Name == "OrderBy")
-                        .Where(method => method.GetParameters().Length == 2)
-                        .Single();
+            typeof(Queryable).GetMethods()
+                .Where(method => method.Name == "OrderBy")
+                .Where(method => method.GetParameters().Length == 2)
+                .Single();
 
         /// <summary>
-        ///  
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="source"></param>
@@ -354,13 +311,19 @@ namespace Foreshow.Helper
             // order, otherwise results will come out sorted by the last 
             // item in the string first!
 
-            return lstSort.Reverse()
-                .Aggregate(
-                    source,
-                    (current, sortOption) =>
-                    sortOption.StartsWith("-")
-                        ? current.OrderBy(sortOption.Remove(0, 1) + " descending")
-                        : current.OrderBy(sortOption));
+            IQueryable<T> result = source;
+            foreach (var s in lstSort.Reverse())
+            {
+                try
+                {
+                    result = s.StartsWith("-") ? result.OrderBy(s.Remove(0, 1) + " descending") : result.OrderBy(s);
+                }
+                catch (Exception exp)
+                {
+                    Logger.Error("Sort Error for " + s, exp);
+                }
+            }
+            return result;
         }
 
         /// <summary>

@@ -36,32 +36,34 @@ namespace Foreshow.Helper
     /// </summary>
     public static class ObjectExtensions
     {
-
         public static object CreateDataShapedObject(this Object source, params string[] lstOfFields)
         {
-
             if (lstOfFields.IsNull() || !lstOfFields.Any())
             {
                 return source;
             }
-            else
+            var propValue = source.ParseJsonProperties();
+
+            // create a new ExpandoObject & dynamically create the properties for this object
+
+            ExpandoObject objectToReturn = new ExpandoObject();
+            foreach (var field in lstOfFields)
             {
-                
-                // create a new ExpandoObject & dynamically create the properties for this object
+                var propName = field.Trim();
+                // need to include public and instance, b/c specifying a binding flag overwrites the
+                // already-existing binding flags.
+                var fieldValue = new object();
 
-                ExpandoObject objectToReturn = new ExpandoObject();
-                foreach (var field in lstOfFields)
+                if (propValue.ContainsKey(propName))
                 {
-                    // need to include public and instance, b/c specifying a binding flag overwrites the
-                    // already-existing binding flags.
-
-                    var fieldValue = source.GetPropertyValue(field);
-                    // add the field to the ExpandoObject
-                    ((IDictionary<String, Object>)objectToReturn).Add(field, fieldValue);
+                    fieldValue = propValue[propName];
                 }
 
-                return objectToReturn;
+                // add the field to the ExpandoObject
+                ((IDictionary<String, Object>)objectToReturn).Add(propName, fieldValue);
             }
+
+            return objectToReturn;
         }
 
         public static Version GetVersion(this Assembly assembly)
@@ -75,7 +77,10 @@ namespace Foreshow.Helper
         {
             //System.Reflection.Assembly.GetExecutingAssembly()
             var fullPath = assembly.GetFullPath();
-            if (fullPath.IsEmpty()) return string.Empty;
+            if (fullPath.IsEmpty())
+            {
+                return string.Empty;
+            }
 
             return fullPath.GetFolder();
         }
@@ -83,7 +88,10 @@ namespace Foreshow.Helper
         public static string GetFileName(this Assembly assembly)
         {
             var fullPath = assembly.GetFullPath();
-            if (fullPath.IsEmpty()) return string.Empty;
+            if (fullPath.IsEmpty())
+            {
+                return string.Empty;
+            }
 
             return fullPath.GetFileName();
         }
@@ -102,69 +110,74 @@ namespace Foreshow.Helper
         {
             return dictionary.ToDictionary(p => p.Key, p => p.Value as object);
         }
+
         public static Dictionary<string, string> ToDictionaryString(this IDictionary<string, object> dictionary)
         {
-            return dictionary.ToDictionary(p => p.Key, p => (p.Value == null)? string.Empty: p.Value.ToString());
-        } 
+            return dictionary.ToDictionary(p => p.Key, p => (p.Value == null) ? string.Empty : p.Value.ToString());
+        }
+
         public static ExpandoObject ToExpando(this IDictionary<string, string> dictionary)
         {
             return ToExpando(dictionary.ToDictionaryObject());
         }
+
         //public static ExpandoObject ToExpando(this IDictionary<string, object> dictionary)
         //{
 
         //    return ToExpando(dictionary as object);
-            //https://gist.github.com/theburningmonk/2221646
-            //var expando = new ExpandoObject();
-            //var expandoDic = (IDictionary<string, object>)expando;
+        //https://gist.github.com/theburningmonk/2221646
+        //var expando = new ExpandoObject();
+        //var expandoDic = (IDictionary<string, object>)expando;
 
-            //// go through the items in the dictionary and copy over the key value pairs)
-            //foreach (var kvp in dictionary)
-            //{
-            //    // if the value can also be turned into an ExpandoObject, then do it!
-            //    if (kvp.Value is IDictionary<string, object>)
-            //    {
-            //        var expandoValue = ((IDictionary<string, object>)kvp.Value).ToExpando();
-            //        expandoDic.Add(kvp.Key, expandoValue);
-            //    }
-            //    else if (kvp.Value is ICollection)
-            //    {
-            //        // iterate through the collection and convert any strin-object dictionaries
-            //        // along the way into expando objects
-            //        var itemList = new List<object>();
-            //        foreach (var item in (ICollection)kvp.Value)
-            //        {
-            //            if (item is IDictionary<string, object>)
-            //            {
-            //                var expandoItem = ((IDictionary<string, object>)item).ToExpando();
-            //                itemList.Add(expandoItem);
-            //            }
-            //            else
-            //            {
-            //                itemList.Add(item);
-            //            }
-            //        }
+        //// go through the items in the dictionary and copy over the key value pairs)
+        //foreach (var kvp in dictionary)
+        //{
+        //    // if the value can also be turned into an ExpandoObject, then do it!
+        //    if (kvp.Value is IDictionary<string, object>)
+        //    {
+        //        var expandoValue = ((IDictionary<string, object>)kvp.Value).ToExpando();
+        //        expandoDic.Add(kvp.Key, expandoValue);
+        //    }
+        //    else if (kvp.Value is ICollection)
+        //    {
+        //        // iterate through the collection and convert any strin-object dictionaries
+        //        // along the way into expando objects
+        //        var itemList = new List<object>();
+        //        foreach (var item in (ICollection)kvp.Value)
+        //        {
+        //            if (item is IDictionary<string, object>)
+        //            {
+        //                var expandoItem = ((IDictionary<string, object>)item).ToExpando();
+        //                itemList.Add(expandoItem);
+        //            }
+        //            else
+        //            {
+        //                itemList.Add(item);
+        //            }
+        //        }
 
-            //        expandoDic.Add(kvp.Key, itemList);
-            //    }
-            //    else
-            //    {
-            //        expandoDic.Add(kvp);
-            //    }
-            //}
+        //        expandoDic.Add(kvp.Key, itemList);
+        //    }
+        //    else
+        //    {
+        //        expandoDic.Add(kvp);
+        //    }
+        //}
 
-            //return expando;
+        //return expando;
         //}
         public static ExpandoObject ToExpando(this object obj)
         {
             IDictionary<string, object> expando = new ExpandoObject();
 
             foreach (PropertyDescriptor property in TypeDescriptor.GetProperties(obj.GetType()))
+            {
                 expando.Add(property.Name, property.GetValue(obj));
+            }
 
             return expando as ExpandoObject;
-
         }
+
         public static bool IsEqual<T>(this T orgObj, T compareObj)
         {
             return EqualityComparer<T>.Default.Equals(orgObj, compareObj);
@@ -201,10 +214,8 @@ namespace Foreshow.Helper
         {
             try
             {
-                var propertyInfo = obj.GetType().GetProperty(property,
-                        BindingFlags.IgnoreCase |
-                        BindingFlags.Public |
-                        BindingFlags.Instance);
+                var propertyInfo = obj.GetType()
+                    .GetProperty(property, BindingFlags.IgnoreCase | BindingFlags.Public | BindingFlags.Instance);
                 if (propertyInfo.IsNotNull())
                 {
                     return propertyInfo.GetType();
@@ -217,11 +228,9 @@ namespace Foreshow.Helper
             }
         }
 
-
-
         /// <summary>
-        /// Returns a _private_ Property Value from a given Object. Uses Reflection.
-        /// Throws a ArgumentOutOfRangeException if the Property is not found.
+        ///     Returns a _private_ Property Value from a given Object. Uses Reflection.
+        ///     Throws a ArgumentOutOfRangeException if the Property is not found.
         /// </summary>
         /// <typeparam name="T">Type of the Property</typeparam>
         /// <param name="obj">Object from where the Property Value is returned</param>
@@ -229,20 +238,24 @@ namespace Foreshow.Helper
         /// <returns>PropertyValue</returns>
         public static T GetPrivatePropertyValue<T>(this object obj, string propName)
         {
-            if (obj == null) throw new ArgumentNullException("obj");
-            PropertyInfo pi = obj.GetType().GetProperty(propName,
-                                                        BindingFlags.Public | BindingFlags.NonPublic |
-                                                        BindingFlags.Instance);
+            if (obj == null)
+            {
+                throw new ArgumentNullException("obj");
+            }
+            PropertyInfo pi = obj.GetType()
+                .GetProperty(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
             if (pi == null)
-                throw new ArgumentOutOfRangeException("propName",
-                                                      string.Format("Property {0} was not found in Type {1}", propName,
-                                                                    obj.GetType().FullName));
+            {
+                throw new ArgumentOutOfRangeException(
+                    "propName",
+                    string.Format("Property {0} was not found in Type {1}", propName, obj.GetType().FullName));
+            }
             return (T)pi.GetValue(obj, null);
         }
 
         /// <summary>
-        /// Returns a private Field Value from a given Object. Uses Reflection.
-        /// Throws a ArgumentOutOfRangeException if the Property is not found.
+        ///     Returns a private Field Value from a given Object. Uses Reflection.
+        ///     Throws a ArgumentOutOfRangeException if the Property is not found.
         /// </summary>
         /// <typeparam name="T">Type of the Field</typeparam>
         /// <param name="obj">Object from where the Field Value is returned</param>
@@ -250,25 +263,29 @@ namespace Foreshow.Helper
         /// <returns>FieldValue</returns>
         public static T GetPrivateFieldValue<T>(this object obj, string propName)
         {
-            if (obj == null) throw new ArgumentNullException("obj");
+            if (obj == null)
+            {
+                throw new ArgumentNullException("obj");
+            }
             Type t = obj.GetType();
             FieldInfo fi = null;
             while (fi == null && t != null)
             {
-                fi = t.GetField(propName, 
-                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+                fi = t.GetField(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
                 t = t.BaseType;
             }
             if (fi == null)
-                throw new ArgumentOutOfRangeException("propName",
-                                                      string.Format("Field {0} was not found in Type {1}", propName,
-                                                                    obj.GetType().FullName));
+            {
+                throw new ArgumentOutOfRangeException(
+                    "propName",
+                    string.Format("Field {0} was not found in Type {1}", propName, obj.GetType().FullName));
+            }
             return (T)fi.GetValue(obj);
         }
 
         /// <summary>
-        /// Sets a _private_ Property Value from a given Object. Uses Reflection.
-        /// Throws a ArgumentOutOfRangeException if the Property is not found.
+        ///     Sets a _private_ Property Value from a given Object. Uses Reflection.
+        ///     Throws a ArgumentOutOfRangeException if the Property is not found.
         /// </summary>
         /// <typeparam name="T">Type of the Property</typeparam>
         /// <param name="obj">Object from where the Property Value is set</param>
@@ -279,17 +296,21 @@ namespace Foreshow.Helper
         {
             Type t = obj.GetType();
             if (t.GetProperty(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance) == null)
-                throw new ArgumentOutOfRangeException("propName",
-                                                      string.Format("Property {0} was not found in Type {1}", propName,
-                                                                    obj.GetType().FullName));
-            t.InvokeMember(propName,
-                           BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.SetProperty |
-                           BindingFlags.Instance, null, obj, new object[] { val });
+            {
+                throw new ArgumentOutOfRangeException(
+                    "propName",
+                    string.Format("Property {0} was not found in Type {1}", propName, obj.GetType().FullName));
+            }
+            t.InvokeMember(
+                propName,
+                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.SetProperty | BindingFlags.Instance,
+                null,
+                obj,
+                new object[] { val });
         }
 
-
         /// <summary>
-        /// Set a private Field Value on a given Object. Uses Reflection.
+        ///     Set a private Field Value on a given Object. Uses Reflection.
         /// </summary>
         /// <typeparam name="T">Type of the Field</typeparam>
         /// <param name="obj">Object from where the Property Value is returned</param>
@@ -298,7 +319,10 @@ namespace Foreshow.Helper
         /// <exception cref="ArgumentOutOfRangeException">if the Property is not found</exception>
         public static void SetPrivateFieldValue<T>(this object obj, string propName, T val)
         {
-            if (obj == null) throw new ArgumentNullException("obj");
+            if (obj == null)
+            {
+                throw new ArgumentNullException("obj");
+            }
             Type t = obj.GetType();
             FieldInfo fi = null;
             while (fi == null && t != null)
@@ -307,12 +331,13 @@ namespace Foreshow.Helper
                 t = t.BaseType;
             }
             if (fi == null)
-                throw new ArgumentOutOfRangeException("propName",
-                                                      string.Format("Field {0} was not found in Type {1}", propName,
-                                                                    obj.GetType().FullName));
+            {
+                throw new ArgumentOutOfRangeException(
+                    "propName",
+                    string.Format("Field {0} was not found in Type {1}", propName, obj.GetType().FullName));
+            }
             fi.SetValue(obj, val);
         }
-        
 
         public static object GetEnumerablePropertyValue(this object obj, string propertyName)
         {
@@ -325,18 +350,20 @@ namespace Foreshow.Helper
                     Match match = matches[0];
                     //0 is the whole match               
 
-
-                    int index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value); //the regex guarantees that the second group is an integer, so no further check is needed
+                    int index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value);
+                        //the regex guarantees that the second group is an integer, so no further check is needed
                     var s = match.Groups[1].Success ? match.Groups[1].Value : match.Groups[3].Value;
                     obj = obj.GetPropertyValue(s);
 
                     var enumerable = obj as IEnumerable;
-                    
+
                     var i = 0;
                     foreach (var value in enumerable)
                     {
                         if (i == index)
+                        {
                             return value;
+                        }
                         i++;
                     }
                     return null;
@@ -344,34 +371,32 @@ namespace Foreshow.Helper
             }
             catch (Exception ex)
             {
-                Logger.Error("Error get Value. ".Add(propertyName),ex);
+                Logger.Error("Error get Value. ".Add(propertyName), ex);
                 return null;
             }
-            
-//            pattern = @";
-//            if (propertyName.Match(pattern))
-//            {
-//                var matches = propertyName.RegMatchs(pattern);
-//                Match match = matches[0];
-//                //0 is the whole match
-//                int index = int.Parse(match.Groups[2].Value); //the regex guarantees that the second group is an integer, so no further check is needed
-//                var s = match.Groups[1].Value;
-//                obj = obj.GetPropertyValue(s);
-//
-//                var enumerable = obj as IEnumerable;
-//                var i = 0;
-//                foreach (var value in enumerable)
-//                {
-//                    if (i == index)
-//                        return value;
-//                    i++;
-//                }
-//                return null;
-//            }
 
+            //            pattern = @";
+            //            if (propertyName.Match(pattern))
+            //            {
+            //                var matches = propertyName.RegMatchs(pattern);
+            //                Match match = matches[0];
+            //                //0 is the whole match
+            //                int index = int.Parse(match.Groups[2].Value); //the regex guarantees that the second group is an integer, so no further check is needed
+            //                var s = match.Groups[1].Value;
+            //                obj = obj.GetPropertyValue(s);
+            //
+            //                var enumerable = obj as IEnumerable;
+            //                var i = 0;
+            //                foreach (var value in enumerable)
+            //                {
+            //                    if (i == index)
+            //                        return value;
+            //                    i++;
+            //                }
+            //                return null;
+            //            }
 
             return null;
-
         }
 
         public static object GetPropertyValue(this object obj, string propertyName)
@@ -381,7 +406,7 @@ namespace Foreshow.Helper
                 //http://stackoverflow.com/questions/95910/find-a-private-field-with-reflection
                 //http://stackoverflow.com/questions/5031288/i-need-to-access-a-non-public-member-highlighted-item-of-a-combo-box
 
-            ////http://stackoverflow.com/questions/2535287/getting-nested-object-property-value-using-reflection
+                ////http://stackoverflow.com/questions/2535287/getting-nested-object-property-value-using-reflection
 
                 foreach (var s in propertyName.Split('.'))
                 {
@@ -393,38 +418,47 @@ namespace Foreshow.Helper
                     }
                     else
                     {
-                        var prop = obj.GetType().GetProperty(s, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.IgnoreCase);
+                        var prop = obj.GetType()
+                            .GetProperty(
+                                s,
+                                BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance
+                                | BindingFlags.IgnoreCase);
                         if (prop.IsNotNull())
                         {
                             matchObj = prop.GetValue(obj, null);
                         }
                         if (prop.IsNull())
                         {
-                            var type = obj.GetType().GetField(s, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance | BindingFlags.IgnoreCase);
+                            var type = obj.GetType()
+                                .GetField(
+                                    s,
+                                    BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance
+                                    | BindingFlags.IgnoreCase);
                             if (type.IsNotNull())
+                            {
                                 matchObj = type.GetValue(obj);
+                            }
                         }
-                        
                     }
                     //no property match @ current.
-                    if (matchObj.IsNull()) return null;
+                    if (matchObj.IsNull())
+                    {
+                        return null;
+                    }
                     obj = matchObj;
-
                 }
                 if (obj.IsNotNull())
                 {
                     return obj;
-                } 
-                    
+                }
 
                 return null;
-                
+
                 //http://stackoverflow.com/questions/264745/bindingflags-ignorecase-not-working-for-type-getproperty
-                
             }
             catch (Exception exp)
             {
-                Logger.Error("Get Property error: ".Add(obj.ToJsonNullIgnore() ,exp.Message));
+                Logger.Error("Get Property error: ".Add(obj.ToJsonNullIgnore(), exp.Message));
                 return null;
             }
         }
@@ -445,25 +479,22 @@ namespace Foreshow.Helper
 
         public static List<PropertyInfo> GetAllPropertInfo(this object obj)
         {
-            return obj.GetType()
-                .GetProperties(
-                BindingFlags.Public
-                | BindingFlags.NonPublic
-                | BindingFlags.Instance)
-                .OrderBy(pi => pi.Name)
-                .ToList();
+            return
+                obj.GetType()
+                    .GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                    .OrderBy(pi => pi.Name)
+                    .ToList();
         }
 
         public static List<FieldInfo> GetAllFieldInfo(this object obj)
         {
-            return obj.GetType().GetFields(
-                BindingFlags.Public
-                | BindingFlags.NonPublic
-                | BindingFlags.Instance)
-                .OrderBy(pi => pi.Name)
-                .ToList();
+            return
+                obj.GetType()
+                    .GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                    .OrderBy(pi => pi.Name)
+                    .ToList();
+        }
 
-        } 
         public static string PropertiesToString(this object obj, int indent = 0)
         {
             if (obj == null)
