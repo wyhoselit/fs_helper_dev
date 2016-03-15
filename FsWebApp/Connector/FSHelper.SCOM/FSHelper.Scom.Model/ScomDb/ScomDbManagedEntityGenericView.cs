@@ -64,14 +64,14 @@
 
         public DateTime? MaintenanceModeLastModified { get; set; }
 
-        [Key]
-        [Column(Order = 8)]
-        public Guid BaseManagedEntityId { get; set; }
+        //[Key]
+        //[Column(Order = 8)]
+        //public Guid BaseManagedEntityId { get; set; }
 
-        [Key]
-        [Column(Order = 9, TypeName = "datetime2")]
-        public DateTime TimeAdded { get; set; }
+        //[Key]
+        //[Column(Order = 9, TypeName = "datetime2")]
+        //public DateTime TimeAdded { get; set; }
 
-        public Guid? LastModifiedBy { get; set; }
+        //public Guid? LastModifiedBy { get; set; }
     }
 }

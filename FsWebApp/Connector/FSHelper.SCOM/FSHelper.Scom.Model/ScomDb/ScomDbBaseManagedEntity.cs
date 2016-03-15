@@ -37,9 +37,9 @@
 
         public DateTime OverrideTimestamp { get; set; }
 
-        [Column(TypeName = "datetime2")]
-        public DateTime TimeAdded { get; set; }
+        //[Column(TypeName = "datetime2")]
+        //public DateTime TimeAdded { get; set; }
 
-        public Guid? LastModifiedBy { get; set; }
+        //public Guid? LastModifiedBy { get; set; }
     }
 }

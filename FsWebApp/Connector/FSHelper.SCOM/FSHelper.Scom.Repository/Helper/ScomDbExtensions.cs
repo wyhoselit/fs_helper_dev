@@ -21,31 +21,38 @@ namespace FSHelper.Scom.Repository
                 ); 
         }
 
+        public static IEnumerable<ScomPerformanceDataView> ToScomPerformanceDataViewLists(
+            this IEnumerable<ScomDbPerformanceDataLastDataView> scomPerfLastDataViews)
+        {
+            return scomPerfLastDataViews.Select(s => s.ToScomPerformanceDataView());
+        }
+
         public static IEnumerable<ScomDbRuleView> ToRuleView(this IEnumerable<ScomDbFnRuleView> fnRuleViews)
         {
-            return fnRuleViews.Select(r => new ScomDbRuleView{
-                Id =  r.Id, 
-                Name = r.Name,
-                ManagementPackId = r.ManagementPackId,
-                TargetMonitoringClassId = r.Target,
-                Category = r.Category,
-                Enabled = r.Enabled,
-                Priority = r.Priority,
-                Remotable = r.Remotable,
-                DiscardLevel = r.DiscardLevel,
-                TimeAdded = r.TimeAdded,
-                LastModified = r.LastModified,
-                ContentReadable = r.ContentReadable,
-                DisplayName = r.DisplayName,
-                Description = r.Description,
-                LanguageCode = r.LanguageCode,
-                });
+            return fnRuleViews.Select(r => new ScomDbRuleView
+                                               {
+                                                   Id = r.Id,
+                                                   Name = r.Name,
+                                                   ManagementPackId = r.ManagementPackId,
+                                                   TargetMonitoringClassId = r.Target,
+                                                   Category = r.Category,
+                                                   Enabled = r.Enabled,
+                                                   Priority = r.Priority,
+                                                   Remotable = r.Remotable,
+                                                   DiscardLevel = r.DiscardLevel,
+                                                   TimeAdded = r.TimeAdded,
+                                                   LastModified = r.LastModified,
+                                                   ContentReadable = r.ContentReadable,
+                                                   DisplayName = r.DisplayName,
+                                                   Description = r.Description,
+                                                   LanguageCode = r.LanguageCode,
+                                               });
         }
+
         public static ScomPerformanceDataView ToScomPerformanceDataView(
             this ScomDbPerformanceDataLastDataView dbLastDataView)
         {
-            
-            return new ScomPerformanceDataView()
+             return new ScomPerformanceDataView()
                        {
                            PerformanceDataId = dbLastDataView.PerformanceCounterView.Id,
                            PerformanceSourceInternalId = dbLastDataView.PerformanceCounterView.PerformanceSourceInternalId,
