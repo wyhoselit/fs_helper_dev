@@ -1,36 +1,43 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace FSHelper.Repo.SqLite
+﻿namespace FSHelper.Repo.SqLite
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
     using System.Linq.Expressions;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper.Model;
 
     using FSHelper.Repo.SqLite.Model;
 
+    #endregion
+
     public interface ISqlLiteCacheRepository
     {
-        T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration, bool isDataChanged = false) where T : class, new();
-
-
-        List<CacheHistory> GetAllCacheHistories();
-
-        OperationStatus CacheHistoryDbClean(string dataType);
-
-        OperationStatus SaveCacheHistory(Object cacheObj);
-
-        OperationStatus DeleteCacheHistory(long historyId);
-
-        OperationStatus DeleteCacheHistories(Expression<Func<CacheHistory, bool>> predicate);
+        string AssemblyFileVersion { get; }
 
         SqLiteConfiguration SqLiteConfiguration { get; }
 
-        string AssemblyFileVersion { get; }
+        OperationStatus CacheHistoryDbClean(string dataType);
 
-        object GetLastCacheData<T>(string cacheKey)
+        OperationStatus DeleteCacheHistories(Expression<Func<CacheHistory, bool>> predicate);
+
+        OperationStatus DeleteCacheHistory(long historyId);
+
+        List<CacheHistory> GetAllCacheHistories();
+
+        Task<T> GetAsync<T>(
+            Func<Task<T>> getItemCallback,
+            object dependsOn,
+            TimeSpan duration,
+            bool dataChanged = false) where T : class, new();
+
+        object GetLastCacheData<T>(string cacheKey) where T : class, new();
+
+        T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration, bool isDataChanged = false)
             where T : class, new();
+
+        OperationStatus SaveCacheHistory(Object cacheObj);
     }
 }

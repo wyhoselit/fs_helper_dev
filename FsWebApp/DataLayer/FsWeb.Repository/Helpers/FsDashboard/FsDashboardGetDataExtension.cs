@@ -146,11 +146,22 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 }
 
                 await Task.WhenAll(allTask);
-
-                foreach (var task in allTask)
+                try
                 {
-                    perfList.AddRange(task.Result);
+                    foreach (var task in allTask)
+                    {
+                        if(task.Result.IsNotNull())
+                        {
+                            perfList.AddRange(task.Result);
+                        }
+                        
+                    }
                 }
+                catch (Exception exp)
+                {
+                    Logger.Error("GetAllFsDbPerfListFromRepoAsync Return Task Error: ", exp);
+                }
+                
                 if (perfList.Any())
                 {
                     return perfList;

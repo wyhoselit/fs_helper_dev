@@ -15,7 +15,7 @@
     #endregion
 
     [Table("NagiosConfiguration")]
-    public class NagiosConnectorConfiguration :IConnectorStatus
+    public class NagiosConnectorConfiguration : IConnectorStatus
     {
         private string _server;
 
@@ -38,21 +38,11 @@
         //private int _webAppRepositoryConfigId;
 
         private DateTime _lastUpdateTime;
+
         private bool _active;
+
         [Key]
         public int Id { get; set; }
-
-        //public int WebAppRepositoryConfigId
-        //{
-        //    get
-        //    {
-        //        return this._webAppRepositoryConfigId;
-        //    }
-        //    set
-        //    {
-        //        SetPropertyField("WebAppRepositoryConfigId", ref this._webAppRepositoryConfigId, value);
-        //    }
-        //}
 
         public string MysqlServer
         {
@@ -150,7 +140,6 @@
             }
         }
 
-
         public bool Active
         {
             get
@@ -233,17 +222,28 @@
             }
         }
 
-
         public int NumberOfStatus { get; set; }
 
+        public DateTime LastStatusTime { get; set; }
+
         public int NumberOfPerformance { get; set; }
+
+        public DateTime LastPerformanceTime { get; set; }
+
+        public int NumberOfAlert { get; set; }
+
+        public DateTime LastAlertTime { get; set; }
 
         public int NumberOfRetry { get; set; }
 
         public bool CanConnect { get; set; }
 
+        public string Message { get; set; }
+
+        public string ExceptionMessage { get; set; }
 
         public virtual List<NagiosFilter> HealthStateFilters { get; set; }
-        public virtual List<NagiosFilter> PerformanceFilters { get; set; } 
+
+        public virtual List<NagiosFilter> PerformanceFilters { get; set; }
     }
 }

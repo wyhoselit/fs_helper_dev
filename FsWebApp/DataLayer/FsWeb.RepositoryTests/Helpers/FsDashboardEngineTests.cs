@@ -37,5 +37,11 @@ namespace FsWeb.Repository.Helpers.Tests
         
         }
 
+        [TestMethod()]
+        public void GetFsDbPerformanceFromAsyncTest()
+        {
+            Assert.Fail();
+        }
+
     }
 }

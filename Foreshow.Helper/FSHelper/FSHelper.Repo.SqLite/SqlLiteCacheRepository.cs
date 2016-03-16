@@ -18,6 +18,7 @@ namespace FSHelper.Repo.SqLite
     using System.Linq;
     using System.Linq.Expressions;
     using System.Reflection;
+    using System.Threading;
     using System.Threading.Tasks;
 
     using Foreshow.Helper;
@@ -41,15 +42,36 @@ namespace FSHelper.Repo.SqLite
         /// </summary>
         private static readonly object CacheLockObject = new object();
 
-        public async Task<T> GetOrSetAsync<T>(
-            Func<T> getItemCallBack,
-            object dependsOn,
-            TimeSpan duration,
-            bool isDataChanged = false) where T : class, new()
-        {
-            var getCache = Task.Run(() => this.GetOrSet(getItemCallBack, dependsOn, duration, isDataChanged));
+        private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
-            return await getCache;
+
+        public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
+            where T : class, new()
+        {
+            //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
+            string cacheKey = GetCacheKey(getItemCallback, dependsOn);
+
+            T item = (dataChanged) ? null : GetDbCacheData<T>(cacheKey) as T;
+
+            if (item == null)
+            {
+                await semaphoreSlim.WaitAsync();
+                try
+                {
+                    item = await getItemCallback();
+                    if (item != null)
+                    {
+                        SaveDbCacheHistoryKey(cacheKey, item, duration);
+                    }
+                }
+                finally
+                {
+                    semaphoreSlim.Release();
+                }
+
+            }
+            return item;
+            
         }
 
         /// <summary>

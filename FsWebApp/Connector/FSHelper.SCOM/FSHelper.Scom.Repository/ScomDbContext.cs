@@ -7,6 +7,7 @@
     using Foreshow.Helper.Repository.Model;
 
     using FSHelper.Scom.Model;
+    using FSHelper.Scom.Model.ScomDb;
 
     #endregion
 
@@ -28,6 +29,8 @@
         public DbSet<ScomDbRuleView> RuleViews { get; set; }
 
         public DbSet<ScomDbBaseManagedEntity> BaseManagedEntities { get; set; }
+
+        public DbSet<ScomDbMomManagementGroupInfo> MomManagementGroupInfo { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

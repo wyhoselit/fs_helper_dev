@@ -58,23 +58,24 @@
             //    CollectHealthState = true
             //};
             //_webAppRepo.SaveNagiosConfiguration(nagiosConnector);
-            var scomConnector = new ScomConnectorConfiguration
-            {
-                Active = true,
-                ScomDbDataSource = ".",
-                ScomDbDatabase = "OperationsManagerTrend",
-                ScomDbIntegratedSerurity = false,
-                ScomDbUsername = "dashboard",
-                ScomDbPassword = "dashboard",
-                CollectPerformance = true
-            };
-            _webAppRepo.SaveScomConnectorConfig(scomConnector);
+            var scomConnector = new ScomConnectorConfiguration();
+            //var scomConnector = new ScomConnectorConfiguration
+            //{
+            //    Active = true,
+            //    ScomDbDataSource = "10.2.5.15",
+            //    ScomDbDatabase = "OperationsManagerTrend",
+            //    ScomDbIntegratedSerurity = false,
+            //    ScomDbUsername = "dashboard",
+            //    ScomDbPassword = "dashboard",
+            //    CollectPerformance = true
+            //};
+            //_webAppRepo.SaveScomConnectorConfig(scomConnector);
 
             scomConnector = new ScomConnectorConfiguration
             {
                 Active = true,
-                ScomDbDataSource = ".",
-                ScomDbDatabase = "OperationsManagerTPOM",
+                ScomDbDataSource = "10.2.5.15",
+                ScomDbDatabase = "OperationsManagerTPOMTW",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
                 ScomDbPassword = "dashboard",

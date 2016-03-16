@@ -4,7 +4,10 @@
 
     using System;
     using System.Runtime.Caching;
+    using System.Threading;
     using System.Threading.Tasks;
+
+    using Newtonsoft.Json;
 
     #endregion
 
@@ -26,21 +29,46 @@
 
         private static readonly object CacheLockObject = new object();
 
-        public async Task<T> GetOrSetAsync<T>(
-            Func<T> getItemCallback,
-            object dependsOn,
-            TimeSpan duration,
-            bool dataChanged = false) where T : class, new()
+        private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
+
+        private MemoryCache _cache = MemoryCache.Default;
+        
+        public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
+            where T : class, new()
         {
-            return await Task.Run(() => this.GetOrSet(getItemCallback, dependsOn, duration, dataChanged));
+            //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
+            string cacheKey = GetCacheKey(getItemCallback, dependsOn);
+            
+            T item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
+
+            if (item == null)
+            {
+                await semaphoreSlim.WaitAsync();
+                try
+                {
+                    item = await getItemCallback();
+                    if (item != null)
+                    {
+                        _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
+                    }
+                }
+                finally
+                {
+                     semaphoreSlim.Release();
+                }
+                 
+            }
+            return item;
+
         }
+
 
         public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
             where T : class, new()
         {
             string cacheKey = GetCacheKey(getItemCallback, dependsOn);
 
-            T item = (dataChanged) ? null : MemoryCache.Default.Get(cacheKey) as T;
+            T item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
             if (item == null)
             {
                 lock (CacheLockObject)
@@ -48,7 +76,7 @@
                     item = getItemCallback();
                     if (item.IsNotNull())
                     {
-                        MemoryCache.Default.Add(cacheKey, item, DateTime.Now.Add(duration));
+                        _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
                     }
                 }
             }
@@ -63,11 +91,11 @@
 
         public T GetOrSet<T>(string cacheKey, Func<T> getItemCallback, TimeSpan duration) where T : class
         {
-            T item = MemoryCache.Default.Get(cacheKey) as T;
+            T item = _cache.Get(cacheKey) as T;
             if (item == null)
             {
                 item = getItemCallback();
-                MemoryCache.Default.Add(cacheKey, item, DateTime.Now.Add(duration));
+                _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
             }
             return item;
         }

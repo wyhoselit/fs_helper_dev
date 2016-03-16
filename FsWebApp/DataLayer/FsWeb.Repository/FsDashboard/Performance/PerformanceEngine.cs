@@ -81,21 +81,21 @@
             return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, this._configuration.CacheRepoTime);
         }
 
-        public FsDbPerformanceList GetFsDbPerformaceAsync()
+        public FsDbPerformanceList GetFsDbPerformanceFromAsync()
         {
             try
             {
 
-                return AsyncHelper.RunSync<FsDbPerformanceList>(
+                return AsyncHelper.RunSync(
                     () => _webAppRepo.GetAllFsDbPerfListFromRepoAsync()
                     );
             }
             catch (Exception exp)
             {
                 Logger.Error("Get Performance Async Error.", exp);
-                return null;
+                
             }
-            
+            return null;
         }
         /// <summary>
         ///     Gets the get all fs db performance list.
@@ -113,7 +113,7 @@
                                 () =>
                                     {
                                         this.isDataChanged = true;
-                                        return GetFsDbPerformaceAsync();
+                                        return GetFsDbPerformanceFromAsync();
                                         //var result = _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
                                         // //http://www.codeguru.com/csharp/.net/net_framework/performing-asynchronous-operations-using-entity-framework.htm
                                         //result.Wait();

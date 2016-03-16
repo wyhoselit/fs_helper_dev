@@ -55,42 +55,52 @@
             this ScomConnectorConfiguration config,
             IWebAppRepository webAppRepo)
         {
-            return GetDbPerformanceListAsync(config, webAppRepo).Result;
+            return AsyncHelper.RunSync(() => GetDbPerformanceListAsync(config, webAppRepo));
         }
 
         public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
             this ScomConnectorConfiguration config,
             IWebAppRepository webAppRepo)
         {
-            var perfList = new FsDbPerformanceList();
-            if (config.IsComplete)
+            try
             {
-                var scomConfig = ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
-                var scomEngine = new ScomEngine(scomConfig);
-                //Todo: get filter from webappRepo.
-
-                var filters = new List<ScomPerformanceDataFilter>();
-                var perfData = await  scomEngine.GetAllScomPerformanceAsync(filters);
-                config.NumberOfPerformance = perfData.Count;
-                if (perfData.IsNotNull() && perfData.Any())
+                var perfList = new FsDbPerformanceList();
+                if (config.IsComplete)
                 {
-                    config.NumberOfRetry = 0;
-                    perfList.AddRange(perfData);
+                    var scomConfig = ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
+                    var scomEngine = new ScomEngine(scomConfig);
+                    //Todo: get filter from webappRepo.
+
+                    var filters = new List<ScomPerformanceDataFilter>();
+                    var perfData = await scomEngine.GetAllScomPerformanceAsync(filters);
+                    if (perfData.IsNotNull() && perfData.Any())
+                    {
+                        config.NumberOfPerformance = perfData.Count;
+                        config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
+                        config.NumberOfRetry = 0;
+                        perfList.AddRange(perfData);
+                    }
+                    else
+                    {
+                        config.Message = "No Data Return.";
+                        config.NumberOfRetry++;
+                    }
                 }
                 else
                 {
-                    config.NumberOfRetry ++;
+                    config.CanConnect = false;
+                    config.NumberOfRetry++;
                 }
-            }
-            else
-            {
-                config.CanConnect = false;
-                config.NumberOfRetry++;
-            }
-            config.LastUpdateTime = DateTime.Now;
-           await webAppRepo.SaveScomConnectorConfigAsync(config);
+                config.LastUpdateTime = DateTime.Now;
+                await webAppRepo.SaveScomConnectorConfigAsync(config);
 
-            return perfList;
+                return perfList;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetDbPerformanceListAsync Error.", exp);
+            }
+            return null;
         }
 
         public static FsDbPerformanceList ToFsDbPerformanceList(

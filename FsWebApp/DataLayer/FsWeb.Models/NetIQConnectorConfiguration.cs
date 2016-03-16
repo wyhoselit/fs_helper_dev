@@ -6,7 +6,6 @@
     using System.Collections.Generic;
     using System.ComponentModel;
     using System.ComponentModel.DataAnnotations;
-    using System.IO;
 
     using Foreshow.Helper;
 
@@ -235,12 +234,22 @@
 
         public int NumberOfStatus { get; set; }
 
+        public DateTime LastStatusTime { get; set; }
+
         public int NumberOfPerformance { get; set; }
 
+        public DateTime LastPerformanceTime { get; set; }
+
         public int NumberOfAlert { get; set; }
+
+        public DateTime LastAlertTime { get; set; }
 
         public int NumberOfRetry { get; set; }
 
         public bool CanConnect { get; set; }
+
+        public string Message { get; set; }
+
+        public string ExceptionMessage { get; set; }
     }
 }

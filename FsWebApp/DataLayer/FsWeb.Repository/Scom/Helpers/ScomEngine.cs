@@ -37,13 +37,25 @@
         {
             using (var scomRepo = new ScomRepository(this._configuartion))
             {
-                var scomPerfData = await scomRepo.GetPerformanceDataViewsAsync(filters);
-                return  scomPerfData.ToFsDbPerformanceList(this._configuartion);
+                try
+                {
+                    var scomPerfData = await scomRepo.GetPerformanceDataViewsAsync(filters);
+                    if (scomPerfData.IsNotNull())
+                    {
+                        return scomPerfData.ToFsDbPerformanceList(this._configuartion);
+                    }
+                }
+                catch (Exception exp)
+                {
+                  Logger.Error("GetAllScomPerformanceAsync Error", exp);
+                }
+                return null;
             }
         }
 
         public FsDbPerformanceList GetAllScomPerformance()
         {
+            //return AsyncHelper.RunSync(() => GetAllScomPerformanceAsync())
             using (var scomRepo = new ScomRepository(this._configuartion))
             {
                 var scomPerfData = scomRepo.GetPerformanceDataViews();
