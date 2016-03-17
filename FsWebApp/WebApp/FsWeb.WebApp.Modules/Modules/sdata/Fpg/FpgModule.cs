@@ -30,6 +30,9 @@
                 {
                     
                     //% Processor Time|_Total
+                    //Memory|PercentMemoryUsed|
+                    //LogicalDisk|% Free Space
+                    //LogicalDisk|Avg. Disk sec/Transfer
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
                     ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
 
