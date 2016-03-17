@@ -24,7 +24,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public ApiFsDashboardConfigModule(IWebAppRepository webAppRepo)
+        public ApiFsDashboardConfigModule(IWebAppRepository webAppRepo, IFsDashboardRepository fsdbRepository)
             : base("/api/fsdashboard")
         {
             Get["/"] = _ =>
@@ -66,7 +66,12 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                         }
                         OperationStatus saveConfig = webAppRepo.SaveFsDashboardConfig(dbConfig);
                         var statusCode = saveConfig.Status ? HttpStatusCode.Created : HttpStatusCode.ServiceUnavailable;
-
+                        
+                        //reset fsrepository
+                        if (saveConfig.Status)
+                        {
+                            fsdbRepository.StartUpdateCache();
+                        }
                         return Response.AsJson(saveConfig, statusCode);
 
                     }

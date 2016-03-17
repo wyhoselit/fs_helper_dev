@@ -42,7 +42,7 @@
                                 _cacheData = new InMemoryCache();
                                 if (this.isDataChanged)
                                 {
-                                    Logger.Warn("No data found?".Add(this._configuration.ToJsonNullIgnore()));
+                                    Logger.Warn("GetAllFsDbHealthStateList No data found?".Add(this._configuration.ToJsonNullIgnore()));
                                 }
                                 stateList = new FsDbHealthStateList();
                             }
@@ -82,7 +82,7 @@
                         {
                             if (this.isDataChanged)
                             {
-                                Logger.Warn("No data found?".Add(filters.ToJsonNullIgnore()));
+                                Logger.Warn("FsDbHealthStateFilter No data found?".Add(filters.ToJsonNullIgnore()));
                             }
                         }
 

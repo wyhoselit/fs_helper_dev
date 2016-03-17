@@ -1,4 +1,7 @@
-﻿namespace FsWeb.Repository.Tests
+﻿using FsWeb.Repository;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace FsWeb.Repository.Tests
 {
     #region
 
@@ -28,7 +31,7 @@
 
         private static IFsDashboardRepository _fsDashboardRepo;
 
-        [TestInitialize]
+        //[TestInitialize]
         public void TestInitSetup()
         {
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
@@ -43,18 +46,18 @@
                 File.Delete(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath);
             }
 
-            var nagiosConnector = new NagiosConnectorConfigView
-                                      {
-                                          Active = true,
-                                          //CacheFolder = _webAppRepo.Configuration.WebAppCachePath.GetFolder(),
-                                          CacheDatabaseMinute = 2,
-                                          MysqlDatabase = "nagios",
-                                          MysqlServer = "localhost",
-                                          MysqlPort = 3306,
-                                          MysqlUsername = "nagios",
-                                          MysqlPassword = "nagios"
-                                      };
-            _webAppRepo.SaveNagiosConfiguration(nagiosConnector);
+            //var nagiosConnector = new NagiosConnectorConfigView
+            //                          {
+            //                              Active = true,
+            //                              //CacheFolder = _webAppRepo.Configuration.WebAppCachePath.GetFolder(),
+            //                              CacheDatabaseMinute = 2,
+            //                              MysqlDatabase = "nagios",
+            //                              MysqlServer = "localhost",
+            //                              MysqlPort = 3306,
+            //                              MysqlUsername = "nagios",
+            //                              MysqlPassword = "nagios"
+            //                          };
+            //_webAppRepo.SaveNagiosConfiguration(nagiosConnector);
             var scomConnector = new ScomConnectorConfiguration
                                     {
                                         Active = true,
@@ -104,6 +107,20 @@
             {
                 Console.WriteLine(state.ToJsonNullIgnore());
             }
+        }
+
+        [TestMethod()]
+        public void UpdateCacheTest()
+        {
+            Assert.AreEqual(true, "True".Convert<bool>(), "True".Convert<bool>().ToJson());
+            Assert.AreEqual(true, "true".Convert<bool>(), "true".Convert<bool>().ToJson());
+            Assert.AreEqual(true, "1".Convert<bool>(), "1".Convert<bool>().ToJson());
+            Assert.AreEqual(true, "100".Convert<bool>(), "100".Convert<bool>().ToJson());
+           
+            Assert.AreEqual(false, "False".Convert<bool>(), "False".Convert<bool>().ToJson());
+            Assert.AreEqual(false, "false".Convert<bool>(), "false".Convert<bool>().ToJson());
+            Assert.AreEqual(false, "0".Convert<bool>(), "0".Convert<bool>().ToJson());
+           
         }
     }
 }

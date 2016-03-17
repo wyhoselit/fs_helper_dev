@@ -5,6 +5,7 @@
     using System;
     using System.Collections.Generic;
     using System.Reflection;
+    using System.Threading.Tasks;
     using System.Timers;
 
     using Foreshow.Helper;
@@ -29,6 +30,8 @@
         private static Dictionary<string, string> _fsdbConfig;
 
         private bool _autoUpdateCache;
+
+        private bool _updating = false;
 
         private long _autoUpdateRateSec = 60;
 
@@ -60,13 +63,27 @@
             var optStatus = new OperationStatus { Status = true };
             try
             {
-                var allPerf = _dashboardEngine.GetFsDbPerformanceFromAsync();
-                var allHealth = _dashboardEngine.GetAllFsDbHealthStateList;
-                optStatus.Message = "Data Information ".Add(
-                    "Number of Perf: " + allPerf.Count,
-                    "Number of HealthState: " + allHealth.Count);
-                Logger.Debug(optStatus.Message);
+                if (!_updating)
+                {
+                    lock (CacheLockObject)
+                    {
+                        _updating = true;
 
+                        var perfTask = Task.Run(() => _dashboardEngine.GetAllFsDbPerformanceList);
+                        var stateTask = Task.Run(() => _dashboardEngine.GetAllFsDbHealthStateList);
+
+                        Task.WhenAll(perfTask, stateTask);
+                        var allPerf = perfTask.Result;
+                        var allHealth = stateTask.Result;
+                        optStatus.Message = "Data Information ".Add(
+                            "Number of Perf: " + allPerf.Count,
+                            "Number of HealthState: " + allHealth.Count);
+                        Logger.Debug(optStatus.Message);
+
+                        _updating = false;
+                        return optStatus;
+                    }
+                }
                 return optStatus;
             }
             catch (Exception exp)
@@ -78,38 +95,46 @@
 
         private void UpdateConfig()
         {
-            var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
-            _autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
-                                && fsdbConfig["AutoUpdateCache"] == true.ToString());
-            if (fsdbConfig.ContainsKey("AutoUpdateRateSec"))
+            lock (CacheLockObject)
             {
-                long updateRate;
-                fsdbConfig["AutoUpdateRateSec"].TryParseOrDefault(out updateRate);
-                if (updateRate > 1)
+                var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
+                _autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
+                                    && fsdbConfig["AutoUpdateCache"].Convert<bool>());
+                if (fsdbConfig.ContainsKey("AutoUpdateRateSec"))
                 {
-                    if (_autoUpdateRateSec != updateRate)
+                    long updateRate;
+                    fsdbConfig["AutoUpdateRateSec"].TryParseOrDefault(out updateRate);
+                    if (updateRate > 1)
                     {
-                        _autoUpdateRateSec = updateRate;
-                        //reset timer;
+                        if (_autoUpdateRateSec != updateRate)
+                        {
+                            _autoUpdateRateSec = updateRate;
+                            //reset timer;
+                        }
                     }
                 }
             }
+            
         }
 
         public void StartUpdateCache()
         {
-            UpdateConfig();
-
-            if (_timer.Enabled)
+            lock (CacheLockObject)
             {
-                this.StopUpdateCache();
-            }
+                UpdateConfig();
 
-            if (_autoUpdateCache)
-            {
-                _timer.Interval = _autoUpdateRateSec;
-                _timer.Start();
+                if (_timer.Enabled)
+                {
+                    this.StopUpdateCache();
+                }
+
+                if (_autoUpdateCache)
+                {
+                    _timer.Interval = TimeSpan.FromSeconds(_autoUpdateRateSec).TotalMilliseconds;
+                    _timer.Start();
+                }
             }
+            
         }
 
         public void StopUpdateCache()

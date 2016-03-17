@@ -16,6 +16,18 @@
         vm.netiqFilters = [];
         vm.errorMessage = "";
         vm.optMessage = {};
+        //http://ngmodules.org/modules/ng-knob
+
+        vm.knobOptions = {
+            //size: 60,
+            unit: "%",
+            readOnly: true,
+            trackWidth: 40,
+            barwidth: 25,
+            trackColor: '#656D7F',
+            barColor: '#2CC185'
+            //other options
+        };
 
         vm.isBusy = true;
 
@@ -34,7 +46,7 @@
                 //config
                 angular.copy(responses[0].data, vm.netiqConnector);
                 //vm.CheckConnection();
-                       //vm.SummaryData();
+                       vm.SummaryData();
                 //filter
                 if (responses[1]) {
                     angular.forEach(responses[1].data, function (value, key) {
@@ -99,15 +111,15 @@
        //                     vm.isBusy = false;
        //                 });
        // }
-       //vm.SummaryData = function () {
-       //    vm.netiqConnector.numberOfPerformance = parseFloat(vm.netiqConnector.numberOfPerformance);
-       //    vm.netiqConnector.numberOfStatus = parseFloat(vm.netiqConnector.numberOfStatus);
-       //    vm.totalNumberData = vm.netiqConnector.numberOfPerformance + vm.netiqConnector.numberOfStatus;
-       //    console.log("Total: " + vm.totalNumberData)
-       //    vm.statusPercent = 100 * vm.netiqConnector.numberOfStatus / vm.totalNumberData;
-       //    console.log("Status: " + vm.statusPercent)
-       //     vm.perfPercent = 100 * vm.netiqConnector.numberOfPerformance / vm.totalNumberData;
-       //}
+       vm.SummaryData = function () {
+           vm.netiqConnector.numberOfPerformance = parseFloat(vm.netiqConnector.numberOfPerformance);
+           vm.netiqConnector.numberOfStatus = parseFloat(vm.netiqConnector.numberOfStatus);
+           vm.totalNumberData = vm.netiqConnector.numberOfPerformance + vm.netiqConnector.numberOfStatus;
+           console.log("Total: " + vm.totalNumberData)
+           vm.statusPercent = 100 * vm.netiqConnector.numberOfStatus / vm.totalNumberData;
+           console.log("Status: " + vm.statusPercent)
+            vm.perfPercent = 100 * vm.netiqConnector.numberOfPerformance / vm.totalNumberData;
+       }
 
        var url = "/api/config/netiq";
        vm.updateNetiq = function () {
@@ -123,7 +135,7 @@
                    console.log("Update Netiq." + response.data.message );
                    vm.netiqConnector = response.data.data;
                    vm.optMessage = response.data;
-                   //vm.SummaryData();
+                   vm.SummaryData();
                    //vm.CheckConnection();
                    //http://mgcrea.github.io/angular-strap/#/alerts
                },

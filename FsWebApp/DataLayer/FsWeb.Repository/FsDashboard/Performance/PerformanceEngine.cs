@@ -54,7 +54,7 @@
                         {
                             if (this.isDataChanged)
                             {
-                                Logger.Warn("No data found?".Add(filters.ToJsonNullIgnore()));
+                                Logger.Warn("FsDbPerformanceFilter No data found?".Add(filters.ToJsonNullIgnore()));
                             }
                         }
 
@@ -131,7 +131,7 @@
                 {
                     if (this.isDataChanged)
                     {
-                        Logger.Warn("No data found?".Add(this._configuration.ToJsonNullIgnore()));
+                        Logger.Warn("GetAllFsDbPerformanceList No data found?".Add(this._configuration.ToJsonNullIgnore()));
                     }
                     return new FsDbPerformanceList();
                 }

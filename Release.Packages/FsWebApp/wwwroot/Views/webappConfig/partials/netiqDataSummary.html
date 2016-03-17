@@ -1,6 +1,6 @@
 ﻿<div class="box">
     <div class="box-header with-border">
-        <h3 class="box-title">NetIQ Data Summary #{{vm.totalNumberData}}</h3>
+        <h3 class="box-title">NetIQ Data Summary #{{vm.totalNumberData}} ({{vm.netiqConnector.lastUpdateTime | date:'yy-MM-dd HH:mm:ss'}})</h3>
     </div>
     <!-- /.box-header -->
     <div class="box-body">
@@ -10,9 +10,9 @@
 
             <div class="col-xs-4" style="border-right: 1px solid #f4f4f4">
 
-                <div class="small-box bg-{{vm.NetiqConnector.numberOfRetry >0 ? 'red': 'green'}}">
+                <div class="small-box bg-{{vm.netiqConnector.numberOfRetry >0 ? 'red': 'green'}}">
                     <div class="inner">
-                        <h3 ng-bind="vm.NetiqConnector.numberOfRetry"></h3>
+                        <h3 ng-bind="vm.netiqConnector.numberOfRetry"></h3>
 
                         <p>Number of Retry</p>
                     </div>
@@ -28,14 +28,15 @@
             </div>
 
             <div class="col-xs-4 text-center" style="border-right: 1px solid #f4f4f4">
-                <div class="box-title"># Status Data</div>
-                
-
+                <div class="box-title"># Status Data {{vm.netiqConnector.numberOfStatus}}</div>
+                <ui-knob value="vm.statusPercent" options="vm.knobOptions"></ui-knob>
+                <div>{{vm.netiqConnector.lastStatusTime | date:'yy-MM-dd HH:mm:ss'}}</div>
             </div>
             <div class="col-xs-4 text-center" style="border-right: 1px solid #f4f4f4">
-                <div class="box-title"># Performance Data</div>
-                
+                <div class="box-title"># Performance Data ({{vm.netiqConnector.numberOfPerformance }})</div>
 
+                <ui-knob value="vm.perfPercent" options="vm.knobOptions"></ui-knob>
+                <div>{{vm.netiqConnector.lastPerformanceTime | date:'yy-MM-dd HH:mm:ss'}}</div>
             </div>
         </div>
         </div>
