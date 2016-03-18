@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="FsHelper.SiteScope.RepositoryTests.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="FsHelper_SiteScope_RepositoryTests_SiteScopeDataApi_SiteScopeExternalDataAPI" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://175.180.135.182:8080/SiteScope/services/APIDataAcquisitionImpl</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>
