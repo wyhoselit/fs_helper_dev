@@ -35,7 +35,7 @@
             return _cacheData.GetOrSet(
                 () =>
                     {
-                        var perfDataDb = GetAllPerformanceDataViewsFromDb;
+                        var perfDataDb = AsyncHelper.RunSync(this.GetAllPerformanceDataViewsFromCacheAsync);  //  GetAllPerformanceDataViewsFromDb;
                         foreach (var filter in filters)
                         {
                             perfDataDb = perfDataDb.Filter(filter);
@@ -49,7 +49,7 @@
 
         public async Task<NetiqPerformanceDataViews> GetPerformanceDataViewsAsync(List<NetiqPerformanceDataFilter> filters)
         {
-            var perfDataDb = await GetAllPerformanceDataViewsFromDbAsync();
+            var perfDataDb = await GetAllPerformanceDataViewsFromCacheAsync();
             foreach (var filter in filters)
             {
                 perfDataDb = perfDataDb.Filter(filter);
@@ -57,9 +57,16 @@
             return perfDataDb;
         }
 
-        public async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromDbAsync()
+        public async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromCacheAsync()
         {
-                try
+            return await _cacheData.GetAsync(this.GetAllPerformanceDataViewsFromDbAsync
+                , this.GetType().FullName + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
+                    _cacheTimeSpan);
+        }
+
+        private async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromDbAsync()
+        {
+            try
                 {
                     var objects = DataContext.Objects;
                     var vDataHeader = DataContext.VDataHeaders;

@@ -8,6 +8,7 @@
     using System.Reflection;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.DB;
     using Foreshow.Helper.Repository;
 
     using FsHelper.Netiq.Model;
