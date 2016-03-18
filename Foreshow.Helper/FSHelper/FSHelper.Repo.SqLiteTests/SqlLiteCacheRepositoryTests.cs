@@ -84,5 +84,29 @@ namespace FSHelper.Repo.SqLite.Tests
                 Console.WriteLine(test.ToJson());
             }
         }
+
+        [TestMethod()]
+        public async Task GetAsyncTest()
+        {
+            var cacheConfig = new SqLiteConfiguration(@".\db\cache.db");
+            using (var cacheRepo = new SqlLiteCacheRepository(cacheConfig))
+            {
+                var test = await cacheRepo.GetAsync(
+                    () =>
+                        { return this.SqLiteConfigAsync(); },
+                        "caheConfig",
+                        TimeSpan.FromMinutes(5)
+                    );
+                Console.WriteLine(test.ToJson());
+            }
+        }
+
+
+        public async Task<SqLiteConfiguration> SqLiteConfigAsync()
+        {
+            var cacheConfig = new SqLiteConfiguration(@".\db\cache.db");
+            await Task.Delay(5000);
+            return cacheConfig;
+        }
     }
 }

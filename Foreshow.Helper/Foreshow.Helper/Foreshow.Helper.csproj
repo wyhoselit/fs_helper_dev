@@ -65,6 +65,7 @@
     <Compile Include="ColorExtensions.cs" />
     <Compile Include="CommonExtensions.cs" />
     <Compile Include="CommonHelper.cs" />
+    <Compile Include="CompressHelper.cs" />
     <Compile Include="DataTableExtensions.cs" />
     <Compile Include="DB\ISQLHelper.cs" />
     <Compile Include="DB\SqlHelper.cs" />

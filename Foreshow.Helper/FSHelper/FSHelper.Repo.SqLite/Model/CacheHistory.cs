@@ -46,6 +46,7 @@ namespace FSHelper.Repo.SqLite.Model
         /// </summary>
         public string Data { get; set; }
 
+        public byte[] DataCompress { get; set; }
         /// <summary>
         /// The to string.
         /// </summary>
