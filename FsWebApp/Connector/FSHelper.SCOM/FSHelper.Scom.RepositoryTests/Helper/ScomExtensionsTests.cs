@@ -1,15 +1,18 @@
 ﻿namespace FSHelper.Scom.Repository.Tests.Helper
 {
+    #region
+
     using System;
     using System.Linq;
 
     using Foreshow.Helper.Repository.Model;
 
     using FSHelper.Scom.Model;
-
-    using FSHelper.Scom.Repository.Helper;
+    using FSHelper.Scom.Repository.Performance;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+    #endregion
 
     [TestClass]
     public class ScomExtensionsTests
@@ -18,12 +21,12 @@
         {
             get
             {
-                var dbSetting = new DbSetting()
-                {
-                    DataSource = ".",
-                    Database = "OperationsManagerTrend",
-                    IntegratedSecuity = true
-                };
+                var dbSetting = new DbSetting
+                                    {
+                                        DataSource = ".",
+                                        Database = "OperationsManagerTrend",
+                                        IntegratedSecuity = true
+                                    };
                 //dbSetting = new DbSetting()
                 //{
                 //    DataSource = "10.2.0.15",
@@ -43,13 +46,10 @@
             var allperf = scomRepo.GetAllPerformanceDataViewsFromDb();
             Assert.AreNotEqual(0, allperf.Count);
             Console.WriteLine("All Perf Data: " + allperf.Count);
-            var filter = new ScomPerformanceDataFilter()
-                             {
-                                 ObjectName = "Processor"
-                             };
+            var filter = new ScomPerformanceDataFilter { ObjectName = "Processor" };
 
-            var perfFilter= allperf.Filter(filter);
-            
+            var perfFilter = allperf.Filter(filter);
+
             Assert.AreNotEqual(0, perfFilter.Count);
             Assert.AreNotEqual(perfFilter.Count, allperf, "Filter return " + perfFilter.Count);
             Console.WriteLine("Perf Filter: " + perfFilter.Count);
@@ -67,11 +67,11 @@
             var allperf = scomRepo.GetAllPerformanceDataViewsFromDb();
             Assert.AreNotEqual(0, allperf.Count);
             Console.WriteLine("All Perf Data: " + allperf.Count);
-            var filter = new ScomPerformanceDataFilter()
-            {
-                ObjectName = "Processor|Memory|Disk",
-                GroupDisplayNames = "Unix",
-            };
+            var filter = new ScomPerformanceDataFilter
+                             {
+                                 ObjectName = "Processor|Memory|Disk",
+                                 GroupDisplayNames = "Unix"
+                             };
 
             var perfFilter = allperf.Filter(filter);
 
@@ -83,9 +83,10 @@
             //{
             //    Console.Write(scomPerformanceDataView);
             //}
-            var except = new ScomPerformanceDataFilter()
+            var except = new ScomPerformanceDataFilter
                              {
-                                 CounterName = "% Interrupt Time|% DPC Time|% IO Wait Time|% Nice Time|% Idle Time|% User Time",
+                                 CounterName =
+                                     "% Interrupt Time|% DPC Time|% IO Wait Time|% Nice Time|% Idle Time|% User Time"
                              };
 
             var perfExcept = perfFilter.Except(except);
@@ -97,7 +98,6 @@
             {
                 Console.Write(scomPerformanceDataView);
             }
-
         }
     }
 }

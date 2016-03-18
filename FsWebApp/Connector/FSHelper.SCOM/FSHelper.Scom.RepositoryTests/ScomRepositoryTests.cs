@@ -1,12 +1,8 @@
-﻿using FSHelper.Scom.Repository;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-namespace FSHelper.Scom.Repository.Tests
+﻿namespace FSHelper.Scom.Repository.Tests
 {
     #region
 
     using System;
-    using System.Configuration;
     using System.Linq;
     using System.Threading.Tasks;
 
@@ -25,29 +21,29 @@ namespace FSHelper.Scom.Repository.Tests
         {
             get
             {
-                var dbSetting = new DbSetting()
+                var dbSetting = new DbSetting
                                     {
-                                        DataSource = ".", 
+                                        DataSource = ".",
                                         Database = "OperationsManagerTrend",
                                         IntegratedSecuity = true
                                     };
-                dbSetting = new DbSetting()
-                {
-                    DataSource = ".",
-                    Database = "OperationsManagerTrend",
-                    IntegratedSecuity = false,
-                    UserName = "dashboard",
-                    Password = "dashboard"
-                };
-                dbSetting = new DbSetting()
-                {
-                    DataSource = ".",
-                    Database = "OperationsManagerTPOM",
-                    IntegratedSecuity = false,
-                    UserName = "dashboard",
-                    Password = "dashboard"
-                };
-                
+                dbSetting = new DbSetting
+                                {
+                                    DataSource = ".",
+                                    Database = "OperationsManagerTrend",
+                                    IntegratedSecuity = false,
+                                    UserName = "dashboard",
+                                    Password = "dashboard"
+                                };
+                dbSetting = new DbSetting
+                                {
+                                    DataSource = ".",
+                                    Database = "OperationsManagerTPOM",
+                                    IntegratedSecuity = false,
+                                    UserName = "dashboard",
+                                    Password = "dashboard"
+                                };
+
                 //dbSetting = new DbSetting()
                 //{
                 //    DataSource = "10.2.0.15",
@@ -59,9 +55,6 @@ namespace FSHelper.Scom.Repository.Tests
                 return new ScomConfiguration(dbSetting);
             }
         }
-
-
-
 
         [TestMethod]
         public void GetAllPerformanceDataViewsTest()
@@ -77,18 +70,8 @@ namespace FSHelper.Scom.Repository.Tests
             }
         }
 
-        [TestMethod()]
-        public void GetAllPerformanceDataViewsFrom2007DbTest()
-        {
-            ScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
-            scomRepo.GetAllPerformanceDataViewsFrom2007Db();
-
-
-
-        }
-
-        [TestMethod()]
-        public  async Task  GetAllPerformanceDataViewsFromDbAsyncTest()
+        [TestMethod]
+        public async Task GetAllPerformanceDataViewsFromDbAsyncTest()
         {
             ScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
 
@@ -98,7 +81,6 @@ namespace FSHelper.Scom.Repository.Tests
             Console.WriteLine("Other");
 
             Console.WriteLine(asyncResult.Result.Count);
-
         }
     }
 }
