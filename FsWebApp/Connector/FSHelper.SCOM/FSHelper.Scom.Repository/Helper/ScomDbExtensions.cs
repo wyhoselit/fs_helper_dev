@@ -33,19 +33,19 @@ namespace FSHelper.Scom.Repository
                                                {
                                                    Id = r.Id,
                                                    Name = r.Name,
-                                                   ManagementPackId = r.ManagementPackId,
+                                                   //ManagementPackId = r.ManagementPackId,
                                                    TargetMonitoringClassId = r.Target,
                                                    Category = r.Category,
                                                    Enabled = r.Enabled,
-                                                   Priority = r.Priority,
-                                                   Remotable = r.Remotable,
-                                                   DiscardLevel = r.DiscardLevel,
-                                                   TimeAdded = r.TimeAdded,
-                                                   LastModified = r.LastModified,
-                                                   ContentReadable = r.ContentReadable,
+                                                   //Priority = r.Priority,
+                                                   //Remotable = r.Remotable,
+                                                   //DiscardLevel = r.DiscardLevel,
+                                                   //TimeAdded = r.TimeAdded,
+                                                   //LastModified = r.LastModified,
+                                                   //ContentReadable = r.ContentReadable,
                                                    DisplayName = r.DisplayName,
                                                    Description = r.Description,
-                                                   LanguageCode = r.LanguageCode,
+                                                   //LanguageCode = r.LanguageCode,
                                                });
         }
 
@@ -64,12 +64,14 @@ namespace FSHelper.Scom.Repository
                            LastModified = DateTime.SpecifyKind(dbLastDataView.PerformanceDataInsertView.TimeSampled,DateTimeKind.Utc).ToLocalTime(),
                            ScaleFactor = dbLastDataView.PerformanceCounterView.ScaleFactor,
                            ScaleLegend = dbLastDataView.PerformanceCounterView.ScaleLegend,
+                           
                            RuleId = dbLastDataView.RuleView.Id,
                            RuleDisplayName = dbLastDataView.RuleView.DisplayName,
                            RuleDescription = dbLastDataView.RuleView.Description,
                            RuleName = dbLastDataView.RuleView.Name,
                            RuleCategory = dbLastDataView.RuleView.Category,
                            RuleEnabled = dbLastDataView.RuleView.Enabled,
+                           
                            EntityFullName = dbLastDataView.EntityGenericView.FullName,
                            EntityDisplayName = dbLastDataView.EntityGenericView.DisplayName,
                            EntityAvailabilityLastModified =
@@ -91,10 +93,12 @@ namespace FSHelper.Scom.Repository
                                DateTime.SpecifyKind(dbLastDataView.EntityGenericView.MaintenanceModeLastModified.Value, DateTimeKind.Utc).ToLocalTime()
                                : new DateTime(),
                            ManagedEntityId = dbLastDataView.EntityGenericView.Id,
+                           
                            EntityBaseManagedEntityId =
                                dbLastDataView.BasemanagedEntity.BaseManagedEntityId,
                            TopLevelHostEntityId = dbLastDataView.BasemanagedEntity.TopLevelHostEntityId,
-                            TopLevelHostDisplayName = dbLastDataView.TopLevelHostEntity.DisplayName,
+                           
+                           TopLevelHostDisplayName = dbLastDataView.TopLevelHostEntity.DisplayName,
                             TopLevelHostFullName = dbLastDataView.TopLevelHostEntity.FullName,
                             TopLevelHostPath = dbLastDataView.TopLevelHostEntity.Path,
                             TopLevelHostIsDeleted = dbLastDataView.TopLevelHostEntity.IsDeleted,

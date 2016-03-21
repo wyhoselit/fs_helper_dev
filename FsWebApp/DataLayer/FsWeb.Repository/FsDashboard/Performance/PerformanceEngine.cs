@@ -39,7 +39,7 @@
             return _cacheData.GetOrSet(
                 () =>
                     {
-                        var perfList = this.GetAllFsDbPerformanceList; // may be null
+                        var perfList = GetAllFsDbPerformanceList; // may be null
                         if (perfList.IsNull())
                         {
                             return new FsDbPerformanceList();
@@ -54,7 +54,7 @@
                         {
                             if (this.isDataChanged)
                             {
-                                Logger.Warn("FsDbPerformanceFilter No data found?".Add(filters.ToJsonNullIgnore()));
+                                Logger.Warn("FsDbPerformanceFilter: No data found?".Add(filters.ToJsonNullIgnore()));
                             }
                         }
 
@@ -81,22 +81,30 @@
             return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, this._configuration.CacheRepoTime);
         }
 
-        public FsDbPerformanceList GetFsDbPerformanceFromAsync()
+        public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan cacheTime )
         {
             try
             {
 
-                return AsyncHelper.RunSync(
-                    () => _webAppRepo.GetAllFsDbPerfListFromRepoAsync()
-                    );
+
+                return await _sqLiteCache.GetAsync(
+                    () =>
+                        {
+                            this.isDataChanged = true;
+                            Logger.Debug("Get PerformanceList Async.");
+                            return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
+                        },
+                        this.GetType().FullName,
+                        this._configuration.CacheRepoTime);
             }
             catch (Exception exp)
             {
-                Logger.Error("Get Performance Async Error.", exp);
+                Logger.Error("GetFsDbPerformanceFromSqliteCacheAsync Error.", exp);
                 
             }
             return null;
         }
+        
         /// <summary>
         ///     Gets the get all fs db performance list.
         /// </summary>
@@ -107,23 +115,11 @@
                 this.isDataChanged = false;
                 var cacheData = _cacheData.GetOrSet(
                     () =>
-                        {
-                            // Get From SQLiteCache
-                            var perfList = _sqLiteCache.GetOrSet(
-                                () =>
-                                    {
-                                        this.isDataChanged = true;
-                                        return GetFsDbPerformanceFromAsync();
-                                        //var result = _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
-                                        // //http://www.codeguru.com/csharp/.net/net_framework/performing-asynchronous-operations-using-entity-framework.htm
-                                        //result.Wait();
-                                        //return result.Result;
-                                    },
-                                this.GetType().FullName,
-                                this._configuration.CacheRepoTime);
-
-                            return perfList;
-                        },
+                    {
+                        return AsyncHelper.RunSync(
+                                                            ()=>
+                                                                this.GetFsDbPerformanceFromSqliteCacheAsync(_configuration.CacheRepoTime));
+                    },
                     this.GetType().FullName,
                     this._configuration.CacheRepoTime);
 

@@ -69,7 +69,14 @@
                     {
                         _updating = true;
 
-                        var perfTask = Task.Run(() => _dashboardEngine.GetAllFsDbPerformanceList);
+                        var cacheSec = _dashboardEngine.Configuration.CacheRepoTime.TotalSeconds;
+                        if (cacheSec > 30) cacheSec -= 30;
+                        
+                        var perfTask =
+                            _dashboardEngine.GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan.FromSeconds(cacheSec));
+                        
+
+                        //var perfTask = Task.Run(() => _dashboardEngine.GetAllFsDbPerformanceList);
                         var stateTask = Task.Run(() => _dashboardEngine.GetAllFsDbHealthStateList);
 
                         Task.WhenAll(perfTask, stateTask);

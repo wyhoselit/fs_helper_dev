@@ -17,25 +17,27 @@
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int BaseManagedEntityInternalId { get; set; }
 
-        public Guid BaseManagedTypeId { get; set; }
+        //public Guid BaseManagedTypeId { get; set; }
 
-        [Required]
+        //[Required]
         public string FullName { get; set; }
 
         public string Path { get; set; }
 
-        public string Name { get; set; }
+        //public string Name { get; set; }
 
-        [Required]
+        //[Required]
         public string DisplayName { get; set; }
 
+        //subkey
         public Guid? TopLevelHostEntityId { get; set; }
 
+        //need
         public bool IsDeleted { get; set; }
 
-        public DateTime LastModified { get; set; }
+        //public DateTime LastModified { get; set; }
 
-        public DateTime OverrideTimestamp { get; set; }
+        //public DateTime OverrideTimestamp { get; set; }
 
         //[Column(TypeName = "datetime2")]
         //public DateTime TimeAdded { get; set; }

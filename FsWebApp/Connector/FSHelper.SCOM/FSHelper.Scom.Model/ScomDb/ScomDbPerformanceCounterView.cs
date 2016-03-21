@@ -41,7 +41,7 @@
         [StringLength(225)]
         public string CounterName { get; set; }
 
-        public double? LastSampledValue { get; set; }
+        //public double? LastSampledValue { get; set; }
 
         [Key]
         [Column(Order = 6)]

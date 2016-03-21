@@ -120,9 +120,11 @@
                                                             == perfCounter.PerformanceSourceInternalId)
                                                         .OrderByDescending(o => o.TimeSampled)
                                                         .FirstOrDefault()
+                                                    
                                                     join topLevelHostEntity in baseManagedEntities on
                                                         baseEntity.TopLevelHostEntityId equals
                                                         topLevelHostEntity.BaseManagedEntityId
+                                                    
                                                     let entityView =
                                                         managedEntityGenericViews.Where(
                                                             m => m.Id == perfCounter.ManagedEntityId)

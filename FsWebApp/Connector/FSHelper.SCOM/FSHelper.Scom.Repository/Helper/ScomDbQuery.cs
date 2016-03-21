@@ -49,22 +49,12 @@ namespace FSHelper.Scom.Repository
                 {
                     if (mgVersion.Match("^6.1.*"))
                     {
-                        var query = @"SELECT    id
-                                                    , [SourceObjectFullName]= [SourceMonitoringObjectFullName]
-                                                  ,[SourceObjectName] = [SourceMonitoringObjectName]
-                                                  ,[SourceObjectPath] = [SourceMonitoringObjectPath]
-                                                  ,[SourceObjectDisplayName] = [SourceMonitoringObjectDisplayName]
-                                                  ,[SourceObjectId] = [SourceMonitoringObjectId]
-                                                  ,[RelationshipId] = [MonitoringRelationshipClassId]
-                                                  ,[TargetObjectFullName] = [TargetMonitoringObjectFullName]
-                                                  ,[TargetObjectName] = [TargetMonitoringObjectName]
-                                                  ,[TargetObjectPath] = [TargetMonitoringObjectPath]
-                                                  ,[TargetObjectDisplayName] = [TargetMonitoringObjectDisplayName]
+                        var query = @"SELECT   
+                                                   [SourceObjectDisplayName] = [SourceMonitoringObjectDisplayName]
                                                   ,[TargetObjectId]= [TargetMonitoringObjectId]
-                                                  ,[IsDeleted]
-                                                  ,[LastModified]
                                     FROM         RelationshipGenericView 
-                                    WHERE     (SourceMonitoringObjectDisplayName IN 
+                                    WHERE  isdeleted=0
+                                            and    (SourceMonitoringObjectDisplayName IN 
                                           (SELECT     ManagedEntityGenericView.DisplayName 
                                             FROM          ManagedEntityGenericView INNER JOIN 
                                                                        (SELECT     BaseManagedEntityId 
@@ -86,9 +76,10 @@ namespace FSHelper.Scom.Repository
                     }
                     else
                     {
-                        var query = @"SELECT    *
+                        var query = @"SELECT    SourceObjectDisplayName, TargetObjectId
                                                     FROM         RelationshipGenericView 
-                                                    WHERE     (SourceObjectDisplayName IN 
+                                                    WHERE    isdeleted=0 
+                                                            and     (SourceObjectDisplayName IN 
                                                           (SELECT     ManagedEntityGenericView.DisplayName 
                                                             FROM          ManagedEntityGenericView INNER JOIN 
                                                                                        (SELECT     BaseManagedEntityId 
@@ -130,22 +121,13 @@ namespace FSHelper.Scom.Repository
                         {
                             if (mgVersion.Match("^6.1.*"))
                             {
-                                var query = @"SELECT    id
-                                                    , [SourceObjectFullName]= [SourceMonitoringObjectFullName]
-                                                  ,[SourceObjectName] = [SourceMonitoringObjectName]
-                                                  ,[SourceObjectPath] = [SourceMonitoringObjectPath]
-                                                  ,[SourceObjectDisplayName] = [SourceMonitoringObjectDisplayName]
-                                                  ,[SourceObjectId] = [SourceMonitoringObjectId]
-                                                  ,[RelationshipId] = [MonitoringRelationshipClassId]
-                                                  ,[TargetObjectFullName] = [TargetMonitoringObjectFullName]
-                                                  ,[TargetObjectName] = [TargetMonitoringObjectName]
-                                                  ,[TargetObjectPath] = [TargetMonitoringObjectPath]
-                                                  ,[TargetObjectDisplayName] = [TargetMonitoringObjectDisplayName]
+                                var query = @"SELECT   
+                                                    [SourceObjectDisplayName] = [SourceMonitoringObjectDisplayName]
                                                   ,[TargetObjectId]= [TargetMonitoringObjectId]
-                                                  ,[IsDeleted]
-                                                  ,[LastModified]
+                                                 
                                     FROM         RelationshipGenericView 
-                                    WHERE     (SourceMonitoringObjectDisplayName IN 
+                                    WHERE  IsDeleted=0 and
+                                                (SourceMonitoringObjectDisplayName IN 
                                           (SELECT     ManagedEntityGenericView.DisplayName 
                                             FROM          ManagedEntityGenericView INNER JOIN 
                                                                        (SELECT     BaseManagedEntityId 
@@ -167,7 +149,7 @@ namespace FSHelper.Scom.Repository
                             }
                             else
                             {
-                                var query = @"SELECT    *
+                                var query = @"SELECT    SourceObjectDisplayName,TargetObjectId
                                     FROM         RelationshipGenericView 
                                     WHERE     (SourceObjectDisplayName IN 
                                           (SELECT     ManagedEntityGenericView.DisplayName 
@@ -211,7 +193,10 @@ namespace FSHelper.Scom.Repository
             get
             {
                 return
-                    DataContext.Database.SqlQuery<ScomDbFnRuleView>("SELECT * FROM [fn_RuleView] ('CHT','ENU') ")
+                    DataContext.Database.SqlQuery<ScomDbFnRuleView>(
+                                    @"SELECT 
+                                           Id, DisplayName,Description,Name,Category,Enabled
+                                    FROM [fn_RuleView] ('CHT','ENU') ")
                         .ToRuleView();
             }
         }

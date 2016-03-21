@@ -38,9 +38,9 @@
         [Column(Order = 4)]
         public DateTime LastModified { get; set; }
 
-        [Key]
-        [Column(Order = 5)]
-        public Guid TypedManagedEntityId { get; set; }
+        //[Key]
+        //[Column(Order = 5)]
+        //public Guid TypedManagedEntityId { get; set; }
 
         [Key]
         [Column(Order = 6)]
@@ -52,7 +52,7 @@
 
         public byte? HealthState { get; set; }
 
-        public Guid? OperationalState { get; set; }
+        //public Guid? OperationalState { get; set; }
 
         public DateTime? StateLastModified { get; set; }
 
