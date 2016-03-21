@@ -13,11 +13,6 @@ net stop StatusDataConnector
 ECHO Now stop Status Enterprise Server
 net stop StatusEnterpriseServer
 
-ECHO Delete Files in C:\Program Files\B-Scada\StatusEnterprise\
-
-echo del /Q /F "C:\Program Files\B-Scada\StatusEnterprise\FSHelper.Log.config"
-PAUSE
-
 
 ECHO Now copy FsDashboard to C:\Program Files\B-Scada\StatusEnterprise
 xcopy  /E /Y /I ".\FsDashboard" "C:\Program Files\B-Scada\StatusEnterprise" 
