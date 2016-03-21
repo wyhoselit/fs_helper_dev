@@ -13,6 +13,7 @@ namespace FSHelper.Repo.SqLite
 
     using System;
     using System.Collections.Generic;
+    using System.Data.Entity;
     using System.Data.SQLite;
     using System.Diagnostics;
     using System.Linq;
@@ -51,7 +52,7 @@ namespace FSHelper.Repo.SqLite
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
             string cacheKey = GetCacheKey(getItemCallback, dependsOn);
 
-            T item = (dataChanged) ? null : GetDbCacheData<T>(cacheKey) as T;
+            T item = (dataChanged) ? null : await GetDbCacheDataAsync<T>(cacheKey) as T;
 
             if (item == null)
             {
@@ -194,6 +195,33 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
+
+        private async Task<object> GetDbCacheDataAsync<T>(string cacheKey) where T : class, new()
+        {
+            try
+            {
+                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+                var allCache = await this.GetAllCacheHistoriesAsyncCache();
+
+                var thisCache = allCache
+                        .Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
+                        .OrderByDescending(o => o.CacheToDateTime)
+                        .FirstOrDefault();
+                if (thisCache == null)
+                {
+                    return null;
+                }
+
+                Logger.Debug("Get Data From SQLite Repo.");
+                //return thisCache.Data.FromJson<T>();
+                return thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
         /// <summary>
         ///     The get db cache data.
         /// </summary>
@@ -281,6 +309,27 @@ namespace FSHelper.Repo.SqLite
             {
                 return null;
             }
+        }
+
+        public async Task<List<CacheHistory>> GetAllCacheHistoriesAsync()
+        {
+            Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
+            
+            Logger.Debug(
+                _configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
+
+            var cacheList = await DataContext.CacheHistory.ToListAsync();
+            Logger.Debug("# of Cache: " + cacheList.Count);
+            return cacheList;
+        }
+
+        public async Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache()
+        {
+            return await _cacheData.GetAsync(
+                () =>
+                    { return GetAllCacheHistoriesAsync(); },
+                _configuration.DbPath + this.GetType().FullName,
+                _configuration.CacheMemoryTimeSpan);
         }
 
         /// <summary>
