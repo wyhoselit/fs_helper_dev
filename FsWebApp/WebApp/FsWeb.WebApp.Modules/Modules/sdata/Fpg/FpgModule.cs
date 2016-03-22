@@ -43,7 +43,7 @@
                                       {
                                           new FsDbPerformanceFilter()
                                               {
-                                                  MonitorName = "WINRT.*Availability"
+                                                  ObjectName = "'Processor;% Processor Time;_Total' 'Memory;PercentMemoryUsed' 'LogicalDisk;% Free Space'"
                                               }
                                       };
 
@@ -54,7 +54,8 @@
 
                     var perfView = fsDbRepo
                         .GetFsPerformanceViews(filters)
-                        .AsQueryable().ApplySort(requestConfig.Sort);
+                        .AsQueryable()
+                        ;
                     if (!perfView.Any())
                     {
                         dataItem.Value = new TopNAnalysisView();
@@ -62,29 +63,29 @@
                         return this.Response.AsJson(dataItem, HttpStatusCode.NoContent);
                     }
 
-                    requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
+                    //requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
 
-                    var topNAnalysis = perfView.ToWinRtDataTableFormat(requestConfig);
+                    var topNAnalysis = perfView.ToFpgPerformanceFormat(requestConfig);
 
-                    topNAnalysis.TopNArray.AsQueryable()
-                        .ApplySort(requestConfig.Sort);
+                    //topNAnalysis.TopNArray.AsQueryable()
+                    //    .ApplySort(requestConfig.Sort);
 
                     var totalCount = topNAnalysis.TotalCount;
 
-                    if (requestConfig.Fields.IsNotNull())
-                    {
-                        topNAnalysis.TopNArray =
-                            topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                                .Take(requestConfig.PageSize)
-                                .DataShapedObject(requestConfig.Fields);
-                    }
-                    else
-                    {
-                        topNAnalysis.TopNArray =
-                            topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                                .Take(requestConfig.PageSize)
-                                .DataShapedObject();
-                    }
+                    //if (requestConfig.Fields.IsNotNull())
+                    //{
+                    //    topNAnalysis.TopNArray =
+                    //        topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                    //            .Take(requestConfig.PageSize)
+                    //            .DataShapedObject(requestConfig.Fields);
+                    //}
+                    //else
+                    //{
+                    //    topNAnalysis.TopNArray =
+                    //        topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                    //            .Take(requestConfig.PageSize)
+                    //            .DataShapedObject();
+                    //}
 
                     dataItem.TimeStamp = topNAnalysis.LastUpdateTime;
 

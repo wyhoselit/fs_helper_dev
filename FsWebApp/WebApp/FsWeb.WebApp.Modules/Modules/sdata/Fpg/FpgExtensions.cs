@@ -17,10 +17,75 @@
     using FsWeb.Models;
     using FsWeb.WebApp.Modules.Helper;
 
+    using Nancy.Extensions;
+
     #endregion
 
     public static class FpgExtensions
     {
+        public static TopNAnalysisView ToFpgPerformanceFormat(
+            this IQueryable<FsPerformanceView> perfView,
+            ApiRequestConfig config)
+        {
+            var topAnalysisView = new TopNAnalysisView();
+            topAnalysisView.TotalCount = perfView.DistinctBy(s => s.HostAlias).Count();
+            topAnalysisView.LastUpdateTime = perfView.Max(m => m.ModificationTime);
+            topAnalysisView.AlertState = perfView.Min(a => a.AlertState);
+
+            var fpgFormat =
+                perfView.OrderBy(o => o.HostAlias)
+                    .ThenBy(o => o.DisplayName)
+                    .GroupBy(g => g.HostAlias)
+                    .Select(
+                        s =>
+                        new
+                            {
+                                HostAlias = s.Key,
+                                AlertState = s.Min(a => a.AlertState),
+                                CpuUsage =
+                            s.Where(w => w.ObjectName.Match("% Processor Time", RegexOptions.IgnoreCase))
+                            .OrderByDescending(o => o.ModificationTime)
+                            .Select(v => v.Value)
+                            .FirstOrDefault(),
+                                MemoryUsage =
+                            s.Where(w => w.ObjectName.Match("Memory.PercentMemoryUsed", RegexOptions.IgnoreCase))
+                            .OrderByDescending(o => o.ModificationTime)
+                            .Select(v => v.Value)
+                            .FirstOrDefault(),
+                                DiskUsage =
+                            s.Where(w => w.ObjectName.Match("% Free Space", RegexOptions.IgnoreCase))
+                            .Select(d => new { d.DisplayName, Value = 100 - d.Value })
+                            .ToList()
+                            });
+            var listToReturn = new List<Object>();
+
+            foreach (var fpg in fpgFormat)
+            {
+                var i = 0;
+
+                foreach (var disk in fpg.DiskUsage)
+                {
+                    ExpandoObject objectToReturn = new ExpandoObject();
+                    ((IDictionary<String, Object>)objectToReturn).Add("A-HostAlias", fpg.HostAlias);
+                    ((IDictionary<String, Object>)objectToReturn).Add(
+                        "B-AlertState",
+                        (i > 0) ? string.Empty : fpg.AlertState.Value.ToString("0.##"));
+                    ((IDictionary<String, Object>)objectToReturn).Add(
+                        "C-CpuUsage",
+                        (i > 0) ? string.Empty : fpg.CpuUsage.ToString("0.##"));
+                    ((IDictionary<String, Object>)objectToReturn).Add(
+                        "D-MemoryUsage",
+                        (i > 0) ? string.Empty : fpg.MemoryUsage.ToString("0.##"));
+                    ((IDictionary<String, Object>)objectToReturn).Add("F-DiskUsage", disk.Value.ToString("0.##"));
+                    ((IDictionary<String, Object>)objectToReturn).Add("E-DiskDisplayName", disk.DisplayName);
+                    listToReturn.Add(objectToReturn);
+                    i++;
+                }
+            }
+            topAnalysisView.TopNArray = listToReturn;
+            return topAnalysisView;
+        }
+
         public static TopNAnalysisView ToWinRtFormat(
             this IQueryable<FsPerformanceView> perfView,
             ApiRequestConfig config)
@@ -77,74 +142,73 @@
                     .Select(
                         g =>
                         new FpgWinRtView
-                        {
-                            DisplayName = g.Key.group,
-                            ModificationTime = g.Max(m => m.ModificationTime),
-                            AlertState = g.Min(a => a.AlertState) ?? AlertState.Unknown,
-                            AlertColor =
-                                g.Min(a => a.AlertState) == AlertState.OffLine
-                                    ? config.OffLineColor
-                                    : config.OnLineColor,
-                            Step1 =
-                                g.Where(s => s.step == "Step 1")
-                                .Select(s => s.description)
-                                .FirstOrDefault(),
-                            Step1AlertState =
-                                g.Where(s => s.step == "Step 1")
-                                .Select(s => s.AlertState)
-                                .DefaultIfEmpty(AlertState.Unknown)
-                                .First(),
-                            Step1AlertColor =
-                                g.Where(s => s.step == "Step 1")
-                                .Select(s => s.AlertColor)
-                                .DefaultIfEmpty(config.UnkownColor)
-                                .First(),
-                            Step1AlertDescription =
-                                g.Where(s => s.step == "Step 1")
-                                .Select(s => s.AlertDescription)
-                                .DefaultIfEmpty(config.UnkownColor.ToString())
-                                .First(),
-                            Step2 =
-                                g.Where(s => s.step == "Step 2")
-                                .Select(s => s.description)
-                                .FirstOrDefault(),
-                            Step2AlertState =
-                                g.Where(s => s.step == "Step 2")
-                                .Select(s => s.AlertState)
-                                .DefaultIfEmpty(AlertState.Unknown)
-                                .First(),
-                            Step2AlertColor =
-                                g.Where(s => s.step == "Step 2")
-                                .Select(s => s.AlertColor)
-                                .DefaultIfEmpty(config.UnkownColor)
-                                .First(),
-                            Step2AlertDescription =
-                                g.Where(s => s.step == "Step 2")
-                                .Select(s => s.AlertDescription)
-                                .DefaultIfEmpty(config.UnkownColor.ToString())
-                                .First(),
-                            Step3 =
-                                g.Where(s => s.step == "Step 3")
-                                .Select(s => s.description)
-                                .FirstOrDefault(),
-                            Step3AlertState =
-                                g.Where(s => s.step == "Step 3")
-                                .Select(s => s.AlertState)
-                                .DefaultIfEmpty(AlertState.Unknown)
-                                .First(),
-                            Step3AlertColor =
-                                g.Where(s => s.step == "Step 3")
-                                .Select(s => s.AlertColor)
-                                .DefaultIfEmpty(config.UnkownColor)
-                                .First(),
-                            Step3AlertDescription =
-                                g.Where(s => s.step == "Step 3")
-                                .Select(s => s.AlertDescription)
-                                .DefaultIfEmpty(config.UnkownColor.ToString())
-                                .First()
-                        })
+                            {
+                                DisplayName = g.Key.group,
+                                ModificationTime = g.Max(m => m.ModificationTime),
+                                AlertState = g.Min(a => a.AlertState) ?? AlertState.Unknown,
+                                AlertColor =
+                                    g.Min(a => a.AlertState) == AlertState.OffLine
+                                        ? config.OffLineColor
+                                        : config.OnLineColor,
+                                Step1 =
+                                    g.Where(s => s.step == "Step 1")
+                                    .Select(s => s.description)
+                                    .FirstOrDefault(),
+                                Step1AlertState =
+                                    g.Where(s => s.step == "Step 1")
+                                    .Select(s => s.AlertState)
+                                    .DefaultIfEmpty(AlertState.Unknown)
+                                    .First(),
+                                Step1AlertColor =
+                                    g.Where(s => s.step == "Step 1")
+                                    .Select(s => s.AlertColor)
+                                    .DefaultIfEmpty(config.UnkownColor)
+                                    .First(),
+                                Step1AlertDescription =
+                                    g.Where(s => s.step == "Step 1")
+                                    .Select(s => s.AlertDescription)
+                                    .DefaultIfEmpty(config.UnkownColor.ToString())
+                                    .First(),
+                                Step2 =
+                                    g.Where(s => s.step == "Step 2")
+                                    .Select(s => s.description)
+                                    .FirstOrDefault(),
+                                Step2AlertState =
+                                    g.Where(s => s.step == "Step 2")
+                                    .Select(s => s.AlertState)
+                                    .DefaultIfEmpty(AlertState.Unknown)
+                                    .First(),
+                                Step2AlertColor =
+                                    g.Where(s => s.step == "Step 2")
+                                    .Select(s => s.AlertColor)
+                                    .DefaultIfEmpty(config.UnkownColor)
+                                    .First(),
+                                Step2AlertDescription =
+                                    g.Where(s => s.step == "Step 2")
+                                    .Select(s => s.AlertDescription)
+                                    .DefaultIfEmpty(config.UnkownColor.ToString())
+                                    .First(),
+                                Step3 =
+                                    g.Where(s => s.step == "Step 3")
+                                    .Select(s => s.description)
+                                    .FirstOrDefault(),
+                                Step3AlertState =
+                                    g.Where(s => s.step == "Step 3")
+                                    .Select(s => s.AlertState)
+                                    .DefaultIfEmpty(AlertState.Unknown)
+                                    .First(),
+                                Step3AlertColor =
+                                    g.Where(s => s.step == "Step 3")
+                                    .Select(s => s.AlertColor)
+                                    .DefaultIfEmpty(config.UnkownColor)
+                                    .First(),
+                                Step3AlertDescription =
+                                    g.Where(s => s.step == "Step 3")
+                                    .Select(s => s.AlertDescription)
+                                    .DefaultIfEmpty(config.UnkownColor.ToString())
+                                    .First()
+                            })
                     .ToList();
-
 
             var topAnalysis = new TopNAnalysisView
                                   {
@@ -190,9 +254,7 @@
 
             var winRtData = new List<dynamic>();
             foreach (var item in
-                perfView
-                     .Where(w => 
-                    w.MonitorName.Match("WINRT.*Availability", RegexOptions.IgnoreCase))
+                perfView.Where(w => w.MonitorName.Match("WINRT.*Availability", RegexOptions.IgnoreCase))
                     .Select(s => new { s.MonitorName, s.Value, s.ModificationTime }))
             {
                 var matches = item.MonitorName.RegMatchs(pattern);
@@ -234,30 +296,27 @@
             {
                 return new TopNAnalysisView();
             }
-            
+
             var groupTable = new DataTable();
 
             groupTable.Columns.Add("DisplayName");
-            groupTable.Columns.Add("ModificationTime",typeof(DateTime));
-            groupTable.Columns.Add("AlertState",typeof(AlertState));
+            groupTable.Columns.Add("ModificationTime", typeof(DateTime));
+            groupTable.Columns.Add("AlertState", typeof(AlertState));
             groupTable.Columns.Add("AlertColor");
             groupTable.Columns.Add("AlertDescription");
 
             foreach (var step in winRtData.Select(s => s.step).Distinct())
             {
-                groupTable.Columns.Add(step,step.GetType());
+                groupTable.Columns.Add(step, step.GetType());
                 groupTable.Columns.Add(step + "AlertState");
                 groupTable.Columns.Add(step + "AlertColor");
                 groupTable.Columns.Add(step + "ModificationTime");
             }
 
-            foreach (var group in winRtData
-                    .GroupBy(d => d.group)
-                    .Select(g => new { Group = g.Key, Data = g.ToList() }))
+            foreach (var group in winRtData.GroupBy(d => d.group).Select(g => new { Group = g.Key, Data = g.ToList() }))
             {
                 var typed =
-                    group.Data.GroupBy(g => g.step)
-                    .Select(s => new { Step = s.Key, value = s.ToList() }).ToList();
+                    group.Data.GroupBy(g => g.step).Select(s => new { Step = s.Key, value = s.ToList() }).ToList();
 
                 var maxCount = typed.Max(t => t.value.Count);
                 for (var i = 0; i < maxCount; i++)
@@ -286,7 +345,7 @@
                 }
             }
             var winRtFormat = groupTable.ToDynamic();
-            
+
             var topAnalysis = new TopNAnalysisView
                                   {
                                       TotalCount = winRtFormat.Count(),
@@ -300,20 +359,22 @@
                                           {
                                               OnLineCount =
                                                   winRtFormat.Count(
-                                                      s => s.AlertState == (int)AlertState.OnLine),
+                                                      s =>
+                                                      s.AlertState == (int)AlertState.OnLine),
                                               OffLineCount =
                                                   winRtFormat.Count(
-                                                      s => s.AlertState == (int)AlertState.OffLine),
+                                                      s =>
+                                                      s.AlertState == (int)AlertState.OffLine),
                                               UnKnownCount =
                                                   winRtFormat.Count(
-                                                      s => s.AlertState == (int)AlertState.Unknown),
+                                                      s =>
+                                                      s.AlertState == (int)AlertState.Unknown),
                                               TotalCount = winRtFormat.Count()
                                           },
-                                      TopNArray = winRtFormat
-                                            .OrderBy(o => o.AlertState)
-                                            .ThenByDescending(o => o.ModificationTime)
-                                            .ToList()
-
+                                      TopNArray =
+                                          winRtFormat.OrderBy(o => o.AlertState)
+                                          .ThenByDescending(o => o.ModificationTime)
+                                          .ToList()
                                   };
 
             return topAnalysis;
