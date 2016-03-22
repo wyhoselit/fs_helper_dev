@@ -38,7 +38,26 @@
             {
                 throw new ArgumentNullException("WebAppConfig null?");
             }
+            string path = new Uri(Assembly.GetExecutingAssembly().CodeBase).LocalPath;
+
             this._webAppConfig = config;
+            if (_webAppConfig.Host.IsEmpty()) _webAppConfig.Host = "localhost";
+            if (_webAppConfig.Port.IsNull() || _webAppConfig.Port < 1) _webAppConfig.Port = 55555;
+            if (_webAppConfig.ConfigFolder.IsEmpty()) _webAppConfig.ConfigFolder = path.GetFolder();
+
+            //Logger.Debug("Setting Config: " + _webAppConfig.ToJsonNullIgnore());
+            //var defaultConfig = new WebAppConfig();
+            //if (_webAppConfig.ServiceName.IsEmpty())
+            //{
+            //    _webAppConfig.ServiceName = defaultConfig.ServiceName;
+            //    _webAppConfig.ServiceDescription = defaultConfig.ServiceDescription;
+            //    _webAppConfig.ServiceDisplayName = defaultConfig.ServiceDisplayName;
+            //}
+            //if (_webAppConfig.ConfigFile.IsEmpty())
+            //{
+            //    _webAppConfig.ConfigFile = defaultConfig.ConfigFile;
+            //}
+
 
             this._webAppConfig.PropertyChanged += this._webAppConfig_PropertyChanged;
             this.InitializeComponent();
@@ -103,11 +122,15 @@
             this.Cursor = Cursors.Default;
             this.btn_Save.Enabled = true;
             this.btn_Install.Enabled = true;
+            this.btn_startService.Enabled = true;
+            this.btn_uninstallReg.Enabled = true;
         }
 
         private void SetToWaiting()
         {
             this.Cursor = Cursors.WaitCursor;
+            this.btn_startService.Enabled = false;
+            this.btn_uninstallReg.Enabled = false;
             this.btn_Save.Enabled = false;
             this.btn_Install.Enabled = false;
         }
@@ -160,14 +183,15 @@
         private void input_Save_Click(object sender, EventArgs e)
         {
             this.SetToWaiting();
+
             var optStatus = new OperationStatus { Status = true };
-            if (!this._webAppConfig.IsConfigComplete)
-            {
-                optStatus.Status = false;
-                optStatus.Message = "Form Not Complete. Please Fill All.";
-                this.PopupReturnMessage(optStatus);
-                return;
-            }
+            //if (!this._webAppConfig.IsConfigComplete)
+            //{
+            //    optStatus.Status = false;
+            //    optStatus.Message = "Form Not Complete. Please Fill All.";
+            //    this.PopupReturnMessage(optStatus);
+            //    return;
+            //}
             optStatus = this.SaveConfig();
             Logger.Debug("Save Config Status.".Add(string.Empty, optStatus.Message));
             optStatus.Message = "Configuration Saved.".Add(string.Empty, optStatus.Message);
@@ -293,25 +317,40 @@
         private OperationStatus SaveConfig()
         {
             Logger.Debug("Save Config.");
-            var oldConfigFile = this._webAppConfig.GetConfigFile;
+            var lastConfig = _webAppConfig;
             this.SetConfigFromForm();
             var saveState = this._webAppConfig.SaveConfig();
             if (saveState.Status)
             {
-                if (File.Exists(oldConfigFile))
+                var oldConfigFile = Path.Combine(lastConfig.ConfigFolder, lastConfig.GetConfigFile);
+                var currentConfigFile = Path.Combine(_webAppConfig.ConfigFolder, this._webAppConfig.GetConfigFile);
+
+                if (oldConfigFile != currentConfigFile)
                 {
-                    File.Delete(oldConfigFile);
+                    if (File.Exists(oldConfigFile))
+                    {
+                        File.Delete(oldConfigFile);
+                    }
                 }
+               
             }
             return saveState;
         }
 
         private void SetConfigFromForm()
         {
-            this._webAppConfig.Host = this.input_Host.Text;
-            var inputPort = Convert.ToInt32(this.input_Port.Text);
-            this._webAppConfig.Port = inputPort > 0 ? inputPort : this._webAppConfig.Port;
-            this._webAppConfig.ConfigFolder = this.input_ConfigFolder.Text;
+            if(!input_Host.Text.IsEmpty())
+                this._webAppConfig.Host = this.input_Host.Text;
+
+            if (!input_Port.Text.IsEmpty())
+            {
+                int getPort = 0;
+                var inputPort = this.input_Port.Text.ParseOrDefault(getPort);
+                this._webAppConfig.Port = inputPort > 0 ? inputPort : this._webAppConfig.Port;
+            }
+           if(!input_ConfigFolder.Text.IsEmpty())
+                this._webAppConfig.ConfigFolder = this.input_ConfigFolder.Text;
+
             Logger.Debug("Config Changed.".Add("", this._webAppConfig.ToJsonNullIgnore()));
         }
 
@@ -417,5 +456,10 @@
             //    Console.WriteLine("Issuer is:  '{0}'", cert.Issuer);
             //}
         }
+
+        //private void ConfigChanged(object sender, EventArgs e)
+        //{
+        //    this.SetConfigFromForm();
+        //}
     }
 }

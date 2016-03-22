@@ -135,7 +135,7 @@
         {
             get
             {
-                return this._serviceName;
+                return this._serviceName ?? "";
             }
             set
             {
@@ -256,6 +256,10 @@
             {
                 return this.WriteJsonFile(this.GetConfigFile, false, JsonFormatting.Indented);
             }
+            else
+            {
+                Logger.Info("Config Not Complete:" + this.ToJsonNullIgnore());
+            }
             return new OperationStatus { Message = "Configuration not Complete. Please Check Again.", Status = false };
         }
 
@@ -264,6 +268,8 @@
         {
             get
             {
+                Logger.Debug("Current Config." + this.ToJsonNullIgnore());
+
                 return !this.Host.IsEmpty() 
                     && !this.Port.IsNull()
                     && !this.ServiceName.IsEmpty();
@@ -330,6 +336,7 @@
                 if (!File.Exists(this.GetConfigFile))
                 {
                     Logger.Info("No config File: ".Add(this.GetConfigFile));
+                    Logger.Debug("Current Config: " + config.ToJsonNullIgnore());
                     return config;
                 }
                 try

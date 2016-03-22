@@ -57,7 +57,8 @@
         [STAThread]
         private static void Main(string[] args)
         {
-
+            //http://stackoverflow.com/questions/7666408/how-to-request-administrator-permissions-when-the-program-starts
+            //http://stackoverflow.com/questions/227187/uac-need-for-console-application
             //http://buffered.io/posts/net-fu-signing-an-unsigned-assembly-without-delay-signing/
             //http://aspdotnetfacts.blogspot.in/2015/06/how-to-sign-unsigned-third-party.html
             //https://github.com/NancyFx/Nancy/wiki/Accessing-the-client-certificate-when-using-SSL
@@ -158,6 +159,7 @@
             else
             {
                 Logger.Debug("Running GUI Mode.");
+                Console.WriteLine("Config: " +webAppConfig.ToJsonNullIgnore());
                 // GUI Mode
                 Application.EnableVisualStyles();
                 Application.SetCompatibleTextRenderingDefault(false);
