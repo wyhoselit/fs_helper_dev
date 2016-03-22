@@ -1,4 +1,7 @@
-﻿namespace FsWeb.WebApp.Modules.Modules.sdata.Fpg.Tests
+﻿using FsWeb.WebApp.Modules.Modules.sdata.Fpg;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace FsWeb.WebApp.Modules.Modules.sdata.Fpg.Tests
 {
     #region
 
@@ -55,6 +58,27 @@
                     });
             JsonSettings.MaxJsonLength = int.MaxValue;
             _browser = new Browser(bootStrapper);
+        }
+
+
+        [TestMethod()]
+        public void SdataFpgModuleTest()
+        {
+            var response = _browser.Get("/sdata/fpg/scomperf");
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            //
+            Console.WriteLine(response.Body.AsString());
+
+            var dataItem = response.Body.AsString().FromJson<StatusDataItem>();
+
+            var data = dataItem.Value.ToString();
+            var dataDic = data.FromJson<TopNAnalysisView>();
+
+            Console.WriteLine(dataDic.ToJson());
+            var array = dataDic.TopNArray.To2DArrayString();
+
+            Console.WriteLine(array.ToJsonNullIgnore());
+            ;
         }
 
         [TestMethod]
@@ -128,5 +152,7 @@
             //List<DataRow> list = table.AsEnumerable().ToList();
             //Console.WriteLine(list);
         }
+
+
     }
 }

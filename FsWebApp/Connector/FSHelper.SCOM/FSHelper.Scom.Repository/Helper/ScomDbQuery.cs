@@ -28,7 +28,7 @@ namespace FSHelper.Scom.Repository
                                     TopLevelHostId = t.Key,
                                     Groups =
                                         t.Select(s => s.SourceObjectDisplayName)
-                                        .JoinFormat("|", "")
+                                        .JoinFormat(";", "")
                                 });
                 }
                 catch (Exception exp)

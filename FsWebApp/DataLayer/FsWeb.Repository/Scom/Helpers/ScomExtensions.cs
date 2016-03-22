@@ -156,7 +156,7 @@
                            HostPath = scomPerfView.EntityPath,
                            Value = scomPerfView.LastSampledValue ?? -1,
                            ObjectName =
-                               scomPerfView.ObjectName + "|" + scomPerfView.CounterName + "|"
+                               scomPerfView.ObjectName + ";" + scomPerfView.CounterName + ";"
                                + scomPerfView.InstanceName,
                            ModificationTime = scomPerfView.LastModified,
                            SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId()
