@@ -46,7 +46,7 @@
         {
             var statusUrl = new StatusUrlFormat(_baseUrl, id);
 
-            return
+            return 
                 _cacheData.GetOrSet(
                     () =>
                         {
@@ -55,79 +55,95 @@
                         },
                     statusUrl.GetRequestId(),
                     _cacheTime);
+
         }
 
         public OperationStatus GetData(string id)
         {
             var statusUrl = new StatusUrlFormat(_baseUrl, id);
 
-            return _cacheData.GetOrSet(
+            var data = _cacheData.GetOrSet(
                 () =>
                     {
-                        var result = GetServerData(id);
-
-                        //no value.
-                        if (!result.Status)
+                        try
                         {
-                            return result;
-                        }
+                            var result = GetServerData(id);
 
-                        if (statusUrl.GetValue.IsEmpty())
-                        {
-                            return result;
-                        }
-
-                        var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
-                        
-                        //get RequestValue
-                        if (dataItem.Value.ToString().IsEmpty())
-                        {
-                            result.Status = false;
-                            return result;
-                        }
-                        
-
-                        var resultDic = dataItem.Value.ToString().ParseJsonProperties();
-                        var allValue = new List<string>();
-                        string[,] resultArray =null;
-
-                        foreach (var valueKey in statusUrl.GetValue.Split(","))
-                        {
-                            if (resultDic.ContainsKey(valueKey))
+                            //no value.
+                            if (!result.Status)
                             {
-                                var thisVal = resultDic[valueKey];
-                                if (thisVal.StartsWith("["))
-                                {
-                                    resultArray = thisVal.FromJson<List<Object>>().To2DArrayString();
+                                return result;
+                            }
 
+                            if (statusUrl.GetValue.IsEmpty())
+                            {
+                                return result;
+                            }
+
+                            var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
+
+                            //get RequestValue
+                            if (dataItem.Value.ToString().IsEmpty())
+                            {
+                                result.Status = false;
+                                return result;
+                            }
+
+
+                            var resultDic = dataItem.Value.ToString().ParseJsonProperties();
+                            var allValue = new List<string>();
+                            string[,] resultArray = null;
+
+                            foreach (var valueKey in statusUrl.GetValue.Split(","))
+                            {
+                                if (resultDic.ContainsKey(valueKey))
+                                {
+                                    var thisVal = resultDic[valueKey];
+                                    if (thisVal.StartsWith("["))
+                                    {
+                                        resultArray = thisVal.FromJson<List<Object>>().To2DArrayString();
+
+                                    }
+                                    allValue.Add(thisVal);
                                 }
-                                allValue.Add(thisVal);
+                                else
+                                {
+                                    Logger.Warn(valueKey + " not Found");
+                                }
+                            }
+                            var returnData = new StatusDataItem()
+                            {
+                                TimeStamp = dataItem.TimeStamp
+                            };
+                            if (resultArray.IsNull())
+                            {
+                                returnData.Value = allValue.JoinFormat(" ", "");
                             }
                             else
                             {
-                                Logger.Warn(valueKey + " not Found");
+                                returnData.Value = resultArray;
                             }
+
+
+                            var getValue = new OperationStatus { Status = true, Data = returnData };
+
+                            return getValue;
                         }
-                        var returnData = new StatusDataItem()
-                                             {
-                                                 TimeStamp = dataItem.TimeStamp
-                                             };
-                        if (resultArray.IsNull())
+                        catch (Exception exp)
                         {
-                            returnData.Value = allValue.JoinFormat(" ", "");
-                        }
-                        else
-                        {
-                            returnData.Value = resultArray;
+                            Logger.Error("GetData Error.", exp);
+                            return OperationStatus.CreateFromException("No Data Return.", exp);
                         }
                         
-
-                        var getValue = new OperationStatus { Status = true, Data = returnData };
-
-                        return getValue;
                     },
                 statusUrl.GetUriId(),
                 _cacheTime);
+
+            if (data.IsNull())
+            {
+                return OperationStatus.CreateFromException("No Data Return.",new NullReferenceException());
+            }
+            return data;
         }
 
         //public OperationStatus GetData(FsDashboardItem item)

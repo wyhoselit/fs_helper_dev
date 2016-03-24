@@ -3,6 +3,30 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
+        <ConnectionNode Name="10.2.10.2:sa">
+          <Created>2016-03-23T10:39:34.9561431+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.2</Server>
+          <UserName>sa</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.2.5.15:dashboard">
+          <Created>2016-03-23T10:31:10.7310981+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.5.15</Server>
+          <UserName>dashboard</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="W7DEV2013:W7DEV2013\slowhand_huang">
           <Created>2015-11-11T16:36:38.878175+08:00</Created>
           <Type>SQL</Type>
@@ -66,6 +90,12 @@
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
           <AssociatedConnUserName />
           <FullPath>HealthStateGroup.sql</FullPath>
+        </FileNode>
+        <FileNode Name="HealthStateSearch.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.2:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.2</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>HealthStateSearch.sql</FullPath>
         </FileNode>
         <FileNode Name="HealthStateView.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>

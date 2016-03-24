@@ -36,7 +36,7 @@
         public FsDashboardItem(ref WebAppHelper webAppHelper, string id)
         {
             _webAppHelper = webAppHelper;
-            DisplayName = id.Split("?")[0].GetFileName();  // id.Split('/')[1];
+            DisplayName = id.Split("?")[0].GetFileName(); // id.Split('/')[1];
             Id = id;
             Quality = 0;
         }
@@ -69,17 +69,15 @@
                     dataItem = opData.Data as StatusDataItem;
                     if (dataItem.IsNull())
                     {
-                        Logger.Warn("No dataItem :".Add(
-                            opData.ToJsonNullIgnore()));
+                        Logger.Warn("No dataItem :".Add(opData.ToJsonNullIgnore()));
+                        return isModified;
                     }
                 }
-                catch (Exception exp )
+                catch (Exception exp)
                 {
-                    Logger.Error("Get Data Error".Add(
-                        opData.ToJsonNullIgnore()),exp);
+                    Logger.Error("Get Data Error".Add(opData.ToJsonNullIgnore()), exp);
                 }
-                
-                
+
                 //// getdata;
                 //var thisVal = this.dashboardRepo.GetDashboardDataItem(Id);
                 //if (thisVal.IsNull() || thisVal.Value.IsNull())
@@ -88,28 +86,29 @@
                 //    return isModified;
                 //}
                 ////todo: need onvalue change property
-                
+
                 //demo
 
                 //if (!this.TimeStamp.IsEqual(dataItem.TimeStamp))
                 //{
                 //    isModified = true;
                 //}
-                if (!this.Value.IsEqual(dataItem.Value))
+                var dataItemJson = dataItem.Value.ToJsonNullIgnore();
+                var currentJson = this.Value.ToJsonNullIgnore();
+                if (currentJson.HashSha1() != dataItemJson.HashSha1())
                 {
+                    Console.WriteLine(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
                     isModified = true;
-
                 }
 
                 if (isModified)
                 {
-                    Logger.Debug("Value Update for ".Add(Id, dataItem.Value.ToJsonNullIgnore().TruncStringWithLast(500,50)));
+                    Logger.Debug("Value Update for ".Add(Id, dataItemJson.TruncStringWithLast(500, 50)));
                 }
                 this.Value = dataItem.Value;
                 //this.DisplayName = dataItem.DisplayName;
                 //demo if same datetime not update value.
                 this.TimeStamp = DateTime.Now; //dataItem.TimeStamp;
-
 
                 return isModified;
             }

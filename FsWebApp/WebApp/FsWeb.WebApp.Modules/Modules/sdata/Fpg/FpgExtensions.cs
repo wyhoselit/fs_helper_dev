@@ -7,6 +7,7 @@
     using System.Data;
     using System.Dynamic;
     using System.Linq;
+    using System.Runtime.CompilerServices;
     using System.Text.RegularExpressions;
 
     using Foreshow.Helper;
@@ -27,11 +28,12 @@
             this IQueryable<FsPerformanceView> perfView,
             ApiRequestConfig config)
         {
+
+                        
             var topAnalysisView = new TopNAnalysisView();
-            topAnalysisView.TotalCount = perfView.DistinctBy(s => s.HostAlias).Count();
             topAnalysisView.LastUpdateTime = perfView.Max(m => m.ModificationTime);
             topAnalysisView.AlertState = perfView.Min(a => a.AlertState);
-
+            var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
             var fpgFormat =
                 perfView.OrderBy(o => o.HostAlias)
                     .ThenBy(o => o.DisplayName)
@@ -40,7 +42,7 @@
                         s =>
                         new
                             {
-                                HostAlias = s.Key,
+                                HostAlias = s.Key.MultipleReplace(replace,RegexOptions.IgnoreCase),
                                 AlertState = s.Min(a => a.AlertState),
                                 CpuUsage =
                             s.Where(w => w.ObjectName.Match("% Processor Time", RegexOptions.IgnoreCase))
@@ -48,15 +50,23 @@
                             .Select(v => v.Value)
                             .FirstOrDefault(),
                                 MemoryUsage =
-                            s.Where(w => w.ObjectName.Match("Memory.PercentMemoryUsed", RegexOptions.IgnoreCase))
+                            s.Where(w => w.ObjectName.Match("PercentMemoryUsed", RegexOptions.IgnoreCase))
                             .OrderByDescending(o => o.ModificationTime)
                             .Select(v => v.Value)
                             .FirstOrDefault(),
                                 DiskUsage =
                             s.Where(w => w.ObjectName.Match("% Free Space", RegexOptions.IgnoreCase))
                             .Select(d => new { d.DisplayName, Value = 100 - d.Value })
-                            .ToList()
+                            .ToList(),
+                            DiskTime =
+                            s.Where(w => w.ObjectName.Match("% idle Time", RegexOptions.IgnoreCase))
+                            .Select(d => new { d.DisplayName,Value = (100 - d.Value) > 0 ? (100 - d.Value) : 0 })
+                            .ToList() 
                             });
+
+
+            topAnalysisView.TotalCount = fpgFormat.Count();
+
             var listToReturn = new List<Object>();
 
             foreach (var fpg in fpgFormat)
@@ -69,21 +79,30 @@
                     ((IDictionary<String, Object>)objectToReturn).Add("A-HostAlias", fpg.HostAlias);
                     ((IDictionary<String, Object>)objectToReturn).Add(
                         "B-AlertState",
-                        (i > 0) ? string.Empty : fpg.AlertState.Value.ToString("0.##"));
+                        (i > 0) ? string.Empty : fpg.AlertState.Value.ToString("0.00"));
                     ((IDictionary<String, Object>)objectToReturn).Add(
                         "C-CpuUsage",
-                        (i > 0) ? string.Empty : fpg.CpuUsage.ToString("0.##"));
+                        (i > 0) ? string.Empty : fpg.CpuUsage.ToString("0.00"));
                     ((IDictionary<String, Object>)objectToReturn).Add(
                         "D-MemoryUsage",
-                        (i > 0) ? string.Empty : fpg.MemoryUsage.ToString("0.##"));
-                    ((IDictionary<String, Object>)objectToReturn).Add("F-DiskUsage", disk.Value.ToString("0.##"));
+                        (i > 0) ? string.Empty : fpg.MemoryUsage.ToString("0.00"));
                     ((IDictionary<String, Object>)objectToReturn).Add("E-DiskDisplayName", disk.DisplayName);
+                    ((IDictionary<String, Object>)objectToReturn).Add("F-DiskUsage", disk.Value.ToString("0.00"));
+                    var firstOrDefault = fpg.DiskTime
+                        .FirstOrDefault(w => w.DisplayName == disk.DisplayName);
+                    ((IDictionary<String, Object>)objectToReturn).Add("G-DiskTime", firstOrDefault !=null ? firstOrDefault
+                                                                                                                       .Value.ToString("0.00")
+                                                                                            : string.Empty
+                            );
+
                     listToReturn.Add(objectToReturn);
                     i++;
                 }
             }
             topAnalysisView.TopNArray = listToReturn;
             return topAnalysisView;
+
+
         }
 
         public static TopNAnalysisView ToWinRtFormat(

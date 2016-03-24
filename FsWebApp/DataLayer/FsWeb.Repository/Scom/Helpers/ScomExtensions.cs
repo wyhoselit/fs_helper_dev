@@ -148,7 +148,7 @@
                            Group = scomPerfView.GroupDisplayNames,
                            DisplayName = scomPerfView.EntityDisplayName,
                            AlertState = scomPerfView.EntityHealthState.ToAlertState(),
-                           HostAlias = scomPerfView.TopLevelHostDisplayName,
+                           HostAlias = scomPerfView.TopLevelHostDisplayName.RegReplace(@"\..*",""),
                            FullName = scomPerfView.EntityFullName,
                            MonitorName = scomPerfView.RuleDisplayName,
                            Description = scomPerfView.EntityFullName + " " + scomPerfView.RuleDescription,

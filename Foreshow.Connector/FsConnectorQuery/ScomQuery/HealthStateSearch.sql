@@ -1,6 +1,6 @@
 SELECT   MPClassName ,DisplayName ,MonitorName,  FullName , MAX(HealthState) AS HealthState,max(LastModified) as LastModified
 FROM         
-(SELECT  top 1000    DisplayStringView.DisplayName AS MPClassName, MPElementView.MPElementName, StateView.MonitorName, 
+(SELECT     DisplayStringView.DisplayName AS MPClassName, MPElementView.MPElementName, StateView.MonitorName, 
                       ManagedEntityGenericView.DisplayName, ManagedEntityGenericView.FullName
 					  ,isnull( ManagedEntityGenericView.Name, ManagedEntityGenericView.Path)  as Name
 					  ,isnull( ManagedEntityGenericView.Path, ManagedEntityGenericView.Name)  as Path
@@ -19,7 +19,10 @@ FROM         StateView INNER JOIN
                       ON BME.BaseManagedEntityId = ManagedEntityGenericView.Id
 
 WHERE     (StateView.HealthState IS NOT NULL) 
---and ManagedEntityGenericView.fullname like '%computer%'
+--and DisplayStringView.DisplayName like 'health service watcher%'
+and StateView.MonitorName like '%ComputerDown%'
+--and  MPElementView.MPElementName like '%computer%'
+--and ManagedEntityGenericView.fullname like 'Microsoft.SystemCenter.HealthService:%'
 --and DisplayStringView.DisplayName like '%'
 --and ( StateView.MonitorName like '%AvailabilityState%'  or StateView.MonitorName like '%process%')
 
