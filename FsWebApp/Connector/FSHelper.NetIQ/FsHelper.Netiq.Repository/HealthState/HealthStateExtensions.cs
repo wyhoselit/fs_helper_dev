@@ -1,0 +1,124 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace FsHelper.Netiq.Repository.HealthState
+{
+    using System.Reflection;
+
+    using Foreshow.Helper;
+
+    using FsHelper.Netiq.Model;
+
+    using log4net;
+
+    public static class HealthStateExtensions
+    {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+
+        public static NetiqHealthStateDataViews ToNetiqHealthStateDataViews(this NetiqPerformanceDataViews perfViews)
+        {
+            return new NetiqHealthStateDataViews(perfViews.Select(s => s.ToNetiqHealthStateDataView()));
+        }
+
+        public static NetiqHealthStateDataView ToNetiqHealthStateDataView(this NetiqPerformanceDataView perfView)
+        {
+            return new NetiqHealthStateDataView
+            {
+                DataID = perfView.DataID,
+                JobID = perfView.JobID,
+                JobStatus = perfView.JobStatus,
+                JobStatusView = perfView.JobStatusView,
+                JobLastRunTime = perfView.JobLastRunTime,
+                RawKSName = perfView.RawKSName,
+                ModKSName = perfView.ModKSName,
+                ModLegend = perfView.ModLegend,
+                KSLegend = perfView.KSLegend,
+                MachineName = perfView.MachineName,
+                ServerName = perfView.ServerName,
+                ObjectName = perfView.ModLegend,
+                InMaintenanceMode = perfView.InMaintenanceMode,
+                MachineObjID = perfView.MachineObjID,
+                ObjID = perfView.ObjID,
+                ModificationTime = perfView.ModificationTime,
+                StreamName = perfView.StreamName,
+                LastVal = perfView.LastVal,
+                Interval = perfView.Interval,
+                PtCount = perfView.PtCount,
+                Status = perfView.Status,
+                StatAvgVal = perfView.StatAvgVal,
+                StatMaxVal = perfView.StatMaxVal,
+                StatMinVal = perfView.StatMinVal,
+                ReservedInteger1 = perfView.ReservedInteger1,
+                ReservedInteger2 = perfView.ReservedInteger2,
+                ReservedVarchar1 = perfView.ReservedVarchar1,
+                HealthState = (perfView.LastVal == 0)? NetiqState.OffLine : NetiqState.OnLine
+            };
+        }
+
+        public static NetiqHealthStateDataViews Except(
+            this NetiqHealthStateDataViews stateViews,
+            NetiqHealthStateDataFilter filter)
+        {
+            try
+            {
+                if (filter.IsNull())
+                {
+                    return stateViews;
+                }
+
+                return new NetiqHealthStateDataViews(stateViews.Except(stateViews.Filter(filter)));
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("Netiq Healthstate Except Error: ".Add(exp.Message), exp);
+                return stateViews;
+            }
+        }
+
+        public static NetiqHealthStateDataViews Filter(
+            this NetiqHealthStateDataViews stateViews,
+            NetiqHealthStateDataFilter filter)
+        {
+            try
+            {
+                if (filter.IsNull())
+                {
+                    return stateViews;
+                }
+                var filterState =
+                    stateViews.Where(
+                        p =>
+                        ((filter.DataID.IsNull()) || filter.DataID == 0 || filter.DataID == p.DataID)
+                        && (filter.JobID.IsNull() || filter.JobID == 0 || filter.JobID == p.JobID)
+                        && (filter.JobStatus.IsNull() || filter.JobStatus == p.JobStatus)
+                        && p.JobStatusView.StringFilter(filter.JobStatusView, filter.SplitBy)
+                        && p.RawKSName.StringFilter(filter.RawKSName, filter.SplitBy)
+                        && p.ModKSName.StringFilter(filter.ModKSName, filter.SplitBy)
+                        && p.ModLegend.StringFilter(filter.ModLegend, filter.SplitBy)
+                        && p.KSLegend.StringFilter(filter.KSLegend, filter.SplitBy)
+                         && p.MachineName.StringFilter(filter.MachineName, filter.SplitBy)
+                        && p.ServerName.StringFilter(filter.ServerName, filter.SplitBy)
+                        && p.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
+                        && (filter.MachineObjID.IsNull() || filter.MachineObjID == 0 || filter.MachineObjID == p.MachineObjID)
+                        && (filter.ServerObjID.IsNull() || filter.ServerObjID == p.ServerObjID)
+                        && (filter.ObjID.IsNull() || filter.ObjID == p.ObjID)
+                        && filter.StreamName.StringFilter(filter.StreamName, filter.SplitBy)
+                        && (filter.LastVal.IsNull() || filter.LastVal == p.LastVal)
+                            //todo: Age val range..
+                        && (filter.HealthState.IsNull() || filter.HealthState == p.HealthState)
+                            && (filter.InMaintenanceMode.IsNull() || filter.InMaintenanceMode == p.InMaintenanceMode)
+                        && p.Views.StringFilter(filter.Views, filter.SplitBy));
+                return new NetiqHealthStateDataViews(filterState);
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("NetIQ HealthState Filter Error: ".Add(exp.Message), exp);
+                return stateViews;
+            }
+        }
+    }
+}

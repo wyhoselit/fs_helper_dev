@@ -203,6 +203,7 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public double? AlertState { get; set; }
 
+        public string AlertStateDesc { get; set; }
         /// <summary>
         ///     Gets or sets the alert state color.
         /// </summary>

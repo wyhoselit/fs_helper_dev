@@ -127,7 +127,7 @@
         {
             return new FsDbPerformance
                        {
-                           IntId = perfView.DataID,
+                           IntId = perfView.DataID.Value,
                            IsAvailable = perfView.JobStatusView.Match("running"),
                            InMaintenance = perfView.InMaintenanceMode,
                            Group = perfView.Views,

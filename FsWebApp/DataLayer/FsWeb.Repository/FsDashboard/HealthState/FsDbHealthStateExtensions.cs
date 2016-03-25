@@ -141,6 +141,7 @@
                                healthState.AlertState.HasValue
                                    ? (int)healthState.AlertState.Value
                                    : (int)AlertState.Unknown,
+                            AlertStateDesc = healthState.AlertState.HasValue ? healthState.AlertState.ToString(): string.Empty,
                            AlertStateColor = alertStateColor,
                            Value =
                                healthState.AlertState.HasValue

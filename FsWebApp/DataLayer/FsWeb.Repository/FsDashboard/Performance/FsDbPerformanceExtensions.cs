@@ -191,6 +191,7 @@
                                    perfData.AlertState.HasValue
                                        ? (int)perfData.AlertState.Value
                                        : (int)AlertState.Unknown,
+                               AlertStateDesc = perfData.AlertState.HasValue ? perfData.AlertState.ToString() : string.Empty,
                                AlertStateColor = alertStateColor,
                                Description = perfData.Description,
                                DisplayName = perfData.DisplayName,

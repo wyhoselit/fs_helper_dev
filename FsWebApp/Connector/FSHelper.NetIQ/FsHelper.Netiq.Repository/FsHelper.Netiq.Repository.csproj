@@ -80,6 +80,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="HealthState\HealthStateExtensions.cs" />
+    <Compile Include="HealthState\INetiqRepository.cs" />
+    <Compile Include="HealthState\NetiqRepository.HealthState.cs" />
     <Compile Include="Helpers\NetiqDbExtensions.cs" />
     <Compile Include="Helpers\NetiqExtensions.cs" />
     <Compile Include="INetiqRepository.cs" />
@@ -87,6 +90,7 @@
     <Compile Include="NetiqRepository.cs" />
     <Compile Include="Performance\INetiqRepository.Perf.cs" />
     <Compile Include="Performance\NetiqRepository.Perf.cs" />
+    <Compile Include="Performance\PerformanceExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -98,6 +102,7 @@
       <Name>FsHelper.Netiq.Model</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

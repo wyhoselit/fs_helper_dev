@@ -1,4 +1,7 @@
-﻿namespace FsHelper.Netiq.Repository.Tests
+﻿using FsHelper.Netiq.Repository;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace FsHelper.Netiq.Repository.Tests
 {
     #region
 
@@ -48,8 +51,32 @@
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
+                dbsetting = new DbSetting
+                {
+                    DataSource = "10.2.5.15",
+                    Database = "qdbtp",
+                    IntegratedSecuity = false,
+                    UserName = "dashboard",
+                    Password = "dashboard"
+                };
 
                 return new NetiqConfiguration(dbsetting);
+            }
+        }
+
+
+        [TestMethod()]
+        public async Task GetHealthStateDataViewTest()
+        {
+            var allHealthState = _netiqRepo.GetHealthStateDataView();
+            Assert.AreNotEqual(0, allHealthState.Count);
+            Console.WriteLine("All Health State Count:" + allHealthState.Count);
+
+            foreach (var netiqHealthStateDataView in allHealthState)
+            {
+
+                Console.WriteLine("{0}:{1} {2}", netiqHealthStateDataView.ServerName,
+                    netiqHealthStateDataView.ObjectName, netiqHealthStateDataView.HealthState);
             }
         }
 
@@ -64,7 +91,7 @@
             Assert.AreNotEqual(0, allPerf.Count(v => !v.Views.IsEmpty()));
 
             Console.WriteLine("With InMaintainance.");
-            foreach (var netiqPerf in allPerf.Where(v => v.InMaintenanceMode).Take(10))
+            foreach (var netiqPerf in allPerf.Where(v => v.InMaintenanceMode.Value).Take(10))
             {
                 Console.WriteLine(netiqPerf.ToJsonNullIgnore());
             }
@@ -186,5 +213,6 @@
 
             return value;
         }
+
     }
 }

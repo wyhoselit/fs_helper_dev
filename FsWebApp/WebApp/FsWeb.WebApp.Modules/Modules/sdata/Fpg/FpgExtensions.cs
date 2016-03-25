@@ -44,6 +44,7 @@
                             {
                                 HostAlias = s.Key.MultipleReplace(replace,RegexOptions.IgnoreCase),
                                 AlertState = s.Min(a => a.AlertState),
+                                AlertDesc = s.OrderBy(a => a.AlertState).Select(a => a.AlertStateDesc).FirstOrDefault(),
                                 CpuUsage =
                             s.Where(w => w.ObjectName.Match("% Processor Time", RegexOptions.IgnoreCase))
                             .OrderByDescending(o => o.ModificationTime)
@@ -78,8 +79,12 @@
                     ExpandoObject objectToReturn = new ExpandoObject();
                     ((IDictionary<String, Object>)objectToReturn).Add("A-HostAlias", fpg.HostAlias);
                     ((IDictionary<String, Object>)objectToReturn).Add(
+                        "B-AlertDesc",
+                        (i > 0) ? string.Empty : fpg.AlertDesc);
+
+                    ((IDictionary<String, Object>)objectToReturn).Add(
                         "B-AlertState",
-                        (i > 0) ? string.Empty : fpg.AlertState.Value.ToString("0.00"));
+                        (i > 0) ? string.Empty : fpg.AlertState.Value.ToString("0"));
                     ((IDictionary<String, Object>)objectToReturn).Add(
                         "C-CpuUsage",
                         (i > 0) ? string.Empty : fpg.CpuUsage.ToString("0.00"));
