@@ -43,11 +43,14 @@
                         //password changed and not encrypted.
                         saveConfig.ScomDbPassword = saveConfig.ScomDbPassword.Encrypt();
                     }
-
-                    DataContext.Entry(existingConfig).State = EntityState.Detached;
-                    DataContext.ScomConnectorConfigurations.Attach(saveConfig);
-                    DataContext.Entry(saveConfig).State = EntityState.Modified;
-                    opStatus.RecordsAffected = DataContext.SaveChanges();
+                    lock (CacheLockObject)
+                    {
+                        DataContext.Entry(existingConfig).State = EntityState.Detached;
+                        DataContext.ScomConnectorConfigurations.Attach(saveConfig);
+                        DataContext.Entry(saveConfig).State = EntityState.Modified;
+                        opStatus.RecordsAffected = DataContext.SaveChanges();
+                    }
+                    
                     opStatus.Data = saveConfig;
 
                     //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
@@ -62,9 +65,12 @@
                 }
                 //is new password need encrypt.
                 saveConfig.ScomDbPassword = saveConfig.ScomDbPassword.Encrypt();
-
-                this.DataContext.ScomConnectorConfigurations.Add(saveConfig);
-                opStatus.RecordsAffected = this.DataContext.SaveChanges();
+                lock (CacheLockObject)
+                {
+                    this.DataContext.ScomConnectorConfigurations.Add(saveConfig);
+                    opStatus.RecordsAffected = this.DataContext.SaveChanges();
+                }
+                
                 opStatus.Data = saveConfig;
                 //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                 if (opStatus.RecordsAffected > 0)
@@ -82,11 +88,6 @@
             }
         }
 
-        public async Task<OperationStatus> SaveScomConnectorConfigAsync(ScomConnectorConfiguration scomConnectorView)
-        {
-            var result = await Task.Run(()=> SaveScomConnectorConfig(scomConnectorView));
-            return result;
-        }
 
         public List<ScomConnectorConfiguration> GetAllScomConnectorConfigurations()
         {
@@ -135,9 +136,12 @@
                         "Not Found Id: " + scomConfig.Id,
                         new NullReferenceException());
                 }
-
-                DataContext.ScomConnectorConfigurations.Remove(existingConfig);
-                opStatus.RecordsAffected = DataContext.SaveChanges();
+                lock (CacheLockObject)
+                {
+                    DataContext.ScomConnectorConfigurations.Remove(existingConfig);
+                    opStatus.RecordsAffected = DataContext.SaveChanges();
+                }
+                
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
                 {

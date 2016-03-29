@@ -9,6 +9,7 @@
     using System.IO;
     using System.Linq;
     using System.Reflection;
+    using System.Threading;
     using System.Timers;
 
     using Foreshow.Helper;
@@ -24,6 +25,7 @@
     public partial class WebAppRepository : RepositoryBase<WebAppDbContext>, IWebAppRepository
     {
         private static readonly object CacheLockObject = new object();
+        private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
         private static InMemoryCache cacheMemory = new InMemoryCache();
 

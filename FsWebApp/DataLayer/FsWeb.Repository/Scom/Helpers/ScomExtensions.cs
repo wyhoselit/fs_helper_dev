@@ -92,7 +92,7 @@
                     config.NumberOfRetry++;
                 }
                 config.LastUpdateTime = DateTime.Now;
-                await webAppRepo.SaveScomConnectorConfigAsync(config);
+                webAppRepo.SaveScomConnectorConfig(config);
 
                 return perfList;
             }

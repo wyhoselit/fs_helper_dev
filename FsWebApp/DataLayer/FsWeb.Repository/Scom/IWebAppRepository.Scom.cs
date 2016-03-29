@@ -17,8 +17,6 @@
     {
         OperationStatus SaveScomConnectorConfig(ScomConnectorConfiguration scomConnectorView);
 
-        Task<OperationStatus> SaveScomConnectorConfigAsync(ScomConnectorConfiguration scomConnectorView);
-
         List<ScomConnectorConfiguration> GetAllScomConnectorConfigurations();
 
         ScomConnectorConfiguration GetScomConnectorConfig(int configId);

@@ -6,6 +6,7 @@
     using System.Collections.Generic;
     using System.Data.Entity;
     using System.Linq;
+    using System.Threading;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
@@ -16,6 +17,8 @@
 
     public partial class WebAppRepository
     {
+        
+
         public OperationStatus SaveNetiqConnectorConfig(NetiqConnectorConfiguration config)
         {
             var opStatus = new OperationStatus { Status = true };
@@ -40,11 +43,14 @@
                         //password changed and not encrypted.
                         config.NetiqDbPassword = config.NetiqDbPassword.Encrypt();
                     }
-
-                    DataContext.Entry(existingConfig).State = EntityState.Detached;
-                    DataContext.NetiqConnectorConfigurations.Attach(config);
-                    DataContext.Entry(config).State = EntityState.Modified;
-                    opStatus.RecordsAffected = DataContext.SaveChanges();
+                    lock (CacheLockObject)
+                    {
+                        DataContext.Entry(existingConfig).State = EntityState.Detached;
+                        DataContext.NetiqConnectorConfigurations.Attach(config);
+                        DataContext.Entry(config).State = EntityState.Modified;
+                        opStatus.RecordsAffected = DataContext.SaveChanges();
+                    }
+                    
                     opStatus.Data = config;
 
                     //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
@@ -59,11 +65,12 @@
                 }
                 //is new password need encrypt.
                 config.NetiqDbPassword = config.NetiqDbPassword.Encrypt();
-
-                this.DataContext.NetiqConnectorConfigurations.Add(config);
-                opStatus.RecordsAffected = this.DataContext.SaveChanges();
+                lock (CacheLockObject)
+                {
+                    this.DataContext.NetiqConnectorConfigurations.Add(config);
+                    opStatus.RecordsAffected = this.DataContext.SaveChanges();
+                }
                 opStatus.Data = config;
-                //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                 if (opStatus.RecordsAffected > 0)
                 {
                     return opStatus;
@@ -74,7 +81,8 @@
             }
             catch (Exception ex)
             {
-                Logger.Error("Save Scom Connector Error".Add(config.ToJsonNullIgnore()));
+                
+                Logger.Error("Save NetIQ Connector Error".Add(config.ToJsonNullIgnore()));
                 return OperationStatus.CreateFromException("Save Netiq Error.", ex);
             }
         }
@@ -126,9 +134,11 @@
                         "Not Found Id: " + config.Id,
                         new NullReferenceException());
                 }
-
-                DataContext.NetiqConnectorConfigurations.Remove(existingConfig);
-                opStatus.RecordsAffected = DataContext.SaveChanges();
+                lock (CacheLockObject)
+                {
+                    DataContext.NetiqConnectorConfigurations.Remove(existingConfig);
+                    opStatus.RecordsAffected = DataContext.SaveChanges();
+                }
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
                 {
