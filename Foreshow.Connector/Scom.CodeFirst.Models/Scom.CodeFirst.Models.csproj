@@ -1325,7 +1325,7 @@
     <Compile Include="Tables\L\LocalizedText.cs" />
     <Compile Include="Tables\L\LocalizedTextStaging.cs" />
     <Compile Include="Tables\M\MachineKey.cs" />
-    <Compile Include="Tables\M\MaintenanceMode.cs" />
+    <Compile Include="Tables\M\ScomDbMaintenanceMode.cs" />
     <Compile Include="Tables\M\MaintenanceModeHistory.cs" />
     <Compile Include="Tables\M\ManagedType.cs" />
     <Compile Include="Tables\M\ManagedTypeMonitoring.cs" />

@@ -32,9 +32,14 @@
         {
             var stateDataViews = new NetiqHealthStateDataViews();
             var perfData = await GetAllPerformanceDataViewsFromCacheAsync();
+            
             var updownFilter = new NetiqPerformanceDataFilter() { Units = "up-down" }; //
 
             stateDataViews.AddRange(perfData.Filter(updownFilter).ToNetiqHealthStateDataViews());
+            var pingMachine = new NetiqPerformanceDataFilter(){ModLegend = "pingmachine !response"};
+            stateDataViews.AddRange( perfData.Filter(pingMachine).ToPingNetiqHealthStateDataViews());
+            var urlCheck = new NetiqPerformanceDataFilter() { ModLegend = "'Availability for URL'" };
+            var urldata = perfData.Filter(urlCheck);
 
             return stateDataViews;
         }

@@ -14,6 +14,7 @@ namespace FsHelper.Netiq.Repository.Tests
     using Foreshow.Helper.Repository.Model;
 
     using FsHelper.Netiq.Model;
+    using FsHelper.Netiq.Repository.Performance;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -75,9 +76,55 @@ namespace FsHelper.Netiq.Repository.Tests
             foreach (var netiqHealthStateDataView in allHealthState)
             {
 
-                Console.WriteLine("{0}:{1} {2}", netiqHealthStateDataView.ServerName,
+                Console.WriteLine("{0}:{1} {2}", netiqHealthStateDataView.MachineName,
                     netiqHealthStateDataView.ObjectName, netiqHealthStateDataView.HealthState);
             }
+        }
+
+        [TestMethod]
+        public async Task CheckHealthStateFilterTest()
+        {
+            var allPerf = _netiqRepo.GetPerformanceDataViews();
+
+            var urlFilter = new NetiqPerformanceDataFilter()
+                                {
+                                    KSLegend = "url"
+                                };
+            var url = allPerf.Filter(urlFilter);
+            Assert.AreNotEqual(0, url.Count);
+
+            Console.WriteLine(urlFilter.ToJsonNullIgnore() + "=" + url.Count);
+
+            url.ForEach(f => Console.WriteLine("{0}-{1}:{2}",
+                                                                    f.MachineName,
+                                                                    f.KSLegend,
+                                                                    f.Units));
+
+            var pingFilter = new NetiqPerformanceDataFilter()
+            {
+                ModLegend = "pingmachine !response"
+            };
+            var ping = allPerf.Filter(pingFilter);
+            Assert.AreNotEqual(0, ping.Count);
+            Console.WriteLine(pingFilter.ToJsonNullIgnore() + "=" + ping.Count);
+            ping.ForEach(f => Console.WriteLine("{0}-{1}:{2}",
+                                                                    f.MachineName,
+                                                                    f.KSLegend,
+                                                                    f.Units));
+
+            var updownFilter = new NetiqPerformanceDataFilter()
+                                   {
+                                       Units = "up-down"
+                                   };
+            var updown = allPerf.Filter(updownFilter);
+
+            Assert.AreNotEqual(0, updown.Count);
+            Console.WriteLine(updownFilter.ToJsonNullIgnore() +"="+updown.Count);
+            updown.ForEach(f => Console.WriteLine("{0}-{1}:{2}", 
+                                                                    f.MachineName,
+                                                                    f.KSLegend,
+                                                                    f.Units));
+ 
         }
 
         [TestMethod]
@@ -89,23 +136,13 @@ namespace FsHelper.Netiq.Repository.Tests
             Console.WriteLine("All Perf Count:" + allPerf.Count);
 
             Assert.AreNotEqual(0, allPerf.Count(v => !v.Views.IsEmpty()));
-
-            Console.WriteLine("With InMaintainance.");
-            foreach (var netiqPerf in allPerf.Where(v => v.InMaintenanceMode.Value).Take(10))
-            {
-                Console.WriteLine(netiqPerf.ToJsonNullIgnore());
-            }
-            Console.WriteLine("With View.");
-            foreach (var netiqPerf in allPerf.Where(v => !v.Views.IsEmpty()).Take(10))
-            {
-                Console.WriteLine(netiqPerf.ToJsonNullIgnore());
-            }
-
             Console.WriteLine("All Data.");
-            foreach (var netiqPerf in allPerf.Take(10))
-            {
-                Console.WriteLine(netiqPerf.ToJsonNullIgnore());
-            }
+
+            Console.WriteLine(allPerf.ToJsonNullIgnore());
+            //foreach (var netiqPerf in allPerf.Take(10))
+            //{
+            //    Console.WriteLine(netiqPerf.ToJsonNullIgnore());
+            //}
         }
 
         [TestMethod]

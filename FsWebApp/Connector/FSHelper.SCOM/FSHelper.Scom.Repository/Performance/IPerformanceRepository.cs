@@ -3,6 +3,7 @@
     #region
 
     using System.Collections.Generic;
+    using System.Threading.Tasks;
 
     using FSHelper.Scom.Model;
 
@@ -10,6 +11,11 @@
 
     public partial interface IScomRepository
     {
+
+        Task<ScomPerformanceDataViews> GetPerformanceDataViewsAsync();
+
+        Task<ScomPerformanceDataViews> GetPerformanceDataViewsAsync(List<ScomPerformanceDataFilter> filters);
+
         ScomPerformanceDataViews GetPerformanceDataViews();
 
         ScomPerformanceDataViews GetPerformanceDataViews(ScomPerformanceDataFilter filter);

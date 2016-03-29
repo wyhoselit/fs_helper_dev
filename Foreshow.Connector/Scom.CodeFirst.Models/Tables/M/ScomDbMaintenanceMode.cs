@@ -1,13 +1,15 @@
-namespace Scom.CodeFirst
+namespace FSHelper.Scom.Model
 {
+    #region
+
     using System;
-    using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.ComponentModel.DataAnnotations.Schema;
-    using System.Data.Entity.Spatial;
+
+    #endregion
 
     [Table("MaintenanceMode")]
-    public partial class MaintenanceMode
+    public class ScomDbMaintenanceMode
     {
         [Key]
         public Guid BaseManagedEntityId { get; set; }
@@ -31,6 +33,6 @@ namespace Scom.CodeFirst
 
         public DateTime LastModified { get; set; }
 
-        public virtual BaseManagedEntity BaseManagedEntity { get; set; }
+        //public virtual BaseManagedEntity BaseManagedEntity { get; set; }
     }
 }

@@ -10,7 +10,7 @@
     {
         public ScomDbPerformanceDataLastDataView()
         {
-            RuleView = new ScomDbRuleView();
+            RuleView = new ScomDbFnRuleView();
 
             EntityGenericView = new ScomDbManagedEntityGenericView();
             PerformanceCounterView = new ScomDbPerformanceCounterView();
@@ -20,7 +20,7 @@
             RelationshipGenericViews = new List<ScomDbRelationshipGenericView>();
         }
 
-        public ScomDbRuleView RuleView { get; set; }
+        public ScomDbFnRuleView RuleView { get; set; }
 
         public ScomDbManagedEntityGenericView EntityGenericView { get; set; }
 

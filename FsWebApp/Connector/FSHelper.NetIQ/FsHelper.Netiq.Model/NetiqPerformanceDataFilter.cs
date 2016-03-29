@@ -10,7 +10,7 @@ namespace FsHelper.Netiq.Model
     {
         public NetiqPerformanceDataFilter()
         {
-            SplitBy = "|";
+            SplitBy = " ";
         }
         public string Age { get; set; }
         public string SplitBy { get; set; }

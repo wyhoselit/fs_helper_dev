@@ -63,6 +63,9 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ScomConfiguration.cs" />
+    <Compile Include="ScomDb\ScomDbMaintenanceMode.cs" />
+    <Compile Include="ScomDb\ScomDbPerformanceCounter.cs" />
+    <Compile Include="ScomDb\ScomDbPerformanceSource.cs" />
     <Compile Include="ScomDb\ScomDbDisplayStringView.cs" />
     <Compile Include="ScomDb\ScomDbMomManagementGroupInfo.cs" />
     <Compile Include="ScomDb\ScomDbMPElementView.cs" />
@@ -76,6 +79,7 @@
     <Compile Include="ScomDb\ScomDbRuleView.cs" />
     <Compile Include="ScomDb\ScomDbTopLevelHostGroupView.cs" />
     <Compile Include="ScomDb\ScomDbStateView.cs" />
+    <Compile Include="ScomDb\ScomDbState.cs" />
     <Compile Include="ScomPerformanceDataFilter.cs" />
     <Compile Include="ScomPerformanceDataView.cs" />
     <Compile Include="ScomPerformanceDataViews.cs" />

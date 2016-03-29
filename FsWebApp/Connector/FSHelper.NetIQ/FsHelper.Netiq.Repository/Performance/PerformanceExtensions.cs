@@ -51,8 +51,8 @@
                 var filterPerf =
                     perfDataViews.Where(
                         p =>
-                        ((filter.DataID.IsNull()) || filter.DataID == 0 || filter.DataID == p.DataID)
-                        && (filter.JobID.IsNull() || filter.JobID == 0 || filter.JobID == p.JobID)
+                        ((filter.DataID.IsNull())  || filter.DataID == p.DataID)
+                        && (filter.JobID.IsNull() || filter.JobID == p.JobID)
                         && (filter.JobStatus.IsNull() || filter.JobStatus == p.JobStatus)
                         && p.JobStatusView.StringFilter(filter.JobStatusView, filter.SplitBy)
                         && p.RawKSName.StringFilter(filter.RawKSName, filter.SplitBy)
@@ -63,7 +63,7 @@
                         && p.MachineName.StringFilter(filter.MachineName, filter.SplitBy)
                         && p.ServerName.StringFilter(filter.ServerName, filter.SplitBy)
                         && p.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
-                        && (filter.MachineObjID.IsNull() || filter.MachineObjID == 0 || filter.MachineObjID == p.MachineObjID)
+                        && (filter.MachineObjID.IsNull()  || filter.MachineObjID == p.MachineObjID)
                         && (filter.ServerObjID.IsNull() || filter.ServerObjID == p.ServerObjID)
                         && (filter.ObjID.IsNull() || filter.ObjID == p.ObjID)
                         && filter.StreamName.StringFilter(filter.StreamName, filter.SplitBy)

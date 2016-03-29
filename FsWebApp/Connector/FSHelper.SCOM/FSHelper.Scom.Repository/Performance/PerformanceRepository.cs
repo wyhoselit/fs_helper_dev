@@ -4,6 +4,7 @@
 
     using System;
     using System.Collections.Generic;
+    using System.Security.Cryptography;
     using System.Threading.Tasks;
 
     using Foreshow.Helper;
@@ -58,6 +59,19 @@
             return this.GetPerformanceDataViews(new List<ScomPerformanceDataFilter> { filter });
         }
 
+        public async Task<ScomPerformanceDataViews> GetPerformanceDataViewsAsync()
+        {
+            try
+            {
+                return await this.GetAllPerformanceDataViewsFromDbAsync();
+
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetPerformanceDataViewsAsync Error.", exp);
+                return null;
+            }
+        }
         public async Task<ScomPerformanceDataViews> GetPerformanceDataViewsAsync(
             List<ScomPerformanceDataFilter> filters)
         {

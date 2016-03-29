@@ -43,7 +43,14 @@
                                     UserName = "dashboard",
                                     Password = "dashboard"
                                 };
-
+                dbSetting = new DbSetting()
+                                {
+                                    Database = "OperationsManager_TPMTW",
+                                    DataSource = "10.2.5.15",
+                                    IntegratedSecuity = false,
+                                    UserName = "dashboard",
+                                    Password = "dashboard"
+                                };
                 //dbSetting = new DbSetting()
                 //{
                 //    DataSource = "10.2.0.15",
@@ -57,10 +64,29 @@
         }
 
         [TestMethod]
-        public void GetAllPerformanceDataViewsTest()
+        public async Task GetPerformanceFor2007Test()
+        {
+            var dbSetting = new DbSetting
+            {
+                DataSource = "172.16.88.1",
+                Database = "OperationsManager_TWFPG",
+                IntegratedSecuity = false,
+                UserName = "dashboard",
+                Password = "dashboard"
+            };
+
+            IScomRepository scomRepo = new ScomRepository(
+                new ScomConfiguration(dbSetting)
+                );
+            var allperf = scomRepo.GetPerformanceDataViews();
+
+
+        }
+       [TestMethod]
+        public async Task GetAllPerformanceDataViewsTest()
         {
             IScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
-            var allperf = scomRepo.GetPerformanceDataViews();
+            var allperf = await scomRepo.GetPerformanceDataViewsAsync();
             Assert.AreNotEqual(0, allperf.Count);
             Console.WriteLine("All Perf Data: " + allperf.Count);
 

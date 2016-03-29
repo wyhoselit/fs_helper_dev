@@ -19,6 +19,45 @@ namespace FsHelper.Netiq.Repository.HealthState
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
 
+        public static NetiqHealthStateDataViews ToPingNetiqHealthStateDataViews(this NetiqPerformanceDataViews perfViews)
+        {
+            return new NetiqHealthStateDataViews(perfViews.Select(s =>
+                new NetiqHealthStateDataView
+                    {
+                        DataID = s.DataID,
+                        JobID = s.JobID,
+                        JobStatus = s.JobStatus,
+                        JobStatusView = s.JobStatusView,
+                        JobLastRunTime = s.JobLastRunTime,
+                        RawKSName = s.RawKSName,
+                        ModKSName = s.ModKSName,
+                        ModLegend = s.ModLegend,
+                        KSLegend = s.KSLegend,
+                        MachineName = s.ModLegend.MultipleReplace(@"PingMachine:\(:\)").Trim(),
+                        ServerName = s.ServerName,
+                        ObjectName = s.ModLegend,
+                        InMaintenanceMode = s.InMaintenanceMode,
+                        MachineObjID = s.MachineObjID,
+                        ObjID = s.ObjID,
+                        ModificationTime = s.ModificationTime,
+                        StreamName = s.StreamName,
+                        LastVal = s.LastVal,
+                        Interval = s.Interval,
+                        PtCount = s.PtCount,
+                        Status = s.Status,
+                        StatAvgVal = s.StatAvgVal,
+                        StatMaxVal = s.StatMaxVal,
+                        StatMinVal = s.StatMinVal,
+                        ReservedInteger1 = s.ReservedInteger1,
+                        ReservedInteger2 = s.ReservedInteger2,
+                        ReservedVarchar1 = s.ReservedVarchar1,
+                        HealthState = (s.LastVal == 0) ? NetiqState.OffLine : NetiqState.OnLine
+                    }
+                
+                ));
+        }
+
+
         public static NetiqHealthStateDataViews ToNetiqHealthStateDataViews(this NetiqPerformanceDataViews perfViews)
         {
             return new NetiqHealthStateDataViews(perfViews.Select(s => s.ToNetiqHealthStateDataView()));

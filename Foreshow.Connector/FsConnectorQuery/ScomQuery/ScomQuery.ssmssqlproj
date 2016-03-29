@@ -145,6 +145,12 @@
           <AssociatedConnUserName />
           <FullPath>PerformanceGauge.sql</FullPath>
         </FileNode>
+        <FileNode Name="PerformanceLinqQuery.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>PerformanceLinqQuery.sql</FullPath>
+        </FileNode>
         <FileNode Name="PerformanceView.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
@@ -156,6 +162,18 @@
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
           <AssociatedConnUserName />
           <FullPath>Rules.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery2.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>SQLQuery2.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery3.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>SQLQuery3.sql</FullPath>
         </FileNode>
         <FileNode Name="State.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>

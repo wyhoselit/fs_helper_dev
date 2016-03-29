@@ -36,7 +36,7 @@
 
         public DateTime EntityMaintenanceModeLastModified { get; set; }
 
-        public Guid EntityBaseManagedEntityId { get; set; }
+        //public Guid EntityBaseManagedEntityId { get; set; }
 
         public string RuleName { get; set; }
 
@@ -68,11 +68,11 @@
 
         public string TopLevelHostFullName { get; set; }
 
-        public string TopLevelHostPath { get; set; }
+        //public string TopLevelHostPath { get; set; }
 
         public string TopLevelHostDisplayName { get; set; }
 
-        public bool TopLevelHostIsDeleted { get; set; }
+        //public bool TopLevelHostIsDeleted { get; set; }
 
         public string GroupFullNames { get; set; }
 

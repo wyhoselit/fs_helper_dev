@@ -24,6 +24,14 @@
 
         public DbSet<ScomDbPerformanceCounterView> PerformanceCounterViews { get; set; }
 
+        public DbSet<ScomDbPerformanceCounter> PerformanceCounters { get; set; }
+
+        public DbSet<ScomDbPerformanceSource> PerformanceSources { get; set; }
+
+        public DbSet<ScomDbState> States { get; set; }
+
+        public DbSet<ScomDbMaintenanceMode> MaintenanceModes { get; set; }
+
         public DbSet<ScomDbPerformanceDataInsertView> PerformanceDataInsertViews { get; set; }
 
         public DbSet<ScomDbRuleView> RuleViews { get; set; }

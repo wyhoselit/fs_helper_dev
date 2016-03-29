@@ -22,13 +22,13 @@
         [StringLength(256)]
         public string Name { get; set; }
 
-        [Key]
-        [Column(Order = 2)]
-        public Guid ManagementPackId { get; set; }
+        //[Key]
+        //[Column(Order = 2)]
+        //public Guid? ManagementPackId { get; set; }
 
-        [Key]
-        [Column(Order = 3)]
-        public Guid Target { get; set; }
+        //[Key]
+        //[Column(Order = 3)]
+        //public Guid? Target { get; set; }
 
         [Key]
         [Column(Order = 4)]
@@ -39,38 +39,38 @@
         [Column(Order = 5)]
         public byte Enabled { get; set; }
 
-        [Key]
-        [Column(Order = 6)]
-        public bool ConfirmDelivery { get; set; }
+        //[Key]
+        //[Column(Order = 6)]
+        //public bool ConfirmDelivery { get; set; }
 
-        [Key]
-        [Column(Order = 7)]
-        public byte Priority { get; set; }
+        //[Key]
+        //[Column(Order = 7)]
+        //public byte Priority { get; set; }
 
-        [Key]
-        [Column(Order = 8)]
-        public bool Remotable { get; set; }
+        //[Key]
+        //[Column(Order = 8)]
+        //public bool Remotable { get; set; }
 
-        [Key]
-        [Column(Order = 9)]
-        public byte DiscardLevel { get; set; }
+        //[Key]
+        //[Column(Order = 9)]
+        //public byte DiscardLevel { get; set; }
 
-        [Key]
-        [Column(Order = 10)]
-        public DateTime TimeAdded { get; set; }
+        //[Key]
+        //[Column(Order = 10)]
+        //public DateTime TimeAdded { get; set; }
 
         [Key]
         [Column(Order = 11)]
         public DateTime LastModified { get; set; }
 
-        [Key]
-        [Column(Order = 12)]
-        public bool ContentReadable { get; set; }
+        //[Key]
+        //[Column(Order = 12)]
+        //public bool ContentReadable { get; set; }
 
         public string DisplayName { get; set; }
 
-        [StringLength(3)]
-        public string LanguageCode { get; set; }
+        //[StringLength(3)]
+        //public string LanguageCode { get; set; }
 
         public string Description { get; set; }
     }

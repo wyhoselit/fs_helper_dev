@@ -24,7 +24,7 @@
 
         public string Path { get; set; }
 
-        //public string Name { get; set; }
+        public string Name { get; set; }
 
         //[Required]
         public string DisplayName { get; set; }

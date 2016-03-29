@@ -1,18 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FSHelper.Scom.Repository
+﻿namespace FSHelper.Scom.Repository
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Threading.Tasks;
+
     using Foreshow.Helper;
 
     using FSHelper.Scom.Model;
 
+    #endregion
+
     public partial class ScomRepository
     {
-
         public IEnumerable<ScomDbTopLevelHostGroupView> GetTopLevelHostGroups
         {
             get
@@ -24,12 +26,12 @@ namespace FSHelper.Scom.Repository
                             .Select(
                                 t =>
                                 new ScomDbTopLevelHostGroupView
-                                {
-                                    TopLevelHostId = t.Key,
-                                    Groups =
-                                        t.Select(s => s.SourceObjectDisplayName)
-                                        .JoinFormat(";", "")
-                                });
+                                    {
+                                        TopLevelHostId = t.Key,
+                                        Groups =
+                                            t.Select(s => s.SourceObjectDisplayName)
+                                            .JoinFormat(";", "")
+                                    });
                 }
                 catch (Exception exp)
                 {
@@ -114,14 +116,15 @@ namespace FSHelper.Scom.Repository
             {
                 var groupInfo = _cacheData.GetAsync(
                     () =>
-                    {
-                        string mgVersion = DataContext.MomManagementGroupInfo.Select(v => v.DBVersion).FirstOrDefault();
-
-                        try
                         {
-                            if (mgVersion.Match("^6.1.*"))
+                            string mgVersion =
+                                DataContext.MomManagementGroupInfo.Select(v => v.DBVersion).FirstOrDefault();
+
+                            try
                             {
-                                var query = @"SELECT   
+                                if (mgVersion.Match("^6.1.*"))
+                                {
+                                    var query = @"SELECT   
                                                     [SourceObjectDisplayName] = [SourceMonitoringObjectDisplayName]
                                                   ,[TargetObjectId]= [TargetMonitoringObjectId]
                                                  
@@ -144,12 +147,14 @@ namespace FSHelper.Scom.Repository
                                                                                                     (SELECT     DerivedManagedTypeId 
                                                                                                       FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
                                                    GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
-                                //dbo.fn_ManagedTypeId_Group() D0B32736-5344-2FCC-74B3-F72DC64EF572
-                                return DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToListAsync();
-                            }
-                            else
-                            {
-                                var query = @"SELECT    SourceObjectDisplayName,TargetObjectId
+                                    //dbo.fn_ManagedTypeId_Group() D0B32736-5344-2FCC-74B3-F72DC64EF572
+                                    return
+                                        DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query)
+                                            .ToListAsync();
+                                }
+                                else
+                                {
+                                    var query = @"SELECT    SourceObjectDisplayName,TargetObjectId
                                     FROM         RelationshipGenericView 
                                     WHERE     (SourceObjectDisplayName IN 
                                           (SELECT     ManagedEntityGenericView.DisplayName 
@@ -169,35 +174,33 @@ namespace FSHelper.Scom.Repository
                                                                                                       FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
                                                                    GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
 
-                                return DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToListAsync();
+                                    return
+                                        DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query)
+                                            .ToListAsync();
+                                }
+                            }
+                            catch (Exception exp)
+                            {
+                                Logger.Error("GetRelationshipGenericViewsAsync From " + mgVersion + " Error.", exp);
                             }
 
-                        }
-                        catch (Exception exp)
-                        {
-                            Logger.Error("GetRelationshipGenericViewsAsync From " + mgVersion + " Error.", exp);
-                        }
-
-
-                        var result = new List<ScomDbRelationshipGenericView>();
-                        return Task.FromResult(result);
-                    },
+                            var result = new List<ScomDbRelationshipGenericView>();
+                            return Task.FromResult(result);
+                        },
                     this.GetType().FullName + GetSqlConnectionString,
                     _cacheTimeSpan);
+
                 return AsyncHelper.RunSync(() => groupInfo);
             }
         }
 
-        public IEnumerable<ScomDbRuleView> GetRuleViews
+        public IEnumerable<ScomDbFnRuleView> GetRuleViews
         {
             get
             {
-                return
-                    DataContext.Database.SqlQuery<ScomDbFnRuleView>(
-                                    @"SELECT 
+                return DataContext.Database.SqlQuery<ScomDbFnRuleView>(@"SELECT 
                                            Id, DisplayName,Description,Name,Category,Enabled
-                                    FROM [fn_RuleView] ('CHT','ENU') ")
-                        .ToRuleView();
+                                    FROM [fn_RuleView] ('CHT','ENU') ");
             }
         }
 
@@ -210,6 +213,5 @@ namespace FSHelper.Scom.Repository
             }
             return this.GetTopestHostLevelEntity(topId.TopLevelHostEntityId.Value);
         }
-
     }
 }

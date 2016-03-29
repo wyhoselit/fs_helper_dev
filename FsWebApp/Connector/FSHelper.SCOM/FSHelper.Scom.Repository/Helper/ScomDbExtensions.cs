@@ -34,7 +34,7 @@ namespace FSHelper.Scom.Repository
                                                    Id = r.Id,
                                                    Name = r.Name,
                                                    //ManagementPackId = r.ManagementPackId,
-                                                   TargetMonitoringClassId = r.Target,
+                                                   //TargetMonitoringClassId = r.Target,
                                                    Category = r.Category,
                                                    Enabled = r.Enabled,
                                                    //Priority = r.Priority,
@@ -61,7 +61,7 @@ namespace FSHelper.Scom.Repository
                            InstanceName = dbLastDataView.PerformanceCounterView.InstanceName,
                            LastSampledValue =
                                dbLastDataView.PerformanceDataInsertView.SampleValue,
-                           LastModified = DateTime.SpecifyKind(dbLastDataView.PerformanceDataInsertView.TimeSampled,DateTimeKind.Utc).ToLocalTime(),
+                           LastModified = DateTime.SpecifyKind(dbLastDataView.PerformanceDataInsertView.TimeSampled, DateTimeKind.Utc).ToLocalTime(),
                            ScaleFactor = dbLastDataView.PerformanceCounterView.ScaleFactor,
                            ScaleLegend = dbLastDataView.PerformanceCounterView.ScaleLegend,
                            
@@ -94,14 +94,14 @@ namespace FSHelper.Scom.Repository
                                : new DateTime(),
                            ManagedEntityId = dbLastDataView.EntityGenericView.Id,
                            
-                           EntityBaseManagedEntityId =
-                               dbLastDataView.BasemanagedEntity.BaseManagedEntityId,
+                           //EntityBaseManagedEntityId =
+                           //    dbLastDataView.BasemanagedEntity.BaseManagedEntityId,
                            TopLevelHostEntityId = dbLastDataView.BasemanagedEntity.TopLevelHostEntityId,
                            
                            TopLevelHostDisplayName = dbLastDataView.TopLevelHostEntity.DisplayName,
                             TopLevelHostFullName = dbLastDataView.TopLevelHostEntity.FullName,
-                            TopLevelHostPath = dbLastDataView.TopLevelHostEntity.Path,
-                            TopLevelHostIsDeleted = dbLastDataView.TopLevelHostEntity.IsDeleted,
+                            //TopLevelHostPath = dbLastDataView.TopLevelHostEntity.Path,
+                            //TopLevelHostIsDeleted = dbLastDataView.TopLevelHostEntity.IsDeleted,
                             };
         }
     }
