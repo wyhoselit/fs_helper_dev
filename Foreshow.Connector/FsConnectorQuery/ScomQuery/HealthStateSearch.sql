@@ -1,15 +1,33 @@
 SELECT   MPClassName ,DisplayName ,MonitorName,  FullName , MAX(HealthState) AS HealthState,max(LastModified) as LastModified
 FROM         
-(SELECT     DisplayStringView.DisplayName AS MPClassName, MPElementView.MPElementName, StateView.MonitorName, 
-                      ManagedEntityGenericView.DisplayName, ManagedEntityGenericView.FullName
-					  ,isnull( ManagedEntityGenericView.Name, ManagedEntityGenericView.Path)  as Name
-					  ,isnull( ManagedEntityGenericView.Path, ManagedEntityGenericView.Name)  as Path
-					  , CASE WHEN ManagedEntityGenericView.isAvailable IS NULL THEN CAST(0 AS BIT) ELSE ManagedEntityGenericView.isAvailable END AS [IsAvailable]
-                      ,CASE WHEN ManagedEntityGenericView.InMaintenanceMode IS NULL THEN CAST(0 AS BIT) ELSE ManagedEntityGenericView.InMaintenanceMode END AS  InMaintenanceMode
-					  ,StateView.HealthState, StateView.StateId, StateView.BaseManagedEntityId, 
-                      StateView.MonitorId, StateView.OperationalState, StateView.OperationalStateName, StateView.LastModified, 
-                      StateView.ParentMonitorId, StateView.IsDependencyMonitor, StateView.RelationshipTypeId, StateView.MemberMonitorId, 
-                      StateView.TargetManagedEntityType, BME.TopLevelHostEntityID
+(SELECT     
+-- DisplayStringView
+DisplayStringView.DisplayName AS MPClassName
+--MPElementView
+,MPElementView.MPElementName
+
+,StateView.MonitorName
+ ,StateView.HealthState
+ , StateView.StateId
+ , StateView.BaseManagedEntityId
+ ,StateView.MonitorId
+ ,  StateView.OperationalState
+ ,  StateView.OperationalStateName
+ , StateView.LastModified
+ , StateView.ParentMonitorId
+ , StateView.IsDependencyMonitor
+ , StateView.RelationshipTypeId
+ , StateView.MemberMonitorId
+ ,  StateView.TargetManagedEntityType
+
+ , ManagedEntityGenericView.DisplayName, 
+ManagedEntityGenericView.FullName
+,isnull( ManagedEntityGenericView.Name, ManagedEntityGenericView.Path)  as Name
+,isnull( ManagedEntityGenericView.Path, ManagedEntityGenericView.Name)  as Path
+, CASE WHEN ManagedEntityGenericView.isAvailable IS NULL THEN CAST(0 AS BIT) ELSE ManagedEntityGenericView.isAvailable END AS [IsAvailable]
+,CASE WHEN ManagedEntityGenericView.InMaintenanceMode IS NULL THEN CAST(0 AS BIT) ELSE ManagedEntityGenericView.InMaintenanceMode END AS  InMaintenanceMode
+					 
+ , BME.TopLevelHostEntityID
 FROM         StateView INNER JOIN
                       ManagedEntityGenericView  WITH (NOLOCK) ON ManagedEntityGenericView.Id = StateView.BaseManagedEntityId INNER JOIN
                       MPElementView  WITH (NOLOCK) ON MPElementView.MPElementId = ManagedEntityGenericView.MonitoringClassId

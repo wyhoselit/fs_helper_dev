@@ -18,10 +18,16 @@ PS.PerformanceSourceId AS Id
 ,BME.Name 
 ,BME.Path
 ,BME.DisplayName
+,BME.TopLevelHostEntityId 
 ,TME.FullName as TopFullName
 ,TME.Name as TopName
 ,S.HealthState
 ,S.LastModified AS StateLastModified
+
+,TS.HealthState As TopAvailState
+--,TS.MonitorId As TopMonitorId
+,TS.LastModified AS TopStateLastModified
+
 --,A.[IsAvailable]
 --,A.LastModified AS AvailabilityLastModified 
 --MaintenanceMode
@@ -36,8 +42,15 @@ FROM      dbo.PerformanceSource AS PS WITH (NOLOCK)
 				INNER JOIN
 				dbo.BaseManagedEntity AS TME WITH (NOLOCK) ON BME.[TopLevelHostEntityId] = TME.BaseManagedEntityId 
 				LEFT OUTER JOIN
-				dbo.State AS S WITH (NOLOCK) ON BME.BaseManagedEntityId = S.BaseManagedEntityId 
-													AND S.MonitorId ='E3AB86A1-34FA-35B5-B864-DA4DB993C0F5' 
+				dbo.State AS S WITH (NOLOCK) ON  S.BaseManagedEntityId =BME.BaseManagedEntityId
+													AND S.MonitorId ='7DB3EECE-FD0D-FDDD-3AF7-F8371A914874' 
+													--7DB3EECE-FD0D-FDDD-3AF7-F8371A914874	System.Health.PerformanceState
+				LEFT OUTER JOIN
+				dbo.State AS TS WITH (NOLOCK) ON  TS.BaseManagedEntityId = TME.BaseManagedEntityId
+													AND TS.MonitorId = 'A6C69968-61AA-A6B9-DB6E-83A0DA6110EA	' 
+				
+													--A6C69968-61AA-A6B9-DB6E-83A0DA6110EA	System.Health.AvailabilityState
+													--E3AB86A1-34FA-35B5-B864-DA4DB993C0F5	System.Health.EntityState
 				LEFT OUTER JOIN -- dbo.fn_ManagedTypeId_SystemHealthEntityState() = 'E3AB86A1-34FA-35B5-B864-DA4DB993C0F5'
 			    dbo.MaintenanceMode AS MM WITH (NOLOCK) ON BME.BaseManagedEntityId = MM.BaseManagedEntityId 
 --				LEFT OUTER JOIN
@@ -46,6 +59,7 @@ FROM      dbo.PerformanceSource AS PS WITH (NOLOCK)
 --				LEFT OUTER JOIN --dbo.fn_ManagedTypeId_MicrosoftSystemCenterHealthServiceManagesEntity()  'E3AB86A1-34FA-35B5-B864-DA4DB993C0F5'
 --                dbo.Availability AS A WITH (NOLOCK) ON A.BaseManagedEntityId = R.SourceEntityId
 
+/*
 SELECT   
 --BaseManagedEntity
 B.BaseManagedEntityId AS Id,  
@@ -86,3 +100,4 @@ T.TypedManagedEntityId, T.ManagedTypeId, T.IsDeleted,
 S.HealthState, S.LastModified,
 OS.MonitorOperationalStateId,  
 MM.IsInMaintenanceMode, MM.LastModified
+*/
