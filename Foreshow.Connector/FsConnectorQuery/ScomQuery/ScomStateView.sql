@@ -1,3 +1,4 @@
+
 select 
 --BaseManged
 	BME.BaseManagedEntityId
@@ -25,19 +26,32 @@ select
 		, M.MonitorEnabled
 --TypedManagedEntity
 --	,TME.*
+--Maintenance
+,CASE WHEN CAST(MM.IsInMaintenanceMode AS int) IS NULL THEN CAST(0 AS BIT) 
+                ELSE CAST(CAST(MM.IsInMaintenanceMode AS int) AS BIT) END AS InMaintenanceMode
+,MM.LastModified AS MaintenanceModeLastModified
+, CASE WHEN CAST(A.IsAvailable AS int) IS NULL THEN CAST(0 AS BIT) 
+                ELSE CAST(CAST(A.[IsAvailable] AS int) AS BIT) END AS IsAvailable
+			
+,A.LastModified AS AvailabilityLastModified
+
 FROM     
 		State AS S WITH (NOLOCK) 
 		INNER JOIN
 			Monitor AS M WITH (NOLOCK)  
 					ON S.MonitorId = M.MonitorId
 		INNER JOIN
-		BaseManagedEntity AS BME WITH (NOLOCK) ON S.BaseManagedEntityId = BME.BaseManagedEntityId AND BME.IsDeleted = 0 
+			BaseManagedEntity AS BME WITH (NOLOCK) ON S.BaseManagedEntityId = BME.BaseManagedEntityId AND BME.IsDeleted = 0 
 		INNER JOIN
 				BaseManagedEntity AS TME WITH (NOLOCK) ON BME.[TopLevelHostEntityId] = TME.BaseManagedEntityId 
 		LEFT OUTER JOIN
 			LocalizedText AS TLM ON M.MonitorId = TLM.LTStringId
 						AND TLM.LTStringType =1 
 						AND TLM.LanguageCode='ENU'
+		LEFT OUTER JOIN
+			MaintenanceMode AS MM WITH (NOLOCK) ON BME.BaseManagedEntityId = MM.BaseManagedEntityId 
+		LEFT OUTER JOIN
+			Availability AS A WITH (NOLOCK) ON BME.BaseManagedEntityId = A.BaseManagedEntityId 
 --		INNER JOIN
 --			ManagedType AS MT WITH (NOLOCK) ON M.TargetManagedEntityType = MT.BaseManagedTypeId
 		--INNER JOIN fn_AllDerivedManagedTypes() AS DT 

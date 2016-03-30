@@ -1,6 +1,6 @@
 SELECT  TopLevelHostEntityID,   MPClassName + '@' +DisplayName + '@'  + FullName +'['+MonitorName+']' AS Legend,  MAX(HealthState) AS HealthState,max(LastModified) as LastModified,min(cast(isAvailable as int)) as isAvailable, min(cast(InMaintenanceMode as int)) as InMaintenanceMode
 FROM         
-(SELECT     DisplayStringView.DisplayName AS MPClassName, MPElementView.MPElementName, StateView.MonitorName, 
+(SELECT  top 1000    DisplayStringView.DisplayName AS MPClassName, MPElementView.MPElementName, StateView.MonitorName, 
                       ManagedEntityGenericView.DisplayName, ManagedEntityGenericView.FullName
 					  ,isnull( ManagedEntityGenericView.Name, ManagedEntityGenericView.Path)  as Name
 					  ,isnull( ManagedEntityGenericView.Path, ManagedEntityGenericView.Name)  as Path
