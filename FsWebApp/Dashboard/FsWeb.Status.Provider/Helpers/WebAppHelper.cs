@@ -70,16 +70,16 @@
                             var result = GetServerData(id);
 
                             //no value.
-                            if (!result.Status)
+                            if (result== null || !result.Status)
                             {
                                 return result;
                             }
 
-                            if (statusUrl.GetValue.IsEmpty())
+                            if (statusUrl.GetValue.IsEmpty() )
                             {
                                 return result;
                             }
-
+                            
                             var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
 
                             //get RequestValue
@@ -132,7 +132,8 @@
                         catch (Exception exp)
                         {
                             Logger.Error("GetData Error.", exp);
-                            return OperationStatus.CreateFromException("No Data Return.", exp);
+
+                            return new OperationStatus { Status = false, Data = null };
                         }
                         
                     },

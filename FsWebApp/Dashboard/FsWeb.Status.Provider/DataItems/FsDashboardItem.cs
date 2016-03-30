@@ -56,7 +56,7 @@
 
                 var opData = _webAppHelper.GetData(this.Id);
 
-                if (!opData.Status)
+                if (opData == null || !opData.Status)
                 {
                     Logger.Warn("cannot get ".Add(Id, opData.ToJsonNullIgnore()));
                     return isModified;
