@@ -4,7 +4,7 @@
     {
         public ScomPerformanceDataFilter()
         {
-            SplitBy = "|";
+            SplitBy = " ";
         }
 
         public string Age { get; set; }

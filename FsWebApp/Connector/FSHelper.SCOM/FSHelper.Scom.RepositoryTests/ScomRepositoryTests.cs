@@ -1,4 +1,7 @@
-﻿namespace FSHelper.Scom.Repository.Tests
+﻿using FSHelper.Scom.Repository;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace FSHelper.Scom.Repository.Tests
 {
     #region
 
@@ -107,6 +110,20 @@
             Console.WriteLine("Other");
 
             Console.WriteLine(asyncResult.Result.Count);
+        }
+
+        [TestMethod()]
+        public async Task GetHealthStateDataViewsAsyncTest()
+        {
+            IScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
+            var allState = await scomRepo.GetHealthStateDataViewsAsync();
+            Assert.AreNotEqual(0, allState.Count);
+            Console.WriteLine("All Perf Data: " + allState.Count);
+
+            foreach (var scomState in allState.Take(10))
+            {
+                Console.Write(scomState);
+            }
         }
     }
 }

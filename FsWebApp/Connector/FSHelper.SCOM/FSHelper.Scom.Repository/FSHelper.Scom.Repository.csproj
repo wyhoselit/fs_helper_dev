@@ -84,6 +84,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="HealthState\HealthStateDbQuery.cs" />
+    <Compile Include="HealthState\HealthStateExtensions.cs" />
+    <Compile Include="HealthState\HealthStateRepository.cs" />
+    <Compile Include="HealthState\IHealthStateRepository.cs" />
     <Compile Include="Helper\ScomDbQuery.cs" />
     <Compile Include="Helper\ScomExtensions.cs" />
     <Compile Include="IScomRepository.cs" />

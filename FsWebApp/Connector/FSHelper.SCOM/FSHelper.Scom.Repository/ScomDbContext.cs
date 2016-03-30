@@ -32,6 +32,8 @@
 
         public DbSet<ScomDbMaintenanceMode> MaintenanceModes { get; set; }
 
+        public DbSet<ScomDbAvailability> Availabilities { get; set; }
+
         public DbSet<ScomDbPerformanceDataInsertView> PerformanceDataInsertViews { get; set; }
 
         public DbSet<ScomDbRuleView> RuleViews { get; set; }
@@ -39,6 +41,10 @@
         public DbSet<ScomDbBaseManagedEntity> BaseManagedEntities { get; set; }
 
         public DbSet<ScomDbMomManagementGroupInfo> MomManagementGroupInfo { get; set; }
+
+        public DbSet<ScomDbMonitor> Monitors { get; set; }
+
+        public DbSet<ScomDbLocalizedText> LocalizedTexts { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

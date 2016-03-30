@@ -53,37 +53,22 @@
                 }
                 var filterPerf =
                     perfDataViews.Where(
-                        p =>
+                        p => 
                         ((filter.TopLevelHostEntityId.IsNull() || !filter.TopLevelHostEntityId.HasValue)
                          || filter.TopLevelHostEntityId.Value == p.TopLevelHostEntityId)
                         && ((filter.EntityInMaintenanceMode.IsNull()
                              || filter.EntityInMaintenanceMode == p.EntityInMaintenanceMode))
-                        && ((filter.CounterName.IsNull() || !filter.CounterName.Any())
-                            || filter.CounterName.Trim().Split(filter.SplitBy).Any(f => p.CounterName.Match(f)))
-                        && ((filter.ObjectName.IsNull() || !filter.ObjectName.Any())
-                            || filter.ObjectName.Trim().Split(filter.SplitBy).Any(f => p.ObjectName.Match(f)))
-                        && ((filter.InstanceName.IsNull() || !filter.InstanceName.Any())
-                            || filter.InstanceName.Trim().Split(filter.SplitBy).Any(f => p.InstanceName.Match(f)))
-                        && ((filter.EntityDisplayName.IsNull() || !filter.EntityDisplayName.Any())
-                            || filter.EntityDisplayName.Trim()
-                                   .Split(filter.SplitBy)
-                                   .Any(f => p.EntityDisplayName.Match(f)))
-                        && ((filter.EntityFullName.IsNull() || !filter.EntityFullName.Any())
-                            || filter.EntityFullName.Trim().Split(filter.SplitBy).Any(f => p.EntityFullName.Match(f)))
-                        && ((filter.EntityName.IsNull() || !filter.EntityName.Any())
-                            || filter.EntityName.Trim().Split(filter.SplitBy).Any(f => p.EntityName.Match(f)))
-                        && ((filter.EntityPath.IsNull() || !filter.EntityPath.Any())
-                            || filter.EntityPath.Trim().Split(filter.SplitBy).Any(f => p.EntityPath.Match(f)))
-                        && ((filter.TopLevelHostDisplayName.IsNull() || !filter.TopLevelHostDisplayName.Any())
-                            || filter.TopLevelHostDisplayName.Trim()
-                                   .Split(filter.SplitBy)
-                                   .Any(f => p.TopLevelHostDisplayName.Match(f)))
-                        && ((filter.GroupDisplayNames.IsNull() || !filter.GroupDisplayNames.Any())
-                            || filter.GroupDisplayNames.Trim()
-                                   .Split(filter.SplitBy)
-                                   .Any(f => p.GroupDisplayNames.Match(f)))
-                        && ((filter.RuleDisplayName.IsNull() || !filter.RuleDisplayName.Any())
-                            || filter.RuleDisplayName.Trim().Split(filter.SplitBy).Any(f => p.RuleDisplayName.Match(f))));
+                        && p.CounterName.StringFilter(filter.CounterName,filter.SplitBy)
+                        && p.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
+                        && p.InstanceName.StringFilter(filter.InstanceName, filter.SplitBy)
+                        && p.EntityDisplayName.StringFilter(filter.EntityDisplayName, filter.SplitBy)
+                        && p.EntityFullName.StringFilter(filter.EntityFullName, filter.SplitBy)
+                        && p.EntityName.StringFilter(filter.EntityName, filter.SplitBy)
+                        && p.EntityPath.StringFilter(filter.EntityPath, filter.SplitBy)
+                        && p.TopLevelHostDisplayName.StringFilter(filter.TopLevelHostDisplayName, filter.SplitBy)
+                        && p.GroupDisplayNames.StringFilter(filter.GroupDisplayNames, filter.SplitBy)
+                        && p.RuleDisplayName.StringFilter(filter.RuleDisplayName, filter.SplitBy)
+                        );
                 return new ScomPerformanceDataViews(filterPerf);
             }
             catch (Exception exp)
