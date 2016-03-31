@@ -24,8 +24,8 @@
             var opStatus = new OperationStatus { Status = true };
             try
             {
-               
-                Logger.Debug("Scom Config Save: ".Add(config.ToJsonNullIgnore()));
+
+                Logger.Debug("Netiq Config Save: ".Add(config.ToJsonNullIgnore()));
                 if (config.Id.IsNotNull() && config.Id > 0)
                 {
                     opStatus.Message = "Edit Netiq Connector for id: " + config.Id;
@@ -53,7 +53,6 @@
                     
                     opStatus.Data = config;
 
-                    //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                     if (opStatus.RecordsAffected > 0)
                     {
                         return opStatus;
@@ -96,7 +95,7 @@
             }
             catch (Exception ex)
             {
-                Logger.Error("GetAllScomConnectorConfig Error: ".Add(ex.Message), ex);
+                Logger.Error("GetAllNetiqConnectorConfigurations Error: ".Add(ex.Message), ex);
                 return new List<NetiqConnectorConfiguration>();
             }
         }
@@ -108,12 +107,7 @@
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
                 var query = DataContext.NetiqConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
                 return query;
-                //return ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(query);
-                //var data =
-                //    DataContext.ScomConnectorConfigurations
-                //    .ProjectTo<ScomConnectorConfiguration, ScomConnectorConfigView>()
-                //    .SingleOrDefault(i => i.Id == configId);
-                //return data;
+                
             }
             catch (Exception ex)
             {
@@ -149,7 +143,7 @@
             }
             catch (Exception ex)
             {
-                Logger.Error("Delete Scom Config Error. ".Add(config.ToJsonNullIgnore()), ex);
+                Logger.Error("Delete NetIQ Config Error. ".Add(config.ToJsonNullIgnore()), ex);
                 return OperationStatus.CreateFromException("Delete Netiq Error.".Add(ex.Message), ex);
             }
         }

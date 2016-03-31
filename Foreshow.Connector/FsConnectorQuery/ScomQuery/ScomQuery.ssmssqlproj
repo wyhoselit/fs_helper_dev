@@ -3,18 +3,6 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
-        <ConnectionNode Name="10.2.10.2:sa">
-          <Created>2016-03-23T10:39:34.9561431+08:00</Created>
-          <Type>SQL</Type>
-          <Server>10.2.10.2</Server>
-          <UserName>sa</UserName>
-          <Authentication>SQL</Authentication>
-          <InitialDB />
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
-        </ConnectionNode>
         <ConnectionNode Name="10.2.5.15:dashboard">
           <Created>2016-03-23T10:31:10.7310981+08:00</Created>
           <Type>SQL</Type>
@@ -116,9 +104,9 @@
           <FullPath>HealthStateSearch.sql</FullPath>
         </FileNode>
         <FileNode Name="HealthStateView.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>HealthStateView.sql</FullPath>
         </FileNode>
         <FileNode Name="MaintenanceDB.sql">
@@ -132,6 +120,12 @@
           <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
           <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>ManagedEntityGenericView.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ManagedTypeView.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>ManagedTypeView.sql</FullPath>
         </FileNode>
         <FileNode Name="ManagementPack.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
@@ -150,6 +144,12 @@
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
           <AssociatedConnUserName />
           <FullPath>Monitors.sql</FullPath>
+        </FileNode>
+        <FileNode Name="MonitorTypeView.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>MonitorTypeView.sql</FullPath>
         </FileNode>
         <FileNode Name="MPElementView.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
@@ -211,17 +211,17 @@
           <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>ScomPerformanceDataView.sql</FullPath>
         </FileNode>
+        <FileNode Name="ScomStateView.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>ScomStateView.sql</FullPath>
+        </FileNode>
         <FileNode Name="State.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
           <AssociatedConnUserName />
           <FullPath>State.sql</FullPath>
-        </FileNode>
-        <FileNode Name="StateView.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:dashboard</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
-          <FullPath>StateView.sql</FullPath>
         </FileNode>
       </Items>
     </LogicalFolder>

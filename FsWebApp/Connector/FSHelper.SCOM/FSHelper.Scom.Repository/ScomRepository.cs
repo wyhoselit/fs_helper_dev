@@ -54,6 +54,8 @@
                 Logger.Error("ScomRepository: configuration is null?");
                 throw new ArgumentException("Configuration not defined");
             }
+        //http://stackoverflow.com/questions/926656/entity-framework-with-nolock
+            
             _cacheTimeSpan = TimeSpan.FromSeconds(5);
             _scomConfiguration = scomConfiguration;
             _sqlLiteCache = new SqlLiteCacheRepository(_scomConfiguration.ScomCachePath);

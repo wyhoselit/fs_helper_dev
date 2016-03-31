@@ -98,9 +98,22 @@ namespace Foreshow.Helper.Repository
         {
             if (predicate != null)
             {
+                //http://stackoverflow.com/questions/926656/entity-framework-with-nolock
+                //declare the transaction options
+                var transactionOptions = new System.Transactions.TransactionOptions();
+                //set it to read uncommited
+                transactionOptions.IsolationLevel = System.Transactions.IsolationLevel.ReadUncommitted;
+                //create the transaction scope, passing our options in
+                using (var transactionScope = new System.Transactions.TransactionScope(
+                    System.Transactions.TransactionScopeOption.Required,
+                    transactionOptions)
+                )
+
                 using (DataContext)
                 {
-                    return DataContext.Set<T>().Where(predicate).SingleOrDefault();
+                    var value =  DataContext.Set<T>().Where(predicate).SingleOrDefault();
+                    transactionScope.Complete();
+                    return value;
                 }
             }
 

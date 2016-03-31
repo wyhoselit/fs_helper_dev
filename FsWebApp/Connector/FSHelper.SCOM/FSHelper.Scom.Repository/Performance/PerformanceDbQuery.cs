@@ -19,6 +19,7 @@
         {
             try
             {
+                this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");    
                 var entityState = Guid.Parse("E3AB86A1-34FA-35B5-B864-DA4DB993C0F5");
                 var scomQuery = (from pc in DataContext.PerformanceCounters
                                  join ps in DataContext.PerformanceSources on pc.PerformanceCounterId equals
@@ -134,6 +135,7 @@
                     {
                         try
                         {
+                            this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");    
                             var entityState = Guid.Parse("E3AB86A1-34FA-35B5-B864-DA4DB993C0F5");
                             var scomQuery = (from pc in DataContext.PerformanceCounters
                                              join ps in DataContext.PerformanceSources on pc.PerformanceCounterId equals

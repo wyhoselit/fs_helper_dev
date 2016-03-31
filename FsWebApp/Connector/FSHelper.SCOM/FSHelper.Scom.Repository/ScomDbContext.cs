@@ -50,5 +50,6 @@
         {
             Database.SetInitializer<ScomDbContext>(null);
         }
+
     }
 }

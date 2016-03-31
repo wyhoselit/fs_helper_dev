@@ -18,6 +18,8 @@ namespace FSHelper.Scom.Repository
         {
             try
             {
+                this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");    
+
                 var scomQuery = (from s in DataContext.States
                                  join m in DataContext.Monitors on s.MonitorId equals m.MonitorId
                                  join entity in DataContext.BaseManagedEntities on

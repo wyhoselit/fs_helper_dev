@@ -3,32 +3,46 @@ PUSHD "%~dp0"
 
 tasklist | find /i "status.datamodel.datamodeldesigner.exe" >nul 2>&1
 IF ERRORLEVEL 1 (
-	GOTO Stop
+	GOTO DataConnectorStop
 ) ELSE (
 	ECHO Now Kill all datamodeldesigner.
 	taskkill /F /IM status.datamodel.datamodeldesigner.exe
 )
-:Stop
+:DataConnectorStop
 
 ECHO Now stop Status Dataconnector
 sc stop StatusDataConnector
 
-:LOOP
+:ConnectorLOOP
 	tasklist | find /i "Status.DataConnector.Server.exe" >nul 2>&1
 	taskkill /F /IM Status.DataConnector.Server.exe
 	IF ERRORLEVEL 1 (
-	  GOTO CONTINUE
+	  GOTO ServerStop
 	) ELSE (
 	  ECHO Status.DataConnector.Server is still running
 	  Timeout /T 5 /Nobreak
 	  ECHO try again: Status.DataConnector.Server
 	  PAUSE
-	  GOTO LOOP
+	  GOTO ConnectorLOOP
 	)
-:CONTINUE
+:ServerStop
 
 ECHO Now stop Status Enterprise Server
 sc stop StatusEnterpriseServer
+
+:ServerLOOP
+	tasklist | find /i "StatusEnterpriseServer.exe" >nul 2>&1
+	taskkill /F /IM StatusEnterpriseServer.exe
+	IF ERRORLEVEL 1 (
+	  GOTO CopyCONTINUE
+	) ELSE (
+	  ECHO StatusEnterpriseServer is still running
+	  Timeout /T 5 /Nobreak
+	  ECHO try again: StatusEnterpriseServer
+	  PAUSE
+	  GOTO ServerLOOP
+	)
+:CopyCONTINUE
 
 
 :COPYFiles

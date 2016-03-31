@@ -46,16 +46,11 @@
         {
             var statusUrl = new StatusUrlFormat(_baseUrl, id);
 
-            return 
+            return
                 _cacheData.GetOrSet(
-                    () =>
-                        {
-                            
-                            return statusUrl.BaseUrl.GetAsyncOperationStatus(statusUrl.Query).Result;
-                        },
+                    () => { return statusUrl.BaseUrl.GetAsyncOperationStatus(statusUrl.Query).Result; },
                     statusUrl.GetRequestId(),
                     _cacheTime);
-
         }
 
         public OperationStatus GetData(string id)
@@ -70,16 +65,16 @@
                             var result = GetServerData(id);
 
                             //no value.
-                            if (result== null || !result.Status)
+                            if (result == null || !result.Status)
                             {
                                 return result;
                             }
 
-                            if (statusUrl.GetValue.IsEmpty() )
+                            if (statusUrl.GetValue.IsEmpty())
                             {
                                 return result;
                             }
-                            
+
                             var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
 
                             //get RequestValue
@@ -89,10 +84,9 @@
                                 return result;
                             }
 
-
                             var resultDic = dataItem.Value.ToString().ParseJsonProperties();
                             var allValue = new List<string>();
-                            string[,] resultArray = null;
+                            object[,] resultArray = null;
 
                             foreach (var valueKey in statusUrl.GetValue.Split(","))
                             {
@@ -101,8 +95,7 @@
                                     var thisVal = resultDic[valueKey];
                                     if (thisVal.StartsWith("["))
                                     {
-                                        resultArray = thisVal.FromJson<List<Object>>().To2DArrayString();
-
+                                        resultArray = thisVal.FromJson<List<Object>>().To2DArray();
                                     }
                                     allValue.Add(thisVal);
                                 }
@@ -111,10 +104,7 @@
                                     Logger.Warn(valueKey + " not Found");
                                 }
                             }
-                            var returnData = new StatusDataItem()
-                            {
-                                TimeStamp = dataItem.TimeStamp
-                            };
+                            var returnData = new StatusDataItem { TimeStamp = dataItem.TimeStamp };
                             if (resultArray.IsNull())
                             {
                                 returnData.Value = allValue.JoinFormat(" ", "");
@@ -123,7 +113,6 @@
                             {
                                 returnData.Value = resultArray;
                             }
-
 
                             var getValue = new OperationStatus { Status = true, Data = returnData };
 
@@ -135,14 +124,13 @@
 
                             return new OperationStatus { Status = false, Data = null };
                         }
-                        
                     },
                 statusUrl.GetUriId(),
                 _cacheTime);
 
             if (data.IsNull())
             {
-                return OperationStatus.CreateFromException("No Data Return.",new NullReferenceException());
+                return OperationStatus.CreateFromException("No Data Return.", new NullReferenceException());
             }
             return data;
         }
