@@ -75,7 +75,7 @@
             {
                 Active = true,
                 ScomDbDataSource = "10.2.5.15",
-                ScomDbDatabase = "OperationsManagerTPOMTW",
+                ScomDbDatabase = "OperationsManager_TPMTW",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
                 ScomDbPassword = "dashboard",
@@ -266,6 +266,34 @@
             foreach (var perf in perfAnalysisView.PerformanceView.Take(10))
             {
                 Console.WriteLine(perf.ToJsonNullIgnore());
+            }
+        }
+
+        [TestMethod]
+        public async Task GetFsDashboardPerfFsDashboardFiltersTest()
+        {
+            var filters = new List<FsDbPerformanceFilter>
+                              {
+                                  new FsDbPerformanceFilter
+                                      {
+                                          Group = "FsDashboard"
+                                          //DisplayName = ""
+                                          //ObjectName = "processor cpu"
+                                      }
+                              };
+            var perfViews = _fsDashboardRepo.GetFsPerformanceViews(filters);
+
+            Assert.AreNotEqual(0, perfViews.Count);
+            Console.WriteLine(perfViews.Count);
+
+            foreach (var perf in perfViews.Take(10))
+            {
+                Console.WriteLine(perf.ToJsonNullIgnore());
+            }
+
+            foreach (var result in perfViews.GroupBy(g => g.Group).Select(g => g.Key))
+            {
+                Console.WriteLine(result);
             }
         }
 

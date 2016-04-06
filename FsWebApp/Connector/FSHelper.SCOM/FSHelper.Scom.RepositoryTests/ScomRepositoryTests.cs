@@ -12,6 +12,7 @@ namespace FSHelper.Scom.Repository.Tests
     using Foreshow.Helper.Repository.Model;
 
     using FSHelper.Scom.Model;
+    using FSHelper.Scom.Repository.Performance;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -92,8 +93,8 @@ namespace FSHelper.Scom.Repository.Tests
             var allperf = await scomRepo.GetPerformanceDataViewsAsync();
             Assert.AreNotEqual(0, allperf.Count);
             Console.WriteLine("All Perf Data: " + allperf.Count);
-
-            foreach (var scomPerformanceDataView in allperf.Take(10))
+           var filter = new ScomPerformanceDataFilter(){GroupDisplayNames = "fsdashboard"};
+            foreach (var scomPerformanceDataView in allperf.Filter(filter).Take(10))
             {
                 Console.Write(scomPerformanceDataView);
             }

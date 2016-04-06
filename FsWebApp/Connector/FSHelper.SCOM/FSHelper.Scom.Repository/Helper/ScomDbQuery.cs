@@ -6,12 +6,11 @@
     using System.Collections.Generic;
     using System.Linq;
     using System.Threading.Tasks;
-    using System.Transactions;
 
     using Foreshow.Helper;
 
     using FSHelper.Scom.Model;
-    
+
     #endregion
 
     public partial class ScomRepository
@@ -20,11 +19,13 @@
         {
             get
             {
+                //return _cacheData.GetOrSet(
+                //    () =>
+                //        {
                 try
                 {
-                    
                     return
-                        GetRelationshipGenericViewsAsync.GroupBy(g => g.TargetObjectId)
+                        GetRelationshipGenericViews.GroupBy(g => g.TargetObjectId)
                             .Select(
                                 t =>
                                 new ScomDbTopLevelHostGroupView
@@ -33,13 +34,17 @@
                                         Groups =
                                             t.Select(s => s.SourceObjectDisplayName)
                                             .JoinFormat(";", "")
-                                    });
+                                    })
+                            .ToList();
                 }
                 catch (Exception exp)
                 {
                     Logger.Error("GetTopLevelHostGroups", exp);
                     return new List<ScomDbTopLevelHostGroupView>();
                 }
+                //    },
+                //this.GetType().FullName + GetSqlConnectionString,
+                //_cacheTimeSpan);
             }
         }
 
@@ -56,15 +61,15 @@
                 //                }
                 //            ))
                 //{
-                    // Your LINQ to SQL query goes here
-                
+                // Your LINQ to SQL query goes here
+
                 string mgVersion = DataContext.MomManagementGroupInfo.Select(v => v.DBVersion).FirstOrDefault();
 
-                    try
+                try
+                {
+                    if (mgVersion.Match("^6.1.*"))
                     {
-                        if (mgVersion.Match("^6.1.*"))
-                        {
-                            var query = @"SELECT   
+                        var query = @"SELECT   
                                                        [SourceObjectDisplayName] = [SourceMonitoringObjectDisplayName]
                                                       ,[TargetObjectId]= [TargetMonitoringObjectId]
                                         FROM         RelationshipGenericView 
@@ -86,15 +91,15 @@
                                                                                                         (SELECT     DerivedManagedTypeId 
                                                                                                           FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
                                                        GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
-                            //dbo.fn_ManagedTypeId_Group() D0B32736-5344-2FCC-74B3-F72DC64EF572
-                            var data = DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToList();
+                        //dbo.fn_ManagedTypeId_Group() D0B32736-5344-2FCC-74B3-F72DC64EF572
+                        var data = DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToList();
 
-                            //txn.Complete();
-                            return data;
-                        }
-                        else
-                        {
-                            var query = @"SELECT    SourceObjectDisplayName, TargetObjectId
+                        //txn.Complete();
+                        return data;
+                    }
+                    else
+                    {
+                        var query = @"SELECT    SourceObjectDisplayName, TargetObjectId
                                                         FROM         RelationshipGenericView 
                                                         WHERE    isdeleted=0 
                                                                 and     (SourceObjectDisplayName IN 
@@ -115,16 +120,16 @@
                                                                                                                           FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
                                                                                        GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
 
-                            var data = DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToList();
-                            //txn.Complete();
-                            return data;
-                        }
+                        var data = DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToList();
+                        //txn.Complete();
+                        return data;
                     }
-                    catch (Exception exp)
-                    {
-                        Logger.Error("GetRelationshipGenericViews From " + mgVersion + " Error.", exp);
-                    }
-                    return new List<ScomDbRelationshipGenericView>();
+                }
+                catch (Exception exp)
+                {
+                    Logger.Error("GetRelationshipGenericViews From " + mgVersion + " Error.", exp);
+                }
+                return new List<ScomDbRelationshipGenericView>();
                 //}
             }
         }
@@ -136,16 +141,16 @@
                 var groupInfo = _cacheData.GetAsync(
                     () =>
                         {
-                        //http://stackoverflow.com/questions/28133801/entity-framework-6-async-operations-and-transcationscope
-                            
-                                string mgVersion =
-                                    DataContext.MomManagementGroupInfo.Select(v => v.DBVersion).FirstOrDefault();
+                            //http://stackoverflow.com/questions/28133801/entity-framework-6-async-operations-and-transcationscope
 
-                                try
+                            string mgVersion =
+                                DataContext.MomManagementGroupInfo.Select(v => v.DBVersion).FirstOrDefault();
+
+                            try
+                            {
+                                if (mgVersion.Match("^6.1.*"))
                                 {
-                                    if (mgVersion.Match("^6.1.*"))
-                                    {
-                                        var query = @"SELECT   
+                                    var query = @"SELECT   
                                                     [SourceObjectDisplayName] = [SourceMonitoringObjectDisplayName]
                                                   ,[TargetObjectId]= [TargetMonitoringObjectId]
                                                  
@@ -168,14 +173,14 @@
                                                                                                     (SELECT     DerivedManagedTypeId 
                                                                                                       FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
                                                    GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
-                                        //dbo.fn_ManagedTypeId_Group() D0B32736-5344-2FCC-74B3-F72DC64EF572
-                                        return
-                                            DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query)
-                                                .ToListAsync();
-                                    }
-                                    else
-                                    {
-                                        var query = @"SELECT    SourceObjectDisplayName,TargetObjectId
+                                    //dbo.fn_ManagedTypeId_Group() D0B32736-5344-2FCC-74B3-F72DC64EF572
+                                    return
+                                        DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query)
+                                            .ToListAsync();
+                                }
+                                else
+                                {
+                                    var query = @"SELECT    SourceObjectDisplayName,TargetObjectId
                                     FROM         RelationshipGenericView 
                                     WHERE     (SourceObjectDisplayName IN 
                                           (SELECT     ManagedEntityGenericView.DisplayName 
@@ -195,19 +200,18 @@
                                                                                                       FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
                                                                    GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
 
-                                        return
-                                            DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query)
-                                                .ToListAsync();
-                                    }
+                                    return
+                                        DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query)
+                                            .ToListAsync();
                                 }
-                                catch (Exception exp)
-                                {
-                                    Logger.Error("GetRelationshipGenericViewsAsync From " + mgVersion + " Error.", exp);
-                                }
+                            }
+                            catch (Exception exp)
+                            {
+                                Logger.Error("GetRelationshipGenericViewsAsync From " + mgVersion + " Error.", exp);
+                            }
 
-                                var result = new List<ScomDbRelationshipGenericView>();
-                                return Task.FromResult(result);
-                            
+                            var result = new List<ScomDbRelationshipGenericView>();
+                            return Task.FromResult(result);
                         },
                     this.GetType().FullName + GetSqlConnectionString,
                     _cacheTimeSpan);
@@ -225,11 +229,11 @@
                 //        TransactionScopeOption.Required,
                 //        new TransactionOptions { IsolationLevel = IsolationLevel.ReadUncommitted }))
                 //{
-                    var data = DataContext.Database.SqlQuery<ScomDbFnRuleView>(@"SELECT 
+                var data = DataContext.Database.SqlQuery<ScomDbFnRuleView>(@"SELECT 
                                            Id, DisplayName,Description,Name,Category,Enabled
                                     FROM [fn_RuleView] ('CHT','ENU') ").ToList();
-                    //txn.Complete();
-                    return data;
+                //txn.Complete();
+                return data;
                 //}
             }
         }
@@ -241,13 +245,13 @@
             //        TransactionScopeOption.Required,
             //        new TransactionOptions { IsolationLevel = IsolationLevel.ReadUncommitted }))
             //{
-                var topId = DataContext.BaseManagedEntities.FirstOrDefault(w => w.BaseManagedEntityId == topHostId);
-                //txn.Complete();
-                if (topId.TopLevelHostEntityId == null || topId.TopLevelHostEntityId == topId.BaseManagedEntityId)
-                {
-                    return topId;
-                }
-                return this.GetTopestHostLevelEntity(topId.TopLevelHostEntityId.Value);
+            var topId = DataContext.BaseManagedEntities.FirstOrDefault(w => w.BaseManagedEntityId == topHostId);
+            //txn.Complete();
+            if (topId.TopLevelHostEntityId == null || topId.TopLevelHostEntityId == topId.BaseManagedEntityId)
+            {
+                return topId;
+            }
+            return this.GetTopestHostLevelEntity(topId.TopLevelHostEntityId.Value);
             //}
         }
     }

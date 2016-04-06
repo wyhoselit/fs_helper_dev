@@ -80,7 +80,11 @@ namespace Foreshow.Helper.Repository
             }
 
             sqlConn.IntegratedSecurity = dbSetting.IntegratedSecuity;
-
+            //Multiple Active Result Sets (MARS) is a feature that works with SQL Server to allow the execution of multiple batches on a single connection. When MARS is enabled for use with SQL Server, each command object used adds a session to the connection.
+        //https://msdn.microsoft.com/en-us/library/h32h3abf(v=vs.110).aspx
+        //http://stackoverflow.com/questions/15732642/how-to-enable-multipleactiveresultsets
+        //https://msdn.microsoft.com/en-us/library/system.data.sqlclient.sqlconnectionstringbuilder.multipleactiveresultsets(v=vs.110).aspx
+            sqlConn.MultipleActiveResultSets = true;
             return sqlConn.ToString();
         }
 

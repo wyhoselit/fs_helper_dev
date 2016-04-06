@@ -34,19 +34,19 @@ namespace Foreshow.Helper.Tests
             lines.Add(new Line() { Id = 3, Name = "Three", Age = 45 });
 
             Console.WriteLine(lines.ToJson());
+            //var range = lines.To2DArray("id","age");
             var range = lines.To2DArray();
-
             Console.WriteLine(range.ToJson());
 
             //test the result
-            for (var i = 0; i < lines.Count; i++)
-            {
-                for (var j = 0; j < 3; j++)//3 lambdas passed to function
-                {
-                    Console.Write(range[i, j] + ",");
-                }
-                Console.WriteLine();
-            }
+            //for (var i = 0; i < lines.Count; i++)
+            //{
+            //    for (var j = 0; j < 3; j++)//3 lambdas passed to function
+            //    {
+            //        Console.Write(range[i, j] + ",");
+            //    }
+            //    Console.WriteLine();
+            //}
         }
         [TestMethod()]
         public void To2DArrayAllPropertiesNullTest()
