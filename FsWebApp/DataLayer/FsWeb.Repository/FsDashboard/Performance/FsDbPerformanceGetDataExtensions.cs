@@ -1,0 +1,126 @@
+﻿namespace FsWeb.Repository.FsDashboard.Performance
+{
+    #region
+
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Reflection;
+    using System.Threading.Tasks;
+
+    using Foreshow.Helper;
+
+    using FsWeb.Repository.Nagios.Helpers;
+    using FsWeb.Repository.Netiq.Helpers;
+    using FsWeb.Repository.Scom.Helpers;
+
+    using global::FsDashboard.Model;
+
+    using log4net;
+
+    #endregion
+
+    public static class FsDbPerformanceGetDataExtensions
+    {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        /// <summary>
+        ///     The get all fs db performance list.
+        /// </summary>
+        /// <param name="webAppRepo">
+        ///     The config.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="FsDbPerformanceList" />.
+        /// </returns>
+        public static FsDbPerformanceList GetAllFsDbPerformanceListFromRepo(this IWebAppRepository webAppRepo)
+        {
+            var perfList = new FsDbPerformanceList();
+            foreach (
+                var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectPerformance))
+            {
+                Logger.Debug("Get Performance From ".Add(nagiosConnector.ConfigId));
+                perfList.AddRange(nagiosConnector.GetDbPerformanceList(webAppRepo));
+            }
+
+            foreach (
+                var connector in
+                    webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+            {
+                Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
+            }
+
+            foreach (
+                var connector in
+                    webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+            {
+                Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
+            }
+
+            return perfList;
+        }
+
+        public static async Task<FsDbPerformanceList> GetAllFsDbPerfListFromRepoAsync(this IWebAppRepository webAppRepo)
+        {
+            try
+            {
+                List<Task<FsDbPerformanceList>> allTask = new List<Task<FsDbPerformanceList>>();
+
+                var perfList = new FsDbPerformanceList();
+                foreach (
+                    var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectPerformance)
+                    )
+                {
+                    Logger.Debug("Get Performance From ".Add(nagiosConnector.ConfigId));
+                    allTask.Add(nagiosConnector.GetDbPerformanceListAsync(webAppRepo));
+                }
+
+                foreach (
+                    var connector in
+                        webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+                {
+                    Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                    allTask.Add(connector.GetDbPerformanceListAsync(webAppRepo));
+                }
+
+                foreach (
+                    var connector in
+                        webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+                {
+                    Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                    allTask.Add(connector.GetDbPerformanceListAsync(webAppRepo));
+                }
+
+                await Task.WhenAll(allTask);
+                try
+                {
+                    foreach (var task in allTask)
+                    {
+                        if (task.Result.IsNotNull())
+                        {
+                            perfList.AddRange(task.Result);
+                        }
+                    }
+                }
+                catch (Exception exp)
+                {
+                    Logger.Error("GetAllFsDbPerfListFromRepoAsync Return Task Error: ", exp);
+                }
+
+                if (perfList.Any())
+                {
+                    return perfList;
+                }
+                Logger.Warn("No Data.");
+                return null;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllFsDbPerformanceListFromRepoAsync: Error.", exp);
+                return null;
+            }
+        }
+    }
+}

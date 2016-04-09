@@ -218,14 +218,31 @@
         <input ng-model="vm.query" style="width: 100%;">
     </div>
     <div class="box-body">
-
+        <!--http://ng-table.com/#/columns/demo-visibility-->
         <!--loading-container="vm.tableParams.settings().$loading" class="col-md-12"-->
         <div >
-            <table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped no-float"
-                   style="width:800px">
+            <div style="margin-bottom: 20px">
+                <label class="checkbox-inline" ng-repeat="col in vm.cols">
+                    <input type="checkbox" ng-model="col.show"/> {{col.title}}
+                </label>
+            </div>
+
+            <table ng-table-dynamic="vm.tableParams with vm.cols"
+                   class="table table-condensed table-bordered table-striped">
+                <tr ng-repeat="row in $data">
+                    <td ng-repeat="col in $columns" app-bind-compiled-html="col.getValue(this, row)"></td>
+                </tr>
+            </table>
+
+            <!--<table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped no-float"
+                   style="width:800px"
+                   ng-table-columns-binding="vm.cols">
                 <tr ng-repeat="perf in $data">
                     <td data-title="'Group'">
-                        <textarea ng-model="perf.group"></textarea>
+                        <select >
+                            <option ng-repeat="val in perf.group.split(';')"></option>
+                        </select>
+                        
                     </td>
                     <td data-title="'monitorName'">
                         <span ng-bind="perf.monitorName"></span>
@@ -260,7 +277,7 @@
                         <span ng-bind="perf.sourceConnector"></span>
                     </td>
                 </tr>
-            </table>
+            </table>-->
 
         </div>
 

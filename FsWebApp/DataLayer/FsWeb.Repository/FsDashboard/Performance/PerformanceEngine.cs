@@ -10,16 +10,46 @@
     using Foreshow.Helper;
 
     using FsWeb.Repository.FsDashboard.Performance;
-    using FsWeb.Repository.Helpers.FsDashboard;
 
     using global::FsDashboard.Model;
-
-    using log4net.Repository;
 
     #endregion
 
     public partial class FsDashboardEngine
     {
+        /// <summary>
+        ///     Gets the get all fs db performance list.
+        /// </summary>
+        public FsDbPerformanceList GetAllFsDbPerformanceList
+        {
+            get
+            {
+                this.isDataChanged = false;
+                var cacheData =
+                    _cacheData.GetOrSet(
+                        () =>
+                        {
+                            return
+                                AsyncHelper.RunSync(
+                                    () => this.GetFsDbPerformanceFromSqliteCacheAsync(_configuration.CacheRepoTime));
+                        },
+                        this.GetType().FullName,
+                        this._configuration.CacheRepoTime);
+
+                if (cacheData.IsNull())
+                {
+                    if (this.isDataChanged)
+                    {
+                        Logger.Warn(
+                            "GetAllFsDbPerformanceList No data found?".Add(this._configuration.ToJsonNullIgnore()));
+                    }
+                    return new FsDbPerformanceList();
+                }
+
+                return cacheData;
+            }
+        }
+
         /// <summary>
         ///     The fs db performance filter.
         /// </summary>
@@ -81,12 +111,10 @@
             return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, this._configuration.CacheRepoTime);
         }
 
-        public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan cacheTime )
+        public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan cacheTime)
         {
             try
             {
-
-
                 return await _sqLiteCache.GetAsync(
                     () =>
                         {
@@ -94,46 +122,14 @@
                             Logger.Debug("Get PerformanceList Async.");
                             return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
                         },
-                        this.GetType().FullName,
-                        this._configuration.CacheRepoTime);
+                    this.GetType().FullName,
+                    this._configuration.CacheRepoTime);
             }
             catch (Exception exp)
             {
                 Logger.Error("GetFsDbPerformanceFromSqliteCacheAsync Error.", exp);
-                
             }
             return null;
-        }
-        
-        /// <summary>
-        ///     Gets the get all fs db performance list.
-        /// </summary>
-        public FsDbPerformanceList GetAllFsDbPerformanceList
-        {
-            get
-            {
-                this.isDataChanged = false;
-                var cacheData = _cacheData.GetOrSet(
-                    () =>
-                    {
-                        return AsyncHelper.RunSync(
-                                                            ()=>
-                                                                this.GetFsDbPerformanceFromSqliteCacheAsync(_configuration.CacheRepoTime));
-                    },
-                    this.GetType().FullName,
-                    this._configuration.CacheRepoTime);
-
-                if (cacheData.IsNull())
-                {
-                    if (this.isDataChanged)
-                    {
-                        Logger.Warn("GetAllFsDbPerformanceList No data found?".Add(this._configuration.ToJsonNullIgnore()));
-                    }
-                    return new FsDbPerformanceList();
-                }
-
-                return cacheData;
-            }
         }
     }
 }

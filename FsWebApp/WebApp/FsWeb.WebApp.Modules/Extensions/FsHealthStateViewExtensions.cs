@@ -13,13 +13,14 @@
     public static class FsHealthStateViewExtensions
     {
 
-        public static void ApplyReplace(
-            this List<FsHealthStateView> stateViews,
+        public static IEnumerable<FsHealthStateView> ApplyReplace(
+            this IEnumerable<FsHealthStateView> stateViews,
             ApiRequestConfig config)
         {
            var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
-            if(replace.IsNull()) return;
+            if(replace.IsNull()) return stateViews;
 
+            return 
             stateViews.Select(
                 p =>
                     {
@@ -35,8 +36,7 @@
                         p.Owner = p.Owner.MultipleReplace(replace);
                         p.SourceConnector = p.SourceConnector.MultipleReplace(replace);
                         return p;
-                    })
-                    .ToList();
+                    });
         } 
     }
 }

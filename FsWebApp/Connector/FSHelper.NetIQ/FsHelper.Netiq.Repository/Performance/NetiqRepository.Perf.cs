@@ -213,7 +213,7 @@
                             new NetiqDbServerObjViews
                                 {
                                     ServerObjID = t.Key,
-                                    Views = t.Select(s => s.View.Name).JoinFormat("|", "")
+                                    Views = t.Select(s => s.View.Name).JoinFormat(";", "")
                                 });
             }
         }

@@ -2,13 +2,14 @@
 {
     #region
 
+    using System;
     using System.Collections.Generic;
     using System.Linq;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
     using FsWeb.Repository.FsDashboard.HealthState;
-    using FsWeb.Repository.Helpers.FsDashboard;
 
     using global::FsDashboard.Model;
 
@@ -24,34 +25,27 @@
             get
             {
                 this.isDataChanged = false;
-                return _cacheData.GetOrSet(
-                    () =>
+                var cacheData =
+                    _cacheData.GetOrSet(
+                        () =>
                         {
-                            // Get From SQLiteCache
-                            var stateList = _sqLiteCache.GetOrSet(
-                                () =>
-                                    {
-                                        this.isDataChanged = true;
-                                        return _webAppRepo.GetAllFsDbHealthStateFromRepo();
-                                    },
-                                this.GetType().FullName,
-                                this._configuration.CacheRepoTime);
-
-                            if (stateList.IsNull() || stateList.Count == 0)
-                            {
-                                _cacheData = new InMemoryCache();
-                                if (this.isDataChanged)
-                                {
-                                    Logger.Warn("GetAllFsDbHealthStateList No data found?".Add(this._configuration.ToJsonNullIgnore()));
-                                }
-                                stateList = new FsDbHealthStateList();
-                            }
-
-                            // Logger.Debug("GetAllFsDbHealthStateList:" + stateList.Count);
-                            return stateList;
+                            return
+                                AsyncHelper.RunSync(
+                                    () => this.GetFsDbHealthStateFromSqliteCacheAsync(_configuration.CacheRepoTime));
                         },
-                    this.GetType().FullName,
-                    this._configuration.CacheRepoTime);
+                        this.GetType().FullName,
+                        this._configuration.CacheRepoTime);
+                if (cacheData.IsNull())
+                {
+                    if (this.isDataChanged)
+                    {
+                        Logger.Warn(
+                            "GetAllFsDbHealthStateList No data found?".Add(this._configuration.ToJsonNullIgnore()));
+                    }
+                    return new FsDbHealthStateList();
+                }
+
+                return cacheData;
             }
         }
 
@@ -73,21 +67,21 @@
         {
             return _cacheData.GetOrSet(
                 () =>
+                {
+                    var stateList = this.GetAllFsDbHealthStateList;
+                    stateList = filters.Aggregate(stateList, (current, filter) => current.Filter(filter));
+
+                    //replace
+                    if (!stateList.Any())
                     {
-                        var stateList = this.GetAllFsDbHealthStateList;
-                        stateList = filters.Aggregate(stateList, (current, filter) => current.Filter(filter));
-
-                        //replace
-                        if (!stateList.Any())
+                        if (this.isDataChanged)
                         {
-                            if (this.isDataChanged)
-                            {
-                                Logger.Warn("FsDbHealthStateFilter No data found?".Add(filters.ToJsonNullIgnore()));
-                            }
+                            Logger.Warn("FsDbHealthStateFilter No data found?".Add(filters.ToJsonNullIgnore()));
                         }
+                    }
 
-                        return stateList;
-                    },
+                    return stateList;
+                },
                 filters.ToJsonNullIgnore(),
                 this._configuration.CacheRepoTime);
         }
@@ -109,6 +103,27 @@
             FsDbHealthStateFilter filter)
         {
             return _cacheData.GetOrSet(() => healthStateList.Filter(filter), filter, this._configuration.CacheRepoTime);
+        }
+
+        public async Task<FsDbHealthStateList> GetFsDbHealthStateFromSqliteCacheAsync(TimeSpan cacheTime)
+        {
+            try
+            {
+                return await _sqLiteCache.GetAsync(
+                    () =>
+                        {
+                            this.isDataChanged = true;
+                            Logger.Debug("Get PerformanceList Async.");
+                            return _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
+                        },
+                    this.GetType().FullName,
+                    this._configuration.CacheRepoTime);
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetFsDbHealthStateFromSqliteCacheAsync Error.", exp);
+            }
+            return null;
         }
     }
 }

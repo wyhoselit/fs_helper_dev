@@ -11,6 +11,8 @@
 
         using Foreshow.Helper;
 
+        using FsDashboard.Model.ViewModel;
+
         using global::FsWeb.Repository;
         using global::FsWeb.WebApp.Modules.Api;
 
@@ -54,6 +56,32 @@
                         });
                 JsonSettings.MaxJsonLength = int.MaxValue;
                 _browser = new Browser(bootStrapper);
+            }
+
+
+
+            [TestMethod]
+            public async Task GetHealthStateListTest()
+            {
+                var response = _browser.Get(_baseUrl, with =>
+                {
+                    with.HttpRequest();
+                    //with.Query("sort", "-value,-modificationTime");
+                    //with.Query("pagesize", "100");
+                    //with.Query("page","2");
+                });
+                Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+                Console.WriteLine(response.Headers.ToJsonNullIgnore());
+
+
+                var dataViews = response
+                                            .Body
+                                            .AsString()
+                                            .FromJson<List<FsHealthStateView>>();
+                //Assert.AreEqual(true, opStatus.Status, opStatus.Message);
+                //Console.WriteLine(response.Body.AsString());
+                Console.WriteLine(dataViews.ToJsonNullIgnore());
+
             }
 
             [TestMethod]

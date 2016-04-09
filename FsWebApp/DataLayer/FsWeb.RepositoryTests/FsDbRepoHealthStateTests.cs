@@ -43,39 +43,39 @@
                 File.Delete(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath);
             }
 
-            var nagiosConnector = new NagiosConnectorConfigView
-                                      {
-                                          Active = true,
-                                          //CacheFolder = _webAppRepo.Configuration.WebAppCachePath.GetFolder(),
-                                          CacheDatabaseMinute = 2,
-                                          MysqlDatabase = "nagios",
-                                          MysqlServer = "localhost",
-                                          MysqlPort = 3306,
-                                          MysqlUsername = "nagios",
-                                          MysqlPassword = "nagios"
-                                      };
-            _webAppRepo.SaveNagiosConfiguration(nagiosConnector);
+            //var nagiosConnector = new NagiosConnectorConfigView
+            //                          {
+            //                              Active = true,
+            //                              //CacheFolder = _webAppRepo.Configuration.WebAppCachePath.GetFolder(),
+            //                              CacheDatabaseMinute = 2,
+            //                              MysqlDatabase = "nagios",
+            //                              MysqlServer = "localhost",
+            //                              MysqlPort = 3306,
+            //                              MysqlUsername = "nagios",
+            //                              MysqlPassword = "nagios"
+            //                          };
+            //_webAppRepo.SaveNagiosConfiguration(nagiosConnector);
             var scomConnector = new ScomConnectorConfiguration
-                                    {
-                                        Active = true,
-                                        ScomDbDataSource = ".",
-                                        ScomDbDatabase = "OperationsManagerTrend",
-                                        ScomDbIntegratedSerurity = false,
-                                        ScomDbUsername = "dashboard",
-                                        ScomDbPassword = "dashboard"
-                                    };
+            {
+                Active = true,
+                ScomDbDataSource = "10.2.5.15",
+                ScomDbDatabase = "OperationsManager_TPMTW",
+                ScomDbIntegratedSerurity = false,
+                ScomDbUsername = "dashboard",
+                ScomDbPassword = "dashboard",
+                CollectHealthState = true
+            };
             _webAppRepo.SaveScomConnectorConfig(scomConnector);
-
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
         }
 
         [TestMethod]
         public async Task GetFsDashboardStateTest()
         {
-            var stateAnalysisViews = _fsDashboardRepo.GetTopNHealthStateAnalysisView();
+            var stateAnalysisViews = _fsDashboardRepo.GetFsHealthStateViews();
 
-            Assert.AreNotEqual(0, stateAnalysisViews.TotalCount);
-            Console.WriteLine(stateAnalysisViews.TotalCount);
+            Assert.AreNotEqual(0, stateAnalysisViews.Count);
+            Console.WriteLine(stateAnalysisViews.Count);
         }
 
         [TestMethod]

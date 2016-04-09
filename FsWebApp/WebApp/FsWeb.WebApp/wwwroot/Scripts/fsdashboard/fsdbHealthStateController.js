@@ -5,45 +5,181 @@
         .module('app-fsDashboard')
         .controller('fsdbHealthStateController', fsdbHealthStateController);
 
-    fsdbHealthStateController.$inject = ['$http', "NgTableParams", "apiService"];
+    fsdbHealthStateController.$inject = ['$http', '$httpParamSerializer', "NgTableParams", "apiService"];
 
     //function fsdbController($location,$http) {
-    function fsdbHealthStateController($http, NgTableParams, apiService) {
+    function fsdbHealthStateController($http, $httpParamSerializer, NgTableParams, apiService) {
         /* jshint validthis:true */
         var vm = this;
-        
-        vm.title = 'Foreshow Dashboard Configuration';
-        vm.fsdbConfig = {};
+
+        vm.title = 'Foreshow Dashboard Health State Data';
         vm.optMessage = {};
+        vm.query = "";
+        vm.Filter = {};
+        vm.ApiConfig = {};
 
-        vm.tableParams = new NgTableParams({}, {
-            getData: function (params) {
-                return apiService.query({
-                    page: params.page(),
-                    pageSize: params.count(),
-
-                    module: 'healthstate',
-                }, function (data, headersGetter) {
-                    //var headers = headersGetter(),
-                    //  pages = headers['link'].split(', '),
-                    //  totalPages = 1;
-
-                    //// get total pages count
-                    //angular.forEach(pages, function (page) {
-                    //    var parts = page.split(' rel=');
-                    //    if (parts[1] == '"last"') {
-                    //        totalPages = parseInt(parts[0].match(/page=(\d+)/)[1], 10);
-                    //    }
-                    //    if (totalPages == 1 && parts[1] == '"prev"') { // if last page
-                    //        totalPages = parseInt(parts[0].match(/page=(\d+)/)[1], 10) + 1;
-                    //    }
-                    //});
-                    //params.total(totalPages * params.count());
-                    return data;
-                }).$promise;
-            }
+        vm.tableParams = new NgTableParams({
+            page: 1, count: 10
+        }, {
+            getData: ApiData
         });
 
-    }//fsdb Controller
-})();
+        vm.cols = [
+            { field: "group", title: "Group", show: true, getValue: renderedSelect, splitBy: ";" },
+            { field: "hostAlias", title: "Host Alias", show: true, getValue: DirectValue },
+            { field: "host", title: "Host", show: false, getValue: DirectValue },
+            { field: "server", title: "Server", show: false, getValue: DirectValue },
+            { field: "hostPath", title: "Host Path", show: true, getValue: DirectValue },
+            { field: "displayName", title: "Display Name", show: true, getValue: DirectValue },
+            { field: "alertState", title: "Alert State", show: true, getValue: renderedAlert },
+            {
+                field: "value", title: "Value", show: false, getValue: DirectValue
+            },
+            //{
+            //    field: "valueDisplay", title: "Value Display", show: false,
+            //    getValue: renderedValue
+            //},
+            //{ field: "valueColor", title: "value Color", show: false, getValue: DirectValue },
+            { field: "fullName", title: "Full Name", show: false, getValue: DirectValue },
+            { field: "monitorName", title: "Monitor Name", show: true, getValue: DirectValue },
+            { field: "ruleName", title: "Rule Name", show: false, getValue: DirectValue },
+            { field: "serviceName", title: "Service Name", show: false, getValue: DirectValue },
+            { field: "description", title: "Description", show: false, getValue: DirectValue },
+            //{ field: "modificationTimeDisplay", title: "Modification Time Display", show: true, getValue: DirectValue },
+            { field: "modificationTime", title: "Modification Time", show: true, getValue: DirectValue },
+            { field: "owner", title: "Owner", show: false, getValue: DirectValue },
+            { field: "location", title: "Location", show: false, getValue: DirectValue },
+            { field: "sourceConnector", title: "Connector ID", show: false, getValue: DirectValue },
+            { field: "inMaintenance", title: "In Maintenance", show: false, getValue: DirectValue },
+            { field: "isAvailable", title: "Is Available", show: false, getValue: DirectValue },
+//"isHidden": true,
+//"visibility": "Collapsed",
+//"opacity": 0,
+//"": "",
+//"": "",
+//"modificationTime": "0001-01-01T00:00:00.0000000+08:00",
+//"ageInSecond": 63595708675.529945,
+//"inMaintenance": false,
+//"isAvailable": null,
+//"alertState": -1,
+//"alertStateDesc": null,
+//"healthState": -1,
+//"value": "-1",
+//"rawData": "",
+//"url": "",
+        ]
 
+        vm.move = move;
+
+        //////////
+        function DirectValue($scope, row) {
+            var val = row[this.field] || '';
+            var color = row[this.field + "Color"];
+            var display = row[this.field + "Display"];
+            if (display) {
+                display = display + "(" + val + ")";
+            } else {
+                display = val;
+            }
+            var bgStyle = "";
+            if (color) {
+                bgStyle = " class='badge'  style='background-color: " + color + "'";
+            }
+            return "<span " + bgStyle + ">" + display + "</span>";
+        }
+        function renderedSelect($scope, row) {
+            //debugger;
+            //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+            var optionsplit = row[this.field].split(';');
+            //console.log("optionsplit" + optionsplit);
+            //return row[this.field].split(this.splitBy);
+            //return "<input type='text' class='form-control input-sm' ng-model='row[col.field]' />";
+            // | split(\";\")
+            //ng-options='o for o in row[col.field]'
+            return "<select class='form-control'  ng-model='group'  "
+                + "ng-options='val for val in row[col.field] | split:\"" + this.splitBy + "\"'  ng-init=\"group='" + optionsplit[0] + "'\" >"
+                + "<option value='' ng-show='false'></option>"
+                + " </select>";
+        }
+        function renderedValue($scope, row) {
+            //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+            //debugger;
+            //if (new RegExp("value", "i").test(this.field)) {
+            return "<nobr> "
+                + "<span class='pull-right badge' style='background-color: " + row.valueColor + "'>"
+                + row.valueDisplay + "  </span> </nobr>";
+            //}
+            //var val = row[this.field] || '';
+            //return "<span>" + val + "</span>";
+        }
+        function renderedAlert($scope, row) {
+            //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+            //debugger;
+            return "<span class='pull-right badge' style='background-color: " + row.alertStateColor + "'>"
+                 + row.alertStateDesc + "(" + row.alertState + ")  </span>";
+        }
+        function renderedAlert($scope, row) {
+            //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+            //debugger;
+            return "<span class='pull-right badge' style='background-color: " + row.alertStateColor + "'>"
+                 + row.alertStateDesc + "(" + row.alertState + ")  </span>";
+        }
+
+        function interpolatedValue($scope, row) {
+            return this.interpolateExpr({
+                item: row
+            });
+        }
+
+        function move(column, currentIdx, value) {
+            debugger;
+
+            var newPosition = currentIdx + value;
+            if (newPosition >= vm.cols.length || newPosition < 0) {
+                return;
+            }
+            vm.cols[currentIdx] = vm.cols[newPosition];
+            vm.cols[newPosition] = column;
+        }
+
+        function ApiData(params) {
+            console.log("call ApiData");
+            vm.ApiConfig.page = params.page();
+            vm.ApiConfig.pagesize = params.count();
+
+            return apiService.query({
+                module: 'healthstate',
+                query: unescape($httpParamSerializer(vm.Filter)),
+                config: unescape($httpParamSerializer(vm.ApiConfig)),
+                
+            }, function (data, headersGetter) {
+                try {
+                    
+                    var pagination =
+                         JSON.parse(headersGetter()['x-pagination']);
+
+                    var total = pagination.totalCount ? pagination.totalCount : params.count();
+
+                    vm.query = unescape(pagination.currentPageLink);
+                    params.total(total);
+                }
+                catch (err) {
+                    vm.tableParams.page(1);
+                    debugger;
+                    console.log(err.name + ': "' + err.message + '" occurred when get data.');
+                }
+                return data;
+            }).$promise;
+            ;
+        };//ApiData;
+
+        vm.updateConfig = function (params) {
+            console.log("Update Config;");
+            console.log(vm.Filter);
+
+            vm.tableParams.page(1);
+
+            vm.tableParams.reload();
+        };
+    }; //fsdb Controller
+})();

@@ -62,9 +62,9 @@
           <FullPath>AlertView.sql</FullPath>
         </FileNode>
         <FileNode Name="EntityGroup.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>EntityGroup.sql</FullPath>
         </FileNode>
         <FileNode Name="Events.sql">
@@ -80,9 +80,9 @@
           <FullPath>fn_RuleView.sql</FullPath>
         </FileNode>
         <FileNode Name="Groups.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>Groups.sql</FullPath>
         </FileNode>
         <FileNode Name="HealthStateGauge.sql">
@@ -92,9 +92,9 @@
           <FullPath>HealthStateGauge.sql</FullPath>
         </FileNode>
         <FileNode Name="HealthStateGroup.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>HealthStateGroup.sql</FullPath>
         </FileNode>
         <FileNode Name="HealthStateSearch.sql">
@@ -205,16 +205,22 @@
           <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>Rules.sql</FullPath>
         </FileNode>
-        <FileNode Name="ScomPerformanceDataView.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:dashboard</AssociatedConnectionMoniker>
+        <FileNode Name="ScomGroup.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>ScomGroup.sql</FullPath>
+        </FileNode>
+        <FileNode Name="ScomPerformanceDataView.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>ScomPerformanceDataView.sql</FullPath>
         </FileNode>
         <FileNode Name="ScomStateView.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>ScomStateView.sql</FullPath>
         </FileNode>
         <FileNode Name="State.sql">

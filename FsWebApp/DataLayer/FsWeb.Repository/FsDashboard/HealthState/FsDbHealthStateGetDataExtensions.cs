@@ -1,0 +1,122 @@
+﻿namespace FsWeb.Repository.FsDashboard.HealthState
+{
+    #region
+
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using System.Reflection;
+    using System.Threading.Tasks;
+
+    using Foreshow.Helper;
+
+    using FsWeb.Repository.Nagios.Helpers;
+    using FsWeb.Repository.Netiq.Helpers;
+    using FsWeb.Repository.Scom.Helpers;
+
+    using global::FsDashboard.Model;
+
+    using log4net;
+
+    #endregion
+
+    public static class FsDbHealthStateGetDataExtensions
+    {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        /// <summary>
+        /// The get all fs db health state from repo.
+        /// </summary>
+        /// <param name="config">
+        /// The config.
+        /// </param>
+        /// <param name="webAppRepo"></param>
+        /// <returns>
+        /// The <see cref="FsDbHealthStateList"/>.
+        /// </returns>
+        public static FsDbHealthStateList GetAllFsDbHealthStateFromRepo(this IWebAppRepository webAppRepo)
+        {
+            var healthStateList = new FsDbHealthStateList();
+
+            foreach (var connector in webAppRepo.GetAllNagiosConfigs()
+                                                                    .Where(w => w.Active
+                                                                        && w.CollectHealthState))
+            {
+                Logger.Debug("Get Health From ".Add(connector.ConfigId));
+                healthStateList.AddRange(connector.GetHealthStateList(webAppRepo));
+            }
+
+            foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
+                                                                            .Where(w => w.Active
+                                                                                && w.CollectHealthState))
+            {
+                Logger.Debug("Get Health From ".Add(connector.ConfigId()));
+                healthStateList.AddRange(connector.GetDbHealthStateList(webAppRepo));
+            }
+
+            // Logger.Debug("GetAllFsDbHealthStateFromRepo:" + healthStateList.Count);
+            return healthStateList;
+        }
+
+        public static async Task<FsDbHealthStateList> GetAllFsDbHealthStateFromRepoAsync(this IWebAppRepository webAppRepo)
+        {
+            try
+            {
+                List<Task<FsDbHealthStateList>> allTask = new List<Task<FsDbHealthStateList>>();
+
+                var dataList = new FsDbHealthStateList();
+                foreach (
+                    var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectHealthState)
+                    )
+                {
+                    Logger.Debug("Get HealthState From ".Add(nagiosConnector.ConfigId));
+                    allTask.Add(nagiosConnector.GetDbHealthStateListAsync(webAppRepo));
+                }
+
+                foreach (
+                    var connector in
+                        webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectHealthState))
+                {
+                    Logger.Debug("Get HealthState From ".Add(connector.ConfigId()));
+                    allTask.Add(connector.GetDbHealthStateListAsync(webAppRepo));
+                }
+
+                foreach (
+                    var connector in
+                        webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectHealthState))
+                {
+                    //Logger.Debug("Get HealthState From ".Add(connector.ConfigId()));
+                    //allTask.Add(connector.Getdb(webAppRepo));
+                }
+
+                await Task.WhenAll(allTask);
+                try
+                {
+                    foreach (var task in allTask)
+                    {
+                        if (task.Result.IsNotNull())
+                        {
+                            dataList.AddRange(task.Result);
+                        }
+                    }
+                }
+                catch (Exception exp)
+                {
+                    Logger.Error("GetAllFsDbHealthStateFromRepoAsync Return Task Error: ", exp);
+                }
+
+                if (dataList.Any())
+                {
+                    return dataList;
+                }
+                Logger.Warn("No Data.");
+                return null;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllFsDbHealthStateFromRepoAsync: Error.", exp);
+                return null;
+            }
+        }
+
+    }
+}

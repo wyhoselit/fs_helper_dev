@@ -1,16 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FSHelper.Scom.Repository
+﻿namespace FSHelper.Scom.Repository
 {
+    #region
+
+    using System;
     using System.Data.Entity;
+    using System.Linq;
+    using System.Threading.Tasks;
 
     using Foreshow.Helper;
 
     using FSHelper.Scom.Model;
+
+    #endregion
 
     public partial class ScomRepository
     {
@@ -18,7 +19,7 @@ namespace FSHelper.Scom.Repository
         {
             try
             {
-                this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");    
+                this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");
 
                 var scomQuery = (from s in DataContext.States
                                  join m in DataContext.Monitors on s.MonitorId equals m.MonitorId
@@ -42,7 +43,7 @@ namespace FSHelper.Scom.Repository
                                              type = mDisplay.LTStringType,
                                              code = mDisplay.LanguageCode
                                          } into dTmp
-                                    from mDisplay in dTmp.DefaultIfEmpty()
+                                 from mDisplay in dTmp.DefaultIfEmpty()
                                  select
                                      new ScomHealthStateDataView
                                          {
@@ -62,38 +63,51 @@ namespace FSHelper.Scom.Repository
                                              TopLevelHostFullName = topEntity.FullName,
                                              EntityHealthState = s.HealthState,
                                              EntityStateLastModified = s.LastModified,
+                                             LastModified = s.LastModified,
                                              EntityInMaintenanceMode =
                                                  mm != null && mm.IsInMaintenanceMode,
                                              EntityMaintenanceModeLastModified =
                                                  mm == null ? new DateTime() : mm.LastModified,
                                              EntityIsAvailable = a != null && a.IsAvailable,
                                              EntityAvailabilityLastModified =
-                                                 a == null ? new DateTime() : a.LastModified,
+                                                 a == null ? new DateTime() : a.LastModified
                                          });
-                    
+
                 var scomResult = await scomQuery.ToListAsync();
                 if (scomResult.IsNotNull() && scomResult.Any())
                 {
                     var stateData = (from state in scomResult
-                                    join g in GetTopLevelHostGroups on state.TopLevelHostEntityId equals g.TopLevelHostId
-                                        into gtmp
-                                    from g in gtmp.DefaultIfEmpty()
-                                    select ((Func<ScomHealthStateDataView>)(() =>
-                                    {
-                                        
-                                        state.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
+                                     join g in GetTopLevelHostGroups on state.TopLevelHostEntityId equals
+                                         g.TopLevelHostId into gtmp
+                                     from g in gtmp.DefaultIfEmpty()
+                                     select ((Func<ScomHealthStateDataView>)(() =>
+                                         {
+                                             state.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
 
-                                        state.EntityStateLastModified =
-                                            DateTime.SpecifyKind(state.EntityStateLastModified, DateTimeKind.Utc)
-                                                .ToLocalTime();
-                                        state.EntityMaintenanceModeLastModified =
-                                            DateTime.SpecifyKind(
-                                                state.EntityMaintenanceModeLastModified,
-                                                DateTimeKind.Utc).ToLocalTime();
-                                        state.LastModified =
-                                            DateTime.SpecifyKind(state.LastModified, DateTimeKind.Utc).ToLocalTime();
-                                        return state;
-                                    }))()).ToList();
+                                             state.EntityStateLastModified =
+                                                 DateTime.SpecifyKind(state.EntityStateLastModified, DateTimeKind.Utc)
+                                                     .ToLocalTime();
+                                             state.EntityMaintenanceModeLastModified =
+                                                 DateTime.SpecifyKind(
+                                                     state.EntityMaintenanceModeLastModified,
+                                                     DateTimeKind.Utc).ToLocalTime();
+                                             state.EntityAvailabilityLastModified =
+                                                 DateTime.SpecifyKind(
+                                                     state.EntityAvailabilityLastModified,
+                                                     DateTimeKind.Utc).ToLocalTime();
+
+                                             state.LastModified = 
+                                                 new DateTime[]
+                                             {
+                                                 DateTime.SpecifyKind(state.LastModified, DateTimeKind.Utc)
+                                                     .ToLocalTime(),
+                                                 state.EntityStateLastModified,
+                                                 state.EntityMaintenanceModeLastModified ,
+                                                 state.EntityAvailabilityLastModified
+                                             }.Max();
+                                                 
+                                             return state;
+                                         }))()).ToList();
 
                     var stateDatas = new ScomHealthStateDataViews(stateData);
                     Logger.Debug("Get Health State Data From Db. # " + stateDatas.Count);

@@ -1,73 +1,89 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsHelper.Netiq.Repository.Helpers
+﻿namespace FsHelper.Netiq.Repository.Helpers
 {
+    #region
+
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+
     using Foreshow.Helper;
 
     using FsHelper.Netiq.Model;
     using FsHelper.Netiq.Model.NetiqDb;
 
+    #endregion
+
     public static class NetiqDbExtensions
     {
         public static bool InMaintainanceMode(this int objStatus)
         {
-            return (objStatus & 0x00004000) > 0 ||
-                     (objStatus & 0x00000100) > 0
-                ;
+            return (objStatus & 0x00004000) > 0 || (objStatus & 0x00000100) > 0;
             //http://www.tutorialspoint.com/csharp/csharp_bitwise_operators.htm
-    //        'TODO: need to handle sched_maintmode ks as well
-    //        elseif nStatus and &H80000000 Then
-    //    szImage = "unix"
-    //    szObjectLink = "ComputerDetailsFrame.asp?ObjID="&nObjID& "&RootSrvObjID=" & nObjID
-    //else
-    //    szImage = "ic_comp"        
-    //    szObjectLink = "ComputerDetailsFrame.asp?ObjID="&nObjID& "&RootSrvObjID=" & nObjID
-    //End if
+            //        'TODO: need to handle sched_maintmode ks as well
+            //        elseif nStatus and &H80000000 Then
+            //    szImage = "unix"
+            //    szObjectLink = "ComputerDetailsFrame.asp?ObjID="&nObjID& "&RootSrvObjID=" & nObjID
+            //else
+            //    szImage = "ic_comp"        
+            //    szObjectLink = "ComputerDetailsFrame.asp?ObjID="&nObjID& "&RootSrvObjID=" & nObjID
+            //End if
             //http://www.jdejong.net/tools/hexbindec.php
             //MC_MACHINE_BLACKOUT = &H00004000  100000000000000 16384
             //MC_MACHINE_SCHED_MACHINE_MAINT = &H00000100 100000000 256
             //MC_MACHINE_SCHED_SERVER_MAINT = &H00000200  1000000000 512
 
-    //if (nStatus and MC_MACHINE_BLACKOUT) or (nStatus and MC_MACHINE_SCHED_MACHINE_MAINT) Then
-    //    szImage = "ic_comp_maintenance"
-    //else
-    //    if (nStatus and MC_MACHINE_SCHED_SERVER_MAINT) 	Then
-    //        szImage = "ic_comp_clock"
-    //    End if
-    //End if
+            //if (nStatus and MC_MACHINE_BLACKOUT) or (nStatus and MC_MACHINE_SCHED_MACHINE_MAINT) Then
+            //    szImage = "ic_comp_maintenance"
+            //else
+            //    if (nStatus and MC_MACHINE_SCHED_SERVER_MAINT) 	Then
+            //        szImage = "ic_comp_clock"
+            //    End if
+            //End if
         }
-
 
         public static string GetEventStatus(this int eStatus)
         {
             return null;
-        //            if Session("eventlist_open") Then
+            //            if Session("eventlist_open") Then
             //    szCondition = szCondition & " or e.Status&0xFF=0" 255
-        //End if
-        //if Session("eventlist_acknowledged") Then
-        //    szCondition = szCondition & " or e.Status&0xFF=1"
-        //End if
-        //if Session("eventlist_closed") Then
-        //    szCondition = szCondition & " or e.Status&0xFF=2"
+            //End if
+            //if Session("eventlist_acknowledged") Then
+            //    szCondition = szCondition & " or e.Status&0xFF=1"
+            //End if
+            //if Session("eventlist_closed") Then
+            //    szCondition = szCondition & " or e.Status&0xFF=2"
         }
+
         public static string GetJobStatus(this int? jobstatus)
         {
-            if (!jobstatus.HasValue) return "NA";
+            if (!jobstatus.HasValue)
+            {
+                return "NA";
+            }
 
-            if ((jobstatus & 0x1) > 0) return "Running"; //1
-            if((jobstatus & 0x2) > 0 
-                || (jobstatus & 0x8) >0
-                ||(jobstatus & 0x20) > 0
-                || (jobstatus & 0x100) > 0 //0x100 04
-                ) return "Pending";
+            if ((jobstatus & 0x1) > 0)
+            {
+                return "Running"; //1
+            }
+            if ((jobstatus & 0x2) > 0 || (jobstatus & 0x8) > 0 || (jobstatus & 0x20) > 0 || (jobstatus & 0x100) > 0
+                //0x100 04
+                )
+            {
+                return "Pending";
+            }
 
-            if ((jobstatus & 0x4) > 0 || (jobstatus & 0x40) > 0) return "Stopped";
-            if ((jobstatus & 0x10) > 0) return "Closed";
-            if ((jobstatus & 0x80) > 0) return "Error";
+            if ((jobstatus & 0x4) > 0 || (jobstatus & 0x40) > 0)
+            {
+                return "Stopped";
+            }
+            if ((jobstatus & 0x10) > 0)
+            {
+                return "Closed";
+            }
+            if ((jobstatus & 0x80) > 0)
+            {
+                return "Error";
+            }
 
             return "NA";
             //            if (Session("joblist_running")) Then		
@@ -91,18 +107,18 @@ namespace FsHelper.Netiq.Repository.Helpers
         public static NetiqPerformanceDataViews ToNetiqPerformanceDataViews(
             this IEnumerable<NetiqDbPerformanceView> dbPerfList)
         {
-            return new NetiqPerformanceDataViews(dbPerfList
-                    .Select(s => s.ToNetiqPerformanceDataView())
-                    ); 
+            return new NetiqPerformanceDataViews(dbPerfList.Select(s => s.ToNetiqPerformanceDataView()));
         }
 
         public static DateTime GetNetiqLocalTime(this int unixTime, int? activebias)
         {
-            activebias = (activebias.IsNull()) ? 0: activebias;
-            if(unixTime.IsNull()) return new DateTime();
-            double localUnixTime = (double) (unixTime - activebias);
+            activebias = (activebias.IsNull()) ? 0 : activebias;
+            if (unixTime.IsNull())
+            {
+                return new DateTime();
+            }
+            double localUnixTime = (double)(unixTime - activebias);
             return localUnixTime.UnixTimestampToDateTime();
-
         }
 
         public static NetiqPerformanceDataView ToNetiqPerformanceDataView(this NetiqDbPerformanceView dbPerfView)
@@ -113,7 +129,9 @@ namespace FsHelper.Netiq.Repository.Helpers
                            JobID = dbPerfView.DataHeader.JobID,
                            JobStatus = dbPerfView.Job.Status,
                            JobStatusView = dbPerfView.Job.Status.GetJobStatus(),
-                           JobLastRunTime = dbPerfView.Job.LastRunTime.Value.GetNetiqLocalTime(dbPerfView.VTimezone.activebias) ,
+                           JobLastRunTime =
+                               dbPerfView.Job.LastRunTime.Value.GetNetiqLocalTime(
+                                   dbPerfView.VTimezone.activebias),
                            RawKSName = dbPerfView.VDataHeader.RawKSName,
                            ModKSName = dbPerfView.VDataHeader.ModKSName,
                            ModLegend = dbPerfView.VDataHeader.ModLegend,
@@ -125,8 +143,9 @@ namespace FsHelper.Netiq.Repository.Helpers
                            InMaintenanceMode = dbPerfView.Object.Status.InMaintainanceMode(),
                            MachineObjID = dbPerfView.VDataHeader.MachineObjID,
                            ObjID = dbPerfView.VDataHeader.ObjID,
-                           ModificationTime =dbPerfView.VDataHeader.ModificationTime.GetNetiqLocalTime(dbPerfView.VTimezone.activebias) 
-                           ,
+                           ModificationTime =
+                               dbPerfView.VDataHeader.ModificationTime.GetNetiqLocalTime(
+                                   dbPerfView.VTimezone.activebias),
                            StreamName = dbPerfView.DataHeader.StreamName,
                            LastVal = dbPerfView.DataHeader.LastVal,
                            Interval = dbPerfView.DataHeader.Interval,
