@@ -5,10 +5,10 @@
         .module('app-fsDashboard')
         .controller('fsdbHealthStateController', fsdbHealthStateController);
 
-    fsdbHealthStateController.$inject = ['$http', '$httpParamSerializer', "NgTableParams", "apiService"];
+    fsdbHealthStateController.$inject = ['$http', '$filter', '$httpParamSerializer', "NgTableParams", "apiService"];
 
     //function fsdbController($location,$http) {
-    function fsdbHealthStateController($http, $httpParamSerializer, NgTableParams, apiService) {
+    function fsdbHealthStateController($http, $filter, $httpParamSerializer, NgTableParams, apiService) {
         /* jshint validthis:true */
         var vm = this;
 
@@ -23,7 +23,12 @@
         }, {
             getData: ApiData
         });
-
+        //var array = [];
+        //for (var key in $scope.data) {
+        //    var test = {};
+        //    test[key] = $scope.data[key];
+        //    array.push(test);
+        //}
         vm.cols = [
             { field: "group", title: "Group", show: true, getValue: renderedSelect, splitBy: ";" },
             { field: "hostAlias", title: "Host Alias", show: true, getValue: DirectValue },
@@ -74,18 +79,43 @@
         //////////
         function DirectValue($scope, row) {
             var val = row[this.field] || '';
+
             var color = row[this.field + "Color"];
             var display = row[this.field + "Display"];
-            if (display) {
-                display = display + "(" + val + ")";
-            } else {
+            var tooltipEnable = true;
+            if (!display) {
                 display = val;
+                tooltipEnable = false;
+            }
+            var pullright = "";
+            if (!isNaN(val) && angular.isNumber(val)) {
+                pullright = " pull-right "
             }
             var bgStyle = "";
             if (color) {
-                bgStyle = " class='badge'  style='background-color: " + color + "'";
+                bgStyle = " class='badge" + pullright + "'  style='background-color: " + color + "'";
             }
-            return "<span " + bgStyle + ">" + display + "</span>";
+            var parsedDate = Date.parse(val);
+
+            // You want to check again for !isNaN(parsedDate) here because Dates can be converted
+            // to numbers, but a failed Date parse will not.
+            if (isNaN(val) && !isNaN(parsedDate)) {
+                try {
+                    val = $filter('date')(val, 'MM-dd-yyyy HH:mm');
+                } catch (err) {
+                    debugger;
+                    console.log(err.name + ': "' + err.message + '" occurred when filter date.');
+                }
+            }
+
+            var limit = 30;
+            //debugger;
+            if (angular.isString(display) && display.length > limit + 3) {
+                display = $filter('limitTo')(display, limit) + "..."
+
+                tooltipEnable = true;
+            }
+            return "<span " + bgStyle + " data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
         }
         function renderedSelect($scope, row) {
             //debugger;
@@ -115,16 +145,9 @@
         function renderedAlert($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
-            return "<span class='pull-right badge' style='background-color: " + row.alertStateColor + "'>"
-                 + row.alertStateDesc + "(" + row.alertState + ")  </span>";
+            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='background-color: " + row.alertStateColor + "'>"
+                 + row.alertStateDesc + "  </span>";
         }
-        function renderedAlert($scope, row) {
-            //console.log("RenderValue " + row.valueDisplay + row.valueColor);
-            //debugger;
-            return "<span class='pull-right badge' style='background-color: " + row.alertStateColor + "'>"
-                 + row.alertStateDesc + "(" + row.alertState + ")  </span>";
-        }
-
         function interpolatedValue($scope, row) {
             return this.interpolateExpr({
                 item: row
@@ -151,10 +174,8 @@
                 module: 'healthstate',
                 query: unescape($httpParamSerializer(vm.Filter)),
                 config: unescape($httpParamSerializer(vm.ApiConfig)),
-                
             }, function (data, headersGetter) {
                 try {
-                    
                     var pagination =
                          JSON.parse(headersGetter()['x-pagination']);
 
@@ -168,6 +189,8 @@
                     debugger;
                     console.log(err.name + ': "' + err.message + '" occurred when get data.');
                 }
+                console.log("call ApiData Done");
+                console.log(params.url());
                 return data;
             }).$promise;
             ;

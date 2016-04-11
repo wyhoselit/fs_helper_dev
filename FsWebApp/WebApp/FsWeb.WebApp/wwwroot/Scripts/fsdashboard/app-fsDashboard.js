@@ -15,6 +15,7 @@
         "ngTable",
         "xeditable", // https://vitalets.github.io/angular-xeditable/
         'cgBusy', // https://github.com/cgross/angular-busy
+        'mgcrea.ngStrap',
         //"ngTableDemos"
     ])
         .config(['$routeProvider', function ($routeProvider) {

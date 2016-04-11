@@ -7,7 +7,7 @@
         .module('app-webAppConfig')
         .controller("nagiosManageController", nagiosManageController);
 
-    function nagiosManageController($routeParams, $http, $scope, $uibModal, $q) {
+    function nagiosManageController($routeParams,$filter, $http, $scope, $uibModal, $q) {
 
         var vm = this;
 
@@ -108,9 +108,9 @@
            vm.NagiosConnector.numberOfStatus = parseFloat(vm.NagiosConnector.numberOfStatus);
            vm.totalNumberData = vm.NagiosConnector.numberOfPerformance + vm.NagiosConnector.numberOfStatus;
            console.log("Total: " + vm.totalNumberData)
-           vm.statusPercent = 100 * vm.NagiosConnector.numberOfStatus / vm.totalNumberData;
+           vm.statusPercent = $filter('number')(100 * vm.NagiosConnector.numberOfStatus / vm.totalNumberData, 0);
            console.log("Status: " + vm.statusPercent)
-            vm.perfPercent = 100 * vm.NagiosConnector.numberOfPerformance / vm.totalNumberData;
+           vm.perfPercent = $filter('number')(100 * vm.NagiosConnector.numberOfPerformance / vm.totalNumberData, 0);
        }
 
        var url = "/api/config/nagios";

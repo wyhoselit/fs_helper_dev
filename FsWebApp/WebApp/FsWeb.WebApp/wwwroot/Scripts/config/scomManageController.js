@@ -7,10 +7,9 @@
         .module('app-webAppConfig')
         .controller("scomManageController", scomManageController);
 
-    function scomManageController($routeParams, $http, $scope,  $q) {
-
+    function scomManageController($routeParams, $filter, $http, $scope, $q) {
         var vm = this;
-        
+
         vm.id = $routeParams.id;
         vm.scomConnector = {};
         vm.scomFilters = [];
@@ -35,16 +34,16 @@
 
         var urlBase = "/api/config/scom/" + vm.id;
         var urlFilter = "/api/config/scom/" + vm.id + "/filters";
-        vm.getConfig = $http.get(urlBase, {cache: false});
-        vm.getFilter = $http.get(urlBase +"/filters", {cache: false});
+        vm.getConfig = $http.get(urlBase, { cache: false });
+        vm.getFilter = $http.get(urlBase + "/filters", { cache: false });
         $q.all([vm.getConfig
             //, vm.getFilter
-            ])
-            .then( function(responses){
+        ])
+            .then(function (responses) {
                 //config
                 angular.copy(responses[0].data, vm.scomConnector);
                 //vm.CheckConnection();
-                       vm.SummaryData();
+                vm.SummaryData();
                 //filter
                 if (responses[1]) {
                     angular.forEach(responses[1].data, function (value, key) {
@@ -52,24 +51,20 @@
                         vm.scomFilters.push(value);
                     });
                 }
-                       
-
-            }, function(errors){
+            }, function (errors) {
                 //config
-                
+
                 vm.errorMessage = "Get Config Message: " + errors[0];
                 //connection state
-               
+
                 //filter
                 if (error[1]) {
                     vm.errorMessage += "\nFailed to load Scom Filter" + errors[1].message;
-
                 }
-                
             }
-            
+
             )
-            .finally(function(){
+            .finally(function () {
                 vm.isBusy = false;
             });
 
@@ -82,7 +77,7 @@
         //                    angular.copy(response.data, vm.scomConnector);
         //                    vm.SummaryData();
         //                }
-                       
+
         //            }, function (error) {
         //                //Failure
         //                vm.errorMessage = "Failed to Get Configuration." + error;
@@ -92,61 +87,60 @@
         //                });
         //}
 
-        
-       // vm.CheckConnection = function () {
-       //     vm.isBusy = true;
-       //     $http.get(urlBase+"/configtest", {cache: false})
-       //             .then(function (response) {
-       //                 //Success
-       //                 angular.copy(response.data, vm.connectionStatus);
-       //                 vm.connectionStatus.checktime = new Date();
-       //                 //vm.GetConfig();
-       //             }, function (error) {
-       //                 //Failure
-       //                 vm.errorMessage = "Failed to Check Connection." + error;
-       //             }
-       //                 ).finally(function () {
-       //                     vm.isBusy = false;
-       //                 });
-       // }
-       vm.SummaryData = function () {
-           vm.scomConnector.numberOfPerformance = parseFloat(vm.scomConnector.numberOfPerformance);
-           vm.scomConnector.numberOfStatus = parseFloat(vm.scomConnector.numberOfStatus);
-           vm.totalNumberData = vm.scomConnector.numberOfPerformance + vm.scomConnector.numberOfStatus;
-           console.log("Total: " + vm.totalNumberData)
-           vm.statusPercent = 100 * vm.scomConnector.numberOfStatus / vm.totalNumberData;
-           console.log("Status: " + vm.statusPercent)
-            vm.perfPercent = 100 * vm.scomConnector.numberOfPerformance / vm.totalNumberData;
-       }
+        // vm.CheckConnection = function () {
+        //     vm.isBusy = true;
+        //     $http.get(urlBase+"/configtest", {cache: false})
+        //             .then(function (response) {
+        //                 //Success
+        //                 angular.copy(response.data, vm.connectionStatus);
+        //                 vm.connectionStatus.checktime = new Date();
+        //                 //vm.GetConfig();
+        //             }, function (error) {
+        //                 //Failure
+        //                 vm.errorMessage = "Failed to Check Connection." + error;
+        //             }
+        //                 ).finally(function () {
+        //                     vm.isBusy = false;
+        //                 });
+        // }
+        vm.SummaryData = function () {
+            vm.scomConnector.numberOfPerformance = parseFloat(vm.scomConnector.numberOfPerformance);
+            vm.scomConnector.numberOfStatus = parseFloat(vm.scomConnector.numberOfStatus);
+            vm.totalNumberData = vm.scomConnector.numberOfPerformance + vm.scomConnector.numberOfStatus;
+            console.log("Total: " + vm.totalNumberData)
+            vm.statusPercent = $filter('number')((100 * vm.scomConnector.numberOfStatus / vm.totalNumberData), 0);
+            console.log("Status: " + vm.statusPercent)
+            vm.perfPercent = $filter('number')((100 * vm.scomConnector.numberOfPerformance / vm.totalNumberData), 0);
+        }
 
-       var url = "/api/config/scom";
-       vm.updateScom = function () {
-           vm.isBusy = true;
-           vm.errorMessage = "";
-           vm.optMessage = {}; //reset;
-           console.log("Update Scom.");
+        var url = "/api/config/scom";
+        vm.updateScom = function () {
+            vm.isBusy = true;
+            vm.errorMessage = "";
+            vm.optMessage = {}; //reset;
+            console.log("Update Scom.");
 
-           $http.post(url, vm.scomConnector)
-               .then(function (response) {
-                   //success
-                   vm.message = response.data.message;
-                   console.log("Update Scom." + response.data.message );
-                   vm.scomConnector = response.data.data;
-                   vm.optMessage = response.data;
-                   vm.SummaryData();
-                   //vm.CheckConnection();
-                   //http://mgcrea.github.io/angular-strap/#/alerts
-               },
-               function (error) {
-                   //failure
-                   console.log("Update Scom Error." + error.message);
-                   vm.optMessage = error.data;
-               })
-               .finally(function () {
-                   vm.isBusy = false;
-               }
-               );
-       };
+            $http.post(url, vm.scomConnector)
+                .then(function (response) {
+                    //success
+                    vm.message = response.data.message;
+                    console.log("Update Scom." + response.data.message);
+                    vm.scomConnector = response.data.data;
+                    vm.optMessage = response.data;
+                    vm.SummaryData();
+                    //vm.CheckConnection();
+                    //http://mgcrea.github.io/angular-strap/#/alerts
+                },
+                function (error) {
+                    //failure
+                    console.log("Update Scom Error." + error.message);
+                    vm.optMessage = error.data;
+                })
+                .finally(function () {
+                    vm.isBusy = false;
+                }
+                );
+        };
 
         vm.addFunction = function () {
             vm.isBusy = true;
@@ -169,7 +163,6 @@
         };
 
         vm.sortOptions = {
-
             //restrict move across columns. move only within column.
             /*accept: function (sourceItemHandleScope, destSortableScope) {
              return sourceItemHandleScope.itemScope.sortableScope.$id === destSortableScope.$id;
@@ -201,6 +194,4 @@
             });
         }
     }
-
-    
 })();

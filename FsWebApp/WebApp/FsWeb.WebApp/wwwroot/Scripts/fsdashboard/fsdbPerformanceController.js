@@ -5,10 +5,10 @@
         .module('app-fsDashboard')
         .controller('fsdbPerformanceController', fsdbPerformanceController);
 
-    fsdbPerformanceController.$inject = ['$http', '$httpParamSerializer', "NgTableParams", "apiService"];
+    fsdbPerformanceController.$inject = ['$http', '$filter', '$httpParamSerializer', "NgTableParams", "apiService"];
 
     //function fsdbController($location,$http) {
-    function fsdbPerformanceController($http, $httpParamSerializer, NgTableParams, apiService) {
+    function fsdbPerformanceController($http, $filter,$httpParamSerializer, NgTableParams, apiService) {
         /* jshint validthis:true */
         var vm = this;
 
@@ -76,16 +76,41 @@
             var val = row[this.field] || '';
             var color = row[this.field + "Color"];
             var display = row[this.field + "Display"];
-            if (display) {
-                display = display + "(" + val + ")";
-            } else {
+            var tooltipEnable = true;
+            if (!display) {
                 display = val;
+                tooltipEnable = false;
+            }
+            var pullright = "";
+            if (!isNaN(val) && angular.isNumber(val)) {
+                pullright = " pull-right "
             }
             var bgStyle = "";
             if (color) {
-                bgStyle = " class='badge'  style='background-color: " + color + "'";
+                bgStyle = " class='badge" + pullright + "'  style='background-color: " + color + "'";
             }
-            return "<span " + bgStyle + ">" + display + "</span>";
+            var parsedDate = Date.parse(val);
+
+            // You want to check again for !isNaN(parsedDate) here because Dates can be converted
+            // to numbers, but a failed Date parse will not.
+            if (isNaN(val) && !isNaN(parsedDate)) {
+                try{
+                    val = $filter('date')(val, 'MM-dd-yyyy HH:mm');
+                } catch (err) {
+                    debugger;
+                    console.log(err.name + ': "' + err.message + '" occurred when filter date.');
+                }
+            }
+
+            var limit = 30;
+            //debugger;
+            if (angular.isString(display) && display.length > limit + 3) {
+                display = $filter('limitTo')(display, limit) + "..."
+
+                tooltipEnable = true;
+            }
+            return "<span " + bgStyle + " bs-tooltip data-placement='bottom-left' data-type='info'  data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
+
         }
         function renderedSelect($scope, row) {
             //debugger;
@@ -111,8 +136,8 @@
         function renderedAlert($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
-            return "<span class='pull-right badge' style='background-color: " + row.alertStateColor + "'>"
-                 + row.alertStateDesc + "(" + row.alertState + ")  </span>";
+            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='background-color: " + row.alertStateColor + "'>"
+                 + row.alertStateDesc + "  </span>";
         }
         function interpolatedValue($scope, row) {
             return this.interpolateExpr({
@@ -150,6 +175,8 @@
                     vm.tableParams.page(1);
                     console.log(err.name + ': "' + err.message + '" occurred when get data.');
                 }
+                console.log("call ApiData Done");
+                console.log(params.url());
                 return data;
             }).$promise
             ;
