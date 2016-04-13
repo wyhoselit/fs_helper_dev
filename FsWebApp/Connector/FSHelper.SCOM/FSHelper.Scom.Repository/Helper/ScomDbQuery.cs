@@ -92,6 +92,7 @@
                                                                                                           FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
                                                        GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
                         //dbo.fn_ManagedTypeId_Group() D0B32736-5344-2FCC-74B3-F72DC64EF572
+                        
                         var data = DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToList();
 
                         //txn.Complete();

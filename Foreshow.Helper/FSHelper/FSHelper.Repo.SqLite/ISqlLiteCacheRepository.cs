@@ -39,5 +39,7 @@
             where T : class, new();
 
         OperationStatus SaveCacheHistory(Object cacheObj);
+
+        T GetLast<T>(Func<T> getItemCallBack, object dependsOn) where T : class, new();
     }
 }

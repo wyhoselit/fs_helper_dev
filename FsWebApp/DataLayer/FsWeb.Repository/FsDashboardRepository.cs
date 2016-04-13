@@ -5,6 +5,7 @@
     using System;
     using System.Collections.Generic;
     using System.Reflection;
+    using System.Threading;
     using System.Threading.Tasks;
     using System.Timers;
 
@@ -15,6 +16,8 @@
 
     using log4net;
 
+    using Timer = System.Timers.Timer;
+
     #endregion
 
     public partial class FsDashboardRepository : IFsDashboardRepository
@@ -22,6 +25,8 @@
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private static readonly object CacheLockObject = new object();
+
+        private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
         private static IWebAppRepository _webAppRepo;
 
@@ -75,10 +80,9 @@
                         var perfTask =
                             _dashboardEngine.GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan.FromSeconds(cacheSec));
                         
-
-                        //var perfTask = Task.Run(() => _dashboardEngine.GetAllFsDbPerformanceList);
-                        var stateTask = Task.Run(() => _dashboardEngine.GetAllFsDbHealthStateList);
-
+                        var stateTask =
+                            _dashboardEngine.GetFsDbHealthStateFromSqliteCacheAsync(TimeSpan.FromSeconds(cacheSec));
+                            
                         Task.WhenAll(perfTask, stateTask);
                         var allPerf = perfTask.Result;
                         var allHealth = stateTask.Result;

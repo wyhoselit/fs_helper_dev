@@ -86,7 +86,7 @@
         {
             get
             {
-                return _scomConfiguration.ScomDb.ToSqlConnectionString();
+                return  _scomConfiguration.ScomDb.ToSqlConnectionString();
             }
         }
 

@@ -5,6 +5,7 @@
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using System.Threading;
     using System.Threading.Tasks;
 
     using Foreshow.Helper;
@@ -17,6 +18,7 @@
 
     public partial class FsDashboardEngine
     {
+        private SemaphoreSlim semaphoreSlimHealthState = new SemaphoreSlim(1);
         /// <summary>
         ///     Gets the get all fs db health state list.
         /// </summary>
@@ -107,8 +109,12 @@
 
         public async Task<FsDbHealthStateList> GetFsDbHealthStateFromSqliteCacheAsync(TimeSpan cacheTime)
         {
+
+            await semaphoreSlimHealthState.WaitAsync();
+                
             try
             {
+                
                 return await _sqLiteCache.GetAsync(
                     () =>
                         {
@@ -122,6 +128,10 @@
             catch (Exception exp)
             {
                 Logger.Error("GetFsDbHealthStateFromSqliteCacheAsync Error.", exp);
+            }
+            finally
+            {
+                semaphoreSlimHealthState.Release();
             }
             return null;
         }

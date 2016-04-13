@@ -44,6 +44,11 @@ namespace FsWeb.Repository.Scom.Helpers
                     //Todo: get filter from webappRepo.
 
                     var filters = new List<ScomPerformanceDataFilter>();
+                    //for fpg 
+                    //filters.Add(new ScomPerformanceDataFilter()
+                    //                {
+                    //                   ObjectName  = "Processor Memory LogicalDisk"
+                    //                });
                     var perfData = await scomEngine.GetAllScomPerformanceAsync(filters);
                     if (perfData.IsNotNull() && perfData.Any())
                     {

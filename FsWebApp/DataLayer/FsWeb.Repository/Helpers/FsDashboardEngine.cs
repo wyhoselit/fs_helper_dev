@@ -14,6 +14,7 @@ namespace FsWeb.Repository.Helpers
     using System;
     using System.ComponentModel;
     using System.Reflection;
+    using System.Threading;
 
     using Foreshow.Helper;
 
@@ -41,6 +42,7 @@ namespace FsWeb.Repository.Helpers
         ///     The _cache data.
         /// </summary>
         private static ICache _cacheData = new InMemoryCache();
+
 
         private bool isDataChanged;
 

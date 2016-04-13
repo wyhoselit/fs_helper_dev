@@ -5,6 +5,7 @@
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using System.Threading;
     using System.Threading.Tasks;
 
     using Foreshow.Helper;
@@ -17,6 +18,7 @@
 
     public partial class FsDashboardEngine
     {
+        private SemaphoreSlim semaphoreSlimPerformance = new SemaphoreSlim(1);
         /// <summary>
         ///     Gets the get all fs db performance list.
         /// </summary>
@@ -113,6 +115,8 @@
 
         public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan cacheTime)
         {
+            await semaphoreSlimPerformance.WaitAsync();
+                
             try
             {
                 return await _sqLiteCache.GetAsync(
@@ -129,7 +133,13 @@
             {
                 Logger.Error("GetFsDbPerformanceFromSqliteCacheAsync Error.", exp);
             }
+            finally
+            {
+                semaphoreSlimPerformance.Release();
+            }
             return null;
         }
+
+
     }
 }

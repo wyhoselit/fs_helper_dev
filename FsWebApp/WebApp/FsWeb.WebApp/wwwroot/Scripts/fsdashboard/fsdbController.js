@@ -45,6 +45,7 @@
 
                                                                 vm.fsdbConfig = response.data.data;
                                                                 vm.fsdbConfig.repocacheminute = parseInt(vm.fsdbConfig.repocacheminute, 10);
+                                                                vm.fsdbConfig.autoupdateratesec = parseInt(vm.fsdbConfig.autoupdateratesec, 10);
                                                             },
                                                             function (error) {
                                                                 vm.optMessage = error.data;

@@ -45,9 +45,11 @@ namespace FSHelper.Repo.SqLite
 
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
-
-        public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
-            where T : class, new()
+        public async Task<T> GetAsync<T>(
+            Func<Task<T>> getItemCallback,
+            object dependsOn,
+            TimeSpan duration,
+            bool dataChanged = false) where T : class, new()
         {
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
             string cacheKey = GetCacheKey(getItemCallback, dependsOn);
@@ -69,12 +71,11 @@ namespace FSHelper.Repo.SqLite
                 {
                     semaphoreSlim.Release();
                 }
-
             }
             return item;
-            
         }
 
+        
         /// <summary>
         ///     The get or set.
         /// </summary>
@@ -116,6 +117,13 @@ namespace FSHelper.Repo.SqLite
             }
 
             return item;
+        }
+
+        public T GetLast<T>(Func<T> getItemCallBack, object dependsOn) where T : class, new()
+        {
+            string cacheKey = GetCacheKey(getItemCallBack, dependsOn);
+
+            return GetLastCacheData<T>(cacheKey) as T;
         }
 
         /// <summary>
@@ -195,7 +203,6 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
-
         private async Task<object> GetDbCacheDataAsync<T>(string cacheKey) where T : class, new()
         {
             try
@@ -203,8 +210,8 @@ namespace FSHelper.Repo.SqLite
                 var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
                 var allCache = await this.GetAllCacheHistoriesAsyncCache();
 
-                var thisCache = allCache
-                        .Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
+                var thisCache =
+                    allCache.Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
                         .OrderByDescending(o => o.CacheToDateTime)
                         .FirstOrDefault();
                 if (thisCache == null)
@@ -314,9 +321,8 @@ namespace FSHelper.Repo.SqLite
         public async Task<List<CacheHistory>> GetAllCacheHistoriesAsync()
         {
             Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
-            
-            Logger.Debug(
-                _configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
+
+            Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
 
             var cacheList = await DataContext.CacheHistory.ToListAsync();
             Logger.Debug("# of Cache: " + cacheList.Count);
@@ -325,11 +331,12 @@ namespace FSHelper.Repo.SqLite
 
         public async Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache()
         {
-            return await _cacheData.GetAsync(
-                () =>
-                    { return GetAllCacheHistoriesAsync(); },
-                _configuration.DbPath + this.GetType().FullName,
-                _configuration.CacheMemoryTimeSpan);
+            return
+                await
+                _cacheData.GetAsync(
+                    () => { return GetAllCacheHistoriesAsync(); },
+                    _configuration.DbPath + this.GetType().FullName,
+                    _configuration.CacheMemoryTimeSpan);
         }
 
         /// <summary>

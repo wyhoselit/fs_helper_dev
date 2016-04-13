@@ -7,7 +7,7 @@
         .module('app-webAppConfig')
         .controller("netiqManageController", netiqManageController);
 
-    function netiqManageController($routeParams, $http, $scope,  $q) {
+    function netiqManageController($routeParams, $filter, $http, $scope, $q) {
 
         var vm = this;
         
@@ -115,10 +115,15 @@
            vm.netiqConnector.numberOfPerformance = parseFloat(vm.netiqConnector.numberOfPerformance);
            vm.netiqConnector.numberOfStatus = parseFloat(vm.netiqConnector.numberOfStatus);
            vm.totalNumberData = vm.netiqConnector.numberOfPerformance + vm.netiqConnector.numberOfStatus;
-           console.log("Total: " + vm.totalNumberData)
-           vm.statusPercent = 100 * vm.netiqConnector.numberOfStatus / vm.totalNumberData;
-           console.log("Status: " + vm.statusPercent)
-            vm.perfPercent = 100 * vm.netiqConnector.numberOfPerformance / vm.totalNumberData;
+           try{
+               console.log("Total: " + vm.totalNumberData)
+               vm.statusPercent = $filter('number')((100 * vm.netiqConnector.numberOfStatus / vm.totalNumberData), 0);
+               console.log("Status: " + vm.statusPercent)
+               vm.perfPercent = $filter('number')((100 * vm.netiqConnector.numberOfPerformance / vm.totalNumberData), 0);
+           }
+           catch (err) {
+               console.log()
+           }
        }
 
        var url = "/api/config/netiq";

@@ -23,6 +23,7 @@
     public static class FsDbHealthStateGetDataExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         /// <summary>
         /// The get all fs db health state from repo.
         /// </summary>

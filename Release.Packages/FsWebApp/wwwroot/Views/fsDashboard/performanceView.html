@@ -1,231 +1,142 @@
 ﻿<div class="row">
     <div class="col-md-6">
-        <div class="box box-success box-solid">
-            <div class="box-header with-border">
-                <h3 class="box-title">Filters</h3>
-                <div class="box-tools pull-right">
-                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
-                        <i class="fa fa-minus"></i>
-                    </button>
-                </div>
-                <!-- /.box-tools -->
-            </div>
-            <!-- /.box-header -->
-            <div class="box-body">
-
-                <div class="box-footer no-padding">
-                    <ul class="nav nav-stacked">
-                        <li>
-                            <span class="">
-                                Group:
-                                <a href=" #"
-                                   editable-text="vm.Filter.group"
-                                   onaftersave="vm.updateConfig()">
-                                    {{ vm.Filter.group || 'empty' }}
-                                </a>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="">
-                                MonitorName: 
-                                    <a href=" #"
-                                       editable-text="vm.Filter.monitorName"
-                                       onaftersave="vm.updateConfig()">
-                                        {{ vm.Filter.monitorName || 'empty' }}
-                                    </a>
-                                </span>
-                        </li>
-                        <li>
-                            <span class="">
-                                Host:
-                                <a href=" #"
-                                   editable-text="vm.Filter.host"
-                                   onaftersave="vm.updateConfig()">
-                                    {{ vm.Filter.host || 'empty' }}
-                                </a>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="">
-                                Host Alias:
-                                <a href=" #"
-                                   editable-text="vm.Filter.hostAlias"
-                                   onaftersave="vm.updateConfig()">
-                                    {{ vm.Filter.hostAlias || 'empty' }}
-                                </a>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="">
-                                DisplayName:
-                                <a href=" #"
-                                   editable-text="vm.Filter.displayName"
-                                   onaftersave="vm.updateConfig()">
-                                    {{ vm.Filter.displayName || 'empty' }}
-                                </a>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="">
-                                Object Name:
-                                <a href=" #"
-                                   editable-text="vm.Filter.objectName"
-                                   onaftersave="vm.updateConfig()">
-                                    {{ vm.Filter.objectName || 'empty' }}
-                                </a>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="">
-                                Full Name:
-                                <a href=" #"
-                                   editable-text="vm.Filter.fullName"
-                                   onaftersave="vm.updateConfig()">
-                                    {{ vm.Filter.fullName || 'empty' }}
-                                </a>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="">
-                                Unit:
-                                <a href=" #"
-                                   editable-text="vm.Filter.unit"
-                                   onaftersave="vm.updateConfig()">
-                                    {{ vm.Filter.unit || 'empty' }}
-                                </a>
-                            </span>
-                        </li>
-                        <li>
-                            <span class="">
-                                Source Connector: 
-                                    <a href=" #"
-                                       editable-text="vm.Filter.sourceConnector"
-                                       onaftersave="vm.updateConfig()">
-                                        {{ vm.Filter.sourceConnector || 'empty' }}
-                                    </a>
-                                </span>
-                        </li>
-                        <li>
-                            <span class="">
-                                Split By:
-                                <a href=" #"
-                                   editable-text="vm.Filter.splitBy"
-                                   onaftersave="vm.updateConfig()">
-                                    {{ vm.Filter.splitBy || 'empty' }}
-                                </a>
-                            </span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <!-- /.box-body -->
-        </div>
-        <!-- /.box -->
-    </div>
-
-    <div class="col-md-5">
-        <div class="box box-success box-solid">
+        <div class="box box-success box-solid collapsed-box">
             <div class="box-header with-border">
                 <h3 class="box-title">Configuration</h3>
 
                 <div class="box-tools pull-right">
                     <button type="button" class="btn btn-box-tool" data-widget="collapse">
-                        <i class="fa fa-minus"></i>
+                        <i class="fa fa-plus"></i>
                     </button>
                 </div>
                 <!-- /.box-tools -->
             </div>
             <!-- /.box-header -->
             <div class="box-body">
-                        <div class="box-footer no-padding">
-                            <ul class="nav nav-stacked">
-                                <li>
-                                    <span class="">
-                                        Sort:
-                                        <a href=" #"
-                                           editable-text="vm.ApiConfig.sort"
-                                           onaftersave="vm.updateConfig()">
-                                            {{ vm.ApiConfig.sort || 'empty' }}
-                                        </a>
-                                    </span>
-                                </li>
-                                <!--<li>
-                                    <span class="">
-                                        page:
-                                        <a href=" #"
-                                           editable-text="vm.ApiConfig.page"
-                                           onaftersave="vm.updateConfig()">
-                                            {{ vm.ApiConfig.page || 'empty' }}
-                                        </a>
-                                    </span>
-                                </li>
-                                <li>
-                                    <span class="">
-                                        Page Size:
-                                        <a href=" #"
-                                           editable-text="vm.ApiConfig.pageSize"
-                                           onaftersave="vm.updateConfig()">
-                                            {{ vm.ApiConfig.pageSize || 'empty' }}
-                                        </a>
-                                    </span>
-                                </li>-->
-                                <li>
-                                    <span class="">
-                                        Formula:
-                                        <a href=" #"
-                                           editable-text="vm.ApiConfig.formula"
-                                           onaftersave="vm.updateConfig()">
-                                            {{ vm.ApiConfig.formula || 'empty' }}
-                                        </a>
-                                        (val or v) for Value
-                                    </span>
-                                </li>
-                                <li>
-                                    <span class="">
-                                        Replace:
-                                        <a href=" #"
-                                           editable-text="vm.ApiConfig.replace"
-                                           onaftersave="vm.updateConfig()">
-                                            {{ vm.ApiConfig.replace || 'empty' }}
-                                        </a>
-                                        <small>(.*?)\.*:$1,notuse,this:that</small>
-                                    </span>
-                                </li>
-                                <li>
-                                    <span class="">
-                                        Replace SplitBy:
-                                        <a href=" #"
-                                           editable-text="vm.ApiConfig.replaceSplit"
-                                           onaftersave="vm.updateConfig()">
-                                            {{ vm.ApiConfig.replaceSplit || 'empty' }}
-                                        </a>
-                                        default(||)
-                                    </span>
-                                </li>
+                <div class="box-footer no-padding">
+                    <ul class="nav nav-stacked">
+                        <li>
+                            <span class="">
+                                Sort:
+                                <a href=" #"
+                                   editable-text="vm.ApiConfig.sort"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.sort || 'empty' }}
+                                </a>
+                            </span>
+                        </li>
+                        <!--<li>
+                            <span class="">
+                                page:
+                                <a href=" #"
+                                   editable-text="vm.ApiConfig.page"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.page || 'empty' }}
+                                </a>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="">
+                                Page Size:
+                                <a href=" #"
+                                   editable-text="vm.ApiConfig.pageSize"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.pageSize || 'empty' }}
+                                </a>
+                            </span>
+                        </li>-->
+                        <li>
+                            <span class="">
+                                Formula:
+                                <a href=" #"
+                                   editable-text="vm.ApiConfig.formula"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.formula || 'empty' }}
+                                </a>
+                                (val or v) for Value
+                            </span>
+                        </li>
+                        <li>
+                            <span class="">
+                                Replace:
+                                <a href=" #"
+                                   editable-text="vm.ApiConfig.replace"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.replace || 'empty' }}
+                                </a>
+                                <small>(.*?)\.*:$1,notuse,this:that</small>
+                            </span>
+                        </li>
+                        <li>
+                            <span class="">
+                                Replace SplitBy:
+                                <a href=" #"
+                                   editable-text="vm.ApiConfig.replaceSplit"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.replaceSplit || 'empty' }}
+                                </a>
+                                default(||)
+                            </span>
+                        </li>
 
-                            </ul>
-                        </div>
-                
+                    </ul>
                 </div>
-                <!-- /.box-body -->
+
             </div>
+            <!-- /.box-body -->
+        </div>
         <!-- /.box -->
+
+    </div>
+
+    <div class="col-md-5">
     </div>
 </div>
 <div class="box">
     <div class="box-header">
-        <h3 class="box-title">Performance Data List</h3><br/>
+        <h3 class="box-title">Performance Data List</h3><br />
         <input ng-model="vm.query" style="width: 100%;">
     </div>
     <div class="box-body">
         <!--http://ng-table.com/#/columns/demo-visibility-->
         <!--loading-container="vm.tableParams.settings().$loading" class="col-md-12"-->
-        <div >
-            <div style="margin-bottom: 20px">
-                <label class="checkbox-inline" ng-repeat="col in vm.cols">
-                    <input type="checkbox" ng-model="col.show"/> {{col.title}}
-                </label>
+        <div class=" no-padding">
+            <div class="box box-success box-solid  collapsed-box">
+                <div class="box-header with-border">
+                    <div class="pull-left">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </div>
+                    <!-- /.box-tools -->
+                    <h3 class="box-title">Filters/Column</h3>
+
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <div class="col-md-3" ng-repeat="col in vm.cols">
+                        <a href="" ng-click="vm.move(col,$index,-1)">
+                            <span ng-show="!$first" class="glyphicon glyphicon-arrow-left"></span>
+                        </a>
+                        <label class="checkbox-inline">
+                            <input type="checkbox" ng-model="col.show"/> {{col.title}}:
+                        </label>
+                        <span>
+                            <a href=" #"
+                               editable-text="vm.Filter.{{ col.field }}"
+                               onaftersave="vm.updateConfig()">
+                                {{ vm.Filter[col.field] || 'empty' }}
+                            </a>
+                        </span>
+                        <a href="" ng-click="vm.move(col,$index, 1)">
+                            <span ng-show="!$last" class="glyphicon glyphicon-arrow-right"></span>
+                        </a>
+                    </div>
+
+                </div>
+                <!-- /.box-body -->
             </div>
+            <!-- /.box -->
 
             <table ng-table-dynamic="vm.tableParams with vm.cols"
                    class="table table-condensed table-bordered table-striped">
@@ -242,7 +153,7 @@
                         <select >
                             <option ng-repeat="val in perf.group.split(';')"></option>
                         </select>
-                        
+
                     </td>
                     <td data-title="'monitorName'">
                         <span ng-bind="perf.monitorName"></span>
