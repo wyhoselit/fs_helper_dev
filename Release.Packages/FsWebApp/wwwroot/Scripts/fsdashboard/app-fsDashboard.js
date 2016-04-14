@@ -6,7 +6,7 @@
         'ngRoute',
         "ngResource",
         'ngSanitize',
-
+        'ngAnimate',
         // Custom modules
         "simpleControls",
         "optMessageControls",
@@ -16,7 +16,8 @@
         "xeditable", // https://vitalets.github.io/angular-xeditable/
         'cgBusy', // https://github.com/cgross/angular-busy
         'mgcrea.ngStrap',
-        //"ngTableDemos"
+        'angular-loading-bar',
+
     ])
         .config(['$routeProvider', function ($routeProvider) {
 

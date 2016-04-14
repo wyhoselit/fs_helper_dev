@@ -4,29 +4,33 @@
 
 @section Scripts {
     <script src="/lib/angular/angular.min.js"></script>
-<script src="/lib/angular-sanitize/angular-sanitize.min.js"></script>
+    <script src="/lib/angular-sanitize/angular-sanitize.min.js"></script>
     <script src="/lib/angular-resource/angular-resource.min.js"></script>
-<script src="/lib/angular-route/angular-route.min.js"></script>
-    <script src="/lib/ng-table/dist/ng-table.min.js"></script>
+    <script src="/lib/angular-animate/angular-animate.min.js"></script>
+    <script src="/lib/angular-route/angular-route.min.js"></script>
+    <script src="/lib/angular-strap/dist/angular-strap.min.js"></script>
+    <script src="/lib/angular-strap/dist/angular-strap.tpl.min.js"></script>
+
+    @*//3rd Party Modules*@
 
     <script src="/lib/angular-busy/dist/angular-busy.min.js"></script>
     <script src="/lib/angular-xeditable/dist/js/xeditable.min.js"></script>
-<script src="/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
-<script src="/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
-    <script src="/lib/angular-strap/dist/angular-strap.min.js"></script>
-    <script src="/lib/angular-strap/dist/angular-strap.tpl.min.js"></script>
-@*
+    <script src="/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
+    <script src="/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
+    <script src="/lib/ng-table/dist/ng-table.min.js"></script>
+    <script src="/lib/angular-loading-bar/build/loading-bar.min.js"></script>
+    @*
 
-    <script src="/lib/angular-dialog-service/dist/dialogs.min.js"></script>
+        <script src="/lib/angular-dialog-service/dist/dialogs.min.js"></script>
 
-    <script src="/lib/ng-sortable/dist/ng-sortable.min.js"></script>
+        <script src="/lib/ng-sortable/dist/ng-sortable.min.js"></script>
 
-    <script src="/lib/angular-ui/build/angular-ui.min.js"></script>
+        <script src="/lib/angular-ui/build/angular-ui.min.js"></script>
 
-    <script src="/lib/d3/d3.min.js"></script>
-    <script src="/lib/ng-knob/dist/ng-knob.min.js"></script>
-*@
-
+        <script src="/lib/d3/d3.min.js"></script>
+        <script src="/lib/ng-knob/dist/ng-knob.min.js"></script>
+    *@
+    @*// Custom modules*@
     <script src="/scripts/fsdashboard/app-fsDashboard.js"></script>
     <script src="/scripts/fsdashboard/appbindcompiledhtml.js"></script>
     <script src="/scripts/fsdashboard/apiservice.js"></script>
@@ -42,19 +46,20 @@
 @section Styles{
     <link href="/lib/angular-bootstrap/ui-bootstrap-csp.css" rel="stylesheet"/>
     <link href="/lib/angular-ui/build/angular-ui.min.css" rel="stylesheet"/>
-    @*<link href="/lib/ng-sortable/dist/ng-sortable.min.css" rel="stylesheet"/>
-    <link href="/lib/ng-sortable/dist/ng-sortable.style.min.css" rel="stylesheet"/>*@
+    <link href="/lib/angular-loading-bar/build/loading-bar.min.css" rel="stylesheet" media="all"/>
+    @*<link href="/lib/ng-sortable/dist/ng-sortable.min.css" rel="stylesheet" />
+        <link href="/lib/ng-sortable/dist/ng-sortable.style.min.css" rel="stylesheet" />*@
     <link href="/lib/ng-table/dist/ng-table.min.css" rel="stylesheet"/>
     <link href="/lib/angular-busy/dist/angular-busy.min.css" rel="stylesheet"/>
     @*<link href="/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />*@
     @*<link href="/lib/adminlte/bootstrap/css/bootstrap.min.css" rel="stylesheet" />*@
-    <link href="/lib/angular-xeditable/dist/css/xeditable.min.css" rel="stylesheet" />
+    <link href="/lib/angular-xeditable/dist/css/xeditable.min.css" rel="stylesheet"/>
 }
 <!-- Content Header (Page header) -->
 <div ng-app="app-fsDashboard">
     <section class="content-header">
         <h1>
-            Foreshow WebApp @ViewBag.Title 
+            Foreshow WebApp @ViewBag.Title
         </h1>
         <ol class="breadcrumb">
             <li>
@@ -65,12 +70,9 @@
     </section>
     <!-- Main content -->
 
-
     <section class="content">
         <!-- Your Page Content Here -->
         <div ng-view></div>
-
     </section>
     <!-- /.content -->
-
 </div>

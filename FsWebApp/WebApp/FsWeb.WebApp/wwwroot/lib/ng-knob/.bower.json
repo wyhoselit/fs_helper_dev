@@ -1,6 +1,6 @@
 {
   "name": "ng-knob",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "authors": [
     "RadMie <radoslaw.mietkiewicz@gmail.com>"
   ],
@@ -31,13 +31,13 @@
     "angular": "^1.4.x",
     "d3": "^3.5.x"
   },
-  "_release": "0.1.2",
+  "_release": "0.1.3",
   "_resolution": {
     "type": "version",
-    "tag": "0.1.2",
-    "commit": "ea65528a8b81aa9e04280782d088f61f1d534b7f"
+    "tag": "0.1.3",
+    "commit": "fa096d0cb8886ea55078d91e8a3a91e269f0e901"
   },
-  "_source": "git://github.com/RadMie/ng-knob.git",
-  "_target": "~0.1.2",
+  "_source": "https://github.com/RadMie/ng-knob.git",
+  "_target": "*",
   "_originalSource": "ng-knob"
 }

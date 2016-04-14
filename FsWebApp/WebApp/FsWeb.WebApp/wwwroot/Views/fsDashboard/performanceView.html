@@ -93,8 +93,12 @@
     </div>
 </div>
 <div class="box">
+    <!-- Loading (remove the following to stop the loading)-->
+    <div id="loading-bar-container">
+    </div>
+
     <div class="box-header">
-        <h3 class="box-title">Performance Data List</h3><br />
+        <h3 class="box-title">Performance Data List</h3><br/>
         <input ng-model="vm.query" style="width: 100%;">
     </div>
     <div class="box-body">
@@ -146,8 +150,8 @@
             </table>
 
             <!--<table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped no-float"
-                   style="width:800px"
-                   ng-table-columns-binding="vm.cols">
+                       style="width:800px"
+                       ng-table-columns-binding="vm.cols">
                 <tr ng-repeat="perf in $data">
                     <td data-title="'Group'">
                         <select >

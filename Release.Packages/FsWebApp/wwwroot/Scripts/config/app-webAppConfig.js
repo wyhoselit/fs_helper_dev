@@ -9,17 +9,18 @@
         //Angular modules
         'ngRoute',
         'ui.bootstrap',
-
+        'ngAnimate',
         // Custom modules        
         "simpleControls",
         "optMessageControls",
 
         //3rd Party Modules
-        'mgcrea.ngStrap', 
-        'as.sortable',
-        'dialogs.main',
+        //'mgcrea.ngStrap', 
+        //'as.sortable',
+        //'dialogs.main',
         'ui.knob',
-        'cgBusy',
+        //'cgBusy',
+        'angular-loading-bar',
         ])
         .config(['$compileProvider', function ($compileProvider) {
               $compileProvider.debugInfoEnabled(true); // testing issue #144

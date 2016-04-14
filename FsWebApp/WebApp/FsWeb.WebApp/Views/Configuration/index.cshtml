@@ -7,14 +7,16 @@
 
     <script src="/lib/angular-strap/dist/angular-strap.min.js"></script>
     <script src="/lib/angular-strap/dist/angular-strap.tpl.min.js"></script>
+    <script src="/lib/angular-animate/angular-animate.min.js"></script>
 
     <script src="/lib/angular-route/angular-route.min.js"></script>
     <script src="/lib/angular-sanitize/angular-sanitize.min.js"></script>
 
-        <script src="/lib/angular-busy/dist/angular-busy.min.js"></script>
+    @*// 3rd Party Modules*@
+    <script src="/lib/angular-loading-bar/build/loading-bar.min.js"></script>
 
     <script src="/lib/angular-dialog-service/dist/dialogs.min.js"></script>
-    
+
     <script src="/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
     <script src="/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
     <script src="/lib/ng-sortable/dist/ng-sortable.min.js"></script>
@@ -24,10 +26,9 @@
     <script src="/lib/d3/d3.min.js"></script>
     <script src="/lib/ng-knob/dist/ng-knob.min.js"></script>
 
-
-
+    @*// Custom modules*@
     <script src="/scripts/config/app-webAppConfig.js"></script>
-    
+
 
     <script src="/Scripts/config/webAppConfigController.js"></script>
 
@@ -53,13 +54,14 @@
     <link href="/lib/angular-ui/build/angular-ui.min.css" rel="stylesheet"/>
     <link href="/lib/ng-sortable/dist/ng-sortable.min.css" rel="stylesheet"/>
     <link href="/lib/ng-sortable/dist/ng-sortable.style.min.css" rel="stylesheet"/>
-    <link href="/lib/angular-busy/dist/angular-busy.min.css" rel="stylesheet" />
+
+    <link href="/lib/angular-loading-bar/build/loading-bar.min.css" rel="stylesheet" media="all"/>
 
 }
 <!-- Content Header (Page header) -->
 <section class="content-header">
     <h1>
-        Foreshow WebApp @ViewBag.Title
+        Foreshow WebApp - @ViewBag.Title
         <small>Foreshow WebApp Configuration</small>
     </h1>
     <ol class="breadcrumb">
@@ -75,7 +77,7 @@
 <section class="content" ng-app="app-webAppConfig">
     <!-- Your Page Content Here -->
 
-        <div ng-view></div>
+    <div ng-view></div>
 
 </section>
 <!-- /.content -->
