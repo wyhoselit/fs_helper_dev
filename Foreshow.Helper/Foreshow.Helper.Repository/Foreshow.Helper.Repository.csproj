@@ -36,6 +36,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <PropertyGroup>
     <StartupObject />
@@ -47,20 +48,11 @@
     <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="DbTablesPocoClass.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>DbTablesPocoClass.cs</LastGenOutput>
-    </None>
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConnectionTools.cs" />
-    <Compile Include="DbTablesPocoClass.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>DbTablesPocoClass.tt</DependentUpon>
-    </Compile>
     <Compile Include="Model\DbSetting.cs" />
     <Compile Include="Model\MultipleDbConfiguration.cs" />
     <Compile Include="Model\RepositoryActionResult.cs" />
