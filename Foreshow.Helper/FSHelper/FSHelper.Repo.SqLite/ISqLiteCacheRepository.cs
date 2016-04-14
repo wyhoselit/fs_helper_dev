@@ -13,7 +13,7 @@
 
     #endregion
 
-    public interface ISqlLiteCacheRepository
+    public partial interface ISqLiteCacheRepository
     {
         string AssemblyFileVersion { get; }
 
@@ -27,13 +27,7 @@
 
         List<CacheHistory> GetAllCacheHistories();
 
-        Task<T> GetAsync<T>(
-            Func<Task<T>> getItemCallback,
-            object dependsOn,
-            TimeSpan duration,
-            bool dataChanged = false) where T : class, new();
-
-        object GetLastCacheData<T>(string cacheKey) where T : class, new();
+        T GetLastCacheData<T>(string cacheKey) where T : class, new();
 
         T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration, bool isDataChanged = false)
             where T : class, new();
@@ -41,5 +35,6 @@
         OperationStatus SaveCacheHistory(Object cacheObj);
 
         T GetLast<T>(Func<T> getItemCallBack, object dependsOn) where T : class, new();
+
     }
 }

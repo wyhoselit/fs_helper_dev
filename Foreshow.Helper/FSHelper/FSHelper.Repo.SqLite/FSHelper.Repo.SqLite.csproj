@@ -81,12 +81,14 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FsHelperCacheExtensions.cs" />
-    <Compile Include="ISqlLiteCacheRepository.cs" />
+    <Compile Include="ISqLiteCacheRepository.Async.cs" />
+    <Compile Include="ISqLiteCacheRepository.cs" />
     <Compile Include="Model\CacheHistory.cs" />
     <Compile Include="Model\SqLiteConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="SqlLiteCacheDbContext.cs" />
-    <Compile Include="SqlLiteCacheRepository.cs" />
+    <Compile Include="SqLiteCacheRepository.Async.cs" />
+    <Compile Include="SqLiteCacheDbContext.cs" />
+    <Compile Include="SqLiteCacheRepository.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">

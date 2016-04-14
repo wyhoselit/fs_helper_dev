@@ -19,7 +19,7 @@ namespace FSHelper.Repo.SqLite.Tests
         public void SQLiteCacheListTest()
         {
             var cacheConfig = new SqLiteConfiguration(@"E:\Projects\FSHelper.Dev\Foreshow.Helper\FSHelper.Nagios\Nagios.Tests\FSHelper.Nagios.RepositoryTests\bin\Debug\.Cache\Nagios-localhost-3306-nagios.db");
-            using (var cacheRepo = new SqlLiteCacheRepository(cacheConfig))
+            using (var cacheRepo = new SqLiteCacheRepository(cacheConfig))
             {
                 var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
                 var allCache = cacheRepo.GetAllCacheHistories();
@@ -50,7 +50,7 @@ namespace FSHelper.Repo.SqLite.Tests
         public void SqlLiteCacheRepositoryTest()
         {
             var cacheConfig =new SqLiteConfiguration(@".\db\cache.db");
-            using (var cacheRepo = new SqlLiteCacheRepository(cacheConfig))
+            using (var cacheRepo = new SqLiteCacheRepository(cacheConfig))
             {
                 var allHistory = cacheRepo.GetAllCacheHistories();
                 var lastId = allHistory.OrderByDescending(r => r.CacheToDateTime).First().Id;
@@ -73,7 +73,7 @@ namespace FSHelper.Repo.SqLite.Tests
         public void GetOrSetTest()
         {
             var cacheConfig =new SqLiteConfiguration(@".\db\cache.db");
-            using (var cacheRepo = new SqlLiteCacheRepository(cacheConfig))
+            using (var cacheRepo = new SqLiteCacheRepository(cacheConfig))
             {
                var test = cacheRepo.GetOrSet(
                    () =>
@@ -89,7 +89,7 @@ namespace FSHelper.Repo.SqLite.Tests
         public async Task GetAsyncTest()
         {
             var cacheConfig = new SqLiteConfiguration(@".\db\cache.db");
-            using (var cacheRepo = new SqlLiteCacheRepository(cacheConfig))
+            using (var cacheRepo = new SqLiteCacheRepository(cacheConfig))
             {
                 var test = await cacheRepo.GetAsync(
                     () =>

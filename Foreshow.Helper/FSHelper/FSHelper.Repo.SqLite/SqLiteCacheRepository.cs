@@ -13,14 +13,11 @@ namespace FSHelper.Repo.SqLite
 
     using System;
     using System.Collections.Generic;
-    using System.Data.Entity;
     using System.Data.SQLite;
     using System.Diagnostics;
     using System.Linq;
     using System.Linq.Expressions;
     using System.Reflection;
-    using System.Threading;
-    using System.Threading.Tasks;
 
     using Foreshow.Helper;
     using Foreshow.Helper.Model;
@@ -36,46 +33,13 @@ namespace FSHelper.Repo.SqLite
     /// <summary>
     ///     The sql lite cache repository.
     /// </summary>
-    public class SqlLiteCacheRepository : RepositoryBase<SqlLiteCacheDbContext>, ISqlLiteCacheRepository
+    public partial class SqLiteCacheRepository : RepositoryBase<SqLiteCacheDbContext>, ISqLiteCacheRepository
     {
         /// <summary>
         ///     The cache lock object.
         /// </summary>
         private static readonly object CacheLockObject = new object();
 
-        private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
-
-        public async Task<T> GetAsync<T>(
-            Func<Task<T>> getItemCallback,
-            object dependsOn,
-            TimeSpan duration,
-            bool dataChanged = false) where T : class, new()
-        {
-            //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
-            string cacheKey = GetCacheKey(getItemCallback, dependsOn);
-
-            T item = (dataChanged) ? null : await GetDbCacheDataAsync<T>(cacheKey) as T;
-
-            if (item == null)
-            {
-                await semaphoreSlim.WaitAsync();
-                try
-                {
-                    item = await getItemCallback();
-                    if (item != null)
-                    {
-                        SaveDbCacheHistoryKey(cacheKey, item, duration);
-                    }
-                }
-                finally
-                {
-                    semaphoreSlim.Release();
-                }
-            }
-            return item;
-        }
-
-        
         /// <summary>
         ///     The get or set.
         /// </summary>
@@ -97,7 +61,7 @@ namespace FSHelper.Repo.SqLite
             where T : class, new()
         {
             string cacheKey = GetCacheKey(getItemCallBack, dependsOn);
-            T item = (isDataChanged) ? null : GetDbCacheData<T>(cacheKey) as T;
+            T item = (isDataChanged) ? null : this.GetDbCacheData<T>(cacheKey);
             if (item == null)
             {
                 lock (CacheLockObject)
@@ -111,7 +75,7 @@ namespace FSHelper.Repo.SqLite
                     else
                     {
                         Logger.Warn("Canot get Data. Return Last Cache.");
-                        item = GetLastCacheData<T>(cacheKey) as T;
+                        item = this.GetLastCacheData<T>(cacheKey);
                     }
                 }
             }
@@ -123,7 +87,7 @@ namespace FSHelper.Repo.SqLite
         {
             string cacheKey = GetCacheKey(getItemCallBack, dependsOn);
 
-            return GetLastCacheData<T>(cacheKey) as T;
+            return this.GetLastCacheData<T>(cacheKey);
         }
 
         /// <summary>
@@ -203,32 +167,6 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
-        private async Task<object> GetDbCacheDataAsync<T>(string cacheKey) where T : class, new()
-        {
-            try
-            {
-                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
-                var allCache = await this.GetAllCacheHistoriesAsyncCache();
-
-                var thisCache =
-                    allCache.Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
-                        .OrderByDescending(o => o.CacheToDateTime)
-                        .FirstOrDefault();
-                if (thisCache == null)
-                {
-                    return null;
-                }
-
-                Logger.Debug("Get Data From SQLite Repo.");
-                //return thisCache.Data.FromJson<T>();
-                return thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
         /// <summary>
         ///     The get db cache data.
         /// </summary>
@@ -240,7 +178,7 @@ namespace FSHelper.Repo.SqLite
         /// <returns>
         ///     The <see cref="object" />.
         /// </returns>
-        private object GetDbCacheData<T>(string cacheKey) where T : class, new()
+        private T GetDbCacheData<T>(string cacheKey) where T : class, new()
         {
             try
             {
@@ -295,7 +233,7 @@ namespace FSHelper.Repo.SqLite
         /// <returns>
         ///     The <see cref="object" />.
         /// </returns>
-        public object GetLastCacheData<T>(string cacheKey) where T : class, new()
+        public T GetLastCacheData<T>(string cacheKey) where T : class, new()
         {
             try
             {
@@ -316,27 +254,6 @@ namespace FSHelper.Repo.SqLite
             {
                 return null;
             }
-        }
-
-        public async Task<List<CacheHistory>> GetAllCacheHistoriesAsync()
-        {
-            Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
-
-            Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
-
-            var cacheList = await DataContext.CacheHistory.ToListAsync();
-            Logger.Debug("# of Cache: " + cacheList.Count);
-            return cacheList;
-        }
-
-        public async Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache()
-        {
-            return
-                await
-                _cacheData.GetAsync(
-                    () => { return GetAllCacheHistoriesAsync(); },
-                    _configuration.DbPath + this.GetType().FullName,
-                    _configuration.CacheMemoryTimeSpan);
         }
 
         /// <summary>
@@ -478,33 +395,33 @@ namespace FSHelper.Repo.SqLite
         private ICache _cacheData = new InMemoryCache();
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SqlLiteCacheRepository" /> class.
+        ///     Initializes a new instance of the <see cref="SqLiteCacheRepository" /> class.
         /// </summary>
-        public SqlLiteCacheRepository()
+        public SqLiteCacheRepository()
             : this(new SqLiteConfiguration())
         {
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SqlLiteCacheRepository" /> class.
+        ///     Initializes a new instance of the <see cref="SqLiteCacheRepository" /> class.
         /// </summary>
         /// <param name="sqlLitePath">
         ///     The sql lite path.
         /// </param>
-        public SqlLiteCacheRepository(string sqlLitePath)
+        public SqLiteCacheRepository(string sqlLitePath)
             : this(new SqLiteConfiguration(sqlLitePath))
         {
         }
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SqlLiteCacheRepository" /> class.
+        ///     Initializes a new instance of the <see cref="SqLiteCacheRepository" /> class.
         /// </summary>
         /// <param name="configuration">
         ///     The configuration.
         /// </param>
         /// <exception cref="ArgumentNullException">
         /// </exception>
-        public SqlLiteCacheRepository(SqLiteConfiguration configuration)
+        public SqLiteCacheRepository(SqLiteConfiguration configuration)
         {
             if (configuration.IsNull())
             {

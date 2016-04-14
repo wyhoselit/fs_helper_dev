@@ -29,12 +29,12 @@ namespace FSHelper.Repo.SqLite
     ///     https://msdn.microsoft.com/en-us/data/jj680699
     /// </summary>
     [DbConfigurationType(typeof(MultipleDbConfiguration))]
-    public class SqlLiteCacheDbContext : DbContext
+    public class SqLiteCacheDbContext : DbContext
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
-        ///     Initializes a new instance of the <see cref="SqlLiteCacheDbContext" /> class.
+        ///     Initializes a new instance of the <see cref="SqLiteCacheDbContext" /> class.
         ///     http://stackoverflow.com/questions/22101150/sqlite-ef6-programmatically-set-connection-string-at-runtime/23105811#23105811
         ///     http://stackoverflow.com/questions/20460357/problems-using-entity-framework-6-and-sqlite
         ///     https://msdn.microsoft.com/en-us/data/jj680699
@@ -44,8 +44,8 @@ namespace FSHelper.Repo.SqLite
         ///     SQL extension specific to SQLite and used to modify the operation of the SQLite library or to query the SQLite
         ///     library for internal (non-table) data.
         /// </summary>
-        public SqlLiteCacheDbContext()
-            : base(SqlLiteCacheRepository.GetSQLiteConnection, true)
+        public SqLiteCacheDbContext()
+            : base(SqLiteCacheRepository.GetSQLiteConnection, true)
         {
         }
 
@@ -53,7 +53,7 @@ namespace FSHelper.Repo.SqLite
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
-            var sqliteConnectionInitializer = new SqliteCreateDatabaseIfNotExists<SqlLiteCacheDbContext>(modelBuilder);
+            var sqliteConnectionInitializer = new SqliteCreateDatabaseIfNotExists<SqLiteCacheDbContext>(modelBuilder);
             Database.SetInitializer(sqliteConnectionInitializer);
         }
     }
