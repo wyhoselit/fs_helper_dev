@@ -18,7 +18,7 @@
         {
             this.Configuration.LazyLoadingEnabled = false;
             //http://stackoverflow.com/questions/12788972/set-database-timeout-in-entity-framework
-            this.Database.CommandTimeout = 20 * 60; //value in sec
+            this.Database.CommandTimeout = 5 * 60; //value in sec
         }
 
         public DbSet<NetiqDbDataHeader> DataHeaders { get; set; }

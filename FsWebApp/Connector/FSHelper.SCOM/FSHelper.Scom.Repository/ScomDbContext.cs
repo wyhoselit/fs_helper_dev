@@ -20,7 +20,7 @@
             this.Configuration.LazyLoadingEnabled = false;
             //((IObjectContextAdapter)this).ObjectContext.CommandTimeout = 200;
         //http://stackoverflow.com/questions/6232633/entity-framework-timeouts
-            this.Database.CommandTimeout = 20 * 60; //value in sec
+            this.Database.CommandTimeout = 5 * 60; //value in sec
         }
 
         public DbSet<ScomDbManagedEntityGenericView> ManagedEntityGenericViews { get; set; }

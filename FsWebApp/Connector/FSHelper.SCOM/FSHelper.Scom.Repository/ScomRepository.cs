@@ -39,7 +39,7 @@
         /// <summary>
         ///     The _sql lite cache.
         /// </summary>
-        private ISqlLiteCacheRepository _sqlLiteCache;
+        private ISqLiteCacheRepository _sqLiteCache;
 
 
         public ScomRepository()
@@ -58,8 +58,8 @@
             
             _cacheTimeSpan = TimeSpan.FromSeconds(5);
             _scomConfiguration = scomConfiguration;
-            _sqlLiteCache = new SqlLiteCacheRepository(_scomConfiguration.ScomCachePath);
-            _sqlLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _scomConfiguration.CacheDatabaseTime;
+            _sqLiteCache = new SqLiteCacheRepository(_scomConfiguration.ScomCachePath);
+            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _scomConfiguration.CacheDatabaseTime;
 
             _scomConfiguration.PropertyChanged += _scomConfiguration_PropertyChanged;
         }
@@ -69,8 +69,8 @@
             //Logger.Debug("ScomConfiguration Change.");
             if (e.PropertyName.Match("cache"))
             {
-                _sqlLiteCache.SqLiteConfiguration.DbPath = _scomConfiguration.ScomCachePath;
-                _sqlLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _scomConfiguration.CacheDatabaseTime;
+                _sqLiteCache.SqLiteConfiguration.DbPath = _scomConfiguration.ScomCachePath;
+                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _scomConfiguration.CacheDatabaseTime;
             }
         }
 

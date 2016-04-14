@@ -49,7 +49,7 @@ namespace FsWeb.Repository.Helpers
         /// <summary>
         ///     The _sq lite cache.
         /// </summary>
-        private static ISqlLiteCacheRepository _sqLiteCache;
+        private static ISqLiteCacheRepository _sqLiteCache;
 
         private IWebAppRepository _webAppRepo;
 
@@ -86,7 +86,7 @@ namespace FsWeb.Repository.Helpers
             _webAppRepo = webAppRepository;
             this._configuration = webAppRepository.ToDashboardConfiguration();
             this._configuration.PropertyChanged += this._configuration_PropertyChanged;
-            _sqLiteCache = new SqlLiteCacheRepository(this._configuration.SQLiteCachePath);
+            _sqLiteCache = new SqLiteCacheRepository(this._configuration.SQLiteCachePath);
             _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = this._configuration.CacheRepoTime;
         }
 
@@ -104,7 +104,7 @@ namespace FsWeb.Repository.Helpers
             if (e.PropertyName.Match("Cache"))
             {
                 // Logger.Debug(this.GetType().FullName + " Configuration Change. Reset SqlLiteRepo.");
-                _sqLiteCache = new SqlLiteCacheRepository(this._configuration.SQLiteCachePath);
+                _sqLiteCache = new SqLiteCacheRepository(this._configuration.SQLiteCachePath);
                 _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = this._configuration.CacheRepoTime;
             }
         }

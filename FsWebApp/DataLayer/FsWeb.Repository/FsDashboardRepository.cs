@@ -72,11 +72,12 @@
                 {
                     lock (CacheLockObject)
                     {
+                        
                         _updating = true;
 
                         var cacheSec = _dashboardEngine.Configuration.CacheRepoTime.TotalSeconds;
                         if (cacheSec > 30) cacheSec -= 30;
-                        
+                        Logger.Debug("UpdateCache: with cache sec:" + cacheSec);
                         var perfTask =
                             _dashboardEngine.GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan.FromSeconds(cacheSec));
                         
@@ -86,7 +87,7 @@
                         Task.WhenAll(perfTask, stateTask);
                         var allPerf = perfTask.Result;
                         var allHealth = stateTask.Result;
-                        optStatus.Message = "Data Information ".Add(
+                        optStatus.Message = "Update Cache Done with Data Information ".Add(
                             "Number of Perf: " + allPerf.Count,
                             "Number of HealthState: " + allHealth.Count);
                         Logger.Debug(optStatus.Message);
@@ -99,8 +100,8 @@
             }
             catch (Exception exp)
             {
-                Logger.Error("Get All Data Problem.", exp);
-                return OperationStatus.CreateFromException("Get All Data Problem.", exp);
+                Logger.Error("UpdateCache Problem.", exp);
+                return OperationStatus.CreateFromException("UpdateCache Problem.", exp);
             }
         }
 

@@ -27,7 +27,7 @@
         public ScomPerformanceDataViews GetAllPerformanceDataViewsFromCache()
         {
             //http://stackoverflow.com/questions/32372167/convert-sql-server-query-to-linq-query/32372420#32372420
-            return _sqlLiteCache.GetOrSet(
+            return _sqLiteCache.GetOrSet(
                 () => { return GetAllPerformanceDataViewsFromDb(); },
                 this.GetType().FullName + GetSqlConnectionString,
                 _scomConfiguration.CacheDatabaseTime);

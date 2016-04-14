@@ -19,6 +19,7 @@
     public partial class FsDashboardEngine
     {
         private SemaphoreSlim semaphoreSlimPerformance = new SemaphoreSlim(1);
+
         /// <summary>
         ///     Gets the get all fs db performance list.
         /// </summary>
@@ -30,11 +31,11 @@
                 var cacheData =
                     _cacheData.GetOrSet(
                         () =>
-                        {
-                            return
-                                AsyncHelper.RunSync(
-                                    () => this.GetFsDbPerformanceFromSqliteCacheAsync(_configuration.CacheRepoTime));
-                        },
+                            {
+                                return
+                                    AsyncHelper.RunSync(
+                                        () => this.GetFsDbPerformanceFromSqliteCacheAsync(_configuration.CacheRepoTime));
+                            },
                         this.GetType().FullName,
                         this._configuration.CacheRepoTime);
 
@@ -116,7 +117,7 @@
         public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan cacheTime)
         {
             await semaphoreSlimPerformance.WaitAsync();
-                
+
             try
             {
                 return await _sqLiteCache.GetAsync(
@@ -135,11 +136,14 @@
             }
             finally
             {
+                //http://stackoverflow.com/questions/421797/what-really-happens-in-a-try-return-x-finally-x-null-statement
+                // Code before return statement is executed
+                // Expression in return statement is evaluated
+                // finally block is executed
+                // Result evaluated in step 2 is returned
                 semaphoreSlimPerformance.Release();
             }
             return null;
         }
-
-
     }
 }

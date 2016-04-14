@@ -52,7 +52,7 @@ namespace FSHelper.Nagios.Repository
         /// <summary>
         ///     The _sql lite cache.
         /// </summary>
-        private ISqlLiteCacheRepository _sqlLiteCache;
+        private ISqLiteCacheRepository _sqLiteCache;
 
         private bool _dataChanged;
 
@@ -152,7 +152,7 @@ namespace FSHelper.Nagios.Repository
         {
             get
             {
-                return _sqlLiteCache.GetOrSet(
+                return _sqLiteCache.GetOrSet(
                     () =>
                         {
                             _dataChanged = true;
@@ -263,7 +263,7 @@ namespace FSHelper.Nagios.Repository
         /// <returns>NagiosServiceStateViews</returns>
         public NagiosServiceStateViews GetNagiosServicesFromSqLite()
         {
-            return _sqlLiteCache.GetOrSet(
+            return _sqLiteCache.GetOrSet(
                 this.GetNagiosServicesDataFromDb,
                 this.GetType().FullName + GetSqlConnectionString,
                 _nagiosConfiguration.CacheDatabaseTime);
@@ -433,8 +433,8 @@ namespace FSHelper.Nagios.Repository
 
             Logger.Debug("Renew NagiosRepository. NagiosConfiguration.".Add(_nagiosConfiguration.ToJsonNullIgnore()));
 
-            _sqlLiteCache = new SqlLiteCacheRepository(_nagiosConfiguration.NagiosCachePath);
-            _sqlLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
+            _sqLiteCache = new SqLiteCacheRepository(_nagiosConfiguration.NagiosCachePath);
+            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
 
             _nagiosConfiguration.PropertyChanged += _nagiosConfiguration_PropertyChanged;
         }
@@ -443,8 +443,8 @@ namespace FSHelper.Nagios.Repository
         {
             if (e.PropertyName.Match("cache"))
             {
-                _sqlLiteCache.SqLiteConfiguration.DbPath = _nagiosConfiguration.NagiosCachePath;
-                _sqlLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
+                _sqLiteCache.SqLiteConfiguration.DbPath = _nagiosConfiguration.NagiosCachePath;
+                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
                 //Logger.Debug("SQLiteConfiguration.".Add(
                 //_sqlLiteCache.SqLiteConfiguration.ToJsonNullIgnore()
                 //));

@@ -39,7 +39,7 @@ namespace FSHelper.Repo.SqLite
         ///     The cache lock object.
         /// </summary>
         private static readonly object CacheLockObject = new object();
-
+        private List<string> currentFunc  = new List<string>();
         /// <summary>
         ///     The get or set.
         /// </summary>
@@ -64,20 +64,31 @@ namespace FSHelper.Repo.SqLite
             T item = (isDataChanged) ? null : this.GetDbCacheData<T>(cacheKey);
             if (item == null)
             {
-                lock (CacheLockObject)
+                if (currentFunc.Exists(w => w == cacheKey))
                 {
-                    item = getItemCallBack();
+                    Logger.Debug("Function " + cacheKey + " already running. Return last val.");
+                    item = GetLastCacheData<T>(cacheKey);
+                }
+                else
+                {
+                    lock (CacheLockObject)
+                    {
+                        currentFunc.Add(cacheKey);
+                        item = getItemCallBack();
 
-                    if (item.IsNotNull())
-                    {
-                        SaveDbCacheHistoryKey(cacheKey, item, duration);
-                    }
-                    else
-                    {
-                        Logger.Warn("Canot get Data. Return Last Cache.");
-                        item = this.GetLastCacheData<T>(cacheKey);
+                        if (item.IsNotNull())
+                        {
+                            SaveDbCacheHistoryKey(cacheKey, item, duration);
+                        }
+                        else
+                        {
+                            Logger.Warn("Canot get Data. Return Last Cache.");
+                            item = this.GetLastCacheData<T>(cacheKey);
+                        }
+                        runningFuncAsync.Remove(cacheKey);
                     }
                 }
+               
             }
 
             return item;

@@ -1,17 +1,18 @@
 ﻿namespace FsHelper.Twm.Repository
 {
+    #region
+
     using System;
     using System.Collections.Generic;
-    using System.IO;
     using System.Reflection;
 
     using Foreshow.Helper;
 
     using FsHelper.Twm.Repository.Model;
 
-    using FSHelper.Repo.SqLite;
-
     using log4net;
+
+    #endregion
 
     public class TwmRepository
     {
@@ -24,19 +25,12 @@
 
         private TimeSpan _cacheTimeSpan;
 
-        /// <summary>
-        ///     The _sql lite cache.
-        /// </summary>
-        private ISqlLiteCacheRepository _sqlLiteCache;
-
         private TwmContactConfiguration _configuration;
 
         public TwmRepository()
-            :this(new TwmContactConfiguration())
+            : this(new TwmContactConfiguration())
         {
-            
         }
-
 
         public TwmRepository(TwmContactConfiguration config)
         {
@@ -45,29 +39,27 @@
                 throw new ArgumentNullException("Configuration is not Defined.");
             }
             _configuration = config;
-
-          
-            _sqlLiteCache = new SqlLiteCacheRepository(_configuration.CachePath);
         }
 
         public List<TwmContact> GetAllContacts()
         {
-            return _sqlLiteCache.GetOrSet(
+            return _cacheData.GetOrSet(
                 () =>
                     {
-                        var twmContacts =  new List<TwmContact>();
+                        var twmContacts = new List<TwmContact>();
 
                         return twmContacts;
                     },
                 this.GetType().FullName,
-                _configuration.CacheDatabaseTime
-                
-                );
+                _configuration.CacheDatabaseTime);
         }
 
         public TwmContactConfiguration TwmContactConfiguration
         {
-            get { return _configuration;}
+            get
+            {
+                return _configuration;
+            }
         }
     }
 }

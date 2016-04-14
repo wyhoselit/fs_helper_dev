@@ -10,16 +10,18 @@
     using System.Threading.Tasks;
 
     using Foreshow.Helper;
+    using Foreshow.Helper.Model;
     using Foreshow.Helper.Windows;
 
     using FSHelper.Repo.SqLite.Model;
+    using System.Linq.Expressions;
 
     #endregion
 
     public partial class SqLiteCacheRepository
     {
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
-
+        private List<string> runningFuncAsync = new List<string>();
         public async Task<T> GetAsync<T>(
             Func<Task<T>> getItemCallback,
             object dependsOn,
@@ -33,22 +35,126 @@
 
             if (item == null)
             {
-                await semaphoreSlim.WaitAsync();
-                try
+                if (runningFuncAsync.Exists(w => w == cacheKey))
                 {
-                    item = await getItemCallback();
-                    if (item != null)
+                    Logger.Debug("Function " + cacheKey + " already running. Return last val.");
+                    item = await GetLastCacheDataAsync<T>(cacheKey);
+                }
+                else
+                {
+                    runningFuncAsync.Add(cacheKey);
+                    await semaphoreSlim.WaitAsync();
+                    try
                     {
-                        SaveDbCacheHistoryKey(cacheKey, item, duration);
+                        item = await getItemCallback();
+                        if (item != null)
+                        {
+                            await SaveDbCacheHistoryKeyAsync(cacheKey, item, duration);
+                        }
+                        else
+                        {
+                            Logger.Warn("Canot get Data. Return Last Cache.");
+                            item = await GetLastCacheDataAsync<T>(cacheKey);
+                        }
+                    }
+                    finally
+                    {
+                        runningFuncAsync.Remove(cacheKey);
+                        semaphoreSlim.Release();
                     }
                 }
-                finally
-                {
-                    semaphoreSlim.Release();
-                }
+                
             }
             return item;
         }
+
+        private async Task<OperationStatus> SaveDbCacheHistoryKeyAsync<T>(string cacheKey, T cacheObj, TimeSpan duration)
+            where T : class, new()
+        {
+            var optStatus = new OperationStatus { Status = true };
+            try
+            {
+                if (duration.TotalSeconds <= 0)
+                {
+                    Logger.Warn("No Duration We dont save data. " + duration.TotalSeconds);
+                    optStatus.Message = "No need to save because of duration 0 s.";
+                    return optStatus;
+                }
+                var cacheObject = cacheObj.ToCacheHistory(cacheKey, duration);
+
+                DataContext.CacheHistory.Add(cacheObject);
+                await DataContext.SaveChangesAsync();
+
+                await CacheHistoryDbCleanAsync(cacheKey);
+
+                Logger.Debug(
+                    "SaveDbCacheHistoryKey: Cached " + cacheObject.DataType + " until: " + cacheObject.CacheToDateTime);
+
+                return optStatus;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveDbCacheHistoryKeyAsync Error".Add(exp.Message, _configuration.ToJsonNullIgnore()));
+                return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
+            }
+        }
+
+        public async Task<OperationStatus> CacheHistoryDbCleanAsync(string dataType)
+        {
+            try
+            {
+                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+
+                return await this.DeleteCacheHistoriesAsync(
+                    r => 
+                        r.DataType == dataType 
+                        && r.CacheToUnixTime < unixTime);
+            }
+            catch (Exception exp)
+            {
+                return OperationStatus.CreateFromException("Cannot CacheHistoryDbCleanAsync ".Add(exp.Message), exp);
+            }
+        }
+        public async Task<OperationStatus> DeleteCacheHistoriesAsync(Expression<Func<CacheHistory, bool>> predicate)
+        {
+            var optStatus = new OperationStatus { Status = true };
+            try
+            {
+                if (predicate == null)
+                {
+                    optStatus.Message = "this will remove all. give some expression";
+                    return optStatus;
+                }
+
+                var query = DataContext.CacheHistory.Where(predicate);
+
+                // Logger.Debug("DeleteCache Histories Query".Add(
+                // query.ToString()
+                // ));
+                var records = await query.ToListAsync();
+
+                if (records.Any())
+                {
+                    optStatus.Message = "DeleteCacheHistoriesAsync Will Delete # " + records.Count;
+
+                    DataContext.CacheHistory.RemoveRange(records);
+                    await DataContext.SaveChangesAsync();
+
+                    // http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
+                    //todo: tolong
+                    //DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
+                    Logger.Debug("DeleteCacheHistoriesAsync Deleted #" + records.Count);
+                }
+
+                return optStatus;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error(this.GetType().FullName + " Delete Error.".Add(exp.Message), exp);
+                return OperationStatus.CreateFromException("DeleteCacheHistories error.".Add(exp.Message), exp);
+            }
+        }
+
 
         public async Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn) where T : class, new()
         {

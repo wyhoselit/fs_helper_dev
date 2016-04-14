@@ -36,7 +36,7 @@ namespace FSHelper.Nagios.Repository
             , true)
         {
             this.Configuration.LazyLoadingEnabled = false;
-            this.Database.CommandTimeout = 20 * 60; //value in sec
+            this.Database.CommandTimeout = 5 * 60; //value in sec
         }
 
         /// <summary>
