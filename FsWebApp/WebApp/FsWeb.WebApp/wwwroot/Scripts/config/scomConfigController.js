@@ -1,4 +1,5 @@
-﻿//webAppConfigController.js
+﻿/// <reference path="../../Views/webappConfig/partials/scomFormTemplate.html" />
+//webAppConfigController.js
 
 (function () {
     
@@ -7,10 +8,10 @@
     angular.module("app-webAppConfig")
        .controller("scomConfigController", scomConfigController);
 
-    function scomConfigController($http, $uibModal,dialogs, $scope, $modal) {
+    function scomConfigController($http, $uibModal, dialogs, $scope, $modal, $alert) {
+
         var vm = this;
         vm.ScomConfigs = [];
-        vm.isBusy = true;
         var scomModule = "/api/config/scom";
         vm.errorState = {}
         vm.errorMessage = "";
@@ -18,10 +19,16 @@
         $http.get(scomModule)
         .then(function (response) {
             //Success
+            vm.alertDisplay({
+                title: "Get Successed",
+                message: "number of data #" + response.data.length,
+                status: true
+            });
             angular.copy(response.data, vm.ScomConfigs);
             vm.errorState = {}
         }, function (error) {
             //Failure
+            vm.alertDisplay(error.data);
             vm.errorState = error;
             vm.errorMessage = "Failed to Load Data." + error;
         }
@@ -29,33 +36,53 @@
                 vm.isBusy = false;
             });
 
+        vm.alertDisplay = function (msg) {
+            $alert({
+                title: msg.title,
+                content: msg.message,
+                placement: 'bottom-right',
+                container: 'body',
+                //type: 'info',
+                type: msg.status ? 'info' : 'danger',
+                show: true,
+                duration: 5
+            });
+        }
         //https://github.com/mgcrea/angular-strap/issues/14
         //https://github.com/mgcrea/angular-strap/issues/692
         //http://plnkr.co/edit/KnRMGw5Avz2MW3TnzuVT?p=preview
-        var addModal = $modal(
-                                            {
-                                                scope: $scope,
-                                                templateUrl: '/views/webappConfig/partials/scomForm.html',
-                                                show: false,
-                                                controller: 'scomNewController',
-                                                controllerAs: 'vm' });
-        vm.showAddModal = function (newScom) {
-            addModal.$promise.then(addModal.show);
-            //addModal.resolve: {
-            //    newScom: function () {
-            //        return newScom;
-            //    }
-            //};
-            //addModel.result.then(function (newScom) {
-            //    if (newScom) {
-            //        vm.ScomConfigs.push(newScom);
-            //    }
-            //});
-            addModal.$promise.then(addModal.hide)
+        //http://stackoverflow.com/questions/33526505/return-data-from-angular-strap-modal
+        
+        vm.showAddModal = function (scomConfig) {
+
+            var options = {
+                scomConfig: angular.copy(scomConfig),
+                submit: function (result) {
+
+                    debugger;
+                    vm.ScomConfigs.push(result);
+                }
+            }
+            $modal(
+                {
+                    scope: $scope,
+                    contentTemplate: '/views/webappConfig/partials/scomForm.modal.tpl.html',
+                    show: true,
+                    controller: 'scomFormController',
+                    controllerAs: 'vm',
+                    resolve: {
+                        options: function () {
+                            return options;
+                        }
+                    }
+                });
         };
 
-        vm.newScom = {};
+        vm.newScom = {
+            cacheDatabaseMinute: 3
+        };
         vm.addScom = function (newScom) {
+            
             var modalInstance = $uibModal.open({
                 templateUrl: '/views/webappConfig/partials/scomForm.html',
                 controller: 'scomNewController',

@@ -15,9 +15,9 @@
         "optMessageControls",
 
         //3rd Party Modules
-        //'mgcrea.ngStrap', 
+        'mgcrea.ngStrap', 
         //'as.sortable',
-        //'dialogs.main',
+        'dialogs.main',
         'ui.knob',
         //'cgBusy',
         'angular-loading-bar',

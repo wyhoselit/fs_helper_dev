@@ -14,7 +14,7 @@
         // 3rd Party Modules
         "ngTable",
         "xeditable", // https://vitalets.github.io/angular-xeditable/
-        'cgBusy', // https://github.com/cgross/angular-busy
+        //'cgBusy', // https://github.com/cgross/angular-busy
         'mgcrea.ngStrap',
         'angular-loading-bar',
 
@@ -43,6 +43,10 @@
                         redirectTo: "/"
                     }
                     );
+        }])
+        .config(['cfpLoadingBarProvider', function (cfpLoadingBarProvider) {
+            cfpLoadingBarProvider.parentSelector = '#loading-bar-container';
+            cfpLoadingBarProvider.spinnerTemplate = '<div class="overlay"><i class="fa fa-refresh fa-spin"></i></div>';
         }])
         .filter('split', function () {
               return function (input, delimiter) {

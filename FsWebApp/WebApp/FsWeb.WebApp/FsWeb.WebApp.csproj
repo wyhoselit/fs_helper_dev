@@ -187,10 +187,12 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="App_Readme\Elmah.txt" />
+    <Content Include="wwwroot\css\fswebapp.css" />
     <Content Include="wwwroot\imgs\fs_logo.png" />
     <Content Include="wwwroot\Scripts\config\netiqManageController.js" />
     <Content Include="wwwroot\Scripts\config\scomManageController.js" />
     <Content Include="wwwroot\Scripts\config\netiqNewController.js" />
+    <Content Include="wwwroot\Scripts\config\scomFormController.js" />
     <Content Include="wwwroot\Scripts\config\scomNewController.js" />
     <Content Include="wwwroot\Scripts\config\scomConfigController.js" />
     <Content Include="wwwroot\Scripts\config\nagiosNewController.js" />
@@ -214,6 +216,7 @@
     <Content Include="wwwroot\Views\fsDashboard\partials\perfTable.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusModal.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
+    <Content Include="wwwroot\Views\templates\alert.tpl.html" />
     <Content Include="wwwroot\Views\waitCursor.html" />
     <Content Include="icon.png" />
     <Content Include="wwwroot\Views\webappConfig\partials\netiqDataSummary.html" />
@@ -221,6 +224,7 @@
     <Content Include="wwwroot\Views\webappConfig\partials\nagiosFormTemplate.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\netiqForm.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\netiqFormTemplate.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomForm.modal.tpl.html" />
     <Content Include="wwwroot\Views\webappConfig\partials\scomFormTemplate.html" />
     <Content Include="wwwroot\Views\webappConfig\netiqManage.html" />
     <Content Include="wwwroot\Views\webappConfig\scomManage.html" />

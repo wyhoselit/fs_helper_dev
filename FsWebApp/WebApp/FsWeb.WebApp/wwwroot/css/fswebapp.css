@@ -1,0 +1,19 @@
+﻿.alert.center,
+.alert.center-left,
+.alert.center-right {
+  position: fixed;
+  z-index: 1050;
+  margin: 20px;
+}
+.alert.center {
+    left: 50%;
+    top: 50%;
+}
+.alert.center-right {
+    right: 0px;
+    top: 50%;
+}
+.alert.center-left {
+  left: 0px;
+    top: 50%;
+}

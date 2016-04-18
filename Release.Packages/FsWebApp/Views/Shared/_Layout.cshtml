@@ -25,6 +25,7 @@ scratch. This page gets rid of all links and provides the needed markup only.
           apply the skin class to the body tag so the changes take effect.
     -->
     <link rel="stylesheet" href="/lib/admin-lte/dist/css/skins/skin-blue.min.css">
+    <link href="/css/fswebapp.css" rel="stylesheet" />
     <!--Section Style -->
     @RenderSection("Styles", required: false)
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
@@ -58,22 +59,24 @@ desired effect
     <div class="wrapper">
         <!-- Main Header -->
         @Html.Partial("/Shared/_MainHeader")
-    <!-- Left side column. contains the logo and sidebar -->
+        <!-- Left side column. contains the logo and sidebar -->
         @Html.Partial("/Shared/_MainSidebar")
-    <!-- Content Wrapper. Contains page content -->
+        <!-- Content Wrapper. Contains page content -->
 
-    <div class="content-wrapper">
-        @RenderBody()
-    </div>
 
-            <!-- /.content-wrapper -->
-            <!-- Main Footer -->
-            <footer class="main-footer">
-                <!-- To the right -->
-                <!--Section MainFooter -->
-                @RenderSection("MainFooter", required: false)
+        <div class="content-wrapper">
+            <div id="contentBody"></div>
+            @RenderBody()
+        </div>
 
-                <div class="pull-right hidden-xs">
+        <!-- /.content-wrapper -->
+        <!-- Main Footer -->
+        <footer class="main-footer">
+            <!-- To the right -->
+            <!--Section MainFooter -->
+            @RenderSection("MainFooter", required: false)
+
+            <div class="pull-right hidden-xs">
                 Anything you want
             </div>
             <!-- Default to the left -->
@@ -81,14 +84,18 @@ desired effect
         </footer>
         <!-- Control Sidebar -->
         @Html.Partial("/Shared/_ControlSidebar");
-            <!-- /.control-sidebar -->
-            <!-- Add the sidebar's background. This div must be placed
-             immediately after the control sidebar -->
-            <div class="control-sidebar-bg"></div>
-        </div>
+        <!-- /.control-sidebar -->
+        <!-- Add the sidebar's background. This div must be placed
+         immediately after the control sidebar -->
+        <div class="control-sidebar-bg"></div>
+    </div>
     <!-- ./wrapper -->
-    <!-- REQUIRED JS SCRIPTS -->
-    <script src="/lib/jquery/dist/jquery.min.js"></script>
+<!-- REQUIRED JS SCRIPTS -->
+
+<!--Angularjs-->
+<script src="/lib/angular/angular.min.js"></script>
+
+<script src="/lib/jquery/dist/jquery.min.js"></script>
     <script src="/lib/bootstrap/dist/js/bootstrap.min.js"></script>
     <!-- admin-lte App -->
     <script src="/lib/admin-lte/dist/js/app.min.js"></script>

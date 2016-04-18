@@ -93,11 +93,14 @@
     </div>
 </div>
 <div class="box">
+    <div id="loading-bar-container"></div>
     <div class="box-header">
-        <h3 class="box-title">HealthState Data List</h3><br />
+        <h3 class="box-title">HealthState Data List</h3><br/>
         <input ng-model="vm.query" style="width: 100%;">
     </div>
     <div class="box-body">
+        <!-- Loading (remove the following to stop the loading)-->
+
         <!--http://ng-table.com/#/columns/demo-visibility-->
         <!--loading-container="vm.tableParams.settings().$loading" class="col-md-12"-->
         <div class=" no-padding">
@@ -111,12 +114,12 @@
                     </div>
                     <!-- /.box-tools -->
                     <h3 class="box-title">Filters/Column</h3>
-                    
+
                 </div>
                 <!-- /.box-header -->
-                
+
                 {{col.title}}
-                
+
                 <div class="box-body">
                     <div class="col-md-3" ng-repeat="col in vm.cols">
                         <a href="" ng-click="vm.move(col,$index,-1)">

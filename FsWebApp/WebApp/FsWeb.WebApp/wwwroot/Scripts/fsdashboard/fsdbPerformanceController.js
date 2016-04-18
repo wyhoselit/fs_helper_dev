@@ -1,19 +1,21 @@
-﻿(function () {
+﻿/// <reference path="../../Views/templates/alert.tpl.html" />
+/// <reference path="../../Views/templates/alert.tpl.html" />
+(function () {
     'use strict';
 
     angular
         .module('app-fsDashboard')
         .controller('fsdbPerformanceController', fsdbPerformanceController);
 
-    fsdbPerformanceController.$inject = ['$http', '$filter', '$httpParamSerializer', "NgTableParams", "apiService"];
+    fsdbPerformanceController.$inject = ['$http', '$filter', '$httpParamSerializer','$alert', "NgTableParams", "apiService"];
 
     //function fsdbController($location,$http) {
-    function fsdbPerformanceController($http, $filter,$httpParamSerializer, NgTableParams, apiService) {
+    function fsdbPerformanceController($http, $filter,$httpParamSerializer,$alert, NgTableParams, apiService) {
         /* jshint validthis:true */
         var vm = this;
 
         vm.title = 'Foreshow Dashboard Performance Data';
-
+       
         vm.optMessage = {};
         vm.query = "";
         vm.Filter = {};
@@ -153,8 +155,33 @@
             vm.cols[currentIdx] = vm.cols[newPosition];
             vm.cols[newPosition] = column;
         }
+        vm.alertDisplay = function (msg) {
+            $alert({
+                title: msg.title,
+                content: msg.message,
+                placement: 'bottom-right ',
+                container: 'body',
+                //type: 'info',
+                type: msg.status ? 'info' : 'danger',
+                templateUrl: '/views/templates/alert.tpl.html',
+                show: true,
+                duration: 5
+            });
+        }
+
+        
+
         function ApiData(params) {
             console.log("call ApiData");
+            var busyWarning = $alert({
+                title: 'Processing',
+                content: '<i class="fa fa-refresh fa-spin"></i> Please Wait.....',
+                placement: 'center callout',
+                type: 'warning',
+                templateUrl: '/views/templates/alert.tpl.html',
+                show: true
+            });
+            
             vm.ApiConfig.page = params.page();
             vm.ApiConfig.pagesize = params.count();
 
@@ -169,14 +196,25 @@
                     var total = pagination.totalCount ? pagination.totalCount : params.count();
                     vm.query = unescape(pagination.currentPageLink);
                     params.total(total);
+                    vm.alertDisplay({
+                        title: "Get Data Successed.",
+                        message: 'Total Number of data: ' +total,
+                        status: true
+                    });
                 }
                 catch (err) {
                     debugger;
+
+                    vm.alertDisplay({
+                        title: "Get Data Error",
+                        message: err.name + ': "' + err.message + '" occurred when get data.',
+                        status: false
+                    });
                     vm.tableParams.page(1);
                     console.log(err.name + ': "' + err.message + '" occurred when get data.');
                 }
                 console.log("call ApiData Done");
-                console.log(params.url());
+                busyWarning.hide();
                 return data;
             }).$promise
             ;
