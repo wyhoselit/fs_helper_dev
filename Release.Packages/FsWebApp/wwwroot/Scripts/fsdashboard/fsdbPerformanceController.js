@@ -158,7 +158,7 @@
         vm.alertDisplay = function (msg) {
             $alert({
                 title: msg.title,
-                content: msg.message,
+                content: msg.message + '<br/>' + msg.exceptionMessage,
                 placement: 'bottom-right ',
                 container: 'body',
                 //type: 'info',

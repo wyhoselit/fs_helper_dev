@@ -201,7 +201,7 @@ namespace Foreshow.Helper
             }
 
             var enumerable = source as List<T> ?? source.ToList();
-            var typeProperty = enumerable[0].ParseJsonProperties().Select(s => s.Key).ToArray();
+            var typeProperty = enumerable[0].ParseObjectProperties().Select(s => s.Key).ToArray();
             if (fields.IsNull() || !fields.Any())
             {
                 fields = typeProperty.OrderBy(s => s).ToArray();
@@ -212,7 +212,7 @@ namespace Foreshow.Helper
                 item =>
                     {
                         var pCount = 0;
-                        var dataDic = item.ParseJsonProperties();
+                        var dataDic = item.ParseObjectProperties();
 
                         foreach (var property in fields)
                         {
@@ -278,7 +278,7 @@ namespace Foreshow.Helper
             var enumerable = source as List<T> ?? source.ToList();
 
             //var typeProperty = typeof(T).GetAllPropertInfo().Select(s => s.Name).ToArray();
-            var typeProperty = enumerable[0].ParseJsonProperties().Select(s => s.Key).ToArray();
+            var typeProperty = enumerable[0].ParseObjectProperties().Select(s => s.Key).ToArray();
 
             if (fields.IsNull() || !fields.Any())
             {
@@ -291,7 +291,7 @@ namespace Foreshow.Helper
                 item =>
                     {
                         var pCount = 0;
-                        var dataDic = item.ParseJsonProperties();
+                        var dataDic = item.ParseObjectProperties();
 
                         foreach (var property in fields)
                         {

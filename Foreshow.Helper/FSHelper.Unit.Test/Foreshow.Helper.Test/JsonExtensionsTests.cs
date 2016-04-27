@@ -117,7 +117,7 @@ namespace Foreshow.Helper.Tests
         [TestMethod()]
         public void ParseJsonPropertiesTest1()
         {
-            var jsonKeyValue = (new OperationStatus()).ParseJsonProperties();
+            var jsonKeyValue = (new OperationStatus()).ParseObjectProperties();
             foreach (var keyValue in jsonKeyValue)
             {
                 Console.WriteLine(keyValue.Key);

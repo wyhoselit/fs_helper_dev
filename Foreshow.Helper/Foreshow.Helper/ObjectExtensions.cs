@@ -42,7 +42,7 @@ namespace Foreshow.Helper
             {
                 return source;
             }
-            var propValue = source.ParseJsonProperties();
+            var propValue = source.ParseObjectProperties();
 
             // create a new ExpandoObject & dynamically create the properties for this object
 

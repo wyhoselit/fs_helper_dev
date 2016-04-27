@@ -144,7 +144,7 @@
             return jsonKeyValues;
         }
 
-        public static Dictionary<string, string> ParseJsonProperties(
+        public static Dictionary<string, string> ParseObjectProperties(
             this object obj,
             string paramName = "",
             string splitWith = ".")

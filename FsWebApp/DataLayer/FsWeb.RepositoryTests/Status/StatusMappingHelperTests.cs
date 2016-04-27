@@ -162,7 +162,7 @@
             var perfAnalysis = new TopNPerfAnalysisView();
             perfAnalysis.HealthStateView.Add(new FsHealthStateView());
             perfAnalysis.PerformanceView.Add(new FsPerformanceView());
-            var topNProp = perfAnalysis.ParseJsonProperties();
+            var topNProp = perfAnalysis.ParseObjectProperties();
 
             foreach (var key in topNProp)
             {

@@ -84,7 +84,7 @@
                                 return result;
                             }
 
-                            var resultDic = dataItem.Value.ToString().ParseJsonProperties();
+                            var resultDic = dataItem.Value.ToString().ParseObjectProperties();
                             var allValue = new List<string>();
                             object[,] resultArray = null;
 

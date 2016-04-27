@@ -176,7 +176,7 @@
             {
                 obj.PerformanceView.Add(new FsPerformanceView());
             }
-            var jsonDic = obj.ParseJsonProperties();
+            var jsonDic = obj.ParseObjectProperties();
 
             //string summaryValue = "Title,AlertState,AlertStateColor,MaintenanceCount,TotalCount";
             //var mappingList = summaryValue.Split(",").Select(prop => prop).ToList();
