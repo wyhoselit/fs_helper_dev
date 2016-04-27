@@ -1,0 +1,12 @@
+{
+    "version": "1.0.0",
+    "name": "FSWebApp",
+    "private": true,
+    "devDependencies": {
+        "gulp": "latest",
+        "gulp-concat": "latest",
+        "gulp-cssmin": "latest",
+        "gulp-uglify": "latest",
+        "rimraf": "latest"
+    }
+}
