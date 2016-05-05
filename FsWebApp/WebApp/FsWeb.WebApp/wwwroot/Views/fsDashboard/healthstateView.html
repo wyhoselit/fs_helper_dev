@@ -103,7 +103,7 @@
 
         <!--http://ng-table.com/#/columns/demo-visibility-->
         <!--loading-container="vm.tableParams.settings().$loading" class="col-md-12"-->
-        <div class=" no-padding">
+        <div class="" no-padding">
 
             <div class="box box-success box-solid  collapsed-box">
                 <div class="box-header with-border">
@@ -144,15 +144,15 @@
                 <!-- /.box-body -->
             </div>
             <!-- /.box -->
-
-
-            <table ng-table-dynamic="vm.tableParams with vm.cols"
-                   class="table table-condensed table-bordered table-striped">
-                <tr ng-repeat="row in $data">
-                    <td ng-repeat="col in $columns" app-bind-compiled-html="col.getValue(this, row)"></td>
-                </tr>
-            </table>
-        </div>
+            <div class="scrollable-area" >
+                             <table  ng-table-dynamic="vm.tableParams with vm.cols"
+                       class="table table-condensed table-bordered table-striped">
+                    <tr ng-repeat="row in $data">
+                        <td ng-repeat="col in $columns" app-bind-compiled-html="col.getValue(this, row)"></td>
+                    </tr>
+                </table>
+                </div>
+            </div>
     </div>
     <!-- /.box-body -->
     <!-- Loading (remove the following to stop the loading)-->

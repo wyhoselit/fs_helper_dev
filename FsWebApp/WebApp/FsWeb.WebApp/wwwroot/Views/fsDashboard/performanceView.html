@@ -141,60 +141,60 @@
                 <!-- /.box-body -->
             </div>
             <!-- /.box -->
+            <div class="scrollable-area">
+                <table ng-table-dynamic="vm.tableParams with vm.cols"
+                       class="table table-condensed table-bordered table-striped">
+                    <tr ng-repeat="row in $data">
+                        <td ng-repeat="col in $columns" app-bind-compiled-html="col.getValue(this, row)"></td>
+                    </tr>
+                </table>
+                </div>
+                <!--<table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped no-float"
+                   style="width:800px"
+                   ng-table-columns-binding="vm.cols">
+            <tr ng-repeat="perf in $data">
+                <td data-title="'Group'">
+                    <select >
+                        <option ng-repeat="val in perf.group.split(';')"></option>
+                    </select>
 
-            <table ng-table-dynamic="vm.tableParams with vm.cols"
-                   class="table table-condensed table-bordered table-striped">
-                <tr ng-repeat="row in $data">
-                    <td ng-repeat="col in $columns" app-bind-compiled-html="col.getValue(this, row)"></td>
-                </tr>
-            </table>
+                </td>
+                <td data-title="'monitorName'">
+                    <span ng-bind="perf.monitorName"></span>
+                </td>
+                <td data-title="'hostAlias'">
+                    <nobr>
+                        <i class="fa fa-fw fa-circle-o" style="color: {{perf.alertStateColor}}"></i>
+                        <span style="background-color: {{perf.inMaintenanceColor}}" ng-bind="perf.hostAlias"></span>
+                    </nobr>
 
-            <!--<table ng-table="vm.tableParams" class="table table-condensed table-bordered table-striped no-float"
-                       style="width:800px"
-                       ng-table-columns-binding="vm.cols">
-                <tr ng-repeat="perf in $data">
-                    <td data-title="'Group'">
-                        <select >
-                            <option ng-repeat="val in perf.group.split(';')"></option>
-                        </select>
+                </td>
+                <td data-title="'displayName'">
+                    <span badge ng-bind="perf.displayName"></span>
+                </td>
+                <td data-title="'Object Name'">
+                    <span badge ng-bind="perf.objectName"></span>
+                </td>
+                <td data-title="'Value'">
+                    <nobr>
+                        <span class="pull-right badge" style="background-color: {{perf.valueColor}}">
+                            {{perf.valueDisplay}}
+                        </span>{{perf.unit ? perf.unit : ""}}
+                    </nobr>
+                </td>
+                <td data-title="'modificationTime'">
+                    {{perf.modificationTimeDisplay}} (<nobr>{{perf.modificationTime | date:'yyyy-MM-dd HH:mm'}}</nobr>)
+                </td>
+                <td data-title="'fullName'">
+                    <textarea ng-model="perf.fullName"></textarea>
+                </td>
+                <td data-title="'sourceConnector'">
+                    <span ng-bind="perf.sourceConnector"></span>
+                </td>
+            </tr>
+        </table>-->
 
-                    </td>
-                    <td data-title="'monitorName'">
-                        <span ng-bind="perf.monitorName"></span>
-                    </td>
-                    <td data-title="'hostAlias'">
-                        <nobr>
-                            <i class="fa fa-fw fa-circle-o" style="color: {{perf.alertStateColor}}"></i>
-                            <span style="background-color: {{perf.inMaintenanceColor}}" ng-bind="perf.hostAlias"></span>
-                        </nobr>
-
-                    </td>
-                    <td data-title="'displayName'">
-                        <span badge ng-bind="perf.displayName"></span>
-                    </td>
-                    <td data-title="'Object Name'">
-                        <span badge ng-bind="perf.objectName"></span>
-                    </td>
-                    <td data-title="'Value'">
-                        <nobr>
-                            <span class="pull-right badge" style="background-color: {{perf.valueColor}}">
-                                {{perf.valueDisplay}}
-                            </span>{{perf.unit ? perf.unit : ""}}
-                        </nobr>
-                    </td>
-                    <td data-title="'modificationTime'">
-                        {{perf.modificationTimeDisplay}} (<nobr>{{perf.modificationTime | date:'yyyy-MM-dd HH:mm'}}</nobr>)
-                    </td>
-                    <td data-title="'fullName'">
-                        <textarea ng-model="perf.fullName"></textarea>
-                    </td>
-                    <td data-title="'sourceConnector'">
-                        <span ng-bind="perf.sourceConnector"></span>
-                    </td>
-                </tr>
-            </table>-->
-
-        </div>
+            </div>
 
 
     </div>

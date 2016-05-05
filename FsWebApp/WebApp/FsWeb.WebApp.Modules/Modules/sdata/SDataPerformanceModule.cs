@@ -285,10 +285,7 @@
                     {
                         dataItem.DisplayName = ((DateTime)propValue).ToRelativeShortString();
                     }
-                    if (propValue is List<FsPerformanceView>)
-                    {
-                        propValue = (propValue as List<FsPerformanceView>).ToArray();
-                    }
+                    
 
                     
                     dataItem.TimeStamp = analysisView.LastUpdateTime;

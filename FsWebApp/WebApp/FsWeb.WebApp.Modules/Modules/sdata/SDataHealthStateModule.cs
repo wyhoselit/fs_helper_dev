@@ -18,14 +18,18 @@
 
     using Nancy;
     using Nancy.ModelBinding;
-
+    using System.Collections.Generic;
+    using Extensions;
+    using Foreshow.Helper.Statistics;
+    using Helper;
+    using System.Text.RegularExpressions;
     #endregion
 
     public class SDataHealthStateModule : NancyModule
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public SDataHealthStateModule(IFsDashboardRepository fsDbRepo)
+        public SDataHealthStateModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/healthstate")
         {
             this.Get["/topNstateView"] = _ =>
@@ -35,7 +39,48 @@
                     //Logger.Debug("GetId: " +id);
                     Logger.Debug("filter: " + filter.ToJsonNullIgnore());
 
-                    return null;
+                    ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
+                    Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
+
+                    //Default Value;
+                    var dataItem = new StatusDataItem();
+                    requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
+
+                    var stateView = fsDbRepo
+                        .GetFsHealthStateViews(filter).AsQueryable()
+                        .ApplySort(requestConfig.Sort);
+
+                    var totalCount = stateView.Count();
+                    if (!stateView.Any())
+                    {
+                        dataItem.Value = (new List<FsHealthStateView>()).ToArray();
+
+                        return Response.AsJson(dataItem, HttpStatusCode.NoContent);
+                    }
+
+                    dataItem.TimeStamp = stateView.Max(o => o.ModificationTime);
+
+                    var analysisValue = stateView.Select(v => v.Value).ToList().GetAnalysisData();
+                    requestConfig = requestConfig
+                                                .ApplyColorSchema(webAppRepo)
+                                                .ApplyColorRange(analysisValue);
+
+                    dataItem.Value =
+                        stateView
+                            .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .ToList()
+                            .ApplyReplace(requestConfig)
+                            //.ApplyColor(requestConfig)
+                            .DataShapedObject(requestConfig.Fields);
+
+                    return Response
+                        .AsJson(dataItem)
+                            .WithHeader("X-Pagination",
+                            this.BindTo(new Dictionary<string, string>())
+                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                            )
+                            ;
                 };
 
             this.Get["/topNstateAnalysisView"] = _ =>
@@ -59,148 +104,173 @@
                                 .GetTopNHealthStateAnalysisView(filter)
                                 ;
                 var totalCount = analysisView.HealthStateView.Count();
-                var totalPages = (int)Math.Ceiling((double)totalCount / requestConfig.PageSize);
+                requestConfig = requestConfig
+                           .ApplyColorSchema(webAppRepo)
+                           .ApplyColorRange(analysisView.AnalysisValue);
+
+                analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
 
                 analysisView.HealthStateView = analysisView.HealthStateView
                                                         .AsQueryable()
                                                         .ApplySort(requestConfig.Sort)
                                                         .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                                                         .Take(requestConfig.PageSize)
-                                                        .ToList();
-                // calculate data for metadata
-
-                //var urlHelper = new UrlHelper(Request);
-                //var prevLink = page > 1 ? urlHelper.Link("ExpenseGroupsList",
-                //    new
-                //    {
-                //        page = page - 1,
-                //        pageSize = pageSize,
-                //        sort = sort
-                //    ,
-                //        status = status,
-                //        userId = userId
-                //    }) : "";
-                //var nextLink = page < totalPages ? urlHelper.Link("ExpenseGroupsList",
-                //    new
-                //    {
-                //        page = page + 1,
-                //        pageSize = pageSize,
-                //        sort = sort
-                //    ,
-                //        status = status,
-                //        userId = userId
-                //    }) : "";
-
-
-                //var paginationHeader = new
-                //{
-                //    currentPage = page,
-                //    pageSize = pageSize,
-                //    totalCount = totalCount,
-                //    totalPages = totalPages,
-                //    previousPageLink = prevLink,
-                //    nextPageLink = nextLink
-                //};
-
-                //HttpContext.Current.Response.Headers.Add("X-Pagination",
-                //   Newtonsoft.Json.JsonConvert.SerializeObject(paginationHeader));
-
+                                                        .ApplyReplace(requestConfig)
+                                                        .ToList()
+                            ;
+                if (requestConfig.Fields.IsNotNull())
+                {
+                    analysisView.TopNArray = analysisView
+                                                        .HealthStateView
+                                                        .DataShapedObject(requestConfig.Fields)
+                                                        ;
+                }
+                else
+                {
+                    analysisView.TopNArray = analysisView
+                        .HealthStateView
+                        .DataShapedObject();
+                }
+                if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
+                {
+                    //default 
+                    analysisView.HealthStateView = new List<FsHealthStateView>();
+                }
                 dataItem.TimeStamp = analysisView.LastUpdateTime;
                 dataItem.Value = analysisView;
                 //dataItem.ItemType = analysisView.GetType();
-                return Response.AsJson(dataItem);
+                return Response.AsJson(dataItem).WithHeader(
+                            "X-Pagination",
+                            this.BindTo(new Dictionary<string, string>())
+                                .GetPaginationHeader(Request.Url, requestConfig, totalCount)); ;
             };
 
             this.Get["/topNstateAnalysisView/{getProp}"] = _ =>
                 {
                     //var model = this.Bind<DynamicDictionary>();
                     //Logger.Debug("Bind Model. "+ model.ToJson());
+
+                    //Binding request.
+                    var filter = this.Bind<FsDbHealthStateFilter>();
+                    //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
+                    ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
+                    //Logger.Debug("requestConfig: " + requestConfig.ToJsonNullIgnore());
+
+
                     var dataItem = new StatusDataItem();
 
                     string getProp = _.getProp;
-                    string sortBy = this.Request.Query["sort"];
-                    if (sortBy.IsEmpty())
-                    {
-                        sortBy = "alertState,-modificationTime";
-                    }
-                    int page = this.Request.Query["page"];
-                    if (page.IsNull() || page < 1)
-                    {
-                        page = 1;
-                    }
-                    int pageSize = this.Request.Query["pagesize"];
-                    if (pageSize.IsNull() || pageSize < 1)
-                    {
-                        pageSize = 100;
-                    }
 
-                    string replaceString = this.Request.Query["replace"];
-                    string formatNumber = this.Request.Query["numFormat"];
-                    //if(formatNumber.IsEmpty()) 
-                    //    formatNumber = "##.#";
-                    //var id = _.getid;
-                    FsDbHealthStateFilter filter = this.Bind<FsDbHealthStateFilter>();
-
-                    //Logger.Debug("GetId: " +id);
-                    Logger.Debug("filter: " + filter.ToJsonNullIgnore());
                     if (getProp.Match("title"))
                     {
-                        dataItem.Value = filter.Title;
-                        Response.AsJson(dataItem);
+                        dataItem.Value = requestConfig.Title;
+                        return Response.AsJson(dataItem);
                     }
-                    
+                                        
                     var analysisView = fsDbRepo
                                     .GetTopNHealthStateAnalysisView(filter)
                                     ;
+
+                    if (getProp.Match(@"HealthStateView\."))
+                    {
+                        getProp = getProp.ToLower()
+                                        .Replace("HealthStateView.".ToLower(), "HealthStateView_0.");
+                    }
+                    var pattern = @"^(.*)\[(\d+)\]|(.*)_(\d+)";
+                    if (getProp.Match(","))
+                    {
+                        foreach (var thisProp in getProp.Split(","))
+                        {
+                            if (thisProp.Match(pattern))
+                            {
+                                var matches = thisProp.RegMatchs(pattern);
+                                Match match = matches[0];
+                                int index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value); //the regex guarantees that the second group is an integer, so no further check is needed
+                                if (index > 0)
+                                {
+                                    //from 0
+                                    if (requestConfig.PageSize <= index)
+                                    {
+                                        requestConfig.PageSize = index + 1;
+                                    }
+                                }
+
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (getProp.Match(pattern))
+                        {
+                            var matches = getProp.RegMatchs(pattern);
+                            Match match = matches[0];
+                            int index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value); //the regex guarantees that the second group is an integer, so no further check is needed
+                            if (index > 0)
+                            {
+                                //from 0
+                                if (requestConfig.PageSize <= index)
+                                {
+                                    requestConfig.PageSize = index + 1;
+                                }
+                            }
+
+                        }
+                    }
+
+
                     var totalCount = analysisView.HealthStateView.Count();
-                    var totalPages = (int)Math.Ceiling((double)totalCount / pageSize);
+
+                    requestConfig = requestConfig
+                                              .ApplyColorSchema(webAppRepo)
+                                              .ApplyColorRange(analysisView.AnalysisValue);
+
+                    var totalPages = (int)Math.Ceiling((double)totalCount / requestConfig.PageSize);
 
                     analysisView.HealthStateView = analysisView.HealthStateView
                                                             .AsQueryable()
-                                                            .ApplySort(sortBy)
-                                                            .Skip(pageSize * (page - 1))
-                                                            .Take(pageSize)
+                                                            .ApplySort(requestConfig.Sort)
+                                                            .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                                                            .Take(requestConfig.PageSize)
+                                                            .ToList()
+                                                            .ApplyReplace(requestConfig)
                                                             .ToList();
-                    // calculate data for metadata
-                    
-                    //var urlHelper = new UrlHelper(Request);
-                    //var prevLink = page > 1 ? urlHelper.Link("ExpenseGroupsList",
-                    //    new
-                    //    {
-                    //        page = page - 1,
-                    //        pageSize = pageSize,
-                    //        sort = sort
-                    //    ,
-                    //        status = status,
-                    //        userId = userId
-                    //    }) : "";
-                    //var nextLink = page < totalPages ? urlHelper.Link("ExpenseGroupsList",
-                    //    new
-                    //    {
-                    //        page = page + 1,
-                    //        pageSize = pageSize,
-                    //        sort = sort
-                    //    ,
-                    //        status = status,
-                    //        userId = userId
-                    //    }) : "";
+                    if (requestConfig.Fields.IsNotNull())
+                    {
+                        analysisView.TopNArray = analysisView
+                                                            .HealthStateView
+                                                            .DataShapedObject(requestConfig.Fields);
+                    }
+                    else
+                    {
+                        analysisView.TopNArray = analysisView
+                                                            .HealthStateView
+                                                            .DataShapedObject();
+                    }
 
+                    object propValue = null;
+                    Logger.Debug("GetProp:" + getProp);
 
-                    //var paginationHeader = new
-                    //{
-                    //    currentPage = page,
-                    //    pageSize = pageSize,
-                    //    totalCount = totalCount,
-                    //    totalPages = totalPages,
-                    //    previousPageLink = prevLink,
-                    //    nextPageLink = nextLink
-                    //};
+                    try
+                    {
+                        if (getProp.Match(","))
+                        {
+                            string thisValue = string.Empty;
+                            foreach (var thisProp in getProp.Split(","))
+                            {
+                                thisValue = thisValue.AddString(analysisView.GetPropertyValue(thisProp).ToString() + " ");
+                            }
+                            propValue = thisValue;
+                        }
+                        else
+                        {
+                            propValue = analysisView.GetPropertyValue(getProp);
+                        }
+                    }
+                    catch (Exception)
+                    {
 
-                    //HttpContext.Current.Response.Headers.Add("X-Pagination",
-                    //   Newtonsoft.Json.JsonConvert.SerializeObject(paginationHeader));
-
-
-                    var propValue = analysisView.GetPropertyValue(getProp);
+                        //throw;
+                    }
 
                     if (propValue.IsNull())
                     {
@@ -208,29 +278,26 @@
                         return Response.AsJson(dataItem, HttpStatusCode.BadRequest);
                     }
 
-                    if (propValue is string && !replaceString.IsEmpty())
-                    {
-                        var replaceDictionary = replaceString.ReplaceDictionary("|", "=");
-                        propValue = propValue.ToString().MultipleReplace(replaceDictionary);
-                    }
-                    if (propValue.IsNumeric())
-                    {
-                        //formula
-                        if (!formatNumber.IsEmpty())
-                        {
-                            propValue = ((double)propValue).ToString(formatNumber);
-                        }
-                    }
                     if (propValue is DateTime)
                     {
-                        dataItem.DisplayName = ((DateTime)propValue).ToRelativeDateString();
+                        dataItem.DisplayName = ((DateTime)propValue).ToRelativeShortString();
                     }
+                   
 
                     dataItem.TimeStamp = analysisView.LastUpdateTime;
+
                     dataItem.Value = propValue;
-                    dataItem.ItemType = propValue.GetType();
-                    return Response.AsJson(dataItem);
+
+                
+                    //dataItem.ItemType = propValue.GetType();
+                    return Response.AsJson(dataItem)
+                       .WithHeader(
+                            "X-Pagination",
+                            this.BindTo(new Dictionary<string, string>())
+                                .GetPaginationHeader(Request.Url, requestConfig, totalCount));
+                    ;
                 };
+            
         }
     }
 }

@@ -36,7 +36,7 @@
                         p.Owner = p.Owner.MultipleReplace(replace);
                         p.SourceConnector = p.SourceConnector.MultipleReplace(replace);
                         return p;
-                    });
-        } 
+                    }).ToList();
+        }
     }
 }

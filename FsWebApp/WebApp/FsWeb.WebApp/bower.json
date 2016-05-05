@@ -11,23 +11,28 @@
         "angular-animate": "latest",
         "angular-sanitize": "latest",
         "angular-motion": "latest",
-
         "ng-sortable": "latest",
         "ng-knob": "latest",
         "ng-table": "latest",
+        "StickyTableHeaders": "latest",
         "angular-xeditable": "latest",
         "angucomplete-alt": "latest",
         "angular-loading-bar": "latest",
         "angular-dialog-service": "latest",
-        
         "admin-lte": "latest",
         "bootstrap": "latest",
-        "bootstrap-additions":  "latest",
+        "bootstrap-additions": "latest",
         "ionicons": "latest",
-        "font-awesome": "latest"
+        "font-awesome": "latest",
+        "jquery": "2.1.4"
     },
-    "resolutions": {
-        "angular": "~1.5.x"
+    "overrides": { 
+        "bootstrap": { 
+            "main": [
+                "dist/js/bootstrap.js",
+                "dist/css/bootstrap.css" 
+            ]
+        }
     },
     "ignore": [
         "**/.*",

@@ -12,19 +12,27 @@ scratch. This page gets rid of all links and provides the needed markup only.
     <title>FSRepo | @ViewBag.Title</title>
     <!-- Tell the browser to be responsive to screen width -->
     <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    
     <!-- Bootstrap  -->
+    @*<link href="/lib/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>*@
+    <!-- Font Awesome -->
+    <link href="/lib/font-awesome/css/font-awesome.min.css" rel="stylesheet" />
+    <link href="/lib/css/main.css" rel="stylesheet"/>
+    <!-- Theme style -->
+    <link href="/lib/admin-lte/css/skins/skin-blue.min.css" rel="stylesheet" />
+    @*<!-- Bootstrap  -->
     <link href="/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
     <!-- Font Awesome -->
     <link rel="stylesheet" href="/lib/Font-Awesome/css/font-awesome.min.css">
     <!-- Ionicons -->
     <link rel="stylesheet" href="/lib/ionicons/css/ionicons.min.css">
-    <!-- Theme style -->
+        <!-- Theme style -->
     <link href="/lib/admin-lte/dist/css/adminlte.min.css" rel="stylesheet" />
     <!-- admin-lte Skins. We have chosen the skin-blue for this starter
           page. However, you can choose any other skin. Make sure you
           apply the skin class to the body tag so the changes take effect.
     -->
-    <link rel="stylesheet" href="/lib/admin-lte/dist/css/skins/skin-blue.min.css">
+    *@
     <link href="/css/fswebapp.css" rel="stylesheet" />
     <!--Section Style -->
     @RenderSection("Styles", required: false)
@@ -68,6 +76,7 @@ desired effect
             <div id="contentBody"></div>
             @RenderBody()
         </div>
+        
 
         <!-- /.content-wrapper -->
         <!-- Main Footer -->
@@ -86,19 +95,19 @@ desired effect
         @Html.Partial("/Shared/_ControlSidebar");
         <!-- /.control-sidebar -->
         <!-- Add the sidebar's background. This div must be placed
-         immediately after the control sidebar -->
-        <div class="control-sidebar-bg"></div>
+    immediately after the control sidebar -->
+        <div class="control-sidebar-bg" style="position: fixed; height: auto;"></div>
     </div>
     <!-- ./wrapper -->
 <!-- REQUIRED JS SCRIPTS -->
-
-<!--Angularjs-->
+    <script src="/lib/js/main.js"></script>
+@*<!--Angularjs-->
 <script src="/lib/angular/angular.min.js"></script>
 
 <script src="/lib/jquery/dist/jquery.min.js"></script>
     <script src="/lib/bootstrap/dist/js/bootstrap.min.js"></script>
     <!-- admin-lte App -->
-    <script src="/lib/admin-lte/dist/js/app.min.js"></script>
+    <script src="/lib/admin-lte/dist/js/app.min.js"></script>*@
 <!-- Optionally, you can add Slimscroll and FastClick plugins.
 Both of these plugins are recommended to enhance the
 user experience. Slimscroll is required when using the

@@ -159,11 +159,11 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helpers\NancyConfigHelper.cs" />
-    <Compile Include="HostServices\Bootstrapper.cs" />
+    <Compile Include="core\Bootstrapper.cs" />
     <Compile Include="Extensions\WebAppConfigExtensions.cs" />
-    <Compile Include="HostServices\CustomJsonSerializer.cs" />
-    <Compile Include="HostServices\JsonRegistration.cs" />
-    <Compile Include="HostServices\RazorConfig.cs" />
+    <Compile Include="core\CustomJsonSerializer.cs" />
+    <Compile Include="core\JsonRegistration.cs" />
+    <Compile Include="core\RazorConfig.cs" />
     <Compile Include="HostServices\TopshelfInstaller.cs" />
     <Compile Include="Models\WebAppConfig.cs" />
     <Compile Include="Modules\AdminLTE2\AdminLTE2Module.cs" />
@@ -171,11 +171,11 @@
     <Compile Include="Modules\ConfigurationModule.cs" />
     <Compile Include="Modules\ConnectorModule.cs" />
     <Compile Include="Modules\IndexModule.cs" />
-    <Compile Include="HostServices\NancySelfHostService.cs" />
+    <Compile Include="core\NancySelfHostService.cs" />
     <Compile Include="Modules\sbsamples\sbSampleModule.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="HostServices\ServiceRootPathProvider.cs" />
+    <Compile Include="core\ServiceRootPathProvider.cs" />
     <Compile Include="ViewModels\WebAppConnectorViewConfigViewModel.cs" />
     <Compile Include="WinSetting\DialogExtensions.cs" />
     <Compile Include="WinSetting\TextBoxAppender.cs" />

@@ -1,4 +1,9 @@
-﻿.alert.center,
+﻿html, body {
+  height: 100%;
+  margin: 0;
+}
+
+.alert.center,
 .alert.center-left,
 .alert.center-right {
   position: fixed;
@@ -16,4 +21,21 @@
 .alert.center-left {
   left: 0px;
     top: 50%;
+}
+
+.scrollable-area {
+	margin: 5em auto 0 auto;
+	width: 100%;
+	height: 60vh;
+	overflow: auto;
+
+}
+
+.content-wrapper {
+	overflow: auto;
+	height:70vh;
+}
+
+.box-body{
+    	overflow: auto;
 }

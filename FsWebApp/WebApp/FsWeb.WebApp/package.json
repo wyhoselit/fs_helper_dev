@@ -1,12 +1,16 @@
 {
-    "version": "1.0.0",
+     "version": "1.0.0",
     "name": "FSWebApp",
     "private": true,
     "devDependencies": {
         "gulp": "latest",
+        "gulp-rename": "latest",
+        "gulp-ruby-sass": "latest",
+        "gulp-load-plugins": "latest",
+        "main-bower-files": "latest",
+        "gulp-filter": "latest",
         "gulp-concat": "latest",
-        "gulp-cssmin": "latest",
         "gulp-uglify": "latest",
-        "rimraf": "latest"
+        "gulp-minify": "latest"
     }
 }
