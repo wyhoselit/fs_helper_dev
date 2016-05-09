@@ -53,6 +53,19 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ConnectionTools.cs" />
+    <Compile Include="Entity\AmbientContextSuppressor.cs" />
+    <Compile Include="Entity\AmbientDbContextLocator.cs" />
+    <Compile Include="Entity\DbContextCollection.cs" />
+    <Compile Include="Entity\DbContextReadOnlyScope.cs" />
+    <Compile Include="Entity\DbContextScope.cs" />
+    <Compile Include="Entity\DbContextScopeFactory.cs" />
+    <Compile Include="Entity\DbContextScopeOption.cs" />
+    <Compile Include="Entity\IAmbientDbContextLocator.cs" />
+    <Compile Include="Entity\IDbContextCollection.cs" />
+    <Compile Include="Entity\IDbContextFactory.cs" />
+    <Compile Include="Entity\IDbContextReadOnlyScope.cs" />
+    <Compile Include="Entity\IDbContextScope.cs" />
+    <Compile Include="Entity\IDbContextScopeFactory.cs" />
     <Compile Include="Model\DbSetting.cs" />
     <Compile Include="Model\MultipleDbConfiguration.cs" />
     <Compile Include="Model\RepositoryActionResult.cs" />
