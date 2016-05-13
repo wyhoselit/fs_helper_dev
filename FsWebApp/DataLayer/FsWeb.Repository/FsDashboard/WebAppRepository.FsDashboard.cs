@@ -1,19 +1,19 @@
-﻿namespace FsWeb.Repository
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Entity.Migrations;
+using System.Drawing;
+using System.Dynamic;
+using System.Linq;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using FsDashboard.Model;
+
+namespace FsWeb.Repository
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Data.Entity.Migrations;
-    using System.Drawing;
-    using System.Dynamic;
-    using System.Linq;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
-    using global::FsDashboard.Model;
+    
 
     #endregion
 
@@ -29,11 +29,11 @@
                         DataContext.FsDashboardConfigs.ToDictionary(k => k.Name, k => k.Value),
                         StringComparer.OrdinalIgnoreCase);
                 var check = new[]
-                                {
-                                    "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
-                                    "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
-                                    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
-                                };
+                {
+                    "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
+                    "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
+                    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
+                };
                 foreach (var s in check)
                 {
                     if (!config.ContainsKey(s))
@@ -68,7 +68,7 @@
         {
             return cacheMemory.GetOrSet(
                 () => { return GetFsDashboardConfig(); },
-                this.GetType().FullName,
+                GetType().FullName,
                 TimeSpan.FromMinutes(1));
         }
 
@@ -76,7 +76,7 @@
         {
             return cacheMemory.GetOrSet(
                 () => { return GetFsDashboardConfig().ToExpando(); },
-                this.GetType().FullName,
+                GetType().FullName,
                 TimeSpan.FromMinutes(1));
         }
 
@@ -85,52 +85,16 @@
             return SaveFsDashboardConfig(dbConfig.ToDictionary(p => p.Key, p => p.Value.ToString()));
         }
 
-        public async Task<OperationStatus> SaveFsDashboardConfigAsync(Dictionary<string, string> dbConfig)
-        {
-            var opStatus = new OperationStatus { Status = true };
-            try
-            {
-                var fsDbConfig =
-                    dbConfig.Where(s => !s.Value.IsEmpty())
-                        .Select(
-                            s =>
-                            new FsDashboardConfig
-                            {
-                                Name = s.Key.ToLower(),
-                                Value = s.Value.ToString(),
-                                UpdateOn = DateTime.Now
-                            })
-                        .ToArray();
-                if (!fsDbConfig.Any())
-                {
-                    opStatus.Message = "No value to update.";
-                    return opStatus;
-                }
-                DataContext.FsDashboardConfigs.AddOrUpdate(k => k.Name, fsDbConfig);
-
-                await DataContext.SaveChangesAsync();
-                opStatus.Message = "Fs Dashboard Config have been saved.";
-                opStatus.Data = GetFsDashboardConfig();
-                return opStatus;
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("SaveFsDashboardConfig Error.".Add(dbConfig.ToJsonNullIgnore(), exp.Message), exp);
-
-                return OperationStatus.CreateFromException("Save Configuration Error. ", exp);
-            }
-        }
-
         public OperationStatus SaveFsDashboardConfig(Dictionary<string, string> dbConfig)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             try
             {
                 var fsDbConfig =
                     dbConfig.Where(s => !s.Value.IsEmpty())
                         .Select(
                             s =>
-                            new FsDashboardConfig
+                                new FsDashboardConfig
                                 {
                                     Name = s.Key.ToLower(),
                                     Value = s.Value.ToString(),
@@ -145,6 +109,42 @@
                 DataContext.FsDashboardConfigs.AddOrUpdate(k => k.Name, fsDbConfig);
 
                 DataContext.SaveChanges();
+                opStatus.Message = "Fs Dashboard Config have been saved.";
+                opStatus.Data = GetFsDashboardConfig();
+                return opStatus;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveFsDashboardConfig Error.".Add(dbConfig.ToJsonNullIgnore(), exp.Message), exp);
+
+                return OperationStatus.CreateFromException("Save Configuration Error. ", exp);
+            }
+        }
+
+        public async Task<OperationStatus> SaveFsDashboardConfigAsync(Dictionary<string, string> dbConfig)
+        {
+            var opStatus = new OperationStatus {Status = true};
+            try
+            {
+                var fsDbConfig =
+                    dbConfig.Where(s => !s.Value.IsEmpty())
+                        .Select(
+                            s =>
+                                new FsDashboardConfig
+                                {
+                                    Name = s.Key.ToLower(),
+                                    Value = s.Value.ToString(),
+                                    UpdateOn = DateTime.Now
+                                })
+                        .ToArray();
+                if (!fsDbConfig.Any())
+                {
+                    opStatus.Message = "No value to update.";
+                    return opStatus;
+                }
+                DataContext.FsDashboardConfigs.AddOrUpdate(k => k.Name, fsDbConfig);
+
+                await DataContext.SaveChangesAsync();
                 opStatus.Message = "Fs Dashboard Config have been saved.";
                 opStatus.Data = GetFsDashboardConfig();
                 return opStatus;

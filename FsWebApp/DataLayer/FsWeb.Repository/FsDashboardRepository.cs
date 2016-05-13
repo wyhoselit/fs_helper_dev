@@ -1,4 +1,6 @@
-﻿namespace FsWeb.Repository
+﻿using Foreshow.Helper.Repository.Entity;
+
+namespace FsWeb.Repository
 {
     #region
 
@@ -44,18 +46,22 @@
 
         public FsDashboardRepository(IWebAppRepository webAppRepo)
         {
+          
             if (webAppRepo.IsNull())
             {
-                throw new ArgumentNullException("configuration null?");
+                Logger.Error("webAppRepo Null?");
+                throw new ArgumentNullException("webAppRepo");
             }
             _webAppRepo = webAppRepo;
+
+            
             _dashboardEngine = new FsDashboardEngine(_webAppRepo);
             _fsdbConfig = _webAppRepo.GetFsDashboardConfigCache();
 
             _timer.Elapsed += _timer_Elapsed;
             UpdateConfig();
         }
-
+        
         #region updateCache
 
         private void _timer_Elapsed(object sender, ElapsedEventArgs e)
@@ -76,7 +82,7 @@
                         _updating = true;
 
                         var cacheSec = _dashboardEngine.Configuration.CacheRepoTime.TotalSeconds;
-                        if (cacheSec > 30) cacheSec -= 30;
+                        //if (cacheSec > 30) cacheSec -= 30;
                         Logger.Debug("UpdateCache: with cache sec:" + cacheSec);
                         var perfTask =
                             _dashboardEngine.GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan.FromSeconds(cacheSec));

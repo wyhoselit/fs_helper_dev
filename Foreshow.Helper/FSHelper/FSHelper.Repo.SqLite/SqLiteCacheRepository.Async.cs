@@ -1,27 +1,28 @@
-﻿namespace FSHelper.Repo.SqLite
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Entity;
+using System.Linq;
+using System.Linq.Expressions;
+using System.Threading;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Windows;
+using FSHelper.Repo.SqLite.Model;
+
+namespace FSHelper.Repo.SqLite
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-    using Foreshow.Helper.Windows;
-
-    using FSHelper.Repo.SqLite.Model;
-    using System.Linq.Expressions;
+    
 
     #endregion
 
     public partial class SqLiteCacheRepository
     {
-        private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
-        private List<string> runningFuncAsync = new List<string>();
+        private readonly List<string> runningFuncAsync = new List<string>();
+        private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
+
         public async Task<T> GetAsync<T>(
             Func<Task<T>> getItemCallback,
             object dependsOn,
@@ -29,9 +30,9 @@
             bool dataChanged = false) where T : class, new()
         {
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
-            string cacheKey = GetCacheKey(getItemCallback, dependsOn);
+            var cacheKey = GetCacheKey(getItemCallback, dependsOn);
 
-            T item = (dataChanged) ? null : await GetDbCacheDataAsync<T>(cacheKey) as T;
+            var item = (dataChanged) ? null : await GetDbCacheDataAsync<T>(cacheKey) as T;
 
             if (item == null)
             {
@@ -63,15 +64,52 @@
                         semaphoreSlim.Release();
                     }
                 }
-                
             }
             return item;
+        }
+
+        public async Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn) where T : class, new()
+        {
+            //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
+            var cacheKey = GetCacheKey(getItemCallback, dependsOn);
+
+            await semaphoreSlim.WaitAsync();
+            try
+            {
+                return await GetLastCacheDataAsync<T>(cacheKey);
+            }
+            finally
+            {
+                semaphoreSlim.Release();
+            }
+            return null;
+        }
+
+        public async Task<List<CacheHistory>> GetAllCacheHistoriesAsync()
+        {
+            Logger.Debug(GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
+
+            Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
+
+            var cacheList = await DataContext.CacheHistory.ToListAsync();
+            Logger.Debug("# of Cache: " + cacheList.Count);
+            return cacheList;
+        }
+
+        public async Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache()
+        {
+            return
+                await
+                    _cacheData.GetAsync(
+                        () => { return GetAllCacheHistoriesAsync(); },
+                        _configuration.DbPath + GetType().FullName,
+                        _configuration.CacheMemoryTimeSpan);
         }
 
         private async Task<OperationStatus> SaveDbCacheHistoryKeyAsync<T>(string cacheKey, T cacheObj, TimeSpan duration)
             where T : class, new()
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 if (duration.TotalSeconds <= 0)
@@ -105,9 +143,9 @@
             {
                 var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
 
-                return await this.DeleteCacheHistoriesAsync(
-                    r => 
-                        r.DataType == dataType 
+                return await DeleteCacheHistoriesAsync(
+                    r =>
+                        r.DataType == dataType
                         && r.CacheToUnixTime < unixTime);
             }
             catch (Exception exp)
@@ -115,9 +153,10 @@
                 return OperationStatus.CreateFromException("Cannot CacheHistoryDbCleanAsync ".Add(exp.Message), exp);
             }
         }
+
         public async Task<OperationStatus> DeleteCacheHistoriesAsync(Expression<Func<CacheHistory, bool>> predicate)
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 if (predicate == null)
@@ -150,27 +189,9 @@
             }
             catch (Exception exp)
             {
-                Logger.Error(this.GetType().FullName + " Delete Error.".Add(exp.Message), exp);
+                Logger.Error(GetType().FullName + " Delete Error.".Add(exp.Message), exp);
                 return OperationStatus.CreateFromException("DeleteCacheHistories error.".Add(exp.Message), exp);
             }
-        }
-
-
-        public async Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn) where T : class, new()
-        {
-            //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
-            string cacheKey = GetCacheKey(getItemCallback, dependsOn);
-
-            await semaphoreSlim.WaitAsync();
-            try
-            {
-                return await GetLastCacheDataAsync<T>(cacheKey);
-            }
-            finally
-            {
-                semaphoreSlim.Release();
-            }
-            return null;
         }
 
         private async Task<object> GetDbCacheDataAsync<T>(string cacheKey) where T : class, new()
@@ -178,7 +199,7 @@
             try
             {
                 var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
-                var allCache = await this.GetAllCacheHistoriesAsyncCache();
+                var allCache = await GetAllCacheHistoriesAsyncCache();
 
                 var thisCache =
                     allCache.Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
@@ -203,7 +224,7 @@
         {
             try
             {
-                var query = await this.GetAllCacheHistoriesAsync();
+                var query = await GetAllCacheHistoriesAsync();
 
                 var lastCache =
                     query.Where(t => t.DataType == cacheKey).OrderByDescending(r => r.CacheToDateTime).FirstOrDefault();
@@ -219,27 +240,6 @@
             {
                 return null;
             }
-        }
-
-        public async Task<List<CacheHistory>> GetAllCacheHistoriesAsync()
-        {
-            Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
-
-            Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
-
-            var cacheList = await DataContext.CacheHistory.ToListAsync();
-            Logger.Debug("# of Cache: " + cacheList.Count);
-            return cacheList;
-        }
-
-        public async Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache()
-        {
-            return
-                await
-                _cacheData.GetAsync(
-                    () => { return GetAllCacheHistoriesAsync(); },
-                    _configuration.DbPath + this.GetType().FullName,
-                    _configuration.CacheMemoryTimeSpan);
         }
     }
 }

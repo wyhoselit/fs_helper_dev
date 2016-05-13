@@ -1,4 +1,6 @@
-﻿namespace FsWeb.WebAppTests.HostServices
+﻿using fsWeb.WebApp.Core;
+
+namespace FsWeb.WebAppTests.HostServices
 {
     using System;
 

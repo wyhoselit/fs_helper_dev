@@ -7,23 +7,23 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Data.Common;
+using System.Data.Entity;
+using System.Data.Entity.Core.Common;
+using System.Data.SqlClient;
+using System.Data.SQLite;
+using System.Data.SQLite.EF6;
+using System.Reflection;
+using log4net;
+using MySql.Data.Entity;
+using MySql.Data.MySqlClient;
+
 namespace Foreshow.Helper.Repository.Model
 {
     #region
 
-    using System;
-    using System.Data.Common;
-    using System.Data.Entity;
-    using System.Data.Entity.Core.Common;
-    using System.Data.SqlClient;
-    using System.Data.SQLite;
-    using System.Data.SQLite.EF6;
-    using System.Reflection;
-
-    using log4net;
-
-    using MySql.Data.Entity;
-    using MySql.Data.MySqlClient;
+    
 
     #endregion
 
@@ -41,7 +41,7 @@ namespace Foreshow.Helper.Repository.Model
             try
             {
                 //<add name="MySQL Data Provider" invariant="MySql.Data.MySqlClient" description=".Net Framework Data Provider for MySQL" type="MySql.Data.MySqlClient.MySqlClientFactory, MySql.Data, Version=6.8.3.0" />
-                string invariantname = MySqlProviderInvariantName.ProviderName; //MySql.Data.MySqlClient
+                var invariantname = MySqlProviderInvariantName.ProviderName; //MySql.Data.MySqlClient
                 SetDefaultConnectionFactory(new MySqlConnectionFactory());
                 //this.AddDependencyResolver(new SingletonDependencyResolver<IDbConnectionFactory>(new MySql.Data.Entity.MySqlConnectionFactory()));
                 SetProviderFactory(invariantname, new MySqlClientFactory());
@@ -60,7 +60,7 @@ namespace Foreshow.Helper.Repository.Model
                 SetProviderFactory("System.Data.SQLite.EF6", SQLiteProviderFactory.Instance);
                 SetProviderServices(
                     "System.Data.SQLite",
-                    (DbProviderServices)SQLiteProviderFactory.Instance.GetService(typeof(DbProviderServices)));
+                    (DbProviderServices) SQLiteProviderFactory.Instance.GetService(typeof (DbProviderServices)));
             }
             catch (Exception exp)
             {
@@ -92,17 +92,17 @@ namespace Foreshow.Helper.Repository.Model
             try
             {
                 return new SQLiteConnection
-                           {
-                               ConnectionString =
-                                   new SQLiteConnectionStringBuilder
-                                       {
-                                           DataSource = connectionString,
-                                           ForeignKeys = true,
-                                           DateTimeFormat =
-                                               SQLiteDateFormats.UnixEpoch,
-                                           DateTimeKind = DateTimeKind.Utc
-                                       }.ConnectionString
-                           };
+                {
+                    ConnectionString =
+                        new SQLiteConnectionStringBuilder
+                        {
+                            DataSource = connectionString,
+                            ForeignKeys = true,
+                            DateTimeFormat =
+                                SQLiteDateFormats.UnixEpoch,
+                            DateTimeKind = DateTimeKind.Utc
+                        }.ConnectionString
+                };
             }
             catch (Exception exp)
             {

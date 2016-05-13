@@ -1,30 +1,25 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using System.Diagnostics;
+using System.Reflection;
 using System.Threading.Tasks;
+using Foreshow.Helper;
+using Foreshow.Helper.Windows;
 
 namespace FsWeb.WebApp.HostServices
 {
-    using System.Diagnostics;
-    using System.Reflection;
-    using System.Web.Script;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Windows;
-
     public static class TopshelfInstaller
     {
         private static string _topshelfAssembly;
 
         static TopshelfInstaller()
         {
-            _topshelfAssembly = System.Reflection.Assembly.GetExecutingAssembly().GetFullPath();
+            _topshelfAssembly = Assembly.GetExecutingAssembly().GetFullPath();
         }
+
         //http://www.bjoernrochel.de/2010/01/09/how-to-integrate-a-topshelf-based-service-with-vs-setup-projects/
         public static void Install()
         {
-           Task.Run(() => 
+            Task.Run(() =>
                 ProcessHelper.RunProcessAsync(_topshelfAssembly, "install", "runas")
                 )
                 .Wait();
@@ -33,14 +28,14 @@ namespace FsWeb.WebApp.HostServices
         public static void Uninstall()
         {
             Task.Run(() =>
-               ProcessHelper.RunProcessAsync(_topshelfAssembly, "uninstall", "runas")
-               )
-               .Wait();
+                ProcessHelper.RunProcessAsync(_topshelfAssembly, "uninstall", "runas")
+                )
+                .Wait();
         }
 
         private static void RunHidden(string arguments)
         {
-            _topshelfAssembly = System.Reflection.Assembly.GetExecutingAssembly().GetFullPath();
+            _topshelfAssembly = Assembly.GetExecutingAssembly().GetFullPath();
             var startInfo = new ProcessStartInfo(_topshelfAssembly)
             {
                 WindowStyle = ProcessWindowStyle.Hidden,
@@ -55,7 +50,8 @@ namespace FsWeb.WebApp.HostServices
             }
         }
 
-        public static async Task<int> RunProcessAsync(string fileName, string args, string verbs ="", bool useShell = false)
+        public static async Task<int> RunProcessAsync(string fileName, string args, string verbs = "",
+            bool useShell = false)
         {
             using (var process = new Process
             {
@@ -63,7 +59,7 @@ namespace FsWeb.WebApp.HostServices
                 {
                     FileName = fileName,
                     Arguments = args,
-                    Verb =  verbs,
+                    Verb = verbs,
                     UseShellExecute = false,
                     CreateNoWindow = true,
                     RedirectStandardOutput = true,
@@ -75,6 +71,7 @@ namespace FsWeb.WebApp.HostServices
                 return await RunProcessAsync(process).ConfigureAwait(false);
             }
         }
+
         private static Task<int> RunProcessAsync(Process process)
         {
             var tcs = new TaskCompletionSource<int>();
@@ -83,7 +80,7 @@ namespace FsWeb.WebApp.HostServices
             process.OutputDataReceived += (s, ea) => Console.WriteLine(ea.Data);
             process.ErrorDataReceived += (s, ea) => Console.WriteLine("ERR: " + ea.Data);
 
-            bool started = process.Start();
+            var started = process.Start();
             if (!started)
             {
                 //you may allow for the process to be re-used (started = false) 

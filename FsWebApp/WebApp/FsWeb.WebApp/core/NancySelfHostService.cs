@@ -1,15 +1,12 @@
-﻿namespace FsWeb.WebApp.HostServices
+﻿using System;
+using System.Reflection;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using log4net;
+using Nancy.Hosting.Self;
+
+namespace fsWeb.WebApp.Core
 {
-    using System;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
-    using log4net;
-
-    using Nancy.Hosting.Self;
-
     //http://blog.amosti.net/self-hosted-http-service-in-c-with-nancy-and-topshelf/
     //Install-Package Nancy.Hosting.Self 
     //Install-Package Topshelf 
@@ -19,55 +16,53 @@
     public class NancySelfHostService
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
+        private readonly string _hostUrl;
         private NancyHost _nancyHost;
-
-        private string _hostUrl;
 
         public NancySelfHostService(string url)
         {
-            Logger.Debug("NancySelf: "+ url);
-            this._hostUrl = url;
+            Logger.Debug("NancySelf: " + url);
+            _hostUrl = url;
         }
+
         public OperationStatus Start()
         {
-        //http://blog.amosti.net/self-hosted-http-service-in-c-with-nancy-and-topshelf/
-            var optStatus = new OperationStatus{Status = true};
-            
+            //http://blog.amosti.net/self-hosted-http-service-in-c-with-nancy-and-topshelf/
+            var optStatus = new OperationStatus {Status = true};
+
             try
             {
-                this._nancyHost = new NancyHost(new Uri(this._hostUrl));
-                this._nancyHost.Start();
-                
-                Console.WriteLine("Nancy now listening - " + this._hostUrl + ". Press ctrl-c to stop");
-                Logger.Debug("Nancy now listening - " + this._hostUrl);
+                _nancyHost = new NancyHost(new Uri(_hostUrl));
+                _nancyHost.Start();
+
+                Console.WriteLine("Nancy now listening - " + _hostUrl + ". Press ctrl-c to stop");
+                Logger.Debug("Nancy now listening - " + _hostUrl);
             }
             catch (Exception exp)
             {
                 var errorMsg = "Nancy Start Error - ".Add(
-                    this._hostUrl,
+                    _hostUrl,
                     exp.Message);
 
                 Logger.Error(errorMsg, exp);
-                return OperationStatus.CreateFromException(errorMsg,exp);
+                return OperationStatus.CreateFromException(errorMsg, exp);
             }
             return optStatus;
         }
 
         public OperationStatus Stop()
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
 
             try
             {
-                
-                this._nancyHost.Stop();
+                _nancyHost.Stop();
                 Console.WriteLine("Stopped. Good bye!");
-                Logger.Debug("Nancy Stopped - " + this._hostUrl);
+                Logger.Debug("Nancy Stopped - " + _hostUrl);
             }
             catch (Exception exp)
             {
-                var errorMsg = "Nancy Stop Error - ".Add(this._hostUrl, exp.Message);
+                var errorMsg = "Nancy Stop Error - ".Add(_hostUrl, exp.Message);
                 Logger.Error(errorMsg, exp);
                 return OperationStatus.CreateFromException(errorMsg, exp);
             }

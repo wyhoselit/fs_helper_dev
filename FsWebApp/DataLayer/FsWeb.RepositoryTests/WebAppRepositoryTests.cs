@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -32,7 +33,7 @@ namespace FsWeb.Repository.Tests
         [TestMethod]
         public async Task GetFsDashboardConfigTest()
         {
-            Dictionary<string,string> config = _webAppRepo.GetFsDashboardConfigCache();
+            Dictionary<string, string> config = _webAppRepo.GetFsDashboardConfigCache();
             foreach (var keylist in config)
             {
                 Console.WriteLine(keylist.Key + ":" + keylist.Value);
@@ -46,14 +47,14 @@ namespace FsWeb.Repository.Tests
         {
             var config = _webAppRepo.GetAllRepositoryConfigs();
             Console.WriteLine(config.ToJson());
-            
+
         }
 
         [TestMethod()]
         public void SaveWebAppRepositoryConfigTest()
         {
             var config = _webAppRepo.GetRepositoryConfig();
-            config.DbCacheMinute ++;
+            config.DbCacheMinute++;
             var saved = _webAppRepo.SaveWebAppRepositoryConfig(config);
             Assert.AreEqual(true, saved.Status, saved.Message);
             Console.WriteLine(_webAppRepo.GetRepositoryConfig().ToJsonNullIgnore());
@@ -65,7 +66,7 @@ namespace FsWeb.Repository.Tests
         {
             var config = _webAppRepo.GetFsDashboardConfig();
             Console.WriteLine(config.ToJsonNullIgnore());
-            config["RepoCacheMinute"] = (config["RepoCacheMinute"].ToInt32()+1).ToString();
+            config["RepoCacheMinute"] = (config["RepoCacheMinute"].ToInt32() + 1).ToString();
 
             var saved = _webAppRepo.SaveFsDashboardConfig(config);
 
@@ -79,7 +80,7 @@ namespace FsWeb.Repository.Tests
         {
             var config = _webAppRepo.GetFsDashboardConfigCache();
             Console.WriteLine(config.ToJsonNullIgnore());
-            
+
         }
         [TestMethod()]
         public void GetFsDashboardConfigObjectTest()
@@ -89,5 +90,25 @@ namespace FsWeb.Repository.Tests
             //Console.WriteLine(config.version);
         }
 
+        [TestMethod()]
+        public void GetAllRepositoryConfigsScopeTest()
+        {
+            var config = _webAppRepo.GetAllRepositoryConfigsScope();
+            Console.WriteLine(config.ToJson());
+        }
+
+        [TestMethod()]
+        public void SaveWebAppRepositoryConfigScopeTest()
+        {
+            WebAppRepositoryConfig config = _webAppRepo.GetRepositoryConfigScope();
+            Console.WriteLine(config.ToJsonNullIgnore());
+            config.DbCacheMinute++;
+            
+            var saved = _webAppRepo.SaveWebAppRepositoryConfigScope(config);
+
+            Assert.AreEqual(true, saved.Status, saved.Message);
+
+            Console.WriteLine(saved.Data.ToJsonNullIgnore());
+        }
     }
 }

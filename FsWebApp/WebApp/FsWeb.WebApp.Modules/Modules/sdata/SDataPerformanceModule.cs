@@ -300,7 +300,7 @@
                             "X-Pagination",
                             this.BindTo(new Dictionary<string, string>())
                                 .GetPaginationHeader(Request.Url, requestConfig, totalCount));
-                    ;
+                    
                 };
         }
     }

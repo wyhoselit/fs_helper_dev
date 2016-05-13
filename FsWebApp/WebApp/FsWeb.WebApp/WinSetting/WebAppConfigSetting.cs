@@ -1,4 +1,6 @@
-﻿namespace FsWeb.WebApp.WinSetting
+﻿using fsWeb.WebApp.Core;
+
+namespace FsWeb.WebApp.WinSetting
 {
     #region
 

@@ -7,24 +7,20 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.ComponentModel;
+using System.Reflection;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsWeb.Repository.Helpers.FsDashboard;
+using FSHelper.Repo.SqLite;
+using log4net;
+
 namespace FsWeb.Repository.Helpers
 {
     #region
 
-    using System;
-    using System.ComponentModel;
-    using System.Reflection;
-    using System.Threading;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Repository.Helpers.FsDashboard;
-
-    using FSHelper.Repo.SqLite;
-
-    using global::FsDashboard.Model;
-
-    using log4net;
+    
 
     #endregion
 
@@ -41,22 +37,20 @@ namespace FsWeb.Repository.Helpers
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private static ICache _cacheData = new InMemoryCache();
-
-
-        private bool isDataChanged;
+        private static readonly ICache _cacheData = new InMemoryCache();
 
         /// <summary>
         ///     The _sq lite cache.
         /// </summary>
         private static ISqLiteCacheRepository _sqLiteCache;
 
-        private IWebAppRepository _webAppRepo;
-
         /// <summary>
         ///     The _configuration.
         /// </summary>
         private readonly DashboardConfiguration _configuration;
+
+        private readonly IWebAppRepository _webAppRepo;
+        private bool isDataChanged;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="FsDashboardEngine" /> class.
@@ -74,20 +68,30 @@ namespace FsWeb.Repository.Helpers
         /// <param name="configuration">
         ///     The configuration.
         /// </param>
+        /// <param name="webAppRepository">WebAppRepository</param>
         /// <exception cref="ArgumentNullException">
         /// </exception>
         public FsDashboardEngine(IWebAppRepository webAppRepository)
         {
             if (webAppRepository.IsNull())
             {
-                Logger.Error("configuration is null?");
+                Logger.Error("webAppRepository is null?");
                 throw new ArgumentNullException("webAppRepository");
             }
+
             _webAppRepo = webAppRepository;
-            this._configuration = webAppRepository.ToDashboardConfiguration();
-            this._configuration.PropertyChanged += this._configuration_PropertyChanged;
-            _sqLiteCache = new SqLiteCacheRepository(this._configuration.SQLiteCachePath);
-            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = this._configuration.CacheRepoTime;
+            _configuration = webAppRepository.ToDashboardConfiguration();
+            _configuration.PropertyChanged += _configuration_PropertyChanged;
+            _sqLiteCache = new SqLiteCacheRepository(_configuration.SQLiteCachePath);
+            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheRepoTime;
+        }
+
+        /// <summary>
+        ///     Gets the configuration.
+        /// </summary>
+        public virtual DashboardConfiguration Configuration
+        {
+            get { return _configuration; }
         }
 
         /// <summary>
@@ -104,19 +108,8 @@ namespace FsWeb.Repository.Helpers
             if (e.PropertyName.Match("Cache"))
             {
                 // Logger.Debug(this.GetType().FullName + " Configuration Change. Reset SqlLiteRepo.");
-                _sqLiteCache = new SqLiteCacheRepository(this._configuration.SQLiteCachePath);
-                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = this._configuration.CacheRepoTime;
-            }
-        }
-
-        /// <summary>
-        ///     Gets the configuration.
-        /// </summary>
-        public virtual DashboardConfiguration Configuration
-        {
-            get
-            {
-                return this._configuration;
+                _sqLiteCache = new SqLiteCacheRepository(_configuration.SQLiteCachePath);
+                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheRepoTime;
             }
         }
     }

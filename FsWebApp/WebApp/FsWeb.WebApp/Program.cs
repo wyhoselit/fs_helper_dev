@@ -1,4 +1,6 @@
-﻿namespace FsWeb.WebApp
+﻿using fsWeb.WebApp.Core;
+
+namespace FsWeb.WebApp
 {
     #region
 

@@ -1,34 +1,28 @@
-﻿namespace FsWeb.WebApp.HostServices
+﻿using System.Diagnostics;
+using System.Reflection;
+using Foreshow.Helper;
+using FsWeb.Repository;
+using FsWeb.WebApp.Helpers;
+using log4net;
+using log4net.Config;
+using Nancy;
+using Nancy.Bootstrapper;
+using Nancy.Conventions;
+using Nancy.Diagnostics;
+using Nancy.Json;
+using Nancy.TinyIoc;
+using Foreshow.Helper.Repository.Entity;
+
+namespace fsWeb.WebApp.Core
 {
+
     #region
-
-    using System.Diagnostics;
-    using System.IO;
-    using System.Reflection;
-    using System.Timers;
-    using System.Web;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Repository;
-    using FsWeb.WebApp.Helpers;
-
-    using log4net;
-    using log4net.Config;
-
-    using Nancy;
-    using Nancy.Bootstrapper;
-    using Nancy.Conventions;
-    using Nancy.Diagnostics;
-    using Nancy.Elmah;
-    using Nancy.TinyIoc;
 
     #endregion
 
     public class Bootstrapper : DefaultNancyBootstrapper
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
         // The bootstrapper enables you to reconfigure the composition of the framework,
         // by overriding the various methods and properties.
         // For more information https://github.com/NancyFx/Nancy/wiki/Bootstrapper
@@ -38,33 +32,41 @@
         //http://colinmackay.scot/2013/05/02/configuring-the-nancy-to-use-views-in-a-separate-assembly/
 
         private IFsDashboardRepository _fsdbRepo;
+        private DbContextScopeFactory  _dbContextScopyFactory = new DbContextScopeFactory();
+        private AmbientDbContextLocator _ambientDbContextLocator = new AmbientDbContextLocator();
 
         protected override IRootPathProvider RootPathProvider
         {
-            get
-            {
-                return new ServiceRootPathProvider();
-            }
+            get { return new ServiceRootPathProvider(); }
         }
 
         protected override DiagnosticsConfiguration DiagnosticsConfiguration
         {
             //  /_Nancy
-            get
-            {
-                return new DiagnosticsConfiguration { Password = "97417849" };
-            }
+            get { return new DiagnosticsConfiguration {Password = "97417849"}; }
         }
 
+#if DEBUG
+        protected override NancyInternalConfiguration InternalConfiguration
+        {
+            get
+            {
+                StaticConfiguration.DisableErrorTraces = false;
+                StaticConfiguration.Caching.EnableRuntimeViewUpdates = true;
+                StaticConfiguration.Caching.EnableRuntimeViewDiscovery = true;
+                return base.InternalConfiguration;
+            }
+        }
+#endif
         //Todo: cache all Data here. timer
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
             //https://github.com/OmniSharp/omnisharp-server/blob/master/OmniSharp/Bootstrapper.cs
-            Nancy.Json.JsonSettings.MaxJsonLength = int.MaxValue;
+            JsonSettings.MaxJsonLength = int.MaxValue;
 
             //fantastic example of logging incoming and outgoing web requests.
-            pipelines.BeforeRequest += this.StopWatchStart;
-            pipelines.AfterRequest += this.StopWatchStop;
+            pipelines.BeforeRequest += StopWatchStart;
+            pipelines.AfterRequest += StopWatchStop;
             pipelines.BeforeRequest += LogRequest;
             pipelines.AfterRequest += LogResponse;
             pipelines.OnError.AddItemToEndOfPipeline(
@@ -73,6 +75,13 @@
                     Logger.Error("Nancy Error", ex);
                     return null;
                 });
+            
+            XmlConfigurator.Configure();
+
+            //todo timer update fsdashboard;
+
+            _fsdbRepo.StartUpdateCache();
+
 
             //StaticConfiguration.EnableRequestTracing = true;
             base.ApplicationStartup(container, pipelines);
@@ -81,12 +90,6 @@
             //Elmahlogging.Enable(pipelines, "elmah");
             //Elmahlogging.Enable(pipelines, "elmah", new[] { "administrator" });
             //Elmahlogging.Enable(pipelines, "elmah", new string[0], new HttpStatusCode[] { HttpStatusCode.NotFound, HttpStatusCode.InsufficientStorage, });
-
-            XmlConfigurator.Configure();
-
-            //todo timer update fsdashboard;
-
-            _fsdbRepo.StartUpdateCache();
 
         }
 
@@ -110,7 +113,7 @@
         {
             //Logger.Debug("************  Response ************ ");
 
-            
+
             ctx.Response.WithHeader("Access-Control-Allow-Origin", "*")
                 .WithHeader("Access-Control-Allow-Methods", "POST,GET")
                 .WithHeader("Access-Control-Allow-Headers", "Accept, Origin, Content-type");
@@ -130,7 +133,7 @@
         {
             if (ctx.Items.ContainsKey("stopwatch"))
             {
-                var stopWatch = (Stopwatch)ctx.Items["stopwatch"];
+                var stopWatch = (Stopwatch) ctx.Items["stopwatch"];
                 stopWatch.Stop();
                 Logger.Debug(ctx.Request.Path + " " + stopWatch.ElapsedMilliseconds + "ms");
             }
@@ -166,10 +169,11 @@
             var webAppRepo = new WebAppRepository(NancyConfigHelper.GetWebAppDbPath);
             _fsdbRepo = new FsDashboardRepository(webAppRepo);
             container.Register<IWebAppRepository>((c, p) => webAppRepo);
-            container.Register<IFsDashboardRepository>((c, p) => _fsdbRepo);
+            container.Register((c, p) => _fsdbRepo);
+           
 
             //http://www.philhack.com/wire-up-log4net-to-nancy/
-            container.Register(typeof(ILog), (c, p) => LogManager.GetLogger(typeof(Bootstrapper)));
+            container.Register(typeof (ILog), (c, p) => LogManager.GetLogger(typeof (Bootstrapper)));
         }
 
         protected override void ConfigureConventions(NancyConventions nancyConventions)
@@ -196,20 +200,6 @@
             //    StaticContentConventionBuilder.AddDirectory("Scripts"));
             //nancyConventions.StaticContentsConventions.Add(
             //    StaticContentConventionBuilder.AddDirectory("jsviews",@"jsViews"));
-
         }
-
-#if DEBUG
-        protected override NancyInternalConfiguration InternalConfiguration
-        {
-            get
-            {
-                StaticConfiguration.DisableErrorTraces = false;
-                StaticConfiguration.Caching.EnableRuntimeViewUpdates = true;
-                StaticConfiguration.Caching.EnableRuntimeViewDiscovery = true;
-                return base.InternalConfiguration;
-            }
-        }
-#endif
     }
 }

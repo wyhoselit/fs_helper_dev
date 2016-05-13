@@ -1,18 +1,17 @@
-﻿namespace FsWeb.WebApp.HostServices
+﻿using System;
+using System.IO;
+using System.Reflection;
+using log4net;
+using Nancy;
+using Nancy.Hosting.Self;
+
+namespace fsWeb.WebApp.Core
 {
-    using System;
-    using System.IO;
-    using System.Reflection;
-
-    using log4net;
-
-    using Nancy;
-    using Nancy.Hosting.Self;
-
     public class ServiceRootPathProvider : IRootPathProvider
     {
-        private readonly IRootPathProvider _provider = new FileSystemRootPathProvider();
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly IRootPathProvider _provider = new FileSystemRootPathProvider();
+
         public string GetRootPath()
         {
             // This is similar to the Self/Wcf Host FileSystemRootPathProvider
@@ -32,6 +31,6 @@
             //Path.Combine(assemblyPath, "..", "..")
             //Logger.Debug("Server Root Path: " + rootPath);
             return rootPath;
-           }
+        }
     }
 }

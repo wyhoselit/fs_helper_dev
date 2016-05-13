@@ -21,5 +21,8 @@
         OperationStatus SaveWebAppRepositoryConfig(WebAppRepositoryConfig webAppConfig);
 
 
+        List<WebAppRepositoryConfig> GetAllRepositoryConfigsScope();
+        WebAppRepositoryConfig GetRepositoryConfigScope();
+        OperationStatus SaveWebAppRepositoryConfigScope(WebAppRepositoryConfig webAppRepositoryConfig);
     }
 }
