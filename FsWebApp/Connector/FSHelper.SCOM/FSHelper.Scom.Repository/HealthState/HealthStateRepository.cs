@@ -27,6 +27,13 @@
         }
 
         public async Task<ScomHealthStateDataViews> GetHealthStateDataViewsAsync(
+            ScomHealthStateDataFilter filter)
+        {
+            return await GetHealthStateDataViewsAsync(new List<ScomHealthStateDataFilter> { filter });
+        }
+
+
+        public async Task<ScomHealthStateDataViews> GetHealthStateDataViewsAsync(
             List<ScomHealthStateDataFilter> filters)
         {
             try

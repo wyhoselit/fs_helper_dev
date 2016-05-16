@@ -13,6 +13,7 @@
     {
         Task<ScomHealthStateDataViews> GetHealthStateDataViewsAsync();
 
+        Task<ScomHealthStateDataViews> GetHealthStateDataViewsAsync(ScomHealthStateDataFilter filter);
         Task<ScomHealthStateDataViews> GetHealthStateDataViewsAsync(List<ScomHealthStateDataFilter> filters);
     }
 }

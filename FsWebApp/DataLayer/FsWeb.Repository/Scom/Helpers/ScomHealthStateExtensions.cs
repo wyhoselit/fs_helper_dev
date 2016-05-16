@@ -127,8 +127,10 @@
         {
             switch (healthState)
             {
+                case 0: //Not Monitoring
+                    return AlertState.Unknown; 
                 case 1:
-                    return AlertState.Critical;
+                    return AlertState.Information;
                 case 2:
                     return AlertState.Warning;
                 case 3:
