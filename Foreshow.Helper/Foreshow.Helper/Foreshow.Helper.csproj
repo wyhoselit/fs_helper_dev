@@ -82,6 +82,7 @@
     <Compile Include="MediaExtensions.cs" />
     <Compile Include="ObjectExtensions.cs" />
     <Compile Include="ParseHelpers.cs" />
+    <Compile Include="SerializationExtensions.cs" />
     <Compile Include="Statistics\AnalysisExtensions.cs" />
     <Compile Include="Statistics\ProbabilityExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -128,6 +129,10 @@
     <ProjectReference Include="..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
       <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>
       <Name>Foreshow.Helper.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Opensources\netserializer\NetSerializer\NetSerializer.csproj">
+      <Project>{85a11d07-8d18-42d5-accf-ef9744efe825}</Project>
+      <Name>NetSerializer</Name>
     </ProjectReference>
     <ProjectReference Include="..\Opensources\System.Linq.Dynamic\Src\System.Linq.Dynamic\System.Linq.Dynamic.csproj">
       <Project>{b6edf157-6153-4684-a577-de33896dbaa8}</Project>

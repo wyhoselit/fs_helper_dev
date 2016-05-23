@@ -52,14 +52,16 @@ namespace FSHelper.Repo.SqLite
         /// </returns>
         public static CacheHistory ToCacheHistory(this object obj, string dataType, TimeSpan duration)
         {
-            return new CacheHistory
-                       {
-                           DataType = dataType, 
-                           //Data = obj.ToJsonNullIgnore(),
-                           DataCompress = obj.ToJsonNullIgnore().GzipCompress(),
-                           CacheToDateTime = DateTime.Now.Add(duration),
-                           CacheToUnixTime = DateTime.Now.Add(duration).DateTimeToUnixTimestamp()
-                       };
+            
+                return new CacheHistory
+                {
+                    DataType = dataType,
+                    //Data = obj.ToJsonNullIgnore(),
+                    DataCompress = obj.GetType().IsSerializable ? obj.ToSerializer() : obj.ToJsonNullIgnore().GzipCompress(),
+                    CacheToDateTime = DateTime.Now.Add(duration),
+                    CacheToUnixTime = DateTime.Now.Add(duration).DateTimeToUnixTimestamp()
+                };
+            
         }
 
         /// <summary>

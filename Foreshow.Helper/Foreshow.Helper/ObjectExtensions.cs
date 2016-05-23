@@ -7,27 +7,20 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Dynamic;
+using System.Linq;
+using System.Reflection;
+using log4net;
+
 namespace Foreshow.Helper
 {
     #region
 
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.Dynamic;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-    using System.Runtime.Serialization.Formatters.Binary;
-    using System.Text.RegularExpressions;
-    using System.Xml.Serialization;
-
-    using Foreshow.Helper.Model;
-
-    using log4net;
-
-    using Newtonsoft.Json;
+    
 
     #endregion
 
@@ -36,7 +29,12 @@ namespace Foreshow.Helper
     /// </summary>
     public static class ObjectExtensions
     {
-        public static object CreateDataShapedObject(this Object source, params string[] lstOfFields)
+        /// <summary>
+        ///     The logger.
+        /// </summary>
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static object CreateDataShapedObject(this object source, params string[] lstOfFields)
         {
             if (lstOfFields.IsNull() || !lstOfFields.Any())
             {
@@ -46,7 +44,7 @@ namespace Foreshow.Helper
 
             // create a new ExpandoObject & dynamically create the properties for this object
 
-            ExpandoObject objectToReturn = new ExpandoObject();
+            var objectToReturn = new ExpandoObject();
             foreach (var field in lstOfFields)
             {
                 var propName = field.Trim();
@@ -60,7 +58,7 @@ namespace Foreshow.Helper
                 }
 
                 // add the field to the ExpandoObject
-                ((IDictionary<String, Object>)objectToReturn).Add(propName, fieldValue);
+                ((IDictionary<string, object>) objectToReturn).Add(propName, fieldValue);
             }
 
             return objectToReturn;
@@ -186,11 +184,11 @@ namespace Foreshow.Helper
         public static T1 CopyFrom<T1, T2>(this T1 obj, T2 otherObject) where T1 : class where T2 : class
         {
             //http://stackoverflow.com/questions/1198886/c-sharp-using-reflection-to-copy-base-class-properties
-            PropertyInfo[] srcFields =
+            var srcFields =
                 otherObject.GetType()
                     .GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.GetProperty);
 
-            PropertyInfo[] destFields =
+            var destFields =
                 obj.GetType().GetProperties(BindingFlags.Instance | BindingFlags.Public | BindingFlags.SetProperty);
 
             foreach (var property in srcFields)
@@ -204,11 +202,6 @@ namespace Foreshow.Helper
 
             return obj;
         }
-
-        /// <summary>
-        ///     The logger.
-        /// </summary>
-        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         public static Type GetPropertyType(this object obj, string property)
         {
@@ -242,7 +235,7 @@ namespace Foreshow.Helper
             {
                 throw new ArgumentNullException("obj");
             }
-            PropertyInfo pi = obj.GetType()
+            var pi = obj.GetType()
                 .GetProperty(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
             if (pi == null)
             {
@@ -250,7 +243,7 @@ namespace Foreshow.Helper
                     "propName",
                     string.Format("Property {0} was not found in Type {1}", propName, obj.GetType().FullName));
             }
-            return (T)pi.GetValue(obj, null);
+            return (T) pi.GetValue(obj, null);
         }
 
         /// <summary>
@@ -267,7 +260,7 @@ namespace Foreshow.Helper
             {
                 throw new ArgumentNullException("obj");
             }
-            Type t = obj.GetType();
+            var t = obj.GetType();
             FieldInfo fi = null;
             while (fi == null && t != null)
             {
@@ -280,7 +273,7 @@ namespace Foreshow.Helper
                     "propName",
                     string.Format("Field {0} was not found in Type {1}", propName, obj.GetType().FullName));
             }
-            return (T)fi.GetValue(obj);
+            return (T) fi.GetValue(obj);
         }
 
         /// <summary>
@@ -294,7 +287,7 @@ namespace Foreshow.Helper
         /// <returns>PropertyValue</returns>
         public static void SetPrivatePropertyValue<T>(this object obj, string propName, T val)
         {
-            Type t = obj.GetType();
+            var t = obj.GetType();
             if (t.GetProperty(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance) == null)
             {
                 throw new ArgumentOutOfRangeException(
@@ -306,7 +299,7 @@ namespace Foreshow.Helper
                 BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.SetProperty | BindingFlags.Instance,
                 null,
                 obj,
-                new object[] { val });
+                new object[] {val});
         }
 
         /// <summary>
@@ -323,7 +316,7 @@ namespace Foreshow.Helper
             {
                 throw new ArgumentNullException("obj");
             }
-            Type t = obj.GetType();
+            var t = obj.GetType();
             FieldInfo fi = null;
             while (fi == null && t != null)
             {
@@ -347,11 +340,11 @@ namespace Foreshow.Helper
                 if (propertyName.Match(pattern))
                 {
                     var matches = propertyName.RegMatchs(pattern);
-                    Match match = matches[0];
+                    var match = matches[0];
                     //0 is the whole match               
 
-                    int index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value);
-                        //the regex guarantees that the second group is an integer, so no further check is needed
+                    var index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value);
+                    //the regex guarantees that the second group is an integer, so no further check is needed
                     var s = match.Groups[1].Success ? match.Groups[1].Value : match.Groups[3].Value;
                     obj = obj.GetPropertyValue(s);
 
@@ -499,15 +492,15 @@ namespace Foreshow.Helper
         {
             if (obj == null)
             {
-                return String.Empty;
+                return string.Empty;
             }
-            string propString = String.Empty;
-            string indentString = new string(' ', indent);
-            Type objType = obj.GetType();
-            PropertyInfo[] properties = objType.GetProperties();
-            foreach (PropertyInfo property in properties)
+            var propString = string.Empty;
+            var indentString = new string(' ', indent);
+            var objType = obj.GetType();
+            var properties = objType.GetProperties();
+            foreach (var property in properties)
             {
-                object propValue = property.GetValue(obj, null);
+                var propValue = property.GetValue(obj, null);
                 if (property.PropertyType.Assembly == objType.Assembly && !property.PropertyType.IsEnum)
                 {
                     propString = propString.Add("{0}{1}:".FormatString(indentString, property.Name));
@@ -519,544 +512,6 @@ namespace Foreshow.Helper
                 }
             }
             return propString;
-        }
-
-        /// <summary>
-        ///     This method clones all of the items and serializable properties of the current collection by
-        ///     serializing the current object to memory, then deserializing it as a new object. This will
-        ///     ensure that all references are cleaned up.
-        /// </summary>
-        /// <param name="oRecordToCopy">
-        ///     The o Record To Copy.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="T" />.
-        /// </returns>
-        /// <remarks>
-        /// </remarks>
-        public static T CreateSerializedCopy<T>(this T oRecordToCopy)
-        {
-            // Exceptions are handled by the caller
-            // http://stackoverflow.com/questions/8568073/make-new-object-from-another-object-without-change-in-new-one-when-i-changed-in
-            if (oRecordToCopy == null)
-            {
-                return default(T);
-            }
-
-            if (!oRecordToCopy.GetType().IsSerializable)
-            {
-                throw new ArgumentException(oRecordToCopy.GetType() + " is not serializable");
-            }
-
-            var oFormatter = new BinaryFormatter();
-
-            using (var oStream = new MemoryStream())
-            {
-                oFormatter.Serialize(oStream, oRecordToCopy);
-                oStream.Position = 0;
-                return (T)oFormatter.Deserialize(oStream);
-            }
-        }
-
-        public static byte[] Serialize(this Object o)
-        {
-            //You’ll need to add the [Serializable] attribute to your model.
-            //https://azure.microsoft.com/en-us/blog/mvc-movie-app-with-azure-redis-cache-in-15-minutes/
-            if (o == null)
-            {
-                return null;
-            }
-            var binaryFormatter = new BinaryFormatter();
-            try
-            {
-                using (MemoryStream memoryStream = new MemoryStream())
-                {
-                    binaryFormatter.Serialize(memoryStream, o);
-                    byte[] objectDataAsStrem = memoryStream.ToArray();
-                    return objectDataAsStrem;
-                }
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("Object Serialize Error".Add("", exp.Message), exp);
-                return null;
-            }
-        }
-
-        public static T Deserialize<T>(this byte[] stream)
-        {
-            if (stream == null)
-            {
-                return default(T);
-            }
-
-            BinaryFormatter binaryFormatter = new BinaryFormatter();
-            try
-            {
-                using (MemoryStream memoryStream = new MemoryStream(stream))
-                {
-                    T result = (T)binaryFormatter.Deserialize(memoryStream);
-                    return result;
-                }
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("Object DeSerialize Error".Add("", exp.Message), exp);
-                return default(T);
-            }
-        }
-
-        /// <summary>
-        ///     Writes the given object instance to a binary file.
-        ///     <para>
-        ///         Object type (and all child types) must be decorated with the [Serializable] attribute.
-        ///     </para>
-        ///     <para>
-        ///         To prevent a variable from being serialized, decorate it with the [NonSerialized] attribute; cannot be
-        ///         applied to properties.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object being written to the Binary file.
-        /// </typeparam>
-        /// <param name="objectToWrite">
-        ///     The object instance to write to the Binary file.
-        /// </param>
-        /// <param name="filePath">
-        ///     The file path to write the object instance to.
-        /// </param>
-        /// <param name="append">
-        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
-        ///     to the file.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="OperationStatus" />.
-        /// </returns>
-        public static OperationStatus WriteBinaryFile<T>(this T objectToWrite, string filePath, bool append = false)
-        {
-            return WriteToBinaryFile(filePath, objectToWrite, append);
-        }
-
-        /// <summary>
-        ///     Reads the binary file.
-        /// </summary>
-        /// <typeparam name="T">
-        /// </typeparam>
-        /// <param name="filePath">
-        ///     The file path.
-        /// </param>
-        /// <returns>
-        ///     T.
-        /// </returns>
-        public static T ReadBinaryFile<T>(this string filePath)
-        {
-            return ReadFromBinaryFile<T>(filePath);
-        }
-
-        // http://stackoverflow.com/questions/16352879/write-list-of-objects-to-a-file
-        /// <summary>
-        ///     Writes the given object instance to a binary file.
-        ///     <para>
-        ///         Object type (and all child types) must be decorated with the [Serializable] attribute.
-        ///     </para>
-        ///     <para>
-        ///         To prevent a variable from being serialized, decorate it with the [NonSerialized] attribute; cannot be
-        ///         applied to properties.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object being written to the XML file.
-        /// </typeparam>
-        /// <param name="filePath">
-        ///     The file path to write the object instance to.
-        /// </param>
-        /// <param name="objectToWrite">
-        ///     The object instance to write to the XML file.
-        /// </param>
-        /// <param name="append">
-        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
-        ///     to the file.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="OperationStatus" />.
-        /// </returns>
-        public static OperationStatus WriteToBinaryFile<T>(string filePath, T objectToWrite, bool append = false)
-        {
-            var opStatus = new OperationStatus { Status = true };
-            try
-            {
-                using (Stream stream = File.Open(filePath, append ? FileMode.Append : FileMode.Create))
-                {
-                    var binaryFormatter = new BinaryFormatter();
-                    binaryFormatter.Serialize(stream, objectToWrite);
-                }
-            }
-            catch (Exception exp)
-            {
-                opStatus = OperationStatus.CreateFromException("save Binary File Exception for " + filePath, exp);
-            }
-
-            return opStatus;
-        }
-
-        /// <summary>
-        ///     Reads an object instance from a binary file.
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object to read from the XML.
-        /// </typeparam>
-        /// <param name="filePath">
-        ///     The file path to read the object instance from.
-        /// </param>
-        /// <returns>
-        ///     Returns a new instance of the object read from the binary file.
-        /// </returns>
-        public static T ReadFromBinaryFile<T>(string filePath)
-        {
-            // try
-            // {
-            using (Stream stream = File.Open(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
-            {
-                var binaryFormatter = new BinaryFormatter();
-                stream.Position = 0;
-                return (T)binaryFormatter.Deserialize(stream);
-            }
-
-            // }
-            // catch (Exception exp)
-            // {
-            // OperationStatus.CreateFromException("Error ReadFromBinaryFile  {0} ".FormatString(filePath), exp);
-            // //throw;
-            // return (T);
-            // }
-        }
-
-        /// <summary>
-        ///     Writes the given object instance to an XML file.
-        ///     <para>
-        ///         Only Public properties and variables will be written to the file. These can be any type though, even other
-        ///         classes.
-        ///     </para>
-        ///     <para>
-        ///         If there are public properties/variables that you do not want written to the file, decorate them with the
-        ///         [XmlIgnore] attribute.
-        ///     </para>
-        ///     <para>
-        ///         Object type must have a parameterless constructor.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object being written to the file.
-        /// </typeparam>
-        /// <param name="objectToWrite">
-        ///     The object instance to write to the file.
-        /// </param>
-        /// <param name="filePath">
-        ///     The file path to write the object instance to.
-        /// </param>
-        /// <param name="append">
-        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
-        ///     to the file.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="OperationStatus" />.
-        /// </returns>
-        public static OperationStatus WriteXmlFile<T>(this T objectToWrite, string filePath, bool append = false)
-            where T : new()
-        {
-            return WriteToXmlFile(filePath, objectToWrite, append);
-        }
-
-        /// <summary>
-        ///     Writes the given object instance to an XML file.
-        ///     <para>
-        ///         Only Public properties and variables will be written to the file. These can be any type though, even other
-        ///         classes.
-        ///     </para>
-        ///     <para>
-        ///         If there are public properties/variables that you do not want written to the file, decorate them with the
-        ///         [XmlIgnore] attribute.
-        ///     </para>
-        ///     <para>
-        ///         Object type must have a parameterless constructor.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object being written to the file.
-        /// </typeparam>
-        /// <param name="filePath">
-        ///     The file path to write the object instance to.
-        /// </param>
-        /// <param name="objectToWrite">
-        ///     The object instance to write to the file.
-        /// </param>
-        /// <param name="append">
-        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
-        ///     to the file.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="OperationStatus" />.
-        /// </returns>
-        public static OperationStatus WriteToXmlFile<T>(string filePath, T objectToWrite, bool append = false)
-            where T : new()
-        {
-            var optStatus = new OperationStatus { Status = true };
-            TextWriter writer = null;
-            try
-            {
-                var thisFolder = filePath.GetFolder();
-
-                if (!thisFolder.IsEmpty() && !Directory.Exists(thisFolder))
-                {
-                    Directory.CreateDirectory(thisFolder);
-                }
-
-                var serializer = new XmlSerializer(typeof(T));
-                writer = new StreamWriter(filePath, append);
-                serializer.Serialize(writer, objectToWrite);
-            }
-            catch (Exception exp)
-            {
-                optStatus = OperationStatus.CreateFromException("save XML Exception for " + filePath, exp);
-            }
-            finally
-            {
-                if (writer != null)
-                {
-                    writer.Close();
-                }
-            }
-
-            return optStatus;
-        }
-
-        /// <summary>
-        ///     Reads an object instance from an XML file.
-        ///     <para>
-        ///         Object type must have a parameterless constructor.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object to read from the file.
-        /// </typeparam>
-        /// <param name="filePath">
-        ///     The file path to read the object instance from.
-        /// </param>
-        /// <returns>
-        ///     Returns a new instance of the object read from the XML file.
-        /// </returns>
-        public static T ReadXmlFile<T>(this string filePath) where T : new()
-        {
-            return ReadFromXmlFile<T>(filePath);
-        }
-
-        /// <summary>
-        ///     Reads an object instance from an XML file.
-        ///     <para>
-        ///         Object type must have a parameterless constructor.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object to read from the file.
-        /// </typeparam>
-        /// <param name="filePath">
-        ///     The file path to read the object instance from.
-        /// </param>
-        /// <returns>
-        ///     Returns a new instance of the object read from the XML file.
-        /// </returns>
-        public static T ReadFromXmlFile<T>(string filePath) where T : new()
-        {
-            TextReader reader = null;
-            try
-            {
-                var serializer = new XmlSerializer(typeof(T));
-                reader = new StreamReader(filePath);
-                return (T)serializer.Deserialize(reader);
-            }
-            finally
-            {
-                if (reader != null)
-                {
-                    reader.Close();
-                }
-            }
-        }
-
-        /// <summary>
-        ///     Writes the given object instance to a Json file.
-        ///     <para>
-        ///         Object type must have a parameterless constructor.
-        ///     </para>
-        ///     <para>
-        ///         Only Public properties and variables will be written to the file. These can be any type though, even other
-        ///         classes.
-        ///     </para>
-        ///     <para>
-        ///         If there are public properties/variables that you do not want written to the file, decorate them with the
-        ///         [JsonIgnore] attribute.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object being written to the file.
-        /// </typeparam>
-        /// <param name="objectToWrite">
-        ///     The object instance to write to the file.
-        /// </param>
-        /// <param name="filePath">
-        ///     The file path to write the object instance to.
-        /// </param>
-        /// <param name="append">
-        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
-        ///     to the file.
-        /// </param>
-        /// <param name="jsonFormat">
-        ///     The json format.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="OperationStatus" />.
-        /// </returns>
-        public static OperationStatus WriteJsonFile<T>(
-            this T objectToWrite,
-            string filePath,
-            bool append = false,
-            JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
-        {
-            return WriteToJsonFile(filePath, objectToWrite, append, jsonFormat);
-        }
-
-        /// <summary>
-        ///     Writes the given object instance to a Json file.
-        ///     <para>
-        ///         Object type must have a parameterless constructor.
-        ///     </para>
-        ///     <para>
-        ///         Only Public properties and variables will be written to the file. These can be any type though, even other
-        ///         classes.
-        ///     </para>
-        ///     <para>
-        ///         If there are public properties/variables that you do not want written to the file, decorate them with the
-        ///         [JsonIgnore] attribute.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object being written to the file.
-        /// </typeparam>
-        /// <param name="filePath">
-        ///     The file path to write the object instance to.
-        /// </param>
-        /// <param name="objectToWrite">
-        ///     The object instance to write to the file.
-        /// </param>
-        /// <param name="append">
-        ///     If false the file will be overwritten if it already exists. If true the contents will be appended
-        ///     to the file.
-        /// </param>
-        /// <param name="jsonFormat">
-        ///     The json format.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="OperationStatus" />.
-        /// </returns>
-        public static OperationStatus WriteToJsonFile<T>(
-            string filePath,
-            T objectToWrite,
-            bool append = false,
-            JsonFormatting jsonFormat = JsonFormatting.None) where T : new()
-        {
-            var optStatus = new OperationStatus { Status = true };
-
-            TextWriter writer = null;
-            try
-            {
-                var thisFolder = filePath.GetFolder();
-
-                if (!thisFolder.IsEmpty() && !Directory.Exists(thisFolder))
-                {
-                    Directory.CreateDirectory(thisFolder);
-                }
-
-                if (thisFolder.IsEmpty() || Directory.Exists(thisFolder))
-                {
-                    var contentsToWriteToFile = JsonConvert.SerializeObject(objectToWrite, jsonFormat.ToFormatting());
-                    writer = new StreamWriter(filePath, append);
-                    writer.Write(contentsToWriteToFile);
-                }
-                else
-                {
-                    optStatus.Message = "WriteToJsonFile: No Directory Found. " + filePath;
-                    optStatus.Status = false;
-                    Logger.Warn("WriteToJsonFile: No Directory Found. ".AddString(filePath));
-                }
-            }
-            catch (Exception exp)
-            {
-                optStatus = OperationStatus.CreateFromException("save Json Exception for " + filePath, exp);
-            }
-            finally
-            {
-                if (writer != null)
-                {
-                    writer.Close();
-                }
-
-                // ((IDisposable)writer).Dispose();
-            }
-
-            return optStatus;
-        }
-
-        /// <summary>
-        ///     Reads an object instance from an Json file.
-        ///     <para>
-        ///         Object type must have a parameterless constructor.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object to read from the file.
-        /// </typeparam>
-        /// <param name="filePath">
-        ///     The file path to read the object instance from.
-        /// </param>
-        /// <returns>
-        ///     Returns a new instance of the object read from the Json file.
-        /// </returns>
-        public static T ReadJsonFile<T>(this string filePath) where T : new()
-        {
-            return ReadFromJsonFile<T>(filePath);
-        }
-
-        /// <summary>
-        ///     Reads an object instance from an Json file.
-        ///     <para>
-        ///         Object type must have a parameterless constructor.
-        ///     </para>
-        /// </summary>
-        /// <typeparam name="T">
-        ///     The type of object to read from the file.
-        /// </typeparam>
-        /// <param name="filePath">
-        ///     The file path to read the object instance from.
-        /// </param>
-        /// <returns>
-        ///     Returns a new instance of the object read from the Json file.
-        /// </returns>
-        public static T ReadFromJsonFile<T>(string filePath) where T : new()
-        {
-            TextReader reader = null;
-            try
-            {
-                reader = new StreamReader(filePath);
-                var fileContents = reader.ReadToEnd();
-                return JsonConvert.DeserializeObject<T>(fileContents);
-            }
-            finally
-            {
-                if (reader != null)
-                {
-                    reader.Close();
-                }
-            }
         }
     }
 }

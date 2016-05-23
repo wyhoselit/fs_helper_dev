@@ -939,7 +939,18 @@ namespace Foreshow.Helper
             string replacement,
             RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
-            return Regex.Replace(value, pattern, replacement, regOptions);
+            if (value == null)
+            {
+                value = string.Empty;
+            }
+            try
+            {
+                return Regex.Replace(value, pattern, replacement, regOptions);
+            }
+            catch (Exception)
+            {
+                return value;
+            }
         }
 
         /// <summary>
@@ -972,7 +983,7 @@ namespace Foreshow.Helper
 
             foreach (var replace in replaceList.Split(mainSplit))
             {
-                stringsToReplace.AddRange(replace.ToDictionary(subSplit));
+                        stringsToReplace.AddRange(replace.ToDictionary(subSplit));
             }
             return stringsToReplace;
         }

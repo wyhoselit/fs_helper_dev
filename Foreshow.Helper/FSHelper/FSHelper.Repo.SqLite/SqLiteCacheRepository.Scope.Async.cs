@@ -176,14 +176,12 @@ namespace FSHelper.Repo.SqLite
                     allCache.Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
                         .OrderByDescending(o => o.CacheToDateTime)
                         .FirstOrDefault();
-                if (thisCache == null)
-                {
-                    return null;
-                }
-
                 Logger.Debug("Get Data From SQLite Repo.");
                 //return thisCache.Data.FromJson<T>();
-                return thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
+                return
+                    typeof(T).GetType().IsSerializable ?
+                    thisCache?.DataCompress.FromSerializer<T>()
+                    :  thisCache?.DataCompress.GzipDecompressToString().FromJson<T>();
             }
             catch (Exception)
             {
@@ -217,7 +215,10 @@ namespace FSHelper.Repo.SqLite
                 var lastCache =
                     query.Where(t => t.DataType == cacheKey).OrderByDescending(r => r.CacheToDateTime).FirstOrDefault();
 
-                return lastCache?.DataCompress.GzipDecompressToString().FromJson<T>();
+                return
+                    typeof(T).GetType().IsSerializable ?
+                     lastCache?.DataCompress.FromSerializer<T>()
+                     : lastCache?.DataCompress.GzipDecompressToString().FromJson<T>();
             }
             catch (Exception)
             {

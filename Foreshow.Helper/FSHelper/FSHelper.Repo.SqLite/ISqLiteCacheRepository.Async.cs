@@ -18,7 +18,9 @@
             TimeSpan duration,
             bool dataChanged = false) where T : class, new();
 
-        Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn) where T : class, new();
+        Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, 
+            object dependsOn,
+            TimeSpan duration) where T : class, new();
 
         Task<List<CacheHistory>> GetAllCacheHistoriesAsync();
 

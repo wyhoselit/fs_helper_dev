@@ -207,7 +207,10 @@ namespace FSHelper.Repo.SqLite
 
                 Logger.Debug("Get Data From SQLite Repo.");
                 //return thisCache.Data.FromJson<T>();
-                return thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
+                return 
+                    typeof(T).IsSerializable ?
+                    thisCache.DataCompress.FromSerializer<T>()
+                    : thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
             }
             catch (Exception)
             {
@@ -260,7 +263,10 @@ namespace FSHelper.Repo.SqLite
                 }
 
                 //return lastCache.Data.FromJson<T>();
-                return lastCache.DataCompress.GzipDecompressToString().FromJson<T>();
+                return
+                    typeof(T).GetType().IsSerializable ?
+                    lastCache.DataCompress.FromSerializer<T>()
+                    : lastCache.DataCompress.GzipDecompressToString().FromJson<T>();
             }
             catch (Exception)
             {
@@ -276,10 +282,11 @@ namespace FSHelper.Repo.SqLite
         /// </returns>
         public List<CacheHistory> GetAllCacheHistories()
         {
-            return _cacheData.GetOrSet(
-                () =>
-                    {
-                        Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
+            //return 
+                //_cacheData.GetOrSet(
+                //() =>
+                //    {
+                //        Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
 
                         var cacheList = DataContext.CacheHistory.ToList();
 
@@ -287,9 +294,9 @@ namespace FSHelper.Repo.SqLite
                         Logger.Debug(
                             _configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
                         return cacheList;
-                    },
-                _configuration.DbPath + this.GetType().FullName,
-                _configuration.CacheMemoryTimeSpan);
+                //    },
+                //_configuration.DbPath + this.GetType().FullName,
+                //_configuration.CacheMemoryTimeSpan);
         }
 
         /// <summary>

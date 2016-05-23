@@ -4,3 +4,6 @@
 [submodule "Foreshow.Helper/Opensources/System.Linq.Dynamic"]
 	path = Foreshow.Helper/Opensources/System.Linq.Dynamic
 	url = https://github.com/kahanu/System.Linq.Dynamic.git
+[submodule "Foreshow.Helper/Opensources/netserializer"]
+	path = Foreshow.Helper/Opensources/netserializer
+	url = https://github.com/tomba/netserializer.git

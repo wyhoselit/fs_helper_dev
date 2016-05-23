@@ -88,6 +88,10 @@
       <Project>{61a9ac6c-6464-4435-a98f-983e5d4d53dd}</Project>
       <Name>Foreshow.Helper</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\Opensources\netserializer\NetSerializer\NetSerializer.csproj">
+      <Project>{85a11d07-8d18-42d5-accf-ef9744efe825}</Project>
+      <Name>NetSerializer</Name>
+    </ProjectReference>
     <ProjectReference Include="..\FSHelper.Repo.SqLite\FSHelper.Repo.SqLite.csproj">
       <Project>{DD54FDEA-91E2-4E4F-9B31-BD4217DD4377}</Project>
       <Name>FSHelper.Repo.SqLite</Name>

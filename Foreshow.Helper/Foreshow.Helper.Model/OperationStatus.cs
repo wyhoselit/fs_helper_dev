@@ -24,6 +24,7 @@ namespace Foreshow.Helper.Model
     /// <summary>
     ///     The operation status.
     /// </summary>
+    [Serializable]
     [DebuggerDisplay("Status: {Status}")]
     public class OperationStatus
     {
