@@ -1,22 +1,20 @@
-﻿namespace FsWeb.Repository.FsDashboard.HealthState
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsWeb.Repository.Nagios.Helpers;
+using FsWeb.Repository.Netiq.Helpers;
+using FsWeb.Repository.Scom.Helpers;
+using log4net;
+
+namespace FsWeb.Repository.FsDashboard.HealthState
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Reflection;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Repository.Nagios.Helpers;
-    using FsWeb.Repository.Netiq.Helpers;
-    using FsWeb.Repository.Scom.Helpers;
-
-    using global::FsDashboard.Model;
-
-    using log4net;
+    
 
     #endregion
 
@@ -25,30 +23,30 @@
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
-        /// The get all fs db health state from repo.
+        ///     The get all fs db health state from repo.
         /// </summary>
         /// <param name="config">
-        /// The config.
+        ///     The config.
         /// </param>
         /// <param name="webAppRepo"></param>
         /// <returns>
-        /// The <see cref="FsDbHealthStateList"/>.
+        ///     The <see cref="FsDbHealthStateList" />.
         /// </returns>
         public static FsDbHealthStateList GetAllFsDbHealthStateFromRepo(this IWebAppRepository webAppRepo)
         {
             var healthStateList = new FsDbHealthStateList();
 
             foreach (var connector in webAppRepo.GetAllNagiosConfigs()
-                                                                    .Where(w => w.Active
-                                                                        && w.CollectHealthState))
+                .Where(w => w.Active
+                            && w.CollectHealthState))
             {
                 Logger.Debug("Get Health From ".Add(connector.ConfigId));
                 healthStateList.AddRange(connector.GetHealthStateList(webAppRepo));
             }
 
             foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
-                                                                            .Where(w => w.Active
-                                                                                && w.CollectHealthState))
+                .Where(w => w.Active
+                            && w.CollectHealthState))
             {
                 Logger.Debug("Get Health From ".Add(connector.ConfigId()));
                 healthStateList.AddRange(connector.GetDbHealthStateList(webAppRepo));
@@ -58,11 +56,12 @@
             return healthStateList;
         }
 
-        public static async Task<FsDbHealthStateList> GetAllFsDbHealthStateFromRepoAsync(this IWebAppRepository webAppRepo)
+        public static async Task<FsDbHealthStateList> GetAllFsDbHealthStateFromRepoAsync(
+            this IWebAppRepository webAppRepo)
         {
             try
             {
-                List<Task<FsDbHealthStateList>> allTask = new List<Task<FsDbHealthStateList>>();
+                var allTask = new List<Task<FsDbHealthStateList>>();
 
                 var dataList = new FsDbHealthStateList();
                 foreach (
@@ -85,8 +84,8 @@
                     var connector in
                         webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectHealthState))
                 {
-                    //Logger.Debug("Get HealthState From ".Add(connector.ConfigId()));
-                    //allTask.Add(connector.Getdb(webAppRepo));
+                    Logger.Debug("Get HealthState From ".Add(connector.ConfigId()));
+                    allTask.Add(connector.GetDbHealthStateListAsync(webAppRepo));
                 }
 
                 await Task.WhenAll(allTask);
@@ -96,6 +95,7 @@
                     {
                         if (task.Result.IsNotNull())
                         {
+                            
                             dataList.AddRange(task.Result);
                         }
                     }
@@ -118,6 +118,5 @@
                 return null;
             }
         }
-
     }
 }

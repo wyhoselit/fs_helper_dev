@@ -37,13 +37,13 @@ namespace FsHelper.Netiq.Repository.Tests
             {
                 var dbsetting = new DbSetting { DataSource = ".", Database = "QDBDemo", IntegratedSecuity = true };
                 dbsetting = new DbSetting
-                                {
-                                    DataSource = ".",
-                                    Database = "QDBDemo",
-                                    IntegratedSecuity = false,
-                                    UserName = "dashboard",
-                                    Password = "dashboard"
-                                };
+                {
+                    DataSource = ".",
+                    Database = "QDBDemo",
+                    IntegratedSecuity = false,
+                    UserName = "dashboard",
+                    Password = "dashboard"
+                };
                 dbsetting = new DbSetting
                 {
                     DataSource = ".",
@@ -87,9 +87,9 @@ namespace FsHelper.Netiq.Repository.Tests
             var allPerf = _netiqRepo.GetPerformanceDataViews();
 
             var urlFilter = new NetiqPerformanceDataFilter()
-                                {
-                                    KSLegend = "url"
-                                };
+            {
+                KSLegend = "url"
+            };
             var url = allPerf.Filter(urlFilter);
             Assert.AreNotEqual(0, url.Count);
 
@@ -113,18 +113,18 @@ namespace FsHelper.Netiq.Repository.Tests
                                                                     f.Units));
 
             var updownFilter = new NetiqPerformanceDataFilter()
-                                   {
-                                       Units = "up-down"
-                                   };
+            {
+                Units = "up-down"
+            };
             var updown = allPerf.Filter(updownFilter);
 
             Assert.AreNotEqual(0, updown.Count);
-            Console.WriteLine(updownFilter.ToJsonNullIgnore() +"="+updown.Count);
-            updown.ForEach(f => Console.WriteLine("{0}-{1}:{2}", 
+            Console.WriteLine(updownFilter.ToJsonNullIgnore() + "=" + updown.Count);
+            updown.ForEach(f => Console.WriteLine("{0}-{1}:{2}",
                                                                     f.MachineName,
                                                                     f.KSLegend,
                                                                     f.Units));
- 
+
         }
 
         [TestMethod]
@@ -169,7 +169,7 @@ namespace FsHelper.Netiq.Repository.Tests
 
         public void CheckMaintenanceMode(int value)
         {
-            Console.WriteLine("value check: {0} - {1}" , value, IsMaintainanceMode(value));
+            Console.WriteLine("value check: {0} - {1}", value, IsMaintainanceMode(value));
             Console.WriteLine();
             Console.WriteLine("MC_MACHINE_BLACKOUT: {0}", (value & 0x00004000));
             Console.WriteLine("MC_MACHINE_SCHED_MACHINE_MAINT: {0}", (value & 0x00000100));
@@ -202,7 +202,7 @@ namespace FsHelper.Netiq.Repository.Tests
                                     402653184,
                                     268435456,
                                     1073741824,
-                                    
+
                                 };
             foreach (var i in checklist)
             {

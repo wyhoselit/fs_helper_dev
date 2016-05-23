@@ -57,6 +57,7 @@
             Get["/"] = _ =>
                 {
                     var filter = this.Bind<FsDbHealthStateFilter>();
+                    Logger.Debug(filter.ToJsonNullIgnore());
                     var requestConfig = this.Bind<ApiRequestConfig>();
 
                     requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";

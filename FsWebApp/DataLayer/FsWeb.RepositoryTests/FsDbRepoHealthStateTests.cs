@@ -34,7 +34,7 @@
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
             if (File.Exists(dbPath))
             {
-                File.Delete(dbPath);
+                //File.Delete(dbPath);
             }
             _webAppRepo = new WebAppRepository(dbPath);
 
@@ -64,7 +64,7 @@
                 ScomDbPassword = "dashboard",
                 CollectHealthState = true
             };
-            _webAppRepo.SaveScomConnectorConfig(scomConnector);
+            //_webAppRepo.SaveScomConnectorConfig(scomConnector);
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
         }
 

@@ -128,6 +128,10 @@
     <Compile Include="Nagios\Helpers\NagiosHealthStateExtensions.cs" />
     <Compile Include="Nagios\Helpers\NagiosPerformanceExtensions.cs" />
     <Compile Include="Netiq\Helpers\NetiqEngine.cs" />
+    <Compile Include="Netiq\Helpers\NetiqEngine.HealthState.cs" />
+    <Compile Include="Netiq\Helpers\NetiqEngine.Performance.cs" />
+    <Compile Include="Netiq\Helpers\NetiqHealthStateExtensions.cs" />
+    <Compile Include="Netiq\Helpers\NetiqPerformanceExtensions.cs" />
     <Compile Include="Netiq\WebAppRepository.Netiq.Scope.cs" />
     <Compile Include="Plugins\TStartelExtensions.cs" />
     <Compile Include="Scom\Helpers\ScomEngine.cs" />
@@ -141,13 +145,13 @@
     <Compile Include="Netiq\IWebAppRepository.Netiq.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Scom\Helpers\ScomAutoMapperConfig.cs" />
-    <Compile Include="Scom\Helpers\ScomEngineHealthState.cs" />
+    <Compile Include="Scom\Helpers\ScomEngine.HealthState.cs" />
     <Compile Include="Scom\Helpers\ScomExtensions.cs" />
     <Compile Include="Scom\Helpers\ScomHealthStateExtensions.cs" />
     <Compile Include="Scom\Helpers\ScomPerformanceExtensions.cs" />
     <Compile Include="Scom\WebAppRepository.Scom.Scope.cs" />
     <Compile Include="Scom\IWebAppRepository.Scom.cs" />
-    <Compile Include="Scom\Helpers\ScomEnginePerformance.cs" />
+    <Compile Include="Scom\Helpers\ScomEngine.Performance.cs" />
     <Compile Include="Scom\WebAppRepository.Scom.cs" />
     <Compile Include="Status\StatusExtensions.cs" />
     <Compile Include="Status\StatusMappingExtensions.cs" />

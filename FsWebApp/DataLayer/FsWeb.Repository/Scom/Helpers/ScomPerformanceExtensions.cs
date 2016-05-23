@@ -48,11 +48,14 @@ namespace FsWeb.Repository.Scom.Helpers
                     {
                         config.NumberOfPerformance = perfData.Count;
                         config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
+                        config.CanConnect = true;
                         config.NumberOfRetry = 0;
                         perfList.AddRange(perfData);
                     }
                     else
                     {
+                        config.NumberOfPerformance = 0;
+
                         Logger.Warn("Scom GetDbPerformanceListAsync no data:" + config.ConfigId());
                         config.Message = "No Data Return.";
                         config.NumberOfRetry++;
@@ -61,7 +64,7 @@ namespace FsWeb.Repository.Scom.Helpers
                 else
                 {
                     Logger.Info("Scom GetDbPerformanceListAsync Config not Complete:" + config.ConfigId());
-
+                    config.NumberOfPerformance = 0;
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }

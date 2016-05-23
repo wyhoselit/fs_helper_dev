@@ -1,0 +1,137 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsHelper.Netiq.Model;
+using FsWeb.Models;
+using FsWeb.Repository.Helpers.FsDashboard;
+using log4net;
+
+namespace FsWeb.Repository.Netiq.Helpers
+{
+    public static class NetiqHealthStateExtensions
+    {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static FsDbHealthStateList GetHealthStateList(
+            this NetiqConnectorConfiguration config,
+            IWebAppRepository webRepo)
+        {
+            return AsyncHelper.RunSync(() => GetDbHealthStateListAsync(config, webRepo));
+        }
+
+        public static async Task<FsDbHealthStateList> GetDbHealthStateListAsync(
+            this NetiqConnectorConfiguration config,
+            IWebAppRepository webAppRepo)
+        {
+            try
+            {
+                var dataList = new FsDbHealthStateList();
+                if (config.IsComplete)
+                {
+                    var netiqConfig =
+                        NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
+                    var engine = new NetiqEngine(netiqConfig);
+                    var filters = new List<NetiqHealthStateDataFilter>();
+
+                    //Todo: get filter from webappRepo.
+
+                    var data = await engine.GetAllHealthStateAsync(filters);
+
+                    if (data.IsNotNull() && data.Any())
+                    {
+                        config.NumberOfStatus = data.Count;
+                        config.LastStatusTime = data.Max(m => m.ModificationTime);
+                        config.CanConnect = true;
+                        config.NumberOfRetry = 0;
+
+                        dataList.AddRange(data);
+                    }
+                    else
+                    {
+                        config.NumberOfStatus = 0;
+                        Logger.Warn("Netiq GetDbHealthStateListAsync no data:" + config.ConfigId());
+                        config.Message = "No Data Return.";
+                        config.NumberOfRetry++;
+                    }
+                }
+                else
+                {
+                    Logger.Info("Netiq GetDbHealthStateListAsync Config not Complete:" + config.ConfigId());
+
+                    config.CanConnect = false;
+                    config.NumberOfRetry++;
+                }
+                config.LastUpdateTime = DateTime.Now;
+                webAppRepo.SaveNetiqConnectorConfig(config);
+
+                return dataList;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetDbHealthStateListAsync Error." + config.ConfigId(), exp);
+            }
+            return null;
+        }
+
+        public static FsDbHealthStateList ToFsDbHealthStateList(
+            this NetiqHealthStateDataViews scomViews,
+            NetiqConfiguration config)
+        {
+            if (scomViews.IsNull())
+            {
+                return null;
+            }
+            var dataList = new FsDbHealthStateList();
+            if (scomViews.Any())
+            {
+                dataList.AddRange(scomViews.Select(s => s.ToFsDbHealthState(config)));
+            }
+            return dataList;
+        }
+
+        public static FsDbHealthState ToFsDbHealthState(this NetiqHealthStateDataView view, NetiqConfiguration config)
+        {
+            //var topHost = (view.TopLevelHostDisplayName.Match("Microsoft.SystemCenter"))
+            //                  ? view.EntityDisplayName
+            //                  : view.TopLevelHostDisplayName;
+
+            return new FsDbHealthState
+            {
+                IntId = view.DataID ?? 0,
+                IsAvailable = view.JobStatusView.Match("running"),
+                InMaintenance = view.InMaintenanceMode,
+                Group = view.Views,
+                DisplayName = view.MachineName + ";" + view.ModLegend,
+                AlertState = view.HealthState?.ToAlertState() ?? AlertState.Unknown,
+                HostAlias = view.MachineName,
+                FullName =
+                    view.ModKSName + ";" + view.RawKSName + ";" + view.ServerName,
+                MonitorName = view.KSLegend,
+                Description = "",
+                Host = view.MachineName,
+                HostPath = view.MachineName + ";" + view.ServerName,
+                Value = view.LastVal ?? -1,
+                ModificationTime = view.ModificationTime,
+                SourceConnector = "NetIQRepo." + config.NetiqDb.GetConfigId()
+            };
+        }
+
+        public static AlertState ToAlertState(this NetiqState healthState)
+        {
+            switch (healthState)
+            {
+                case NetiqState.OffLine:
+                    return AlertState.OffLine;
+                case NetiqState.OnLine:
+                    return AlertState.OnLine;
+                case NetiqState.Unknown: //Not Monitoring
+                default:
+                    return AlertState.Unknown;
+            }
+        }
+    }
+}

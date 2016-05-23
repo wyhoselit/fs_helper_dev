@@ -73,7 +73,8 @@ namespace FsWeb.Repository.Helpers
                 () =>
                 {
                     var stateList = this.GetAllFsDbHealthStateList;
-                    stateList = filters.Aggregate(stateList, (current, filter) => current.Filter(filter));
+                    foreach (var filter in filters)
+                        stateList = stateList.Filter(filter);
 
                     //replace
                     if (!stateList.Any())

@@ -229,7 +229,7 @@
                         && s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)
                         && s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy)
                         && s.FullName.StringFilter(filter.FullName, filter.SplitBy)
-                        && s.SourceConnector.StringFilter(filter.Host, filter.SplitBy)
+                        && s.Host.StringFilter(filter.Host, filter.SplitBy)
                         && s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
                         && s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
                         && s.Description.StringFilter(filter.Description, filter.SplitBy)
@@ -242,6 +242,7 @@
                         && s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter, filter.SplitBy)
                         && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
                         && s.Url.StringFilter(filter.Url, filter.SplitBy)
+                        && s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
                         && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
                         && s.ModificationTime.AgeFilter(filter.AgeFilter)
                         && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value))).ToList();

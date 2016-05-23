@@ -48,15 +48,19 @@
 
                     var filters = new List<ScomHealthStateDataFilter>();
                     var scomData = await scomEngine.GetAllScomHealthStateAsync(filters);
+                    config.LastUpdateTime = DateTime.Now;
+
                     if (scomData.IsNotNull() && scomData.Any())
                     {
                         config.NumberOfStatus = scomData.Count;
                         config.LastStatusTime = scomData.Max(m => m.ModificationTime);
                         config.NumberOfRetry = 0;
+                        config.CanConnect = true;
                         dataList.AddRange(scomData);
                     }
                     else
                     {
+                        config.NumberOfStatus = 0;
                         Logger.Warn("Scom GetDbHealthStateListAsync no data:" + config.ConfigId());
                         config.Message = "No Data Return.";
                         config.NumberOfRetry++;
@@ -65,7 +69,8 @@
                 else
                 {
                     Logger.Info("Scom GetDbHealthStateListAsync Config not Complete:" + config.ConfigId());
-                        
+                    config.NumberOfStatus = 0;
+                    
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }

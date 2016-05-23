@@ -89,7 +89,7 @@
             }
             var pullright = "";
             if (!isNaN(val) && angular.isNumber(val)) {
-                pullright = " pull-right "
+                pullright = " pull-right ";
             }
             var bgStyle = "";
             if (color) {
@@ -120,6 +120,7 @@
         function renderedSelect($scope, row) {
             //debugger;
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+
             var optionsplit = row[this.field].split(';');
             //console.log("optionsplit" + optionsplit);
             //return row[this.field].split(this.splitBy);

@@ -32,14 +32,36 @@
         {
             var stateDataViews = new NetiqHealthStateDataViews();
             var perfData = await GetAllPerformanceDataViewsFromCacheAsync();
-            
-            var updownFilter = new NetiqPerformanceDataFilter() { Units = "up-down" }; //
 
-            stateDataViews.AddRange(perfData.Filter(updownFilter).ToNetiqHealthStateDataViews());
-            var pingMachine = new NetiqPerformanceDataFilter(){ModLegend = "pingmachine !response"};
-            stateDataViews.AddRange( perfData.Filter(pingMachine).ToPingNetiqHealthStateDataViews());
-            var urlCheck = new NetiqPerformanceDataFilter() { ModLegend = "'Availability for URL'" };
-            var urldata = perfData.Filter(urlCheck);
+            //up-down
+            stateDataViews.AddRange(
+                    perfData.Filter(
+                        new NetiqPerformanceDataFilter()
+                        { Units = "up-down" })
+                        .ToNetiqHealthStateDataViews()
+                    );
+
+            //pingmachine
+            stateDataViews.AddRange(
+                    perfData.Filter(
+                        new NetiqPerformanceDataFilter()
+                        { ModLegend = "pingmachine !response" })
+                        .ToPingNetiqHealthStateDataViews()
+                        );
+
+            //Availability.for.URL
+            //processdown
+            //FS Port Check VM88N210:9998 Health
+            stateDataViews.AddRange(
+                    perfData.Filter(
+                        new NetiqPerformanceDataFilter()
+                        { ModLegend = "Port.*Health urlcheck:" })
+                        .ToNetiqHealthStateDataViews()
+                        );
+            //Availability.for.URL 
+            //Todo: 
+            //porthealth
+
 
             return stateDataViews;
         }
