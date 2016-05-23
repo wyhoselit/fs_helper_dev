@@ -1,49 +1,43 @@
-﻿namespace FsWeb.Status.Provider
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using System.Reflection;
+using System.Threading;
+using System.Timers;
+using Foreshow.Helper;
+using FsWeb.Status.Engine;
+using FsWeb.Status.Provider.DataItems;
+using log4net;
+using Opc.Ua;
+using Status.Common.Diagnostics;
+using Status.DataConnector.Common;
+using Status.DataConnector.Interfaces;
+using Status.Resources.StatusResources;
+using Timer = System.Timers.Timer;
+
+namespace FsWeb.Status.Provider
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.Linq;
-    using System.Reflection;
-    using System.Threading;
-    using System.Timers;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Status.Provider.DataItems;
-    using FsWeb.Status.Provider.Helpers;
-
-    using global::Status.Common.Diagnostics;
-    using global::Status.DataConnector.Common;
-    using global::Status.DataConnector.Interfaces;
-    using global::Status.Resources.StatusResources;
-
-    using log4net;
-
-    using Opc.Ua;
-
-    using Timer = System.Timers.Timer;
+    
 
     #endregion
 
     public class FsWebProvider : DataProviderBase
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        private List<DataItemSubscription> _dataItemSubscriptions = new List<DataItemSubscription>();
-
-        private WebAppHelper webAppHelper;
-        /// <summary>
-        ///     The _timer.
-        /// </summary>
-        private Timer _timer = new Timer();
+        private readonly List<DataItemSubscription> _dataItemSubscriptions = new List<DataItemSubscription>();
 
         /// <summary>
         ///     The _lock object.
         /// </summary>
-        private object _lockObject = new Object();
+        private readonly object _lockObject = new object();
+
+        /// <summary>
+        ///     The _timer.
+        /// </summary>
+        private readonly Timer _timer = new Timer();
 
         /// <summary>
         ///     The _is suspended.
@@ -51,16 +45,15 @@
         private bool _isSuspended;
 
         private uint _updateRate;
-
         private uint _webApiCacheSec;
-
         private string _webApiUrl;
-
         // worker thread
         /// <summary>
         ///     The m_ worker thread.
         /// </summary>
         private Thread m_WorkerThread;
+
+        private WebAppHelper webAppHelper;
 
         /// <summary>
         ///     The _root folder.
@@ -82,18 +75,62 @@
                 Logger.Debug("Init Error", exp);
             }
 
-            this.PropertyChanged += FsWebProvider_PropertyChanged;
+            PropertyChanged += FsWebProvider_PropertyChanged;
             _timer.Elapsed += _timer_Elapsed;
         }
 
-        void FsWebProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        public uint WebApiCacheSec
+        {
+            get { return _webApiCacheSec; }
+            set
+            {
+                if (value > 0)
+                {
+                    SetPropertyField("WebApiCacheSec", ref _webApiCacheSec, value);
+                }
+                else
+                {
+                    throw SResult.Create(
+                        StatusCodes.BadInvalidArgument,
+                        "Cache sec must greater than 0.",
+                        value).Exception;
+                }
+            }
+        }
+
+        public uint UpdateRate
+        {
+            get { return _updateRate; }
+            set
+            {
+                if (value > 0)
+                {
+                    SetPropertyField("UpdateRate", ref _updateRate, value);
+                }
+                else
+                {
+                    throw SResult.Create(
+                        StatusCodes.BadInvalidArgument,
+                        StatusStrings.UPDATERATE_SHOULD_BE_GREATER_THAN_ZERO,
+                        value).Exception;
+                }
+            }
+        }
+
+        public string WebApiUrl
+        {
+            get { return _webApiUrl; }
+            set { SetPropertyField("WebApiUrl", ref _webApiUrl, value); }
+        }
+
+        private void FsWebProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec);
         }
 
         private void _timer_Elapsed(object sender, ElapsedEventArgs e)
         {
-            List<IDataItem> changedItems = new List<IDataItem>();
+            var changedItems = new List<IDataItem>();
             lock (_lockObject)
             {
                 try
@@ -107,11 +144,11 @@
                         }
                         // async?
 
-                        if (((FsDashboardItem)dataItemSubscription.DataItem).UpdateData())
+                        if (((FsDashboardItem) dataItemSubscription.DataItem).UpdateData())
                         {
                             //todo: need onvalue change property
                             changedItems.Add(dataItemSubscription.DataItem);
-                        } 
+                        }
                         //changedItems.Add(dataItemSubscription.DataItem);
                     }
 
@@ -141,7 +178,7 @@
             LogEvent("Connecting");
             if (IsConnected == false)
             {
-                _timer.Interval = _updateRate * 1000;
+                _timer.Interval = _updateRate*1000;
                 _timer.Start();
             }
 
@@ -172,9 +209,9 @@
                     }
                     try
                     {
-                        DataItemSubscription[] items = _dataItemSubscriptions.ToArray<DataItemSubscription>();
+                        var items = _dataItemSubscriptions.ToArray<DataItemSubscription>();
 
-                        foreach (DataItemSubscription item in items)
+                        foreach (var item in items)
                         {
                             _dataItemSubscriptions.Remove(item);
                         }
@@ -191,8 +228,8 @@
                     Logger.Error(
                         "Disconnect exception".Add(
                             exp.Message
-                        //_availableDataItems.ToJson(), 
-                        //_dataItemSubscriptions.Select(s => new{ s.BrowsePath, s.DataItem, s.DataItem.Value}).ToJson()
+                            //_availableDataItems.ToJson(), 
+                            //_dataItemSubscriptions.Select(s => new{ s.BrowsePath, s.DataItem, s.DataItem.Value}).ToJson()
                             ),
                         exp);
                     return SResult.FromException(Severity.Error, "FSDashboardProvider", "Disconnect", exp);
@@ -230,8 +267,7 @@
 
             foreach (var dataItemSubscription in itemSubscriptions)
             {
-                
-                string browsePath = dataItemSubscription.BrowsePath;
+                var browsePath = dataItemSubscription.BrowsePath;
 
                 // Logger.Debug("Subscribe: " + browsePath);
                 dataItemSubscription.SResult = SResult.Good;
@@ -244,7 +280,7 @@
                 _dataItemSubscriptions.Add(dataItemSubscription);
 
                 // Update First Data
-               ((FsDashboardItem)item).UpdateData();
+                ((FsDashboardItem) item).UpdateData();
             }
 
             if (itemSubscriptions.Any())
@@ -269,68 +305,11 @@
             return SResult.Good;
         }
 
-        public uint WebApiCacheSec
-        {
-            get
-            {
-                return _webApiCacheSec;
-            }
-            set
-            {
-                if (value > 0)
-                {
-                    this.SetPropertyField("WebApiCacheSec", ref this._webApiCacheSec, value);
-                }
-                else
-                {
-                    throw SResult.Create(
-                       StatusCodes.BadInvalidArgument,
-                       "Cache sec must greater than 0.",
-                       value).Exception;
-                }
-            }
-        }
-        public uint UpdateRate
-        {
-            get
-            {
-                return _updateRate;
-            }
-            set
-            {
-            if (value > 0)
-                {
-                    this.SetPropertyField("UpdateRate", ref this._updateRate, value);
-                }
-                else
-                {
-                    throw SResult.Create(
-                        StatusCodes.BadInvalidArgument,
-                        StatusStrings.UPDATERATE_SHOULD_BE_GREATER_THAN_ZERO,
-                        value).Exception;
-                }
-                
-            }
-        }
-
-        public string WebApiUrl
-        {
-            get
-            {
-                return this._webApiUrl;
-            }
-            set
-            {
-                this.SetPropertyField("WebApiUrl", ref this._webApiUrl, value);
-            }
-        }
-
-
         #region PropertyChanged
 
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-            PropertyChangedEventHandler handler = this.PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);
@@ -339,17 +318,15 @@
 
         protected void SetPropertyField<T>(string propertyName, ref T field, T newValue)
         {
-
             if (field == null || !field.Equals(newValue))
             {
                 field = newValue;
-                this.OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+                OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
             }
         }
 
-         new public event PropertyChangedEventHandler PropertyChanged;
+        public new event PropertyChangedEventHandler PropertyChanged;
 
         #endregion
-
     }
 }

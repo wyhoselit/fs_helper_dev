@@ -1,24 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
+using System.Reflection;
 using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsWeb.Models;
+using FsWeb.Repository.Helpers.FsDashboard;
+using FSHelper.Scom.Model;
+using log4net;
 
 namespace FsWeb.Repository.Scom.Helpers
 {
-    using System.Reflection;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Models;
-    using FsWeb.Repository.Helpers.FsDashboard;
-
-    using FSHelper.Scom.Model;
-
-    using global::FsDashboard.Model;
-
-    using log4net;
-
     public static class ScomPerformanceExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
@@ -39,7 +32,8 @@ namespace FsWeb.Repository.Scom.Helpers
                 var perfList = new FsDbPerformanceList();
                 if (config.IsComplete)
                 {
-                    var scomConfig = ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
+                    var scomConfig =
+                        ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
                     var scomEngine = new ScomEngine(scomConfig);
                     //Todo: get filter from webappRepo.
 
@@ -67,7 +61,7 @@ namespace FsWeb.Repository.Scom.Helpers
                 else
                 {
                     Logger.Info("Scom GetDbPerformanceListAsync Config not Complete:" + config.ConfigId());
-                    
+
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
@@ -98,7 +92,6 @@ namespace FsWeb.Repository.Scom.Helpers
             }
             return perfList;
         }
-
 
         public static FsDbPerformance ToFsDbPerformance(
             this ScomPerformanceDataView scomPerfView,

@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+
 namespace FsDashboard.Model
 {
     #region
@@ -21,6 +23,7 @@ namespace FsDashboard.Model
     /// <summary>
     ///     The fs db performance filter.
     /// </summary>
+    [Serializable]
     public class FsDbPerformanceFilter : FsDbPerformance
     {
         /// <summary>

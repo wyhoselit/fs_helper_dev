@@ -1,4 +1,6 @@
-﻿namespace FsDashboard.Model
+﻿using System.Runtime.Serialization;
+
+namespace FsDashboard.Model
 {
     #region
 
@@ -35,6 +37,7 @@
             }
         }
         [JsonIgnore]
+        [IgnoreDataMember]
         public virtual string Server
         {
             get
@@ -73,6 +76,7 @@
         }
 
         [JsonIgnore]
+        [IgnoreDataMember]
         public virtual string RuleName
         {
             get
@@ -86,6 +90,7 @@
         }
 
         [JsonIgnore]
+        [IgnoreDataMember]
         public virtual string ServiceName
         {
             get
@@ -120,6 +125,7 @@
         }
 
         [JsonIgnore]
+        [IgnoreDataMember]
         public virtual AlertState? HealthState
         {
             get
@@ -135,6 +141,7 @@
         public double Value { get; set; }
 
         [JsonIgnore]
+        [IgnoreDataMember]
         public string RawData { get; set; }
 
         public string Url { get; set; }

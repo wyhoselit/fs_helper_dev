@@ -1,4 +1,6 @@
-﻿namespace FsDashboard.Model
+﻿using System;
+
+namespace FsDashboard.Model
 {
     #region
 
@@ -6,6 +8,7 @@
 
     #endregion
 
+    [Serializable]
     public class FsDbHealthStateList : List<FsDbHealthState>
     {
         public FsDbHealthStateList()

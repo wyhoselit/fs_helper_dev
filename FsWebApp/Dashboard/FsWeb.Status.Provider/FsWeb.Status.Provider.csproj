@@ -101,9 +101,6 @@
     </Compile>
     <Compile Include="DataItems\FsDashboardItem.cs" />
     <Compile Include="FsWebProvider.cs" />
-    <Compile Include="Helpers\WebAppConfig.cs" />
-    <Compile Include="Helpers\WebAppExtensions.cs" />
-    <Compile Include="Helpers\WebAppHelper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -123,6 +120,10 @@
       <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>
       <SpecificVersion>true</SpecificVersion>
+    </ProjectReference>
+    <ProjectReference Include="..\FsWeb.Status.Engine\FsWeb.Status.Engine.csproj">
+      <Project>{9c079094-15a3-4308-8a74-5bf7d54f8d00}</Project>
+      <Name>FsWeb.Status.Engine</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -176,7 +177,7 @@ foreach (var item in filesToCleanup)
   <PropertyGroup>
     <PostBuildEvent>xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)\..\Release.Packages\FsWebProvider\Fsdashboard\DataProviderAssemblies\"
 
-</PostBuildEvent>
+xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider"</PostBuildEvent>
   </PropertyGroup>
   <Import Project="..\..\packages\Fody.1.29.4\build\portable-net+sl+win+wpa+wp\Fody.targets" Condition="Exists('..\..\packages\Fody.1.29.4\build\portable-net+sl+win+wpa+wp\Fody.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -102,7 +102,7 @@
             var topHost = (scomView.TopLevelHostDisplayName.Match("Microsoft.SystemCenter"))
                               ? scomView.EntityDisplayName
                               : scomView.TopLevelHostDisplayName;
-
+            
             return new FsDbHealthState
                        {
                            Guid = scomView.MonitorId,
@@ -110,7 +110,7 @@
                            InMaintenance = scomView.EntityInMaintenanceMode,
                            Group = scomView.GroupDisplayNames,
                            DisplayName = scomView.EntityDisplayName,
-                           AlertState = scomView.EntityHealthState.ToAlertState(),
+                           AlertState = scomView.EntityHealthState.ToAlertState(scomView.MonitorName),
                            FullName = scomView.EntityFullName,
                            MonitorName = scomView.MonitorDisplayName,
                            Description = scomView.MonitorName + ";" + scomView.MonitorDisplayName,
@@ -123,8 +123,21 @@
                        };
         }
 
-        public static AlertState ToAlertState(this int healthState)
+        public static AlertState ToAlertState(this int healthState, string monitorname ="")
         {
+            if (monitorname.Match("availability"))
+            {
+                switch (healthState)
+                {
+                    case 1:
+                    case 2:
+                        return AlertState.OnLine;
+                    case 3:
+                        return AlertState.OffLine;
+                    default:
+                        return AlertState.Unknown;
+                }
+            }
             switch (healthState)
             {
                 case 0: //Not Monitoring

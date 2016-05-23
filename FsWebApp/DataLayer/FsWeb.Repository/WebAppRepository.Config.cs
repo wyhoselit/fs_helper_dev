@@ -1,32 +1,21 @@
-﻿using Foreshow.Helper.Repository.Entity;
+﻿using System;
+using System.Collections.Generic;
+using System.Data.Entity.Migrations;
+using System.Linq;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using FsWeb.Models;
 
 namespace FsWeb.Repository
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Data.Entity.Migrations;
-    using System.Data.SQLite;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-    using System.Threading;
-    using System.Timers;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-    using Foreshow.Helper.Repository;
-
-    using FsWeb.Models;
-
-    using log4net;
+    
 
     #endregion
 
-    public partial class WebAppRepository 
+    public partial class WebAppRepository
     {
-        
         public List<WebAppRepositoryConfig> GetAllRepositoryConfigs()
         {
             try
@@ -57,7 +46,7 @@ namespace FsWeb.Repository
 
         public OperationStatus SaveWebAppRepositoryConfig(WebAppRepositoryConfig webAppRepositoryConfig)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             try
             {
                 //we have only one config.

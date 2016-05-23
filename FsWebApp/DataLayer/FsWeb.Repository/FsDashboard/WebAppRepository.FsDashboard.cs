@@ -72,12 +72,17 @@ namespace FsWeb.Repository
                 TimeSpan.FromMinutes(1));
         }
 
-        public ExpandoObject GetFsDashboardConfigObject()
+        public ExpandoObject GetFsDashboardConfigObjectCache()
         {
             return cacheMemory.GetOrSet(
                 () => { return GetFsDashboardConfig().ToExpando(); },
                 GetType().FullName,
                 TimeSpan.FromMinutes(1));
+        }
+
+        public ExpandoObject GetFsDashboardConfigObject()
+        {
+            return GetFsDashboardConfig().ToExpando(); 
         }
 
         public OperationStatus SaveFsDashboardConfig(Dictionary<string, object> dbConfig)

@@ -1,19 +1,16 @@
-﻿namespace FsWeb.Status.Provider.DataItems
+﻿using System;
+using System.Reflection;
+using Foreshow.Helper;
+using FsDashboard.Model.ViewModel;
+using FsWeb.Status.Engine;
+using log4net;
+using Status.DataConnector.Common;
+
+namespace FsWeb.Status.Provider.DataItems
 {
     #region
 
-    using System;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-
-    using FsDashboard.Model.ViewModel;
-
-    using FsWeb.Status.Provider.Helpers;
-
-    using global::Status.DataConnector.Common;
-
-    using log4net;
+    
 
     #endregion
 
@@ -24,7 +21,7 @@
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        private WebAppHelper _webAppHelper;
+        private readonly WebAppHelper _webAppHelper;
 
         public FsDashboardItem(ref WebAppHelper webAppHelper, string displayName, string id)
             : base(displayName, id)
@@ -54,7 +51,7 @@
 
                 var isModified = false;
 
-                var opData = _webAppHelper.GetData(this.Id);
+                var opData = _webAppHelper.GetData(Id);
 
                 if (opData == null || !opData.Status)
                 {
@@ -94,7 +91,7 @@
                 //    isModified = true;
                 //}
                 var dataItemJson = dataItem.Value.ToJsonNullIgnore();
-                var currentJson = this.Value.ToJsonNullIgnore();
+                var currentJson = Value.ToJsonNullIgnore();
                 if (currentJson.HashSha1() != dataItemJson.HashSha1())
                 {
                     Console.WriteLine(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
@@ -105,10 +102,10 @@
                 {
                     Logger.Debug("Value Update for ".Add(Id, dataItemJson.TruncStringWithLast(500, 50)));
                 }
-                this.Value = dataItem.Value;
+                Value = dataItem.Value;
                 //this.DisplayName = dataItem.DisplayName;
                 //demo if same datetime not update value.
-                this.TimeStamp = DateTime.Now; //dataItem.TimeStamp;
+                TimeStamp = DateTime.Now; //dataItem.TimeStamp;
 
                 return isModified;
             }

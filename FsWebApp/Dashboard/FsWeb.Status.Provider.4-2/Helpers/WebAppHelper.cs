@@ -1,34 +1,29 @@
-﻿namespace FsWeb.Status.Provider.Helpers
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Reflection;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Windows;
+using FsDashboard.Model.ViewModel;
+using log4net;
+using Microsoft.Win32;
+
+namespace FsWeb.Status.Provider.Helpers
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.IO;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-    using Foreshow.Helper.Windows;
-
-    using FsDashboard.Model.ViewModel;
-
-    using log4net;
-
-    using Microsoft.Win32;
+    
 
     #endregion
 
     public class WebAppHelper
     {
-        private string _baseUrl;
-
-        private TimeSpan _cacheTime;
-
-        private static ICache _cacheData = new InMemoryCache();
-
+        private static readonly ICache _cacheData = new InMemoryCache();
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private string _baseUrl;
+        private TimeSpan _cacheTime;
 
         public WebAppHelper(string baseUrl)
         {
@@ -40,99 +35,6 @@
         {
             _baseUrl = baseUrl;
             _cacheTime = TimeSpan.FromSeconds(cacheInSec);
-        }
-
-        public OperationStatus GetServerData(string id)
-        {
-            var statusUrl = new StatusUrlFormat(_baseUrl, id);
-
-            return
-                _cacheData.GetOrSet(
-                    () => { return statusUrl.BaseUrl.GetAsyncOperationStatus(statusUrl.Query).Result; },
-                    statusUrl.GetRequestId(),
-                    _cacheTime);
-        }
-
-        public OperationStatus GetData(string id)
-        {
-            var statusUrl = new StatusUrlFormat(_baseUrl, id);
-
-            var data = _cacheData.GetOrSet(
-                () =>
-                    {
-                        try
-                        {
-                            var result = GetServerData(id);
-
-                            //no value.
-                            if (result == null || !result.Status)
-                            {
-                                return result;
-                            }
-
-                            if (statusUrl.GetValue.IsEmpty())
-                            {
-                                return result;
-                            }
-
-                            var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
-
-                            //get RequestValue
-                            if (dataItem.Value.ToString().IsEmpty())
-                            {
-                                result.Status = false;
-                                return result;
-                            }
-
-                            var resultDic = dataItem.Value.ToString().ParseObjectProperties();
-                            var allValue = new List<string>();
-                            object[,] resultArray = null;
-
-                            foreach (var valueKey in statusUrl.GetValue.Split(","))
-                            {
-                                if (resultDic.ContainsKey(valueKey))
-                                {
-                                    var thisVal = resultDic[valueKey];
-                                    if (thisVal.StartsWith("["))
-                                    {
-                                        resultArray = thisVal.FromJson<List<Object>>().To2DArray();
-                                    }
-                                    allValue.Add(thisVal);
-                                }
-                                else
-                                {
-                                    Logger.Warn(valueKey + " not Found");
-                                }
-                            }
-                            var returnData = new StatusDataItem { TimeStamp = dataItem.TimeStamp };
-                            if (resultArray.IsNull())
-                            {
-                                returnData.Value = allValue.JoinFormat(" ", "");
-                            }
-                            else
-                            {
-                                returnData.Value = resultArray;
-                            }
-
-                            var getValue = new OperationStatus { Status = true, Data = returnData };
-
-                            return getValue;
-                        }
-                        catch (Exception exp)
-                        {
-                            Logger.Error("GetData Error.", exp);
-
-                            return new OperationStatus { Status = false, Data = null };
-                        }
-                    },
-                statusUrl.GetUriId(),
-                _cacheTime);
-
-            if (data.IsNull())
-            {
-                return OperationStatus.CreateFromException("No Data Return.", new NullReferenceException());
-            }
-            return data;
         }
 
         //public OperationStatus GetData(FsDashboardItem item)
@@ -163,26 +65,109 @@
 
         public TimeSpan CacheTime
         {
-            get
-            {
-                return this._cacheTime;
-            }
-            set
-            {
-                this.SetPropertyField("CacheTime", ref this._cacheTime, value);
-            }
+            get { return _cacheTime; }
+            set { SetPropertyField("CacheTime", ref _cacheTime, value); }
         }
 
         public string BaseUrl
         {
-            get
+            get { return _baseUrl; }
+            set { SetPropertyField("BaseUrl", ref _baseUrl, value); }
+        }
+
+        public OperationStatus GetServerData(string id)
+        {
+            var statusUrl = new StatusUrlFormat(_baseUrl, id);
+
+            return
+                _cacheData.GetOrSet(
+                    () => { return statusUrl.BaseUrl.GetAsyncOperationStatus(statusUrl.Query).Result; },
+                    statusUrl.GetRequestId(),
+                    _cacheTime);
+        }
+
+        public OperationStatus GetData(string id)
+        {
+            var statusUrl = new StatusUrlFormat(_baseUrl, id);
+
+            var data = _cacheData.GetOrSet(
+                () =>
+                {
+                    try
+                    {
+                        var result = GetServerData(id);
+
+                        //no value.
+                        if (result == null || !result.Status)
+                        {
+                            return result;
+                        }
+
+                        if (statusUrl.GetValue.IsEmpty())
+                        {
+                            return result;
+                        }
+
+                        var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
+
+                        //get RequestValue
+                        if (dataItem.Value.ToString().IsEmpty())
+                        {
+                            result.Status = false;
+                            return result;
+                        }
+
+                        var resultDic = dataItem.Value.ToString().ParseObjectProperties();
+                        var allValue = new List<string>();
+                        object[,] resultArray = null;
+
+                        foreach (var valueKey in statusUrl.GetValue.Split(","))
+                        {
+                            if (resultDic.ContainsKey(valueKey))
+                            {
+                                var thisVal = resultDic[valueKey];
+                                if (thisVal.StartsWith("["))
+                                {
+                                    //need not put fields
+                                    resultArray = thisVal.FromJson<List<object>>()
+                                        .To2DArray(statusUrl.GetFields());
+                                }
+                                allValue.Add(thisVal);
+                            }
+                            else
+                            {
+                                Logger.Warn(valueKey + " not Found");
+                            }
+                        }
+                        var returnData = new StatusDataItem {TimeStamp = dataItem.TimeStamp};
+                        if (resultArray.IsNull())
+                        {
+                            returnData.Value = allValue.JoinFormat(" ", "");
+                        }
+                        else
+                        {
+                            returnData.Value = resultArray;
+                        }
+
+                        var getValue = new OperationStatus {Status = true, Data = returnData};
+
+                        return getValue;
+                    }
+                    catch (Exception exp)
+                    {
+                        Logger.Error("GetData Error.", exp);
+
+                        return new OperationStatus {Status = false, Data = null};
+                    }
+                },
+                statusUrl.GetUriId(),
+                _cacheTime);
+
+            if (data.IsNull())
             {
-                return this._baseUrl;
+                return OperationStatus.CreateFromException("No Data Return.", new NullReferenceException());
             }
-            set
-            {
-                this.SetPropertyField("BaseUrl", ref this._baseUrl, value);
-            }
+            return data;
         }
 
         public static string GetWebUrlFromRegistry()
@@ -235,7 +220,7 @@
 
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-            PropertyChangedEventHandler handler = this.PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);
@@ -247,7 +232,7 @@
             if (field == null || !field.Equals(newValue))
             {
                 field = newValue;
-                this.OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+                OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
             }
         }
 

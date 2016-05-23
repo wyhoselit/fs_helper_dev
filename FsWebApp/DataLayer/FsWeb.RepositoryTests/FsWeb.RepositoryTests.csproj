@@ -135,6 +135,10 @@
       <Project>{dd328759-911d-45ce-8c4b-f34498053207}</Project>
       <Name>FSHelper.Scom.Model</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\Dashboard\FsWeb.Status.Engine\FsWeb.Status.Engine.csproj">
+      <Project>{9C079094-15A3-4308-8A74-5BF7D54F8D00}</Project>
+      <Name>FsWeb.Status.Engine</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Dashboard\FsWeb.Status.Provider\FsWeb.Status.Provider.csproj">
       <Project>{018f6eef-da37-42a1-a13b-3df483ea1513}</Project>
       <Name>FsWeb.Status.Provider</Name>

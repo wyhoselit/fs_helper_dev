@@ -1,31 +1,27 @@
-﻿namespace FsWeb.Repository.Status.Tests
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsDashboard.Model.ViewModel;
+using FsWeb.Status.Engine;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+
+namespace FsWeb.Repository.Status.Tests
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.IO;
-    using System.Linq;
-    using System.Text;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Status.Provider.Helpers;
-
-    using global::FsDashboard.Model.ViewModel;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
+    
 
     #endregion
 
     [TestClass]
     public class StatusMappingHelperTests
     {
-        private List<string> browsePath;
-
         private string baseUrl;
-
+        private List<string> browsePath;
         private WebAppHelper helper;
 
         [TestInitialize]
@@ -68,8 +64,8 @@
                 top);
             Assert.AreNotEqual(0, mapping.Count);
             var checkfileName = (savePath.IsEmpty())
-                                    ? ""
-                                    : savePath.Replace(savePath.Extension(), "_check" + savePath.Extension());
+                ? ""
+                : savePath.Replace(savePath.Extension(), "_check" + savePath.Extension());
             CheckMappingData(mapping, checkfileName);
             if (checkfileName.IsEmpty())
             {
@@ -209,7 +205,7 @@
             var dic =
                 browsePath.OrderBy(o => o)
                     .Where(w => found.Any(f => w == f))
-                    .Zip(found, (k, v) => new { k, v })
+                    .Zip(found, (k, v) => new {k, v})
                     .ToDictionary(x => x.k, x => x.v);
 
             foreach (var keyval in dic)
@@ -217,24 +213,5 @@
                 Console.WriteLine("{0},{1}", keyval.Key, keyval.Value);
             }
         }
-
-        //    <ExportDataItem>
-        //  <NodeId>F851B620EC73446681ABF628702C7978;3;s</NodeId>
-        //  <BrowseName>Top[0]AlertState</BrowseName>
-        //  <Description>Gray</Description>
-        //  <DataType>12;0;i</DataType>
-        //  <IsHistorizing>false</IsHistorizing>
-        //  <IsVolatile>false</IsVolatile>
-        //  <IsReadOnly>false</IsReadOnly>
-        //  <IsOptionalModellingRule>false</IsOptionalModellingRule>
-        //  <Value />
-        //  <DataItemType>DataItem</DataItemType>
-        //  <Low>0</Low>
-        //  <High>0</High>
-        //  <IsGuaranteedDelivery>false</IsGuaranteedDelivery>
-        //  <Alarms />
-        //  <Conditions />
-        //  <ValueRank>-1</ValueRank>
-        //</ExportDataItem>
     }
 }

@@ -1,4 +1,5 @@
-﻿using Foreshow.Helper.Repository.Entity;
+﻿using System.Dynamic;
+using Foreshow.Helper.Repository.Entity;
 
 namespace FsWeb.Repository
 {
@@ -34,7 +35,7 @@ namespace FsWeb.Repository
 
         private FsDashboardEngine _dashboardEngine;
 
-        private static Dictionary<string, string> _fsdbConfig;
+        //private static Dictionary<string, string> _fsdbConfig;
 
         private bool _autoUpdateCache;
 
@@ -56,10 +57,11 @@ namespace FsWeb.Repository
 
             
             _dashboardEngine = new FsDashboardEngine(_webAppRepo);
-            _fsdbConfig = _webAppRepo.GetFsDashboardConfigCache();
+            //_fsdbConfig = _webAppRepo.GetFsDashboardConfigCache();
 
             _timer.Elapsed += _timer_Elapsed;
             UpdateConfig();
+           
         }
         
         #region updateCache
@@ -85,10 +87,10 @@ namespace FsWeb.Repository
                         //if (cacheSec > 30) cacheSec -= 30;
                         Logger.Debug("UpdateCache: with cache sec:" + cacheSec);
                         var perfTask =
-                            _dashboardEngine.GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan.FromSeconds(cacheSec));
+                            _dashboardEngine.GetFsDbPerformanceUpdateAsync();
                         
                         var stateTask =
-                            _dashboardEngine.GetFsDbHealthStateFromSqliteCacheAsync(TimeSpan.FromSeconds(cacheSec));
+                            _dashboardEngine.GetFsDbHealthStateFromUpdateAsync();
                             
                         Task.WhenAll(perfTask, stateTask);
                         var allPerf = perfTask.Result;
@@ -106,7 +108,7 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
-                Logger.Error("UpdateCache Problem.", exp);
+                Logger.Error(MethodBase.GetCurrentMethod().Name + " Problem.", exp);
                 return OperationStatus.CreateFromException("UpdateCache Problem.", exp);
             }
         }
@@ -168,12 +170,8 @@ namespace FsWeb.Repository
 
         #endregion
 
-        public static Dictionary<string, string> FsDbConfig
-        {
-            get
-            {
-                return _fsdbConfig;
-            }
-        }
+        public static Dictionary<string, string> FsDbConfig => _webAppRepo.GetFsDashboardConfigCache();
+
+        public static ExpandoObject FsDbConfigObject  =>  _webAppRepo.GetFsDashboardConfigObject();
     }
 }

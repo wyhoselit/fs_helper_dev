@@ -1,4 +1,6 @@
-﻿namespace FsWeb.Repository
+﻿using System.Dynamic;
+
+namespace FsWeb.Repository
 {
     #region
 
@@ -12,6 +14,9 @@
     {
         Dictionary<string, string> GetFsDashboardConfigCache();
         Dictionary<string, string> GetFsDashboardConfig();
+        ExpandoObject GetFsDashboardConfigObject();
+
+        ExpandoObject GetFsDashboardConfigObjectCache();
 
 
         OperationStatus SaveFsDashboardConfig(Dictionary<string, object> dbConfig);

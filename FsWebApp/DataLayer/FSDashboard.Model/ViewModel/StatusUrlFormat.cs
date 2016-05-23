@@ -1,25 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Foreshow.Helper;
 
 namespace FsDashboard.Model.ViewModel
 {
-    using Foreshow.Helper;
-
     public class StatusUrlFormat
     {
-        public string BaseUrl { get; set; }
-        public string Query { get; set; }
-        public string GetValue { get; set; }
-
         public StatusUrlFormat()
         {
-            
         }
 
-        public StatusUrlFormat(string baseUrl, string query="", string getvalue="")
+        public StatusUrlFormat(string baseUrl, string query = "", string getvalue = "")
         {
             if (!baseUrl.CheckAbsoluteUri())
             {
@@ -39,10 +30,11 @@ namespace FsDashboard.Model.ViewModel
                 }
                 else
                 {
-                    thisUrl = "{0}/{1}".FormatString(thisUrl.TrimEnd('/'), query.TrimStart('/')); ;
+                    thisUrl = "{0}/{1}".FormatString(thisUrl.TrimEnd('/'), query.TrimStart('/'));
+                    ;
                 }
             }
-            
+
             if (!getvalue.IsEmpty())
             {
                 if (thisUrl.Contains("@@"))
@@ -54,13 +46,16 @@ namespace FsDashboard.Model.ViewModel
                     thisUrl += "@@" + getvalue.Replace("@@", "");
                 }
             }
-           
-             
-            
+
+
             BaseUrl = GetUrl(thisUrl);
             Query = GetQuery(thisUrl);
             GetValue = GetProperty(thisUrl);
         }
+
+        public string BaseUrl { get; set; }
+        public string Query { get; set; }
+        public string GetValue { get; set; }
 
         public virtual bool isComplete()
         {
@@ -68,27 +63,23 @@ namespace FsDashboard.Model.ViewModel
             try
             {
                 return BaseUrl.CheckAbsoluteUri();
-
             }
             catch (Exception)
             {
                 return false;
-                
             }
         }
 
         public virtual string GetRequestId()
         {
-            if(!this.isComplete()) return string.Empty;
+            if (!isComplete()) return string.Empty;
             return BaseUrl + "?" + Query;
-
         }
 
         public virtual string GetUriId()
         {
-            if(!this.isComplete()) return string.Empty;
-            return BaseUrl+"?"+Query+"@@"+GetValue;
-
+            if (!isComplete()) return string.Empty;
+            return BaseUrl + "?" + Query + "@@" + GetValue;
         }
 
         public static string GetProperty(string url, string splitWith = "@@")
@@ -99,7 +90,8 @@ namespace FsDashboard.Model.ViewModel
             }
             return url.Split(splitWith)[1];
         }
-        public static string GetQuery(string url, string splitWith= "@@")
+
+        public static string GetQuery(string url, string splitWith = "@@")
         {
             if (!url.Contains("?"))
             {
@@ -110,11 +102,31 @@ namespace FsDashboard.Model.ViewModel
                 .Split(splitWith)[0];
         }
 
+        public string[] GetFields()
+        {
+            var fields = new List<string>();
+            if (Query.Match("fields.*="))
+            {
+                foreach (var parm in Query.Split("&"))
+                {
+                    if (parm.Match("fields.*="))
+                    {
+                        fields.AddRange(parm.Replace("fields", "")
+                            .Trim()
+                            .Replace("=", "")
+                            .Trim()
+                            .Split(","));
+                    }
+                }
+            }
+            return fields.ToArray();
+        }
+
         public static string GetUrl(string url)
         {
             if (!url.CheckAbsoluteUri())
             {
-                 throw new ArgumentOutOfRangeException(url + " Not in Uri Format");
+                throw new ArgumentOutOfRangeException(url + " Not in Uri Format");
             }
             if (!url.Contains("?"))
             {
@@ -123,6 +135,5 @@ namespace FsDashboard.Model.ViewModel
 
             return url.Substring(0, url.IndexOf("?"));
         }
-
     }
 }

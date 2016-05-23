@@ -24,7 +24,5 @@
         OperationStatus DeleteScomConfig(ScomConnectorConfiguration scomView);
 
         OperationStatus DeleteScomConfig(int configId);
-
-        ExpandoObject GetFsDashboardConfigObject();
     }
 }

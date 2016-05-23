@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsWeb.Repository.FsDashboard.Performance;
 using FsWeb.Repository.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace FsWeb.Repository.Helpers.Tests
@@ -34,7 +37,7 @@ namespace FsWeb.Repository.Helpers.Tests
 
             //Console.WriteLine("State Data Count: " + stateData.Count);
 
-        
+
         }
 
         [TestMethod()]
@@ -42,6 +45,33 @@ namespace FsWeb.Repository.Helpers.Tests
         {
             Assert.Fail();
         }
+
+        [TestMethod()]
+        public void GetFsDbPerformanceUpdateAsyncTest()
+        {
+            var fsdbEngine = new FsDashboardEngine();
+
+            Console.WriteLine("this.GetType().FullName: " + this.GetType().FullName);
+
+            TestType();
+
+            //var f = fsdbEngine.GetFsDbPerformanceUpdateAsync();
+
+            //Console.WriteLine( fsdbEngine.GetFsDbPerformanceUpdateAsync().GetType().FullName);
+
+            Console.WriteLine("TestType: " +TestType().GetType().FullName);
+
+          
+
+        }
+
+        public FsDbPerformanceList TestType()
+        {
+            Console.WriteLine("Inside TestType: " + this.GetType().FullName);
+            return new FsDbPerformanceList();
+        }
+
+        
 
     }
 }

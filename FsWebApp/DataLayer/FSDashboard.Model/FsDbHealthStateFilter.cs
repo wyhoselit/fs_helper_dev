@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+
 namespace FsDashboard.Model
 {
     #region
@@ -23,6 +25,7 @@ namespace FsDashboard.Model
     /// <summary>
     ///     The fs db health state filter.
     /// </summary>
+    [Serializable]
     public class FsDbHealthStateFilter : FsDbHealthState
     {
         /// <summary>

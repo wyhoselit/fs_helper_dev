@@ -1,4 +1,6 @@
-﻿namespace FsWeb.Repository.Helpers
+﻿using System.Reflection;
+
+namespace FsWeb.Repository.Helpers
 {
     #region
 
@@ -34,7 +36,7 @@
                             {
                                 return
                                     AsyncHelper.RunSync(
-                                        () => this.GetFsDbPerformanceFromSqliteCacheAsync(_configuration.CacheRepoTime));
+                                        () => this.GetFsDbPerformanceFromSqliteCacheAsync());
                             },
                         this.GetType().FullName,
                         this._configuration.CacheRepoTime);
@@ -114,7 +116,7 @@
             return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, this._configuration.CacheRepoTime);
         }
 
-        public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync(TimeSpan cacheTime)
+        public async Task<FsDbPerformanceList> GetFsDbPerformanceUpdateAsync()
         {
             await semaphoreSlimPerformance.WaitAsync();
 
@@ -122,12 +124,12 @@
             {
                 return await _sqLiteCache.GetAsync(
                     () =>
-                        {
-                            this.isDataChanged = true;
-                            Logger.Debug("Get PerformanceList Async.");
-                            return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
-                        },
-                    this.GetType().FullName,
+                    {
+                        this.isDataChanged = true;
+                        Logger.Debug("Get PerformanceList Async.");
+                        return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
+                    },
+                    "AllFsDbPerformances",
                     this._configuration.CacheRepoTime);
             }
             catch (Exception exp)
@@ -143,6 +145,39 @@
                 // Result evaluated in step 2 is returned
                 semaphoreSlimPerformance.Release();
             }
+            return null;
+        }
+    
+
+    public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync()
+        {
+            
+            try
+            {
+                var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
+                var  autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
+                                    && fsdbConfig["AutoUpdateCache"].Convert<bool>());
+                if (autoUpdateCache)
+                {
+                    return await _sqLiteCache.GetLastAsync(
+                    () =>
+                    {
+                        Logger.Debug(MethodBase.GetCurrentMethod().Name + " GetLastAsync");
+                        return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
+                    },
+                    "AllFsDbPerformances",
+                    this._configuration.CacheRepoTime);
+                }
+                else
+                {
+                    return await GetFsDbPerformanceUpdateAsync();
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error(MethodBase.GetCurrentMethod().Name + " Error.", exp);
+            }
+          
             return null;
         }
     }

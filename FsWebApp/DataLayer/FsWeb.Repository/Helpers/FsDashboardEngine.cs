@@ -82,6 +82,7 @@ namespace FsWeb.Repository.Helpers
             _webAppRepo = webAppRepository;
             _configuration = webAppRepository.ToDashboardConfiguration();
             _configuration.PropertyChanged += _configuration_PropertyChanged;
+
             _sqLiteCache = new SqLiteCacheRepository(_configuration.SQLiteCachePath);
             _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheRepoTime;
         }

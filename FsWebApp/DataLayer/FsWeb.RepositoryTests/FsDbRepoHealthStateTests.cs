@@ -40,9 +40,8 @@
 
             if (File.Exists(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath))
             {
-                File.Delete(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath);
+              //  File.Delete(_webAppRepo.ToDashboardConfiguration().SQLiteCachePath);
             }
-
             //var nagiosConnector = new NagiosConnectorConfigView
             //                          {
             //                              Active = true,

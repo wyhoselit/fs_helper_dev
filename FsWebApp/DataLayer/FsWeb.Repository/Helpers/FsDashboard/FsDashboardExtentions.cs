@@ -70,8 +70,10 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                                                TimeSpan.FromMinutes(
                                                    config["RepoCacheMinute"].ToInteger()),
                                            CacheFolder = config["CachePath"],
-                                           CacheFileName = config["CacheFileName"]
-                                       };
+                                           CacheFileName = config["CacheFileName"],
+                                           AutoUpdateCache = (config.ContainsKey("AutoUpdateCache")
+                                                                                    && config["AutoUpdateCache"].Convert<bool>())
+                            };
                         }
                         return new DashboardConfiguration();
                     },

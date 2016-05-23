@@ -82,9 +82,9 @@
                                   InformationCount =
                                       healthState.Count(s => s.AlertState == AlertState.Information),
                                   OffLineCount =
-                                      healthState.Count(s => s.AlertState == AlertState.OffLine),
+                                      healthState.Count(s => s.AlertState == AlertState.OffLine || s.AlertState == AlertState.Critical ),
                                   OnLineCount =
-                                      healthState.Count(s => s.AlertState == AlertState.OnLine),
+                                      healthState.Count(s => s.AlertState == AlertState.OnLine || s.AlertState == AlertState.Warning || s.AlertState == AlertState.Information),
                                   UnKnownCount =
                                       healthState.Count(s => s.AlertState == AlertState.Unknown)
                               };

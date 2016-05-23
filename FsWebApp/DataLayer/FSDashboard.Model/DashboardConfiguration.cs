@@ -46,7 +46,8 @@ namespace FsDashboard.Model
         /// </summary>
         private string _cacheFileName = string.Empty;
 
-       
+        private bool _autoUpdateCache = false;
+
         private TimeSpan _caheRepoTime;
 
         /// <summary>
@@ -75,6 +76,18 @@ namespace FsDashboard.Model
             }
         }
 
+        public bool AutoUpdateCache
+        {
+            get
+            {
+                return this._autoUpdateCache;
+            }
+
+            set
+            {
+                this.SetPropertyField("AutoUpdateCache", ref this._autoUpdateCache, value);
+            }
+        }
         /// <summary>
         ///     Gets or sets the cache folder.
         /// </summary>
