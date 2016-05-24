@@ -1,26 +1,24 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsWeb.Repository.FsDashboard.Performance;
 
 namespace FsWeb.Repository.Helpers
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Repository.FsDashboard.Performance;
-
-    using global::FsDashboard.Model;
+    
 
     #endregion
 
     public partial class FsDashboardEngine
     {
-        private SemaphoreSlim semaphoreSlimPerformance = new SemaphoreSlim(1);
+        private readonly SemaphoreSlim semaphoreSlimPerformance = new SemaphoreSlim(1);
 
         /// <summary>
         ///     Gets the get all fs db performance list.
@@ -29,24 +27,24 @@ namespace FsWeb.Repository.Helpers
         {
             get
             {
-                this.isDataChanged = false;
+                isDataChanged = false;
                 var cacheData =
                     _cacheData.GetOrSet(
                         () =>
-                            {
-                                return
-                                    AsyncHelper.RunSync(
-                                        () => this.GetFsDbPerformanceFromSqliteCacheAsync());
-                            },
-                        this.GetType().FullName,
-                        this._configuration.CacheRepoTime);
+                        {
+                            return
+                                AsyncHelper.RunSync(
+                                    () => GetFsDbPerformanceFromSqliteCacheAsync());
+                        },
+                        GetType().FullName,
+                        _configuration.CacheRepoTime);
 
                 if (cacheData.IsNull())
                 {
-                    if (this.isDataChanged)
+                    if (isDataChanged)
                     {
                         Logger.Warn(
-                            "GetAllFsDbPerformanceList No data found?".Add(this._configuration.ToJsonNullIgnore()));
+                            "GetAllFsDbPerformanceList No data found?".Add(_configuration.ToJsonNullIgnore()));
                     }
                     return new FsDbPerformanceList();
                 }
@@ -66,37 +64,37 @@ namespace FsWeb.Repository.Helpers
         /// </returns>
         public FsDbPerformanceList FsDbPerformanceFilter(FsDbPerformanceFilter filter)
         {
-            return FsDbPerformanceFilter(new List<FsDbPerformanceFilter> { filter });
+            return FsDbPerformanceFilter(new List<FsDbPerformanceFilter> {filter});
         }
 
         public FsDbPerformanceList FsDbPerformanceFilter(List<FsDbPerformanceFilter> filters)
         {
             return _cacheData.GetOrSet(
                 () =>
+                {
+                    var perfList = GetAllFsDbPerformanceList; // may be null
+                    if (perfList.IsNull())
                     {
-                        var perfList = GetAllFsDbPerformanceList; // may be null
-                        if (perfList.IsNull())
-                        {
-                            return new FsDbPerformanceList();
-                        }
+                        return new FsDbPerformanceList();
+                    }
 
-                        foreach (var filter in filters)
+                    foreach (var filter in filters)
+                    {
+                        perfList = perfList.Filter(filter);
+                        perfList.ApplyFormula(filter.Formula);
+                    }
+                    if (!perfList.Any())
+                    {
+                        if (isDataChanged)
                         {
-                            perfList = perfList.Filter(filter);
-                            perfList.ApplyFormula(filter.Formula);
+                            Logger.Warn("FsDbPerformanceFilter: No data found?".Add(filters.ToJsonNullIgnore()));
                         }
-                        if (!perfList.Any())
-                        {
-                            if (this.isDataChanged)
-                            {
-                                Logger.Warn("FsDbPerformanceFilter: No data found?".Add(filters.ToJsonNullIgnore()));
-                            }
-                        }
+                    }
 
-                        return perfList;
-                    },
-                this.GetType().FullName + filters.ToJsonNullIgnore(),
-                this._configuration.CacheRepoTime);
+                    return perfList;
+                },
+                GetType().FullName + filters.ToJsonNullIgnore(),
+                _configuration.CacheRepoTime);
         }
 
         /// <summary>
@@ -113,7 +111,7 @@ namespace FsWeb.Repository.Helpers
         /// </returns>
         public FsDbPerformanceList FsDbPerformanceFilter(FsDbPerformanceList perfList, FsDbPerformanceFilter filter)
         {
-            return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, this._configuration.CacheRepoTime);
+            return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, _configuration.CacheRepoTime);
         }
 
         public async Task<FsDbPerformanceList> GetFsDbPerformanceUpdateAsync()
@@ -125,12 +123,12 @@ namespace FsWeb.Repository.Helpers
                 return await _sqLiteCache.GetAsync(
                     () =>
                     {
-                        this.isDataChanged = true;
+                        isDataChanged = true;
                         Logger.Debug("Get PerformanceList Async.");
                         return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
                     },
                     "AllFsDbPerformances",
-                    this._configuration.CacheRepoTime);
+                    _configuration.CacheRepoTime);
             }
             catch (Exception exp)
             {
@@ -147,37 +145,37 @@ namespace FsWeb.Repository.Helpers
             }
             return null;
         }
-    
 
-    public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync()
+        public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync()
         {
-            
             try
             {
                 var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
-                var  autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
-                                    && fsdbConfig["AutoUpdateCache"].Convert<bool>());
+                var autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
+                                       && fsdbConfig["AutoUpdateCache"].Convert<bool>());
                 if (autoUpdateCache)
                 {
                     return await _sqLiteCache.GetLastAsync(
-                    () =>
-                    {
-                        Logger.Debug(MethodBase.GetCurrentMethod().Name + " GetLastAsync");
-                        return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
-                    },
-                    "AllFsDbPerformances",
-                    this._configuration.CacheRepoTime);
+                        () =>
+                        {
+                            Logger.DebugFormat(
+                                "{0} GetLastAsync",
+                                MethodBase.GetCurrentMethod().Name);
+                            return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
+                        },
+                        "AllFsDbPerformances",
+                        _configuration.CacheRepoTime);
                 }
-                else
-                {
-                    return await GetFsDbPerformanceUpdateAsync();
-                }
+                Logger.DebugFormat(
+                    "{0} No AutoUpdate. Get UpdateAsync",
+                    MethodBase.GetCurrentMethod().Name);
+                return await GetFsDbPerformanceUpdateAsync();
             }
             catch (Exception exp)
             {
                 Logger.Error(MethodBase.GetCurrentMethod().Name + " Error.", exp);
             }
-          
+
             return null;
         }
     }

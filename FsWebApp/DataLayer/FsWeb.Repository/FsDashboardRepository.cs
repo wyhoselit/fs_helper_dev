@@ -85,7 +85,7 @@ namespace FsWeb.Repository
 
                         var cacheSec = _dashboardEngine.Configuration.CacheRepoTime.TotalSeconds;
                         //if (cacheSec > 30) cacheSec -= 30;
-                        Logger.Debug("UpdateCache: with cache sec:" + cacheSec);
+                        //Logger.Debug("UpdateCache: with cache sec:" + cacheSec);
                         var perfTask =
                             _dashboardEngine.GetFsDbPerformanceUpdateAsync();
                         
@@ -93,12 +93,12 @@ namespace FsWeb.Repository
                             _dashboardEngine.GetFsDbHealthStateFromUpdateAsync();
                             
                         Task.WhenAll(perfTask, stateTask);
-                        var allPerf = perfTask.Result;
-                        var allHealth = stateTask.Result;
-                        optStatus.Message = "Update Cache Done with Data Information ".Add(
-                            "Number of Perf: " + allPerf.Count,
-                            "Number of HealthState: " + allHealth.Count);
-                        Logger.Debug(optStatus.Message);
+                        //var allPerf = perfTask.Result;
+                        //var allHealth = stateTask.Result;
+                        //optStatus.Message = "Update Cache Done with Data Information ".Add(
+                        //    "Number of Perf: " + allPerf.Count,
+                        //    "Number of HealthState: " + allHealth.Count);
+                        //Logger.Debug(optStatus.Message);
 
                         _updating = false;
                         return optStatus;

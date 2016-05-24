@@ -114,9 +114,8 @@ namespace FsWeb.WebApp
                 }
                 else
                 {
-                    Logger.Warn("Parse args Errors");
-                    Logger.Warn(result.Errors);
-
+                    Logger.Debug("Parse args Errors");
+                    Logger.Debug(result.Errors);
                     //var helpText = HelpText.AutoBuild(result);
                     //Console.WriteLine(helpText);
                     printhelp = !args.ToList().Exists(s => s.Match("install"));
@@ -152,7 +151,7 @@ namespace FsWeb.WebApp
                     }
                     else
                     {
-                        Logger.Error("Config Not Complete." + webAppConfig.ToJson());
+                        Logger.ErrorFormat("Config Not Complete.\n{0}" , webAppConfig.ToJson());
                     }
                
 

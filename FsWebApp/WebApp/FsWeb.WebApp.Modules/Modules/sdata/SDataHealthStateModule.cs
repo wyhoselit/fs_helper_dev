@@ -37,10 +37,10 @@
                     //var id = _.getid;
                     FsDbHealthStateFilter filter = this.Bind<FsDbHealthStateFilter>();
                     //Logger.Debug("GetId: " +id);
-                    Logger.Debug("filter: " + filter.ToJsonNullIgnore());
+                    //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
 
                     ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
-                    Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
+                    //Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
 
                     //Default Value;
                     var dataItem = new StatusDataItem();
@@ -87,11 +87,11 @@
             {
                 //Bind Request.
                 FsDbHealthStateFilter filter = this.Bind<FsDbHealthStateFilter>();
-                Logger.Debug("filter: " + filter.ToJsonNullIgnore());
+                //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
                 
 
                 ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
-                Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
+                //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
 
                 var dataItem = new StatusDataItem();
 

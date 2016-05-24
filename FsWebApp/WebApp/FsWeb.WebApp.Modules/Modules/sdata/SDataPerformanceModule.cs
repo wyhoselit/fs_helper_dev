@@ -33,10 +33,10 @@
             this.Get["/topNPerfView"] = _ =>
                 {
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
-                    Logger.Debug("filter: " + filter.ToJsonNullIgnore());
+                    //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
 
                     ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
-                    Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
+                    //Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
 
                     //Default Value;
                     var dataItem = new StatusDataItem();
@@ -84,10 +84,10 @@
                     //Binding Request.
 
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
-                    Logger.Debug("filter: " + filter.ToJsonNullIgnore());
+                    //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
 
                     ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
-                    Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
+                    //Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
 
                     //Default Value;
                     var dataItem = new StatusDataItem();
@@ -154,12 +154,12 @@
 
                     //Binding request.
                     FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
-                    Logger.Debug("filter: " + filter.ToJsonNullIgnore());
+                    //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
                     ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
-                    Logger.Debug("requestConfig: " + requestConfig.ToJsonNullIgnore());
+                    //Logger.Debug("requestConfig: " + requestConfig.ToJsonNullIgnore());
 
                     string getProp = _.getProp;
-                    Logger.Debug("getProp: " + getProp);
+                    //Logger.Debug("getProp: " + getProp);
 
                     //Default Value;
                     var dataItem = new StatusDataItem();

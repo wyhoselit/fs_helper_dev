@@ -87,7 +87,7 @@ namespace FsWeb.Repository.Helpers
 
                     return stateList;
                 },
-                filters.ToJsonNullIgnore(),
+                "FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
                 this._configuration.CacheRepoTime);
         }
 
@@ -130,7 +130,7 @@ namespace FsWeb.Repository.Helpers
             }
             catch (Exception exp)
             {
-                Logger.Error("GetFsDbHealthStateFromSqliteCacheAsync Error.", exp);
+                Logger.Error("GetFsDbHealthStateFromUpdateAsync Error.", exp);
             }
             finally
             {
@@ -159,7 +159,7 @@ namespace FsWeb.Repository.Helpers
                         () =>
                         {
                             this.isDataChanged = true;
-                            Logger.Debug(MethodBase.GetCurrentMethod().Name + " GetAsync");
+                            Logger.Debug(MethodBase.GetCurrentMethod().Name + " GetLastAsync");
                             return _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
                         },
                         "AllFsDbHealthStates",

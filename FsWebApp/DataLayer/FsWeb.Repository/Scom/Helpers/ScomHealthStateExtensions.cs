@@ -130,7 +130,7 @@
 
         public static AlertState ToAlertState(this int healthState, string monitorname ="")
         {
-            if (monitorname.Match("availability"))
+            if (monitorname.Match("availability|ComputerDown"))
             {
                 switch (healthState)
                 {

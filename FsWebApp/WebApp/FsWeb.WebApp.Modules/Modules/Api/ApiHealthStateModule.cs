@@ -57,7 +57,7 @@
             Get["/"] = _ =>
                 {
                     var filter = this.Bind<FsDbHealthStateFilter>();
-                    Logger.Debug(filter.ToJsonNullIgnore());
+                    //Logger.Debug(filter.ToJsonNullIgnore());
                     var requestConfig = this.Bind<ApiRequestConfig>();
 
                     requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
@@ -95,18 +95,18 @@
 
                 //Binding request.
                 FsDbHealthStateFilter filter = this.Bind<FsDbHealthStateFilter>();
-                Logger.Debug("filter: " + filter.ToJsonNullIgnore());
+                //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
                 ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
-                Logger.Debug("requestConfig: " + requestConfig.ToJsonNullIgnore());
+                //Logger.Debug("requestConfig: " + requestConfig.ToJsonNullIgnore());
 
                 string getProp = _.getProp;
                 string search = _.search;
 
-                Logger.Debug("getProp: " + getProp);
+                //Logger.Debug("getProp: " + getProp);
 
                 //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
 
-                var perfList = fsDbRepo
+                var sViews = fsDbRepo
                                 .GetFsDbHealthStateList(filter)
                                 .AsQueryable()
                                 .ApplySort(requestConfig.Sort)
@@ -114,12 +114,27 @@
                                 .Select(t => t.Key)
                                 .Where(s => search.IsEmpty()
                                     || s.ToString()
-                                    .Match(search, RegexOptions.IgnoreCase))
+                                    .Match(search, RegexOptions.IgnoreCase));
+                if (!sViews.Any())
+                {
+                    return Response.AsJson(new List<FsHealthStateView>()
+                                                   {
+                                                       new FsHealthStateView()
+                                                   },
+                        HttpStatusCode.NoContent);
+                }
+                var totalCount = sViews.Count();
+
+                var resultData = sViews
                                 .Take(requestConfig.PageSize)
                                 .ToList();
                 ;
-
-                return Response.AsJson(perfList);
+                return Response.AsJson(resultData)
+                       .WithHeader(
+                           "X-Pagination",
+                           this.BindTo(new Dictionary<string, string>())
+                               .GetPaginationHeader(Request.Url, requestConfig, totalCount));
+                
             };
         }
     }
