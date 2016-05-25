@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
@@ -96,6 +97,29 @@ namespace FsHelper.Netiq.Repository.HealthState
         {
             return new NetiqHealthStateDataViews(perfViews.Select(perfView =>
             {
+                var machineName = perfView.MachineName;
+                if (perfView.ModLegend.Match("PingMachine"))
+                {
+                    //PingMachine (www.netiq.com.tw)
+                    //PingMachine www.yahoo.com
+                    machineName = perfView.ModLegend
+                                .MultipleReplace(@"PingMachine:\(:\)") //PingMachine:(:) 
+                                .Trim();
+                }
+                if(perfView.ModLegend.Match("urlcheck:"))
+                {
+                    //urlcheck: http://172.16.88.89/netiq/login.asp
+                    machineName = perfView.ModLegend
+                                    .RegReplace(@"urlcheck:(.*)", "$1")
+                            .Trim();
+                }
+                if(perfView.ModLegend.Match(".*Port Check.*Health"))
+                {
+                    //FS Port Check VM88N210:9998 Health
+                    machineName = perfView.ModLegend
+                            .RegReplace(".*Port Check(.*)Health", "$1")
+                            .Trim();
+                }
                 return new NetiqHealthStateDataView
                 {
                     DataID = perfView.DataID,
@@ -107,7 +131,7 @@ namespace FsHelper.Netiq.Repository.HealthState
                     ModKSName = perfView.ModKSName,
                     ModLegend = perfView.ModLegend,
                     KSLegend = perfView.KSLegend,
-                    MachineName = perfView.MachineName,
+                    MachineName = machineName,
                     ServerName = perfView.ServerName,
                     ObjectName = perfView.ModLegend,
                     InMaintenanceMode = perfView.InMaintenanceMode,

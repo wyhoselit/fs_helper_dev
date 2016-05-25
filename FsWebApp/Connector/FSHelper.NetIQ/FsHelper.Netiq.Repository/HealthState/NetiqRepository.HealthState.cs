@@ -46,7 +46,7 @@
                     perfData.Filter(
                         new NetiqPerformanceDataFilter()
                         { ModLegend = "pingmachine !response" })
-                        .ToPingNetiqHealthStateDataViews()
+                        .ToNetiqHealthStateDataViews()
                         );
 
             //Availability.for.URL
