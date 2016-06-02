@@ -62,6 +62,8 @@ namespace Foreshow.Helper
                 using (var r = await client.GetAsync(query))
                 {
                     opStatus.Data = await r.Content.ReadAsStringAsync();
+                    opStatus.OperationID = r.StatusCode;
+
                     if (r.IsSuccessStatusCode)
                     {
                         return opStatus;

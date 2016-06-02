@@ -98,7 +98,7 @@ namespace FsWeb.Repository.Netiq.Helpers
             //var topHost = (view.TopLevelHostDisplayName.Match("Microsoft.SystemCenter"))
             //                  ? view.EntityDisplayName
             //                  : view.TopLevelHostDisplayName;
-
+            var isSernameSame = view.ServerName.Equals(view.MachineName);
             return new FsDbHealthState
             {
                 IntId = view.DataID ?? 0,
@@ -109,11 +109,20 @@ namespace FsWeb.Repository.Netiq.Helpers
                 AlertState = view.HealthState?.ToAlertState() ?? AlertState.Unknown,
                 HostAlias = view.MachineName,
                 FullName =
-                    view.ModKSName + ";" + view.RawKSName + ";" + view.ServerName,
+                    view.ModKSName 
+                    + ";" + view.RawKSName 
+                    + ";" + view.MachineName
+                    + (  !isSernameSame 
+                            ?  ";" + view.ServerName
+                            : ""),
                 MonitorName = view.KSLegend,
                 Description = "",
                 Host = view.MachineName,
-                HostPath = view.MachineName + ";" + view.ServerName,
+                HostPath = view.MachineName
+                        + (!isSernameSame
+                            ? ";" + view.ServerName
+                            : "") 
+                            ,
                 Value = view.LastVal ?? -1,
                 ModificationTime = view.ModificationTime,
                 SourceConnector = "NetIQRepo." + config.NetiqDb.GetConfigId()
