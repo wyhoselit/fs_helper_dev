@@ -32,6 +32,16 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Foreshow.Helper">
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Model">
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Newtonsoft.Json.8.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -41,12 +51,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="performanceMonitors.cs" />
-    <Compile Include="performanceMonitorsGroup.cs" />
-    <Compile Include="performanceMonitorsGroupMonitor.cs" />
-    <Compile Include="performanceMonitorsMonitor.cs" />
-    <Compile Include="performanceMonitorsMonitorCounter.cs" />
+    <Compile Include="Api\PerformanceMonitors.cs" />
+    <Compile Include="Api\PerformanceMonitorsGroup.cs" />
+    <Compile Include="Api\PerformanceMonitorsGroupMonitor.cs" />
+    <Compile Include="Api\PerformanceMonitorsMonitor.cs" />
+    <Compile Include="Api\PerformanceMonitorsMonitorCounter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SiteScopeConfiguration.cs" />
+    <Compile Include="SiteScopeGetDataQuery.cs" />
+    <Compile Include="SiteScopePerformanceData.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

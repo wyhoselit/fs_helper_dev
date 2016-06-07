@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:intf="http://data.api.sitescope.mercury.com" xmlns:apachesoap="http://xml.apache.org/xml-soap" xmlns:wsdlsoap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns1="http://exception.configuration.api.sitescope.mercury.com" xmlns:impl="http://data.api.sitescope.mercury.com" targetNamespace="http://data.api.sitescope.mercury.com" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://data.api.sitescope.mercury.com">
+      <xsd:import namespace="http://exception.configuration.api.sitescope.mercury.com" />
+      <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <xsd:complexType name="ArrayOf_xsd_string">
+        <xsd:complexContent mixed="false">
+          <xsd:restriction base="soapenc:Array">
+            <xsd:attribute wsdl:arrayType="xsd:string[]" ref="soapenc:arrayType" />
+          </xsd:restriction>
+        </xsd:complexContent>
+      </xsd:complexType>
+    </xsd:schema>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="http://exception.configuration.api.sitescope.mercury.com">
+      <xsd:import namespace="http://data.api.sitescope.mercury.com" />
+      <xsd:import namespace="http://schemas.xmlsoap.org/soap/encoding/" />
+      <xsd:complexType name="ExternalServiceAPIException">
+        <xsd:sequence>
+          <xsd:element name="errorCode" type="xsd:long" />
+          <xsd:element name="errorMessage" nillable="true" type="xsd:string" />
+        </xsd:sequence>
+      </xsd:complexType>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="getDataWithTopologyResponse">
+    <wsdl:part name="getDataWithTopologyReturn" type="xsd:base64Binary" />
+  </wsdl:message>
+  <wsdl:message name="getDataResponse">
+    <wsdl:part name="getDataReturn" type="xsd:base64Binary" />
+  </wsdl:message>
+  <wsdl:message name="getMonitorTypesWithMetricNamesResponse">
+    <wsdl:part name="getMonitorTypesWithMetricNamesReturn" type="xsd:base64Binary" />
+  </wsdl:message>
+  <wsdl:message name="getDataRequest">
+    <wsdl:part name="in0" type="impl:ArrayOf_xsd_string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="ExternalServiceAPIException">
+    <wsdl:part name="fault" type="tns1:ExternalServiceAPIException" />
+  </wsdl:message>
+  <wsdl:message name="getDataWithTopologyRequest">
+    <wsdl:part name="in0" type="impl:ArrayOf_xsd_string" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:message name="getMonitorTypesWithMetricNamesRequest">
+    <wsdl:part name="in0" type="xsd:boolean" />
+    <wsdl:part name="in1" type="xsd:string" />
+    <wsdl:part name="in2" type="xsd:string" />
+  </wsdl:message>
+  <wsdl:portType name="IAPIDataAcquisition">
+    <wsdl:operation name="getData" parameterOrder="in0 in1 in2">
+      <wsdl:input name="getDataRequest" message="impl:getDataRequest" />
+      <wsdl:output name="getDataResponse" message="impl:getDataResponse" />
+      <wsdl:fault name="ExternalServiceAPIException" message="impl:ExternalServiceAPIException" />
+    </wsdl:operation>
+    <wsdl:operation name="getDataWithTopology" parameterOrder="in0 in1 in2">
+      <wsdl:input name="getDataWithTopologyRequest" message="impl:getDataWithTopologyRequest" />
+      <wsdl:output name="getDataWithTopologyResponse" message="impl:getDataWithTopologyResponse" />
+      <wsdl:fault name="ExternalServiceAPIException" message="impl:ExternalServiceAPIException" />
+    </wsdl:operation>
+    <wsdl:operation name="getMonitorTypesWithMetricNames" parameterOrder="in0 in1 in2">
+      <wsdl:input name="getMonitorTypesWithMetricNamesRequest" message="impl:getMonitorTypesWithMetricNamesRequest" />
+      <wsdl:output name="getMonitorTypesWithMetricNamesResponse" message="impl:getMonitorTypesWithMetricNamesResponse" />
+      <wsdl:fault name="ExternalServiceAPIException" message="impl:ExternalServiceAPIException" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="APIDataAcquisitionImplSoapBinding" type="impl:IAPIDataAcquisition">
+    <wsdlsoap:binding transport="http://schemas.xmlsoap.org/soap/http" style="rpc" />
+    <wsdl:operation name="getData">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getDataRequest">
+        <wsdlsoap:body use="encoded" namespace="http://data.api.sitescope.mercury.com" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="getDataResponse">
+        <wsdlsoap:body use="encoded" namespace="http://data.api.sitescope.mercury.com" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+      <wsdl:fault name="ExternalServiceAPIException">
+        <wsdlsoap:fault use="encoded" name="ExternalServiceAPIException" namespace="http://data.api.sitescope.mercury.com" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="getDataWithTopology">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getDataWithTopologyRequest">
+        <wsdlsoap:body use="encoded" namespace="http://data.api.sitescope.mercury.com" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="getDataWithTopologyResponse">
+        <wsdlsoap:body use="encoded" namespace="http://data.api.sitescope.mercury.com" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+      <wsdl:fault name="ExternalServiceAPIException">
+        <wsdlsoap:fault use="encoded" name="ExternalServiceAPIException" namespace="http://data.api.sitescope.mercury.com" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="getMonitorTypesWithMetricNames">
+      <wsdlsoap:operation soapAction="" />
+      <wsdl:input name="getMonitorTypesWithMetricNamesRequest">
+        <wsdlsoap:body use="encoded" namespace="http://data.api.sitescope.mercury.com" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:input>
+      <wsdl:output name="getMonitorTypesWithMetricNamesResponse">
+        <wsdlsoap:body use="encoded" namespace="http://data.api.sitescope.mercury.com" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:output>
+      <wsdl:fault name="ExternalServiceAPIException">
+        <wsdlsoap:fault use="encoded" name="ExternalServiceAPIException" namespace="http://data.api.sitescope.mercury.com" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="SiteScopeExternalDataAPI">
+    <wsdl:port name="APIDataAcquisitionImpl" binding="impl:APIDataAcquisitionImplSoapBinding">
+      <wsdlsoap:address location="http://175.180.135.182:8080/SiteScope/services/APIDataAcquisitionImpl" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

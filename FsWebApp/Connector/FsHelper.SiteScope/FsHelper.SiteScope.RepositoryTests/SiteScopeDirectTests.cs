@@ -1,4 +1,6 @@
-﻿namespace FsHelper.SiteScope.RepositoryTests
+﻿using FsHelper.SiteScope.Model.Api;
+
+namespace FsHelper.SiteScope.RepositoryTests
 {
     #region
 
@@ -30,8 +32,8 @@
 
             var type = api.getMonitorTypesWithMetricNames(true, username, password).GzipDecompressToString();;
 
-            var monitory = type.ParseXML<performanceMonitors>();
-            foreach (var performanceMonitorsMonitor in monitory.monitor)
+            var monitory = type.ParseXML<PerformanceMonitors>();
+            foreach (var performanceMonitorsMonitor in monitory.Monitor)
             {
                 //Console.WriteLine(performanceMonitorsMonitor.ToJson());
                 Console.WriteLine(performanceMonitorsMonitor.ToJson());
@@ -47,8 +49,9 @@
             api.Url = "http://175.180.135.182:8080/SiteScope/services/APIDataAcquisitionImpl?wsdl";
             //administrator
             //            [START_TIME,END_TIME,MONITOR_TYPE1#,#MONITOR_TYPE2,TARGET_SERVER1#,#TARGET_SERVER2,DATA_GRANULARITY]
-            var startTime = DateTime.Now.AddHours(-9).DateTimeToUnixTimestamp() * 1000;
-            var endTime = DateTime.Now.DateTimeToUnixTimestamp() * 1000;
+            var startTime = DateTime.UtcNow.AddMinutes(-1.5).DateTimeToUnixTimestamp() * 1000;
+            
+            var endTime = DateTime.Now.AddDays(1).DateTimeToUnixTimestamp() * 1000;
 
             string[] query =
                 {
@@ -60,14 +63,26 @@
                     "", //target server 2
                     "" //data_granularity
                 };
-            Console.WriteLine(query.JoinFormat(",", ""));
+
+            Console.WriteLine("StartTime,{0},{1},EndTime,{2},{3},CurrentTime,{4}",
+                startTime,
+                (startTime/1000).UnixTimestampToDateTime()
+                                                .ToLocalDateTime().ToString("yyyy-M-dd HH:mm:ss"),
+                endTime,
+                (endTime / 1000).UnixTimestampToDateTime()
+                                            .ToLocalDateTime().ToString("yyyy-M-dd HH:mm:ss"),
+                (DateTime.UtcNow - new DateTime(1970, 1, 1)).TotalMilliseconds
+                );
+            //Console.WriteLine(query.JoinFormat(",", ""));
             try
             {
+                Console.WriteLine("DateTimeToUnixTimestamp" + DateTime.Now.DateTimeToUnixTimestamp());
+
                 var data = api.getData(query, username, password).GzipDecompressToString();
                 //Console.WriteLine(data);\
-                var allData = data.ParseXML<performanceMonitors>();
+                var allData = data.ParseXML<PerformanceMonitors>();
                 Console.WriteLine(
-                    "{0},{1},{2}({3}),{4},{5},{6},{7}",
+                    "{0},{1},{2}({3}),{4},{5},{6},{7},{8},{9},{10},{11}",
                     "Group name",
                     "Monitor Name",
                     "Monitor Target",
@@ -75,30 +90,50 @@
                     "Monitor Type",
                     "Counter Name",
                     "Value",
-                    "Time");
-                foreach (var performanceMonitorsGroup in allData.group)
+                    "TimeValue",
+                    "Time",
+                    "Time+8",
+                    "Current Time",
+                    "Age");
+                if(allData.Group != null)
                 {
-                    //Console.WriteLine(performanceMonitorsGroup.name);
-
-                    foreach (var performanceMonitorsGroupMonitor in performanceMonitorsGroup.monitor)
+                  
+                    foreach (var performanceMonitorsGroup in allData.Group)
                     {
-                        foreach (var performanceMonitorsMonitorCounter in performanceMonitorsGroupMonitor.counter)
+                        //Console.WriteLine(performanceMonitorsGroup.name);
+
+                        foreach (var performanceMonitorsGroupMonitor in performanceMonitorsGroup.Monitor)
                         {
-                            Console.WriteLine(
-                                "{0},{1},{2}({3}),{4},{5},{6},{7}",
-                                performanceMonitorsGroup.name,
-                                performanceMonitorsGroupMonitor.name,
-                                performanceMonitorsGroupMonitor.target,
-                                performanceMonitorsGroupMonitor.targetIP,
-                                performanceMonitorsGroupMonitor.type,
-                                performanceMonitorsMonitorCounter.name,
-                                performanceMonitorsMonitorCounter.value,
-                                (new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime()
-                                    .AddMilliseconds(performanceMonitorsGroupMonitor.time)).ToString(
-                                        "yyyy-M-dd HH:mm:ss"));
+                            foreach (var performanceMonitorsMonitorCounter in performanceMonitorsGroupMonitor.Counter)
+                            {
+                                Console.WriteLine(
+                                    "{0},{1},{2}({3}),{4},{5},{6},{7},{8},{9},{10},{11}",
+                                    performanceMonitorsGroup.Name,
+                                    performanceMonitorsGroupMonitor.Name,
+                                    performanceMonitorsGroupMonitor.Target,
+                                    performanceMonitorsGroupMonitor.TargetIp,
+                                    performanceMonitorsGroupMonitor.Type,
+                                    performanceMonitorsMonitorCounter.Name,
+                                    performanceMonitorsMonitorCounter.Value,
+                                    performanceMonitorsGroupMonitor.Time,
+                                    performanceMonitorsGroupMonitor.Time.UnixTimestampToDateTime()
+                                                .ToString("yyyy-M-dd HH:mm:ss"),
+                                    performanceMonitorsGroupMonitor.Time.UnixTimestampToDateTime()
+                                    .AddHours(8)
+                                                .ToString("yyyy-M-dd HH:mm:ss"),
+                                    DateTime.Now.ToString("yyyy-M-dd HH:mm:ss"),
+                                    (DateTime.UtcNow - performanceMonitorsGroupMonitor.Time.UnixTimestampToDateTime()).TotalMinutes
+                                            );
+                            }
                         }
                     }
                 }
+                else
+                {
+                    Console.WriteLine("No Data Return.");
+                }
+                
+                
             }
             catch (Exception exp)
             {
