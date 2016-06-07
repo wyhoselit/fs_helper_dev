@@ -66,19 +66,27 @@ namespace Foreshow.Helper
 
         public static DateTime UnixTimestampToDateTime(this long unixTime)
         {
-            return new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime().AddSeconds(unixTime);
+            return new DateTime(1970, 1, 1, 0, 0, 0, 0).AddSeconds(unixTime);
         }
 
         public static DateTime UnixTimestampToDateTime(this int unixTime)
         {
-            return new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime().AddSeconds(unixTime);
+            return new DateTime(1970, 1, 1, 0, 0, 0, 0).AddSeconds(unixTime);
         }
 
         public static DateTime UnixTimestampToDateTime(this double unixTime)
         {
-            return new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime().AddSeconds(unixTime);
+            return new DateTime(1970, 1, 1, 0, 0, 0, 0).AddSeconds(unixTime);
         }
-
+        /// <summary>
+        /// milliseconds to datetime
+        /// </summary>
+        /// <param name="unixTime">Milliseconds</param>
+        /// <returns>Datetime</returns>
+        public static DateTime UnixTimestampToDateTime(this ulong unixTime)
+        {
+            return new DateTime(1970, 1, 1, 0, 0, 0, 0).AddMilliseconds(unixTime);
+        }
         /// <summary>
         ///     The date time to unix timestamp.
         /// </summary>
@@ -94,13 +102,13 @@ namespace Foreshow.Helper
             // create Timespan by subtracting the value provided from
             // the Unix Epoch
             TimeSpan span = TimeZoneInfo.ConvertTimeToUtc(dateTime)
-                            - new DateTime(1970, 1, 1, 0, 0, 0, 0).ToUniversalTime();
+                            - new DateTime(1970, 1, 1, 0, 0, 0, 0);
 
             // return the total seconds (which is a UNIX timestamp)
             return span.TotalSeconds;
         }
 
-        // dt1 == {11/08/2011 17:00:00}
+        /// dt1 == {11/08/2011 17:00:00}
         /// <summary>
         ///     Rounds up div.
         ///     var dt1 = RoundUp(DateTime.Parse("2011-08-11 16:59"), TimeSpan.FromMinutes(15));
