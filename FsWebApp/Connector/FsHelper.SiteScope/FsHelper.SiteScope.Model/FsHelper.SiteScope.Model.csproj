@@ -38,6 +38,10 @@
     <Reference Include="Foreshow.Helper.Model">
       <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
+    <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=8.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\..\..\packages\Newtonsoft.Json.8.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
@@ -55,7 +59,7 @@
     <Compile Include="Api\PerformanceMonitorsGroup.cs" />
     <Compile Include="Api\PerformanceMonitorsGroupMonitor.cs" />
     <Compile Include="Api\PerformanceMonitorsMonitor.cs" />
-    <Compile Include="Api\PerformanceMonitorsMonitorCounter.cs" />
+    <Compile Include="Api\PerformanceMonitorsCounter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SiteScopeConfiguration.cs" />
     <Compile Include="SiteScopeGetDataQuery.cs" />

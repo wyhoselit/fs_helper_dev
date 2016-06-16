@@ -1,4 +1,5 @@
-﻿using System.Xml.Serialization;
+﻿using System.Collections.Generic;
+using System.Xml.Serialization;
 
 namespace FsHelper.SiteScope.Model.Api
 {
@@ -8,7 +9,7 @@ namespace FsHelper.SiteScope.Model.Api
     {
         /// <remarks />
         [XmlElement("counter")]
-        public PerformanceMonitorsMonitorCounter[] Counter { get; set; }
+        public List<PerformanceMonitorsCounter> Counters { get; set; }
 
         /// <remarks />
         [XmlAttribute("type")]

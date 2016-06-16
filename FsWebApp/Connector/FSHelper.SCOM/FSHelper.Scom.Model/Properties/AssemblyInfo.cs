@@ -2,6 +2,7 @@
 
 using System.Reflection;
 using System.Runtime.InteropServices;
+using log4net.Config;
 
 #endregion
 
@@ -39,5 +40,8 @@ using System.Runtime.InteropServices;
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
 
-[assembly: AssemblyVersion("1.2016.16159.0936")]
-[assembly: AssemblyFileVersion("1.2016.16159.0936")]
+[assembly: AssemblyVersion("1.2016.16167.0715")]
+[assembly: AssemblyFileVersion("1.2016.16167.0715")]
+
+[assembly: Repository("ForeshowHelper")]
+[assembly: XmlConfigurator(ConfigFile = @"FSHelper.Log.config", Watch = true)]

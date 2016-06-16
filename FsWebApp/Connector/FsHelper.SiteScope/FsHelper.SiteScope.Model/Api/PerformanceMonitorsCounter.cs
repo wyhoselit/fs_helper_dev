@@ -10,7 +10,7 @@ namespace FsHelper.SiteScope.Model.Api
 
     /// <remarks />
     [XmlType(AnonymousType = true)]
-    public class PerformanceMonitorsMonitorCounter
+    public class PerformanceMonitorsCounter
     {
         /// <remarks />
         [XmlAttribute("name")]

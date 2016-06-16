@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using Newtonsoft.Json;
 
@@ -11,10 +7,10 @@ namespace FsHelper.SiteScope.Model
 {
     public class SiteScopeConfiguration
     {
+        private double _ageInMinute = 15;
         private string _apiUrl;
-        private string _username;
         private string _password;
-        private double _ageInMinute = 1.5;
+        private string _username;
 
         public SiteScopeConfiguration()
         {
@@ -26,16 +22,11 @@ namespace FsHelper.SiteScope.Model
             _username = username;
             _password = password;
         }
+
         public string ApiUrl
         {
-            get
-            {
-                return _apiUrl;
-            }
-            set
-            {
-                SetPropertyField("ApiUrl", ref _apiUrl, value);
-            }
+            get { return _apiUrl; }
+            set { SetPropertyField("ApiUrl", ref _apiUrl, value); }
         }
 
         public string Username
@@ -55,16 +46,18 @@ namespace FsHelper.SiteScope.Model
             get { return _ageInMinute; }
             set { SetPropertyField("AgeInMinute", ref _ageInMinute, value); }
         }
+
         [JsonIgnore]
         public virtual bool IsComplete
         {
             get
             {
                 return !_apiUrl.IsEmpty()
-                    && !_username.IsEmpty()
-                    && !_password.IsEmpty();
+                       && !_username.IsEmpty()
+                       && !_password.IsEmpty();
             }
         }
+
         #region PropertyChanged
 
         /// <summary>
@@ -75,7 +68,7 @@ namespace FsHelper.SiteScope.Model
         /// </param>
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-            PropertyChangedEventHandler handler = PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);
@@ -111,6 +104,5 @@ namespace FsHelper.SiteScope.Model
         public event PropertyChangedEventHandler PropertyChanged;
 
         #endregion
-
     }
 }

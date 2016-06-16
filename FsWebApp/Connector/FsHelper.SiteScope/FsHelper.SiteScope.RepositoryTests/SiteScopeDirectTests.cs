@@ -33,7 +33,7 @@ namespace FsHelper.SiteScope.RepositoryTests
             var type = api.getMonitorTypesWithMetricNames(true, username, password).GzipDecompressToString();;
 
             var monitory = type.ParseXML<PerformanceMonitors>();
-            foreach (var performanceMonitorsMonitor in monitory.Monitor)
+            foreach (var performanceMonitorsMonitor in monitory.Monitors)
             {
                 //Console.WriteLine(performanceMonitorsMonitor.ToJson());
                 Console.WriteLine(performanceMonitorsMonitor.ToJson());
@@ -95,16 +95,16 @@ namespace FsHelper.SiteScope.RepositoryTests
                     "Time+8",
                     "Current Time",
                     "Age");
-                if(allData.Group != null)
+                if(allData.Groups != null)
                 {
                   
-                    foreach (var performanceMonitorsGroup in allData.Group)
+                    foreach (var performanceMonitorsGroup in allData.Groups)
                     {
                         //Console.WriteLine(performanceMonitorsGroup.name);
 
-                        foreach (var performanceMonitorsGroupMonitor in performanceMonitorsGroup.Monitor)
+                        foreach (var performanceMonitorsGroupMonitor in performanceMonitorsGroup.Monitors)
                         {
-                            foreach (var performanceMonitorsMonitorCounter in performanceMonitorsGroupMonitor.Counter)
+                            foreach (var performanceMonitorsMonitorCounter in performanceMonitorsGroupMonitor.Counters)
                             {
                                 Console.WriteLine(
                                     "{0},{1},{2}({3}),{4},{5},{6},{7},{8},{9},{10},{11}",

@@ -1,6 +1,10 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using Foreshow.Helper;
 using FsHelper.SiteScope.Model;
+using FsHelper.SiteScope.Model.Api;
 using FsHelper.SiteScope.Repository.SiteScopeDataApi;
 using log4net;
 
@@ -18,8 +22,10 @@ namespace FsHelper.SiteScope.Repository.DataApi
                     config.ToJson());
                 return null;
             }
-            var api = new SiteScopeExternalDataAPI();
-            api.Url = config.ApiUrl;
+            var api = new SiteScopeExternalDataAPI
+            {
+                Url = config.ApiUrl
+            };
 
             return api;
         }
@@ -38,5 +44,40 @@ namespace FsHelper.SiteScope.Repository.DataApi
             };
             return query;
         }
+
+        public static IEnumerable<SiteScopePerformanceData> ToPerformanceData(this PerformanceMonitors perfMonitors)
+        {
+            try
+            {
+                var perfData = perfMonitors?.Groups?//.AsEnumerable()
+                    .SelectMany(g =>
+                        g.Monitors.AsEnumerable()
+                            .SelectMany(m =>
+                                m.Counters.Select(c =>
+                                    new SiteScopePerformanceData
+                                    {
+                                        GroupName = g.Name,
+                                        MonitorName = m.Name,
+                                        MonitorTargetName = m.Target,
+                                        MonitorTargetIp = m.TargetIp,
+                                        MonitorType = m.Type,
+                                        CounterName = c.Name,
+                                        Value = c.Value,
+                                        UnixTime = m.Time
+                                    }
+                                    )
+                            )
+                    );
+                return perfData;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("Convert ToPerformanceData Error", exp);
+                  return null;
+
+            }
+            
+        }
+
     }
 }
