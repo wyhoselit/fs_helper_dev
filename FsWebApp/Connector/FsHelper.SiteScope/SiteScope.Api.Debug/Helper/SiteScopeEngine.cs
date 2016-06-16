@@ -12,15 +12,22 @@ namespace SiteScope.Api.Debug.Helper
     {
         private static readonly ILog Logger = LogManager.GetLogger(typeof (Program));
         private readonly SiteScopeRepository _ssRepo;
+        private readonly SitescopeConfig _debugConfig;
 
-        public SiteScopeEngine(SiteScopeConfiguration config)
+        public SiteScopeEngine(SitescopeConfig config)
         {
             if (config == null)
             {
                 Logger.Error(new ArgumentNullException("No config"));
                 throw new ArgumentNullException("No Config.");
             }
-            SiteScopeConfiguration = config;
+            _debugConfig = config;
+            SiteScopeConfiguration = new SiteScopeConfiguration
+            {
+                ApiUrl = config.Server,
+                Username = config.Username,
+                Password = config.Password
+            }; 
             _ssRepo = new SiteScopeRepository(SiteScopeConfiguration);
         }
 
@@ -28,21 +35,26 @@ namespace SiteScope.Api.Debug.Helper
 
         public void SaveLastDataAnalysis()
         {
-            var lastMin = 1;
+            var startMin = (_debugConfig.Start !=null || _debugConfig.Start!=0) 
+                                    ?Math.Abs(_debugConfig.Start)  : 1;
+            var times = (_debugConfig.Times != null || _debugConfig.Times != 0)
+                                    ? Math.Abs(_debugConfig.Times) : 25;
+
             var debugFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Debugs");
             
             var analysis = new StringBuilder();
             analysis.AppendLine(
                 "LastMin,# Kpi,Start,End, last UnixTime(min),last UnixTime(max), last Time(min),last Time(max),Current Time,Age,RawFile");
-            for (var i = 0; i < 25; i++)
+            for (var i = 1; i <= times; i++)
             {
                 var now = DateTime.Now;
-                var query = new SiteScopeGetDataQuery(lastMin);
+                var current = startMin + (times - i);
+                var query = new SiteScopeGetDataQuery(current);
                 var xmlData = _ssRepo.GetPerformanceDataXml(query);
                 var debugFilename = Path.Combine(
                             now.ToString("yyyyMdd_HH"), 
                             "{0}_{1}".FormatString(now.ToString("mm"),
-                            lastMin) );
+                            current) );
                 
                 SaveFile(Path.Combine(debugFolder, debugFilename+".xml"), xmlData);
                 var start = query.StartTime.DateTimeToUnixTimestamp() *1000;
@@ -52,11 +64,11 @@ namespace SiteScope.Api.Debug.Helper
                 SaveFile(Path.Combine(debugFolder, debugFilename + ".csv"),
                     perfData.ToCsv());
 
-                analysis.AppendLine(perfData.ToAnalysisString(lastMin,
+                analysis.AppendLine(perfData.ToAnalysisString(current,
                    start,
                    end,
                    now, debugFilename));
-                lastMin++;
+                //startMin++;
             }
             var filename =Path.Combine(
                 debugFolder,

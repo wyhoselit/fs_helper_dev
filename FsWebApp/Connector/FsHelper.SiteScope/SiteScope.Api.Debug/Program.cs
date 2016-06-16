@@ -54,13 +54,8 @@ namespace SiteScope.Api.Debug
                 Console.ReadKey();
                 return;
             }
-            var siteScopeConfig = new SiteScopeConfiguration
-            {
-                ApiUrl = config.Server,
-                Username = config.Username,
-                Password = config.Password
-            };
-            var engine = new SiteScopeEngine(siteScopeConfig);
+            
+            var engine = new SiteScopeEngine(config);
 
             engine.SaveLastDataAnalysis();
 

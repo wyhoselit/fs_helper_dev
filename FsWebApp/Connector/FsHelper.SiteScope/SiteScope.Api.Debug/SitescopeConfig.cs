@@ -25,6 +25,15 @@ namespace SiteScope.Api.Debug
             HelpText = "Input Password.")]
         public string Password { get; set; }
 
+
+        [Option('f', "From", Required = false,
+            HelpText = "Input Start From mintue.")]
+        public int Start { get; set; }
+
+        [Option('t', "Times", Required = false,
+            HelpText = "Input Collect times.")]
+        public int Times { get; set; }
+
         [JsonIgnore]
         public string ConfigFile
         {
