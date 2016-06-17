@@ -21,7 +21,7 @@ namespace FsHelper.SiteScope.Model
         public SiteScopeGetDataQuery(DateTime startTime)
         {
             StartTime = startTime;
-            EndTime = DateTime.Now;
+            EndTime = DateTime.Now.AddDays(1);
             MonitorType = string.Empty;
             MonitorType2 = string.Empty;
             TargetServer = string.Empty;

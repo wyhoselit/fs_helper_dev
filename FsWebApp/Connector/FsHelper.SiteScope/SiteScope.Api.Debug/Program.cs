@@ -3,7 +3,6 @@ using System.IO;
 using CommandLine;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
-using FsHelper.SiteScope.Model;
 using log4net;
 using SiteScope.Api.Debug.Helper;
 
@@ -19,10 +18,16 @@ namespace SiteScope.Api.Debug
 
             if (File.Exists(config.ConfigFile))
             {
-                Logger.Debug("Config from " + config.ConfigFile);
-                config = config.GetFromConfigFile();
-
-                Logger.Debug(config.ToString());
+                try
+                {
+                    Logger.Debug("Config from " + config.ConfigFile);
+                    config = config.GetFromConfigFile();
+                    Logger.Debug(config.ToString());
+                }
+                catch (Exception exp)
+                {
+                    Logger.Error("Get From Config Error.", exp);
+                }
             }
 
             config = Parser.Default.ParseArguments<SitescopeConfig>(args)
@@ -40,7 +45,7 @@ namespace SiteScope.Api.Debug
                     },
                     errors =>
                     {
-                        Logger.Error(errors.ToJson());
+                        //Logger.Error(errors.ToJson());
                         return config;
                     }
                 );
@@ -54,11 +59,10 @@ namespace SiteScope.Api.Debug
                 Console.ReadKey();
                 return;
             }
-            
+
             var engine = new SiteScopeEngine(config);
 
             engine.SaveLastDataAnalysis();
-
         }
     }
 }
