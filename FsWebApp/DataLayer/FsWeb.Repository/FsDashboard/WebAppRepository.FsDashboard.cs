@@ -23,39 +23,39 @@ namespace FsWeb.Repository
         {
             try
             {
-                var isDirty = false;
+                //var isDirty = false;
                 var config =
                     new Dictionary<string, string>(
                         DataContext.FsDashboardConfigs.ToDictionary(k => k.Name, k => k.Value),
                         StringComparer.OrdinalIgnoreCase);
-                var check = new[]
-                {
-                    "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
-                    "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
-                    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
-                };
-                foreach (var s in check)
-                {
-                    if (!config.ContainsKey(s))
-                    {
-                        isDirty = true;
-                        if (s.Match("AutoUpdateCache"))
-                        {
-                            config.Add(s.ToLower(), false.ToString());
-                            continue;
-                        }
-                        if (s.Match("AutoUpdateRateSec"))
-                        {
-                            config.Add(s.ToLower(), "60");
-                            continue;
-                        }
-                        config.Add(s.ToLower(), Color.Gray.HtmlColor());
-                    }
-                }
-                if (isDirty)
-                {
-                    SaveFsDashboardConfig(config);
-                }
+                //var check = new[]
+                //{
+                //    "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
+                //    "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
+                //    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
+                //};
+                //foreach (var s in check)
+                //{
+                //    if (!config.ContainsKey(s))
+                //    {
+                //        isDirty = true;
+                //        if (s.Match("AutoUpdateCache"))
+                //        {
+                //            config.Add(s.ToLower(), false.ToString());
+                //            continue;
+                //        }
+                //        if (s.Match("AutoUpdateRateSec"))
+                //        {
+                //            config.Add(s.ToLower(), "60");
+                //            continue;
+                //        }
+                //        config.Add(s.ToLower(), Color.Gray.HtmlColor());
+                //    }
+                //}
+                //if (isDirty)
+                //{
+                //    SaveFsDashboardConfig(config);
+                //}
                 return config;
             }
             catch (Exception)
@@ -69,7 +69,7 @@ namespace FsWeb.Repository
             return cacheMemory.GetOrSet(
                 () => { return GetFsDashboardConfig(); },
                 GetType().FullName,
-                TimeSpan.FromMinutes(1));
+                TimeSpan.FromSeconds(1));
         }
 
         public ExpandoObject GetFsDashboardConfigObjectCache()
@@ -77,7 +77,7 @@ namespace FsWeb.Repository
             return cacheMemory.GetOrSet(
                 () => { return GetFsDashboardConfig().ToExpando(); },
                 GetType().FullName,
-                TimeSpan.FromMinutes(1));
+                TimeSpan.FromSeconds(1));
         }
 
         public ExpandoObject GetFsDashboardConfigObject()

@@ -27,6 +27,9 @@ namespace FsWeb.Repository
         public DbSet<NagiosConnectorConfiguration> NagiosConfigurations { get; set; }
         public DbSet<ScomConnectorConfiguration> ScomConnectorConfigurations { get; set; }
         public DbSet<NetiqConnectorConfiguration> NetiqConnectorConfigurations { get; set; }
+
+        public DbSet<SitescopeConnectorConfiguration> SitescopeConnectorConfigurations { get; set; }
+
         public DbSet<NagiosFilter> NagiosFilters { get; set; }
         public DbSet<SchemaInfo> SchemaInfoes { get; set; }
 

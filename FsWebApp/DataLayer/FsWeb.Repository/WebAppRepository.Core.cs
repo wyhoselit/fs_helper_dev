@@ -55,6 +55,13 @@ namespace FsWeb.Repository
 
         public static SQLiteConnection GetSqLiteConnection => new SQLiteConnection
         {
+            ////http://stackoverflow.com/questions/19111064/cannot-use-sqlite-wal-mode
+            /// https://www.sqlite.org/wal.html
+            /// SQLite is pretty performant but in singlethreaded and/or read-mostly environment.
+            /// It starts choking once you have many threads that need to also write data, new WAL mode helps, 
+            /// but it wont be as good as your generic SQL database server. But at that point you probably have either 
+            /// pretty complicated queries or push thousands requests per sec
+
             ConnectionString =
                 new SQLiteConnectionStringBuilder
                 {
@@ -66,7 +73,8 @@ namespace FsWeb.Repository
                         SQLiteDateFormats
                             .UnixEpoch,
                     DateTimeKind =
-                        DateTimeKind.Utc
+                        DateTimeKind.Utc,
+                    JournalMode = SQLiteJournalModeEnum.Wal 
                 }
                     .ConnectionString
         };

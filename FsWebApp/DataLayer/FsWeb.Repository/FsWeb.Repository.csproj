@@ -154,6 +154,9 @@
     <Compile Include="Scom\IWebAppRepository.Scom.cs" />
     <Compile Include="Scom\Helpers\ScomEngine.Performance.cs" />
     <Compile Include="Scom\WebAppRepository.Scom.cs" />
+    <Compile Include="SiteScope\Helpers\SitescopeAutoMapperConfig.cs" />
+    <Compile Include="SiteScope\IWebAppRepository.Sitescope.cs" />
+    <Compile Include="SiteScope\WebAppRepository.Sitescope.cs" />
     <Compile Include="Status\StatusExtensions.cs" />
     <Compile Include="Status\StatusMappingExtensions.cs" />
     <Compile Include="Status\StatusMappingHelper.Performance.cs" />

@@ -5,7 +5,7 @@ namespace FsHelper.SiteScope.Model
     public class SiteScopeGetDataQuery
     {
         public SiteScopeGetDataQuery()
-            : this(10)
+            : this(16)
         {
         }
 

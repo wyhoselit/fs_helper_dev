@@ -4,6 +4,8 @@ using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using CsQuery.ExtensionMethods;
+using FsWeb.Models.ViewModels;
 using FsWeb.Repository;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace FsWeb.Repository.Tests
@@ -25,7 +27,7 @@ namespace FsWeb.Repository.Tests
         public void TestInitSetup()
         {
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            //if (File.Exists(dbPath)) File.Delete(dbPath);
+            if (File.Exists(dbPath)) File.Delete(dbPath);
             _webAppRepo = new WebAppRepository(dbPath);
 
         }
@@ -103,12 +105,18 @@ namespace FsWeb.Repository.Tests
             WebAppRepositoryConfig config = _webAppRepo.GetRepositoryConfigScope();
             Console.WriteLine(config.ToJsonNullIgnore());
             config.DbCacheMinute++;
-            
+
             var saved = _webAppRepo.SaveWebAppRepositoryConfigScope(config);
 
             Assert.AreEqual(true, saved.Status, saved.Message);
 
             Console.WriteLine(saved.Data.ToJsonNullIgnore());
+        }
+
+        [TestMethod()]
+        public void SaveSitescopeConnectorConfigTest()
+        {
+
         }
     }
 }
