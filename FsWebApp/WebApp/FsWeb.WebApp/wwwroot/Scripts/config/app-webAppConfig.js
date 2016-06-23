@@ -8,6 +8,8 @@
     angular.module("app-webAppConfig", [
         //Angular modules
         'ngRoute',
+        "ngResource",
+        'ngSanitize',
         'ui.bootstrap',
         'ngAnimate',
         // Custom modules        
@@ -27,6 +29,7 @@
           }])
         .config(['$routeProvider', function ($routeProvider) {
 
+            
             $routeProvider.when("/", {
                 controller: "webAppConfigController",
                 controllerAs: "vm",
@@ -66,6 +69,16 @@
                 templateUrl: "/Views/webappConfig/scomManage.html"
             });
 
+            $routeProvider.when("/sitescope", {
+                controller: "sitescopeConfigController",
+                controllerAs: "vm",
+                templateUrl: "/Views/webappConfig/sitescopeView.html"
+            });
+            $routeProvider.when("/sitescopemanage/:id", {
+                controller: "sitescopeManageController",
+                controllerAs: "vm",
+                templateUrl: "/Views/webappConfig/sitescopeManage.html"
+            });
 
             $routeProvider.otherwise(
                 {
@@ -83,5 +96,4 @@
             };
 
         }]);
-
 })();

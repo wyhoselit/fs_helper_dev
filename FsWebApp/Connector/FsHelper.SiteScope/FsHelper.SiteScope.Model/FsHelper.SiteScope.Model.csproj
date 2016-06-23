@@ -63,7 +63,8 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SiteScopeConfiguration.cs" />
     <Compile Include="SiteScopeGetDataQuery.cs" />
-    <Compile Include="SiteScopePerformanceData.cs" />
+    <Compile Include="SiteScopePerformanceDataView.cs" />
+    <Compile Include="SiteScopePerformanceDataViews.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

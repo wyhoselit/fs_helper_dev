@@ -147,6 +147,7 @@
     <Compile Include="Modules\Api\ApiStatusModuleTests.cs" />
     <Compile Include="Modules\Api\NetiqModuleTests.cs" />
     <Compile Include="Modules\Api\ApiPerformanceModuleTests.cs" />
+    <Compile Include="Modules\Api\SitescopeModuleTests.cs" />
     <Compile Include="Modules\sdata\Fpg\FpgExtensionsTests.cs" />
     <Compile Include="Modules\sdata\Fpg\SdataFpgModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModuleTests.cs" />

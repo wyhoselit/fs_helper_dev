@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsHelper.SiteScope.Model;
 using FsHelper.SiteScope.Model.Api;
@@ -10,11 +11,16 @@ namespace FsHelper.SiteScope.Repository
 {
     public partial class SiteScopeRepository
     {
-        public List<SiteScopePerformanceData> GetLastData(double ageInMinute = 0)
+        public async Task<SiteScopePerformanceDataViews> GetLastDataAsync(double ageInMinute = 0)
+        {
+           return await Task.Run(() => GetLastData(ageInMinute));
+        }
+
+        public SiteScopePerformanceDataViews GetLastData(double ageInMinute = 0)
         {
             try
             {
-                ageInMinute = (ageInMinute == 0) ? _configuration.AgeInMinute: ageInMinute;
+                ageInMinute = (ageInMinute.Equals(0)) ? _configuration.AgeInMinute: ageInMinute;
                 var query = new SiteScopeGetDataQuery(ageInMinute);
 
                 Logger.Debug("Query:" + query.ToJson());
@@ -30,7 +36,7 @@ namespace FsHelper.SiteScope.Repository
             }
         }
 
-        public List<SiteScopePerformanceData> GetLastData(string xmlData)
+        public SiteScopePerformanceDataViews GetLastData(string xmlData)
         {
             try
             {
@@ -44,13 +50,14 @@ namespace FsHelper.SiteScope.Repository
                 return null;
             }
         }
-        public List<SiteScopePerformanceData> GetLastData(PerformanceMonitors perfMonitors)
+        public SiteScopePerformanceDataViews GetLastData(PerformanceMonitors perfMonitors)
         {
             try
             {
                 if (perfMonitors?.Groups == null)
                     return null;
-                return perfMonitors.ToPerformanceData()
+                return new SiteScopePerformanceDataViews(
+                    perfMonitors.ToPerformanceData()
                     .OrderByDescending(t => t.UnixTime)
                     .GroupBy(g => new
                     {
@@ -61,7 +68,7 @@ namespace FsHelper.SiteScope.Repository
                         g.MonitorType,
                         g.CounterName
                     })
-                    .Select(l => new SiteScopePerformanceData
+                    .Select(l => new SiteScopePerformanceDataView
                     {
                         GroupName = l.Key.GroupName,
                         MonitorName = l.Key.MonitorName,
@@ -71,8 +78,7 @@ namespace FsHelper.SiteScope.Repository
                         CounterName = l.Key.CounterName,
                         Value = l.First().Value,
                         UnixTime = l.First().UnixTime
-                    })
-                    .ToList();
+                    }));
 
             }
             catch (Exception exp)

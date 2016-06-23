@@ -45,7 +45,7 @@ namespace FsHelper.SiteScope.Repository.DataApi
             return query;
         }
 
-        public static IEnumerable<SiteScopePerformanceData> ToPerformanceData(this PerformanceMonitors perfMonitors)
+        public static IEnumerable<SiteScopePerformanceDataView> ToPerformanceData(this PerformanceMonitors perfMonitors)
         {
             try
             {
@@ -54,7 +54,7 @@ namespace FsHelper.SiteScope.Repository.DataApi
                         g.Monitors.AsEnumerable()
                             .SelectMany(m =>
                                 m.Counters.Select(c =>
-                                    new SiteScopePerformanceData
+                                    new SiteScopePerformanceDataView
                                     {
                                         GroupName = g.Name,
                                         MonitorName = m.Name,

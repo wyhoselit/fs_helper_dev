@@ -52,15 +52,21 @@
         //https://github.com/mgcrea/angular-strap/issues/692
         //http://plnkr.co/edit/KnRMGw5Avz2MW3TnzuVT?p=preview
         //http://stackoverflow.com/questions/33526505/return-data-from-angular-strap-modal
-        
+
+        vm.newScom = {
+            cacheDatabaseMinute: 3
+        };
         vm.showAddModal = function (scomConfig) {
 
             var options = {
-                scomConfig: angular.copy(scomConfig),
+                scomConfig: vm.newScom,
                 submit: function (result) {
 
                     debugger;
                     vm.ScomConfigs.push(result);
+                    vm.newScom = {
+                        cacheDatabaseMinute: 3
+                    };
                 }
             }
             $modal(
@@ -78,28 +84,25 @@
                 });
         };
 
-        vm.newScom = {
-            cacheDatabaseMinute: 3
-        };
-        vm.addScom = function (newScom) {
+        //vm.addScom = function (newScom) {
             
-            var modalInstance = $uibModal.open({
-                templateUrl: '/views/webappConfig/partials/scomForm.html',
-                controller: 'scomNewController',
-                controllerAs: 'vm',
-                backdrop: 'static',
-                resolve: {
-                    newScom: function () {
-                        return newScom;
-                    }
-                }
-            });
-            modalInstance.result.then(function (newScom) {
-                if (newScom) {
-                    vm.ScomConfigs.push(newScom);
-               }
-            });
-        }
+        //    var modalInstance = $uibModal.open({
+        //        templateUrl: '/views/webappConfig/partials/scomForm.html',
+        //        controller: 'scomNewController',
+        //        controllerAs: 'vm',
+        //        backdrop: 'static',
+        //        resolve: {
+        //            newScom: function () {
+        //                return newScom;
+        //            }
+        //        }
+        //    });
+        //    modalInstance.result.then(function (newScom) {
+        //        if (newScom) {
+        //            vm.ScomConfigs.push(newScom);
+        //       }
+        //    });
+        //}
 
         vm.deleteItem = function (item) {
             vm.isBusy = true;

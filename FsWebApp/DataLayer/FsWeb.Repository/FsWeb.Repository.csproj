@@ -155,6 +155,10 @@
     <Compile Include="Scom\Helpers\ScomEngine.Performance.cs" />
     <Compile Include="Scom\WebAppRepository.Scom.cs" />
     <Compile Include="SiteScope\Helpers\SitescopeAutoMapperConfig.cs" />
+    <Compile Include="SiteScope\Helpers\SitescopeEngine.cs" />
+    <Compile Include="SiteScope\Helpers\SitescopeEngine.Performance.cs" />
+    <Compile Include="SiteScope\Helpers\SitescopeExtensions.cs" />
+    <Compile Include="SiteScope\Helpers\SitescopePerformanceExtensions.cs" />
     <Compile Include="SiteScope\IWebAppRepository.Sitescope.cs" />
     <Compile Include="SiteScope\WebAppRepository.Sitescope.cs" />
     <Compile Include="Status\StatusExtensions.cs" />
@@ -199,6 +203,14 @@
     <ProjectReference Include="..\..\Connector\FSHelper.SCOM\FSHelper.Scom.Repository\FSHelper.Scom.Repository.csproj">
       <Project>{db3c6662-ae3b-42a5-a493-a1ba5aece279}</Project>
       <Name>FSHelper.Scom.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FsHelper.SiteScope\FsHelper.SiteScope.Model\FsHelper.SiteScope.Model.csproj">
+      <Project>{686C8403-8D83-4FBA-AA12-093996F02E4E}</Project>
+      <Name>FsHelper.SiteScope.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FsHelper.SiteScope\FsHelper.SiteScope.Repository\FsHelper.SiteScope.Repository.csproj">
+      <Project>{464C1F14-4A82-4F87-8818-48BB2E6E493B}</Project>
+      <Name>FsHelper.SiteScope.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>

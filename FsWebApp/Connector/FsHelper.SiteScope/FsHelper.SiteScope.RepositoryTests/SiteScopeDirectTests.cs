@@ -47,9 +47,10 @@ namespace FsHelper.SiteScope.RepositoryTests
 
             var api = new SiteScopeExternalDataAPI();
             api.Url = "http://175.180.135.182:8080/SiteScope/services/APIDataAcquisitionImpl?wsdl";
+            api.Url = "http://10.2.0.15:8080/SiteScope/services/APIDataAcquisitionImpl?wsdl";
             //administrator
             //            [START_TIME,END_TIME,MONITOR_TYPE1#,#MONITOR_TYPE2,TARGET_SERVER1#,#TARGET_SERVER2,DATA_GRANULARITY]
-            var startTime = DateTime.UtcNow.AddMinutes(-1.5).DateTimeToUnixTimestamp() * 1000;
+            var startTime = DateTime.UtcNow.AddMinutes(-10).DateTimeToUnixTimestamp() * 1000;
             
             var endTime = DateTime.Now.AddDays(1).DateTimeToUnixTimestamp() * 1000;
 

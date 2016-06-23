@@ -9,6 +9,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using FsWeb.Models.ViewModels;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
+using FsWeb.Repository.SiteScope.Helpers;
+using FsHelper.SiteScope.Model;
+using FsWeb.Models;
 
 namespace FsWeb.RepositoryTests
 {
@@ -23,6 +26,29 @@ namespace FsWeb.RepositoryTests
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
             //if (File.Exists(dbPath)) File.Delete(dbPath);
             _webAppRepo = new WebAppRepository(dbPath);
+        }
+
+
+        [TestMethod]
+        public async Task ConfigMapperTest()
+        {
+
+            var config = new SiteScopeConfiguration();
+            config.ApiUrl = "http://";
+            config.Username = "admin";
+            config.Password = "admin";
+            config.AgeInMinute = 16;
+            Console.WriteLine(config.ToJson());
+            var connector = SitescopeAutoMapperConfig.Mapper
+                .Map<SiteScopeConfiguration, SitescopeConnectorConfiguration>
+                (config);
+            Console.WriteLine("Connector Convert");
+             Console.WriteLine(connector.ToJson());
+            var convertconfig = SitescopeAutoMapperConfig.Mapper
+                .Map<SitescopeConnectorConfiguration,SiteScopeConfiguration >
+                (connector);
+            Console.WriteLine("Config Convert");
+            Console.WriteLine(convertconfig.ToJson());
         }
 
         [TestMethod]

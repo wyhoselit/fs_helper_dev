@@ -102,6 +102,7 @@
     <Compile Include="Modules\Api\NetiqModule.cs" />
     <Compile Include="Modules\Api\ApiPerformanceModule.cs" />
     <Compile Include="Modules\Api\ScomModule.cs" />
+    <Compile Include="Modules\Api\SitescopeModule.cs" />
     <Compile Include="Modules\sdata\Fpg\FpgExtensions.cs" />
     <Compile Include="Modules\sdata\Fpg\FpgModule.cs" />
     <Compile Include="Modules\sdata\Fpg\FpgWinRtView.cs" />

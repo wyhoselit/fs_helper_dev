@@ -17,7 +17,7 @@
     using global::FsDashboard.Model;
 
     using log4net;
-
+    using SiteScope.Helpers;
     #endregion
 
     public static class FsDbPerformanceGetDataExtensions
@@ -92,6 +92,17 @@
                     Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
                     allTask.Add(connector.GetDbPerformanceListAsync(webAppRepo));
                 }
+
+                foreach (
+                    var connector in
+                        webAppRepo.GetAllSitescopeConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+                {
+                    Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                    var engine = new SitescopeEngine(connector,webAppRepo);
+                    allTask.Add(engine.GetDbPerformanceListAsync());
+                }
+
+
 
                 await Task.WhenAll(allTask);
                 try

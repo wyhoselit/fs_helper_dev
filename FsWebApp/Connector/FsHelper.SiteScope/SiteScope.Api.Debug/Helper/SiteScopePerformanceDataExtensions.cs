@@ -9,7 +9,7 @@ namespace SiteScope.Api.Debug.Helper
 {
     public static class SiteScopePerformanceDataExtensions
     {
-        public static string ToAnalysisString(this List<SiteScopePerformanceData> data, int lastMin, double start,
+        public static string ToAnalysisString(this List<SiteScopePerformanceDataView> data, int lastMin, double start,
             double end, DateTime now, string debugFile)
         {
             if (data.Any())
@@ -43,7 +43,7 @@ namespace SiteScope.Api.Debug.Helper
                 );
         }
 
-        public static string ToCsv(this List<SiteScopePerformanceData> data)
+        public static string ToCsv(this List<SiteScopePerformanceDataView> data)
         {
             var csv = new StringBuilder();
 

@@ -13,7 +13,7 @@ namespace FsHelper.SiteScope.Repository
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        private SiteScopeConfiguration _configuration;
+        private readonly SiteScopeConfiguration _configuration;
         /// <summary>
         ///     The _cache data.
         /// </summary>
@@ -37,7 +37,7 @@ namespace FsHelper.SiteScope.Repository
             _configuration = config;
             _configuration.PropertyChanged += _configuration_PropertyChanged;
 
-            _cacheTimeSpan = TimeSpan.FromSeconds(30);
+            _cacheTimeSpan = TimeSpan.FromSeconds(2);
         }
 
         public SiteScopeConfiguration SiteScopeConfiguration => _configuration;

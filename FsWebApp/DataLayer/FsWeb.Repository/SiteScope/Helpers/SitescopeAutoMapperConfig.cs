@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using AutoMapper;
 using Foreshow.Helper;
+using FsHelper.SiteScope.Model;
 using FsWeb.Models;
 using FsWeb.Models.ViewModels;
 
@@ -28,8 +29,24 @@ namespace FsWeb.Repository.SiteScope.Helpers
                         //    d => d.Password,
                         //    o => o.MapFrom(m => m.Password.Encrypt(null))
                         //)
-
                         ;
+                        cfg.CreateMap<SiteScopeConfiguration, SitescopeConnectorConfiguration>()
+                            .ForMember(d => d.Password,
+                            o => o.MapFrom(m => m.Password.Encrypt(null))
+                                )
+                            .ForMember(d => d.Server,
+                            o => o.MapFrom(m => m.ApiUrl)
+                                )
+                            .ReverseMap()
+                            .ForMember(
+                                d => d.Password,
+                                o => o.MapFrom(m => m.Password.Decrypt(null))
+                                )
+                           .ForMember(d => d.ApiUrl,
+                            o => o.MapFrom(m => m.Server)
+                                )
+                                ;
+                        
 
                     });
 

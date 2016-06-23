@@ -201,14 +201,14 @@
                                HostPath = perfData.HostPath,
                                IsAvailable = perfData.IsAvailable,
                                IsAvailableColor =
-                                   perfData.IsAvailable.Value
+                                   perfData.IsAvailable.HasValue
                                        ? config.ContainsKey("notAvailableColor")
                                              ? config["notAvailableColor"]
                                              : Color.CadetBlue.HtmlColor()
                                        : "",
                                InMaintenance = perfData.InMaintenance,
                                InMaintenanceColor =
-                                   perfData.InMaintenance.Value
+                                   perfData.InMaintenance.HasValue
                                        ? config.ContainsKey("notAvailableColor")
                                              ? config["MaintenanceColor"]
                                              : Color.CornflowerBlue.HtmlColor()
