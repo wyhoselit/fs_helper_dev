@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
@@ -13,21 +12,20 @@ namespace FsHelper.SiteScope.Repository
     {
         public async Task<SiteScopePerformanceDataViews> GetLastDataAsync(double ageInMinute = 0)
         {
-           return await Task.Run(() => GetLastData(ageInMinute));
+            return await Task.Run(() => GetLastData(ageInMinute));
         }
 
         public SiteScopePerformanceDataViews GetLastData(double ageInMinute = 0)
         {
             try
             {
-                ageInMinute = (ageInMinute.Equals(0)) ? _configuration.AgeInMinute: ageInMinute;
+                ageInMinute = (ageInMinute.Equals(0)) ? _configuration.AgeInMinute : ageInMinute;
                 var query = new SiteScopeGetDataQuery(ageInMinute);
 
                 Logger.Debug("Query:" + query.ToJson());
 
                 var perfMonitors = GetPerformanceData(query);
                 return GetLastData(perfMonitors);
-
             }
             catch (Exception exp)
             {
@@ -40,8 +38,8 @@ namespace FsHelper.SiteScope.Repository
         {
             try
             {
-              var perfData =  xmlData?
-                                .ParseXML<PerformanceMonitors>();
+                var perfData = xmlData?
+                    .ParseXML<PerformanceMonitors>();
                 return GetLastData(perfData);
             }
             catch (Exception exp)
@@ -50,6 +48,7 @@ namespace FsHelper.SiteScope.Repository
                 return null;
             }
         }
+
         public SiteScopePerformanceDataViews GetLastData(PerformanceMonitors perfMonitors)
         {
             try
@@ -58,28 +57,27 @@ namespace FsHelper.SiteScope.Repository
                     return null;
                 return new SiteScopePerformanceDataViews(
                     perfMonitors.ToPerformanceData()
-                    .OrderByDescending(t => t.UnixTime)
-                    .GroupBy(g => new
-                    {
-                        g.GroupName,
-                        g.MonitorName,
-                        g.MonitorTargetName,
-                        g.MonitorTargetIp,
-                        g.MonitorType,
-                        g.CounterName
-                    })
-                    .Select(l => new SiteScopePerformanceDataView
-                    {
-                        GroupName = l.Key.GroupName,
-                        MonitorName = l.Key.MonitorName,
-                        MonitorTargetName = l.Key.MonitorTargetName,
-                        MonitorTargetIp = l.Key.MonitorTargetIp,
-                        MonitorType = l.Key.MonitorType,
-                        CounterName = l.Key.CounterName,
-                        Value = l.First().Value,
-                        UnixTime = l.First().UnixTime
-                    }));
-
+                        .OrderByDescending(t => t.UnixTime)
+                        .GroupBy(g => new
+                        {
+                            g.GroupName,
+                            g.MonitorName,
+                            g.MonitorTargetName,
+                            g.MonitorTargetIp,
+                            g.MonitorType,
+                            g.CounterName
+                        })
+                        .Select(l => new SiteScopePerformanceDataView
+                        {
+                            GroupName = l.Key.GroupName,
+                            MonitorName = l.Key.MonitorName,
+                            MonitorTargetName = l.Key.MonitorTargetName,
+                            MonitorTargetIp = l.Key.MonitorTargetIp,
+                            MonitorType = l.Key.MonitorType,
+                            CounterName = l.Key.CounterName,
+                            Value = l.First().Value,
+                            UnixTime = l.First().UnixTime
+                        }));
             }
             catch (Exception exp)
             {
@@ -91,9 +89,8 @@ namespace FsHelper.SiteScope.Repository
         public PerformanceMonitors GetPerformanceData(SiteScopeGetDataQuery query)
         {
             var perfData = GetPerformanceDataXml(query);
-                return perfData?
-                                .ParseXML<PerformanceMonitors>();
-                
+            return perfData?
+                .ParseXML<PerformanceMonitors>();
         }
 
         public string GetPerformanceDataXml(SiteScopeGetDataQuery query)

@@ -19,7 +19,8 @@ namespace FsHelper.SiteScope.Repository.Tests
         {
             var config = new SiteScopeConfiguration
             {
-                ApiUrl = "http://175.180.135.182:8080/SiteScope/services/APIDataAcquisitionImpl?wsdl",
+                //ApiUrl =  "http://175.180.135.182:8080/SiteScope/services/APIDataAcquisitionImpl?wsdl",
+                ApiUrl = "http://10.2.0.15:8080/SiteScope/services/APIDataAcquisitionImpl?wsdl",
                 Username = "Administrator",
                 Password = "Zaq12wsx"
             };

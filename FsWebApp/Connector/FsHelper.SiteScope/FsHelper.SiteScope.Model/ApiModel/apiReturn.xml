@@ -1,0 +1,1022 @@
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<performanceMonitors collector="SiteScope" collectorHost="HCSCOM2012R2">
+    <group name="moea" desc="">
+        <monitor type="URL Monitor" target="www.moea.gov.tw" targetIP="210.69.121.2" time="1466998547000" quality="1" name="經濟部全球資訊網">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="138369.0" quality="good" name="size (bytes)"/>
+            <counter value="5594.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46699878E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="0.0" quality="good" name="certificate expiration days remaining"/>
+            <counter value="0.0" quality="good" name="dns time (milliseconds)"/>
+            <counter value="1641.0" quality="good" name="connect time (milliseconds)"/>
+            <counter value="2234.0" quality="good" name="response time (milliseconds)"/>
+            <counter value="1719.0" quality="good" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="www.moea.gov.tw" targetIP="210.69.121.2" time="1466999149000" quality="1" name="經濟部全球資訊網">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="138383.0" quality="good" name="size (bytes)"/>
+            <counter value="7453.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46699942E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="0.0" quality="good" name="certificate expiration days remaining"/>
+            <counter value="0.0" quality="good" name="dns time (milliseconds)"/>
+            <counter value="4204.0" quality="good" name="connect time (milliseconds)"/>
+            <counter value="1702.0" quality="good" name="response time (milliseconds)"/>
+            <counter value="1547.0" quality="good" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="www.moea.gov.tw" targetIP="210.69.121.2" time="1466999751000" quality="1" name="經濟部全球資訊網">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="138527.0" quality="good" name="size (bytes)"/>
+            <counter value="6593.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46700006E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="0.0" quality="good" name="certificate expiration days remaining"/>
+            <counter value="0.0" quality="good" name="dns time (milliseconds)"/>
+            <counter value="1734.0" quality="good" name="connect time (milliseconds)"/>
+            <counter value="2250.0" quality="good" name="response time (milliseconds)"/>
+            <counter value="2609.0" quality="good" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="www.cbtaiwan.moea.gov.tw" targetIP="210.69.121.58" time="1466998547000" quality="1" name="台商回台投資案員資料管理系統">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="8668.0" quality="good" name="size (bytes)"/>
+            <counter value="2234.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46699891E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="0.0" quality="good" name="certificate expiration days remaining"/>
+            <counter value="0.0" quality="good" name="dns time (milliseconds)"/>
+            <counter value="469.0" quality="good" name="connect time (milliseconds)"/>
+            <counter value="1765.0" quality="good" name="response time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="www.cbtaiwan.moea.gov.tw" targetIP="210.69.121.58" time="1466999149000" quality="1" name="台商回台投資案員資料管理系統">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="8668.0" quality="good" name="size (bytes)"/>
+            <counter value="1532.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46699942E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="0.0" quality="good" name="certificate expiration days remaining"/>
+            <counter value="0.0" quality="good" name="dns time (milliseconds)"/>
+            <counter value="297.0" quality="good" name="connect time (milliseconds)"/>
+            <counter value="1235.0" quality="good" name="response time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="dmz20.moea.gov.tw" targetIP="210.69.121.12" time="1466998547000" quality="1" name="首長信箱">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="4916.0" quality="good" name="size (bytes)"/>
+            <counter value="3298.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46699878E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="628.0" quality="good" name="certificate expiration days remaining"/>
+            <counter value="0.0" quality="good" name="dns time (milliseconds)"/>
+            <counter value="813.0" quality="good" name="connect time (milliseconds)"/>
+            <counter value="2485.0" quality="good" name="response time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="dmz20.moea.gov.tw" targetIP="210.69.121.12" time="1466999149000" quality="1" name="首長信箱">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="4916.0" quality="good" name="size (bytes)"/>
+            <counter value="2781.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46699942E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="628.0" quality="good" name="certificate expiration days remaining"/>
+            <counter value="0.0" quality="good" name="dns time (milliseconds)"/>
+            <counter value="688.0" quality="good" name="connect time (milliseconds)"/>
+            <counter value="2093.0" quality="good" name="response time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="dmz20.moea.gov.tw" targetIP="210.69.121.12" time="1466999751000" quality="1" name="首長信箱">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="4916.0" quality="good" name="size (bytes)"/>
+            <counter value="3516.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46700006E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="628.0" quality="good" name="certificate expiration days remaining"/>
+            <counter value="0.0" quality="good" name="dns time (milliseconds)"/>
+            <counter value="859.0" quality="good" name="connect time (milliseconds)"/>
+            <counter value="2657.0" quality="good" name="response time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="oa.moea.gov.tw" targetIP="210.69.121.28" time="1466998547000" quality="3" name="部內OA">
+            <counter value="0.0" quality="error" name="content match"/>
+            <counter value="n/a" quality="error" name="size (bytes)"/>
+            <counter value="n/a" quality="error" name="roundtrip time (milliseconds)"/>
+            <counter value="-1.0" quality="error" name="overall status"/>
+            <counter value="n/a" quality="error" name="age (seconds)"/>
+            <counter value="-1.0" quality="error" name="status"/>
+            <counter value="0.0" quality="error" name="total errors (errors)"/>
+            <counter value="0.0" quality="error" name="certificate expiration days remaining"/>
+            <counter value="n/a" quality="error" name="dns time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="connect time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="response time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="oa.moea.gov.tw" targetIP="210.69.121.28" time="1466999149000" quality="3" name="部內OA">
+            <counter value="0.0" quality="error" name="content match"/>
+            <counter value="n/a" quality="error" name="size (bytes)"/>
+            <counter value="n/a" quality="error" name="roundtrip time (milliseconds)"/>
+            <counter value="-1.0" quality="error" name="overall status"/>
+            <counter value="n/a" quality="error" name="age (seconds)"/>
+            <counter value="-1.0" quality="error" name="status"/>
+            <counter value="0.0" quality="error" name="total errors (errors)"/>
+            <counter value="0.0" quality="error" name="certificate expiration days remaining"/>
+            <counter value="n/a" quality="error" name="dns time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="connect time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="response time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="oa.moea.gov.tw" targetIP="210.69.121.28" time="1466999751000" quality="3" name="部內OA">
+            <counter value="0.0" quality="error" name="content match"/>
+            <counter value="n/a" quality="error" name="size (bytes)"/>
+            <counter value="n/a" quality="error" name="roundtrip time (milliseconds)"/>
+            <counter value="-1.0" quality="error" name="overall status"/>
+            <counter value="n/a" quality="error" name="age (seconds)"/>
+            <counter value="-1.0" quality="error" name="status"/>
+            <counter value="0.0" quality="error" name="total errors (errors)"/>
+            <counter value="0.0" quality="error" name="certificate expiration days remaining"/>
+            <counter value="n/a" quality="error" name="dns time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="connect time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="response time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="moeaspace.moea.gov.tw" targetIP="210.69.121.70" time="1466998547000" quality="3" name="MOEASPACE">
+            <counter value="0.0" quality="error" name="content match"/>
+            <counter value="n/a" quality="error" name="size (bytes)"/>
+            <counter value="n/a" quality="error" name="roundtrip time (milliseconds)"/>
+            <counter value="-1.0" quality="error" name="overall status"/>
+            <counter value="n/a" quality="error" name="age (seconds)"/>
+            <counter value="-1.0" quality="error" name="status"/>
+            <counter value="0.0" quality="error" name="total errors (errors)"/>
+            <counter value="0.0" quality="error" name="certificate expiration days remaining"/>
+            <counter value="n/a" quality="error" name="dns time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="connect time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="response time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="moeaspace.moea.gov.tw" targetIP="210.69.121.70" time="1466999149000" quality="3" name="MOEASPACE">
+            <counter value="0.0" quality="error" name="content match"/>
+            <counter value="n/a" quality="error" name="size (bytes)"/>
+            <counter value="n/a" quality="error" name="roundtrip time (milliseconds)"/>
+            <counter value="-1.0" quality="error" name="overall status"/>
+            <counter value="n/a" quality="error" name="age (seconds)"/>
+            <counter value="-1.0" quality="error" name="status"/>
+            <counter value="0.0" quality="error" name="total errors (errors)"/>
+            <counter value="0.0" quality="error" name="certificate expiration days remaining"/>
+            <counter value="n/a" quality="error" name="dns time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="connect time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="response time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="download time (milliseconds)"/>
+        </monitor>
+        <monitor type="URL Monitor" target="moeaspace.moea.gov.tw" targetIP="210.69.121.70" time="1466999751000" quality="3" name="MOEASPACE">
+            <counter value="0.0" quality="error" name="content match"/>
+            <counter value="n/a" quality="error" name="size (bytes)"/>
+            <counter value="n/a" quality="error" name="roundtrip time (milliseconds)"/>
+            <counter value="-1.0" quality="error" name="overall status"/>
+            <counter value="n/a" quality="error" name="age (seconds)"/>
+            <counter value="-1.0" quality="error" name="status"/>
+            <counter value="0.0" quality="error" name="total errors (errors)"/>
+            <counter value="0.0" quality="error" name="certificate expiration days remaining"/>
+            <counter value="n/a" quality="error" name="dns time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="connect time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="response time (milliseconds)"/>
+            <counter value="n/a" quality="error" name="download time (milliseconds)"/>
+        </monitor>
+    </group>
+    <group name="fs" desc="">
+        <monitor type="Unix Resources" target="10.2.0.71" targetIP="10.2.0.71" time="1466998547000" quality="3" name="Unix Resources: 10.2.0.71">
+            <counter value="18.0" quality="error" name="counters in error"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-0\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-0\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-0\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-1\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-1\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-1\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda1\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda1\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda1\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda2\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda2\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda2\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sdb\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sdb\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sdb\minor"/>
+        </monitor>
+        <monitor type="Unix Resources" target="10.2.0.71" targetIP="10.2.0.71" time="1466999149000" quality="3" name="Unix Resources: 10.2.0.71">
+            <counter value="18.0" quality="error" name="counters in error"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-0\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-0\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-0\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-1\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-1\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\dm-1\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda1\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda1\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda1\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda2\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda2\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sda2\minor"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sdb\#blocks"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sdb\major"/>
+            <counter value="n/a" quality="error" name="Disk Partition\sdb\minor"/>
+        </monitor>
+        <group name="Windows monitors for hcscom2012r2" desc="">
+            <monitor type="Memory" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466998547000" quality="2" name="Memory on SiteScope Server">
+                <counter value="86.0" quality="warning" name="percent used"/>
+                <counter value="2409.0" quality="warning" name="MB free"/>
+                <counter value="24.187721" quality="warning" name="pages/sec"/>
+                <counter value="86.0" quality="warning" name="virtual memory used %"/>
+                <counter value="2409.0" quality="warning" name="virtual memory MB free"/>
+                <counter value="n/a" quality="warning" name="physical memory used %"/>
+                <counter value="n/a" quality="warning" name="physical memory MB free"/>
+            </monitor>
+            <monitor type="Memory" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999149000" quality="2" name="Memory on SiteScope Server">
+                <counter value="86.0" quality="warning" name="percent used"/>
+                <counter value="2415.0" quality="warning" name="MB free"/>
+                <counter value="23.529575" quality="warning" name="pages/sec"/>
+                <counter value="86.0" quality="warning" name="virtual memory used %"/>
+                <counter value="2415.0" quality="warning" name="virtual memory MB free"/>
+                <counter value="n/a" quality="warning" name="physical memory used %"/>
+                <counter value="n/a" quality="warning" name="physical memory MB free"/>
+            </monitor>
+            <monitor type="Memory" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999751000" quality="2" name="Memory on SiteScope Server">
+                <counter value="87.0" quality="warning" name="percent used"/>
+                <counter value="2132.0" quality="warning" name="MB free"/>
+                <counter value="49.858135" quality="warning" name="pages/sec"/>
+                <counter value="87.0" quality="warning" name="virtual memory used %"/>
+                <counter value="2132.0" quality="warning" name="virtual memory MB free"/>
+                <counter value="n/a" quality="warning" name="physical memory used %"/>
+                <counter value="n/a" quality="warning" name="physical memory MB free"/>
+            </monitor>
+            <monitor type="CPU" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466998547000" quality="1" name="Cpu monitor on hcscom2012r2">
+                <counter value="3.0" quality="good" name="utilization"/>
+                <counter value="5.0" quality="good" name="utilization cpu # 1"/>
+                <counter value="4.0" quality="good" name="utilization cpu # 2"/>
+                <counter value="3.0" quality="good" name="utilization cpu # 3"/>
+                <counter value="0.0" quality="good" name="utilization cpu # 4"/>
+            </monitor>
+            <monitor type="CPU" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999149000" quality="1" name="Cpu monitor on hcscom2012r2">
+                <counter value="5.0" quality="good" name="utilization"/>
+                <counter value="7.0" quality="good" name="utilization cpu # 1"/>
+                <counter value="4.0" quality="good" name="utilization cpu # 2"/>
+                <counter value="4.0" quality="good" name="utilization cpu # 3"/>
+                <counter value="5.0" quality="good" name="utilization cpu # 4"/>
+            </monitor>
+            <monitor type="CPU" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999751000" quality="1" name="Cpu monitor on hcscom2012r2">
+                <counter value="4.0" quality="good" name="utilization"/>
+                <counter value="3.0" quality="good" name="utilization cpu # 1"/>
+                <counter value="5.0" quality="good" name="utilization cpu # 2"/>
+                <counter value="3.0" quality="good" name="utilization cpu # 3"/>
+                <counter value="5.0" quality="good" name="utilization cpu # 4"/>
+            </monitor>
+        </group>
+        <monitor type="Network Bandwidth Monitor" target="10.2.0.253" targetIP="10.2.0.253" time="1466998547000" quality="1" name="Cisco">
+            <counter value="0.0" quality="good" name="counters in error"/>
+            <counter value="up" quality="good" name="Interface Fa0/2 (FastEthernet0/2)"/>
+            <counter value="up" quality="good" name="Interface Fa0/4 (FastEthernet0/4)"/>
+            <counter value="up" quality="good" name="Interface Fa0/5 (FastEthernet0/5)"/>
+            <counter value="up" quality="good" name="Interface Fa0/9 (FastEthernet0/9)"/>
+            <counter value="up" quality="good" name="Interface Fa0/11 (FastEthernet0/11)"/>
+            <counter value="up" quality="good" name="Interface Fa0/12 (FastEthernet0/12)"/>
+            <counter value="up" quality="good" name="Interface Fa0/16 (FastEthernet0/16)"/>
+            <counter value="up" quality="good" name="Interface Fa0/18 (FastEthernet0/18)"/>
+            <counter value="up" quality="good" name="Interface Fa0/19 (FastEthernet0/19)"/>
+            <counter value="up" quality="good" name="Interface Fa0/21 (FastEthernet0/21)"/>
+            <counter value="825.0" quality="good" name="Fa0/2: Bytes In"/>
+            <counter value="1498.0" quality="good" name="Fa0/2: Bytes Out"/>
+            <counter value="3.0" quality="good" name="Fa0/2: Unicast Packets In"/>
+            <counter value="2.0" quality="good" name="Fa0/2: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/2: % Bandwidth Utilized"/>
+            <counter value="2145.0" quality="good" name="Fa0/4: Bytes In"/>
+            <counter value="3644.0" quality="good" name="Fa0/4: Bytes Out"/>
+            <counter value="6.0" quality="good" name="Fa0/4: Unicast Packets In"/>
+            <counter value="5.0" quality="good" name="Fa0/4: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/4: % Bandwidth Utilized"/>
+            <counter value="2225.0" quality="good" name="Fa0/5: Bytes In"/>
+            <counter value="150085.0" quality="good" name="Fa0/5: Bytes Out"/>
+            <counter value="12.0" quality="good" name="Fa0/5: Unicast Packets In"/>
+            <counter value="390.0" quality="good" name="Fa0/5: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Out Queue Length (Pkts)"/>
+            <counter value="1.0" quality="good" name="Fa0/5: % Bandwidth Utilized"/>
+            <counter value="147.0" quality="good" name="Fa0/9: Bytes In"/>
+            <counter value="492.0" quality="good" name="Fa0/9: Bytes Out"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Unicast Packets In"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/9: % Bandwidth Utilized"/>
+            <counter value="76614.0" quality="good" name="Fa0/11: Bytes In"/>
+            <counter value="27583.0" quality="good" name="Fa0/11: Bytes Out"/>
+            <counter value="144.0" quality="good" name="Fa0/11: Unicast Packets In"/>
+            <counter value="110.0" quality="good" name="Fa0/11: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/11: % Bandwidth Utilized"/>
+            <counter value="20.0" quality="good" name="Fa0/12: Bytes In"/>
+            <counter value="295.0" quality="good" name="Fa0/12: Bytes Out"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Unicast Packets In"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/12: % Bandwidth Utilized"/>
+            <counter value="1985.0" quality="good" name="Fa0/16: Bytes In"/>
+            <counter value="3147.0" quality="good" name="Fa0/16: Bytes Out"/>
+            <counter value="8.0" quality="good" name="Fa0/16: Unicast Packets In"/>
+            <counter value="8.0" quality="good" name="Fa0/16: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/16: % Bandwidth Utilized"/>
+            <counter value="35.0" quality="good" name="Fa0/18: Bytes In"/>
+            <counter value="327.0" quality="good" name="Fa0/18: Bytes Out"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Unicast Packets In"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/18: % Bandwidth Utilized"/>
+            <counter value="19133.0" quality="good" name="Fa0/19: Bytes In"/>
+            <counter value="8977.0" quality="good" name="Fa0/19: Bytes Out"/>
+            <counter value="53.0" quality="good" name="Fa0/19: Unicast Packets In"/>
+            <counter value="48.0" quality="good" name="Fa0/19: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/19: % Bandwidth Utilized"/>
+            <counter value="48668.0" quality="good" name="Fa0/21: Bytes In"/>
+            <counter value="96567.0" quality="good" name="Fa0/21: Bytes Out"/>
+            <counter value="173.0" quality="good" name="Fa0/21: Unicast Packets In"/>
+            <counter value="212.0" quality="good" name="Fa0/21: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/21: % Bandwidth Utilized"/>
+        </monitor>
+        <monitor type="Network Bandwidth Monitor" target="10.2.0.253" targetIP="10.2.0.253" time="1466999149000" quality="1" name="Cisco">
+            <counter value="0.0" quality="good" name="counters in error"/>
+            <counter value="up" quality="good" name="Interface Fa0/2 (FastEthernet0/2)"/>
+            <counter value="up" quality="good" name="Interface Fa0/4 (FastEthernet0/4)"/>
+            <counter value="up" quality="good" name="Interface Fa0/5 (FastEthernet0/5)"/>
+            <counter value="up" quality="good" name="Interface Fa0/9 (FastEthernet0/9)"/>
+            <counter value="up" quality="good" name="Interface Fa0/11 (FastEthernet0/11)"/>
+            <counter value="up" quality="good" name="Interface Fa0/12 (FastEthernet0/12)"/>
+            <counter value="up" quality="good" name="Interface Fa0/16 (FastEthernet0/16)"/>
+            <counter value="up" quality="good" name="Interface Fa0/18 (FastEthernet0/18)"/>
+            <counter value="up" quality="good" name="Interface Fa0/19 (FastEthernet0/19)"/>
+            <counter value="up" quality="good" name="Interface Fa0/21 (FastEthernet0/21)"/>
+            <counter value="766.0" quality="good" name="Fa0/2: Bytes In"/>
+            <counter value="731.0" quality="good" name="Fa0/2: Bytes Out"/>
+            <counter value="3.0" quality="good" name="Fa0/2: Unicast Packets In"/>
+            <counter value="2.0" quality="good" name="Fa0/2: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/2: % Bandwidth Utilized"/>
+            <counter value="2980.0" quality="good" name="Fa0/4: Bytes In"/>
+            <counter value="3595.0" quality="good" name="Fa0/4: Bytes Out"/>
+            <counter value="6.0" quality="good" name="Fa0/4: Unicast Packets In"/>
+            <counter value="6.0" quality="good" name="Fa0/4: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/4: % Bandwidth Utilized"/>
+            <counter value="1314.0" quality="good" name="Fa0/5: Bytes In"/>
+            <counter value="126029.0" quality="good" name="Fa0/5: Bytes Out"/>
+            <counter value="9.0" quality="good" name="Fa0/5: Unicast Packets In"/>
+            <counter value="303.0" quality="good" name="Fa0/5: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Out Queue Length (Pkts)"/>
+            <counter value="1.0" quality="good" name="Fa0/5: % Bandwidth Utilized"/>
+            <counter value="102.0" quality="good" name="Fa0/9: Bytes In"/>
+            <counter value="467.0" quality="good" name="Fa0/9: Bytes Out"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Unicast Packets In"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/9: % Bandwidth Utilized"/>
+            <counter value="65667.0" quality="good" name="Fa0/11: Bytes In"/>
+            <counter value="22529.0" quality="good" name="Fa0/11: Bytes Out"/>
+            <counter value="117.0" quality="good" name="Fa0/11: Unicast Packets In"/>
+            <counter value="92.0" quality="good" name="Fa0/11: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/11: % Bandwidth Utilized"/>
+            <counter value="16.0" quality="good" name="Fa0/12: Bytes In"/>
+            <counter value="309.0" quality="good" name="Fa0/12: Bytes Out"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Unicast Packets In"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/12: % Bandwidth Utilized"/>
+            <counter value="732.0" quality="good" name="Fa0/16: Bytes In"/>
+            <counter value="1888.0" quality="good" name="Fa0/16: Bytes Out"/>
+            <counter value="4.0" quality="good" name="Fa0/16: Unicast Packets In"/>
+            <counter value="5.0" quality="good" name="Fa0/16: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/16: % Bandwidth Utilized"/>
+            <counter value="43.0" quality="good" name="Fa0/18: Bytes In"/>
+            <counter value="349.0" quality="good" name="Fa0/18: Bytes Out"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Unicast Packets In"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/18: % Bandwidth Utilized"/>
+            <counter value="15888.0" quality="good" name="Fa0/19: Bytes In"/>
+            <counter value="7128.0" quality="good" name="Fa0/19: Bytes Out"/>
+            <counter value="36.0" quality="good" name="Fa0/19: Unicast Packets In"/>
+            <counter value="33.0" quality="good" name="Fa0/19: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/19: % Bandwidth Utilized"/>
+            <counter value="39373.0" quality="good" name="Fa0/21: Bytes In"/>
+            <counter value="81014.0" quality="good" name="Fa0/21: Bytes Out"/>
+            <counter value="133.0" quality="good" name="Fa0/21: Unicast Packets In"/>
+            <counter value="161.0" quality="good" name="Fa0/21: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/21: % Bandwidth Utilized"/>
+        </monitor>
+        <monitor type="Network Bandwidth Monitor" target="10.2.0.253" targetIP="10.2.0.253" time="1466999751000" quality="1" name="Cisco">
+            <counter value="0.0" quality="good" name="counters in error"/>
+            <counter value="up" quality="good" name="Interface Fa0/2 (FastEthernet0/2)"/>
+            <counter value="up" quality="good" name="Interface Fa0/4 (FastEthernet0/4)"/>
+            <counter value="up" quality="good" name="Interface Fa0/5 (FastEthernet0/5)"/>
+            <counter value="up" quality="good" name="Interface Fa0/9 (FastEthernet0/9)"/>
+            <counter value="up" quality="good" name="Interface Fa0/11 (FastEthernet0/11)"/>
+            <counter value="up" quality="good" name="Interface Fa0/12 (FastEthernet0/12)"/>
+            <counter value="up" quality="good" name="Interface Fa0/16 (FastEthernet0/16)"/>
+            <counter value="up" quality="good" name="Interface Fa0/18 (FastEthernet0/18)"/>
+            <counter value="up" quality="good" name="Interface Fa0/19 (FastEthernet0/19)"/>
+            <counter value="up" quality="good" name="Interface Fa0/21 (FastEthernet0/21)"/>
+            <counter value="1196.0" quality="good" name="Fa0/2: Bytes In"/>
+            <counter value="20465.0" quality="good" name="Fa0/2: Bytes Out"/>
+            <counter value="9.0" quality="good" name="Fa0/2: Unicast Packets In"/>
+            <counter value="16.0" quality="good" name="Fa0/2: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/2: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/2: % Bandwidth Utilized"/>
+            <counter value="2976.0" quality="good" name="Fa0/4: Bytes In"/>
+            <counter value="3578.0" quality="good" name="Fa0/4: Bytes Out"/>
+            <counter value="6.0" quality="good" name="Fa0/4: Unicast Packets In"/>
+            <counter value="6.0" quality="good" name="Fa0/4: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/4: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/4: % Bandwidth Utilized"/>
+            <counter value="1555.0" quality="good" name="Fa0/5: Bytes In"/>
+            <counter value="176007.0" quality="good" name="Fa0/5: Bytes Out"/>
+            <counter value="10.0" quality="good" name="Fa0/5: Unicast Packets In"/>
+            <counter value="376.0" quality="good" name="Fa0/5: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/5: Out Queue Length (Pkts)"/>
+            <counter value="1.0" quality="good" name="Fa0/5: % Bandwidth Utilized"/>
+            <counter value="70.0" quality="good" name="Fa0/9: Bytes In"/>
+            <counter value="460.0" quality="good" name="Fa0/9: Bytes Out"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Unicast Packets In"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/9: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/9: % Bandwidth Utilized"/>
+            <counter value="77969.0" quality="good" name="Fa0/11: Bytes In"/>
+            <counter value="30859.0" quality="good" name="Fa0/11: Bytes Out"/>
+            <counter value="136.0" quality="good" name="Fa0/11: Unicast Packets In"/>
+            <counter value="105.0" quality="good" name="Fa0/11: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/11: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/11: % Bandwidth Utilized"/>
+            <counter value="36.0" quality="good" name="Fa0/12: Bytes In"/>
+            <counter value="365.0" quality="good" name="Fa0/12: Bytes Out"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Unicast Packets In"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/12: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/12: % Bandwidth Utilized"/>
+            <counter value="771.0" quality="good" name="Fa0/16: Bytes In"/>
+            <counter value="1578.0" quality="good" name="Fa0/16: Bytes Out"/>
+            <counter value="4.0" quality="good" name="Fa0/16: Unicast Packets In"/>
+            <counter value="5.0" quality="good" name="Fa0/16: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/16: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/16: % Bandwidth Utilized"/>
+            <counter value="25.0" quality="good" name="Fa0/18: Bytes In"/>
+            <counter value="314.0" quality="good" name="Fa0/18: Bytes Out"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Unicast Packets In"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/18: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/18: % Bandwidth Utilized"/>
+            <counter value="21990.0" quality="good" name="Fa0/19: Bytes In"/>
+            <counter value="8529.0" quality="good" name="Fa0/19: Bytes Out"/>
+            <counter value="46.0" quality="good" name="Fa0/19: Unicast Packets In"/>
+            <counter value="41.0" quality="good" name="Fa0/19: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/19: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/19: % Bandwidth Utilized"/>
+            <counter value="70500.0" quality="good" name="Fa0/21: Bytes In"/>
+            <counter value="99072.0" quality="good" name="Fa0/21: Bytes Out"/>
+            <counter value="170.0" quality="good" name="Fa0/21: Unicast Packets In"/>
+            <counter value="198.0" quality="good" name="Fa0/21: Unicast Packets Out"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Incoming Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Outgoing Discarded Packets"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Incoming Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Outgoing Packets in Error"/>
+            <counter value="0.0" quality="good" name="Fa0/21: Out Queue Length (Pkts)"/>
+            <counter value="0.0" quality="good" name="Fa0/21: % Bandwidth Utilized"/>
+        </monitor>
+        <monitor type="SNMP" target="10.2.0.253" targetIP="10.2.0.253" time="1466998547000" quality="1" name="10.2.0.253">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="Cisco Internetwork Operating System Software   IOS (tm) C2950 Software (C2950-C3H2S-M), Version 12.0(5.3)WC(1), MAINTENANCE INTERIM SOFTWARE  Copyright (c) 1986-2001 by cisco Systems, Inc.  Compiled Mon 30-Apr-01 07:56 by devgoyal" quality="good" name="value"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="SNMP" target="10.2.0.253" targetIP="10.2.0.253" time="1466999149000" quality="1" name="10.2.0.253">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="Cisco Internetwork Operating System Software   IOS (tm) C2950 Software (C2950-C3H2S-M), Version 12.0(5.3)WC(1), MAINTENANCE INTERIM SOFTWARE  Copyright (c) 1986-2001 by cisco Systems, Inc.  Compiled Mon 30-Apr-01 07:56 by devgoyal" quality="good" name="value"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="SNMP" target="10.2.0.253" targetIP="10.2.0.253" time="1466999751000" quality="1" name="10.2.0.253">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="Cisco Internetwork Operating System Software   IOS (tm) C2950 Software (C2950-C3H2S-M), Version 12.0(5.3)WC(1), MAINTENANCE INTERIM SOFTWARE  Copyright (c) 1986-2001 by cisco Systems, Inc.  Compiled Mon 30-Apr-01 07:56 by devgoyal" quality="good" name="value"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="URL Monitor" target="www.google.com" targetIP="203.66.180.89" time="1466998547000" quality="1" name="Internet Check">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="6110.0" quality="good" name="size (bytes)"/>
+            <counter value="110.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46699878E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="0.0" quality="good" name="certificate expiration days remaining"/>
+        </monitor>
+        <monitor type="URL Monitor" target="www.google.com" targetIP="203.66.180.89" time="1466999149000" quality="1" name="Internet Check">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="6110.0" quality="good" name="size (bytes)"/>
+            <counter value="79.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46699942E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="0.0" quality="good" name="certificate expiration days remaining"/>
+        </monitor>
+        <monitor type="URL Monitor" target="www.google.com" targetIP="203.66.180.89" time="1466999751000" quality="1" name="Internet Check">
+            <counter value="" quality="good" name="content match"/>
+            <counter value="6110.0" quality="good" name="size (bytes)"/>
+            <counter value="3062.0" quality="good" name="roundtrip time (milliseconds)"/>
+            <counter value="200.0" quality="good" name="overall status"/>
+            <counter value="1.46700006E9" quality="good" name="age (seconds)"/>
+            <counter value="200.0" quality="good" name="status"/>
+            <counter value="0.0" quality="good" name="total errors (errors)"/>
+            <counter value="0.0" quality="good" name="certificate expiration days remaining"/>
+        </monitor>
+        <group name="Unix monitors for 10.2.0.71" desc="">
+            <monitor type="CPU" target="10.2.0.71" targetIP="10.2.0.71" time="1466998547000" quality="3" name="Cpu monitor on 10.2.0.71">
+                <counter value="n/a" quality="error" name="utilization"/>
+            </monitor>
+            <monitor type="CPU" target="10.2.0.71" targetIP="10.2.0.71" time="1466999149000" quality="3" name="Cpu monitor on 10.2.0.71">
+                <counter value="n/a" quality="error" name="utilization"/>
+            </monitor>
+            <monitor type="Memory" target="10.2.0.71" targetIP="10.2.0.71" time="1466998547000" quality="3" name="Memory on 10.2.0.71">
+                <counter value="n/a" quality="error" name="percent used"/>
+                <counter value="n/a" quality="error" name="MB free"/>
+                <counter value="n/a" quality="error" name="pages/sec"/>
+                <counter value="n/a" quality="error" name="swap space used %"/>
+                <counter value="n/a" quality="error" name="swap space MB free"/>
+                <counter value="n/a" quality="error" name="physical memory used %"/>
+                <counter value="n/a" quality="error" name="physical memory MB free"/>
+            </monitor>
+            <monitor type="Memory" target="10.2.0.71" targetIP="10.2.0.71" time="1466999149000" quality="3" name="Memory on 10.2.0.71">
+                <counter value="n/a" quality="error" name="percent used"/>
+                <counter value="n/a" quality="error" name="MB free"/>
+                <counter value="n/a" quality="error" name="pages/sec"/>
+                <counter value="n/a" quality="error" name="swap space used %"/>
+                <counter value="n/a" quality="error" name="swap space MB free"/>
+                <counter value="n/a" quality="error" name="physical memory used %"/>
+                <counter value="n/a" quality="error" name="physical memory MB free"/>
+            </monitor>
+        </group>
+    </group>
+    <group name="Health" desc="">
+        <monitor type="Monitor Load Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466998547000" quality="1" name="Monitor Load Checker">
+            <counter value="2.1666667" quality="good" name="Current Monitors Running"/>
+            <counter value="2.8999999" quality="good" name="Current Monitors Run Per Minute"/>
+            <counter value="0.0" quality="good" name="Current Monitors Waiting"/>
+            <counter value="19.0" quality="good" name="Maximum Monitors Run Per Minute"/>
+            <counter value="上午 9:51 2016/6/22" quality="good" name="Maximum Monitors Run Per Minute Measured On Time"/>
+            <counter value="15.0" quality="good" name="Maximum Monitors Running"/>
+            <counter value="上午 9:50 2016/6/22" quality="good" name="Maximum Monitors Running Measured On Time"/>
+            <counter value="14.0" quality="good" name="Maximum Monitors Waiting"/>
+            <counter value="上午 5:50 2016/6/23" quality="good" name="Maximum Monitors Waiting Measured On Time"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="Monitor Load Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999149000" quality="1" name="Monitor Load Checker">
+            <counter value="2.1666667" quality="good" name="Current Monitors Running"/>
+            <counter value="2.8999999" quality="good" name="Current Monitors Run Per Minute"/>
+            <counter value="0.0" quality="good" name="Current Monitors Waiting"/>
+            <counter value="19.0" quality="good" name="Maximum Monitors Run Per Minute"/>
+            <counter value="上午 9:51 2016/6/22" quality="good" name="Maximum Monitors Run Per Minute Measured On Time"/>
+            <counter value="15.0" quality="good" name="Maximum Monitors Running"/>
+            <counter value="上午 9:50 2016/6/22" quality="good" name="Maximum Monitors Running Measured On Time"/>
+            <counter value="14.0" quality="good" name="Maximum Monitors Waiting"/>
+            <counter value="上午 5:50 2016/6/23" quality="good" name="Maximum Monitors Waiting Measured On Time"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="Monitor Load Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999751000" quality="1" name="Monitor Load Checker">
+            <counter value="2.0" quality="good" name="Current Monitors Running"/>
+            <counter value="2.9333334" quality="good" name="Current Monitors Run Per Minute"/>
+            <counter value="0.0" quality="good" name="Current Monitors Waiting"/>
+            <counter value="19.0" quality="good" name="Maximum Monitors Run Per Minute"/>
+            <counter value="上午 9:51 2016/6/22" quality="good" name="Maximum Monitors Run Per Minute Measured On Time"/>
+            <counter value="15.0" quality="good" name="Maximum Monitors Running"/>
+            <counter value="上午 9:50 2016/6/22" quality="good" name="Maximum Monitors Running Measured On Time"/>
+            <counter value="14.0" quality="good" name="Maximum Monitors Waiting"/>
+            <counter value="上午 5:50 2016/6/23" quality="good" name="Maximum Monitors Waiting Measured On Time"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="BAC Integration Statistics" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466998547000" quality="1" name="BSM Integration Statistics">
+            <counter value="0 scripts" quality="good" name="Number of Topology Scripts in Queue"/>
+            <counter value="0 metrics/minute" quality="good" name="Currently logging to Business Availability Center"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="BAC Integration Statistics" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999149000" quality="1" name="BSM Integration Statistics">
+            <counter value="0 scripts" quality="good" name="Number of Topology Scripts in Queue"/>
+            <counter value="0 metrics/minute" quality="good" name="Currently logging to Business Availability Center"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="BAC Integration Statistics" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999751000" quality="1" name="BSM Integration Statistics">
+            <counter value="0 scripts" quality="good" name="Number of Topology Scripts in Queue"/>
+            <counter value="0 metrics/minute" quality="good" name="Currently logging to Business Availability Center"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="Log Event Health Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466998547000" quality="1" name="Log Event Checker">
+            <counter value="0.0" quality="good" name=".*skipped #2.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #1.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #3.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #4.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #5.*"/>
+            <counter value="0.0" quality="good" name=".*SiteScope is shutting down.*"/>
+            <counter value="0.0" quality="good" name=".*Reached the limit of processes in the process pool.*"/>
+            <counter value="0.0" quality="good" name=".*Error. data reporter failed to report chunk of data.*"/>
+            <counter value="0.0" quality="good" name=".*Error. config reporter failed to report chunk of data.*"/>
+            <counter value="0.0" quality="good" name=".*Error. HP Business Availability Center failed to process data.*"/>
+            <counter value="0.0" quality="good" name=".*Error. CacheSender. Got to the max number of cached files.*"/>
+            <counter value="0.0" quality="good" name=".*Error. CacheSender. Got to the max old dir size.*"/>
+            <counter value="0.0" quality="good" name=".*HP Business Availability Center Server.*"/>
+            <counter value="0.0" quality="good" name=".*Commit verification failed.*"/>
+            <counter value="0.0" quality="good" name=".*Error loading monitor.*"/>
+            <counter value="0.0" quality="good" name=".*Error contacting mirror server.*"/>
+            <counter value="0.0" quality="good" name=".*Error: open SSH connections limit reached.*"/>
+            <counter value="0.0" quality="good" name=".*Error: failure in baseline process.*"/>
+            <counter value="0.0" quality="good" name=".*Generic Data Integration queue exceeded allowed size.*"/>
+            <counter value="0.0" quality="good" name=".*Failed to report data to HP OM Agent.*"/>
+            <counter value="0.0" quality="good" name=".*Error: failed to parse rule.*"/>
+            <counter value="0.0" quality="good" name=".*Topology Reporter failed to report.*"/>
+            <counter value="0.0" quality="good" name=".*Error: deprecated.*"/>
+            <counter value="0.0" quality="good" name=".*Error: An internal error occurred.*"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="Log Event Health Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999149000" quality="1" name="Log Event Checker">
+            <counter value="0.0" quality="good" name=".*skipped #2.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #1.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #3.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #4.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #5.*"/>
+            <counter value="0.0" quality="good" name=".*SiteScope is shutting down.*"/>
+            <counter value="0.0" quality="good" name=".*Reached the limit of processes in the process pool.*"/>
+            <counter value="0.0" quality="good" name=".*Error. data reporter failed to report chunk of data.*"/>
+            <counter value="0.0" quality="good" name=".*Error. config reporter failed to report chunk of data.*"/>
+            <counter value="0.0" quality="good" name=".*Error. HP Business Availability Center failed to process data.*"/>
+            <counter value="0.0" quality="good" name=".*Error. CacheSender. Got to the max number of cached files.*"/>
+            <counter value="0.0" quality="good" name=".*Error. CacheSender. Got to the max old dir size.*"/>
+            <counter value="0.0" quality="good" name=".*HP Business Availability Center Server.*"/>
+            <counter value="0.0" quality="good" name=".*Commit verification failed.*"/>
+            <counter value="0.0" quality="good" name=".*Error loading monitor.*"/>
+            <counter value="0.0" quality="good" name=".*Error contacting mirror server.*"/>
+            <counter value="0.0" quality="good" name=".*Error: open SSH connections limit reached.*"/>
+            <counter value="0.0" quality="good" name=".*Error: failure in baseline process.*"/>
+            <counter value="0.0" quality="good" name=".*Generic Data Integration queue exceeded allowed size.*"/>
+            <counter value="0.0" quality="good" name=".*Failed to report data to HP OM Agent.*"/>
+            <counter value="0.0" quality="good" name=".*Error: failed to parse rule.*"/>
+            <counter value="0.0" quality="good" name=".*Topology Reporter failed to report.*"/>
+            <counter value="0.0" quality="good" name=".*Error: deprecated.*"/>
+            <counter value="0.0" quality="good" name=".*Error: An internal error occurred.*"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="Log Event Health Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999751000" quality="1" name="Log Event Checker">
+            <counter value="0.0" quality="good" name=".*skipped #2.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #1.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #3.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #4.*"/>
+            <counter value="0.0" quality="good" name=".*skipped #5.*"/>
+            <counter value="0.0" quality="good" name=".*SiteScope is shutting down.*"/>
+            <counter value="0.0" quality="good" name=".*Reached the limit of processes in the process pool.*"/>
+            <counter value="0.0" quality="good" name=".*Error. data reporter failed to report chunk of data.*"/>
+            <counter value="0.0" quality="good" name=".*Error. config reporter failed to report chunk of data.*"/>
+            <counter value="0.0" quality="good" name=".*Error. HP Business Availability Center failed to process data.*"/>
+            <counter value="0.0" quality="good" name=".*Error. CacheSender. Got to the max number of cached files.*"/>
+            <counter value="0.0" quality="good" name=".*Error. CacheSender. Got to the max old dir size.*"/>
+            <counter value="0.0" quality="good" name=".*HP Business Availability Center Server.*"/>
+            <counter value="0.0" quality="good" name=".*Commit verification failed.*"/>
+            <counter value="0.0" quality="good" name=".*Error loading monitor.*"/>
+            <counter value="0.0" quality="good" name=".*Error contacting mirror server.*"/>
+            <counter value="0.0" quality="good" name=".*Error: open SSH connections limit reached.*"/>
+            <counter value="0.0" quality="good" name=".*Error: failure in baseline process.*"/>
+            <counter value="0.0" quality="good" name=".*Generic Data Integration queue exceeded allowed size.*"/>
+            <counter value="0.0" quality="good" name=".*Failed to report data to HP OM Agent.*"/>
+            <counter value="0.0" quality="good" name=".*Error: failed to parse rule.*"/>
+            <counter value="0.0" quality="good" name=".*Topology Reporter failed to report.*"/>
+            <counter value="0.0" quality="good" name=".*Error: deprecated.*"/>
+            <counter value="0.0" quality="good" name=".*Error: An internal error occurred.*"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="Connection Statistics Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466998547000" quality="2" name="Connection Statistics Monitor">
+            <counter value="8.0" quality="warning" name="SSH connections. Total opened"/>
+            <counter value="8.0" quality="warning" name="SSH connections. Total closed"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Total failed to open V1"/>
+            <counter value="972.0" quality="warning" name="SSH connections. Total failed to open V2"/>
+            <counter value="7464.0" quality="warning" name="SSH connections. Reused"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Currently allocated resources"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Currently in use"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Total opened"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Total closed"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Reused"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Currently allocated resources"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Currently in use"/>
+            <counter value="0.0" quality="warning" name="Process Manager. Calls per minute"/>
+            <counter value="0.0" quality="warning" name="Process Manager. Double failures"/>
+            <counter value="9.0" quality="warning" name="Process Manager. Stopped processes"/>
+            <counter value="10.0" quality="warning" name="Process Manager. Created processes"/>
+            <counter value="8.0" quality="warning" name="Process Manager. Cleaned processes"/>
+            <counter value="1.0" quality="warning" name="Perfex. Idle processes"/>
+            <counter value="0.0" quality="warning" name="Perfex. Used processes"/>
+            <counter value="1.0" quality="warning" name="Perfex. Total processes"/>
+            <counter value="0.0" quality="warning" name="Perfex. Process pool queue length"/>
+            <counter value="0.0" quality="warning" name="Perfex. Average wait time for free process"/>
+            <counter value="9.0" quality="warning" name="Perfex. Average run time"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Idle processes"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Used processes"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Total processes"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Process pool queue length"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Average wait time for free process"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Average run time"/>
+            <counter value="0.0" quality="warning" name="Process Manager. Processes waiting for server timeout"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Average call time for 10 minutes"/>
+            <counter value="1570.0" quality="warning" name="SSH connections. Total Average Call Time"/>
+            <counter value="ok" quality="warning" name="status"/>
+        </monitor>
+        <monitor type="Connection Statistics Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999149000" quality="2" name="Connection Statistics Monitor">
+            <counter value="8.0" quality="warning" name="SSH connections. Total opened"/>
+            <counter value="8.0" quality="warning" name="SSH connections. Total closed"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Total failed to open V1"/>
+            <counter value="976.0" quality="warning" name="SSH connections. Total failed to open V2"/>
+            <counter value="7464.0" quality="warning" name="SSH connections. Reused"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Currently allocated resources"/>
+            <counter value="2.0" quality="warning" name="SSH connections. Currently in use"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Total opened"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Total closed"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Reused"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Currently allocated resources"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Currently in use"/>
+            <counter value="1.0" quality="warning" name="Process Manager. Calls per minute"/>
+            <counter value="0.0" quality="warning" name="Process Manager. Double failures"/>
+            <counter value="9.0" quality="warning" name="Process Manager. Stopped processes"/>
+            <counter value="10.0" quality="warning" name="Process Manager. Created processes"/>
+            <counter value="8.0" quality="warning" name="Process Manager. Cleaned processes"/>
+            <counter value="0.0" quality="warning" name="Perfex. Idle processes"/>
+            <counter value="1.0" quality="warning" name="Perfex. Used processes"/>
+            <counter value="1.0" quality="warning" name="Perfex. Total processes"/>
+            <counter value="0.0" quality="warning" name="Perfex. Process pool queue length"/>
+            <counter value="0.0" quality="warning" name="Perfex. Average wait time for free process"/>
+            <counter value="9.0" quality="warning" name="Perfex. Average run time"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Idle processes"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Used processes"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Total processes"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Process pool queue length"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Average wait time for free process"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Average run time"/>
+            <counter value="0.0" quality="warning" name="Process Manager. Processes waiting for server timeout"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Average call time for 10 minutes"/>
+            <counter value="1570.0" quality="warning" name="SSH connections. Total Average Call Time"/>
+            <counter value="ok" quality="warning" name="status"/>
+        </monitor>
+        <monitor type="Connection Statistics Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999751000" quality="2" name="Connection Statistics Monitor">
+            <counter value="8.0" quality="warning" name="SSH connections. Total opened"/>
+            <counter value="8.0" quality="warning" name="SSH connections. Total closed"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Total failed to open V1"/>
+            <counter value="980.0" quality="warning" name="SSH connections. Total failed to open V2"/>
+            <counter value="7464.0" quality="warning" name="SSH connections. Reused"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Currently allocated resources"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Currently in use"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Total opened"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Total closed"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Reused"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Currently allocated resources"/>
+            <counter value="0.0" quality="warning" name="Telnet connections. Currently in use"/>
+            <counter value="0.0" quality="warning" name="Process Manager. Calls per minute"/>
+            <counter value="0.0" quality="warning" name="Process Manager. Double failures"/>
+            <counter value="9.0" quality="warning" name="Process Manager. Stopped processes"/>
+            <counter value="10.0" quality="warning" name="Process Manager. Created processes"/>
+            <counter value="8.0" quality="warning" name="Process Manager. Cleaned processes"/>
+            <counter value="1.0" quality="warning" name="Perfex. Idle processes"/>
+            <counter value="0.0" quality="warning" name="Perfex. Used processes"/>
+            <counter value="1.0" quality="warning" name="Perfex. Total processes"/>
+            <counter value="0.0" quality="warning" name="Perfex. Process pool queue length"/>
+            <counter value="0.0" quality="warning" name="Perfex. Average wait time for free process"/>
+            <counter value="9.0" quality="warning" name="Perfex. Average run time"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Idle processes"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Used processes"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Total processes"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Process pool queue length"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Average wait time for free process"/>
+            <counter value="0.0" quality="warning" name="Perfex dispatcher. Average run time"/>
+            <counter value="0.0" quality="warning" name="Process Manager. Processes waiting for server timeout"/>
+            <counter value="0.0" quality="warning" name="SSH connections. Average call time for 10 minutes"/>
+            <counter value="1570.0" quality="warning" name="SSH connections. Total Average Call Time"/>
+            <counter value="ok" quality="warning" name="status"/>
+        </monitor>
+        <monitor type="Health Server Load Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466998547000" quality="1" name="Health of SiteScope Server">
+            <counter value="1.0" quality="good" name="counters in error"/>
+            <counter value="86.17557" quality="good" name="Memory/% Committed Bytes In Use"/>
+            <counter value="1158.0" quality="good" name="Memory/Available MBytes"/>
+            <counter value="13.634914" quality="good" name="Processor/_Total/% Processor Time"/>
+            <counter value="221.0" quality="good" name="Process/SiteScope/Thread Count"/>
+            <counter value="184952.0" quality="good" name="Process/SiteScope/Pool Paged Bytes"/>
+            <counter value="92064.0" quality="good" name="Process/SiteScope/Pool Nonpaged Bytes"/>
+            <counter value="1949.5" quality="good" name="Process/SiteScope/Handle Count"/>
+            <counter value="n/a" quality="good" name="Network Interface/MS TCP Loopback interface/Bytes Total/sec"/>
+            <counter value="66.582985" quality="good" name="LogicalDisk/C:/% Free Space"/>
+        </monitor>
+        <monitor type="Health Server Load Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999149000" quality="1" name="Health of SiteScope Server">
+            <counter value="1.0" quality="good" name="counters in error"/>
+            <counter value="86.02809" quality="good" name="Memory/% Committed Bytes In Use"/>
+            <counter value="1164.5" quality="good" name="Memory/Available MBytes"/>
+            <counter value="13.841175" quality="good" name="Processor/_Total/% Processor Time"/>
+            <counter value="221.0" quality="good" name="Process/SiteScope/Thread Count"/>
+            <counter value="184840.0" quality="good" name="Process/SiteScope/Pool Paged Bytes"/>
+            <counter value="91712.0" quality="good" name="Process/SiteScope/Pool Nonpaged Bytes"/>
+            <counter value="1949.5" quality="good" name="Process/SiteScope/Handle Count"/>
+            <counter value="n/a" quality="good" name="Network Interface/MS TCP Loopback interface/Bytes Total/sec"/>
+            <counter value="66.57071" quality="good" name="LogicalDisk/C:/% Free Space"/>
+        </monitor>
+        <monitor type="Health Server Load Monitor" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999751000" quality="1" name="Health of SiteScope Server">
+            <counter value="1.0" quality="good" name="counters in error"/>
+            <counter value="87.69053" quality="good" name="Memory/% Committed Bytes In Use"/>
+            <counter value="957.0" quality="good" name="Memory/Available MBytes"/>
+            <counter value="12.93719" quality="good" name="Processor/_Total/% Processor Time"/>
+            <counter value="221.0" quality="good" name="Process/SiteScope/Thread Count"/>
+            <counter value="185176.0" quality="good" name="Process/SiteScope/Pool Paged Bytes"/>
+            <counter value="93280.0" quality="good" name="Process/SiteScope/Pool Nonpaged Bytes"/>
+            <counter value="1951.0" quality="good" name="Process/SiteScope/Handle Count"/>
+            <counter value="n/a" quality="good" name="Network Interface/MS TCP Loopback interface/Bytes Total/sec"/>
+            <counter value="66.57466" quality="good" name="LogicalDisk/C:/% Free Space"/>
+        </monitor>
+        <monitor type="Dynamic Monitoring Statistics" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466998547000" quality="1" name="Dynamic Monitoring Statistics">
+            <counter value="0.0" quality="good" name="Average task wait time during last 10 minutes (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Average task wait time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Average task run time during last 10 minutes (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Average task run time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Number of unsaved counter files during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of clashes between dynamic monitoring framework and concurrent user changes during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to extract counters from file during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to save changes during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to run dynamic tasks because of resource exhaustion during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to retrieve counters from server during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times there were no matching counters from server during last 10 minutes"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="Dynamic Monitoring Statistics" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999149000" quality="1" name="Dynamic Monitoring Statistics">
+            <counter value="0.0" quality="good" name="Average task wait time during last 10 minutes (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Average task wait time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Average task run time during last 10 minutes (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Average task run time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Number of unsaved counter files during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of clashes between dynamic monitoring framework and concurrent user changes during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to extract counters from file during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to save changes during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to run dynamic tasks because of resource exhaustion during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to retrieve counters from server during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times there were no matching counters from server during last 10 minutes"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+        <monitor type="Dynamic Monitoring Statistics" target="HCSCOM2012R2" targetIP="192.168.244.1" time="1466999751000" quality="1" name="Dynamic Monitoring Statistics">
+            <counter value="0.0" quality="good" name="Average task wait time during last 10 minutes (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Average task wait time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Average task run time during last 10 minutes (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Average task run time (milliseconds)"/>
+            <counter value="0.0" quality="good" name="Number of unsaved counter files during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of clashes between dynamic monitoring framework and concurrent user changes during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to extract counters from file during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to save changes during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to run dynamic tasks because of resource exhaustion during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times unable to retrieve counters from server during last 10 minutes"/>
+            <counter value="0.0" quality="good" name="Number of times there were no matching counters from server during last 10 minutes"/>
+            <counter value="ok" quality="good" name="status"/>
+        </monitor>
+    </group>
+</performanceMonitors>

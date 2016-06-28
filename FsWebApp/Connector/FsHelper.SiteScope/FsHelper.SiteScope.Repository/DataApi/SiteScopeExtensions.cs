@@ -49,34 +49,91 @@ namespace FsHelper.SiteScope.Repository.DataApi
         {
             try
             {
-                var perfData = perfMonitors?.Groups?//.AsEnumerable()
-                    .SelectMany(g =>
-                        g.Monitors.AsEnumerable()
-                            .SelectMany(m =>
-                                m.Counters.Select(c =>
-                                    new SiteScopePerformanceDataView
-                                    {
-                                        GroupName = g.Name,
-                                        MonitorName = m.Name,
-                                        MonitorTargetName = m.Target,
-                                        MonitorTargetIp = m.TargetIp,
-                                        MonitorType = m.Type,
-                                        CounterName = c.Name,
-                                        Value = c.Value,
-                                        UnixTime = m.Time
-                                    }
-                                    )
-                            )
-                    );
+                var perfData = new List<SiteScopePerformanceDataView>();
+                if (perfMonitors == null) return perfData;
+                if(perfMonitors.Groups != null)
+                {
+                    foreach (var g in perfMonitors.Groups)
+                    {
+                        perfData.AddRange(g.ToPerformanceData());
+
+                    }
+                }
+                if(perfMonitors.Monitors != null)
+                {
+                    perfData.AddRange(perfMonitors.Monitors.SelectMany(
+                        m => m.Counters.Select(c =>
+                            new SiteScopePerformanceDataView
+                            {
+                                GroupName = "",
+                                MonitorName = m.Name,
+                                MonitorTargetName = m.Target,
+                                MonitorTargetIp = m.TargetIp,
+                                MonitorType = m.Type,
+                                CounterName = c.Name,
+                                Value = c.Value,
+                                UnixTime = m.Time
+                            }
+                        )
+
+                        ));
+                }
+                
+
                 return perfData;
             }
             catch (Exception exp)
             {
-                Logger.Error("Convert ToPerformanceData Error", exp);
+                Logger.Error("Convert PerformanceMonitors.ToPerformanceData Error", exp);
                   return null;
 
             }
             
+        }
+
+        public static IEnumerable<SiteScopePerformanceDataView> ToPerformanceData(this PerformanceMonitorsGroup group, string topGroup = "")
+        {
+            try
+            {
+                var perfData = new List<SiteScopePerformanceDataView>();
+                if (group == null) return perfData;
+
+                
+                    var thisGroupName = (topGroup.IsEmpty() ? "" : topGroup + ";") + group.Name;
+                    perfData.AddRange(group.Monitors.SelectMany(
+                        m => m.Counters.Select(c =>
+                            new SiteScopePerformanceDataView
+                            {
+                                GroupName = thisGroupName,
+                                MonitorName = m.Name,
+                                MonitorTargetName = m.Target,
+                                MonitorTargetIp = m.TargetIp,
+                                MonitorType = m.Type,
+                                CounterName = c.Name,
+                                Value = c.Value,
+                                UnixTime = m.Time
+                            }
+                        )
+
+                        ));
+                if(group.Groups != null)
+                {
+                    foreach (var g in group.Groups)
+                    {
+                        perfData.AddRange(g.ToPerformanceData(group.Name));
+                    }
+                }
+                
+
+                return perfData;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("Convert PerformanceMonitorsGroup.ToPerformanceData Error", exp);
+                return null;
+
+            }
+
         }
 
     }

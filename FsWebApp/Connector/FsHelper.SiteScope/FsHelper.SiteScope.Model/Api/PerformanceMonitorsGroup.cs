@@ -10,9 +10,17 @@ namespace FsHelper.SiteScope.Model.Api
         [XmlElement("monitor")]
         public List<PerformanceMonitorsGroupMonitor> Monitors { get; set; }
 
+
+        [XmlElement("group")]
+        public List<PerformanceMonitorsGroup> Groups { get; set; }
+
         /// <remarks />
         [XmlAttribute("name")]
         public string Name { get; set; }
+
+
+        [XmlAttribute("previousName")]
+        public string PreviousName { get; set; }
 
         /// <remarks />
         [XmlAttribute("desc")]
