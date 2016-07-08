@@ -66,7 +66,9 @@ namespace FsWeb.Repository.Netiq.Helpers
                     config.NumberOfRetry++;
                 }
                 config.LastUpdateTime = DateTime.Now;
-                webAppRepo.SaveNetiqConnectorConfig(config);
+
+                //ToDo: Crash
+                //webAppRepo.SaveNetiqConnectorConfig(config);
 
                 return dataList;
             }

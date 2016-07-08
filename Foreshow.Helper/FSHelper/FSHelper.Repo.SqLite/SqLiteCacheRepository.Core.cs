@@ -1,11 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data.SQLite;
 using System.Diagnostics;
-using System.Linq;
 using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Repository;
 using FSHelper.Repo.SqLite.Model;
@@ -15,7 +11,6 @@ namespace FSHelper.Repo.SqLite
 {
     public partial class SqLiteCacheRepository : RepositoryBase<SqLiteCacheDbContext>, ISqLiteCacheRepository
     {
-
         /// <summary>
         ///     The logger.
         /// </summary>
@@ -29,8 +24,7 @@ namespace FSHelper.Repo.SqLite
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private ICache _cacheData = new InMemoryCache();
-
+        private readonly ICache _cacheData = new InMemoryCache();
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SqLiteCacheRepository" /> class.
@@ -70,16 +64,6 @@ namespace FSHelper.Repo.SqLite
             _configuration = configuration;
         }
 
-        public virtual string AssemblyFileVersion => 
-            FileVersionInfo.
-            GetVersionInfo(Assembly.GetExecutingAssembly().Location).
-            FileVersion;
-
-        /// <summary>
-        ///     Gets the sq lite configuration.
-        /// </summary>
-        public virtual SqLiteConfiguration SqLiteConfiguration => _configuration;
-
         /// <summary>
         ///     Gets the get connection string.
         /// </summary>
@@ -101,5 +85,15 @@ namespace FSHelper.Repo.SqLite
                 }
                     .ConnectionString
         };
+
+        public virtual string AssemblyFileVersion =>
+            FileVersionInfo.
+                GetVersionInfo(Assembly.GetExecutingAssembly().Location).
+                FileVersion;
+
+        /// <summary>
+        ///     Gets the sq lite configuration.
+        /// </summary>
+        public virtual SqLiteConfiguration SqLiteConfiguration => _configuration;
     }
 }

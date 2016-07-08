@@ -24,22 +24,30 @@
 
         public async Task<FsDbHealthStateList> GetAllScomHealthStateAsync(List<ScomHealthStateDataFilter> filters)
         {
-            using (var scomRepo = new ScomRepository(this._configuartion))
-            {
-                try
-                {
-                    var scomData = await scomRepo.GetHealthStateDataViewsAsync(filters);
-                    if (scomData.IsNotNull())
-                    {
-                        return scomData.ToFsDbHealthStateList(this._configuartion);
-                    }
-                }
-                catch (Exception exp)
-                {
-                    Logger.Error("GetAllScomHealthStateAsync Error", exp);
-                }
-                return null;
-            }
+            return await _cacheMemory.GetAsync(
+                 async () =>
+                 {
+                     using (var scomRepo = new ScomRepository(this._configuartion))
+                     {
+                         try
+                         {
+                             var scomData = await scomRepo.GetHealthStateDataViewsAsync(filters);
+                             if (scomData.IsNotNull())
+                             {
+                                 return scomData.ToFsDbHealthStateList(this._configuartion);
+                             }
+                         }
+                         catch (Exception exp)
+                         {
+                             Logger.Error("GetAllScomHealthStateAsync Error", exp);
+                         }
+                         return null;
+                     }
+                 },
+                 this.GetType().FullName + filters.ToJsonNullIgnore(),
+                 _configuartion.CacheDatabaseTime
+                 );
+            
         }
 
         public FsDbHealthStateList GetAllScomHealthState()

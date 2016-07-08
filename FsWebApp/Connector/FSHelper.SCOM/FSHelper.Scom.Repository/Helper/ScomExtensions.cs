@@ -21,6 +21,12 @@ namespace FSHelper.Scom.Repository.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-
+        public static string GetConfigId(this ScomConfiguration config)
+        {
+            return "{0}:{1}".FormatString(
+                config.ScomDb.DataSource,
+                config.ScomDb.Database
+                );
+        }
     }
 }

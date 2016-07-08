@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Foreshow.Helper;
 using FsDashboard.Model;
 using FsHelper.Netiq.Model;
 using FsHelper.Netiq.Repository;
@@ -16,20 +17,28 @@ namespace FsWeb.Repository.Netiq.Helpers
 
         public async Task<FsDbHealthStateList> GetAllHealthStateAsync(List<NetiqHealthStateDataFilter> filter)
         {
-            using (var repo = new NetiqRepository(_configuration))
-            {
-                try
+            return await _cacheMemory.GetAsync(
+                async() =>
                 {
-                    var data = await repo.GetHealthStateDataViewsAsync(filter);
+                    using (var repo = new NetiqRepository(_configuration))
+                    {
+                        try
+                        {
+                            var data = await repo.GetHealthStateDataViewsAsync(filter);
 
-                    return data?.ToFsDbHealthStateList(_configuration);
-                }
-                catch (Exception exp)
-                {
-                    Logger.Error("GetAllScomHealthStateAsync Error", exp);
-                    return null;
-                }
-            }
+                            return data?.ToFsDbHealthStateList(_configuration);
+                        }
+                        catch (Exception exp)
+                        {
+                            Logger.Error("NetiIQ GetAllHealthStateAsync Error", exp);
+                            return null;
+                        }
+                    }
+                },
+                this.GetType().FullName+ filter.ToJsonNullIgnore(),
+                _configuration.CacheDatabaseTime
+                );
+
         }
     }
 }

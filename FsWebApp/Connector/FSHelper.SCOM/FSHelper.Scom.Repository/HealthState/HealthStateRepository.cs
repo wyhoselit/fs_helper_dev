@@ -1,13 +1,15 @@
-﻿namespace FSHelper.Scom.Repository
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using FSHelper.Scom.Model;
+using FSHelper.Scom.Repository.HealthState;
+
+namespace FSHelper.Scom.Repository
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Threading.Tasks;
-
-    using FSHelper.Scom.Model;
-    using FSHelper.Scom.Repository.HealthState;
+    
 
     #endregion
 
@@ -17,7 +19,7 @@
         {
             try
             {
-                return await this.GetAllHealthStateDataViewsFromDbAsync();
+                return await GetAllHealthStateDataViewsFromDbAsync();
             }
             catch (Exception exp)
             {
@@ -29,28 +31,34 @@
         public async Task<ScomHealthStateDataViews> GetHealthStateDataViewsAsync(
             ScomHealthStateDataFilter filter)
         {
-            return await GetHealthStateDataViewsAsync(new List<ScomHealthStateDataFilter> { filter });
+            return await GetHealthStateDataViewsAsync(new List<ScomHealthStateDataFilter> {filter});
         }
-
 
         public async Task<ScomHealthStateDataViews> GetHealthStateDataViewsAsync(
             List<ScomHealthStateDataFilter> filters)
         {
-            try
-            {
-                var stateData = await this.GetAllHealthStateDataViewsFromDbAsync();
+            //return await _cacheData.GetAsync(
+            //    async () =>
+            //    {
+                    try
+                    {
+                        var stateData = await GetAllHealthStateDataViewsFromDbAsync();
 
-                foreach (var filter in filters)
-                {
-                    stateData = stateData.Filter(filter);
-                }
-                return stateData;
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("GetHealthStateDataViewsAsync Error.", exp);
-                return null;
-            }
+                        foreach (var filter in filters)
+                        {
+                            stateData = stateData.Filter(filter);
+                        }
+                        return stateData;
+                    }
+                    catch (Exception exp)
+                    {
+                        Logger.Error("GetHealthStateDataViewsAsync Error.", exp);
+                        return null;
+                    }
+                //}
+                //, GetType().FullName + filters.ToJsonNullIgnore()
+                //, _scomConfiguration.CacheDatabaseTime
+                //);
         }
     }
 }

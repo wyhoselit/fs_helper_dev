@@ -67,12 +67,13 @@
             try
             {
                 List<Task<FsDbPerformanceList>> allTask = new List<Task<FsDbPerformanceList>>();
-
+                //todo: cache each result in memory?
                 var perfList = new FsDbPerformanceList();
                 foreach (
                     var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectPerformance)
                     )
                 {
+                    //get from cache first?
                     Logger.Debug("Get Performance From ".Add(nagiosConnector.ConfigId));
                     allTask.Add(nagiosConnector.GetDbPerformanceListAsync(webAppRepo));
                 }

@@ -10,9 +10,8 @@ using FsWeb.Repository.FsDashboard.Performance;
 
 namespace FsWeb.Repository.Helpers
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -121,11 +120,11 @@ namespace FsWeb.Repository.Helpers
             try
             {
                 return await _sqLiteCache.GetAsync(
-                    () =>
+                    async () =>
                     {
                         isDataChanged = true;
                         Logger.Debug("Get PerformanceList Async.");
-                        return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
+                        return await _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
                     },
                     "AllFsDbPerformances",
                     _configuration.CacheRepoTime);
@@ -156,12 +155,12 @@ namespace FsWeb.Repository.Helpers
                 if (autoUpdateCache)
                 {
                     return await _sqLiteCache.GetLastAsync(
-                        () =>
+                        async () =>
                         {
                             Logger.DebugFormat(
                                 "{0} GetLastAsync",
                                 MethodBase.GetCurrentMethod().Name);
-                            return _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
+                            return await _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
                         },
                         "AllFsDbPerformances",
                         _configuration.CacheRepoTime);

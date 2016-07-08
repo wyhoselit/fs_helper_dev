@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System;
+using System.Diagnostics;
 using System.Reflection;
 using Foreshow.Helper;
 using FsWeb.Repository;
@@ -58,7 +59,6 @@ namespace fsWeb.WebApp.Core
             }
         }
 #endif
-        //Todo: cache all Data here. timer
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
             //https://github.com/OmniSharp/omnisharp-server/blob/master/OmniSharp/Bootstrapper.cs
@@ -77,9 +77,7 @@ namespace fsWeb.WebApp.Core
                 });
             
             XmlConfigurator.Configure();
-
-            //todo timer update fsdashboard;
-
+            
             _fsdbRepo.StartUpdateCache();
 
 
@@ -97,6 +95,18 @@ namespace fsWeb.WebApp.Core
         {
             //Logger.Debug("************ Request ************");
             Logger.Debug("Request: {0} - {1}".FormatString(ctx.Request.Method, ctx.Request.Path));
+
+            try
+            {
+                if (ctx.Request.Url != null && ctx.Request.Url.Query.IsEmpty())
+                    Logger.Debug("Query: " + ctx.Request.Url.Query);
+            }
+            catch (Exception exp)
+            {
+                Logger.Debug("query log error", exp);
+            }
+            //if (ctx.Request.Form != null)
+            //    Logger.Debug("Form: " + ctx.Request.Form.ToJsonNullIgnore());
             //Logger.Debug("************ Headers ************");
             //Logger.Debug(ctx.Request.Headers.ToJsonNullIgnore());
             //Logger.Debug("************  Body ************");

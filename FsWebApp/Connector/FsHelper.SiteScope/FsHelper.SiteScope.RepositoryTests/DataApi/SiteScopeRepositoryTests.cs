@@ -1,19 +1,17 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using FsHelper.SiteScope.Repository;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsHelper.SiteScope.Model;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FsHelper.SiteScope.Repository.Tests
 {
-    [TestClass()]
+    [TestClass]
     public class SiteScopeRepositoryTests
     {
-        SiteScopeRepository _repo;
+        private SiteScopeRepository _repo;
+
         [TestInitialize]
         public void TestInit()
         {
@@ -29,10 +27,9 @@ namespace FsHelper.SiteScope.Repository.Tests
             Assert.AreEqual(true, config.IsComplete, config.ToJson());
 
             _repo = new SiteScopeRepository(config);
-
-
         }
-        [TestMethod()]
+
+        [TestMethod]
         public void GetPerformanceDataTest()
         {
             var query = new SiteScopeGetDataQuery(DateTime.UtcNow.AddMinutes(-3));
@@ -63,20 +60,20 @@ namespace FsHelper.SiteScope.Repository.Tests
                             performanceMonitorsMonitorCounter.Value,
                             performanceMonitorsGroupMonitor.Time,
                             performanceMonitorsGroupMonitor.Time.UnixTimestampToDateTime()
-                                        .ToString("yyyy-M-dd HH:mm:ss"),
+                                .ToString("yyyy-M-dd HH:mm:ss"),
                             performanceMonitorsGroupMonitor.Time.UnixTimestampToDateTime()
-                            .AddHours(8)
-                                        .ToString("yyyy-M-dd HH:mm:ss"),
+                                .AddHours(8)
+                                .ToString("yyyy-M-dd HH:mm:ss"),
                             DateTime.Now.ToString("yyyy-M-dd HH:mm:ss"),
-                            (DateTime.UtcNow - performanceMonitorsGroupMonitor.Time.UnixTimestampToDateTime()).TotalMinutes
-                                    );
+                            (DateTime.UtcNow - performanceMonitorsGroupMonitor.Time.UnixTimestampToDateTime())
+                                .TotalMinutes
+                            );
                     }
                 }
             }
-
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void GetlastDataTest()
         {
             //var query = new SiteScopeGetDataQuery(DateTime.UtcNow.AddMinutes(-3));
@@ -108,19 +105,18 @@ namespace FsHelper.SiteScope.Repository.Tests
             //Assert.AreNotEqual(0, perfData.Count);
             //Console.WriteLine(lastMin  + " Number of KPI: " + perfData.Count);
             //PrintCsv(perfData);
-
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void GetlastDataAgeTest()
         {
             var query = new SiteScopeGetDataQuery(DateTime.UtcNow.AddMinutes(-3));
             //var perfData = _repo.GetlastData();
-            
+
             var lastMin = 1;
             //Console.WriteLine("Age,# Kpi, last UnixTime(min),last UnixTime(max), last Time(min),last Time(max),Current Time");
 
-            for (int i = 0; i < 25; i++)
+            for (var i = 0; i < 25; i++)
             {
                 var now = DateTime.Now;
                 var perfData = _repo.GetLastData(lastMin);
@@ -129,66 +125,65 @@ namespace FsHelper.SiteScope.Repository.Tests
                 if (perfData.Any())
                 {
                     Console.WriteLine("{0},{1},{2},{3},{4},{5},{6}",
-                                                         lastMin,
-                                                         perfData.Count,
-                                                         perfData.Min(m => m.UnixTime),
-                                                         perfData.Max(m => m.UnixTime),
-                                                         perfData.Min(m => m.UpdateTime).ToString("yyyy-M-dd HH:mm:ss"),
-                                                         perfData.Max(m => m.UpdateTime).ToString("yyyy-M-dd HH:mm:ss"),
-                                                         now.ToString("yyyy-M-dd HH:mm:ss")
-                                                         );
+                        lastMin,
+                        perfData.Count,
+                        perfData.Min(m => m.UnixTime),
+                        perfData.Max(m => m.UnixTime),
+                        perfData.Min(m => m.UpdateTime).ToString("yyyy-M-dd HH:mm:ss"),
+                        perfData.Max(m => m.UpdateTime).ToString("yyyy-M-dd HH:mm:ss"),
+                        now.ToString("yyyy-M-dd HH:mm:ss")
+                        );
                 }
                 else
                 {
                     Console.WriteLine("{0},{1},{2},{3},{4},{5},{6}",
-                                                         lastMin,
-                                                         perfData.Count,
-                                                         "NA",
-                                                         "NA",
-                                                         "NA",
-                                                         "NA",
-                                                         now.ToString("yyyy-M-dd HH:mm:ss")
-                                                         );
+                        lastMin,
+                        perfData.Count,
+                        "NA",
+                        "NA",
+                        "NA",
+                        "NA",
+                        now.ToString("yyyy-M-dd HH:mm:ss")
+                        );
                 }
-                
+
                 //PrintCsv(perfData);
                 lastMin++;
             }
-            
         }
 
         private void PrintCsv(List<SiteScopePerformanceDataView> perfDatas)
         {
             Console.WriteLine(
-                    "{0},{1},{2}({3}),{4},{5},{6},{7},{8},{9},{10}",
-                    "Group name",
-                    "Monitor Name",
-                    "Monitor Target",
-                    "IP",
-                    "Monitor Type",
-                    "Counter Name",
-                    "Value",
-                    "UnixTime",
-                    "Time",
-                    "Current Time",
-                    "Age");
+                "{0},{1},{2}({3}),{4},{5},{6},{7},{8},{9},{10}",
+                "Group name",
+                "Monitor Name",
+                "Monitor Target",
+                "IP",
+                "Monitor Type",
+                "Counter Name",
+                "Value",
+                "UnixTime",
+                "Time",
+                "Current Time",
+                "Age");
 
             foreach (var siteScopePerformanceData in perfDatas)
             {
                 Console.WriteLine(
-                                    "{0},{1},{2}({3}),{4},{5},{6},{7},{8},{9},{10}",
-                                    siteScopePerformanceData.GroupName,
-                                    siteScopePerformanceData.MonitorName,
-                                    siteScopePerformanceData.MonitorTargetName,
-                                    siteScopePerformanceData.MonitorTargetIp,
-                                    siteScopePerformanceData.MonitorType,
-                                    siteScopePerformanceData.CounterName,
-                                    siteScopePerformanceData.Value,
-                                    siteScopePerformanceData.UnixTime,
-                                    siteScopePerformanceData.UpdateTime.ToString("yyyy-M-dd HH:mm:ss"),
-                                    DateTime.Now.ToString("yyyy-M-dd HH:mm:ss"),
-                                    (DateTime.Now - siteScopePerformanceData.UpdateTime).TotalMinutes
-                                            );
+                    "{0},{1},{2}({3}),{4},{5},{6},{7},{8},{9},{10}",
+                    siteScopePerformanceData.GroupName,
+                    siteScopePerformanceData.MonitorName,
+                    siteScopePerformanceData.MonitorTargetName,
+                    siteScopePerformanceData.MonitorTargetIp,
+                    siteScopePerformanceData.MonitorType,
+                    siteScopePerformanceData.CounterName,
+                    siteScopePerformanceData.Value,
+                    siteScopePerformanceData.UnixTime,
+                    siteScopePerformanceData.UpdateTime.ToString("yyyy-M-dd HH:mm:ss"),
+                    DateTime.Now.ToString("yyyy-M-dd HH:mm:ss"),
+                    (DateTime.Now - siteScopePerformanceData.UpdateTime).TotalMinutes
+                    );
             }
         }
     }

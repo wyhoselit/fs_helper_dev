@@ -33,22 +33,31 @@
 
         public async Task<FsDbPerformanceList> GetAllScomPerformanceAsync(List<ScomPerformanceDataFilter> filters)
         {
-            using (var scomRepo = new ScomRepository(this._configuartion))
-            {
-                try
+          return await  _cacheMemory.GetAsync(
+                async() =>
                 {
-                    var scomPerfData = await scomRepo.GetPerformanceDataViewsAsync(filters);
-                    if (scomPerfData.IsNotNull())
+                    using (var scomRepo = new ScomRepository(this._configuartion))
                     {
-                        return scomPerfData.ToFsDbPerformanceList(this._configuartion);
+                        try
+                        {
+                            var scomPerfData = await scomRepo.GetPerformanceDataViewsAsync(filters);
+                            if (scomPerfData.IsNotNull())
+                            {
+                                return scomPerfData.ToFsDbPerformanceList(this._configuartion);
+                            }
+                        }
+                        catch (Exception exp)
+                        {
+                            Logger.Error("GetAllScomPerformanceAsync Error", exp);
+                        }
+                        return null;
                     }
-                }
-                catch (Exception exp)
-                {
-                    Logger.Error("GetAllScomPerformanceAsync Error", exp);
-                }
-                return null;
-            }
+                },
+                this.GetType().FullName + filters.ToJsonNullIgnore()
+                ,_configuartion.CacheDatabaseTime
+
+                );
+            
         }
 
         public FsDbPerformanceList GetAllScomPerformance()

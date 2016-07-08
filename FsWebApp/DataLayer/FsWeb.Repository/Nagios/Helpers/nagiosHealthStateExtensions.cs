@@ -74,7 +74,8 @@
                 config.LastUpdateTime = DateTime.Now;
                 var nagisConfigView =
                     NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(config);
-                webAppRepo.SaveNagiosConfiguration(nagisConfigView);
+                //todo: crash
+                //webAppRepo.SaveNagiosConfiguration(nagisConfigView);
 
                 return dataList;
             }

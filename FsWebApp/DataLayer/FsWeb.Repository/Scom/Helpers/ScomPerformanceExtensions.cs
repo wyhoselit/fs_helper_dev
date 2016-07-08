@@ -69,7 +69,8 @@ namespace FsWeb.Repository.Scom.Helpers
                     config.NumberOfRetry++;
                 }
                 config.LastUpdateTime = DateTime.Now;
-                webAppRepo.SaveScomConnectorConfig(config);
+                //todo: Crash
+                //webAppRepo.SaveScomConnectorConfig(config);
 
                 return perfList;
             }

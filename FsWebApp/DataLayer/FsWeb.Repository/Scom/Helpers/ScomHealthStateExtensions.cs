@@ -75,7 +75,8 @@
                     config.NumberOfRetry++;
                 }
                 config.LastUpdateTime = DateTime.Now;
-                webAppRepo.SaveScomConnectorConfig(config);
+                //todo: Crash
+                //webAppRepo.SaveScomConnectorConfig(config);
 
                 return dataList;
             }

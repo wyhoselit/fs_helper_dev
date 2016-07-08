@@ -43,8 +43,8 @@ namespace FsWeb.Repository.SiteScope.Helpers
                     _configuration.NumberOfRetry++;
                 }
                 _configuration.LastUpdateTime = DateTime.Now;
-                //todo: move to outsite
-                _webAppRepo.SaveSitescopeConnectorConfig(_configuration);
+                //todo: move to outsite. crash
+                //_webAppRepo.SaveSitescopeConnectorConfig(_configuration);
                 return perfList;
             }
             catch (Exception exp)

@@ -139,6 +139,7 @@
         {
             get
             {
+                //todo:  not use task?
                 var groupInfo = _cacheData.GetAsync(
                     () =>
                         {

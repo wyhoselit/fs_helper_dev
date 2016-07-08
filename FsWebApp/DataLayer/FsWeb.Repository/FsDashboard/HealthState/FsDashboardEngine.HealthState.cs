@@ -119,11 +119,11 @@ namespace FsWeb.Repository.Helpers
             {
                 
                 return await _sqLiteCache.GetAsync(
-                    () =>
+                   async () =>
                         {
                             this.isDataChanged = true;
                             Logger.Debug(MethodBase.GetCurrentMethod().Name + " GetAsync");
-                            return _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
+                            return await _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
                         },
                     "AllFsDbHealthStates",
                     this._configuration.CacheRepoTime);
@@ -141,32 +141,32 @@ namespace FsWeb.Repository.Helpers
 
         public async Task<FsDbHealthStateList> GetFsDbHealthStateFromSqliteCacheAsync()
         {
-            await semaphoreSlimHealthState.WaitAsync();
+            //await semaphoreSlimHealthState.WaitAsync();
 
-            try
-            {
+            //try
+            //{
 
                 try
                 {
                     var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
                     var autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
                                         && fsdbConfig["AutoUpdateCache"].Convert<bool>());
-                    autoUpdateCache = true;
-
+                    
                     if (autoUpdateCache)
                     {
                         return await _sqLiteCache.GetLastAsync(
-                        () =>
+                        async () =>
                         {
                             this.isDataChanged = true;
                             Logger.Debug(MethodBase.GetCurrentMethod().Name + " GetLastAsync");
-                            return _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
+                            return await _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
                         },
                         "AllFsDbHealthStates",
                         this._configuration.CacheRepoTime);
                     }
                     else
                     {
+                        Logger.Debug("GetFsDbHealthStateFromSqliteCacheAsync No AutoUpdate. Get UpdateAsync");
                         return await GetFsDbHealthStateFromUpdateAsync();
                     }
                 }
@@ -174,11 +174,11 @@ namespace FsWeb.Repository.Helpers
                 {
                     Logger.Error("GetFsDbHealthStateFromSqliteCacheAsync Error.", exp);
                 }
-            }
-            finally
-            {
-                semaphoreSlimHealthState.Release();
-            }
+            //}
+            //finally
+            //{
+            //    semaphoreSlimHealthState.Release();
+            //}
             return null;
         }
 

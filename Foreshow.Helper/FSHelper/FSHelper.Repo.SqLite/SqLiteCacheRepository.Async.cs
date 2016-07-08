@@ -85,7 +85,7 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Debug("GetLastAsync: error", exp);
+                Logger.Error("GetLastAsync: error", exp);
             }
             return null;
         }
@@ -137,7 +137,8 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveDbCacheHistoryKeyAsync Error".Add(exp.Message, _configuration.ToJsonNullIgnore()));
+                Logger.Error("SaveDbCacheHistoryKeyAsync Error".Add(exp.Message, _configuration.ToJsonNullIgnore()), exp);
+                
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
         }
@@ -155,6 +156,7 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
+                Logger.Error("CacheHistoryDbCleanAsync error", exp);
                 return OperationStatus.CreateFromException("Cannot CacheHistoryDbCleanAsync ".Add(exp.Message), exp);
             }
         }
