@@ -123,7 +123,7 @@ namespace FsWeb.Repository.Helpers
                     async () =>
                     {
                         isDataChanged = true;
-                        Logger.Debug("Get PerformanceList Async.");
+                        Logger.Debug("Get GetFsDbPerformanceUpdateAsync.");
                         return await _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
                     },
                     "AllFsDbPerformances",
@@ -157,22 +157,23 @@ namespace FsWeb.Repository.Helpers
                     return await _sqLiteCache.GetLastAsync(
                         async () =>
                         {
-                            Logger.DebugFormat(
-                                "{0} GetLastAsync",
-                                MethodBase.GetCurrentMethod().Name);
+                            Logger.Debug("GetFsDbPerformanceFromSqliteCacheAsyncGetLastAsync");
                             return await _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
                         },
                         "AllFsDbPerformances",
                         _configuration.CacheRepoTime);
                 }
-                Logger.DebugFormat(
-                    "{0} No AutoUpdate. Get UpdateAsync",
-                    MethodBase.GetCurrentMethod().Name);
-                return await GetFsDbPerformanceUpdateAsync();
+                else
+                {
+                    Logger.Debug(
+                    "GetFsDbPerformanceFromSqliteCacheAsyncGetLastAsync No AutoUpdate.");
+                    return await GetFsDbPerformanceUpdateAsync();
+                }
+                
             }
             catch (Exception exp)
             {
-                Logger.Error(MethodBase.GetCurrentMethod().Name + " Error.", exp);
+                Logger.Error("GetFsDbPerformanceFromSqliteCacheAsyncGetLastAsync Error.", exp);
             }
 
             return null;

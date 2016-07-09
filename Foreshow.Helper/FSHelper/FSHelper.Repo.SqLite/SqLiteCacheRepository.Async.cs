@@ -12,9 +12,8 @@ using FSHelper.Repo.SqLite.Model;
 
 namespace FSHelper.Repo.SqLite
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -43,8 +42,8 @@ namespace FSHelper.Repo.SqLite
                 }
                 else
                 {
-                    runningFuncAsync.Add(cacheKey);
                     await semaphoreSlim.WaitAsync();
+                    runningFuncAsync.Add(cacheKey);
                     try
                     {
                         item = await getItemCallback();
@@ -68,20 +67,21 @@ namespace FSHelper.Repo.SqLite
             return item;
         }
 
-        public async Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration) where T : class, new()
+        public async Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration)
+            where T : class, new()
         {
             try
             {
                 //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
                 var cacheKey = GetCacheKey(getItemCallback, dependsOn);
 
-                var lastData =  await GetLastCacheDataAsync<T>(cacheKey);
+                var lastData = await GetLastCacheDataAsync<T>(cacheKey);
                 if (lastData != null)
                 {
                     return lastData;
                 }
 
-                return await GetAsync<T>(getItemCallback, dependsOn, duration);
+                return await GetAsync(getItemCallback, dependsOn, duration);
             }
             catch (Exception exp)
             {
@@ -92,12 +92,12 @@ namespace FSHelper.Repo.SqLite
 
         public async Task<List<CacheHistory>> GetAllCacheHistoriesAsync()
         {
-            Logger.Debug(GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
+            //Logger.Debug(GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
 
-            Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
+            //Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
 
             var cacheList = await DataContext.CacheHistory.ToListAsync();
-            Logger.Debug("# of Cache: " + cacheList.Count);
+            //Logger.Debug("# of Cache: " + cacheList.Count);
             return cacheList;
         }
 
@@ -129,16 +129,19 @@ namespace FSHelper.Repo.SqLite
                 await DataContext.SaveChangesAsync();
 
                 await CacheHistoryDbCleanAsync(cacheKey);
-
-                Logger.Debug(
-                    "SaveDbCacheHistoryKey: Cached " + cacheObject.DataType + " until: " + cacheObject.CacheToDateTime);
+                
+                Logger.DebugFormat("SaveDbCacheHistoryKey: Cached {0}, until: {1} @{2}",
+                     cacheObj.GetType().FullName ,
+                     cacheObject.CacheToDateTime,
+                     DataContext.Database.Connection.ConnectionString);
+                
 
                 return optStatus;
             }
             catch (Exception exp)
             {
                 Logger.Error("SaveDbCacheHistoryKeyAsync Error".Add(exp.Message, _configuration.ToJsonNullIgnore()), exp);
-                
+
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
         }
@@ -220,9 +223,9 @@ namespace FSHelper.Repo.SqLite
                 Logger.Debug("Get Data From SQLite Repo.");
                 //return thisCache.Data.FromJson<T>();
                 return
-                    typeof(T).GetType().IsSerializable ?
-                    thisCache.DataCompress.FromSerializer<T>()
-                    : thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
+                    typeof (T).GetType().IsSerializable
+                        ? thisCache.DataCompress.FromSerializer<T>()
+                        : thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
             }
             catch (Exception)
             {
@@ -245,9 +248,9 @@ namespace FSHelper.Repo.SqLite
 
                 //return lastCache.Data.FromJson<T>();
                 return
-                    typeof(T).GetType().IsSerializable ?
-                    lastCache.DataCompress.FromSerializer<T>()
-                    : lastCache.DataCompress.GzipDecompressToString().FromJson<T>();
+                    typeof (T).GetType().IsSerializable
+                        ? lastCache.DataCompress.FromSerializer<T>()
+                        : lastCache.DataCompress.GzipDecompressToString().FromJson<T>();
             }
             catch (Exception)
             {

@@ -21,7 +21,7 @@ namespace FSHelper.Scom.Repository
             //{
             try
             {
-                Logger.Debug("GetAllHealthStateDataViewsFromDbAsync From : " + _scomConfiguration.GetConfigId());
+               
                 //this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");
 
                 var scomQuery = (from s in DataContext.States
@@ -113,7 +113,8 @@ namespace FSHelper.Scom.Repository
                         }))()).ToList();
 
                     var stateDatas = new ScomHealthStateDataViews(stateData);
-                    Logger.Debug("Get Health State Data From Db. # " + stateDatas.Count);
+                    Logger.Debug("GetAllHealthStateDataViewsFromDbAsync from " + _scomConfiguration.GetConfigId() + ". # " + stateDatas.Count);
+                    
                     //todo: delete healthstate only. dont renew it.
                     //_cacheData = new InMemoryCache();
 

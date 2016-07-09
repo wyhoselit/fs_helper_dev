@@ -22,7 +22,7 @@ namespace FSHelper.Scom.Repository
                 {
                     try
                     {
-                        Logger.Debug("GetAllPerformanceDataViewsFromDb from "+_scomConfiguration.GetConfigId());
+                        
                         //ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");
                         var entityState = Guid.Parse("E3AB86A1-34FA-35B5-B864-DA4DB993C0F5");
                         var scomQuery = (from pc in DataContext.PerformanceCounters
@@ -126,7 +126,8 @@ namespace FSHelper.Scom.Repository
                                     return perf;
                                 }))()).ToList();
                             var performanceDataViews = new ScomPerformanceDataViews(perfData);
-                            Logger.Debug("Get Data From Db. # " + performanceDataViews.Count);
+
+                            Logger.Debug("GetAllPerformanceDataViewsFromDb from " + _scomConfiguration.GetConfigId() +". # " + performanceDataViews.Count);
                             //_cacheData = new InMemoryCache();
                             return performanceDataViews;
                         }

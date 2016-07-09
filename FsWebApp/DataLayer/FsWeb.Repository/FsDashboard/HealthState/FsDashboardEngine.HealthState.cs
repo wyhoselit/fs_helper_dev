@@ -122,7 +122,7 @@ namespace FsWeb.Repository.Helpers
                    async () =>
                         {
                             this.isDataChanged = true;
-                            Logger.Debug(MethodBase.GetCurrentMethod().Name + " GetAsync");
+                            Logger.Debug("GetFsDbHealthStateFromUpdateAsync GetAsync");
                             return await _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
                         },
                     "AllFsDbHealthStates",
@@ -158,7 +158,7 @@ namespace FsWeb.Repository.Helpers
                         async () =>
                         {
                             this.isDataChanged = true;
-                            Logger.Debug(MethodBase.GetCurrentMethod().Name + " GetLastAsync");
+                            Logger.Debug("GetFsDbHealthStateFromSqliteCacheAsync GetLastAsync");
                             return await _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
                         },
                         "AllFsDbHealthStates",
