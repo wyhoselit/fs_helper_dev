@@ -71,6 +71,7 @@
             {
                 _sqLiteCache.SqLiteConfiguration.DbPath = _scomConfiguration.ScomCachePath;
                 _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _scomConfiguration.CacheDatabaseTime;
+                _cacheTimeSpan = _scomConfiguration.CacheDatabaseTime;
             }
         }
 

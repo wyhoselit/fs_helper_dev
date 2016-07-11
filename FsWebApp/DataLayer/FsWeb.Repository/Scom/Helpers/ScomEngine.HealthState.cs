@@ -1,4 +1,6 @@
-﻿namespace FsWeb.Repository.Scom.Helpers
+﻿using FSHelper.Scom.Repository.Helper;
+
+namespace FsWeb.Repository.Scom.Helpers
 {
     #region
 
@@ -44,7 +46,7 @@
                          return null;
                      }
                  },
-                 this.GetType().FullName + filters.ToJsonNullIgnore(),
+                 this.GetType().FullName + _configuartion.GetConfigId() + filters.ToJsonNullIgnore(),
                  _configuartion.CacheDatabaseTime
                  );
             

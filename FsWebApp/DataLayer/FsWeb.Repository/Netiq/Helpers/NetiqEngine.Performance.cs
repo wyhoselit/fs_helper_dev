@@ -4,6 +4,7 @@ using Foreshow.Helper;
 using FsDashboard.Model;
 using FsHelper.Netiq.Model;
 using FsHelper.Netiq.Repository;
+using FsWeb.Repository.Helpers.FsDashboard;
 
 namespace FsWeb.Repository.Netiq.Helpers
 {
@@ -49,7 +50,7 @@ namespace FsWeb.Repository.Netiq.Helpers
                         return perfData.ToFsDbPerformanceList(_configuration);
                     }
                 },
-                this.GetType().FullName+ filters.ToJsonNullIgnore(),
+                GetType().FullName + _configuration.ConfigId() + filters.ToJsonNullIgnore(),
                 _configuration.CacheDatabaseTime
                 );
         }
