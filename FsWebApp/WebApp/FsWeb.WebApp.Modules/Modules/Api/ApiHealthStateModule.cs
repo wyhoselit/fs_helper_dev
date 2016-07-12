@@ -1,26 +1,21 @@
-﻿namespace FsWeb.WebApp.Modules.Api
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsDashboard.Model.ViewModel;
+using FsWeb.Models;
+using FsWeb.Repository;
+using FsWeb.WebApp.Modules.Extensions;
+using FsWeb.WebApp.Modules.Helper;
+using log4net;
+using Nancy;
+using Nancy.ModelBinding;
+
+namespace FsWeb.WebApp.Modules.Api
 {
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Reflection;
-    using System.Text.RegularExpressions;
-
-    using Foreshow.Helper;
-
-    using FsDashboard.Model;
-    using FsDashboard.Model.ViewModel;
-
-    using FsWeb.Models;
-    using FsWeb.Repository;
-    using FsWeb.WebApp.Modules.Extensions;
-    using FsWeb.WebApp.Modules.Helper;
-
-    using log4net;
-
-    using Nancy;
-    using Nancy.ModelBinding;
-
-    public class ApiHealthStateModule :NancyModule
+    public class ApiHealthStateModule : NancyModule
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
@@ -55,48 +50,44 @@
             var dbConfig = webAppRepo.GetFsDashboardConfigCache();
 
             Get["/"] = _ =>
-                {
-                    var filter = this.Bind<FsDbHealthStateFilter>();
-                    //Logger.Debug(filter.ToJsonNullIgnore());
-                    var requestConfig = this.Bind<ApiRequestConfig>();
-
-                    requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
-                    var sViews = fsDbRepo.GetFsHealthStateViews(filter).AsQueryable().ApplySort(requestConfig.Sort);
-                    if (!sViews.Any())
-                    {
-                        return Response.AsJson(new List<FsHealthStateView>()
-                                                   {
-                                                       new FsHealthStateView()
-                                                   },
-                            HttpStatusCode.NoContent);
-                    }
-                    var totalCount = sViews.Count();
-
-                    var resultData = sViews
-                        .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                            .Take(requestConfig.PageSize)
-                            .ApplyReplace(requestConfig)
-                            ;
-                    return Response.AsJson(resultData)
-                        .WithHeader(
-                            "X-Pagination",
-                            this.BindTo(new Dictionary<string, string>())
-                                .GetPaginationHeader(Request.Url, requestConfig, totalCount));
-                };
-
-            this.Get["/list"] = p =>
             {
-                return "Get Health State List.".ToJson();
+                var filter = this.Bind<FsDbHealthStateFilter>();
+                //Logger.Debug(filter.ToJsonNullIgnore());
+                var requestConfig = this.Bind<ApiRequestConfig>();
+
+                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                var sViews = fsDbRepo.GetFsHealthStateViews(filter).AsQueryable().ApplySort(requestConfig.Sort);
+                if (!sViews.Any())
+                {
+                    return Response.AsJson(new List<FsHealthStateView>
+                    {
+                        new FsHealthStateView()
+                    },
+                        HttpStatusCode.NoContent);
+                }
+                var totalCount = sViews.Count();
+
+                var resultData = sViews
+                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                    .Take(requestConfig.PageSize)
+                    .ApplyReplace(requestConfig)
+                    ;
+                return Response.AsJson(resultData)
+                    .WithHeader(
+                        "X-Pagination",
+                        this.BindTo(new Dictionary<string, string>())
+                            .GetPaginationHeader(Request.Url, requestConfig, totalCount));
             };
 
+            Get["/list"] = p => { return "Get Health State List.".ToJson(); };
 
-            this.Get["/field/{getProp}/{search?}"] = _ =>
+
+            Get["/field/{getProp}/{search?}"] = _ =>
             {
-
                 //Binding request.
-                FsDbHealthStateFilter filter = this.Bind<FsDbHealthStateFilter>();
+                var filter = this.Bind<FsDbHealthStateFilter>();
                 //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
-                ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
+                var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("requestConfig: " + requestConfig.ToJsonNullIgnore());
 
                 string getProp = _.getProp;
@@ -107,34 +98,33 @@
                 //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
 
                 var sViews = fsDbRepo
-                                .GetFsDbHealthStateList(filter)
-                                .AsQueryable()
-                                .ApplySort(requestConfig.Sort)
-                                .GroupBy(c => c.GetType().GetProperty(getProp).GetValue(c, null))
-                                .Select(t => t.Key)
-                                .Where(s => search.IsEmpty()
-                                    || s.ToString()
+                    .GetFsDbHealthStateList(filter)
+                    .AsQueryable()
+                    .ApplySort(requestConfig.Sort)
+                    .GroupBy(c => c.GetType().GetProperty(getProp).GetValue(c, null))
+                    .Select(t => t.Key)
+                    .Where(s => search.IsEmpty()
+                                || s.ToString()
                                     .Match(search, RegexOptions.IgnoreCase));
                 if (!sViews.Any())
                 {
-                    return Response.AsJson(new List<FsHealthStateView>()
-                                                   {
-                                                       new FsHealthStateView()
-                                                   },
+                    return Response.AsJson(new List<FsHealthStateView>
+                    {
+                        new FsHealthStateView()
+                    },
                         HttpStatusCode.NoContent);
                 }
                 var totalCount = sViews.Count();
 
                 var resultData = sViews
-                                .Take(requestConfig.PageSize)
-                                .ToList();
+                    .Take(requestConfig.PageSize)
+                    .ToList();
                 ;
                 return Response.AsJson(resultData)
-                       .WithHeader(
-                           "X-Pagination",
-                           this.BindTo(new Dictionary<string, string>())
-                               .GetPaginationHeader(Request.Url, requestConfig, totalCount));
-                
+                    .WithHeader(
+                        "X-Pagination",
+                        this.BindTo(new Dictionary<string, string>())
+                            .GetPaginationHeader(Request.Url, requestConfig, totalCount));
             };
         }
     }

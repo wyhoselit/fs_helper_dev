@@ -8,9 +8,8 @@ using Status.DataConnector.Common;
 
 namespace FsWeb.Status.Provider.DataItems
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -94,7 +93,7 @@ namespace FsWeb.Status.Provider.DataItems
                 var currentJson = Value.ToJsonNullIgnore();
                 if (currentJson.HashSha1() != dataItemJson.HashSha1())
                 {
-                    Console.WriteLine(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
+                    Logger.Debug(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
                     isModified = true;
                 }
 

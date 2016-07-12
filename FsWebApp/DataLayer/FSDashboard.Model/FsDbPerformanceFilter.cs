@@ -8,15 +8,15 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 using System;
+using System.Linq;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
 
 namespace FsDashboard.Model
 {
     #region
 
-    using System.Linq;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
+    
 
     #endregion
 
@@ -26,15 +26,14 @@ namespace FsDashboard.Model
     [Serializable]
     public class FsDbPerformanceFilter : FsDbPerformance
     {
+        private string _search;
+
         /// <summary>
         ///     The _split by.
         /// </summary>
         private string _splitBy = " ";
 
-        private string _search;
-
         public string Formula { get; set; }
-
         public string AgeFilter { get; set; }
 
         /// <summary>
@@ -51,43 +50,27 @@ namespace FsDashboard.Model
         ///     Gets or sets the alert state filter.
         /// </summary>
         public string AlertStateFilter { get; set; }
+
         public string Search
         {
-            get
-            {
-                return _search;
-            }
-            set
-            {
-                _search = value;
-            }
+            get { return _search; }
+            set { _search = value.UrlUnescape(); }
         }
 
         public string S
         {
-            get
-            {
-                return _search;
-            }
-            set
-            {
-                _search = value;
-            }
+            get { return _search; }
+            set { _search = value.UrlUnescape(); }
         }
+
         /// <summary>
         ///     Gets or sets the split by.
         /// </summary>
         public string SplitBy
         {
-            get
-            {
-                return this._splitBy;
-            }
+            get { return _splitBy; }
 
-            set
-            {
-                this._splitBy = value ?? this._splitBy;
-            }
+            set { _splitBy = value ?? _splitBy; }
         }
 
         /// <summary>
@@ -97,8 +80,8 @@ namespace FsDashboard.Model
         {
             get
             {
-                return this.Equals(new FsDbPerformanceFilter()) 
-                       || this.GetType().GetProperties().All(prop => !prop.GetValue(this, null).IsNotNull());
+                return Equals(new FsDbPerformanceFilter())
+                       || GetType().GetProperties().All(prop => !prop.GetValue(this, null).IsNotNull());
             }
         }
 

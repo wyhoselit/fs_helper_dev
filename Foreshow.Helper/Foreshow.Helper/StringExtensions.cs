@@ -7,28 +7,27 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Security;
+using System.Security.Cryptography;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Web;
+using Foreshow.Helper.Model;
+using log4net;
+using Microsoft.Win32;
+
 namespace Foreshow.Helper
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.Globalization;
-    using System.IO;
-    using System.Linq;
-    using System.Reflection;
-    using System.Security;
-    using System.Security.Cryptography;
-    using System.Text;
-    using System.Text.RegularExpressions;
-    using System.Web;
-
-    using Foreshow.Helper.Model;
-
-    using log4net;
-
-    using Microsoft.Win32;
+    
 
     #endregion
 
@@ -41,6 +40,20 @@ namespace Foreshow.Helper
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static string UrlUnescape(this string val)
+        {
+            if (val == null) return null;
+            try
+            {
+                return Uri.UnescapeDataString(val);
+            }
+            catch (Exception exp)
+            {
+                Logger.Debug("UnescapeDataString Error:", exp);
+                return val;
+            }
+        }
 
         /// <summary>
         ///     Adds the specified string.
@@ -103,7 +116,7 @@ namespace Foreshow.Helper
                 return string.Empty;
             }
 
-            var newText = new StringBuilder(text.Length * 2);
+            var newText = new StringBuilder(text.Length*2);
             newText.Append(text[0]);
             for (var i = 1; i < text.Length; i++)
             {
@@ -219,11 +232,11 @@ namespace Foreshow.Helper
         public static T Convert<T>(this string input)
         {
             // http://stackoverflow.com/questions/2961656/generic-tryparse
-            var converter = TypeDescriptor.GetConverter(typeof(T));
+            var converter = TypeDescriptor.GetConverter(typeof (T));
             if (converter.IsNotNull() && !input.IsEmpty())
             {
                 // Cast ConvertFromString(string text) : object to (T)
-                return (T)converter.ConvertFromString(input);
+                return (T) converter.ConvertFromString(input);
             }
 
             return default(T);
@@ -367,7 +380,7 @@ namespace Foreshow.Helper
         public static byte[] GetBytes(this string str)
         {
             // http://stackoverflow.com/questions/472906/converting-a-string-to-byte-array-without-using-an-encoding-byte-by-byte
-            var bytes = new byte[str.Length * sizeof(char)];
+            var bytes = new byte[str.Length*sizeof (char)];
             Buffer.BlockCopy(str.ToCharArray(), 0, bytes, 0, bytes.Length);
             return bytes;
         }
@@ -461,45 +474,45 @@ namespace Foreshow.Helper
         /// </returns>
         public static string GetString(this byte[] bytes)
         {
-            var chars = new char[bytes.Length / sizeof(char)];
+            var chars = new char[bytes.Length/sizeof (char)];
             Buffer.BlockCopy(bytes, 0, chars, 0, bytes.Length);
-            return new String(chars);
+            return new string(chars);
         }
 
         public static string GetUniqueKey(this int maxSize)
         {
-            char[] chars = new char[62];
+            var chars = new char[62];
             chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890".ToCharArray();
-            byte[] data = new byte[1];
-            using (RNGCryptoServiceProvider crypto = new RNGCryptoServiceProvider())
+            var data = new byte[1];
+            using (var crypto = new RNGCryptoServiceProvider())
             {
                 crypto.GetNonZeroBytes(data);
                 data = new byte[maxSize];
                 crypto.GetNonZeroBytes(data);
             }
-            StringBuilder result = new StringBuilder(maxSize);
-            foreach (byte b in data)
+            var result = new StringBuilder(maxSize);
+            foreach (var b in data)
             {
-                result.Append(chars[b % (chars.Length)]);
+                result.Append(chars[b%(chars.Length)]);
             }
             return result.ToString();
         }
 
         public static string GetUniqueUpperKey(this int maxSize)
         {
-            char[] chars = new char[36];
+            var chars = new char[36];
             chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890".ToCharArray();
-            byte[] data = new byte[1];
-            using (RNGCryptoServiceProvider crypto = new RNGCryptoServiceProvider())
+            var data = new byte[1];
+            using (var crypto = new RNGCryptoServiceProvider())
             {
                 crypto.GetNonZeroBytes(data);
                 data = new byte[maxSize];
                 crypto.GetNonZeroBytes(data);
             }
-            StringBuilder result = new StringBuilder(maxSize);
-            foreach (byte b in data)
+            var result = new StringBuilder(maxSize);
+            foreach (var b in data)
             {
-                result.Append(chars[b % (chars.Length)]);
+                result.Append(chars[b%(chars.Length)]);
             }
             return result.ToString();
         }
@@ -644,7 +657,7 @@ namespace Foreshow.Helper
 
             var labeledList =
                 strList.GroupBy(s => s.Length > numleftChar ? s.Left(numleftChar) : s)
-                    .Select(g => new LabeledString { Label = g.Key, Count = g.Count(), Members = g.ToList() })
+                    .Select(g => new LabeledString {Label = g.Key, Count = g.Count(), Members = g.ToList()})
                     .ToList();
             return labeledList;
         }
@@ -667,8 +680,8 @@ namespace Foreshow.Helper
             leftPercent = leftPercent > 100 ? 100 : leftPercent;
 
             var labeledList =
-                strList.GroupBy(s => s.Left(leftPercent * s.Length / 100))
-                    .Select(g => new LabeledString { Label = g.Key, Count = g.Count(), Members = g.ToList() })
+                strList.GroupBy(s => s.Left(leftPercent*s.Length/100))
+                    .Select(g => new LabeledString {Label = g.Key, Count = g.Count(), Members = g.ToList()})
                     .ToList();
             return labeledList;
         }
@@ -793,8 +806,8 @@ namespace Foreshow.Helper
                 return text;
             }
 
-            string retVal = text;
-            foreach (string textToReplace in replacements.Keys)
+            var retVal = text;
+            foreach (var textToReplace in replacements.Keys)
             {
                 retVal = retVal.RegReplace(textToReplace, replacements[textToReplace], regOptions);
             }
@@ -809,13 +822,13 @@ namespace Foreshow.Helper
 
         public static TOut ParseOrDefault<TOut>(this string input, TOut defaultValue)
         {
-            Type type = typeof(TOut);
-            MethodInfo parseMethod = type.GetMethod("Parse", new[] { typeof(string) });
+            var type = typeof (TOut);
+            var parseMethod = type.GetMethod("Parse", new[] {typeof (string)});
 
             if (parseMethod != null)
             {
-                var value = parseMethod.Invoke(null, new[] { input });
-                return (value is TOut ? (TOut)value : defaultValue);
+                var value = parseMethod.Invoke(null, new[] {input});
+                return (value is TOut ? (TOut) value : defaultValue);
             }
             return defaultValue;
         }
@@ -975,7 +988,7 @@ namespace Foreshow.Helper
             string mainSplit = ":",
             string subSplit = ",")
         {
-            Dictionary<string, string> stringsToReplace = new Dictionary<string, string>();
+            var stringsToReplace = new Dictionary<string, string>();
             if (replaceList.IsEmpty())
             {
                 return stringsToReplace;
@@ -983,7 +996,7 @@ namespace Foreshow.Helper
 
             foreach (var replace in replaceList.Split(mainSplit))
             {
-                        stringsToReplace.AddRange(replace.ToDictionary(subSplit));
+                stringsToReplace.AddRange(replace.ToDictionary(subSplit));
             }
             return stringsToReplace;
         }
@@ -1027,13 +1040,13 @@ namespace Foreshow.Helper
         public static string[] Split(this string str, string splitter)
         {
             // http://stackoverflow.com/questions/2245442/c-sharp-split-a-string-by-another-string
-            return str.IsNull() ? string.Empty.Split() : str.Split(new[] { splitter }, StringSplitOptions.None);
+            return str.IsNull() ? string.Empty.Split() : str.Split(new[] {splitter}, StringSplitOptions.None);
         }
 
         public static List<string> SplitQuote(this string input, string splitby = " ")
         {
             //tring input = "one \"two two\" three \"four four\" five six";
-            var replace = new char[] { '"', '\'' };
+            var replace = new[] {'"', '\''};
             var parts =
                 Regex.Matches(input, @"[\""'].+?[\""']|[^ ]+")
                     .Cast<Match>()
@@ -1050,32 +1063,32 @@ namespace Foreshow.Helper
 
         public static string[] SplitReg(this string str, string splitter = " ")
         {
-            if (splitter.IsEmpty()) return new []{str};
+            if (splitter.IsEmpty()) return new[] {str};
             //http://stackoverflow.com/questions/4780728/regex-split-string-preserving-quotes/4780801#4780801
-            var replace = new char[] { '"', '\'', '[', ']', '(', ')', '|','#'};
+            var replace = new[] {'"', '\'', '[', ']', '(', ')', '|', '#'};
 
-            return 
-                Regex.Split(str, "(?<=^[^\"]*(?:\"[^\"]*\"[^\"]*)*)"+splitter+"(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)")
-                .Select(s => s.Trim(replace))
-                .ToArray();
-                // (?<=      # Assert that it's possible to match this before the current position (positive lookbehind):
-                // ^        # The start of the string
-                // [^"]*    # Any number of non-quote characters
-                // (?:      # Match the following group...
-                //  "[^"]*  # a quote, followed by any number of non-quote characters
-                //  "[^"]*  # the same
-                // )*       # ...zero or more times (so 0, 2, 4, ... quotes will match)
-                //)         # End of lookbehind assertion.
-                //[ ]       # Match a space
-                //(?=       # Assert that it's possible to match this after the current position (positive lookahead):
-                // (?:      # Match the following group...
-                //  [^"]*"  # see above
-                //  [^"]*"  # see above
-                // )*       # ...zero or more times.
-                // [^"]*    # Match any number of non-quote characters
-                // $        # Match the end of the string
-                //)         # End of lookahead assertion
-        } 
+            return
+                Regex.Split(str, "(?<=^[^\"]*(?:\"[^\"]*\"[^\"]*)*)" + splitter + "(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)")
+                    .Select(s => s.Trim(replace))
+                    .ToArray();
+            // (?<=      # Assert that it's possible to match this before the current position (positive lookbehind):
+            // ^        # The start of the string
+            // [^"]*    # Any number of non-quote characters
+            // (?:      # Match the following group...
+            //  "[^"]*  # a quote, followed by any number of non-quote characters
+            //  "[^"]*  # the same
+            // )*       # ...zero or more times (so 0, 2, 4, ... quotes will match)
+            //)         # End of lookbehind assertion.
+            //[ ]       # Match a space
+            //(?=       # Assert that it's possible to match this after the current position (positive lookahead):
+            // (?:      # Match the following group...
+            //  [^"]*"  # see above
+            //  [^"]*"  # see above
+            // )*       # ...zero or more times.
+            // [^"]*    # Match any number of non-quote characters
+            // $        # Match the end of the string
+            //)         # End of lookahead assertion
+        }
 
         public static bool StringFilter(this string value, string filter, string splitBy = "")
         {
@@ -1114,7 +1127,7 @@ namespace Foreshow.Helper
 
         public static Dictionary<string, string> ToDictionary(this string replace, string splitby = ":")
         {
-            Dictionary<string, string> stringsToReplace = new Dictionary<string, string>();
+            var stringsToReplace = new Dictionary<string, string>();
 
             if (replace.IsEmpty())
             {
@@ -1174,7 +1187,7 @@ namespace Foreshow.Helper
                 }
 
                 // http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
-                var ordinals = new[] { string.Empty, "K", "M", "G", "T", "P", "E" };
+                var ordinals = new[] {string.Empty, "K", "M", "G", "T", "P", "E"};
                 double rate;
                 var parsed = double.TryParse(value.ToString(), out rate);
                 if (parsed)
@@ -1259,7 +1272,7 @@ namespace Foreshow.Helper
         /// </returns>
         public static string[] ToNotEmptyLines(this string value)
         {
-            return value.Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);
+            return value.Split(new[] {Environment.NewLine}, StringSplitOptions.RemoveEmptyEntries);
         }
 
         /// <summary>
@@ -1289,8 +1302,8 @@ namespace Foreshow.Helper
 
         public static string ToUtf8(this string str)
         {
-            UTF8Encoding encoder = new UTF8Encoding();
-            byte[] bytes = Encoding.UTF8.GetBytes(str);
+            var encoder = new UTF8Encoding();
+            var bytes = Encoding.UTF8.GetBytes(str);
             return encoder.GetString(bytes);
         }
 
@@ -1330,19 +1343,20 @@ namespace Foreshow.Helper
             return (org.Length > threshold) ? org.Substring(0, threshold) + "..." : org;
         }
 
-        public static string TruncStringWithLast(this string org, int threshold, int last=5)
+        public static string TruncStringWithLast(this string org, int threshold, int last = 5)
         {
             try
             {
                 return (org.Length > threshold)
-                           ? org.Substring(0, threshold - last) + "..." + org.Substring(org.Length - last, last)
-                           : org;
+                    ? org.Substring(0, threshold - last) + "..." + org.Substring(org.Length - last, last)
+                    : org;
             }
             catch (Exception)
             {
                 return org.TruncString(threshold);
             }
         }
+
         public static bool TryParseOrDefault<TOut>(this string input, out TOut output)
         {
             return input.TryParseOrDefault(out output, default(TOut));
@@ -1352,20 +1366,20 @@ namespace Foreshow.Helper
         {
             output = defaultValue;
 
-            Type type = typeof(TOut);
-            MethodInfo parseMethod = type.GetMethod("TryParse", new[] { typeof(string), typeof(TOut).MakeByRefType() });
+            var type = typeof (TOut);
+            var parseMethod = type.GetMethod("TryParse", new[] {typeof (string), typeof (TOut).MakeByRefType()});
 
             if (parseMethod != null)
             {
-                object[] parameters = { input, output };
+                object[] parameters = {input, output};
                 var value = parseMethod.Invoke(null, parameters);
 
                 if (value is bool)
                 {
-                    bool successful = (bool)value;
+                    var successful = (bool) value;
                     if (successful)
                     {
-                        output = (TOut)parameters[1];
+                        output = (TOut) parameters[1];
                         return true;
                     }
                 }
@@ -1378,7 +1392,7 @@ namespace Foreshow.Helper
             //http://stackoverflow.com/questions/8707759/how-to-convert-a-string-to-utf8
             byte[] bytSrc;
             byte[] bytDestination;
-            string strTo = String.Empty;
+            var strTo = string.Empty;
 
             bytSrc = Encoding.Unicode.GetBytes(strFrom);
             bytDestination = Encoding.Convert(Encoding.Unicode, Encoding.ASCII, bytSrc);
@@ -1391,8 +1405,8 @@ namespace Foreshow.Helper
         {
             //http://stackoverflow.com/questions/6198744/convert-string-utf-16-to-utf-8-in-c-sharp
             // Get UTF16 bytes and convert UTF16 bytes to UTF8 bytes
-            byte[] utf16Bytes = Encoding.Unicode.GetBytes(utf16String);
-            byte[] utf8Bytes = Encoding.Convert(Encoding.Unicode, Encoding.UTF8, utf16Bytes);
+            var utf16Bytes = Encoding.Unicode.GetBytes(utf16String);
+            var utf8Bytes = Encoding.Convert(Encoding.Unicode, Encoding.UTF8, utf16Bytes);
 
             // Return UTF8 bytes as ANSI string
             return Encoding.Default.GetString(utf8Bytes);
@@ -1426,17 +1440,17 @@ namespace Foreshow.Helper
              **************************************************************/
 
             // Storage for the UTF8 string
-            string utf8String = String.Empty;
+            var utf8String = string.Empty;
 
             // Get UTF16 bytes and convert UTF16 bytes to UTF8 bytes
-            byte[] utf16Bytes = Encoding.Unicode.GetBytes(utf16String);
-            byte[] utf8Bytes = Encoding.Convert(Encoding.Unicode, Encoding.UTF8, utf16Bytes);
+            var utf16Bytes = Encoding.Unicode.GetBytes(utf16String);
+            var utf8Bytes = Encoding.Convert(Encoding.Unicode, Encoding.UTF8, utf16Bytes);
 
             // Fill UTF8 bytes inside UTF8 string
-            for (int i = 0; i < utf8Bytes.Length; i++)
+            for (var i = 0; i < utf8Bytes.Length; i++)
             {
                 // Because char always saves 2 bytes, fill char with 0
-                byte[] utf8Container = new byte[2] { utf8Bytes[i], 0 };
+                var utf8Container = new byte[2] {utf8Bytes[i], 0};
                 utf8String += BitConverter.ToChar(utf8Container, 0);
             }
 

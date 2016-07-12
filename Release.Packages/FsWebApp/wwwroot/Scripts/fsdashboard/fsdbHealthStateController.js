@@ -5,10 +5,10 @@
         .module('app-fsDashboard')
         .controller('fsdbHealthStateController', fsdbHealthStateController);
 
-    fsdbHealthStateController.$inject = ['$http', '$filter', '$httpParamSerializer', "NgTableParams", "apiService"];
+    fsdbHealthStateController.$inject = ['$http', '$filter', '$httpParamSerializer','$httpParamSerializerJQLike', "NgTableParams", "apiService"];
 
     //function fsdbController($location,$http) {
-    function fsdbHealthStateController($http, $filter, $httpParamSerializer, NgTableParams, apiService) {
+    function fsdbHealthStateController($http, $filter, $httpParamSerializer,$httpParamSerializerJQLike , NgTableParams, apiService) {
         /* jshint validthis:true */
         var vm = this;
 
@@ -120,6 +120,7 @@
         function renderedSelect($scope, row) {
             //debugger;
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+            if (!row[this.field]) return "";
 
             var optionsplit = row[this.field].split(';');
             //console.log("optionsplit" + optionsplit);
@@ -170,11 +171,22 @@
             console.log("call ApiData");
             vm.ApiConfig.page = params.page();
             vm.ApiConfig.pagesize = params.count();
+            //console.log("unescape($httpParamSerializer(vm.Filter)" + unescape($httpParamSerializer(vm.Filter)));
+            //console.log("$httpParamSerializer(vm.Filter)" + $httpParamSerializer(vm.Filter));
+
+            //console.log("escape($httpParamSerializer(vm.Filter)" + escape($httpParamSerializer(vm.Filter)));
+            //console.log("$httpParamSerializerJQLike(vm.Filter)" + $httpParamSerializerJQLike(vm.Filter));
+            //console.log("unescape($httpParamSerializerJQLike(vm.Filter)" + unescape($httpParamSerializerJQLike(vm.Filter)));
+            //var strt = [];
+            //for (var p in vm.Filter)
+            //    strt.push(encodeURIComponent(p) + "=" + encodeURIComponent(vm.Filter[p]));
+            //console.log(strt.join("&"));
+
 
             return apiService.query({
                 module: 'healthstate',
-                query: unescape($httpParamSerializer(vm.Filter)),
-                config: unescape($httpParamSerializer(vm.ApiConfig)),
+                query: $httpParamSerializerJQLike(vm.Filter),
+                config: $httpParamSerializerJQLike(vm.ApiConfig),
             }, function (data, headersGetter) {
                 try {
                     var pagination =

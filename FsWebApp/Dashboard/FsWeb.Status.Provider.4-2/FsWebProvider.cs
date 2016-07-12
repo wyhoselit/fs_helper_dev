@@ -18,9 +18,8 @@ using Timer = System.Timers.Timer;
 
 namespace FsWeb.Status.Provider
 {
-    #region
 
-    
+    #region
 
     #endregion
 

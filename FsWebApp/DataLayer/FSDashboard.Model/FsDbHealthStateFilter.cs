@@ -35,8 +35,12 @@ namespace FsDashboard.Model
 
         private string _search;
 
+        private string _title;
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string Title { get; set; }
+        public string Title {
+            get { return _title; }
+            set { _title = value.UrlUnescape(); }
+        }
 
         /// <summary>
         ///     Gets or sets the modifi date range.
@@ -66,7 +70,7 @@ namespace FsDashboard.Model
             }
             set
             {
-                _search = value;
+                _search = value.UrlUnescape(); ;
             }
         }
 
@@ -76,7 +80,7 @@ namespace FsDashboard.Model
             }
             set
             {
-                _search = value;
+                _search = value.UrlUnescape(); ;
             }
         }
 

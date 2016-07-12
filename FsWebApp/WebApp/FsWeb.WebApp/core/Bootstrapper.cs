@@ -2,6 +2,7 @@
 using System.Diagnostics;
 using System.Reflection;
 using Foreshow.Helper;
+using Foreshow.Helper.Repository.Entity;
 using FsWeb.Repository;
 using FsWeb.WebApp.Helpers;
 using log4net;
@@ -12,7 +13,6 @@ using Nancy.Conventions;
 using Nancy.Diagnostics;
 using Nancy.Json;
 using Nancy.TinyIoc;
-using Foreshow.Helper.Repository.Entity;
 
 namespace fsWeb.WebApp.Core
 {
@@ -24,6 +24,8 @@ namespace fsWeb.WebApp.Core
     public class Bootstrapper : DefaultNancyBootstrapper
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private AmbientDbContextLocator _ambientDbContextLocator = new AmbientDbContextLocator();
+        private DbContextScopeFactory _dbContextScopyFactory = new DbContextScopeFactory();
         // The bootstrapper enables you to reconfigure the composition of the framework,
         // by overriding the various methods and properties.
         // For more information https://github.com/NancyFx/Nancy/wiki/Bootstrapper
@@ -33,8 +35,6 @@ namespace fsWeb.WebApp.Core
         //http://colinmackay.scot/2013/05/02/configuring-the-nancy-to-use-views-in-a-separate-assembly/
 
         private IFsDashboardRepository _fsdbRepo;
-        private DbContextScopeFactory  _dbContextScopyFactory = new DbContextScopeFactory();
-        private AmbientDbContextLocator _ambientDbContextLocator = new AmbientDbContextLocator();
 
         protected override IRootPathProvider RootPathProvider
         {
@@ -59,6 +59,7 @@ namespace fsWeb.WebApp.Core
             }
         }
 #endif
+
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
             //https://github.com/OmniSharp/omnisharp-server/blob/master/OmniSharp/Bootstrapper.cs
@@ -75,9 +76,9 @@ namespace fsWeb.WebApp.Core
                     Logger.Error("Nancy Error", ex);
                     return null;
                 });
-            
+
             XmlConfigurator.Configure();
-            
+
             _fsdbRepo.StartUpdateCache();
 
 
@@ -88,7 +89,6 @@ namespace fsWeb.WebApp.Core
             //Elmahlogging.Enable(pipelines, "elmah");
             //Elmahlogging.Enable(pipelines, "elmah", new[] { "administrator" });
             //Elmahlogging.Enable(pipelines, "elmah", new string[0], new HttpStatusCode[] { HttpStatusCode.NotFound, HttpStatusCode.InsufficientStorage, });
-
         }
 
         public Response LogRequest(NancyContext ctx)
@@ -98,7 +98,7 @@ namespace fsWeb.WebApp.Core
             //    ctx.Request.Method, 
             //    ctx.Request.Path,
             //    (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty())? Uri.UnescapeDataString(ctx.Request.Url.Query) : "");
-            
+
             //if (ctx.Request.Form != null)
             //    Logger.Debug("Form: " + ctx.Request.Form.ToJsonNullIgnore());
             //Logger.Debug("************ Headers ************");
@@ -140,11 +140,12 @@ namespace fsWeb.WebApp.Core
                 var stopWatch = (Stopwatch) ctx.Items["stopwatch"];
                 stopWatch.Stop();
                 Logger.DebugFormat("Request: {0}{1} [{2} ms]",
-                ctx.Request.Path,
-                (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty()) ? Uri.UnescapeDataString(ctx.Request.Url.Query) : "",
-                stopWatch.ElapsedMilliseconds
-                );
-                
+                    ctx.Request.Path,
+                    (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty())
+                        ? Uri.UnescapeDataString(ctx.Request.Url.Query)
+                        : "",
+                    stopWatch.ElapsedMilliseconds
+                    );
             }
         }
 
@@ -179,7 +180,7 @@ namespace fsWeb.WebApp.Core
             _fsdbRepo = new FsDashboardRepository(webAppRepo);
             container.Register<IWebAppRepository>((c, p) => webAppRepo);
             container.Register((c, p) => _fsdbRepo);
-           
+
 
             //http://www.philhack.com/wire-up-log4net-to-nancy/
             container.Register(typeof (ILog), (c, p) => LogManager.GetLogger(typeof (Bootstrapper)));

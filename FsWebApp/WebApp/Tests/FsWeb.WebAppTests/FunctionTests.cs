@@ -1,5 +1,7 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nancy;
+using Nancy.Helpers;
 
 namespace FsWeb.WebAppTests
 {
@@ -16,6 +18,19 @@ namespace FsWeb.WebAppTests
     [TestClass]
     public class FunctionTests
     {
+        [TestMethod]
+        public async Task TestEncode()
+        {
+            var val = "%E8%B3%87%E6%96%99%E5%BA%AB%E5%A4%A7%E5%B0%8F%E9%9B%86";
+            Console.WriteLine(HttpUtility.UrlDecode(val));
+            Console.WriteLine(Uri.UnescapeDataString(val));
+            Console.WriteLine(Uri.UnescapeDataString(Uri.UnescapeDataString(val)));
+            string t = null;
+
+            Console.WriteLine(t.UrlUnescape());
+            Console.WriteLine("%E8%B3%87%E6%96%99%E5%BA%AB%E5%A4%A7%E5%B0%8F%E9%9B%86%E5%90%88".UrlUnescape());
+        }
+
         [TestMethod]
         public async Task TestMatch()
         {

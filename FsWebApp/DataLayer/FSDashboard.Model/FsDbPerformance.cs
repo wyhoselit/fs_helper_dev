@@ -7,11 +7,14 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using Foreshow.Helper;
+
 namespace FsDashboard.Model
 {
     #region
 
-    using System;
+    
 
     #endregion
 
@@ -21,11 +24,22 @@ namespace FsDashboard.Model
     [Serializable]
     public class FsDbPerformance : DashboardData
     {
-        public string ObjectName { get; set; }
+        private string _objectName;
+        private string _unit;
+
+        public string ObjectName
+        {
+            get { return _objectName; }
+            set { _objectName = value.UrlUnescape(); }
+        }
 
         /// <summary>
         ///     Gets or sets the unit.
         /// </summary>
-        public string Unit { get; set; }
+        public string Unit
+        {
+            get { return _unit; }
+            set { _unit = value.UrlUnescape(); }
+        }
     }
 }

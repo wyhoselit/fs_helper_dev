@@ -7,10 +7,10 @@
         .module('app-fsDashboard')
         .controller('fsdbPerformanceController', fsdbPerformanceController);
 
-    fsdbPerformanceController.$inject = ['$http', '$filter', '$httpParamSerializer','$alert', "NgTableParams", "apiService"];
+    fsdbPerformanceController.$inject = ['$http', '$filter', '$httpParamSerializerJQLike', '$alert', "NgTableParams", "apiService"];
 
     //function fsdbController($location,$http) {
-    function fsdbPerformanceController($http, $filter,$httpParamSerializer,$alert, NgTableParams, apiService) {
+    function fsdbPerformanceController($http, $filter, $httpParamSerializerJQLike, $alert, NgTableParams, apiService) {
         /* jshint validthis:true */
         var vm = this;
 
@@ -187,8 +187,8 @@
 
             return apiService.query({
                 module: 'performance',
-                query: unescape($httpParamSerializer(vm.Filter)),
-                config: unescape($httpParamSerializer(vm.ApiConfig)),
+                query: $httpParamSerializerJQLike(vm.Filter),
+                config: $httpParamSerializerJQLike(vm.ApiConfig),
             }, function (data, headersGetter) {
                 try {
                     var pagination =
