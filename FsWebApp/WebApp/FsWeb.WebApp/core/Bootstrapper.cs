@@ -94,10 +94,10 @@ namespace fsWeb.WebApp.Core
         public Response LogRequest(NancyContext ctx)
         {
             //Logger.Debug("************ Request ************");
-            Logger.Debug("Request: {0} - {1}{2}".FormatString(
-                ctx.Request.Method, 
-                ctx.Request.Path,
-                (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty())? ctx.Request.Url.Query: ""));
+            //Logger.DebugFormat("Request: {0} - {1}{2}",
+            //    ctx.Request.Method, 
+            //    ctx.Request.Path,
+            //    (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty())? Uri.UnescapeDataString(ctx.Request.Url.Query) : "");
             
             //if (ctx.Request.Form != null)
             //    Logger.Debug("Form: " + ctx.Request.Form.ToJsonNullIgnore());
@@ -139,7 +139,12 @@ namespace fsWeb.WebApp.Core
             {
                 var stopWatch = (Stopwatch) ctx.Items["stopwatch"];
                 stopWatch.Stop();
-                Logger.Debug(ctx.Request.Path + " " + stopWatch.ElapsedMilliseconds + "ms");
+                Logger.DebugFormat("Request: {0} - {1}:{2} ms",
+                ctx.Request.Path,
+                (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty()) ? Uri.UnescapeDataString(ctx.Request.Url.Query) : "",
+                stopWatch.ElapsedMilliseconds
+                );
+                
             }
         }
 
