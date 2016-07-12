@@ -94,17 +94,11 @@ namespace fsWeb.WebApp.Core
         public Response LogRequest(NancyContext ctx)
         {
             //Logger.Debug("************ Request ************");
-            Logger.Debug("Request: {0} - {1}".FormatString(ctx.Request.Method, ctx.Request.Path));
-
-            try
-            {
-                if (ctx.Request.Url != null && ctx.Request.Url.Query.IsEmpty())
-                    Logger.Debug("Query: " + ctx.Request.Url.Query);
-            }
-            catch (Exception exp)
-            {
-                Logger.Debug("query log error", exp);
-            }
+            Logger.Debug("Request: {0} - {1}{2}".FormatString(
+                ctx.Request.Method, 
+                ctx.Request.Path,
+                (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty())? ctx.Request.Url.Query: ""));
+            
             //if (ctx.Request.Form != null)
             //    Logger.Debug("Form: " + ctx.Request.Form.ToJsonNullIgnore());
             //Logger.Debug("************ Headers ************");
