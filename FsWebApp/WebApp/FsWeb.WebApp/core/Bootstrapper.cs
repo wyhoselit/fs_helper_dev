@@ -139,7 +139,7 @@ namespace fsWeb.WebApp.Core
             {
                 var stopWatch = (Stopwatch) ctx.Items["stopwatch"];
                 stopWatch.Stop();
-                Logger.DebugFormat("Request: {0} - {1}:{2} ms",
+                Logger.DebugFormat("Request: {0}{1} [{2} ms]",
                 ctx.Request.Path,
                 (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty()) ? Uri.UnescapeDataString(ctx.Request.Url.Query) : "",
                 stopWatch.ElapsedMilliseconds
