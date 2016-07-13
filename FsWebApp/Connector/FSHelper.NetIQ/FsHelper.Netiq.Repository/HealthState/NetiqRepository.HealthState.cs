@@ -32,6 +32,7 @@
         {
             var stateDataViews = new NetiqHealthStateDataViews();
             var perfData = await GetAllPerformanceDataViewsFromCacheAsync();
+            if (perfData.IsNull()) return stateDataViews;
 
             //up-down
             stateDataViews.AddRange(

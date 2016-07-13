@@ -24,7 +24,7 @@
         {
             try
             {
-                if (filter.IsNull())
+                if (filter.IsNull() || perfDataViews.IsNull())
                 {
                     return perfDataViews;
                 }
@@ -44,7 +44,7 @@
         {
             try
             {
-                if (filter.IsNull())
+                if (filter.IsNull() || perfDataViews.IsNull())
                 {
                     return perfDataViews;
                 }

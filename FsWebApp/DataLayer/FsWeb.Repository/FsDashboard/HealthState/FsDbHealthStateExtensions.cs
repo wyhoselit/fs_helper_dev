@@ -105,7 +105,18 @@
         /// </returns>
         public static List<FsHealthStateView> ToFsHealthStateViews(this FsDbHealthStateList stateList)
         {
-            return stateList.Select(s => s.ToFsHealthStateView()).ToList();
+            try
+            {
+                if (stateList == null) return new List<FsHealthStateView>();
+
+                return stateList.Select(s => s.ToFsHealthStateView()).ToList();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ToFsHealthStateViews Error", exp);
+                return new List<FsHealthStateView>();
+            }
+           
         }
 
         /// <summary>
@@ -120,60 +131,72 @@
         /// </returns>
         public static FsHealthStateView ToFsHealthStateView(this FsDbHealthState healthState)
         {
-            var config = FsDashboardRepository.FsDbConfig;
-
-            var alertStateColor = config[AlertState.Unknown + "Color"];
-            if (healthState.AlertState.HasValue)
+            try
             {
-                try
-                {
-                    alertStateColor = config[healthState.AlertState.Value + "Color"];
-                }
-                catch (Exception)
-                {
-                }
-            }
+                if(healthState.IsNull()) return new FsHealthStateView();
 
-            return new FsHealthStateView
-                       {
-                           Group = healthState.Group,
-                           AlertState =
-                               healthState.AlertState.HasValue
-                                   ? (int)healthState.AlertState.Value
-                                   : (int)AlertState.Unknown,
-                            AlertStateDesc = healthState.AlertState.HasValue ? healthState.AlertState.ToString(): string.Empty,
-                           AlertStateColor = alertStateColor,
-                           Value =
-                               healthState.AlertState.HasValue
-                                   ? (int)healthState.AlertState.Value
-                                   : (int)AlertState.Unknown,
-                           Description = healthState.Description,
-                           DisplayName = healthState.DisplayName,
-                           Host = healthState.Host,
-                           FullName = healthState.FullName,
-                           HostAlias = healthState.HostAlias,
-                           HostPath = healthState.HostPath,
-                           IsAvailable = healthState.IsAvailable,
-                           IsAvailableColor =
-                               healthState.IsAvailable.Value
-                                   ? config.ContainsKey("notAvailableColor")
-                                         ? config["notAvailableColor"]
-                                         : Color.CadetBlue.HtmlColor()
-                                   : "",
-                           InMaintenance = healthState.InMaintenance,
-                           InMaintenanceColor =
-                               healthState.InMaintenance.Value
-                                   ? config.ContainsKey("notAvailableColor")
-                                         ? config["MaintenanceColor"]
-                                         : Color.CornflowerBlue.HtmlColor()
-                                   : "",
-                           IsHidden = false,
-                           ModificationTime = healthState.ModificationTime,
-                           RawData = healthState.RawData,
-                           MonitorName = healthState.RuleName,
-                           Url = healthState.Url,
-                           SourceConnector = healthState.SourceConnector
-                       };
+                var config = FsDashboardRepository.FsDbConfig;
+
+                var alertStateColor = config[AlertState.Unknown + "Color"];
+                if (healthState.AlertState.HasValue)
+                {
+                    try
+                    {
+                        alertStateColor = config[healthState.AlertState.Value + "Color"];
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+
+                return new FsHealthStateView
+                {
+                    Group = healthState.Group,
+                    AlertState =
+                                   healthState.AlertState.HasValue
+                                       ? (int)healthState.AlertState.Value
+                                       : (int)AlertState.Unknown,
+                    AlertStateDesc = healthState.AlertState.HasValue ? healthState.AlertState.ToString() : string.Empty,
+                    AlertStateColor = alertStateColor,
+                    Value =
+                                   healthState.AlertState.HasValue
+                                       ? (int)healthState.AlertState.Value
+                                       : (int)AlertState.Unknown,
+                    Description = healthState.Description,
+                    DisplayName = healthState.DisplayName,
+                    Host = healthState.Host,
+                    FullName = healthState.FullName,
+                    HostAlias = healthState.HostAlias,
+                    HostPath = healthState.HostPath,
+                    IsAvailable = healthState.IsAvailable,
+                    IsAvailableColor =
+                                   healthState.IsAvailable.Value
+                                       ? config.ContainsKey("notAvailableColor")
+                                             ? config["notAvailableColor"]
+                                             : Color.CadetBlue.HtmlColor()
+                                       : "",
+                    InMaintenance = healthState.InMaintenance,
+                    InMaintenanceColor =
+                                   healthState.InMaintenance.Value
+                                       ? config.ContainsKey("MaintenanceColor")
+                                             ? config["MaintenanceColor"]
+                                             : Color.CornflowerBlue.HtmlColor()
+                                       : "",
+                    IsHidden = false,
+                    ModificationTime = healthState.ModificationTime,
+                    RawData = healthState.RawData,
+                    MonitorName = healthState.RuleName,
+                    Url = healthState.Url,
+                    SourceConnector = healthState.SourceConnector
+                };
+            }
+            catch (Exception exp)
+            {
+                Logger.Info("healthState: " + healthState.ToJson());
+                Logger.Error("ToFsHealthStateView Error" , exp);
+                return new FsHealthStateView(); 
+            }
+            
         }
 
         public static FsDbHealthStateList Except(this FsDbHealthStateList stateList, FsDbHealthStateFilter filter)
