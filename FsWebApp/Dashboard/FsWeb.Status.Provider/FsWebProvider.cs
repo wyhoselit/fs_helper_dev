@@ -62,7 +62,7 @@ namespace FsWeb.Status.Provider
         public FsWebProvider()
         {
             _updateRate = 10;
-            _webApiCacheSec = 60;
+            _webApiCacheSec = 19;
 
             //read config.
             try

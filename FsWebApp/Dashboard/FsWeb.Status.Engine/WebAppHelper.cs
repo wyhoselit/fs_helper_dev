@@ -134,7 +134,10 @@ namespace FsWeb.Status.Engine
                             }
                             else
                             {
-                                Logger.Warn(valueKey + " not Found");
+                                Logger.WarnFormat("{0}: key:{1} not Found\n{2}",
+                                    statusUrl.GetRequestId(),
+                                    valueKey,
+                                    result.Data.ToString());
                             }
                         }
                         var returnData = new StatusDataItem {TimeStamp = dataItem.TimeStamp};

@@ -19,7 +19,7 @@
         WebAppRepositoryConfig Configuration { get; }
 
         OperationStatus SaveWebAppRepositoryConfig(WebAppRepositoryConfig webAppConfig);
-
+        OperationStatus SaveDbChanges();
 
         List<WebAppRepositoryConfig> GetAllRepositoryConfigsScope();
         WebAppRepositoryConfig GetRepositoryConfigScope();

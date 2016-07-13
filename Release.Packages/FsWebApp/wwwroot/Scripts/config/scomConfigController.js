@@ -54,7 +54,7 @@
         //http://stackoverflow.com/questions/33526505/return-data-from-angular-strap-modal
 
         vm.newScom = {
-            cacheDatabaseMinute: 3
+            cacheDatabaseMinute: 2
         };
         vm.showAddModal = function (scomConfig) {
 
@@ -65,7 +65,7 @@
                     debugger;
                     vm.ScomConfigs.push(result);
                     vm.newScom = {
-                        cacheDatabaseMinute: 3
+                        cacheDatabaseMinute: 2
                     };
                 }
             }

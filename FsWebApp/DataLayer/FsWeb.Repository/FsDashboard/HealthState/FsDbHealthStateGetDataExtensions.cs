@@ -99,6 +99,8 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                             dataList.AddRange(task.Result);
                         }
                     }
+                    var saveDb = webAppRepo.SaveDbChanges();
+                    Logger.DebugFormat("GetAllFsDbHealthStateFromRepoAsync SaveChange: #{0}", saveDb.RecordsAffected );
                 }
                 catch (Exception exp)
                 {

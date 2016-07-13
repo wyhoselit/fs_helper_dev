@@ -27,5 +27,6 @@
         OperationStatus GetNagiosConfigConnectionState(int configId);
 
         OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfigView connectorConfig);
+        
     }
 }

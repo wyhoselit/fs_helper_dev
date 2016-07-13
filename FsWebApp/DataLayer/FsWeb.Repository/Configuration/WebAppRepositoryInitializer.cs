@@ -64,7 +64,7 @@
                         Value = "FsDashboard",
                         UpdateOn = DateTime.Now
                     },
-                new FsDashboardConfig { Name = "RepoCacheMinute".ToLower(), Value = "2", UpdateOn = DateTime.Now },
+                new FsDashboardConfig { Name = "RepoCacheMinute".ToLower(), Value = "1", UpdateOn = DateTime.Now },
                 new FsDashboardConfig
                     {
                         Name = "Version".ToLower(),
@@ -77,7 +77,7 @@
                         Value = false.ToString(),
                         UpdateOn = DateTime.Now
                     },
-                new FsDashboardConfig { Name = "AutoUpdateRateSec".ToLower(), Value = "60", UpdateOn = DateTime.Now },
+                new FsDashboardConfig { Name = "AutoUpdateRateSec".ToLower(), Value = "40", UpdateOn = DateTime.Now },
                 new FsDashboardConfig { Name = "OnLineColor".ToLower(), Value = Color.LimeGreen.HtmlColor() },
                 new FsDashboardConfig { Name = "CriticalColor".ToLower(), Value = Color.MediumVioletRed.HtmlColor() },
                 new FsDashboardConfig { Name = "WarningColor".ToLower(), Value = Color.DarkOrange.HtmlColor() },

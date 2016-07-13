@@ -4,6 +4,7 @@ using System.IO;
 using System.Reflection;
 using System.Threading;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using Foreshow.Helper.Repository;
 using Foreshow.Helper.Repository.Entity;
 using FsWeb.Models;
@@ -44,6 +45,15 @@ namespace FsWeb.Repository
             // AutoMapperConfiguration.Configuration();
             _configuration = configuration;
         }
+
+
+        public OperationStatus SaveDbChanges()
+        {
+            var opStatus = new OperationStatus { Status = true };
+            opStatus.RecordsAffected = DataContext.SaveChanges();
+            return opStatus;
+        }
+
 
 
         public WebAppRepository(string dbPath)

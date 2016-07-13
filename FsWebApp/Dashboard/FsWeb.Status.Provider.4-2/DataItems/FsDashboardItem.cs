@@ -93,7 +93,7 @@ namespace FsWeb.Status.Provider.DataItems
                 var currentJson = Value.ToJsonNullIgnore();
                 if (currentJson.HashSha1() != dataItemJson.HashSha1())
                 {
-                    Logger.Debug(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
+                    //Logger.Debug(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
                     isModified = true;
                 }
 
@@ -105,8 +105,9 @@ namespace FsWeb.Status.Provider.DataItems
                 //this.DisplayName = dataItem.DisplayName;
                 //demo if same datetime not update value.
                 TimeStamp = DateTime.Now; //dataItem.TimeStamp;
-
-                return isModified;
+                //todo: no value change ?
+                //return isModified;
+                return true;
             }
             catch (Exception exp)
             {
