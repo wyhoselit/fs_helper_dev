@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
@@ -47,7 +48,12 @@ namespace FsWeb.Repository.Netiq.Helpers
                     using (var netiqRepo = new NetiqRepository(_configuration))
                     {
                         var perfData = await netiqRepo.GetPerformanceDataViewsAsync(filters);
-                        return perfData.ToFsDbPerformanceList(_configuration);
+                        var dbPerfList = perfData.ToFsDbPerformanceList(_configuration);
+                        Logger.DebugFormat("NetiIQ GetAllPerformanceAsync From {0}: # {1} Memory Cache Until: {2}",
+                                        _configuration.ConfigId(),
+                                        dbPerfList?.Count,
+                                        DateTime.Now.Add(_configuration.CacheDatabaseTime));
+                        return dbPerfList;
                     }
                 },
                 GetType().FullName + _configuration.ConfigId() + filters.ToJsonNullIgnore(),

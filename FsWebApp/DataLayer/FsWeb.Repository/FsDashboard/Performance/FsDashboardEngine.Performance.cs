@@ -31,11 +31,15 @@ namespace FsWeb.Repository.Helpers
                     _cacheData.GetOrSet(
                         () =>
                         {
+                            //Logger.DebugFormat("GetAllFsDbPerformanceList {0} Memory Cache Until: {1} ",
+                            //     this.GetType().FullName ,
+                            //     DateTime.Now.Add(_configuration.CacheRepoTime)
+                            //     );
                             return
                                 AsyncHelper.RunSync(
                                     () => GetFsDbPerformanceFromSqliteCacheAsync());
                         },
-                        GetType().FullName,
+                        GetType().FullName + "GetAllFsDbPerformanceList",
                         _configuration.CacheRepoTime);
 
                 if (cacheData.IsNull())
@@ -72,6 +76,13 @@ namespace FsWeb.Repository.Helpers
                 () =>
                 {
                     var perfList = GetAllFsDbPerformanceList; // may be null
+
+                    //Logger.DebugFormat("FsDbPerformanceFilter {0} Memory Cache Until: {1} ",
+                    //             GetType().FullName + filters.ToJsonNullIgnore(),
+                    //             DateTime.Now.Add(_configuration.CacheRepoTime)
+                    //             );
+
+
                     if (perfList.IsNull())
                     {
                         return new FsDbPerformanceList();
@@ -122,8 +133,12 @@ namespace FsWeb.Repository.Helpers
                 return await _sqLiteCache.GetAsync(
                     async () =>
                     {
+                        Logger.DebugFormat("GetFsDbPerformanceUpdateAsync {0} Sqlite Cache Until: {1} ",
+                                 "AllFsDbPerformances",
+                                 DateTime.Now.Add(_configuration.CacheRepoTime)
+                                 );
+
                         isDataChanged = true;
-                        Logger.Debug("Get GetFsDbPerformanceUpdateAsync.");
                         return await _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
                     },
                     "AllFsDbPerformances",

@@ -68,7 +68,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                     var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectHealthState)
                     )
                 {
-                    Logger.Debug("Get HealthState From ".Add(nagiosConnector.ConfigId));
+                    Logger.Debug("Get Nagios HealthState From ".Add(nagiosConnector.ConfigId));
                     allTask.Add(nagiosConnector.GetDbHealthStateListAsync(webAppRepo));
                 }
 
@@ -76,7 +76,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                     var connector in
                         webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectHealthState))
                 {
-                    Logger.Debug("Get HealthState From ".Add(connector.ConfigId()));
+                    Logger.Debug("Get Scom HealthState From ".Add(connector.ConfigId()));
                     allTask.Add(connector.GetDbHealthStateListAsync(webAppRepo));
                 }
 
@@ -84,7 +84,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                     var connector in
                         webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectHealthState))
                 {
-                    Logger.Debug("Get HealthState From ".Add(connector.ConfigId()));
+                    Logger.Debug("Get Netiq HealthState From ".Add(connector.ConfigId()));
                     allTask.Add(connector.GetDbHealthStateListAsync(webAppRepo));
                 }
 

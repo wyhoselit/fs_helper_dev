@@ -61,7 +61,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             return _cacheData.GetOrSet(
                 () =>
                     {
-                        var config = webAppRepo.GetFsDashboardConfigCache();
+                        var config = webAppRepo.GetFsDashboardConfig();
                         if (config.Any())
                         {
                             return new DashboardConfiguration

@@ -18,10 +18,10 @@ namespace FsWeb.Repository.Scom.Helpers
     {
         public FsDbPerformanceList GetAllScomPerformance(List<ScomPerformanceDataFilter> filters)
         {
-            using (var scomRepo = new ScomRepository(_configuartion))
+            using (var scomRepo = new ScomRepository(_configuration))
             {
                 var scomPerfData = scomRepo.GetPerformanceDataViews(filters);
-                return scomPerfData.ToFsDbPerformanceList(_configuartion);
+                return scomPerfData.ToFsDbPerformanceList(_configuration);
             }
         }
 
@@ -35,15 +35,19 @@ namespace FsWeb.Repository.Scom.Helpers
             return await _cacheMemory.GetAsync(
                 async () =>
                 {
-                    using (var scomRepo = new ScomRepository(_configuartion))
+                    using (var scomRepo = new ScomRepository(_configuration))
                     {
                         try
                         {
                             var scomPerfData = await scomRepo.GetPerformanceDataViewsAsync(filters);
-                            if (scomPerfData.IsNotNull())
-                            {
-                                return scomPerfData.ToFsDbPerformanceList(_configuartion);
-                            }
+                            var fsPerf = scomPerfData?.ToFsDbPerformanceList(_configuration);
+                            
+                            Logger.DebugFormat("GetAllScomPerformanceAsync From {0}: # {1} Memory Cache Until: {2}",
+                                        _configuration.GetConfigId(),
+                                        fsPerf?.Count,
+                                        DateTime.Now.Add(_configuration.CacheDatabaseTime));
+                            return fsPerf;
+
                         }
                         catch (Exception exp)
                         {
@@ -52,27 +56,27 @@ namespace FsWeb.Repository.Scom.Helpers
                         return null;
                     }
                 },
-                GetType().FullName + _configuartion.GetConfigId() + filters.ToJsonNullIgnore()
-                , _configuartion.CacheDatabaseTime
+                GetType().FullName + _configuration.GetConfigId() + filters.ToJsonNullIgnore()
+                , _configuration.CacheDatabaseTime
                 );
         }
 
         public FsDbPerformanceList GetAllScomPerformance()
         {
             //return AsyncHelper.RunSync(() => GetAllScomPerformanceAsync())
-            using (var scomRepo = new ScomRepository(_configuartion))
+            using (var scomRepo = new ScomRepository(_configuration))
             {
                 var scomPerfData = scomRepo.GetPerformanceDataViews();
-                return scomPerfData.ToFsDbPerformanceList(_configuartion);
+                return scomPerfData.ToFsDbPerformanceList(_configuration);
             }
         }
 
         public FsDbPerformanceList GetAllScomPerformance(ScomPerformanceDataFilter filter)
         {
-            using (var scomRepo = new ScomRepository(_configuartion))
+            using (var scomRepo = new ScomRepository(_configuration))
             {
                 var scomPerfData = scomRepo.GetPerformanceDataViews(filter);
-                return scomPerfData.ToFsDbPerformanceList(_configuartion);
+                return scomPerfData.ToFsDbPerformanceList(_configuration);
             }
         }
     }

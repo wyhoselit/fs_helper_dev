@@ -1,4 +1,6 @@
-﻿namespace FsHelper.Netiq.Repository
+﻿using System;
+
+namespace FsHelper.Netiq.Repository
 {
     #region
 
@@ -84,6 +86,12 @@
                     {
                         var asyncData = AsyncHelper.RunSync<NetiqHealthStateDataViews>(
                             () => this.GetHealthStateDataViewsAsync(filters));
+                        //Logger.DebugFormat("Netiq GetHealthStateDataViews {0} Memory Cache Until: {1} ",
+                        //            this.GetType().FullName + filters.ToJsonNullIgnore()
+                        //                + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
+                        //        DateTime.Now.Add(_cacheTimeSpan)
+                        //        );
+
                         return asyncData;
                     },
                     this.GetType().FullName + filters.ToJsonNullIgnore()

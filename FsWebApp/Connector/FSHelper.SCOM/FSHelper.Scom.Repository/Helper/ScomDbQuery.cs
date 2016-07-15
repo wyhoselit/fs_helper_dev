@@ -147,9 +147,14 @@
 
                             string mgVersion =
                                 DataContext.MomManagementGroupInfo.Select(v => v.DBVersion).FirstOrDefault();
+                            Logger.DebugFormat("GetRelationshipGenericViewsAsync {0} Memory Cache Until: {1} ",
+                                  this.GetType().FullName,
+                               DateTime.Now.Add(_cacheTimeSpan)
+                               );
 
                             try
                             {
+                                
                                 if (mgVersion.Match("^6.1.*"))
                                 {
                                     var query = @"SELECT   
@@ -201,6 +206,7 @@
                                                                                                     (SELECT     DerivedManagedTypeId 
                                                                                                       FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
                                                                    GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
+                                    
 
                                     return
                                         DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query)

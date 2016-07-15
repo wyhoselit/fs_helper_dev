@@ -80,7 +80,14 @@ namespace FsWeb.Status.Engine
 
             return
                 _cacheData.GetOrSet(
-                    () => { return statusUrl.BaseUrl.GetAsyncOperationStatus(statusUrl.Query).Result; },
+                    () =>
+                    {
+                        Logger.DebugFormat("GetServerData {0} Memory Cache Until: {1} ",
+                                   statusUrl.GetRequestId(),
+                               DateTime.Now.Add(_cacheTime)
+                               );
+                        return statusUrl.BaseUrl.GetAsyncOperationStatus(statusUrl.Query).Result;
+                    },
                     statusUrl.GetRequestId(),
                     _cacheTime);
         }

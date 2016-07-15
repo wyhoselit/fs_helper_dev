@@ -33,11 +33,17 @@ namespace FsWeb.Repository.Helpers
                     _cacheData.GetOrSet(
                         () =>
                         {
+                            //Logger.DebugFormat("GetAllFsDbHealthStateList {0} Memory Cache Until: {1} ",
+                            //    this.GetType().FullName,
+                            //     DateTime.Now.Add(_configuration.CacheRepoTime)
+                            //     );
+
                             return
                                 AsyncHelper.RunSync(
                                     () => this.GetFsDbHealthStateFromSqliteCacheAsync());
+
                         },
-                        this.GetType().FullName,
+                        this.GetType().FullName + ".GetAllFsDbHealthStateList",
                         this._configuration.CacheRepoTime);
                 if (cacheData.IsNull())
                 {
@@ -84,6 +90,10 @@ namespace FsWeb.Repository.Helpers
                             Logger.Warn("FsDbHealthStateFilter No data found?".Add(filters.ToJsonNullIgnore()));
                         }
                     }
+                    //Logger.DebugFormat("GetAllFsDbHealthStateList {0} Memory Cache Until: {1} ",
+                    //            "FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
+                    //             DateTime.Now.Add(_configuration.CacheRepoTime)
+                    //             );
 
                     return stateList;
                 },
@@ -107,7 +117,15 @@ namespace FsWeb.Repository.Helpers
             FsDbHealthStateList healthStateList,
             FsDbHealthStateFilter filter)
         {
-            return _cacheData.GetOrSet(() => healthStateList.Filter(filter), filter, this._configuration.CacheRepoTime);
+            return _cacheData.GetOrSet(() =>
+            {
+                //Logger.DebugFormat("FsDbHealthStateFilter {0} Memory Cache Until: {1} ",
+                //                 this.GetType().FullName + filter.ToJson(),
+                //                 DateTime.Now.Add(_configuration.CacheRepoTime)
+                //                 );
+                return healthStateList.Filter(filter);
+            }, this.GetType().FullName+ filter.ToJson(), 
+            this._configuration.CacheRepoTime);
         }
 
         public async Task<FsDbHealthStateList> GetFsDbHealthStateFromUpdateAsync()
@@ -122,7 +140,11 @@ namespace FsWeb.Repository.Helpers
                    async () =>
                         {
                             this.isDataChanged = true;
-                            Logger.Debug("GetFsDbHealthStateFromUpdateAsync GetAsync");
+                            Logger.DebugFormat("GetFsDbHealthStateFromUpdateAsync {0} Sqlite Cache Until: {1} ",
+                                   "AllFsDbHealthStates",
+                               DateTime.Now.Add(_configuration.CacheRepoTime)
+                               );
+
                             return await _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
                         },
                     "AllFsDbHealthStates",

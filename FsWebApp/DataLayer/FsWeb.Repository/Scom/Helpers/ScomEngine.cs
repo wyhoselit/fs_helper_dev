@@ -15,7 +15,7 @@ namespace FsWeb.Repository.Scom.Helpers
     public partial class ScomEngine
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private readonly ScomConfiguration _configuartion;
+        private readonly ScomConfiguration _configuration;
         private static readonly object _cacheLockObject = new object();
         private static readonly InMemoryCache _cacheMemory = new InMemoryCache();
 
@@ -32,12 +32,12 @@ namespace FsWeb.Repository.Scom.Helpers
                 throw new ArgumentException("Configuration null");
             }
             
-            _configuartion = configuration;
+            _configuration = configuration;
         }
 
         public virtual ScomConfiguration Configuration
         {
-            get { return _configuartion; }
+            get { return _configuration; }
         }
     }
 }

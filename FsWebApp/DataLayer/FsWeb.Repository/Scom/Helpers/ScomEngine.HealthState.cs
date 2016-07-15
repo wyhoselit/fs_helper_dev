@@ -24,18 +24,20 @@ namespace FsWeb.Repository.Scom.Helpers
 
         public async Task<FsDbHealthStateList> GetAllScomHealthStateAsync(List<ScomHealthStateDataFilter> filters)
         {
-            return await _cacheMemory.GetAsync(
+            var returnData = await _cacheMemory.GetAsync(
                 async () =>
                 {
-                    using (var scomRepo = new ScomRepository(_configuartion))
+                    using (var scomRepo = new ScomRepository(_configuration))
                     {
                         try
                         {
                             var scomData = await scomRepo.GetHealthStateDataViewsAsync(filters);
-                            if (scomData.IsNotNull())
-                            {
-                                return scomData.ToFsDbHealthStateList(_configuartion);
-                            }
+                            var fsHealthState = scomData?.ToFsDbHealthStateList(_configuration);
+                            Logger.DebugFormat("GetAllScomHealthStateAsync From {0}: # {1} Memory Cache Until: {2}",
+                                        _configuration.GetConfigId(),
+                                        fsHealthState?.Count,
+                                        DateTime.Now.Add(_configuration.CacheDatabaseTime));
+                            return fsHealthState;
                         }
                         catch (Exception exp)
                         {
@@ -44,9 +46,14 @@ namespace FsWeb.Repository.Scom.Helpers
                         return null;
                     }
                 },
-                GetType().FullName + _configuartion.GetConfigId() + filters.ToJsonNullIgnore(),
-                _configuartion.CacheDatabaseTime
+                GetType().FullName + _configuration.GetConfigId() + filters.ToJsonNullIgnore(),
+                _configuration.CacheDatabaseTime
                 );
+            Logger.DebugFormat("GetAllScomHealthStateAsync From {0}: # {1}",
+                _configuration.GetConfigId(),
+                returnData?.Count);
+            return returnData;
+
         }
 
         public FsDbHealthStateList GetAllScomHealthState()

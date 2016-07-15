@@ -30,9 +30,11 @@ namespace FsWeb.Repository
                     new Dictionary<string, string>(
                         DataContext.FsDashboardConfigs.ToDictionary(k => k.Name, k => k.Value),
                         StringComparer.OrdinalIgnoreCase);
+                _fsdashboardConfig = config;
             }
             catch (Exception exp)
             {
+                config = _fsdashboardConfig;
                 Logger.Error("GetFsDashboardConfig Error", exp);
             }
 

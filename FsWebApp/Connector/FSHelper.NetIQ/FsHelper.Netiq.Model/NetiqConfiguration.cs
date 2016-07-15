@@ -134,6 +134,14 @@ namespace FsHelper.Netiq.Model
             }
         }
 
+        public string GetConfigId()
+        {
+            return "{0}-{1}-{2}".FormatString(
+                       _netiqDb.DataSource,
+                       _netiqDb.Database,
+                       _netiqDb.UserName);
+        }
+
         #region PropertyChanged
 
         /// <summary>

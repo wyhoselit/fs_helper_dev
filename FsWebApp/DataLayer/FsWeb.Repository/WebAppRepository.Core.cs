@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data.SQLite;
 using System.IO;
 using System.Reflection;
@@ -20,6 +21,7 @@ namespace FsWeb.Repository
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly IAmbientDbContextLocator _ambientDbContextLocator;
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
+        private static Dictionary<string, string> _fsdashboardConfig = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         #region ctor Init
 

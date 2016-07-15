@@ -1,4 +1,6 @@
-﻿namespace FSHelper.Scom.Repository
+﻿using FSHelper.Scom.Repository.Helper;
+
+namespace FSHelper.Scom.Repository
 {
     #region
 
@@ -19,7 +21,14 @@
         public ScomPerformanceDataViews GetAllPerformanceDataViews()
         {
             return _cacheData.GetOrSet(
-                () => { return GetAllPerformanceDataViewsFromDb(); },
+                () =>
+                {
+                    Logger.DebugFormat("Scom GetAllPerformanceDataViews {0} Memory Cache Until: {1} ",
+                                   _scomConfiguration.GetConfigId(),
+                                DateTime.Now.Add(_cacheTimeSpan)
+                                );
+                    return GetAllPerformanceDataViewsFromDb();
+                },
                 this.GetType().FullName + GetSqlConnectionString,
                 _cacheTimeSpan);
         }
@@ -28,7 +37,14 @@
         {
             //http://stackoverflow.com/questions/32372167/convert-sql-server-query-to-linq-query/32372420#32372420
             return _sqLiteCache.GetOrSet(
-                () => { return GetAllPerformanceDataViewsFromDb(); },
+                () =>
+                {
+                    Logger.DebugFormat("Scom GetAllPerformanceDataViewsFromCache {0} Sqlite Cache Until: {1} ",
+                                 _scomConfiguration.GetConfigId(),
+                                DateTime.Now.Add(_cacheTimeSpan)
+                                );
+                    return GetAllPerformanceDataViewsFromDb();
+                },
                 this.GetType().FullName + GetSqlConnectionString,
                 _scomConfiguration.CacheDatabaseTime);
         }
@@ -48,6 +64,10 @@
                         {
                             perfDataDb = perfDataDb.Filter(filter);
                         }
+                        //Logger.DebugFormat("Scom GetPerformanceDataViews {0} Memory Cache Until: {1} ",
+                        //            this.GetType().FullName + filters.ToJsonNullIgnore() + GetSqlConnectionString,
+                        //        DateTime.Now.Add(_cacheTimeSpan)
+                        //        );
                         return perfDataDb;
                     },
                 this.GetType().FullName + filters.ToJsonNullIgnore() + GetSqlConnectionString,

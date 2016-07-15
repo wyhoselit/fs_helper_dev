@@ -18,7 +18,7 @@ namespace FsWeb.Repository.Netiq.Helpers
 
         public async Task<FsDbHealthStateList> GetAllHealthStateAsync(List<NetiqHealthStateDataFilter> filter)
         {
-            return await _cacheMemory.GetAsync(
+            var returnData = await _cacheMemory.GetAsync(
                 async() =>
                 {
                     using (var repo = new NetiqRepository(_configuration))
@@ -26,8 +26,14 @@ namespace FsWeb.Repository.Netiq.Helpers
                         try
                         {
                             var data = await repo.GetHealthStateDataViewsAsync(filter);
+                            
 
-                            return data?.ToFsDbHealthStateList(_configuration);
+                            var healthState = data?.ToFsDbHealthStateList(_configuration);
+                            Logger.DebugFormat("NetiIQ GetAllHealthStateAsync From {0}: # {1} Memory Cache Until: {2}",
+                                        _configuration.ConfigId(),
+                                        healthState?.Count,
+                                        DateTime.Now.Add(_configuration.CacheDatabaseTime));
+                            return healthState;
                         }
                         catch (Exception exp)
                         {
@@ -39,6 +45,10 @@ namespace FsWeb.Repository.Netiq.Helpers
                 this.GetType().FullName + _configuration.ConfigId() + filter.ToJsonNullIgnore(),
                 _configuration.CacheDatabaseTime
                 );
+            Logger.DebugFormat("NetiIQ GetAllHealthStateAsync From {0}: # {1}",
+                _configuration.ConfigId(),
+                returnData?.Count);
+            return returnData;
 
         }
     }

@@ -98,7 +98,10 @@ namespace FSHelper.Nagios.Repository
                             {
                                 alldata = alldata.Filter(filter);
                             }
-
+                            //Logger.DebugFormat("Nagios GetPerformanceRawViews {0} Memory Cache Until: {1} ",
+                            //     "Filter",
+                            //    DateTime.Now.Add(_nagiosConfiguration.CacheDatabaseTime)
+                            //    );
                             return alldata.ToPerformanceViews().ToPerformanceRawViews();
                                 
                         },
@@ -141,7 +144,10 @@ namespace FSHelper.Nagios.Repository
                         {
                             allData = allData.Filter(filter);
                         }
-
+                        //Logger.DebugFormat("Nagios GetPerformanceViews {0} Memory Cache Until: {1} ",
+                        //         filters.ToJsonNullIgnore() + GetSqlConnectionString,
+                        //        DateTime.Now.Add(_nagiosConfiguration.CacheDatabaseTime)
+                        //        );
                         return allData.ToPerformanceViews();
                     },
                 filters.ToJsonNullIgnore() + GetSqlConnectionString,
@@ -157,10 +163,15 @@ namespace FSHelper.Nagios.Repository
                         {
                             _dataChanged = true;
                             //Reset MemoryCache. 
-                            _cacheData = new InMemoryCache();
+                            //_cacheData = new InMemoryCache();
+                            Logger.DebugFormat("Nagios GetAllPerformaceViewsFromSqLite {0} Sqlite Cache Until: {1} ",
+                                 _nagiosConfiguration.Mysql.Server,
+                                DateTime.Now.Add(_nagiosConfiguration.CacheDatabaseTime)
+                                );
+
                             return this.GetNagiosServicesFromSqLite().ToPerformanceViews();
                         },
-                    this.GetType().FullName,
+                    this.GetType().FullName + GetSqlConnectionString,
                     _nagiosConfiguration.CacheDatabaseTime);
             }
         }
@@ -176,6 +187,11 @@ namespace FSHelper.Nagios.Repository
                     () =>
                         {
                             _dataChanged = false;
+                            Logger.DebugFormat("Nagios GetAllPerformanceData {0} Memory Cache Until: {1} ",
+                                 _nagiosConfiguration.Mysql.Server,
+                                DateTime.Now.Add(_nagiosConfiguration.CacheDatabaseTime)
+                                );
+
                             return this.GetNagiosServicesDataFromDb().ToPerformanceViews();
                             // var task = Task.Run(() =>
                             // this.GetNagiosServicesDataFromDbAsync()
@@ -223,9 +239,14 @@ namespace FSHelper.Nagios.Repository
                         {
                             allData = allData.Filter(filter);
                         }
+                        //Logger.DebugFormat("Nagios GetServiceStateViews {0} Memory Cache Until: {1} ",
+                        //         this.GetType().FullName + filters.ToJsonNullIgnore() + GetSqlConnectionString,
+                        //        DateTime.Now.Add(_nagiosConfiguration.CacheDatabaseTime)
+                        //        );
+
                         return allData;
                     },
-                 filters.ToJsonNullIgnore() + GetSqlConnectionString,
+                this.GetType().FullName+  filters.ToJsonNullIgnore() + GetSqlConnectionString,
                  _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -239,6 +260,11 @@ namespace FSHelper.Nagios.Repository
                 return _cacheData.GetOrSet(
                     () =>
                         {
+                            Logger.DebugFormat("Nagios GetAllServiceData {0} Memory Cache Until: {1} ",
+                                _nagiosConfiguration.Mysql.Server,
+                                DateTime.Now.Add(_nagiosConfiguration.CacheDatabaseTime)
+                                );
+
                             return this.GetNagiosServicesDataFromDb();
 
                             // var task = Task.Run(() =>
@@ -263,8 +289,15 @@ namespace FSHelper.Nagios.Repository
         /// <returns>NagiosServiceStateViews</returns>
         public NagiosServiceStateViews GetNagiosServicesFromSqLite()
         {
-            return _sqLiteCache.GetOrSet(
-                this.GetNagiosServicesDataFromDb,
+            return _sqLiteCache.GetOrSet(()=>
+            {
+                Logger.DebugFormat("Nagios GetAllServiceData {0} Sqlite Cache Until: {1} ",
+                                  _nagiosConfiguration.Mysql.Server,
+                                DateTime.Now.Add(_nagiosConfiguration.CacheDatabaseTime)
+                                );
+                return this.GetNagiosServicesDataFromDb();
+            }
+                ,
                 this.GetType().FullName + GetSqlConnectionString,
                 _nagiosConfiguration.CacheDatabaseTime);
         }

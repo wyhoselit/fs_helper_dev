@@ -17,8 +17,12 @@ namespace FSHelper.Scom.Repository
     {
         public async Task<ScomHealthStateDataViews> GetAllHealthStateDataViewsFromDbAsync()
         {
-            Logger.Debug("GetAllHealthStateDataViewsFromDbAsync" + _scomConfiguration.GetConfigId());
-            return await _cacheData.GetAsync(async () =>
+            //Logger.Debug("GetAllHealthStateDataViewsFromDbAsync" + _scomConfiguration.GetConfigId());
+            
+            //todo: check _cachetime;
+            //Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync: {0}", _scomConfiguration.ToJsonNullIgnore());
+
+            var dataReturn = await _cacheData.GetAsync(async () =>
             {
                 try
                 {
@@ -113,27 +117,41 @@ namespace FSHelper.Scom.Repository
                             }))()).ToList();
 
                         var stateDatas = new ScomHealthStateDataViews(stateData);
-                        Logger.Debug("GetAllHealthStateDataViewsFromDbAsync from " + _scomConfiguration.GetConfigId() +
-                                     ". # " + stateDatas.Count);
+                        Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync from Db {0}. # {1} Memory cache Until: {2}",
+                                        _scomConfiguration.GetConfigId(),
+                                        stateDatas.Count,
+                                        DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime));
 
                         //todo: delete healthstate only. dont renew it.
                         //_cacheData = new InMemoryCache();
 
                         return stateDatas;
                     }
-                    Logger.Info("No Data return from db.".Add(_scomConfiguration.GetConfigId()));
+                    Logger.Info("GetAllHealthStateDataViewsFromDbAsync: No Data return from db.".Add(_scomConfiguration.GetConfigId()));
                 }
                 catch (Exception exp)
                 {
                     var debugConfig = _scomConfiguration;
                     debugConfig.ScomDb.Password = "XXXXX";
-                    Logger.Error("Scom Db Error".Add(debugConfig.ToJsonNullIgnore()), exp);
+                    Logger.Error("GetAllHealthStateDataViewsFromDbAsync Scom Db Error".Add(debugConfig.ToJsonNullIgnore()), exp);
                 }
                 return null;
             },
                 "GetAllHealthStateDataViews" + _scomConfiguration.GetConfigId()
                 , _scomConfiguration.CacheDatabaseTime
                 );
+
+            if (dataReturn != null)
+            {
+                Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync from {0}. # {1}",
+                                        _scomConfiguration.GetConfigId() ,
+                                        dataReturn.Count);
+            }
+            else
+            {
+                Logger.WarnFormat("GetAllHealthStateDataViewsFromDbAsync from {0}. Return null" , _scomConfiguration.GetConfigId() );
+            }
+            return dataReturn;
         }
     }
 }

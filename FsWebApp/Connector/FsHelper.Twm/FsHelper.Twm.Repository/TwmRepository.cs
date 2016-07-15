@@ -47,6 +47,9 @@
                 () =>
                     {
                         var twmContacts = new List<TwmContact>();
+                        Logger.DebugFormat("GetAllContacts {0}. Memory Cache Until {2}",
+                                            this.GetType().FullName,
+                                           DateTime.Now.Add(_configuration.CacheDatabaseTime));
 
                         return twmContacts;
                     },

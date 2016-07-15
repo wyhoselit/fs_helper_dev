@@ -41,6 +41,11 @@
                         {
                             perfDataDb = perfDataDb.Filter(filter);
                         }
+                        //Logger.DebugFormat("Netiq GetPerformanceDataViews {0} Memory Cache Until: {1} ",
+                        //            this.GetType().FullName + filters.ToJsonNullIgnore()
+                        //                + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
+                        //        DateTime.Now.Add(_cacheTimeSpan)
+                        //        );
                         return perfDataDb;
                     },
                 this.GetType().FullName + filters.ToJsonNullIgnore()
@@ -60,7 +65,15 @@
 
         public async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromCacheAsync()
         {
-            return await _cacheData.GetAsync(this.GetAllPerformanceDataViewsFromDbAsync
+            return await _cacheData.GetAsync(()=>
+            {
+                Logger.DebugFormat("GetAllPerformanceDataViewsFromCacheAsync {0} Memory Cache Until: {1} ",
+                                 _netiqConfiguration.GetConfigId(),
+                               DateTime.Now.Add(_cacheTimeSpan)
+                               );
+
+               return this.GetAllPerformanceDataViewsFromDbAsync();
+            }
                 , this.GetType().FullName + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
                     _cacheTimeSpan);
         }
@@ -112,8 +125,10 @@
                                     pdv.Views = (v.IsNull()) ? string.Empty : v.Views;
                                     return pdv;
                                 }))());
-                        Logger.Debug("Get Data From Db. # " + perfDataViews.Count());
-                        _cacheData = new InMemoryCache();
+                        Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync Data From Db {0}. # {1}",
+                             _netiqConfiguration.GetConfigId(),
+                            perfDataViews.Count());
+                        //_cacheData = new InMemoryCache();
                         return perfDataViews;
                     }
                     Logger.Info("Cannot Get data from db.".Add(_netiqConfiguration.ToJsonNullIgnore()));
@@ -179,8 +194,11 @@
                                                 pdv.Views = (v.IsNull()) ? string.Empty : v.Views;
                                                 return pdv;
                                             }))());
-                                    Logger.Debug("Get Data From Db. # " + perfDataViews.Count());
-                                    _cacheData = new InMemoryCache();
+                                    Logger.DebugFormat("GetAllPerformanceDataViewsFromDb Data From Db {0}. # {1} Memory Cache Until {2}",
+                                            _netiqConfiguration.GetConfigId(),
+                                           perfDataViews.Count(),
+                                           DateTime.Now.Add(_cacheTimeSpan));
+                                    
                                     return perfDataViews;
                                 }
                                 Logger.Info("Cannot Get data from db.".Add(_netiqConfiguration.ToJsonNullIgnore()));
@@ -189,7 +207,7 @@
                             {
                                 Logger.Error("Get NetIQ Db Error".Add(_netiqConfiguration.ToJsonNullIgnore()), ex);
                             }
-
+                            
                             return new NetiqPerformanceDataViews();
                         },
                     this.GetType().FullName + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
