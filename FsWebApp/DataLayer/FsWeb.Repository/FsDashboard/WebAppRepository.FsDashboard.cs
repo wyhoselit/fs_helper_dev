@@ -21,47 +21,53 @@ namespace FsWeb.Repository
     {
         public Dictionary<string, string> GetFsDashboardConfig()
         {
+            var config = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var isDirty = false;
             try
             {
-                //var isDirty = false;
-                var config =
+                
+                config =
                     new Dictionary<string, string>(
                         DataContext.FsDashboardConfigs.ToDictionary(k => k.Name, k => k.Value),
                         StringComparer.OrdinalIgnoreCase);
-                //var check = new[]
-                //{
-                //    "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
-                //    "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
-                //    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
-                //};
-                //foreach (var s in check)
-                //{
-                //    if (!config.ContainsKey(s))
-                //    {
-                //        isDirty = true;
-                //        if (s.Match("AutoUpdateCache"))
-                //        {
-                //            config.Add(s.ToLower(), false.ToString());
-                //            continue;
-                //        }
-                //        if (s.Match("AutoUpdateRateSec"))
-                //        {
-                //            config.Add(s.ToLower(), "60");
-                //            continue;
-                //        }
-                //        config.Add(s.ToLower(), Color.Gray.HtmlColor());
-                //    }
-                //}
-                //if (isDirty)
-                //{
-                //    SaveFsDashboardConfig(config);
-                //}
-                return config;
             }
-            catch (Exception)
+            catch (Exception exp)
             {
-                return new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                Logger.Error("GetFsDashboardConfig Error", exp);
             }
+
+            var check = new[]
+                {
+                    "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
+                    "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
+                    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
+                };
+                foreach (var s in check)
+                {
+                    if (!config.ContainsKey(s))
+                    {
+                        Logger.WarnFormat("GetFsDashboardConfig: {0} not found" ,s ); 
+                        isDirty = true;
+                        if (s.Match("AutoUpdateCache"))
+                        {
+                            config.Add(s.ToLower(), false.ToString());
+                            continue;
+                        }
+                        if (s.Match("AutoUpdateRateSec"))
+                        {
+                            config.Add(s.ToLower(), "60");
+                            continue;
+                        }
+                        config.Add(s.ToLower(), Color.Gray.HtmlColor());
+                    }
+                }
+                if (isDirty)
+                {
+                    
+                    //SaveFsDashboardConfig(config);
+                }
+                return config;
+
         }
 
         public Dictionary<string, string> GetFsDashboardConfigCache()

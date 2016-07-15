@@ -131,21 +131,25 @@
         /// </returns>
         public static FsHealthStateView ToFsHealthStateView(this FsDbHealthState healthState)
         {
+
+            var config = FsDashboardRepository.FsDbConfig;
             try
             {
                 if(healthState.IsNull()) return new FsHealthStateView();
 
-                var config = FsDashboardRepository.FsDbConfig;
 
-                var alertStateColor = config[AlertState.Unknown + "Color"];
+                var alertStateColor = config.ContainsKey(AlertState.Unknown + "Color")
+                                                ? config[AlertState.Unknown + "Color"]:
+                                                Color.Gray.HtmlColor();
                 if (healthState.AlertState.HasValue)
                 {
                     try
                     {
                         alertStateColor = config[healthState.AlertState.Value + "Color"];
                     }
-                    catch (Exception)
-                    {
+                    catch (Exception) { 
+
+                        Logger.Warn("ToFsHealthStateView: alertStateColor not set: "+ healthState.AlertState.Value);
                     }
                 }
 
@@ -192,7 +196,8 @@
             }
             catch (Exception exp)
             {
-                Logger.Info("healthState: " + healthState.ToJson());
+                Logger.Error("config: " + config.ToJson());
+                Logger.Error("healthState: " + healthState.ToJson());
                 Logger.Error("ToFsHealthStateView Error" , exp);
                 return new FsHealthStateView(); 
             }

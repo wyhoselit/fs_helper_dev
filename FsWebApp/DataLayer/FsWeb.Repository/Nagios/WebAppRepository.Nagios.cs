@@ -104,7 +104,7 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
-                Logger.Error("GetAllRepositoryConfigs Error: ".Add(exp.Message), exp);
+                Logger.Error("GetAllNagiosConfigs Error: ".Add(exp.Message), exp);
                 return new List<NagiosConnectorConfiguration>();
             }
         }
