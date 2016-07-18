@@ -10,6 +10,8 @@ namespace FsWeb.Repository
 {
     public partial class WebAppRepository
     {
+        private List<SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations;
+
         public OperationStatus SaveSitescopeConnectorConfig(SitescopeConnectorConfiguration saveConfig)
         {
             var opStatus = new OperationStatus {Status = true};
@@ -82,13 +84,15 @@ namespace FsWeb.Repository
         {
             try
             {
+                //todo: property change.
                 var query = DataContext.SitescopeConnectorConfigurations;
-                return query.ToList();
+                _allSitescopeConnectorConfigurations = query.ToList();
+                return _allSitescopeConnectorConfigurations;
             }
             catch (Exception ex)
             {
                 Logger.Error("GetAllSitescopeConnectorConfigurations Error: ".Add(ex.Message), ex);
-                return new List<SitescopeConnectorConfiguration>();
+                return _allSitescopeConnectorConfigurations;
             }
         }
 

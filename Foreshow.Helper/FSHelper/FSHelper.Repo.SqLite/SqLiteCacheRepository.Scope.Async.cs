@@ -176,7 +176,7 @@ namespace FSHelper.Repo.SqLite
                     allCache.Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
                         .OrderByDescending(o => o.CacheToDateTime)
                         .FirstOrDefault();
-                Logger.Debug("Get Data From SQLite Repo.");
+                Logger.Debug("Get Data From GetDbCacheDataScopeAsync:" + cacheKey);
                 //return thisCache.Data.FromJson<T>();
                 return
                     typeof(T).GetType().IsSerializable ?

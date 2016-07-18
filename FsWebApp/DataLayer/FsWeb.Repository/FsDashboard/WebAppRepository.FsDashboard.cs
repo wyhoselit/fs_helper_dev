@@ -76,16 +76,16 @@ namespace FsWeb.Repository
         {
             return cacheMemory.GetOrSet(
                 () => { return GetFsDashboardConfig(); },
-                GetType().FullName,
-                TimeSpan.FromSeconds(1));
+                GetType().FullName +".FSDashboardConfig",
+                TimeSpan.FromSeconds(10));
         }
 
         public ExpandoObject GetFsDashboardConfigObjectCache()
         {
             return cacheMemory.GetOrSet(
                 () => { return GetFsDashboardConfig().ToExpando(); },
-                GetType().FullName,
-                TimeSpan.FromSeconds(1));
+                GetType().FullName + ".FSDashboardConfig",
+                TimeSpan.FromSeconds(10));
         }
 
         public ExpandoObject GetFsDashboardConfigObject()
@@ -120,10 +120,14 @@ namespace FsWeb.Repository
                     return opStatus;
                 }
                 DataContext.FsDashboardConfigs.AddOrUpdate(k => k.Name, fsDbConfig);
+                lock (CacheLockObject)
+                {
+                    DataContext.SaveChanges();
 
-                DataContext.SaveChanges();
-                opStatus.Message = "Fs Dashboard Config have been saved.";
-                opStatus.Data = GetFsDashboardConfig();
+                    opStatus.Message = "Fs Dashboard Config have been saved.";
+                    opStatus.Data = GetFsDashboardConfig();
+                }
+                
                 return opStatus;
             }
             catch (Exception exp)

@@ -39,7 +39,7 @@
             foreach (
                 var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectPerformance))
             {
-                Logger.Debug("Get Performance From ".Add(nagiosConnector.ConfigId));
+                Logger.Debug("Get Nagios Performance From ".Add(nagiosConnector.ConfigId));
                 perfList.AddRange(nagiosConnector.GetDbPerformanceList(webAppRepo));
             }
 
@@ -47,7 +47,7 @@
                 var connector in
                     webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
             {
-                Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                Logger.Debug("Get Scom Performance From ".Add(connector.ConfigId()));
                 perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
             }
 
@@ -55,7 +55,7 @@
                 var connector in
                     webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
             {
-                Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                Logger.Debug("Get NetIQ Performance From ".Add(connector.ConfigId()));
                 perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
             }
 
@@ -74,7 +74,7 @@
                     )
                 {
                     //get from cache first?
-                    Logger.Debug("Get Performance From ".Add(nagiosConnector.ConfigId));
+                    Logger.Debug("Get Nagios Performance From ".Add(nagiosConnector.ConfigId));
                     allTask.Add(nagiosConnector.GetDbPerformanceListAsync(webAppRepo));
                 }
 
@@ -82,7 +82,7 @@
                     var connector in
                         webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
                 {
-                    Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                    Logger.Debug("Get Scom Performance From ".Add(connector.ConfigId()));
                     allTask.Add(connector.GetDbPerformanceListAsync(webAppRepo));
                 }
 
@@ -90,7 +90,7 @@
                     var connector in
                         webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
                 {
-                    Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                    Logger.Debug("Get NetIQ Performance From ".Add(connector.ConfigId()));
                     allTask.Add(connector.GetDbPerformanceListAsync(webAppRepo));
                 }
 
@@ -98,13 +98,12 @@
                     var connector in
                         webAppRepo.GetAllSitescopeConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
                 {
-                    Logger.Debug("Get Performance From ".Add(connector.ConfigId()));
+                    Logger.Debug("Get Sitescope Performance From ".Add(connector.ConfigId()));
                     var engine = new SitescopeEngine(connector,webAppRepo);
                     allTask.Add(engine.GetDbPerformanceListAsync());
                 }
 
-
-
+                
                 await Task.WhenAll(allTask);
                 try
                 {

@@ -17,7 +17,8 @@
 
     public partial class WebAppRepository
     {
-        
+
+        private List<NetiqConnectorConfiguration> _allNetiqConnectorConfigurations;
 
         public OperationStatus SaveNetiqConnectorConfig(NetiqConnectorConfiguration config)
         {
@@ -90,13 +91,15 @@
         {
             try
             {
+                //todo: property change.
                 var query = DataContext.NetiqConnectorConfigurations;
-                return query.ToList();
+                _allNetiqConnectorConfigurations = query.ToList();
+                return _allNetiqConnectorConfigurations;
             }
             catch (Exception ex)
             {
                 Logger.Error("GetAllNetiqConnectorConfigurations Error: ".Add(ex.Message), ex);
-                return new List<NetiqConnectorConfiguration>();
+                return _allNetiqConnectorConfigurations;
             }
         }
 

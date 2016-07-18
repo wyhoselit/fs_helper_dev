@@ -17,6 +17,8 @@
 
     public partial class WebAppRepository
     {
+        private List<ScomConnectorConfiguration> _allScomConnectorConfigurations;
+
         public OperationStatus SaveScomConnectorConfig(ScomConnectorConfiguration saveConfig)
         {
             var opStatus = new OperationStatus { Status = true };
@@ -94,12 +96,13 @@
             try
             {
                 var query = DataContext.ScomConnectorConfigurations;
-                return query.ToList();
+                _allScomConnectorConfigurations = query.ToList();
+                return _allScomConnectorConfigurations;
             }
             catch (Exception ex)
             {
                 Logger.Error("GetAllScomConnectorConfig Error: ".Add(ex.Message), ex);
-                return new List<ScomConnectorConfiguration>();
+                return _allScomConnectorConfigurations;
             }
         }
 

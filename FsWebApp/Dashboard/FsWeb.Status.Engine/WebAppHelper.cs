@@ -94,6 +94,11 @@ namespace FsWeb.Status.Engine
 
         public OperationStatus GetData(string id)
         {
+            if (id.IsEmpty())
+            {
+                Logger.Warn("id is not define. ");
+                return new OperationStatus { Status = false, Data = null };
+            }
             var statusUrl = new StatusUrlFormat(_baseUrl, id.Trim());
 
             var data = _cacheData.GetOrSet(
@@ -104,8 +109,9 @@ namespace FsWeb.Status.Engine
                         var result = GetServerData(id);
 
                         //no value.
-                        if (result == null || !result.Status)
+                        if (result == null || !result.Status || result.Data.IsNull())
                         {
+                            Logger.WarnFormat("id result: no data return {0}", result.ToJson());
                             return result;
                         }
 
@@ -117,8 +123,9 @@ namespace FsWeb.Status.Engine
                         var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
 
                         //get RequestValue
-                        if (dataItem.Value.ToString().IsEmpty())
+                        if (dataItem.Value.IsNull() || dataItem.Value.ToString().IsEmpty())
                         {
+                            Logger.WarnFormat("id dataItem.Value error: {0}", dataItem.ToJson());
                             result.Status = false;
                             return result;
                         }
@@ -163,6 +170,8 @@ namespace FsWeb.Status.Engine
                     }
                     catch (Exception exp)
                     {
+
+                        Logger.ErrorFormat("Request: Url:{0}(id: {1})", statusUrl.ToJson(),id);
                         Logger.Error("GetData Error.", exp);
 
                         return new OperationStatus {Status = false, Data = null};

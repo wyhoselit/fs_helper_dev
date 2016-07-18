@@ -51,9 +51,12 @@ namespace FsWeb.Repository
 
         public OperationStatus SaveDbChanges()
         {
-            var opStatus = new OperationStatus { Status = true };
-            opStatus.RecordsAffected = DataContext.SaveChanges();
-            return opStatus;
+            lock (CacheLockObject)
+            {
+                var opStatus = new OperationStatus { Status = true };
+                opStatus.RecordsAffected = DataContext.SaveChanges();
+                return opStatus;
+            }
         }
 
 

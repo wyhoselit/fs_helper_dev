@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Foreshow.Helper;
 
 namespace FsDashboard.Model.ViewModel
@@ -84,11 +85,17 @@ namespace FsDashboard.Model.ViewModel
 
         public static string GetProperty(string url, string splitWith = "@@")
         {
-            if (!url.Contains(splitWith))
+            
+            if (!url.Contains(splitWith) )
             {
                 return string.Empty;
             }
-            return url.Split(splitWith)[1];
+            var splitProperty = url.Split(splitWith);
+            if(!splitProperty.Any() || splitProperty.Count() != 2)
+            {
+                return String.Empty;
+            }
+            return splitProperty[1];
         }
 
         public static string GetQuery(string url, string splitWith = "@@")

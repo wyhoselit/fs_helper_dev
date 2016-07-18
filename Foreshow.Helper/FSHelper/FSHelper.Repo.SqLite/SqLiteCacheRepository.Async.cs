@@ -220,7 +220,7 @@ namespace FSHelper.Repo.SqLite
                     return null;
                 }
 
-                Logger.Debug("Get Data From SQLite Repo.");
+                Logger.Debug("Get Data From GetDbCacheDataAsync: : " + cacheKey);
                 //return thisCache.Data.FromJson<T>();
                 return
                     typeof (T).GetType().IsSerializable

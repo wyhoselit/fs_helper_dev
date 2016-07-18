@@ -19,6 +19,8 @@ namespace FsWeb.Repository
 
     public partial class WebAppRepository
     {
+        private List<NagiosConnectorConfiguration> _allNagiosConnectorConfigurations;
+
         public OperationStatus SaveNagiosConfiguration(NagiosConnectorConfigView nagiosConfig)
         {
             var opStatus = new OperationStatus {Status = true};
@@ -100,12 +102,13 @@ namespace FsWeb.Repository
             try
             {
                 var query = DataContext.NagiosConfigurations;
-                return query.ToList();
+                _allNagiosConnectorConfigurations = query.ToList();
+                return _allNagiosConnectorConfigurations;
             }
             catch (Exception exp)
             {
                 Logger.Error("GetAllNagiosConfigs Error: ".Add(exp.Message), exp);
-                return new List<NagiosConnectorConfiguration>();
+                return _allNagiosConnectorConfigurations;
             }
         }
 
