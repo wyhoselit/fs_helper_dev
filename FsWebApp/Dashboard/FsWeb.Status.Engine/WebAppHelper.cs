@@ -96,7 +96,7 @@ namespace FsWeb.Status.Engine
         {
             if (id.IsEmpty())
             {
-                Logger.Warn("id is not define. ");
+                Logger.Warn("GetData: id is not define. ");
                 return new OperationStatus { Status = false, Data = null };
             }
             var statusUrl = new StatusUrlFormat(_baseUrl, id.Trim());
@@ -111,7 +111,7 @@ namespace FsWeb.Status.Engine
                         //no value.
                         if (result == null || !result.Status || result.Data.IsNull())
                         {
-                            Logger.WarnFormat("id result: no data return {0}", result.ToJson());
+                            Logger.WarnFormat("GetData: id result: no data return {0}", result.ToJson());
                             return result;
                         }
 
@@ -121,12 +121,13 @@ namespace FsWeb.Status.Engine
                         }
 
                         var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
+                        //todo: check dataitem is emply.
 
                         //get RequestValue
                         if (dataItem.IsNull() || dataItem.Value.IsNull() || dataItem.Value.ToString().IsEmpty())
                         {
-                            Logger.WarnFormat("result.Data: {0}", result.Data.ToString());
-                            Logger.WarnFormat("id dataItem.Value error: {0}", dataItem.ToJson());
+                            Logger.WarnFormat("GetData: result.Data: {0}", result.Data.ToString());
+                            Logger.WarnFormat("GetData: id dataItem.Value error: {0}", dataItem.ToJson());
                             result.Status = false;
                             return result;
                         }
@@ -134,11 +135,13 @@ namespace FsWeb.Status.Engine
                         var resultDic = dataItem.Value.ParseObjectProperties();
                         var allValue = new List<string>();
                         object[,] resultArray = null;
+                        var getValue = new OperationStatus { Status = true };
 
                         foreach (var valueKey in statusUrl.GetValue.Split(","))
                         {
                             if (resultDic.ContainsKey(valueKey))
                             {
+                                //getValue.Status = true;
                                 var thisVal = resultDic[valueKey];
                                 if (thisVal.StartsWith("["))
                                 {
@@ -149,7 +152,10 @@ namespace FsWeb.Status.Engine
                             }
                             else
                             {
-                                Logger.WarnFormat("{0}: key:{1} not Found\n{2}",
+                                getValue.Status = false;
+                                Logger.WarnFormat("GetData: result.Data: {0}", result.Data.ToString());
+
+                                Logger.WarnFormat("GetData: {0}: key:{1} not Found\n{2}",
                                     statusUrl.GetRequestId(),
                                     valueKey,
                                     result.Data.ToString());
@@ -165,7 +171,7 @@ namespace FsWeb.Status.Engine
                             returnData.Value = resultArray;
                         }
 
-                        var getValue = new OperationStatus {Status = true, Data = returnData};
+                        getValue.Data = returnData;
 
                         return getValue;
                     }

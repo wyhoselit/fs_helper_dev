@@ -16,6 +16,15 @@
 
     public static class JsonExtensions
     {
+        public static bool JsonCompare(this object obj, object other)
+        {
+            //http://stackoverflow.com/questions/10454519/best-way-to-compare-two-complex-object
+            if (ReferenceEquals(obj, other)) return true;
+            if (obj.IsNull() || other.IsNull()) return false;
+            if (obj.GetType() != other.GetType()) return false;
+            return obj.ToJson().Equals(other.ToJson());
+        }
+
         public static T FromJson<T>(this string jsonString) 
         {
             try

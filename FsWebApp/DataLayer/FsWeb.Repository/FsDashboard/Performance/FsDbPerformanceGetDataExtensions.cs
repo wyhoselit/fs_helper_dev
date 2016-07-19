@@ -124,9 +124,11 @@
 
                 if (perfList.Any())
                 {
+                    Logger.Debug("GetAllFsDbPerfListFromRepoAsync: # of data: "+ perfList.Count);
+
                     return perfList;
                 }
-                Logger.Warn("No Data.");
+                Logger.Warn("GetAllFsDbPerfListFromRepoAsync: No Data.");
                 return null;
             }
             catch (Exception exp)

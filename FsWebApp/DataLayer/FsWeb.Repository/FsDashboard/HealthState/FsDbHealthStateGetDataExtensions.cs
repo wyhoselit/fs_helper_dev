@@ -95,7 +95,6 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                     {
                         if (task.Result.IsNotNull())
                         {
-                            //todo: update data @ here?
                             dataList.AddRange(task.Result);
                         }
                     }
@@ -109,6 +108,8 @@ namespace FsWeb.Repository.FsDashboard.HealthState
 
                 if (dataList.Any())
                 {
+                    Logger.Debug("GetAllFsDbHealthStateFromRepoAsync: # of data: " + dataList.Count);
+
                     return dataList;
                 }
                 Logger.Warn("GetAllFsDbHealthStateFromRepoAsync: No Data.");
