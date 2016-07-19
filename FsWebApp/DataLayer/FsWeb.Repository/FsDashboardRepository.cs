@@ -93,6 +93,9 @@ namespace FsWeb.Repository
                             _dashboardEngine.GetFsDbHealthStateFromUpdateAsync();
                             
                         Task.WhenAll(perfTask, stateTask);
+                        var saveDb = _webAppRepo.SaveDbChanges();
+                        Logger.DebugFormat("UpdateCache SaveChange: #{0} changed", saveDb.RecordsAffected);
+
                         //var allPerf = perfTask.Result;
                         //var allHealth = stateTask.Result;
                         //optStatus.Message = "Update Cache Done with Data Information ".Add(

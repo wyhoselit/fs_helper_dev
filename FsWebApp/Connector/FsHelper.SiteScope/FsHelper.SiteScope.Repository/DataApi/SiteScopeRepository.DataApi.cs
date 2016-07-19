@@ -29,7 +29,7 @@ namespace FsHelper.SiteScope.Repository
             }
             catch (Exception exp)
             {
-                Logger.ErrorFormat("GetLastData Error", exp);
+                Logger.Error("GetLastData Error: " + _configuration.GetConfigId(), exp);
                 return null;
             }
         }
@@ -44,7 +44,7 @@ namespace FsHelper.SiteScope.Repository
             }
             catch (Exception exp)
             {
-                Logger.ErrorFormat("GetlastData Error", exp);
+                Logger.Error("GetLastData Error: " + _configuration.GetConfigId(), exp);
                 return null;
             }
         }
@@ -81,7 +81,7 @@ namespace FsHelper.SiteScope.Repository
             }
             catch (Exception exp)
             {
-                Logger.ErrorFormat("GetLastData Error", exp);
+                Logger.Error("GetLastData Error: " + _configuration.GetConfigId(), exp);
                 return null;
             }
         }
@@ -108,7 +108,7 @@ namespace FsHelper.SiteScope.Repository
             catch (Exception exp)
             {
                 Logger.ErrorFormat("Query: {0}", query.ToJson());
-                Logger.ErrorFormat("GetPerformanceDataXml Error", exp);
+                Logger.Error("GetPerformanceDataXml Error: " + _configuration.GetConfigId(), exp);
 
                 return null;
             }

@@ -1,12 +1,34 @@
 @ECHO OFF & SETLOCAL
 PUSHD "%~dp0"
+@setlocal enableextensions
+@cd /d "%~dp0"
 
-tasklist | find /i "status.datamodel.datamodeldesigner.exe" >nul 2>&1
+@set installFolder="C:\Program Files\B-Scada\StatusEnterprise"
+@if NOT [%1] EQU [] (
+	set installFolder=%1
+	)
+
+IF NOT exist %installFolder% (
+		echo Install Folder: %installFolder% not found
+		set /p installFolder= Input Install Folder:
+)
+
+
+
+echo Install Folder: %installFolder%
+pause
+
+
+
+
+:CheckDataModel
+tasklist /FO List | find /i "status.datamodel.datamodeldesigner.exe" >nul 2>&1
 IF ERRORLEVEL 1 (
 	GOTO DataConnectorStop
 ) ELSE (
 	ECHO Now Kill all datamodeldesigner.
 	taskkill /F /IM status.datamodel.datamodeldesigner.exe
+	GOTO CheckDataModel
 )
 :DataConnectorStop
 
@@ -14,15 +36,14 @@ ECHO Now stop Status Dataconnector
 sc stop StatusDataConnector
 
 :ConnectorLOOP
-	tasklist | find /i "Status.DataConnector.Server.exe" >nul 2>&1
-	taskkill /F /IM Status.DataConnector.Server.exe
+	tasklist /fo list | find /i "Status.DataConnector.Server.exe" >nul 2>&1
+	
 	IF ERRORLEVEL 1 (
 	  GOTO ServerStop
 	) ELSE (
 	  ECHO Status.DataConnector.Server is still running
+	  taskkill /F /IM Status.DataConnector.Server.exe
 	  Timeout /T 5 /Nobreak
-	  ECHO try again: Status.DataConnector.Server
-	  PAUSE
 	  GOTO ConnectorLOOP
 	)
 :ServerStop
@@ -31,24 +52,22 @@ ECHO Now stop Status Enterprise Server
 sc stop StatusEnterpriseServer
 
 :ServerLOOP
-	tasklist | find /i "StatusEnterpriseServer.exe" >nul 2>&1
-	taskkill /F /IM StatusEnterpriseServer.exe
+	tasklist /fo list | find /i "StatusEnterpriseServer.exe" >nul 2>&1
 	IF ERRORLEVEL 1 (
 	  GOTO CopyCONTINUE
 	) ELSE (
 	  ECHO StatusEnterpriseServer is still running
+		taskkill /F /IM StatusEnterpriseServer.exe
 	  Timeout /T 5 /Nobreak
-	  ECHO try again: StatusEnterpriseServer
-	  PAUSE
 	  GOTO ServerLOOP
 	)
 :CopyCONTINUE
 
 
 :COPYFiles
-ECHO Now copy FsDashboard to C:\Program Files\B-Scada\StatusEnterprise
+ECHO Now copy FsDashboard to %installFolder%
 
-	xcopy  /E /Y /I ".\FsDashboard" "C:\Program Files\B-Scada\StatusEnterprise" 2>&1
+	xcopy  /E /Y /I ".\FsDashboard" %installFolder% 2>&1
 		IF ERRORLEVEL 0 (
 			GOTO COPIED
 		) ELSE (
@@ -72,7 +91,7 @@ net start StatusEnterpriseServer
 
 ECHO =====
 ECHO =====
-ECHO DONE
+ECHO DONE. Check all service is running
 
 POPD
 

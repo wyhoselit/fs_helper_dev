@@ -123,8 +123,9 @@ namespace FsWeb.Status.Engine
                         var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
 
                         //get RequestValue
-                        if (dataItem.Value.IsNull() || dataItem.Value.ToString().IsEmpty())
+                        if (dataItem.IsNull() || dataItem.Value.IsNull() || dataItem.Value.ToString().IsEmpty())
                         {
+                            Logger.WarnFormat("result.Data: {0}", result.Data.ToString());
                             Logger.WarnFormat("id dataItem.Value error: {0}", dataItem.ToJson());
                             result.Status = false;
                             return result;

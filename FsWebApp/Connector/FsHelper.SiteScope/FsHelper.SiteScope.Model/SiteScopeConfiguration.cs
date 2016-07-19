@@ -58,6 +58,11 @@ namespace FsHelper.SiteScope.Model
             }
         }
 
+        public string GetConfigId()
+        {
+            return "{0}-{1}".FormatString(_apiUrl, _username);
+
+        }
         #region PropertyChanged
 
         /// <summary>

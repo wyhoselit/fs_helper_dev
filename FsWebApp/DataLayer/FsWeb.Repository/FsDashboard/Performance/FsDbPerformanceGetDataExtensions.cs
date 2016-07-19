@@ -114,8 +114,8 @@
                             perfList.AddRange(task.Result);
                         }
                     }
-                    var saveDb = webAppRepo.SaveDbChanges();
-                    Logger.DebugFormat("GetAllFsDbPerfListFromRepoAsync SaveChange: #{0}", saveDb.RecordsAffected);
+                    //var saveDb = webAppRepo.SaveDbChanges();
+                    //Logger.DebugFormat("GetAllFsDbPerfListFromRepoAsync SaveChange: #{0}", saveDb.RecordsAffected);
                 }
                 catch (Exception exp)
                 {

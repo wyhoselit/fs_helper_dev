@@ -28,7 +28,9 @@ namespace FsWeb.Repository
                 
                 config =
                     new Dictionary<string, string>(
-                        DataContext.FsDashboardConfigs.ToDictionary(k => k.Name, k => k.Value),
+                        DataContext.FsDashboardConfigs
+                        .ToList()
+                        .ToDictionary(k => k.Name, k => k.Value),
                         StringComparer.OrdinalIgnoreCase);
                 _fsdashboardConfig = config;
             }
