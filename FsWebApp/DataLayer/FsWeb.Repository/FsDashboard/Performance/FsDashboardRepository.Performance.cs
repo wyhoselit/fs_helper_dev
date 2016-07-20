@@ -1,13 +1,13 @@
-﻿namespace FsWeb.Repository
+﻿using System.Collections.Generic;
+using FsDashboard.Model;
+using FsDashboard.Model.ViewModel;
+using FsWeb.Repository.FsDashboard.Performance;
+
+namespace FsWeb.Repository
 {
     #region
 
-    using System.Collections.Generic;
-
-    using FsWeb.Repository.FsDashboard.Performance;
-
-    using global::FsDashboard.Model;
-    using global::FsDashboard.Model.ViewModel;
+    
 
     #endregion
 

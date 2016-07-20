@@ -1,28 +1,28 @@
-﻿namespace FsWeb.Repository.FsDashboard.Performance
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsWeb.Repository.Nagios.Helpers;
+using FsWeb.Repository.Netiq.Helpers;
+using FsWeb.Repository.Scom.Helpers;
+using FsWeb.Repository.SiteScope.Helpers;
+using log4net;
+
+namespace FsWeb.Repository.FsDashboard.Performance
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Reflection;
-    using System.Threading.Tasks;
+    
 
-    using Foreshow.Helper;
-
-    using FsWeb.Repository.Nagios.Helpers;
-    using FsWeb.Repository.Netiq.Helpers;
-    using FsWeb.Repository.Scom.Helpers;
-
-    using global::FsDashboard.Model;
-
-    using log4net;
-    using SiteScope.Helpers;
     #endregion
 
     public static class FsDbPerformanceGetDataExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private static FsDbPerformanceList _lastFsDbPerformanceList;
 
         /// <summary>
         ///     The get all fs db performance list.
@@ -66,7 +66,7 @@
         {
             try
             {
-                List<Task<FsDbPerformanceList>> allTask = new List<Task<FsDbPerformanceList>>();
+                var allTask = new List<Task<FsDbPerformanceList>>();
                 //todo: cache each result in memory?
                 var perfList = new FsDbPerformanceList();
                 foreach (
@@ -96,14 +96,15 @@
 
                 foreach (
                     var connector in
-                        webAppRepo.GetAllSitescopeConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+                        webAppRepo.GetAllSitescopeConnectorConfigurations().Where(w => w.Active && w.CollectPerformance)
+                    )
                 {
                     Logger.Debug("Get Sitescope Performance From ".Add(connector.ConfigId()));
-                    var engine = new SitescopeEngine(connector,webAppRepo);
+                    var engine = new SitescopeEngine(connector, webAppRepo);
                     allTask.Add(engine.GetDbPerformanceListAsync());
                 }
 
-                
+
                 await Task.WhenAll(allTask);
                 try
                 {
@@ -124,17 +125,17 @@
 
                 if (perfList.Any())
                 {
-                    Logger.Debug("GetAllFsDbPerfListFromRepoAsync: # of data: "+ perfList.Count);
-
+                    Logger.Debug("GetAllFsDbPerfListFromRepoAsync: # of data: " + perfList.Count);
+                    _lastFsDbPerformanceList = perfList;
                     return perfList;
                 }
-                Logger.Warn("GetAllFsDbPerfListFromRepoAsync: No Data.");
-                return null;
+                Logger.Warn("GetAllFsDbPerfListFromRepoAsync: No Data. Return Last Data.");
+                return _lastFsDbPerformanceList;
             }
             catch (Exception exp)
             {
                 Logger.Error("GetAllFsDbPerformanceListFromRepoAsync: Error.", exp);
-                return null;
+                return _lastFsDbPerformanceList;
             }
         }
     }

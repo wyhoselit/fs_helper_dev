@@ -78,6 +78,7 @@ namespace FSHelper.Repo.SqLite
                 var lastData = await GetLastCacheDataAsync<T>(cacheKey);
                 if (lastData != null)
                 {
+                    
                     return lastData;
                 }
 
@@ -126,16 +127,17 @@ namespace FSHelper.Repo.SqLite
                 var cacheObject = cacheObj.ToCacheHistory(cacheKey, duration);
 
                 DataContext.CacheHistory.Add(cacheObject);
-                await DataContext.SaveChangesAsync();
 
                 await CacheHistoryDbCleanAsync(cacheKey);
                 
-                Logger.DebugFormat("SaveDbCacheHistoryKey: Cached {0}, until: {1} @{2}",
+                Logger.DebugFormat("SaveDbCacheHistoryKeyAsync: id: {0} Cached {1}, until: {2} @{3}",
+                     cacheKey,
                      cacheObj.GetType().FullName ,
                      cacheObject.CacheToDateTime,
                      DataContext.Database.Connection.ConnectionString);
-                
 
+
+                await DataContext.SaveChangesAsync();
                 return optStatus;
             }
             catch (Exception exp)
@@ -150,7 +152,7 @@ namespace FSHelper.Repo.SqLite
         {
             try
             {
-                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+                var unixTime = DateTime.Now.AddSeconds(-1).DateTimeToUnixTimestamp();
 
                 return await DeleteCacheHistoriesAsync(
                     r =>
@@ -187,7 +189,8 @@ namespace FSHelper.Repo.SqLite
                     optStatus.Message = "DeleteCacheHistoriesAsync Will Delete # " + records.Count;
 
                     DataContext.CacheHistory.RemoveRange(records);
-                    await DataContext.SaveChangesAsync();
+                    //save @ SaveDbCacheHistoryKeyAsync
+                    //await DataContext.SaveChangesAsync();
 
                     // http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
                     //todo: tolong
@@ -208,15 +211,17 @@ namespace FSHelper.Repo.SqLite
         {
             try
             {
+                //delay a second.
                 var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
                 var allCache = await GetAllCacheHistoriesAsync();
 
                 var thisCache =
-                    allCache.Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
+                    allCache.Where(t => t.DataType == cacheKey && t.CacheToUnixTime >= unixTime)
                         .OrderByDescending(o => o.CacheToDateTime)
                         .FirstOrDefault();
                 if (thisCache == null)
                 {
+                    //Logger.WarnFormat("GetDbCacheDataAsync: id:{0} cache is null.",cacheKey);
                     return null;
                 }
 
@@ -243,6 +248,7 @@ namespace FSHelper.Repo.SqLite
                     query.Where(t => t.DataType == cacheKey).OrderByDescending(r => r.CacheToDateTime).FirstOrDefault();
                 if (lastCache == null)
                 {
+                    Logger.WarnFormat("GetLastCacheDataAsync: id {0} is null", cacheKey);
                     return null;
                 }
 

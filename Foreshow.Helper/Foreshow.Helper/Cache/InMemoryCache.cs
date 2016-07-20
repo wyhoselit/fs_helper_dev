@@ -94,8 +94,14 @@
             T item = _cache.Get(cacheKey) as T;
             if (item == null)
             {
-                item = getItemCallback();
-                _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
+                lock (CacheLockObject)
+                {
+                    item = getItemCallback();
+                    if (item != null)
+                    {
+                        _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
+                    }
+                }
             }
             return item;
         }

@@ -53,7 +53,10 @@
                     var totalCount = stateView.Count();
                     if (!stateView.Any())
                     {
-                        dataItem.Value = (new List<FsHealthStateView>()).ToArray();
+
+                        Logger.WarnFormat("/sdata/healthstate/topNstateView: no data.\nFitler{0}", filter.ToJson());
+
+                        dataItem.Value = new List<FsHealthStateView>();
 
                         return Response.AsJson(dataItem, HttpStatusCode.NoContent);
                     }
@@ -104,6 +107,18 @@
                                 .GetTopNHealthStateAnalysisView(filter)
                                 ;
                 var totalCount = analysisView.HealthStateView.Count();
+
+                if(totalCount <= 0)
+                {
+                    dataItem.TimeStamp = DateTime.Now;
+                    dataItem.Value = analysisView;
+
+                    Logger.WarnFormat("/sdata/healthstate/topNstateAnalysisView: no data.\nFitler{0}", filter.ToJson());
+                    return Response.AsJson(dataItem,
+                            HttpStatusCode.NoContent);
+                    
+                }
+
                 requestConfig = requestConfig
                            .ApplyColorSchema(webAppRepo)
                            .ApplyColorRange(analysisView.AnalysisValue);
@@ -142,7 +157,7 @@
                 return Response.AsJson(dataItem).WithHeader(
                             "X-Pagination",
                             this.BindTo(new Dictionary<string, string>())
-                                .GetPaginationHeader(Request.Url, requestConfig, totalCount)); ;
+                                .GetPaginationHeader(Request.Url, requestConfig, totalCount)); 
             };
 
             this.Get["/topNstateAnalysisView/{getProp}"] = _ =>

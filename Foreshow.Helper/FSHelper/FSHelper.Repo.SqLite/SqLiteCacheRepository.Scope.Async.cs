@@ -86,10 +86,12 @@ namespace FSHelper.Repo.SqLite
 
                     await CacheHistoryDbCleanScopeAsync(cacheKey);
 
-                    Logger.Debug(
-                        "SaveDbCacheHistoryKey: Cached " + cacheObject.DataType + " until: " +
-                        cacheObject.CacheToDateTime);
-
+                    Logger.DebugFormat("SaveDbCacheHistoryKeyScopeAsync: id: {0} Cached {1}, until: {2} @{3}",
+                     cacheKey,
+                     cacheObj.GetType().FullName,
+                     cacheObject.CacheToDateTime,
+                     DataContext.Database.Connection.ConnectionString);
+                    
                     await dbContextScope.SaveChangesAsync();
                 }
 
@@ -107,7 +109,7 @@ namespace FSHelper.Repo.SqLite
         {
             try
             {
-                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+                var unixTime = DateTime.Now.AddSeconds(-1).DateTimeToUnixTimestamp();
 
                 return await DeleteCacheHistoriesScopeAsync(
                     r =>
@@ -173,9 +175,11 @@ namespace FSHelper.Repo.SqLite
                 var allCache = await GetAllCacheHistoriesScopeAsync();
 
                 var thisCache =
-                    allCache.Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
+                    allCache.Where(t => t.DataType == cacheKey && t.CacheToUnixTime >= unixTime)
                         .OrderByDescending(o => o.CacheToDateTime)
                         .FirstOrDefault();
+                if (thisCache == null) return null;
+
                 Logger.Debug("Get Data From GetDbCacheDataScopeAsync:" + cacheKey);
                 //return thisCache.Data.FromJson<T>();
                 return
@@ -214,7 +218,10 @@ namespace FSHelper.Repo.SqLite
 
                 var lastCache =
                     query.Where(t => t.DataType == cacheKey).OrderByDescending(r => r.CacheToDateTime).FirstOrDefault();
-
+                if(lastCache == null)
+                {
+                    Logger.WarnFormat("GetLastCacheDataScopeAsync: id{0} is null", cacheKey);
+                }
                 return
                     typeof(T).GetType().IsSerializable ?
                      lastCache?.DataCompress.FromSerializer<T>()

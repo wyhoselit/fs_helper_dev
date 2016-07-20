@@ -136,9 +136,12 @@ namespace FSHelper.Repo.SqLite
 
                 CacheHistoryDbClean(cacheKey);
 
-                Logger.Debug(
-                    "SaveDbCacheHistoryKey: Cached " + cacheObject.DataType + " until: " + cacheObject.CacheToDateTime);
-
+                Logger.DebugFormat(
+                    "SaveDbCacheHistoryKey: id:{0} Cached {1} until: {2}",
+                    cacheKey,
+                    cacheObject.DataType,
+                    cacheObject.CacheToDateTime);
+                
                 return optStatus;
             }
             catch (Exception exp)
@@ -197,7 +200,7 @@ namespace FSHelper.Repo.SqLite
                 var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
                 var thisCache =
                     this.GetAllCacheHistories()
-                        .Where(t => t.DataType == cacheKey && t.CacheToUnixTime > unixTime)
+                        .Where(t => t.DataType == cacheKey && t.CacheToUnixTime >= unixTime)
                         .OrderByDescending(o => o.CacheToDateTime)
                         .FirstOrDefault();
                 if (thisCache == null)
@@ -312,7 +315,7 @@ namespace FSHelper.Repo.SqLite
         {
             try
             {
-                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+                var unixTime = DateTime.Now.AddSeconds(-1).DateTimeToUnixTimestamp();
 
                 return DeleteCacheHistories(r => r.DataType == dataType && r.CacheToUnixTime < unixTime);
             }

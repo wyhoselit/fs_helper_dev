@@ -49,8 +49,8 @@
                     var totalCount = perfView.Count();
                     if (!perfView.Any())
                     {
-                        dataItem.Value = (new List<FsPerformanceView>()).ToArray();
-
+                        dataItem.Value = new List<FsPerformanceView>();
+                        Logger.WarnFormat("/sdata/performance/topNPerfView: no data.\nFitler{0}", filter.ToJson());
                         return Response.AsJson(dataItem, HttpStatusCode.NoContent);
                     }
 
@@ -96,6 +96,7 @@
                     TopNPerfAnalysisView analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
                     if (!analysisView.PerformanceView.Any())
                     {
+                        Logger.WarnFormat("/sdata/performance/topNPerfAnalysisView: no data.\nFitler{0}", filter.ToJson());
                         return Response.AsJson(analysisView, HttpStatusCode.NoContent);
                     }
                     analysisView.Title = requestConfig.Title;

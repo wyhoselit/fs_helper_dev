@@ -109,9 +109,12 @@ namespace FsWeb.Status.Engine
                         var result = GetServerData(id);
 
                         //no value.
-                        if (result == null || !result.Status || result.Data.IsNull())
+                        if (result == null || !result.Status || result.Data.IsNull()|| result.Data.ToString().IsEmpty())
                         {
-                            Logger.WarnFormat("GetData: id result: no data return {0}", result.ToJson());
+                            if(result.IsNotNull()) result.Status = false;
+                            Logger.WarnFormat("GetData: id {0} result: no data return {1}", 
+                                id,
+                                result.ToJsonNullIgnore());
                             return result;
                         }
 
@@ -121,13 +124,14 @@ namespace FsWeb.Status.Engine
                         }
 
                         var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
-                        //todo: check dataitem is emply.
 
                         //get RequestValue
                         if (dataItem.IsNull() || dataItem.Value.IsNull() || dataItem.Value.ToString().IsEmpty())
                         {
-                            Logger.WarnFormat("GetData: result.Data: {0}", result.Data.ToString());
-                            Logger.WarnFormat("GetData: id dataItem.Value error: {0}", dataItem.ToJson());
+                            Logger.WarnFormat("GetData: id:{0} result.Data: {1}\n dataItem.Value:{2}", 
+                                id, 
+                                result.Data.ToString(),
+                                dataItem.ToJson());
                             result.Status = false;
                             return result;
                         }

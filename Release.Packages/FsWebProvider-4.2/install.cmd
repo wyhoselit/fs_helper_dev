@@ -21,16 +21,28 @@ pause
 
 
 
+:CheckDataConnector
+tasklist /FO List | find /i "Status.DataConnector.Configuration.exe" >nul 2>&1
+IF ERRORLEVEL 1 (
+	GOTO DataConnectorStop
+) ELSE (
+	ECHO Now Kill all dataDataConnector.
+	taskkill /F /IM Status.DataConnector.Configuration.exe
+	GOTO CheckDataConnector
+)
+:DataConnectorStop
+
+
 :CheckDataModel
 tasklist /FO List | find /i "status.datamodel.datamodeldesigner.exe" >nul 2>&1
 IF ERRORLEVEL 1 (
-	GOTO DataConnectorStop
+	GOTO DataModelStop
 ) ELSE (
 	ECHO Now Kill all datamodeldesigner.
 	taskkill /F /IM status.datamodel.datamodeldesigner.exe
 	GOTO CheckDataModel
 )
-:DataConnectorStop
+:DataModelStop
 
 ECHO Now stop Status Dataconnector
 sc stop StatusDataConnector

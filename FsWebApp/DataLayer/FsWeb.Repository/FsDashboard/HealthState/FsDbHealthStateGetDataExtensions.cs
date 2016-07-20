@@ -12,15 +12,15 @@ using log4net;
 
 namespace FsWeb.Repository.FsDashboard.HealthState
 {
-    #region
 
-    
+    #region
 
     #endregion
 
     public static class FsDbHealthStateGetDataExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private static FsDbHealthStateList _lastAllDataFsDbHealthStateList;
 
         /// <summary>
         ///     The get all fs db health state from repo.
@@ -109,16 +109,16 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                 if (dataList.Any())
                 {
                     Logger.Debug("GetAllFsDbHealthStateFromRepoAsync: # of data: " + dataList.Count);
-
+                    _lastAllDataFsDbHealthStateList = dataList;
                     return dataList;
                 }
-                Logger.Warn("GetAllFsDbHealthStateFromRepoAsync: No Data.");
-                return null;
+                Logger.Warn("GetAllFsDbHealthStateFromRepoAsync: No Data. Return LastData.");
+                return _lastAllDataFsDbHealthStateList;
             }
             catch (Exception exp)
             {
                 Logger.Error("GetAllFsDbHealthStateFromRepoAsync: Error.", exp);
-                return null;
+                return _lastAllDataFsDbHealthStateList;
             }
         }
     }

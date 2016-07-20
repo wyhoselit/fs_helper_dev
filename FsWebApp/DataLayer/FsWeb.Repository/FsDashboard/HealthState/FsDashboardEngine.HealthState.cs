@@ -1,26 +1,25 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsWeb.Repository.FsDashboard.HealthState;
 
 namespace FsWeb.Repository.Helpers
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Threading;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Repository.FsDashboard.HealthState;
-
-    using global::FsDashboard.Model;
+    
 
     #endregion
 
     public partial class FsDashboardEngine
     {
-        private SemaphoreSlim semaphoreSlimHealthState = new SemaphoreSlim(1);
+        private readonly SemaphoreSlim semaphoreSlimHealthState = new SemaphoreSlim(1);
+        private FsDbHealthStateList _lastFsDbHealthStateList;
+
         /// <summary>
         ///     Gets the get all fs db health state list.
         /// </summary>
@@ -28,7 +27,7 @@ namespace FsWeb.Repository.Helpers
         {
             get
             {
-                this.isDataChanged = false;
+                isDataChanged = false;
                 var cacheData =
                     _cacheData.GetOrSet(
                         () =>
@@ -37,24 +36,24 @@ namespace FsWeb.Repository.Helpers
                             //    this.GetType().FullName,
                             //     DateTime.Now.Add(_configuration.CacheRepoTime)
                             //     );
-
+                            isDataChanged = true;
                             return
                                 AsyncHelper.RunSync(
-                                    () => this.GetFsDbHealthStateFromSqliteCacheAsync());
-
+                                    () => GetFsDbHealthStateFromSqliteCacheAsync());
                         },
-                        this.GetType().FullName + ".GetAllFsDbHealthStateList",
-                        this._configuration.CacheRepoTime);
-                if (cacheData.IsNull())
+                        GetType().FullName + ".GetAllFsDbHealthStateList",
+                        _configuration.CacheRepoTime);
+                if (cacheData.IsNull() || !cacheData.Any())
                 {
-                    if (this.isDataChanged)
+                    if (isDataChanged)
                     {
                         Logger.Warn(
-                            "GetAllFsDbHealthStateList No data found?".Add(this._configuration.ToJsonNullIgnore()));
+                            "GetAllFsDbHealthStateList No data found?".Add(_configuration.ToJsonNullIgnore()));
                     }
-                    return new FsDbHealthStateList();
-                }
 
+                    return _lastFsDbHealthStateList;
+                }
+                _lastFsDbHealthStateList = cacheData;
                 return cacheData;
             }
         }
@@ -70,7 +69,7 @@ namespace FsWeb.Repository.Helpers
         /// </returns>
         public FsDbHealthStateList FsDbHealthStateFilter(FsDbHealthStateFilter filter)
         {
-            return FsDbHealthStateFilter(new List<FsDbHealthStateFilter> { filter });
+            return FsDbHealthStateFilter(new List<FsDbHealthStateFilter> {filter});
         }
 
         public FsDbHealthStateList FsDbHealthStateFilter(List<FsDbHealthStateFilter> filters)
@@ -78,14 +77,14 @@ namespace FsWeb.Repository.Helpers
             return _cacheData.GetOrSet(
                 () =>
                 {
-                    var stateList = this.GetAllFsDbHealthStateList;
+                    var stateList = GetAllFsDbHealthStateList;
                     foreach (var filter in filters)
                         stateList = stateList.Filter(filter);
 
                     //replace
                     if (!stateList.Any())
                     {
-                        if (this.isDataChanged)
+                        if (isDataChanged)
                         {
                             Logger.Warn("FsDbHealthStateFilter No data found?".Add(filters.ToJsonNullIgnore()));
                         }
@@ -98,7 +97,7 @@ namespace FsWeb.Repository.Helpers
                     return stateList;
                 },
                 "FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
-                this._configuration.CacheRepoTime);
+                _configuration.CacheRepoTime);
         }
 
         /// <summary>
@@ -124,35 +123,41 @@ namespace FsWeb.Repository.Helpers
                 //                 DateTime.Now.Add(_configuration.CacheRepoTime)
                 //                 );
                 return healthStateList.Filter(filter);
-            }, this.GetType().FullName+ filter.ToJson(), 
-            this._configuration.CacheRepoTime);
+            }, GetType().FullName + filter.ToJson(),
+                _configuration.CacheRepoTime);
         }
 
         public async Task<FsDbHealthStateList> GetFsDbHealthStateFromUpdateAsync()
         {
-
             await semaphoreSlimHealthState.WaitAsync();
-                
+
             try
             {
-                
-                return await _sqLiteCache.GetAsync(
-                   async () =>
-                        {
-                            this.isDataChanged = true;
-                            Logger.DebugFormat("GetFsDbHealthStateFromUpdateAsync {0} Sqlite Cache Until: {1} ",
-                                   "AllFsDbHealthStates",
-                               DateTime.Now.Add(_configuration.CacheRepoTime)
-                               );
+                var data = await _sqLiteCache.GetAsync(
+                    async () =>
+                    {
+                        isDataChanged = true;
+                        Logger.DebugFormat("GetFsDbHealthStateFromUpdateAsync: {0} Sqlite Cache Until: {1} ",
+                            "AllFsDbHealthStates",
+                            DateTime.Now.Add(_configuration.CacheRepoTime)
+                            );
 
-                            return await _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
-                        },
+                        return await _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
+                    },
                     "AllFsDbHealthStates",
-                    this._configuration.CacheRepoTime);
+                    _configuration.CacheRepoTime);
+
+                if (data != null || data.Any())
+                {
+                    _lastFsDbHealthStateList = data;
+                    return data;
+                }
+                Logger.WarnFormat("GetFsDbHealthStateFromUpdateAsync: GetAsync nodata. return last");
+                return _lastFsDbHealthStateList;
             }
             catch (Exception exp)
             {
-                Logger.Error("GetFsDbHealthStateFromUpdateAsync Error.", exp);
+                Logger.Error("GetFsDbHealthStateFromUpdateAsync: Error.", exp);
             }
             finally
             {
@@ -168,41 +173,44 @@ namespace FsWeb.Repository.Helpers
             //try
             //{
 
-                try
+            try
+            {
+                var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
+                var autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
+                                       && fsdbConfig["AutoUpdateCache"].Convert<bool>());
+
+                if (autoUpdateCache)
                 {
-                    var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
-                    var autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
-                                        && fsdbConfig["AutoUpdateCache"].Convert<bool>());
-                    
-                    if (autoUpdateCache)
-                    {
-                        return await _sqLiteCache.GetLastAsync(
+                    var lastData = await _sqLiteCache.GetLastAsync(
                         async () =>
                         {
-                            this.isDataChanged = true;
-                            Logger.Debug("GetFsDbHealthStateFromSqliteCacheAsync GetLastAsync");
+                            isDataChanged = true;
+                            Logger.Debug("GetFsDbHealthStateFromSqliteCacheAsync: GetLastAsync");
                             return await _webAppRepo.GetAllFsDbHealthStateFromRepoAsync();
                         },
                         "AllFsDbHealthStates",
-                        this._configuration.CacheRepoTime);
-                    }
-                    else
+                        _configuration.CacheRepoTime);
+                    if (lastData != null || lastData.Any())
                     {
-                        Logger.Debug("GetFsDbHealthStateFromSqliteCacheAsync No AutoUpdate. Get UpdateAsync");
-                        return await GetFsDbHealthStateFromUpdateAsync();
+                        _lastFsDbHealthStateList = lastData;
+                        return lastData;
                     }
+                    Logger.WarnFormat("GetFsDbHealthStateFromSqliteCacheAsync: GetLastAsync nodata. return last");
+                    return _lastFsDbHealthStateList;
                 }
-                catch (Exception exp)
-                {
-                    Logger.Error("GetFsDbHealthStateFromSqliteCacheAsync Error.", exp);
-                }
+                Logger.Debug("GetFsDbHealthStateFromSqliteCacheAsync No AutoUpdate. Get UpdateAsync");
+                return await GetFsDbHealthStateFromUpdateAsync();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetFsDbHealthStateFromSqliteCacheAsync Error.", exp);
+            }
             //}
             //finally
             //{
             //    semaphoreSlimHealthState.Release();
             //}
-            return null;
+            return _lastFsDbHealthStateList;
         }
-
     }
 }

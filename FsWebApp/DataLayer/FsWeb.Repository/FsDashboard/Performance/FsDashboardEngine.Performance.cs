@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
@@ -18,6 +17,7 @@ namespace FsWeb.Repository.Helpers
     public partial class FsDashboardEngine
     {
         private readonly SemaphoreSlim semaphoreSlimPerformance = new SemaphoreSlim(1);
+        private FsDbPerformanceList _lastFsDbPerformanceList;
 
         /// <summary>
         ///     Gets the get all fs db performance list.
@@ -35,6 +35,7 @@ namespace FsWeb.Repository.Helpers
                             //     this.GetType().FullName ,
                             //     DateTime.Now.Add(_configuration.CacheRepoTime)
                             //     );
+                            isDataChanged = true;
                             return
                                 AsyncHelper.RunSync(
                                     () => GetFsDbPerformanceFromSqliteCacheAsync());
@@ -42,15 +43,17 @@ namespace FsWeb.Repository.Helpers
                         GetType().FullName + "GetAllFsDbPerformanceList",
                         _configuration.CacheRepoTime);
 
-                if (cacheData.IsNull())
+                if (cacheData.IsNull() || !cacheData.Any())
                 {
                     if (isDataChanged)
                     {
                         Logger.Warn(
                             "GetAllFsDbPerformanceList No data found?".Add(_configuration.ToJsonNullIgnore()));
                     }
-                    return new FsDbPerformanceList();
+                    Logger.WarnFormat("GetAllFsDbPerformanceList: Return Last data #{0}", _lastFsDbPerformanceList.Count);
+                    return _lastFsDbPerformanceList;
                 }
+                _lastFsDbPerformanceList = cacheData;
 
                 return cacheData;
             }
@@ -85,7 +88,7 @@ namespace FsWeb.Repository.Helpers
 
                     if (perfList.IsNull())
                     {
-                        return new FsDbPerformanceList();
+                        return _lastFsDbPerformanceList;
                     }
 
                     foreach (var filter in filters)
@@ -130,23 +133,30 @@ namespace FsWeb.Repository.Helpers
 
             try
             {
-                return await _sqLiteCache.GetAsync(
+                var data = await _sqLiteCache.GetAsync(
                     async () =>
                     {
-                        Logger.DebugFormat("GetFsDbPerformanceUpdateAsync {0} Sqlite Cache Until: {1} ",
-                                 "AllFsDbPerformances",
-                                 DateTime.Now.Add(_configuration.CacheRepoTime)
-                                 );
+                        Logger.DebugFormat("GetFsDbPerformanceUpdateAsync: {0} Sqlite Cache Until: {1} ",
+                            "AllFsDbPerformances",
+                            DateTime.Now.Add(_configuration.CacheRepoTime)
+                            );
 
                         isDataChanged = true;
                         return await _webAppRepo.GetAllFsDbPerfListFromRepoAsync();
                     },
                     "AllFsDbPerformances",
                     _configuration.CacheRepoTime);
+                if (data != null || data.Any())
+                {
+                    _lastFsDbPerformanceList = data;
+                    return data;
+                }
+                Logger.WarnFormat("GetFsDbPerformanceUpdateAsync: GetAsync nodata. return last");
+                return _lastFsDbPerformanceList;
             }
             catch (Exception exp)
             {
-                Logger.Error("GetFsDbPerformanceFromSqliteCacheAsync Error.", exp);
+                Logger.Error("GetFsDbPerformanceFromSqliteCacheAsync: Error.", exp);
             }
             finally
             {
@@ -157,7 +167,7 @@ namespace FsWeb.Repository.Helpers
                 // Result evaluated in step 2 is returned
                 semaphoreSlimPerformance.Release();
             }
-            return null;
+            return _lastFsDbPerformanceList;
         }
 
         public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync()
@@ -169,7 +179,7 @@ namespace FsWeb.Repository.Helpers
                                        && fsdbConfig["AutoUpdateCache"].Convert<bool>());
                 if (autoUpdateCache)
                 {
-                    return await _sqLiteCache.GetLastAsync(
+                    var lastData = await _sqLiteCache.GetLastAsync(
                         async () =>
                         {
                             Logger.Debug("GetFsDbPerformanceFromSqliteCacheAsyncGetLastAsync");
@@ -177,21 +187,24 @@ namespace FsWeb.Repository.Helpers
                         },
                         "AllFsDbPerformances",
                         _configuration.CacheRepoTime);
+                    if (lastData != null || lastData.Any())
+                    {
+                        _lastFsDbPerformanceList = lastData;
+                        return lastData;
+                    }
+                    Logger.WarnFormat("GetFsDbPerformanceFromSqliteCacheAsync: GetLastAsync nodata. return last");
+                    return _lastFsDbPerformanceList;
                 }
-                else
-                {
-                    Logger.Debug(
-                    "GetFsDbPerformanceFromSqliteCacheAsyncGetLastAsync No AutoUpdate.");
-                    return await GetFsDbPerformanceUpdateAsync();
-                }
-                
+                Logger.Debug(
+                    "GetFsDbPerformanceFromSqliteCacheAsync: GetLastAsync No AutoUpdate.");
+                return await GetFsDbPerformanceUpdateAsync();
             }
             catch (Exception exp)
             {
                 Logger.Error("GetFsDbPerformanceFromSqliteCacheAsyncGetLastAsync Error.", exp);
             }
 
-            return null;
+            return _lastFsDbPerformanceList;
         }
     }
 }
