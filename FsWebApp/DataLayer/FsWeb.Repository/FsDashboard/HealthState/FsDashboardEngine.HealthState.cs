@@ -147,13 +147,13 @@ namespace FsWeb.Repository.Helpers
                     "AllFsDbHealthStates",
                     _configuration.CacheRepoTime);
 
-                if (data != null || data.Any())
+                if (data == null || !data.Any())
                 {
-                    _lastFsDbHealthStateList = data;
-                    return data;
+                    Logger.WarnFormat("GetFsDbHealthStateFromUpdateAsync: GetAsync nodata. return last");
+                    return _lastFsDbHealthStateList;
                 }
-                Logger.WarnFormat("GetFsDbHealthStateFromUpdateAsync: GetAsync nodata. return last");
-                return _lastFsDbHealthStateList;
+                _lastFsDbHealthStateList = data;
+                return data;
             }
             catch (Exception exp)
             {
@@ -190,13 +190,14 @@ namespace FsWeb.Repository.Helpers
                         },
                         "AllFsDbHealthStates",
                         _configuration.CacheRepoTime);
-                    if (lastData != null || lastData.Any())
+                    if (lastData == null || !lastData.Any())
                     {
-                        _lastFsDbHealthStateList = lastData;
-                        return lastData;
+                        Logger.WarnFormat("GetFsDbHealthStateFromSqliteCacheAsync: GetLastAsync nodata. return last");
+                        return _lastFsDbHealthStateList;
                     }
-                    Logger.WarnFormat("GetFsDbHealthStateFromSqliteCacheAsync: GetLastAsync nodata. return last");
-                    return _lastFsDbHealthStateList;
+                    _lastFsDbHealthStateList = lastData;
+                    return lastData;
+
                 }
                 Logger.Debug("GetFsDbHealthStateFromSqliteCacheAsync No AutoUpdate. Get UpdateAsync");
                 return await GetFsDbHealthStateFromUpdateAsync();

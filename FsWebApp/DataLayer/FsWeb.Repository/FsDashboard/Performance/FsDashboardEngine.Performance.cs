@@ -146,13 +146,14 @@ namespace FsWeb.Repository.Helpers
                     },
                     "AllFsDbPerformances",
                     _configuration.CacheRepoTime);
-                if (data != null || data.Any())
+                if (data == null || !data.Any())
                 {
-                    _lastFsDbPerformanceList = data;
-                    return data;
+                    Logger.WarnFormat("GetFsDbPerformanceUpdateAsync: GetAsync nodata. return last");
+                    return _lastFsDbPerformanceList;
                 }
-                Logger.WarnFormat("GetFsDbPerformanceUpdateAsync: GetAsync nodata. return last");
-                return _lastFsDbPerformanceList;
+                _lastFsDbPerformanceList = data;
+                return data;
+                
             }
             catch (Exception exp)
             {
@@ -187,13 +188,14 @@ namespace FsWeb.Repository.Helpers
                         },
                         "AllFsDbPerformances",
                         _configuration.CacheRepoTime);
-                    if (lastData != null || lastData.Any())
+                    if (lastData == null || !lastData.Any())
                     {
-                        _lastFsDbPerformanceList = lastData;
-                        return lastData;
+                        Logger.WarnFormat("GetFsDbPerformanceFromSqliteCacheAsync: GetLastAsync nodata. return last");
+                        return _lastFsDbPerformanceList;
                     }
-                    Logger.WarnFormat("GetFsDbPerformanceFromSqliteCacheAsync: GetLastAsync nodata. return last");
-                    return _lastFsDbPerformanceList;
+                    _lastFsDbPerformanceList = lastData;
+                    return lastData;
+                    
                 }
                 Logger.Debug(
                     "GetFsDbPerformanceFromSqliteCacheAsync: GetLastAsync No AutoUpdate.");

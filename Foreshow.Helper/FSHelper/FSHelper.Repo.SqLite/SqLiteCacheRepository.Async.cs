@@ -7,7 +7,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
-using Foreshow.Helper.Windows;
 using FSHelper.Repo.SqLite.Model;
 
 namespace FSHelper.Repo.SqLite
@@ -21,6 +20,7 @@ namespace FSHelper.Repo.SqLite
     {
         private readonly List<string> runningFuncAsync = new List<string>();
         private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
+        private List<CacheHistory> _cacheHistories;
 
         public async Task<T> GetAsync<T>(
             Func<Task<T>> getItemCallback,
@@ -30,15 +30,15 @@ namespace FSHelper.Repo.SqLite
         {
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
             var cacheKey = GetCacheKey(getItemCallback, dependsOn);
-
             var item = (dataChanged) ? null : await GetDbCacheDataAsync<T>(cacheKey) as T;
 
             if (item == null)
             {
+                var lastItem = await GetLastCacheDataAsync<T>(cacheKey);
                 if (runningFuncAsync.Exists(w => w == cacheKey))
                 {
                     Logger.Debug("Function " + cacheKey + " already running. Return last val.");
-                    item = await GetLastCacheDataAsync<T>(cacheKey);
+                    item = lastItem;
                 }
                 else
                 {
@@ -54,7 +54,7 @@ namespace FSHelper.Repo.SqLite
                         else
                         {
                             Logger.Warn("Canot get Data. Return Last Cache.");
-                            item = await GetLastCacheDataAsync<T>(cacheKey);
+                            item = lastItem;
                         }
                     }
                     finally
@@ -70,15 +70,13 @@ namespace FSHelper.Repo.SqLite
         public async Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration)
             where T : class, new()
         {
+            //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
+            var cacheKey = GetCacheKey(getItemCallback, dependsOn);
             try
             {
-                //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
-                var cacheKey = GetCacheKey(getItemCallback, dependsOn);
-
                 var lastData = await GetLastCacheDataAsync<T>(cacheKey);
                 if (lastData != null)
                 {
-                    
                     return lastData;
                 }
 
@@ -86,20 +84,36 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Error("GetLastAsync: error", exp);
+                Logger.Error("GetLastAsync: error id " + cacheKey, exp);
             }
             return null;
         }
 
         public async Task<List<CacheHistory>> GetAllCacheHistoriesAsync()
         {
-            //Logger.Debug(GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
+            try
+            {
+                //Logger.Debug(GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
 
-            //Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
+                //Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
 
-            var cacheList = await DataContext.CacheHistory.ToListAsync();
-            //Logger.Debug("# of Cache: " + cacheList.Count);
-            return cacheList;
+                var cacheList = await DataContext.CacheHistory.ToListAsync();
+                //Logger.Debug("# of Cache: " + cacheList.Count);
+                _cacheHistories = cacheList;
+                return cacheList;
+            }
+            catch (Exception exp)
+            {
+                //todo: known bugs
+                //             System.NotSupportedException: A second operation started on this context before a previous asynchronous operation completed.Use 'await' to ensure that any asynchronous operations have completed before calling another method on this context.Any instance members are not guaranteed to be thread safe.
+                //於 System.Data.Entity.Internal.ThrowingMonitor.EnsureNotEntered()
+                //             System.ArgumentException: 已經加入含有相同索引鍵的項目。
+                //於 System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+                //於 System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+                Logger.Error("GetAllCacheHistoriesAsync: error", exp);
+                return _cacheHistories;
+            }
+            
         }
 
         public async Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache()
@@ -107,7 +121,7 @@ namespace FSHelper.Repo.SqLite
             return
                 await
                     _cacheData.GetAsync(
-                        () => { return GetAllCacheHistoriesAsync(); },
+                        async () => { return await GetAllCacheHistoriesAsync(); },
                         _configuration.DbPath + GetType().FullName,
                         _configuration.CacheMemoryTimeSpan);
         }
@@ -129,12 +143,12 @@ namespace FSHelper.Repo.SqLite
                 DataContext.CacheHistory.Add(cacheObject);
 
                 await CacheHistoryDbCleanAsync(cacheKey);
-                
+
                 Logger.DebugFormat("SaveDbCacheHistoryKeyAsync: id: {0} Cached {1}, until: {2} @{3}",
-                     cacheKey,
-                     cacheObj.GetType().FullName ,
-                     cacheObject.CacheToDateTime,
-                     DataContext.Database.Connection.ConnectionString);
+                    cacheKey,
+                    cacheObj.GetType().FullName,
+                    cacheObject.CacheToDateTime,
+                    DataContext.Database.Connection.ConnectionString);
 
 
                 await DataContext.SaveChangesAsync();
@@ -142,7 +156,17 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveDbCacheHistoryKeyAsync Error".Add(exp.Message, _configuration.ToJsonNullIgnore()), exp);
+                //todo: known bugs
+                //                A second operation started on this context before a previous asynchronous operation completed.Use 'await' to ensure that any asynchronous operations have completed before calling another method on this context.Any instance members are not guaranteed to be thread safe.
+                //{ "cacheMemoryTimeSpan":"00:00:05","cacheDbTimeSpan":"00:20:00","dbContextScopeFactory":{ },"ambientDbContextLocator":{ },"dbPath":"C:\\Windows\\TEMP\\.Cache\\Scom-10.2.10.20-OperationsManagerTPOMCN.db"}
+
+                //                System.NotSupportedException: A second operation started on this context before a previous asynchronous operation completed.Use 'await' to ensure that any asynchronous operations have completed before calling another method on this context.Any instance members are not guaranteed to be thread safe.
+                //   於 System.Data.Entity.Internal.ThrowingMonitor.EnsureNotEntered()
+                //The changes to the database were committed successfully, but an error occurred while updating the object context. The ObjectContext might be in an inconsistent state.Inner exception message: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique.Ensure that database - generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/ Model First configuration.Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration.
+   //             System.InvalidOperationException: The changes to the database were committed successfully, but an error occurred while updating the object context. The ObjectContext might be in an inconsistent state.Inner exception message: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique.Ensure that database - generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/ Model First configuration.Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration. ---> System.InvalidOperationException: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique. Ensure that database-generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/Model First configuration. Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration.
+   //於 System.Data.Entity.Core.Objects.ObjectStateManager.FixupKey(EntityEntry entry)
+    //_configuration is not current config?
+                Logger.Error("SaveDbCacheHistoryKeyAsync:  Error ".Add(exp.Message, _configuration.ToJsonNullIgnore()), exp);
 
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
@@ -232,8 +256,9 @@ namespace FSHelper.Repo.SqLite
                         ? thisCache.DataCompress.FromSerializer<T>()
                         : thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
             }
-            catch (Exception)
+            catch (Exception exp)
             {
+                Logger.Error("GetDbCacheDataAsync: Error id: " + cacheKey, exp);
                 return null;
             }
         }
@@ -258,8 +283,9 @@ namespace FSHelper.Repo.SqLite
                         ? lastCache.DataCompress.FromSerializer<T>()
                         : lastCache.DataCompress.GzipDecompressToString().FromJson<T>();
             }
-            catch (Exception)
+            catch (Exception exp)
             {
+                Logger.Error("GetLastCacheDataAsync: Error id: " + cacheKey, exp);
                 return null;
             }
         }

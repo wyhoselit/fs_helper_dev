@@ -101,6 +101,11 @@
             }
             catch (Exception ex)
             {
+                // Unexpected connection state. When using a wrapping provider ensure that the StateChange event is implemented on the wrapped DbConnection.
+
+   //             System.InvalidOperationException: Unexpected connection state.When using a wrapping provider ensure that the StateChange event is implemented on the wrapped DbConnection.
+   //於 System.Data.Entity.Core.Objects.ObjectContext.EnsureContextIsEnlistedInCurrentTransaction [T](Transaction currentTransaction, Func`1 openConnection, T defaultValue)
+
                 Logger.Error("GetAllScomConnectorConfig Error: ".Add(ex.Message), ex);
                 return _allScomConnectorConfigurations;
             }

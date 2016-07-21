@@ -25,8 +25,8 @@ namespace FsWeb.Repository
             var isDirty = false;
             try
             {
-                
-                config =
+                                //Using a different DBContext for each thread solve the problem.
+                                config =
                     new Dictionary<string, string>(
                         DataContext.FsDashboardConfigs
                         .ToList()
@@ -37,39 +37,52 @@ namespace FsWeb.Repository
             catch (Exception exp)
             {
                 config = _fsdashboardConfig;
-                Logger.Error("GetFsDashboardConfig Error", exp);
+                //todo: known bugs
+                //http://stackoverflow.com/questions/24286158/entity-framework-with-sqlite-error-an-error-occurred-while-reading-from-the-sto
+                // An error occurred while executing the command definition. See the inner exception for details. ---> System.Data.SQLite.SQLiteException: library routine called out of sequence
+                //null connection or database handle
+                //The problem was caused by multiple thread that query the db using the same DBContext.
+                //             System.InvalidOperationException: Unexpected connection state.When using a wrapping provider ensure that the StateChange event is implemented on the wrapped DbConnection.
+                //於 System.Data.Entity.Core.Objects.ObjectContext.EnsureContextIsEnlistedInCurrentTransaction [T](Transaction currentTransaction, Func`1 openConnection, T defaultValue)
+                  //          System.Data.Entity.Core.EntityCommandExecutionException: An error occurred while executing the command definition.See the inner exception for details. --->System.Data.SQLite.SQLiteException: library routine called out of sequence
+                  //null connection or database handle
+      
+                  //   於 System.Data.SQLite.SQLite3.Prepare(SQLiteConnection cnn, String strSql, SQLiteStatement previous, UInt32 timeoutMS, String & strRemain)
+      
+
+                      Logger.Error("GetFsDashboardConfig Error", exp);
             }
 
-            var check = new[]
-                {
-                    "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
-                    "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
-                    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
-                };
-                foreach (var s in check)
-                {
-                    if (!config.ContainsKey(s))
-                    {
-                        Logger.WarnFormat("GetFsDashboardConfig: {0} not found" ,s ); 
-                        isDirty = true;
-                        if (s.Match("AutoUpdateCache"))
-                        {
-                            config.Add(s.ToLower(), false.ToString());
-                            continue;
-                        }
-                        if (s.Match("AutoUpdateRateSec"))
-                        {
-                            config.Add(s.ToLower(), "60");
-                            continue;
-                        }
-                        config.Add(s.ToLower(), Color.Gray.HtmlColor());
-                    }
-                }
-                if (isDirty)
-                {
+            //var check = new[]
+            //    {
+            //        "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
+            //        "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
+            //        "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
+            //    };
+            //    foreach (var s in check)
+            //    {
+            //        if (!config.ContainsKey(s))
+            //        {
+            //            Logger.WarnFormat("GetFsDashboardConfig: {0} not found" ,s ); 
+            //            isDirty = true;
+            //            if (s.Match("AutoUpdateCache"))
+            //            {
+            //                config.Add(s.ToLower(), false.ToString());
+            //                continue;
+            //            }
+            //            if (s.Match("AutoUpdateRateSec"))
+            //            {
+            //                config.Add(s.ToLower(), "60");
+            //                continue;
+            //            }
+            //            config.Add(s.ToLower(), Color.Gray.HtmlColor());
+            //        }
+            //    }
+            //    if (isDirty)
+            //    {
                     
-                    //SaveFsDashboardConfig(config);
-                }
+            //        //SaveFsDashboardConfig(config);
+            //    }
                 return config;
 
         }

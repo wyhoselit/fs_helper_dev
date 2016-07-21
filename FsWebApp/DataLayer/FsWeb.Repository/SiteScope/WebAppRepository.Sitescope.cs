@@ -91,6 +91,11 @@ namespace FsWeb.Repository
             }
             catch (Exception ex)
             {
+                //todo: known bugs
+//                Error: Unexpected connection state.When using a wrapping provider ensure that the StateChange event is implemented on the wrapped DbConnection.
+
+//System.InvalidOperationException: Unexpected connection state. When using a wrapping provider ensure that the StateChange event is implemented on the wrapped DbConnection.
+//   at System.Data.Entity.Core.Objects.ObjectContext.EnsureContextIsEnlistedInCurrentTransaction [T](Transaction currentTransaction, Func`1 openConnection, T defaultValue)
                 Logger.Error("GetAllSitescopeConnectorConfigurations Error: ".Add(ex.Message), ex);
                 return _allSitescopeConnectorConfigurations;
             }

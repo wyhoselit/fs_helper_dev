@@ -77,8 +77,8 @@ namespace FsWeb.Repository
             }
             catch (Exception ex)
             {
-                Logger.Error("Save NetIQ Connector Error".Add(config.ToJsonNullIgnore()));
-                return OperationStatus.CreateFromException("Save Netiq Error.", ex);
+                Logger.Error("SaveNetiqConnectorConfigScope: Save NetIQ Connector Error\n ".Add(config.ToJsonNullIgnore()));
+                return OperationStatus.CreateFromException("SaveNetiqConnectorConfigScope: Save Netiq Error.", ex);
             }
         }
 
@@ -91,13 +91,14 @@ namespace FsWeb.Repository
                     var dbContext = dbContextScope.DbContexts.Get<WebAppDbContext>();
 
                     var query = dbContext.NetiqConnectorConfigurations;
-                    return query.ToList();
+                    _allNetiqConnectorConfigurations = query.ToList();
+                    return _allNetiqConnectorConfigurations;
                 }
             }
             catch (Exception ex)
             {
-                Logger.Error("GetAllNetiqConnectorConfigurations Error: ".Add(ex.Message), ex);
-                return new List<NetiqConnectorConfiguration>();
+                Logger.Error("GetAllNetiqConnectorConfigurationsScope Error: ".Add(ex.Message), ex);
+                return _allNetiqConnectorConfigurations;
             }
         }
 
@@ -116,7 +117,7 @@ namespace FsWeb.Repository
             }
             catch (Exception ex)
             {
-                Logger.Error("Get Netiq Config Error: Id = ".Add(configId, ex.Message));
+                Logger.Error("GetNetiqConfigurationConfigScope: Get Netiq Config Error: Id = ".Add(configId, ex.Message));
                 return null;
             }
         }

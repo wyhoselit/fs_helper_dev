@@ -98,6 +98,11 @@
             }
             catch (Exception ex)
             {
+                //todo known bugs: 
+                //The underlying provider failed on Open.
+
+                //System.Data.Entity.Core.EntityException: The underlying provider failed on Open. --->System.InvalidOperationException: Connection was closed, statement was terminated
+                //  at System.Data.SQLite.SQLiteDataReader.CheckClosed()
                 Logger.Error("GetAllNetiqConnectorConfigurations Error: ".Add(ex.Message), ex);
                 return _allNetiqConnectorConfigurations;
             }

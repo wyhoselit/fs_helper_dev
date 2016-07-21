@@ -111,6 +111,10 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
+                //todo: known bugs
+                //System.Data.Entity.Core.EntityException: The underlying provider failed on Open. --->System.InvalidOperationException: Connection was closed, statement was terminated
+
+                _updating = false;
                 Logger.Error(MethodBase.GetCurrentMethod().Name + " Problem.", exp);
                 return OperationStatus.CreateFromException("UpdateCache Problem.", exp);
             }
