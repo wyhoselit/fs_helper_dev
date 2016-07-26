@@ -118,6 +118,10 @@ namespace FsWeb.Repository
                 Logger.Error(MethodBase.GetCurrentMethod().Name + " Problem.", exp);
                 return OperationStatus.CreateFromException("UpdateCache Problem.", exp);
             }
+            finally
+            {
+                _updating = false;
+            }
         }
 
         private void UpdateConfig()

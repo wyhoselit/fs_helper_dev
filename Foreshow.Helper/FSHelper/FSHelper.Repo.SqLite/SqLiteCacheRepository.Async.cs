@@ -53,7 +53,7 @@ namespace FSHelper.Repo.SqLite
                         }
                         else
                         {
-                            Logger.Warn("Canot get Data. Return Last Cache.");
+                            Logger.Warn("GetAsync: Canot get Data. Return Last Cache.");
                             item = lastItem;
                         }
                     }
@@ -113,7 +113,6 @@ namespace FSHelper.Repo.SqLite
                 Logger.Error("GetAllCacheHistoriesAsync: error", exp);
                 return _cacheHistories;
             }
-            
         }
 
         public async Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache()
@@ -134,7 +133,7 @@ namespace FSHelper.Repo.SqLite
             {
                 if (duration.TotalSeconds <= 0)
                 {
-                    Logger.Warn("No Duration We dont save data. " + duration.TotalSeconds);
+                    Logger.Warn("SaveDbCacheHistoryKeyAsync: No Duration We dont save data. " + duration.TotalSeconds);
                     optStatus.Message = "No need to save because of duration 0 s.";
                     return optStatus;
                 }
@@ -163,10 +162,11 @@ namespace FSHelper.Repo.SqLite
                 //                System.NotSupportedException: A second operation started on this context before a previous asynchronous operation completed.Use 'await' to ensure that any asynchronous operations have completed before calling another method on this context.Any instance members are not guaranteed to be thread safe.
                 //   於 System.Data.Entity.Internal.ThrowingMonitor.EnsureNotEntered()
                 //The changes to the database were committed successfully, but an error occurred while updating the object context. The ObjectContext might be in an inconsistent state.Inner exception message: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique.Ensure that database - generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/ Model First configuration.Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration.
-   //             System.InvalidOperationException: The changes to the database were committed successfully, but an error occurred while updating the object context. The ObjectContext might be in an inconsistent state.Inner exception message: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique.Ensure that database - generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/ Model First configuration.Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration. ---> System.InvalidOperationException: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique. Ensure that database-generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/Model First configuration. Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration.
-   //於 System.Data.Entity.Core.Objects.ObjectStateManager.FixupKey(EntityEntry entry)
-    //_configuration is not current config?
-                Logger.Error("SaveDbCacheHistoryKeyAsync:  Error ".Add(exp.Message, _configuration.ToJsonNullIgnore()), exp);
+                //             System.InvalidOperationException: The changes to the database were committed successfully, but an error occurred while updating the object context. The ObjectContext might be in an inconsistent state.Inner exception message: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique.Ensure that database - generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/ Model First configuration.Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration. ---> System.InvalidOperationException: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique. Ensure that database-generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/Model First configuration. Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration.
+                //於 System.Data.Entity.Core.Objects.ObjectStateManager.FixupKey(EntityEntry entry)
+                //_configuration is not current config?
+                Logger.Error("SaveDbCacheHistoryKeyAsync:  Error ".Add(exp.Message, _configuration.ToJsonNullIgnore()),
+                    exp);
 
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
@@ -185,7 +185,7 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Error("CacheHistoryDbCleanAsync error", exp);
+                Logger.Error("CacheHistoryDbCleanAsync: error", exp);
                 return OperationStatus.CreateFromException("Cannot CacheHistoryDbCleanAsync ".Add(exp.Message), exp);
             }
         }
@@ -226,7 +226,7 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Error(GetType().FullName + " Delete Error.".Add(exp.Message), exp);
+                Logger.Error("DeleteCacheHistoriesAsync: Error.", exp);
                 return OperationStatus.CreateFromException("DeleteCacheHistories error.".Add(exp.Message), exp);
             }
         }
@@ -235,7 +235,6 @@ namespace FSHelper.Repo.SqLite
         {
             try
             {
-                //delay a second.
                 var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
                 var allCache = await GetAllCacheHistoriesAsync();
 

@@ -55,6 +55,14 @@ namespace FSHelper.Scom.Repository.Tests
                                     UserName = "dashboard",
                                     Password = "dashboard"
                                 };
+                dbSetting = new DbSetting()
+                {
+                    Database = "OperationsManager_TPMTW",
+                    DataSource = "10.2.10.20,1433",
+                    IntegratedSecuity = false,
+                    UserName = "dashboard",
+                    Password = "dashboard"
+                };
                 //dbSetting = new DbSetting()
                 //{
                 //    DataSource = "10.2.0.15",

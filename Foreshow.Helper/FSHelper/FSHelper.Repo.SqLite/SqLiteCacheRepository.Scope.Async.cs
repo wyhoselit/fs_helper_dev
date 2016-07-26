@@ -15,6 +15,7 @@ namespace FSHelper.Repo.SqLite
     {
         private readonly List<string> _runningFuncScopeAsync = new List<string>();
         private readonly SemaphoreSlim _semaphoreSlimScope = new SemaphoreSlim(1);
+        private List<CacheHistory> _cacheHistoriesScope;
 
         public async Task<T> GetScopeAsync<T>(
             Func<Task<T>> getItemCallback,
@@ -29,10 +30,12 @@ namespace FSHelper.Repo.SqLite
 
             if (item == null)
             {
+                var lastItem = await GetLastCacheDataScopeAsync<T>(cacheKey);
+
                 if (_runningFuncScopeAsync.Exists(w => w == cacheKey))
                 {
                     Logger.Debug("Function " + cacheKey + " already running. Return last val.");
-                    item = await GetLastCacheDataScopeAsync<T>(cacheKey);
+                    item = lastItem;
                 }
                 else
                 {
@@ -47,8 +50,8 @@ namespace FSHelper.Repo.SqLite
                         }
                         else
                         {
-                            Logger.Warn("Canot get Data. Return Last Cache using scope.");
-                            item = await GetLastCacheDataScopeAsync<T>(cacheKey);
+                            Logger.Warn("GetScopeAsync: Canot get Data. Return Last Cache using scope.");
+                            item = lastItem;
                         }
                     }
                     finally
@@ -70,7 +73,8 @@ namespace FSHelper.Repo.SqLite
             {
                 if (duration.TotalSeconds <= 0)
                 {
-                    Logger.Warn("No Duration We dont save data. " + duration.TotalSeconds);
+                    Logger.Warn("SaveDbCacheHistoryKeyScopeAsync: No Duration We dont save data. " +
+                                duration.TotalSeconds);
                     optStatus.Message = "No need to save because of duration 0 s.";
                     return optStatus;
                 }
@@ -87,11 +91,11 @@ namespace FSHelper.Repo.SqLite
                     await CacheHistoryDbCleanScopeAsync(cacheKey);
 
                     Logger.DebugFormat("SaveDbCacheHistoryKeyScopeAsync: id: {0} Cached {1}, until: {2} @{3}",
-                     cacheKey,
-                     cacheObj.GetType().FullName,
-                     cacheObject.CacheToDateTime,
-                     DataContext.Database.Connection.ConnectionString);
-                    
+                        cacheKey,
+                        cacheObj.GetType().FullName,
+                        cacheObject.CacheToDateTime,
+                        DataContext.Database.Connection.ConnectionString);
+
                     await dbContextScope.SaveChangesAsync();
                 }
 
@@ -100,7 +104,8 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveDbCacheHistoryKeyAsync Error".Add(exp.Message, _configuration.ToJsonNullIgnore()));
+                Logger.Error(
+                    "SaveDbCacheHistoryKeyScopeAsync: Error".Add(exp.Message, _configuration.ToJsonNullIgnore()), exp);
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
         }
@@ -118,6 +123,7 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
+                Logger.Error("CacheHistoryDbCleanScopeAsync: error", exp);
                 return OperationStatus.CreateFromException("Cannot CacheHistoryDbCleanAsync ".Add(exp.Message), exp);
             }
         }
@@ -145,14 +151,14 @@ namespace FSHelper.Repo.SqLite
 
                     if (records.Any())
                     {
-                        optStatus.Message = "DeleteCacheHistoriesAsync Will Delete # " + records.Count;
+                        optStatus.Message = "DeleteCacheHistoriesScopeAsync Will Delete # " + records.Count;
 
                         dbContext.CacheHistory.RemoveRange(records);
 
                         // http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
                         //todo: tolong
                         //DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
-                        Logger.Debug("DeleteCacheHistoriesAsync Deleted #" + records.Count);
+                        Logger.Debug("DeleteCacheHistoriesScopeAsync Deleted #" + records.Count);
                     }
 
                     await dbContextScope.SaveChangesAsync();
@@ -162,8 +168,8 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Error(GetType().Name + " Delete Error.", exp);
-                return OperationStatus.CreateFromException("DeleteCacheHistories error.".Add(exp.Message), exp);
+                Logger.Error("DeleteCacheHistoriesScopeAsync:  Delete Error.", exp);
+                return OperationStatus.CreateFromException("DeleteCacheHistoriesScopeAsync error.".Add(exp.Message), exp);
             }
         }
 
@@ -183,31 +189,37 @@ namespace FSHelper.Repo.SqLite
                 Logger.Debug("Get Data From GetDbCacheDataScopeAsync:" + cacheKey);
                 //return thisCache.Data.FromJson<T>();
                 return
-                    typeof(T).GetType().IsSerializable ?
-                    thisCache?.DataCompress.FromSerializer<T>()
-                    :  thisCache?.DataCompress.GzipDecompressToString().FromJson<T>();
+                    typeof (T).GetType().IsSerializable
+                        ? thisCache?.DataCompress.FromSerializer<T>()
+                        : thisCache?.DataCompress.GzipDecompressToString().FromJson<T>();
             }
-            catch (Exception)
+            catch (Exception exp)
             {
+                Logger.Error("GetDbCacheDataScopeAsync: Error id: " + cacheKey, exp);
                 return null;
             }
         }
 
-        public async Task<T> GetLastScopeAsync<T>(Func<Task<T>> getItemCallback, object dependsOn)
+        public async Task<T> GetLastScopeAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration)
             where T : class, new()
         {
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
             var cacheKey = GetCacheKey(getItemCallback, dependsOn);
 
-            await _semaphoreSlimScope.WaitAsync();
             try
             {
-                return await GetLastCacheDataScopeAsync<T>(cacheKey);
+                var lastData = await GetLastCacheDataScopeAsync<T>(cacheKey);
+                if (lastData != null)
+                {
+                    return lastData;
+                }
+                return await GetScopeAsync(getItemCallback, dependsOn, duration);
             }
-            finally
+            catch (Exception exp)
             {
-                _semaphoreSlimScope.Release();
+                Logger.Error("GetLastScopeAsync: error id " + cacheKey, exp);
             }
+            return null;
         }
 
         private async Task<T> GetLastCacheDataScopeAsync<T>(string cacheKey) where T : class, new()
@@ -218,17 +230,19 @@ namespace FSHelper.Repo.SqLite
 
                 var lastCache =
                     query.Where(t => t.DataType == cacheKey).OrderByDescending(r => r.CacheToDateTime).FirstOrDefault();
-                if(lastCache == null)
+                if (lastCache == null)
                 {
                     Logger.WarnFormat("GetLastCacheDataScopeAsync: id{0} is null", cacheKey);
+                    return null;
                 }
                 return
-                    typeof(T).GetType().IsSerializable ?
-                     lastCache?.DataCompress.FromSerializer<T>()
-                     : lastCache?.DataCompress.GzipDecompressToString().FromJson<T>();
+                    typeof (T).GetType().IsSerializable
+                        ? lastCache?.DataCompress.FromSerializer<T>()
+                        : lastCache?.DataCompress.GzipDecompressToString().FromJson<T>();
             }
-            catch (Exception)
+            catch (Exception exp)
             {
+                Logger.Error("GetLastCacheDataScopeAsync: Error id: " + cacheKey, exp);
                 return null;
             }
         }
@@ -242,13 +256,14 @@ namespace FSHelper.Repo.SqLite
                     var dbContext = dbContextScope.DbContexts.Get<SqLiteCacheDbContext>();
 
                     var cacheList = await dbContext.CacheHistory.ToListAsync();
+                    _cacheHistoriesScope = cacheList;
                     return cacheList;
                 }
             }
             catch (Exception exp)
             {
-                Logger.Error("GetAllCacheHistoriesScopeAsync", exp);
-                return null;
+                Logger.Error("GetAllCacheHistoriesScopeAsync: Error", exp);
+                return _cacheHistoriesScope;
             }
         }
     }
