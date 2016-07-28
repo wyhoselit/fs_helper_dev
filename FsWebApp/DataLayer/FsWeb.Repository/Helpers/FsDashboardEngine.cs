@@ -111,6 +111,8 @@ namespace FsWeb.Repository.Helpers
                 // Logger.Debug(this.GetType().FullName + " Configuration Change. Reset SqlLiteRepo.");
                 _sqLiteCache = new SqLiteCacheRepository(_configuration.SQLiteCachePath);
                 _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheRepoTime;
+
+                Logger.DebugFormat("FsDashboardEngine: _configuration_PropertyChanged: {0}", _sqLiteCache.ToJson());
             }
         }
     }

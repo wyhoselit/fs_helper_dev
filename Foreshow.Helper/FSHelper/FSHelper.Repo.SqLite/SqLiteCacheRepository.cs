@@ -7,39 +7,35 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Linq.Expressions;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Windows;
+using FSHelper.Repo.SqLite.Model;
+
 namespace FSHelper.Repo.SqLite
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Data.SQLite;
-    using System.Diagnostics;
-    using System.Linq;
-    using System.Linq.Expressions;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-    using Foreshow.Helper.Repository;
-    using Foreshow.Helper.Windows;
-
-    using FSHelper.Repo.SqLite.Model;
-
-    using log4net;
+    
 
     #endregion
 
     /// <summary>
     ///     The sql lite cache repository.
     /// </summary>
-    public partial class SqLiteCacheRepository 
+    public partial class SqLiteCacheRepository
     {
         /// <summary>
         ///     The cache lock object.
         /// </summary>
         private static readonly object CacheLockObject = new object();
-        private List<string> currentFunc  = new List<string>();
+
+        private readonly List<string> currentFunc = new List<string>();
+
         /// <summary>
         ///     The get or set.
         /// </summary>
@@ -60,8 +56,8 @@ namespace FSHelper.Repo.SqLite
         public T GetOrSet<T>(Func<T> getItemCallBack, object dependsOn, TimeSpan duration, bool isDataChanged = false)
             where T : class, new()
         {
-            string cacheKey = GetCacheKey(getItemCallBack, dependsOn);
-            T item = (isDataChanged) ? null : this.GetDbCacheData<T>(cacheKey);
+            var cacheKey = GetCacheKey(getItemCallBack, dependsOn);
+            var item = (isDataChanged) ? null : GetDbCacheData<T>(cacheKey);
             if (item == null)
             {
                 if (currentFunc.Exists(w => w == cacheKey))
@@ -84,12 +80,11 @@ namespace FSHelper.Repo.SqLite
                         else
                         {
                             Logger.Warn("Canot get Data. Return Last Cache.");
-                            item = this.GetLastCacheData<T>(cacheKey);
+                            item = GetLastCacheData<T>(cacheKey);
                         }
                         runningFuncAsync.Remove(cacheKey);
                     }
                 }
-               
             }
 
             return item;
@@ -97,58 +92,9 @@ namespace FSHelper.Repo.SqLite
 
         public T GetLast<T>(Func<T> getItemCallBack, object dependsOn) where T : class, new()
         {
-            string cacheKey = GetCacheKey(getItemCallBack, dependsOn);
+            var cacheKey = GetCacheKey(getItemCallBack, dependsOn);
 
-            return this.GetLastCacheData<T>(cacheKey);
-        }
-
-        /// <summary>
-        ///     The save db cache history key.
-        /// </summary>
-        /// <param name="cacheKey">
-        ///     The cache key.
-        /// </param>
-        /// <param name="cacheObj">
-        ///     The cache obj.
-        /// </param>
-        /// <param name="duration">
-        ///     The duration.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="OperationStatus" />.
-        /// </returns>
-        private OperationStatus SaveDbCacheHistoryKey<T>(string cacheKey, T cacheObj, TimeSpan duration)
-            where T : class, new()
-        {
-            var optStatus = new OperationStatus { Status = true };
-            try
-            {
-                if (duration.TotalSeconds <= 0)
-                {
-                    Logger.Warn("No Duration We dont save data. " + duration.TotalSeconds);
-                    optStatus.Message = "No need to save because of duration 0 s.";
-                    return optStatus;
-                }
-                var cacheObject = cacheObj.ToCacheHistory(cacheKey, duration);
-
-                DataContext.CacheHistory.Add(cacheObject);
-                DataContext.SaveChanges();
-
-                CacheHistoryDbClean(cacheKey);
-
-                Logger.DebugFormat(
-                    "SaveDbCacheHistoryKey: id:{0} Cached {1} until: {2}",
-                    cacheKey,
-                    cacheObject.DataType,
-                    cacheObject.CacheToDateTime);
-                
-                return optStatus;
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("SaveDbCacheHistoryKey Error".Add(exp.Message, _configuration.ToJsonNullIgnore()));
-                return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
-            }
+            return GetLastCacheData<T>(cacheKey);
         }
 
         /// <summary>
@@ -162,7 +108,7 @@ namespace FSHelper.Repo.SqLite
         /// </returns>
         public OperationStatus SaveCacheHistory(object cacheObj)
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 var cacheObject = cacheObj.ToCacheHistory(cacheObj.GetType().FullName, _configuration.CacheDbTimeSpan);
@@ -183,64 +129,6 @@ namespace FSHelper.Repo.SqLite
         }
 
         /// <summary>
-        ///     The get db cache data.
-        /// </summary>
-        /// <param name="cacheKey">
-        ///     The cache key.
-        /// </param>
-        /// <typeparam name="T">
-        /// </typeparam>
-        /// <returns>
-        ///     The <see cref="object" />.
-        /// </returns>
-        private T GetDbCacheData<T>(string cacheKey) where T : class, new()
-        {
-            try
-            {
-                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
-                var thisCache =
-                    this.GetAllCacheHistories()
-                        .Where(t => t.DataType == cacheKey && t.CacheToUnixTime >= unixTime)
-                        .OrderByDescending(o => o.CacheToDateTime)
-                        .FirstOrDefault();
-                if (thisCache == null)
-                {
-                    return null;
-                }
-
-                Logger.Debug("Get Data From GetDbCacheData: " + cacheKey);
-                //return thisCache.Data.FromJson<T>();
-                return 
-                    typeof(T).IsSerializable ?
-                    thisCache.DataCompress.FromSerializer<T>()
-                    : thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>
-        ///     The get cache key.
-        /// </summary>
-        /// <param name="getItemCallBack">
-        ///     The get item call back.
-        /// </param>
-        /// <param name="dependsOn">
-        ///     The depends on.
-        /// </param>
-        /// <typeparam name="T">
-        /// </typeparam>
-        /// <returns>
-        ///     The <see cref="string" />.
-        /// </returns>
-        private string GetCacheKey<T>(Func<T> getItemCallBack, object dependsOn) where T : class
-        {
-            return (getItemCallBack.GetType().FullName + dependsOn.ToJsonNullIgnore()).HashSha1();
-        }
-
-        /// <summary>
         ///     The get last cache data.
         /// </summary>
         /// <param name="cacheKey">
@@ -256,7 +144,7 @@ namespace FSHelper.Repo.SqLite
             try
             {
                 var lastCache =
-                    this.GetAllCacheHistories()
+                    GetAllCacheHistories()
                         .Where(t => t.DataType == cacheKey)
                         .OrderByDescending(r => r.CacheToDateTime)
                         .FirstOrDefault();
@@ -267,9 +155,9 @@ namespace FSHelper.Repo.SqLite
 
                 //return lastCache.Data.FromJson<T>();
                 return
-                    typeof(T).GetType().IsSerializable ?
-                    lastCache.DataCompress.FromSerializer<T>()
-                    : lastCache.DataCompress.GzipDecompressToString().FromJson<T>();
+                    typeof (T).GetType().IsSerializable
+                        ? lastCache.DataCompress.FromSerializer<T>()
+                        : lastCache.DataCompress.GzipDecompressToString().FromJson<T>();
             }
             catch (Exception)
             {
@@ -286,20 +174,20 @@ namespace FSHelper.Repo.SqLite
         public List<CacheHistory> GetAllCacheHistories()
         {
             //return 
-                //_cacheData.GetOrSet(
-                //() =>
-                //    {
-                //        Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
+            //_cacheData.GetOrSet(
+            //() =>
+            //    {
+            //        Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
 
-                        var cacheList = DataContext.CacheHistory.ToList();
+            var cacheList = DataContext.CacheHistory.ToList();
 
-                        Logger.Debug("# of Cache: " + cacheList.Count);
-                        Logger.Debug(
-                            _configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
-                        return cacheList;
-                //    },
-                //_configuration.DbPath + this.GetType().FullName,
-                //_configuration.CacheMemoryTimeSpan);
+            Logger.Debug("# of Cache: " + cacheList.Count);
+            Logger.Debug(
+                _configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
+            return cacheList;
+            //    },
+            //_configuration.DbPath + this.GetType().FullName,
+            //_configuration.CacheMemoryTimeSpan);
         }
 
         /// <summary>
@@ -336,7 +224,7 @@ namespace FSHelper.Repo.SqLite
         /// </returns>
         public OperationStatus DeleteCacheHistory(long historyId)
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 DataContext.CacheHistory.RemoveRange(DataContext.CacheHistory.Where(c => c.Id == historyId));
@@ -361,7 +249,7 @@ namespace FSHelper.Repo.SqLite
         /// </returns>
         public OperationStatus DeleteCacheHistories(Expression<Func<CacheHistory, bool>> predicate)
         {
-            var optStatus = new OperationStatus { Status = true };
+            var optStatus = new OperationStatus {Status = true};
             try
             {
                 if (predicate == null)
@@ -394,10 +282,116 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Error(this.GetType().FullName + " Delete Error.".Add(exp.Message), exp);
+                Logger.Error(GetType().FullName + " Delete Error.".Add(exp.Message), exp);
                 return OperationStatus.CreateFromException("DeleteCacheHistories error.".Add(exp.Message), exp);
             }
         }
-        
+
+        /// <summary>
+        ///     The save db cache history key.
+        /// </summary>
+        /// <param name="cacheKey">
+        ///     The cache key.
+        /// </param>
+        /// <param name="cacheObj">
+        ///     The cache obj.
+        /// </param>
+        /// <param name="duration">
+        ///     The duration.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="OperationStatus" />.
+        /// </returns>
+        private OperationStatus SaveDbCacheHistoryKey<T>(string cacheKey, T cacheObj, TimeSpan duration)
+            where T : class, new()
+        {
+            var optStatus = new OperationStatus {Status = true};
+            try
+            {
+                if (duration.TotalSeconds <= 0)
+                {
+                    Logger.Warn("No Duration We dont save data. " + duration.TotalSeconds);
+                    optStatus.Message = "No need to save because of duration 0 s.";
+                    return optStatus;
+                }
+                var cacheObject = cacheObj.ToCacheHistory(cacheKey, duration);
+
+                DataContext.CacheHistory.Add(cacheObject);
+                DataContext.SaveChanges();
+
+                CacheHistoryDbClean(cacheKey);
+
+                Logger.DebugFormat(
+                    "SaveDbCacheHistoryKey: id:{0} Cached {1} until: {2}",
+                    cacheKey,
+                    cacheObject.DataType,
+                    cacheObject.CacheToDateTime);
+
+                return optStatus;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveDbCacheHistoryKey Error".Add(exp.Message, _configuration.ToJsonNullIgnore()));
+                return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
+            }
+        }
+
+        /// <summary>
+        ///     The get db cache data.
+        /// </summary>
+        /// <param name="cacheKey">
+        ///     The cache key.
+        /// </param>
+        /// <typeparam name="T">
+        /// </typeparam>
+        /// <returns>
+        ///     The <see cref="object" />.
+        /// </returns>
+        private T GetDbCacheData<T>(string cacheKey) where T : class, new()
+        {
+            try
+            {
+                var unixTime = DateTime.Now.DateTimeToUnixTimestamp();
+                var thisCache =
+                    GetAllCacheHistories()
+                        .Where(t => t.DataType == cacheKey && t.CacheToUnixTime >= unixTime)
+                        .OrderByDescending(o => o.CacheToDateTime)
+                        .FirstOrDefault();
+                if (thisCache == null)
+                {
+                    return null;
+                }
+
+                Logger.Debug("Get Data From GetDbCacheData: " + cacheKey);
+                //return thisCache.Data.FromJson<T>();
+                return
+                    typeof (T).IsSerializable
+                        ? thisCache.DataCompress.FromSerializer<T>()
+                        : thisCache.DataCompress.GzipDecompressToString().FromJson<T>();
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///     The get cache key.
+        /// </summary>
+        /// <param name="getItemCallBack">
+        ///     The get item call back.
+        /// </param>
+        /// <param name="dependsOn">
+        ///     The depends on.
+        /// </param>
+        /// <typeparam name="T">
+        /// </typeparam>
+        /// <returns>
+        ///     The <see cref="string" />.
+        /// </returns>
+        private string GetCacheKey<T>(Func<T> getItemCallBack, object dependsOn) where T : class
+        {
+            return (getItemCallBack.GetType().FullName + dependsOn.ToJsonNullIgnore()).HashSha1();
+        }
     }
 }

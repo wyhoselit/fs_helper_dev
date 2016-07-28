@@ -529,6 +529,7 @@ namespace Foreshow.Helper
             catch (Exception exp)
             {
                 optStatus = OperationStatus.CreateFromException("save Json Exception for " + filePath, exp);
+                Logger.Error("WriteToJsonFile: Error", exp);
             }
             finally
             {
@@ -540,6 +541,23 @@ namespace Foreshow.Helper
                 // ((IDisposable)writer).Dispose();
             }
 
+            return optStatus;
+        }
+
+        public static OperationStatus SaveToFile(this string data, string path)
+        {
+            var optStatus = new OperationStatus { Status = true };
+            try
+            {
+                File.WriteAllText(path , data);
+                optStatus.Message = "Save to " + Path.GetFullPath(path);
+
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveToFile: Error", exp);
+                return OperationStatus.CreateFromException("Cannot save to "+ Path.GetFullPath(path), exp);
+            }
             return optStatus;
         }
 

@@ -13,6 +13,7 @@
 
             // 3rd Party Modules
             "ngTable",
+            "anguFixedHeaderTable", // https://github.com/cornflourblue/angu-fixed-header-table
             "xeditable", // https://vitalets.github.io/angular-xeditable/
             //'cgBusy', // https://github.com/cgross/angular-busy
             "mgcrea.ngStrap",
@@ -61,5 +62,8 @@
         .run(function(editableOptions) {
                 editableOptions.theme = "bs3"; // bootstrap3 theme. Can be also 'bs2', 'default'
             }
-        );
+        )
+    ;
+
+    
 })();

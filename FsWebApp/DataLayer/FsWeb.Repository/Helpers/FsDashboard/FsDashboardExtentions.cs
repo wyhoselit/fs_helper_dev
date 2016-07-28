@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System.IO;
+
 namespace FsWeb.Repository.Helpers.FsDashboard
 {
     #region
@@ -58,27 +60,46 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
         public static DashboardConfiguration ToDashboardConfiguration(this IWebAppRepository webAppRepo)
         {
-            return _cacheData.GetOrSet(
-                () =>
-                    {
-                        var config = webAppRepo.GetFsDashboardConfig();
-                        if (config.Any())
-                        {
-                            return new DashboardConfiguration
-                                       {
-                                           CacheRepoTime =
-                                               TimeSpan.FromMinutes(
-                                                   config["RepoCacheMinute"].ToInteger()),
-                                           CacheFolder = config["CachePath"],
-                                           CacheFileName = config["CacheFileName"],
-                                           AutoUpdateCache = (config.ContainsKey("AutoUpdateCache")
-                                                                                    && config["AutoUpdateCache"].Convert<bool>())
-                            };
-                        }
-                        return new DashboardConfiguration();
-                    },
-                "FsDashboardConfig",
-                TimeSpan.FromSeconds(1));
+            var config = webAppRepo.GetFsDashboardConfig();
+            if (config.Any())
+            {
+                return new DashboardConfiguration
+                {
+                    CacheRepoTime = config.ContainsKey("RepoCacheMinute") ?
+                                   TimeSpan.FromMinutes(config["RepoCacheMinute"].ToInteger())
+                                   : TimeSpan.FromMinutes(60),
+                    CacheFolder = config.ContainsKey("CachePath") ?  
+                                            config["CachePath"] 
+                                        : Path.Combine(Directory.GetCurrentDirectory(), ".Cache"),
+                    CacheFileName = config.ContainsKey("CacheFileName") 
+                                                ?  config["CacheFileName"] : "FsDashboard",
+                    AutoUpdateCache = (config.ContainsKey("AutoUpdateCache")
+                                                                        && config["AutoUpdateCache"].Convert<bool>())
+                };
+            }
+            return new DashboardConfiguration();
+
+            //return _cacheData.GetOrSet(
+            //    () =>
+            //        {
+            //            var config = webAppRepo.GetFsDashboardConfig();
+            //            if (config.Any())
+            //            {
+            //                return new DashboardConfiguration
+            //                           {
+            //                               CacheRepoTime =
+            //                                   TimeSpan.FromMinutes(
+            //                                       config["RepoCacheMinute"].ToInteger()),
+            //                               CacheFolder = config["CachePath"],
+            //                               CacheFileName = config["CacheFileName"],
+            //                               AutoUpdateCache = (config.ContainsKey("AutoUpdateCache")
+            //                                                                        && config["AutoUpdateCache"].Convert<bool>())
+            //                };
+            //            }
+            //            return new DashboardConfiguration();
+            //        },
+            //    "FsDashboardConfig",
+            //    TimeSpan.FromSeconds(1));
         }
 
 

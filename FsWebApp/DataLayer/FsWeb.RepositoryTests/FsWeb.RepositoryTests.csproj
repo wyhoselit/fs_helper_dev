@@ -105,7 +105,9 @@
     </When>
     <Otherwise>
       <ItemGroup>
-        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework" />
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
+          <Private>False</Private>
+        </Reference>
       </ItemGroup>
     </Otherwise>
   </Choose>
@@ -117,6 +119,8 @@
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentionsTests.cs" />
     <Compile Include="Helpers\Nagios\NagiosEngineTests.cs" />
     <Compile Include="Helpers\Scom\ScomEngineTests.cs" />
+    <Compile Include="JsonCheck\topNstateAnalysisViewRaw.cs" />
+    <Compile Include="JsonCheck\TWMJsonTests.cs" />
     <Compile Include="Nagios\Helpers\NagiosEngineTests.cs" />
     <Compile Include="Netiq\Helpers\NetiqEngineTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -176,7 +180,6 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
     <None Include="packages.config" />
     <Compile Include="WebAppRepo.SitescopeTests.cs" />
   </ItemGroup>

@@ -91,6 +91,7 @@ namespace FSHelper.Repo.SqLite
                 GetVersionInfo(Assembly.GetExecutingAssembly().Location).
                 FileVersion;
 
+
         /// <summary>
         ///     Gets the sq lite configuration.
         /// </summary>

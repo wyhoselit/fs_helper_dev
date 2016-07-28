@@ -23,12 +23,19 @@
     top: 50%;
 }
 
-.scrollable-area {
+/*.scrollable-area {
 	margin: 5em auto 0 auto;
 	width: 100%;
 	height: 60vh;
 	overflow: auto;
 
+}*/
+#scrollable-area {
+  margin: auto;
+	width: 100%;
+	height: 60vh;
+	/*border: 2px solid #ccc;*/
+	overflow: auto; /* <-- here is what is important*/
 }
 
 .content-wrapper {
