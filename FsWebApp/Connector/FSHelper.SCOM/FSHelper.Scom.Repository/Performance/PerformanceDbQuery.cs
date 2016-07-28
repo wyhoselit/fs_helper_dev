@@ -44,7 +44,7 @@ namespace FSHelper.Scom.Repository
                             join m in DataContext.MaintenanceModes on entity.BaseManagedEntityId equals
                                 m.BaseManagedEntityId into tmpM
                             from m in tmpM.DefaultIfEmpty()
-                            join a in DataContext.Availabilities on entity.BaseManagedEntityId equals
+                            join a in DataContext.AvailabilityViews on entity.BaseManagedEntityId equals
                                 a.BaseManagedEntityId into tmpA
                             from a in tmpA.DefaultIfEmpty()
                             let lastVal =
@@ -84,9 +84,9 @@ namespace FSHelper.Scom.Repository
                                         m != null && m.IsInMaintenanceMode,
                                     EntityMaintenanceModeLastModified =
                                         m == null ? new DateTime() : m.LastModified,
-                                    EntityIsAvailable = a != null && a.IsAvailable,
+                                    EntityIsAvailable = a != null && a.IsAvailable.Value,
                                     EntityAvailabilityLastModified =
-                                        a == null ? new DateTime() : a.LastModified,
+                                        (a == null || !a.AvailabilityLastModified.HasValue) ? new DateTime() : a.AvailabilityLastModified.Value,
                                     LastSampledValue = lastVal.SampleValue,
                                     LastModified = lastVal.TimeSampled
                                 });

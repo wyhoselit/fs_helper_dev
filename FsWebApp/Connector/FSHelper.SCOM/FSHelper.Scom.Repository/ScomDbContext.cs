@@ -30,7 +30,8 @@ namespace FSHelper.Scom.Repository
         public DbSet<ScomDbPerformanceSource> PerformanceSources { get; set; }
         public DbSet<ScomDbState> States { get; set; }
         public DbSet<ScomDbMaintenanceMode> MaintenanceModes { get; set; }
-        public DbSet<ScomDbAvailability> Availabilities { get; set; }
+        //public DbSet<ScomDbAvailability> Availabilities { get; set; }
+        public DbSet<ScomDbManagedEntityAvailabilityView> AvailabilityViews { get; set; }
         public DbSet<ScomDbPerformanceDataInsertView> PerformanceDataInsertViews { get; set; }
         public DbSet<ScomDbRuleView> RuleViews { get; set; }
         public DbSet<ScomDbBaseManagedEntity> BaseManagedEntities { get; set; }

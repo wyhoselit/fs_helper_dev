@@ -65,6 +65,7 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ScomConfiguration.cs" />
+    <Compile Include="ScomDb\ScomDbManagedEntityAvailabilityView.cs" />
     <Compile Include="ScomDb\ScomDbAvailability.cs" />
     <Compile Include="ScomDb\ScomDbLocalizedText.cs" />
     <Compile Include="ScomDb\ScomDbMonitor.cs" />

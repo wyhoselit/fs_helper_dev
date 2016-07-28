@@ -39,7 +39,7 @@ namespace FSHelper.Scom.Repository
                         join mm in DataContext.MaintenanceModes on entity.BaseManagedEntityId equals
                             mm.BaseManagedEntityId into tmpM
                         from mm in tmpM.DefaultIfEmpty()
-                        join a in DataContext.Availabilities on entity.BaseManagedEntityId equals
+                        join a in DataContext.AvailabilityViews on entity.BaseManagedEntityId equals
                             a.BaseManagedEntityId into tmpA
                         from a in tmpA.DefaultIfEmpty()
                         join mDisplay in DataContext.LocalizedTexts on
@@ -75,9 +75,9 @@ namespace FSHelper.Scom.Repository
                                     mm != null && mm.IsInMaintenanceMode,
                                 EntityMaintenanceModeLastModified =
                                     mm == null ? new DateTime() : mm.LastModified,
-                                EntityIsAvailable = a != null && a.IsAvailable,
+                                EntityIsAvailable = a != null && a.IsAvailable.HasValue && a.IsAvailable.Value,
                                 EntityAvailabilityLastModified =
-                                    a == null ? new DateTime() : a.LastModified
+                                    (a == null || !a.AvailabilityLastModified.HasValue) ? new DateTime() : a.AvailabilityLastModified.Value
                             });
 
                     var scomResult = await scomQuery.ToListAsync();
