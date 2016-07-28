@@ -144,14 +144,14 @@
                 <!-- /.box-body -->
             </div>
             <!-- /.box -->
-            <div class="scrollable-area" >
-                             <table  ng-table-dynamic="vm.tableParams with vm.cols"
-                       class="table table-condensed table-bordered table-striped">
+                <table  ng-table-dynamic="vm.tableParams with vm.cols"
+                        class="table table-condensed table-bordered table-striped"
+                       table-height="45vh"
+                       fixed-header>
                     <tr ng-repeat="row in $data">
                         <td ng-repeat="col in $columns" app-bind-compiled-html="col.getValue(this, row)"></td>
                     </tr>
                 </table>
-                </div>
             </div>
     </div>
     <!-- /.box-body -->

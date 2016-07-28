@@ -38,7 +38,7 @@ gulp.task('js', function () {
     gulp.src(config.bowerDir + '/angular-dialog-service/dist/dialogs-default-translations.min.js')          .pipe(gulp.dest(config.dest + 'js'));
 
     gulp.src(config.bowerDir + '/jquery/dist/jquery.min.js')          .pipe(gulp.dest(config.dest + 'js'));
-    gulp.src(config.bowerDir + '/StickyTableHeaders/js/jquery.stickytableheaders.min.js')          .pipe(gulp.dest(config.dest + 'js'));
+    //gulp.src(config.bowerDir + '/StickyTableHeaders/js/jquery.stickytableheaders.min.js')     //     .pipe(gulp.dest(config.dest + 'js'));
 
 });
 
