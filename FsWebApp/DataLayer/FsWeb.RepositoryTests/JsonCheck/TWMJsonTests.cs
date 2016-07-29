@@ -36,7 +36,7 @@ namespace FsWeb.RepositoryTests.JsonCheck
         [TestMethod]
         public void SQLDBRawCheckTest()
         {
-            var rawPath = @"E:\Projects\FSWebApp.Releases\FSDashboard\twm-dashboard\Debugs\topNstateAnalysisView-DB_Pagesize700.json";
+            var rawPath = @"E:\Projects\FSWebApp.Releases\FSDashboard\twm-dashboard\Debugs\topNstateAnalysisViewDBII_Page=700.json";
 
             var rawData = rawPath.ReadJsonFile<topNstateAnalysisViewRaw>();
 
@@ -44,10 +44,12 @@ namespace FsWeb.RepositoryTests.JsonCheck
             var logData = string.Empty;
             foreach (var topnarray in rawData.value.topNArray)
             {
-                logData = logData.Add("{0},{1}"
-                    .FormatString(
-                    topnarray.hostAlias,
-                    topnarray.displayName));
+                logData = logData.Add("{0},{1},{2},{3}"
+                   .FormatString(
+                   topnarray.hostPath,
+                   topnarray.displayName,
+                   topnarray.fullName,
+                   topnarray.sourceConnector));
 
             }
             var save = logData.SaveToFile(rawPath + ".csv");

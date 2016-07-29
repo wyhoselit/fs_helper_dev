@@ -75,7 +75,8 @@
         ]
         //////////
         function DirectValue($scope, row) {
-            var val = row[this.field] || '';
+            var val = (angular.isUndefined(row[this.field]) || row[this.field] == null) ? '' : row[this.field];
+
             var color = row[this.field + "Color"];
             var display = row[this.field + "Display"];
             var tooltipEnable = true;
@@ -133,13 +134,13 @@
             //debugger;
             return "<nobr> "
                 + "<span class='pull-right badge' style='background-color: " + row.valueColor + "'>"
-                + row.valueDisplay + "  </span> </nobr>";
+                + row.valueDisplay + "</span> </nobr>";
         }
         function renderedAlert($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
             return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='background-color: " + row.alertStateColor + "'>"
-                 + row.alertStateDesc + "  </span>";
+                 + row.alertStateDesc + "</span>";
         }
         function interpolatedValue($scope, row) {
             return this.interpolateExpr({

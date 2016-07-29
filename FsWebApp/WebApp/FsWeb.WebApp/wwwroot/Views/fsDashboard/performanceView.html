@@ -25,6 +25,50 @@
                                 </a>
                             </span>
                         </li>
+                        <li>
+                            <span class="">
+                                LowValue:
+                                <a href=" #"
+                                   editable-number="vm.ApiConfig.lowValue"
+                                   e-step="any"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.lowValue || 'empty' }}
+                                </a>
+                                <a href=" #"
+                                   editable-color="vm.ApiConfig.infoColor"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.infoColor || 'empty' }}
+                                </a>
+                            </span>
+                            <span class="">
+                                MiddleValue:
+                                <a href=" #"
+                                   editable-number="vm.ApiConfig.middleValue"
+                                   e-step="any"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.middleValue || 'empty' }}
+                                </a>
+                                <a href=" #"
+                                   editable-color="vm.ApiConfig.warnColor"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.warnColor || 'empty' }}
+                                </a>
+                            </span>
+                            <span class="">
+                                HighValue:
+                                <a href=" #"
+                                   editable-number="vm.ApiConfig.highValue"
+                                   e-step="any"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.highValue || 'empty' }}
+                                </a>
+                                <a href=" #"
+                                   editable-color="vm.ApiConfig.criticalColor"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.criticalColor || 'empty' }}
+                                </a>
+                            </span>
+                        </li>
                         <!--<li>
                             <span class="">
                                 page:

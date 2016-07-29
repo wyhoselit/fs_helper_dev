@@ -78,7 +78,8 @@
 
         //////////
         function DirectValue($scope, row) {
-            var val = row[this.field] || '';
+
+            var val = (angular.isUndefined(row[this.field]) || row[this.field] == null) ? '' : row[this.field];
 
             var color = row[this.field + "Color"];
             var display = row[this.field + "Display"];
@@ -181,7 +182,9 @@
             //for (var p in vm.Filter)
             //    strt.push(encodeURIComponent(p) + "=" + encodeURIComponent(vm.Filter[p]));
             //console.log(strt.join("&"));
-
+            //send JSON object using GET method http://stackoverflow.com/questions/10948233/jquery-send-json-object-using-get-method
+            //url: "/api/endpoint?parameters="+encodeURIComponent(JSON.stringify({"sort":"date"})),
+    
 
             return apiService.query({
                 module: 'healthstate',

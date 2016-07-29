@@ -1,21 +1,20 @@
-﻿namespace FsWeb.Repository.FsDashboard.HealthState
+﻿using System;
+using System.Collections.Generic;
+using System.Drawing;
+using System.Linq;
+using System.Reflection;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Statistics;
+using FsDashboard.Model;
+using FsDashboard.Model.ViewModel;
+using log4net;
+
+namespace FsWeb.Repository.FsDashboard.HealthState
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Drawing;
-    using System.Linq;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-    using Foreshow.Helper.Statistics;
-
-    using global::FsDashboard.Model;
-    using global::FsDashboard.Model.ViewModel;
-
-    using log4net;
+    
 
     #endregion
 
@@ -43,13 +42,13 @@
         public static List<FsGroupByView> ToGroupByViews(this List<FsHealthStateView> healthStateViews)
         {
             var group =
-                healthStateViews.GroupBy(g => new { g.HostAlias })
+                healthStateViews.GroupBy(g => new {g.HostAlias})
                     .Select(
                         g =>
-                        new FsGroupByView
+                            new FsGroupByView
                             {
                                 GroupByName = g.Key.HostAlias,
-                                AlertState = (int)g.Min(s => s.AlertState),
+                                AlertState = (int) g.Min(s => s.AlertState),
                                 AlertStateColor = g.OrderBy(o => o.AlertState).First().AlertStateColor,
                                 ModificationTime = g.Max(m => m.ModificationTime),
                                 TotalCount = g.Count(),
@@ -73,21 +72,24 @@
         public static HealthStateSummary GetHealthStateSummary(this FsDbHealthStateList healthState)
         {
             var summary = new HealthStateSummary
-                              {
-                                  TotalCount = healthState.Count,
-                                  CriticalCount =
-                                      healthState.Count(s => s.AlertState == AlertState.Critical),
-                                  WarningCount =
-                                      healthState.Count(s => s.AlertState == AlertState.Warning),
-                                  InformationCount =
-                                      healthState.Count(s => s.AlertState == AlertState.Information),
-                                  OffLineCount =
-                                      healthState.Count(s => s.AlertState == AlertState.OffLine || s.AlertState == AlertState.Critical ),
-                                  OnLineCount =
-                                      healthState.Count(s => s.AlertState == AlertState.OnLine || s.AlertState == AlertState.Warning || s.AlertState == AlertState.Information),
-                                  UnKnownCount =
-                                      healthState.Count(s => s.AlertState == AlertState.Unknown)
-                              };
+            {
+                TotalCount = healthState.Count,
+                CriticalCount =
+                    healthState.Count(s => s.AlertState == AlertState.Critical),
+                WarningCount =
+                    healthState.Count(s => s.AlertState == AlertState.Warning),
+                InformationCount =
+                    healthState.Count(s => s.AlertState == AlertState.Information),
+                OffLineCount =
+                    healthState.Count(s => s.AlertState == AlertState.OffLine || s.AlertState == AlertState.Critical),
+                OnLineCount =
+                    healthState.Count(
+                        s =>
+                            s.AlertState == AlertState.OnLine || s.AlertState == AlertState.Warning ||
+                            s.AlertState == AlertState.Information),
+                UnKnownCount =
+                    healthState.Count(s => s.AlertState == AlertState.Unknown)
+            };
             return summary;
         }
 
@@ -116,7 +118,6 @@
                 Logger.Error("ToFsHealthStateViews Error", exp);
                 return new List<FsHealthStateView>();
             }
-           
         }
 
         /// <summary>
@@ -131,25 +132,24 @@
         /// </returns>
         public static FsHealthStateView ToFsHealthStateView(this FsDbHealthState healthState)
         {
-
-            var config = FsDashboardRepository.FsDbConfig;
             try
             {
-                if(healthState.IsNull()) return new FsHealthStateView();
+                if (healthState.IsNull()) return new FsHealthStateView();
 
+                var config = FsDashboardRepository.FsDbConfig;
 
                 var alertStateColor = config.ContainsKey(AlertState.Unknown + "Color")
-                                                ? config[AlertState.Unknown + "Color"]:
-                                                Color.Gray.HtmlColor();
+                    ? config[AlertState.Unknown + "Color"]
+                    : Color.Gray.HtmlColor();
                 if (healthState.AlertState.HasValue)
                 {
                     try
                     {
                         alertStateColor = config[healthState.AlertState.Value + "Color"];
                     }
-                    catch (Exception) { 
-
-                        Logger.Warn("ToFsHealthStateView: alertStateColor not set: "+ healthState.AlertState.Value);
+                    catch (Exception)
+                    {
+                        Logger.Warn("ToFsHealthStateView: alertStateColor not set: " + healthState.AlertState.Value);
                     }
                 }
 
@@ -157,15 +157,15 @@
                 {
                     Group = healthState.Group,
                     AlertState =
-                                   healthState.AlertState.HasValue
-                                       ? (int)healthState.AlertState.Value
-                                       : (int)AlertState.Unknown,
-                    AlertStateDesc = healthState.AlertState.HasValue ? healthState.AlertState.ToString() : string.Empty,
+                        healthState.AlertState.HasValue
+                            ? (int) healthState.AlertState.Value
+                            : (int) AlertState.Unknown,
+                    AlertStateDesc = healthState.AlertState?.ToString() ?? string.Empty,
                     AlertStateColor = alertStateColor,
                     Value =
-                                   healthState.AlertState.HasValue
-                                       ? (int)healthState.AlertState.Value
-                                       : (int)AlertState.Unknown,
+                        healthState.AlertState.HasValue
+                            ? (int) healthState.AlertState.Value
+                            : (int) AlertState.Unknown,
                     Description = healthState.Description,
                     DisplayName = healthState.DisplayName,
                     Host = healthState.Host,
@@ -174,18 +174,20 @@
                     HostPath = healthState.HostPath,
                     IsAvailable = healthState.IsAvailable,
                     IsAvailableColor =
-                                   healthState.IsAvailable.Value
-                                       ? config.ContainsKey("notAvailableColor")
-                                             ? config["notAvailableColor"]
-                                             : Color.CadetBlue.HtmlColor()
-                                       : "",
+                        healthState.IsAvailable.HasValue
+                            ? (healthState.IsAvailable.Value
+                                ? config[AlertState.OnLine + "Color"]
+                                : config["notAvailableColor"]
+                                )
+                            : config[AlertState.Unknown + "Color"],
                     InMaintenance = healthState.InMaintenance,
                     InMaintenanceColor =
-                                   healthState.InMaintenance.Value
-                                       ? config.ContainsKey("MaintenanceColor")
-                                             ? config["MaintenanceColor"]
-                                             : Color.CornflowerBlue.HtmlColor()
-                                       : "",
+                        healthState.InMaintenance.HasValue
+                            ? (healthState.InMaintenance.Value
+                                ? config["MaintenanceColor"]
+                                : config[AlertState.OnLine + "Color"]
+                                )
+                            : config[AlertState.Unknown + "Color"],
                     IsHidden = false,
                     ModificationTime = healthState.ModificationTime,
                     RawData = healthState.RawData,
@@ -196,12 +198,11 @@
             }
             catch (Exception exp)
             {
-                Logger.Error("config: " + config.ToJson());
+                //Logger.Error("config: " + config.ToJson());
                 Logger.Error("healthState: " + healthState.ToJson());
-                Logger.Error("ToFsHealthStateView Error" , exp);
-                return new FsHealthStateView(); 
+                Logger.Error("ToFsHealthStateView Error", exp);
+                return new FsHealthStateView();
             }
-            
         }
 
         public static FsDbHealthStateList Except(this FsDbHealthStateList stateList, FsDbHealthStateFilter filter)
@@ -238,42 +239,42 @@
                     filterState =
                         filterState.Where(
                             s =>
-                            s.Group.StringFilter(filter.Search, filter.SplitBy)
-                            || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
-                            || s.FullName.StringFilter(filter.Search, filter.SplitBy)
-                            || s.Host.StringFilter(filter.Search, filter.SplitBy)
-                            || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
-                            || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
-                            || s.Description.StringFilter(filter.Search, filter.SplitBy)
-                            || s.RawData.StringFilter(filter.Search, filter.SplitBy)
-                            || s.Url.StringFilter(filter.Search, filter.SplitBy)
-                            || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)).ToList();
+                                s.Group.StringFilter(filter.Search, filter.SplitBy)
+                                || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
+                                || s.FullName.StringFilter(filter.Search, filter.SplitBy)
+                                || s.Host.StringFilter(filter.Search, filter.SplitBy)
+                                || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
+                                || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
+                                || s.Description.StringFilter(filter.Search, filter.SplitBy)
+                                || s.RawData.StringFilter(filter.Search, filter.SplitBy)
+                                || s.Url.StringFilter(filter.Search, filter.SplitBy)
+                                || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)).ToList();
                 }
 
                 filterState =
                     filterState.Where(
                         s =>
-                        s.Group.StringFilter(filter.Group, filter.SplitBy)
-                        && s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)
-                        && s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy)
-                        && s.FullName.StringFilter(filter.FullName, filter.SplitBy)
-                        && s.Host.StringFilter(filter.Host, filter.SplitBy)
-                        && s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
-                        && s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
-                        && s.Description.StringFilter(filter.Description, filter.SplitBy)
-                        && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
-                        && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
-                        // && ( //todo: problem
-                        // filter.AlertState.IsNull()
-                        // || s.AlertState == filter.AlertState
-                        // )
-                        && s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter, filter.SplitBy)
-                        && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
-                        && s.Url.StringFilter(filter.Url, filter.SplitBy)
-                        && s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
-                        && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
-                        && s.ModificationTime.AgeFilter(filter.AgeFilter)
-                        && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value))).ToList();
+                            s.Group.StringFilter(filter.Group, filter.SplitBy)
+                            && s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)
+                            && s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy)
+                            && s.FullName.StringFilter(filter.FullName, filter.SplitBy)
+                            && s.Host.StringFilter(filter.Host, filter.SplitBy)
+                            && s.HostPath.StringFilter(filter.HostPath, filter.SplitBy)
+                            && s.RuleName.StringFilter(filter.RuleName, filter.SplitBy)
+                            && s.Description.StringFilter(filter.Description, filter.SplitBy)
+                            && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
+                            && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
+                                // && ( //todo: problem
+                                // filter.AlertState.IsNull()
+                                // || s.AlertState == filter.AlertState
+                                // )
+                            && s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter, filter.SplitBy)
+                            && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
+                            && s.Url.StringFilter(filter.Url, filter.SplitBy)
+                            && s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
+                            && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
+                            && s.ModificationTime.AgeFilter(filter.AgeFilter)
+                            && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value))).ToList();
 
                 return filterState.ToFsDbHealthStateList();
             }
@@ -321,10 +322,10 @@
             var config = FsDashboardRepository.FsDbConfig;
             analysisView.LastUpdateTime = healthState.Max(t => t.ModificationTime);
 
-            analysisView.AlertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState
+            analysisView.AlertState = healthState.OrderBy(o => (int) o.AlertState).FirstOrDefault().AlertState
                                       ?? AlertState.Unknown;
             analysisView.AlertStateColor = config[analysisView.AlertState + "Color"];
-            analysisView.AnalysisValue = healthState.Select(s => (double)s.AlertState).GetAnalysisData();
+            analysisView.AnalysisValue = healthState.Select(s => (double) s.AlertState).GetAnalysisData();
             analysisView.AnalysisValue.TimeRange =
                 DateRange.Range(
                     healthState.OrderBy(t => t.ModificationTime).First().ModificationTime,
@@ -363,8 +364,8 @@
             analysisView.HealthStateView = healthState.ToFsHealthStateViews();
             analysisView.LastUpdateTime = healthState.Max(t => t.ModificationTime);
 
-            var alertState = healthState.OrderBy(o => (int)o.AlertState).FirstOrDefault().AlertState;
-            analysisView.AlertState = (double)alertState.Value;
+            var alertState = healthState.OrderBy(o => (int) o.AlertState).FirstOrDefault().AlertState;
+            analysisView.AlertState = (double) alertState.Value;
 
             analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
 
@@ -376,7 +377,7 @@
             {
             }
 
-            analysisView.AnalysisValue = healthState.Select(s => (double)s.AlertState).GetAnalysisData();
+            analysisView.AnalysisValue = healthState.Select(s => (double) s.AlertState).GetAnalysisData();
             analysisView.TotalCount = healthState.Count;
             analysisView.AnalysisValue.TimeRange =
                 DateRange.Range(

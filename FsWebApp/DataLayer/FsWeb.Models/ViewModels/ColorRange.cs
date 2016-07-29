@@ -11,6 +11,8 @@ namespace FsWeb.Models.ViewModels
 
     public class ColorRange
     {
+        private string _htmlColor;
+
         public ColorRange()
         {
             
@@ -19,11 +21,11 @@ namespace FsWeb.Models.ViewModels
         {
             Min = min;
             Max = max;
-            HtmlColor = htmlColor;
+            HtmlColor = htmlColor; 
         }
         public double? Min { get; set; }
         public double? Max { get; set; }
-        public string HtmlColor { get; set; }
+        public string HtmlColor { get { return _htmlColor; } set { _htmlColor = value.UrlUnescape(); } }
 
         public bool IsComplete()
         {

@@ -50,20 +50,21 @@
         {
             if (config.InfoRange.Range().Includes(value))
             {
-                return config.InfoColor;
-                //return value.GetBlendedColor(config.InfoRange.Max.Value, config.InfoColor, config.WarnColor);
+                return config.InfoRange.HtmlColor;
+                //return value.GetBlendedColor(config.InfoRange.Max.Value, config, config.WarnColor);
             }
             if (config.WarnRange.Range().Includes(value))
             {
-                return value.GetBlendedColor(config.WarnRange.Max.Value, config.InfoColor, config.WarnColor);
+                return value.GetBlendedColor(config.WarnRange.Max.Value, config.InfoRange.HtmlColor, config.WarnRange.HtmlColor);
             }
             if (config.CriticalRange.Range().Includes(value))
             {
-                return value.GetBlendedColor(config.CriticalRange.Max.Value, config.WarnColor, config.CriticalColor);
+                return value.GetBlendedColor(config.CriticalRange.Max.Value, config.WarnRange.HtmlColor, config.CriticalRange.HtmlColor);
             }
+            
             if (value > config.CriticalRange.Max.Value)
             {
-                return config.CriticalColor;
+                return config.CriticalRange.HtmlColor;
             }
 
             foreach (var colorRange in config.ColorRanges)

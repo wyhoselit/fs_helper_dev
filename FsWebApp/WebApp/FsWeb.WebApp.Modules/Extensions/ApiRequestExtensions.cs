@@ -62,6 +62,25 @@
 
         public static ApiRequestConfig ApplyColorRange(this ApiRequestConfig config, AnalysisValue analysisValue)
         {
+            if(config.LowValue.IsNotNull() && config.MiddleValue.IsNotNull() && config.HighValue.IsNotNull())
+            {
+                //if(config.LowValue > config.HighValue)
+                //{
+                //    //inverse
+                //    config.CriticalRange.Min = config.HighValue;
+                //    config.WarnRange.Max = config.LowValue;
+                //    config.WarnRange.Min = config.
+                //}
+                //else
+                //{
+                    //normal
+                    //config.CriticalRange.Max = config.HighValue;
+                    config.CriticalRange.Min = config.HighValue;
+                    config.WarnRange.Max = config.HighValue;
+                    config.WarnRange.Min = config.LowValue;
+                    config.InfoRange.Max = config.LowValue;
+                //}
+            }
             if (!config.CriticalRange.IsComplete())
             {
                 if (!config.CriticalRange.IsRangeComplete())

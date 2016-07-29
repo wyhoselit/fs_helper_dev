@@ -80,17 +80,17 @@ namespace FsWeb.Repository.Netiq.Helpers
         }
 
         public static FsDbHealthStateList ToFsDbHealthStateList(
-            this NetiqHealthStateDataViews scomViews,
+            this NetiqHealthStateDataViews stateViews,
             NetiqConfiguration config)
         {
-            if (scomViews.IsNull())
+            if (stateViews.IsNull())
             {
                 return null;
             }
             var dataList = new FsDbHealthStateList();
-            if (scomViews.Any())
+            if (stateViews.Any())
             {
-                dataList.AddRange(scomViews.Select(s => s.ToFsDbHealthState(config)));
+                dataList.AddRange(stateViews.Select(s => s.ToFsDbHealthState(config)));
             }
             return dataList;
         }

@@ -1,15 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
+using Foreshow.Helper;
+using FsWeb.Models.ViewModels;
 
 namespace FsWeb.Models
 {
-    using FsWeb.Models.ViewModels;
-
     public class ApiRequestConfig
     {
+        private string _criticalColor;
+        private string _formula;
+        private string _infoColor;
+        private string _maColor;
+        private string _naColor;
+        private string _offLineColor;
+        private string _onLineColor;
+        private string _sort;
+        private string _title;
+        private string _unKnownColor;
+        private string _warnColor;
         //private int _currentPage;
 
         //private int _pageSize;
@@ -18,7 +25,7 @@ namespace FsWeb.Models
 
         public ApiRequestConfig()
         {
-            PageSize= 10;
+            PageSize = 10;
             Page = 1;
             NumFormat = "0.#";
             Formula = "val";
@@ -30,14 +37,31 @@ namespace FsWeb.Models
             InfoRange = new ColorRange();
         }
 
-        public string Title { get; set; }
-        public string Sort { get; set; }
+        public string Title
+        {
+            get { return _title; }
+            set { _title = value.UrlUnescape(); }
+        }
+
+        public string Sort
+        {
+            get { return _sort; }
+            set { _sort = value.UrlUnescape(); }
+        }
+
         public int Page { get; set; }
         public int PageSize { get; set; }
         public string NumFormat { get; set; }
-        public string Formula { get; set; }
 
+        public string Formula
+        {
+            get { return _formula; }
+            set { _formula = value.UrlUnescape(); }
+        }
 
+        public double? LowValue { get; set; }
+        public double? MiddleValue { get; set; }
+        public double? HighValue { get; set; }
         //                  <input type="text" name="Tags" value="Tag1,Tag2,Tag3"/>
         //<input type="text" name="Ints" value="1,2,3,4,4,5,6,3,2,21,1"/>
         //                  public string[] Tags;
@@ -46,26 +70,60 @@ namespace FsWeb.Models
         //brackets (Name[1], Name[2] etc.)
 
 
-
         public string[] Replace { get; set; }
         public string ReplaceSplit { get; set; }
-
         public string[] Fields { get; set; }
-
         public ColorRange InfoRange { get; set; }
         public ColorRange WarnRange { get; set; }
         public ColorRange CriticalRange { get; set; }
-
         public List<ColorRange> ColorRanges { get; set; }
 
+        public string InfoColor
+        {
+            get { return _infoColor; }
+            set { _infoColor = value.UrlUnescape(); }
+        }
 
-        public string InfoColor { get; set; }
-        public string WarnColor { get; set; }
-        public string CriticalColor { get; set; }
-        public string OnLineColor { get; set; }
-        public string OffLineColor { get; set; }
-        public string UnkownColor { get; set; }
-        public string MaColor { get; set; }
-        public string NaColor { get; set; }
+        public string WarnColor
+        {
+            get { return _warnColor; }
+            set { _warnColor = value.UrlUnescape(); }
+        }
+
+        public string CriticalColor
+        {
+            get { return _criticalColor; }
+            set { _criticalColor = value.UrlUnescape(); }
+        }
+
+        public string OnLineColor
+        {
+            get { return _onLineColor; }
+            set { _onLineColor = value.UrlUnescape(); }
+        }
+
+        public string OffLineColor
+        {
+            get { return _offLineColor; }
+            set { _offLineColor = value.UrlUnescape(); }
+        }
+
+        public string UnkownColor
+        {
+            get { return _unKnownColor; }
+            set { _unKnownColor = value.UrlUnescape(); }
+        }
+
+        public string MaColor
+        {
+            get { return _maColor; }
+            set { _maColor = value.UrlUnescape(); }
+        }
+
+        public string NaColor
+        {
+            get { return _naColor; }
+            set { _naColor = value.UrlUnescape(); }
+        }
     }
 }
