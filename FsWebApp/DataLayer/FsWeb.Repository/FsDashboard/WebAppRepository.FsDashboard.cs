@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Data.Entity.Migrations;
 using System.Drawing;
 using System.Dynamic;
+using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -11,32 +13,32 @@ using FsDashboard.Model;
 
 namespace FsWeb.Repository
 {
-    #region
 
-    
+    #region
 
     #endregion
 
     public partial class WebAppRepository
     {
+        private static Dictionary<string, string> _fsDashboardConfig = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
         public Dictionary<string, string> GetFsDashboardConfig()
         {
-            var config = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            var isDirty = false;
             try
             {
-                                //Using a different DBContext for each thread solve the problem.
-                                config =
-                    new Dictionary<string, string>(
-                        DataContext.FsDashboardConfigs
-                        .ToList()
-                        .ToDictionary(k => k.Name, k => k.Value),
-                        StringComparer.OrdinalIgnoreCase);
-                _fsdashboardConfig = config;
+                if (_fsDashboardConfig == null || !_fsDashboardConfig.Any())
+                {
+                    var updateState = UpdateFsDashboardConfig();
+                    if (updateState.Status && _fsDashboardConfig.IsNotNull() && _fsDashboardConfig.Any())
+                    {
+                        return _fsDashboardConfig;
+                    }
+                }
+                return _fsDashboardConfig;
+                
             }
             catch (Exception exp)
             {
-                config = _fsdashboardConfig;
                 //todo: known bugs
                 //Crash???
                 //                描述: 處理序已終止，因為有未處理的例外狀況。 
@@ -57,77 +59,41 @@ namespace FsWeb.Repository
                 //   於 System.Data.SQLite.SQLite3.Prepare(SQLiteConnection cnn, String strSql, SQLiteStatement previous, UInt32 timeoutMS, String & strRemain)
 
 
-                Logger.Error("GetFsDashboardConfig Error", exp);
+                Logger.Error("GetFsDashboardConfig: Error", exp);
             }
-            
-            if(config == null || !config.Any())
-            {
-                Logger.Error("GetFsDashboardConfig: config problem. set default value.");
-                Logger.ErrorFormat("GetFsDashboardConfig: _fsdashboardConfig: {0}", _fsdashboardConfig?.ToJson());
+            // still null.
+            var config = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-                if(config == null ) config = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase); 
+            Logger.Error("GetFsDashboardConfig: config problem. set default value.");
+            Logger.ErrorFormat("GetFsDashboardConfig: _fsdashboardConfig: {0}", _fsDashboardConfig?.ToJson());
 
-                var check = new[]
-                {
-                    "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
-                    "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
-                    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
-                };
-                foreach (var s in check)
-                {
-                    if (!config.ContainsKey(s))
-                    {
-                        Logger.WarnFormat("GetFsDashboardConfig: {0} not found", s);
-                        isDirty = true;
-                        if (s.Match("AutoUpdateCache"))
-                        {
-                            config.Add(s.ToLower(), false.ToString());
-                            continue;
-                        }
-                        if (s.Match("AutoUpdateRateSec"))
-                        {
-                            config.Add(s.ToLower(), "60");
-                            continue;
-                        }
-                        config.Add(s.ToLower(), Color.Gray.HtmlColor());
-                    }
-                }
-            }
-                return config;
-
+            config.Add("cachepath", Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), ".Cache"));
+            config.Add("cachefilename", "FsDashboard");
+            config.Add("repocacheminute", "1");
+            config.Add("autoupdatecache", false.ToString());
+            config.Add("onlinecolor", Color.LimeGreen.HtmlColor());
+            config.Add("criticalcolor", Color.MediumVioletRed.HtmlColor());
+            config.Add("warningcolor", Color.DarkOrange.HtmlColor());
+            config.Add("unknowncolor", Color.Gray.HtmlColor());
+            config.Add("offlinecolor", Color.Crimson.HtmlColor());
+            config.Add("maintenancecolor", Color.CadetBlue.HtmlColor());
+            config.Add("notavailablecolor", Color.DarkSlateGray.HtmlColor());
+            return config;
         }
 
         public Dictionary<string, string> GetFsDashboardConfigCache()
         {
-            try
-            {
-                return cacheMemory.GetOrSet(
-               () => { return GetFsDashboardConfig(); },
-               GetType().FullName + ".FSDashboardConfig",
-               TimeSpan.FromSeconds(10));
-            }
-            catch (Exception exp)
-            {
-
-                Logger.Error("GetFsDashboardConfigCache: Error ", exp);
-                Logger.ErrorFormat("GetFsDashboardConfigCache: Return _fsdashboardConfig: {0}", _fsdashboardConfig?.ToJson());
-
-                return _fsdashboardConfig;
-            }
-           
+            return _fsDashboardConfig;
         }
 
         public ExpandoObject GetFsDashboardConfigObjectCache()
         {
-            return cacheMemory.GetOrSet(
-                () => { return GetFsDashboardConfig().ToExpando(); },
-                GetType().FullName + ".FSDashboardConfig",
-                TimeSpan.FromSeconds(10));
+            return _fsDashboardConfig.ToExpando();
         }
 
         public ExpandoObject GetFsDashboardConfigObject()
         {
-            return GetFsDashboardConfig().ToExpando(); 
+            return GetFsDashboardConfig().ToExpando();
         }
 
         public OperationStatus SaveFsDashboardConfig(Dictionary<string, object> dbConfig)
@@ -162,9 +128,12 @@ namespace FsWeb.Repository
                     DataContext.SaveChanges();
 
                     opStatus.Message = "Fs Dashboard Config have been saved.";
+                    // update fsdashboardcache;
+                    UpdateFsDashboardConfig();
+
                     opStatus.Data = GetFsDashboardConfig();
                 }
-                
+
                 return opStatus;
             }
             catch (Exception exp)
@@ -172,6 +141,35 @@ namespace FsWeb.Repository
                 Logger.Error("SaveFsDashboardConfig Error.".Add(dbConfig.ToJsonNullIgnore(), exp.Message), exp);
 
                 return OperationStatus.CreateFromException("Save Configuration Error. ", exp);
+            }
+        }
+
+        public OperationStatus UpdateFsDashboardConfig()
+        {
+            var opStatus = new OperationStatus {Status = true};
+            try
+            {
+                var config =
+                    new Dictionary<string, string>(
+                        DataContext.FsDashboardConfigs
+                            .ToList()
+                            .ToDictionary(k => k.Name, k => k.Value),
+                        StringComparer.OrdinalIgnoreCase);
+                if (config.IsNotNull() && config.Any())
+                {
+                    _fsDashboardConfig = config;
+                    opStatus.Message = "FsDashboardConfig Update;";
+                    return opStatus;
+                }
+                opStatus.Message = "return null?";
+                opStatus.Status = false;
+                Logger.Warn("UpdateFsDashboardConfig: No Data.");
+                return opStatus;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateFsDashboardConfig: Error", exp);
+                return OperationStatus.CreateFromException("UpdateFsDashboardConfig: Error.", exp);
             }
         }
 
@@ -200,12 +198,16 @@ namespace FsWeb.Repository
 
                 await DataContext.SaveChangesAsync();
                 opStatus.Message = "Fs Dashboard Config have been saved.";
+
+                //update _fsdashboardconfig;//
+                UpdateFsDashboardConfig();
+
                 opStatus.Data = GetFsDashboardConfig();
                 return opStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveFsDashboardConfig Error.".Add(dbConfig.ToJsonNullIgnore(), exp.Message), exp);
+                Logger.Error("SaveFsDashboardConfigAsync:  Error.".Add(dbConfig.ToJsonNullIgnore(), exp.Message), exp);
 
                 return OperationStatus.CreateFromException("Save Configuration Error. ", exp);
             }
