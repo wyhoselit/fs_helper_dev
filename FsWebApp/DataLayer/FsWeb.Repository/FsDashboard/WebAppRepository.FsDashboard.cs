@@ -39,26 +39,6 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
-                //todo: known bugs
-                //Crash???
-                //                描述: 處理序已終止，因為有未處理的例外狀況。 
-                //例外狀況資訊: System.AccessViolationException
-                //   於 System.Data.SQLite.UnsafeNativeMethods.sqlite3_busy_timeout(IntPtr, Int32)
-                //             於 System.Linq.Enumerable.ToList[[System.__Canon, mscorlib, Version = 4.0.0.0, Culture = neutral, PublicKeyToken = b77a5c561934e089]](System.Collections.Generic.IEnumerable`1 < System.__Canon >)
-                //於 FsWeb.Repository.WebAppRepository.GetFsDashboardConfig()
-
-                //http://stackoverflow.com/questions/24286158/entity-framework-with-sqlite-error-an-error-occurred-while-reading-from-the-sto
-                // An error occurred while executing the command definition. See the inner exception for details. ---> System.Data.SQLite.SQLiteException: library routine called out of sequence
-                //null connection or database handle
-                //The problem was caused by multiple thread that query the db using the same DBContext.
-                //             System.InvalidOperationException: Unexpected connection state.When using a wrapping provider ensure that the StateChange event is implemented on the wrapped DbConnection.
-                //於 System.Data.Entity.Core.Objects.ObjectContext.EnsureContextIsEnlistedInCurrentTransaction [T](Transaction currentTransaction, Func`1 openConnection, T defaultValue)
-                //          System.Data.Entity.Core.EntityCommandExecutionException: An error occurred while executing the command definition.See the inner exception for details. --->System.Data.SQLite.SQLiteException: library routine called out of sequence
-                //null connection or database handle
-
-                //   於 System.Data.SQLite.SQLite3.Prepare(SQLiteConnection cnn, String strSql, SQLiteStatement previous, UInt32 timeoutMS, String & strRemain)
-
-
                 Logger.Error("GetFsDashboardConfig: Error", exp);
             }
             // still null.

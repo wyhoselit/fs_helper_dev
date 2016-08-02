@@ -91,6 +91,8 @@ namespace FsWeb.Repository.Netiq.Helpers
             this NetiqPerformanceDataView perfView,
             NetiqConfiguration config)
         {
+            var isSernameSame = perfView.ServerName.Equals(perfView.MachineName);
+            //var isKsSame = view.ModKSName.Equals(view.RawKSName);
             return new FsDbPerformance
             {
                 IntId = perfView.DataID ?? 0,
@@ -100,8 +102,15 @@ namespace FsWeb.Repository.Netiq.Helpers
                 DisplayName = perfView.MachineName + ";" + perfView.ModLegend,
                 //AlertState = perfView.EntityHealthState.ToAlertState(),
                 HostAlias = perfView.MachineName,
-                FullName =
-                    perfView.ModKSName + ";" + perfView.RawKSName + ";" + perfView.ServerName,
+                FullName = perfView.MachineName
+                    + (!isSernameSame
+                            ? ";" + perfView.ServerName
+                            : "")
+                    //+ view.ModKSName
+                    //+ (!isKsSame
+                    //        ? ";" + view.RawKSName
+                    //        : "")
+                    + ";" + perfView.KSLegend,
                 MonitorName = perfView.KSLegend,
                 Description = "",
                 Host = perfView.MachineName,

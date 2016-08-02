@@ -3,6 +3,30 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
+        <ConnectionNode Name="10.2.10.20:dashboard">
+          <Created>2016-07-28T13:41:16.9624716+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.20</Server>
+          <UserName>dashboard</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.2.10.20:dbtest">
+          <Created>2016-07-28T13:41:23.0106002+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.20</Server>
+          <UserName>dbtest</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="10.2.5.15:dashboard">
           <Created>2016-03-23T10:31:10.7310981+08:00</Created>
           <Type>SQL</Type>
@@ -27,7 +51,7 @@
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
           <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
         </ConnectionNode>
-        <ConnectionNode Name="W7DEV2013:W7DEV2013\slowhand_huang">
+        <ConnectionNode Name="W7DEV2013:RD-VS2015\slowhand">
           <Created>2015-11-11T16:36:38.878175+08:00</Created>
           <Type>SQL</Type>
           <Server>W7DEV2013</Server>
@@ -60,6 +84,18 @@
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
           <AssociatedConnUserName />
           <FullPath>AlertView.sql</FullPath>
+        </FileNode>
+        <FileNode Name="API.HealthStateLinqDebug.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dbtest</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>dbtest</AssociatedConnUserName>
+          <FullPath>API.HealthStateLinqDebug.sql</FullPath>
+        </FileNode>
+        <FileNode Name="API.PerformanceLinqDebug.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dbtest</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>dbtest</AssociatedConnUserName>
+          <FullPath>API.PerformanceLinqDebug.sql</FullPath>
         </FileNode>
         <FileNode Name="EntityGroup.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>

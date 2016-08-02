@@ -100,7 +100,7 @@
                                               //(jb.Status & 0x10) > 0  //Get Only Running Jobs
                                               //&&
                                               dh.Status == 0 && !((obj.Status & s1) == s1 && (obj.Status & s2) == 0)
-                                              && (dh.LastVal != null && dh.LastVal >= 0)
+                                              //&& (dh.LastVal != null && dh.LastVal >= 0)
                                           select
                                               new NetiqDbPerformanceView
                                                   {
@@ -109,8 +109,8 @@
                                                       VDataHeader = vdh,
                                                       Object = obj,
                                                       VTimezone = tz
-                                                  }).ToListAsync();
-                    var perfResult = await dbPerfDataList;
+                                                  });
+                    var perfResult = await dbPerfDataList.ToListAsync();
 
                     var perfDataViews = perfResult.ToNetiqPerformanceDataViews();
 

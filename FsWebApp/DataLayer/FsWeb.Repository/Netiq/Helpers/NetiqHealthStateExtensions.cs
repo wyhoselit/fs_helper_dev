@@ -101,6 +101,7 @@ namespace FsWeb.Repository.Netiq.Helpers
             //                  ? view.EntityDisplayName
             //                  : view.TopLevelHostDisplayName;
             var isSernameSame = view.ServerName.Equals(view.MachineName);
+            //var isKsSame = view.ModKSName.Equals(view.RawKSName);
             return new FsDbHealthState
             {
                 IntId = view.DataID ?? 0,
@@ -110,13 +111,16 @@ namespace FsWeb.Repository.Netiq.Helpers
                 DisplayName = view.MachineName + ";" + view.ModLegend,
                 AlertState = view.HealthState?.ToAlertState() ?? AlertState.Unknown,
                 HostAlias = view.MachineName,
-                FullName =
-                    view.ModKSName 
-                    + ";" + view.RawKSName 
-                    + ";" + view.MachineName
+                FullName = view.MachineName
                     + (  !isSernameSame 
                             ?  ";" + view.ServerName
-                            : ""),
+                            : "")
+                    //+ view.ModKSName
+                    //+ (!isKsSame
+                    //        ? ";" + view.RawKSName
+                    //        : "")
+                    +  ";" + view.KSLegend
+                            ,
                 MonitorName = view.KSLegend,
                 Description = "",
                 Host = view.MachineName,

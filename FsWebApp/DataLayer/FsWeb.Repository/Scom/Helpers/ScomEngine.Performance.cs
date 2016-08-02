@@ -41,13 +41,12 @@ namespace FsWeb.Repository.Scom.Helpers
                         {
                             var scomPerfData = await scomRepo.GetPerformanceDataViewsAsync(filters);
                             var fsPerf = scomPerfData?.ToFsDbPerformanceList(_configuration);
-                            
-                            Logger.DebugFormat("GetAllScomPerformanceAsync From {0}: # {1} Memory Cache Until: {2}",
-                                        _configuration.GetConfigId(),
-                                        fsPerf?.Count,
-                                        DateTime.Now.Add(_configuration.CacheDatabaseTime));
-                            return fsPerf;
 
+                            Logger.DebugFormat("GetAllScomPerformanceAsync From {0}: # {1} Memory Cache Until: {2}",
+                                _configuration.GetConfigId(),
+                                fsPerf?.Count,
+                                DateTime.Now.Add(_configuration.CacheDatabaseTime));
+                            return fsPerf;
                         }
                         catch (Exception exp)
                         {

@@ -13,9 +13,8 @@ using UnitConversionLib;
 
 namespace FsWeb.Repository.FsDashboard.Performance
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -185,11 +184,12 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     Group = perfData.Group,
                     AlertState =
                         perfData.AlertState.HasValue
-                            ? (int)perfData.AlertState.Value
-                            :  -1,
-                    AlertStateDesc = perfData.AlertState?.ToString() ?? String.Empty,
+                            ? (int) perfData.AlertState.Value
+                            : -1,
+                    AlertStateDesc = perfData.AlertState?.ToString() ?? string.Empty,
                     AlertStateColor = perfData.AlertState.HasValue
-                            ? alertStateColor : string.Empty,
+                        ? alertStateColor
+                        : string.Empty,
                     Description = perfData.Description,
                     DisplayName = perfData.DisplayName,
                     Host = perfData.Host,

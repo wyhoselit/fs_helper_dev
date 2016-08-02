@@ -60,7 +60,14 @@ namespace FsHelper.Netiq.Repository.Tests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-
+                dbsetting = new DbSetting
+                {
+                    DataSource = "10.2.10.13",
+                    Database = "qdb",
+                    IntegratedSecuity = false,
+                    UserName = "dashboard",
+                    Password = "dashboard"
+                };
                 return new NetiqConfiguration(dbsetting);
             }
         }

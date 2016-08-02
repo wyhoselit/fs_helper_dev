@@ -12,9 +12,8 @@ using log4net;
 
 namespace FsWeb.Repository.Scom.Helpers
 {
-    #region
 
-    
+    #region
 
     #endregion
 
