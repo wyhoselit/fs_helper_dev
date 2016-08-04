@@ -139,6 +139,7 @@
                         //apply numformat
                         double num = p.Value;
                         p.Value = p.Value.ToString(config.NumFormat).ParseOrDefault(num);
+                        //p.ValueDisplay = p.Value.ToDisplayNumber("", 1000);
                         return p;
                     }).ToList();
         }

@@ -17,6 +17,7 @@ namespace FsWeb.Models
         private string _title;
         private string _unKnownColor;
         private string _warnColor;
+        private string _numFomart;
         //private int _currentPage;
 
         //private int _pageSize;
@@ -27,7 +28,7 @@ namespace FsWeb.Models
         {
             PageSize = 10;
             Page = 1;
-            NumFormat = "0.#";
+            NumFormat = "0.0";
             Formula = "val";
             ReplaceSplit = "||";
             ColorRanges = new List<ColorRange>();
@@ -51,7 +52,11 @@ namespace FsWeb.Models
 
         public int Page { get; set; }
         public int PageSize { get; set; }
-        public string NumFormat { get; set; }
+        public string NumFormat
+        {
+            get { return _numFomart; }
+            set { _numFomart = value.UrlUnescape(); }
+        }
 
         public string Formula
         {

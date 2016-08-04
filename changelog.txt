@@ -1,3 +1,4 @@
+2016-08-04T11:57:10+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #469) :  Connector (Issue #394) :  NetIQ.Query  
 2016-08-02T17:30:29+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #486) :  NetIQ.HealthState.Repo (Issue #485) :  WebApi Bugs (Issue #394) :  NetIQ.Query update netIQ query, format Note: NetIQ Data Must automatically update Last/min/Max/avg for garph data  
 2016-07-29T17:30:12+08:00 :: (Issue #519) :  FsWebApp RC 2 + Performance Custom Value color Try to fix: [ERROR] FsWeb.Repository.WebAppRepository - GetFsDashboardConfig Error return from memory, update when save or empty.  
 2016-07-29T16:24:26+08:00 :: (Issue #519) :  FsWebApp RC 2 add performance custom ColorRange  

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Runtime.InteropServices.ComTypes;
 using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
@@ -23,7 +24,6 @@ namespace FSHelper.Repo.SqLite
 
         private readonly SemaphoreSlim saveSemaphoreSlim = new SemaphoreSlim(1);
         private List<CacheHistory> _cacheHistories;
-
         public async Task<T> GetAsync<T>(
             Func<Task<T>> getItemCallback,
             object dependsOn,
@@ -95,25 +95,54 @@ namespace FSHelper.Repo.SqLite
         {
             try
             {
+                if (runningFuncAsync.Exists(w => w == "GetAllCacheHistoriesAsync"))
+                {
+                    if(_cacheHistories.IsNotNull() && _cacheHistories.Any())
+                    {
+                        Logger.Debug("GetAllCacheHistoriesAsync is running. return last");
+                        return _cacheHistories;
+                    }
+                    else
+                    {
+                        Logger.DebugFormat("GetAllCacheHistoriesAsync is running. But Histories is no data?{0}", _cacheHistories?.Count);
+                    }
+                    
+                }
+                runningFuncAsync.Add("GetAllCacheHistoriesAsync");
                 //Logger.Debug(GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
 
                 //Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
 
-                var cacheList = await DataContext.CacheHistory.ToListAsync();
+                _cacheHistories  = await DataContext.CacheHistory.ToListAsync();
                 //Logger.Debug("# of Cache: " + cacheList.Count);
-                _cacheHistories = cacheList;
-                return cacheList;
+                return _cacheHistories;
             }
             catch (Exception exp)
             {
                 //todo: known bugs
+//                [2016-08-04 15:17:12,842]
+//        [3](:0) [ERROR]
+//        FSHelper.Repo.SqLite.SqLiteCacheRepository - GetAllCacheHistoriesAsync: error
+//System.NotSupportedException: A second operation started on this context before a previous asynchronous operation completed.Use 'await' to ensure that any asynchronous operations have completed before calling another method on this context.Any instance members are not guaranteed to be thread safe.
+//   ©ó System.Data.Entity.Internal.ThrowingMonitor.EnsureNotEntered()
+//   ©ó System.Data.Entity.Core.Objects.ObjectQuery`1.System.Data.Entity.Infrastructure.IDbAsyncEnumerable<T>.GetAsyncEnumerator()
+//   ©ó System.Data.Entity.Infrastructure.IDbAsyncEnumerableExtensions.ForEachAsync[T](IDbAsyncEnumerable`1 source, Action`1 action, CancellationToken cancellationToken)
+//   ©ó System.Data.Entity.Infrastructure.IDbAsyncEnumerableExtensions.ToListAsync[T](IDbAsyncEnumerable`1 source, CancellationToken cancellationToken)
+//   ©ó System.Data.Entity.Infrastructure.IDbAsyncEnumerableExtensions.ToListAsync[T](IDbAsyncEnumerable`1 source)
+//   ©ó FSHelper.Repo.SqLite.SqLiteCacheRepository.<GetAllCacheHistoriesAsync>d__6.MoveNext()
+
                 //             System.NotSupportedException: A second operation started on this context before a previous asynchronous operation completed.Use 'await' to ensure that any asynchronous operations have completed before calling another method on this context.Any instance members are not guaranteed to be thread safe.
                 //於 System.Data.Entity.Internal.ThrowingMonitor.EnsureNotEntered()
                 //             System.ArgumentException: 已經加入含有相同索引鍵的項目。
                 //於 System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
                 //於 System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
-                Logger.Error("GetAllCacheHistoriesAsync: error", exp);
+
+        Logger.Error("GetAllCacheHistoriesAsync: error", exp);
                 return _cacheHistories;
+            }
+            finally
+            {
+                runningFuncAsync.Remove("GetAllCacheHistoriesAsync");
             }
         }
 

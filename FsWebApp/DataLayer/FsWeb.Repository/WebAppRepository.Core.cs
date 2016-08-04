@@ -43,6 +43,9 @@ namespace FsWeb.Repository
                     GetType().Assembly.GetFolder(),
                     "webappConfig.sqlite");
             }
+            Logger.InfoFormat("WebAppRepository Current Version: {0}"
+                , WebAppRepository.Version
+                );
             // AutoMapperConfiguration.Configuration();
             _configuration = configuration;
         }
@@ -92,6 +95,8 @@ namespace FsWeb.Repository
                 }
                     .ConnectionString
         };
+
+        public static readonly Version Version = Assembly.GetEntryAssembly().GetName().Version;
 
         #endregion
     }

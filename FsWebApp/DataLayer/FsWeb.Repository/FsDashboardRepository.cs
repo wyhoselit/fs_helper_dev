@@ -184,5 +184,8 @@ namespace FsWeb.Repository
         public static Dictionary<string, string> FsDbConfig => _webAppRepo.GetFsDashboardConfigCache();
 
         public static ExpandoObject FsDbConfigObject  =>  _webAppRepo.GetFsDashboardConfigObject();
+
+        public static readonly Version Version = Assembly.GetEntryAssembly().GetName().Version;
+
     }
 }

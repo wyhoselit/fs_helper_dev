@@ -90,7 +90,7 @@
             }
             var bgStyle = "";
             if (color) {
-                bgStyle = " class='badge" + pullright + "'  style='background-color: " + color + "'";
+                bgStyle = " class='badge" + pullright + "'  style='color: " + idealTextColor(color) + "; background-color: " + color + "'";
             }
             var parsedDate = Date.parse(val);
 
@@ -115,6 +115,40 @@
             return "<span " + bgStyle + " bs-tooltip data-placement='bottom-left' data-type='info'  data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
 
         }
+
+        function invertColor(hexTripletColor) {
+            var color = hexTripletColor;
+            color = color.substring(1);           // remove #
+            color = parseInt(color, 16);          // convert to integer
+            color = 0xFFFFFF ^ color;             // invert three bytes
+            color = color.toString(16);           // convert to hex
+            color = ("000000" + color).slice(-6); // pad with leading zeros
+            color = "#" + color;                  // prepend #
+            return color;
+        }
+
+        function idealTextColor(bgColor) {
+
+            var nThreshold = 80; // 105;
+            var components = getRGBComponents(bgColor);
+            var bgDelta = (components.R * 0.299) + (components.G * 0.587) + (components.B * 0.114);
+
+            return ((255 - bgDelta) < nThreshold) ? "#000000" : "#ffffff";
+        }
+
+        function getRGBComponents(color) {
+
+            var r = color.substring(1, 3);
+            var g = color.substring(3, 5);
+            var b = color.substring(5, 7);
+
+            return {
+                R: parseInt(r, 16),
+                G: parseInt(g, 16),
+                B: parseInt(b, 16)
+            };
+        }
+
         function renderedSelect($scope, row) {
             //debugger;
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
@@ -133,13 +167,14 @@
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
             return "<nobr> "
-                + "<span class='pull-right badge' style='background-color: " + row.valueColor + "'>"
+                + "<span class='pull-right badge' style='background-color: " + row.valueColor + "; color: " + idealTextColor(row.valueColor) +
+                "'>"
                 + row.valueDisplay + "</span> </nobr>";
         }
         function renderedAlert($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
-            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='background-color: " + row.alertStateColor + "'>"
+            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='color: " + idealTextColor(row.alertStateColor) + "; background-color: " + row.alertStateColor + "'>"
                  + row.alertStateDesc + "</span>";
         }
         function interpolatedValue($scope, row) {

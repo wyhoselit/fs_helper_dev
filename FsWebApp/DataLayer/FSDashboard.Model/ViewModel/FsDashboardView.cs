@@ -229,14 +229,7 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the value display.
         /// </summary>
-        [JsonIgnore]
-        public string ValueDisplay
-        {
-            get
-            {
-                return this.Value.ToDisplayNumber(string.Empty, 1000).Trim();
-            }
-        }
+        public string ValueDisplay => this.Value.ToDisplayNumber(string.Empty, 1000).Trim();
 
         /// <summary>
         ///     Gets or sets the raw data.

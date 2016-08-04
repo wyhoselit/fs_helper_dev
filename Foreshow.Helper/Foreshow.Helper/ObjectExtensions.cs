@@ -18,9 +18,8 @@ using log4net;
 
 namespace Foreshow.Helper
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -33,6 +32,18 @@ namespace Foreshow.Helper
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static long MemorySize(this object obj)
+        {
+            //http://stackoverflow.com/questions/9324391/size-of-object-in-memory
+            //            Profiler
+            //Using a profiler would be the best.
+            long stopBytes = 0;
+            var startBytes = GC.GetTotalMemory(true);
+            stopBytes = GC.GetTotalMemory(true);
+            GC.KeepAlive(obj);
+            return stopBytes - startBytes;
+        }
 
         public static bool DeepCompare(this object obj, object another)
         {

@@ -1,4 +1,8 @@
-﻿namespace Foreshow.Helper
+﻿using System.Linq;
+using System.Reflection;
+using log4net;
+
+namespace Foreshow.Helper
 {
     #region
 
@@ -26,6 +30,7 @@
     public class InMemoryCache : ICache
     {
         //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private static readonly object CacheLockObject = new object();
 
@@ -50,6 +55,13 @@
                     if (item != null)
                     {
                         _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
+                        
+                        //Logger.DebugFormat("GetAsync: # of {0} : {1}/{2}", 
+                        //    cacheKey, 
+                        //    _cache.Count(w => w.Key.Equals(cacheKey)),
+                        //    _cache.Count()
+                        //    );
+                        
                     }
                 }
                 finally
@@ -77,6 +89,11 @@
                     if (item.IsNotNull())
                     {
                         _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
+                        //Logger.DebugFormat("GetOrSet datachanged: # of {0} : {1}/{2}",
+                        //    cacheKey,
+                        //    _cache.Count(w => w.Key.Equals(cacheKey)),
+                        //    _cache.Count()
+                        //    );
                     }
                 }
             }
@@ -100,6 +117,11 @@
                     if (item != null)
                     {
                         _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
+                        //Logger.DebugFormat("GetOrSet: # of {0} : {1}/{2}",
+                        //    cacheKey,
+                        //    _cache.Count(w => w.Key.Equals(cacheKey)),
+                        //    _cache.Count()
+                        //    );
                     }
                 }
             }

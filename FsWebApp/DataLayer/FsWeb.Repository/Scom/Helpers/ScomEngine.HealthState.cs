@@ -49,6 +49,7 @@ namespace FsWeb.Repository.Scom.Helpers
                 GetType().FullName + _configuration.GetConfigId() + filters.ToJsonNullIgnore(),
                 _configuration.CacheDatabaseTime
                 );
+            
             Logger.DebugFormat("GetAllScomHealthStateAsync From {0}: # {1}",
                 _configuration.GetConfigId(),
                 returnData?.Count);

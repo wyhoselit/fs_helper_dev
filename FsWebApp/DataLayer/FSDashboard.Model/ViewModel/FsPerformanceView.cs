@@ -50,6 +50,8 @@ namespace FsDashboard.Model.ViewModel
 
         public string ValueColor { get; set; }
 
+        public string ValueTextColor => ValueColor.ToIdealTextColor();
+
         /// <summary>
         ///     Gets or sets the unit.
         /// </summary>

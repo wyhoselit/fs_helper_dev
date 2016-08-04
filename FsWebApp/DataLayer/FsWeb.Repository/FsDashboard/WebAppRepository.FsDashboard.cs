@@ -137,6 +137,9 @@ namespace FsWeb.Repository
                         StringComparer.OrdinalIgnoreCase);
                 if (config.IsNotNull() && config.Any())
                 {
+                    //update version.
+                    config["version"] = WebAppRepository.Version.ToString();
+
                     _fsDashboardConfig = config;
                     opStatus.Message = "FsDashboardConfig Update;";
                     return opStatus;
