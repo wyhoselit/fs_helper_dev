@@ -96,7 +96,7 @@ namespace FSHelper.Repo.SqLite
                         cacheObject.CacheToDateTime,
                         DataContext.Database.Connection.ConnectionString);
 
-                    await dbContextScope.SaveChangesAsync();
+                   optStatus.RecordsAffected =  await SaveDbCacheAsync();
                 }
 
 
@@ -120,6 +120,7 @@ namespace FSHelper.Repo.SqLite
                     r =>
                         r.DataType == dataType
                         && r.CacheToUnixTime < unixTime);
+
             }
             catch (Exception exp)
             {

@@ -3,6 +3,18 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
+        <ConnectionNode Name="10.2.10.13:dashboard">
+          <Created>2016-08-02T13:57:10.979825+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.13</Server>
+          <UserName>dashboard</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>master</InitialDB>
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="W7DEV2013:dashboard">
           <Created>2016-02-19T20:57:18.3618543+08:00</Created>
           <Type>SQL</Type>
@@ -15,7 +27,7 @@
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
           <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
         </ConnectionNode>
-        <ConnectionNode Name="W7DEV2013:W7DEV2013\slowhand_huang">
+        <ConnectionNode Name="W7DEV2013:RD-VS2015\slowhand">
           <Created>2015-11-11T16:34:47.1644224+08:00</Created>
           <Type>SQL</Type>
           <Server>W7DEV2013</Server>
@@ -31,6 +43,12 @@
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
+        <FileNode Name="Api.Performance.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.13:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.13</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <FullPath>Api.Performance.sql</FullPath>
+        </FileNode>
         <FileNode Name="ObjectProp.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
@@ -38,15 +56,15 @@
           <FullPath>ObjectProp.sql</FullPath>
         </FileNode>
         <FileNode Name="ObjectStatusBitwise.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.13:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.13</AssociatedConnSrvName>
           <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>ObjectStatusBitwise.sql</FullPath>
         </FileNode>
         <FileNode Name="Performance.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.13:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.13</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>Performance.sql</FullPath>
         </FileNode>
         <FileNode Name="PerformanceGauge.sql">

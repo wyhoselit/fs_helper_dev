@@ -20,6 +20,8 @@ namespace FSHelper.Repo.SqLite
     {
         private readonly List<string> runningFuncAsync = new List<string>();
         private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
+
+        private readonly SemaphoreSlim saveSemaphoreSlim = new SemaphoreSlim(1);
         private List<CacheHistory> _cacheHistories;
 
         public async Task<T> GetAsync<T>(
@@ -125,6 +127,31 @@ namespace FSHelper.Repo.SqLite
                         _configuration.CacheMemoryTimeSpan);
         }
 
+        public async Task<int> SaveDbCacheAsync()
+        {
+            try
+            {
+                await saveSemaphoreSlim.WaitAsync();
+                //update _cacheHistories;
+                _cacheHistories = await DataContext.CacheHistory.ToListAsync();
+
+                var saved =  await DataContext.SaveChangesAsync();
+                Logger.DebugFormat("SaveDbCacheAsync: # {0} saved. @ {1} ", saved,
+                    DataContext.Database.Connection.ConnectionString);
+                return saved;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveDbCacheAsync:  Error ".Add(exp.Message, _configuration.ToJsonNullIgnore()),
+                    exp);
+                return 0;
+            }
+            finally
+            {
+                saveSemaphoreSlim.Release();
+            }
+        }
+
         private async Task<OperationStatus> SaveDbCacheHistoryKeyAsync<T>(string cacheKey, T cacheObj, TimeSpan duration)
             where T : class, new()
         {
@@ -149,8 +176,8 @@ namespace FSHelper.Repo.SqLite
                     cacheObject.CacheToDateTime,
                     DataContext.Database.Connection.ConnectionString);
 
-
-                await DataContext.SaveChangesAsync();
+                
+               optStatus.RecordsAffected =  await SaveDbCacheAsync();
                 return optStatus;
             }
             catch (Exception exp)
@@ -266,8 +293,16 @@ namespace FSHelper.Repo.SqLite
         {
             try
             {
-                var query = await GetAllCacheHistoriesAsync();
-
+                var query = new List<CacheHistory>();
+                if (_cacheHistories.IsNotNull() && _cacheHistories.Any())
+                {
+                     query = _cacheHistories;
+                }
+                else
+                {
+                    query = await GetAllCacheHistoriesAsync();
+                }
+                
                 var lastCache =
                     query.Where(t => t.DataType == cacheKey).OrderByDescending(r => r.CacheToDateTime).FirstOrDefault();
                 if (lastCache == null)

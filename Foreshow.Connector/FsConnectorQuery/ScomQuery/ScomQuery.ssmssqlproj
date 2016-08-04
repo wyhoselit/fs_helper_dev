@@ -3,6 +3,18 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
+        <ConnectionNode Name="10.2.10.13:dashboard">
+          <Created>2016-08-02T13:56:39.1236235+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.13</Server>
+          <UserName>dashboard</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="10.2.10.20:dashboard">
           <Created>2016-07-28T13:41:16.9624716+08:00</Created>
           <Type>SQL</Type>
@@ -86,9 +98,9 @@
           <FullPath>AlertView.sql</FullPath>
         </FileNode>
         <FileNode Name="API.HealthStateLinqDebug.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dbtest</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>dbtest</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.13:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.13</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>API.HealthStateLinqDebug.sql</FullPath>
         </FileNode>
         <FileNode Name="API.PerformanceLinqDebug.sql">
@@ -116,9 +128,9 @@
           <FullPath>fn_RuleView.sql</FullPath>
         </FileNode>
         <FileNode Name="Groups.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.13:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.13</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>Groups.sql</FullPath>
         </FileNode>
         <FileNode Name="HealthStateGauge.sql">
@@ -242,21 +254,21 @@
           <FullPath>Rules.sql</FullPath>
         </FileNode>
         <FileNode Name="ScomGroup.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.13:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.13</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>ScomGroup.sql</FullPath>
         </FileNode>
         <FileNode Name="ScomPerformanceDataView.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.13:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.13</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>ScomPerformanceDataView.sql</FullPath>
         </FileNode>
         <FileNode Name="ScomStateView.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.13:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.13</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>ScomStateView.sql</FullPath>
         </FileNode>
         <FileNode Name="State.sql">

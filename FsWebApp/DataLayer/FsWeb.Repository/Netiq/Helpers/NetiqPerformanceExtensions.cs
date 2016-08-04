@@ -21,7 +21,6 @@ namespace FsWeb.Repository.Netiq.Helpers
             IWebAppRepository webAppRepo)
         {
             return AsyncHelper.RunSync(() => GetDbPerformanceListAsync(config, webAppRepo));
-            
         }
 
         public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
@@ -47,7 +46,6 @@ namespace FsWeb.Repository.Netiq.Helpers
 
 
                     perfList.AddRange(perfData);
-
                 }
                 else
                 {
@@ -103,14 +101,14 @@ namespace FsWeb.Repository.Netiq.Helpers
                 //AlertState = perfView.EntityHealthState.ToAlertState(),
                 HostAlias = perfView.MachineName,
                 FullName = perfView.MachineName
-                    + (!isSernameSame
-                            ? ";" + perfView.ServerName
-                            : "")
+                           + (!isSernameSame
+                               ? ";" + perfView.ServerName
+                               : "")
                     //+ view.ModKSName
                     //+ (!isKsSame
                     //        ? ";" + view.RawKSName
                     //        : "")
-                    + ";" + perfView.KSLegend,
+                           + ";" + perfView.KSLegend,
                 MonitorName = perfView.KSLegend,
                 Description = "",
                 Host = perfView.MachineName,
