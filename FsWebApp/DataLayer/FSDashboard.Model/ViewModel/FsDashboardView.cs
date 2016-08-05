@@ -74,7 +74,6 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the visibility.
         /// </summary>
-        [JsonIgnore]
         public virtual string Visibility
         {
             get
@@ -82,8 +81,7 @@ namespace FsDashboard.Model.ViewModel
                 return this.IsHidden ? "Collapsed" : "Visible";
             }
         }
-
-        [JsonIgnore]
+        
         public virtual int Opacity
         {
             get
@@ -95,7 +93,6 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the server.
         /// </summary>
-        [JsonIgnore]
         public virtual string Server
         {
             get
@@ -132,26 +129,12 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the rule name.
         /// </summary>
-        [JsonIgnore]
-        public virtual string RuleName
-        {
-            get
-            {
-                return this.MonitorName;
-            }
-        }
+        public virtual string RuleName => this.MonitorName;
 
         /// <summary>
         ///     Gets the service name.
         /// </summary>
-        [JsonIgnore]
-        public virtual string ServiceName
-        {
-            get
-            {
-                return this.MonitorName;
-            }
-        }
+        public virtual string ServiceName => this.MonitorName;
 
         /// <summary>
         ///     Gets or sets the description.
@@ -167,21 +150,9 @@ namespace FsDashboard.Model.ViewModel
         ///     Gets the modification time display.
         /// </summary>
         
-        public string ModificationTimeDisplay
-        {
-            get
-            {
-                return this.ModificationTime.ToRelativeShortString();
-            }
-        }
+        public string ModificationTimeDisplay => this.ModificationTime.ToRelativeShortString();
 
-        public double AgeInSecond
-        {
-            get
-            {
-                return DateTime.Now.Subtract(ModificationTime).TotalSeconds;
-            }
-        }
+        public double AgeInSecond => DateTime.Now.Subtract(ModificationTime).TotalSeconds;
 
         /// <summary>
         ///     Gets or sets a value indicating whether is maintenance.
@@ -212,14 +183,7 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the health state.
         /// </summary>
-        [JsonIgnore]
-        public virtual double? HealthState
-        {
-            get
-            {
-                return this.AlertState;
-            }
-        }
+        public virtual double? HealthState => this.AlertState;
 
         /// <summary>
         ///     Gets or sets the value.
@@ -234,7 +198,6 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets or sets the raw data.
         /// </summary>
-        [JsonIgnore]
         public string RawData { get; set; }
 
         /// <summary>
