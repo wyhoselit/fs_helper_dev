@@ -364,8 +364,8 @@ namespace FsWeb.Repository.FsDashboard.HealthState
             analysisView.HealthStateView = healthState.ToFsHealthStateViews();
             analysisView.LastUpdateTime = healthState.Max(t => t.ModificationTime);
 
-            var alertState = healthState.OrderBy(o => (int) o.AlertState).FirstOrDefault().AlertState;
-            analysisView.AlertState = (double) alertState.Value;
+            var alertState = healthState.OrderBy(o => (int) o.AlertState).FirstOrDefault().AlertState ?? AlertState.Unknown;
+            analysisView.AlertState = (double) alertState;
 
             analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
 
@@ -375,6 +375,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
             }
             catch (Exception)
             {
+                Logger.WarnFormat("ToTopNStateAnalysisView: Alert {0} Color Not Found:", alertState);
             }
 
             analysisView.AnalysisValue = healthState.Select(s => (double) s.AlertState).GetAnalysisData();

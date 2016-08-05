@@ -253,8 +253,8 @@ namespace FsWeb.Repository.FsDashboard.Performance
             analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
             var alertState =
                 dbPerformance.Where(a => a.AlertState.HasValue)
-                    .OrderBy(o => (int) o.AlertState.Value)
-                    .DefaultIfEmpty(new FsDbPerformance {AlertState = new AlertState()})
+                    .OrderBy(o => o.AlertState != null ? (int) o.AlertState.Value : 0)
+                    .DefaultIfEmpty(new FsDbPerformance {AlertState = AlertState.Unknown})
                     .First()
                     .AlertState;
 
@@ -265,6 +265,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
             }
             catch (Exception)
             {
+                Logger.WarnFormat("ToTopNPerfAnalysisView: Alert {0} Color Not Found:", alertState);
                 analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
             }
 
@@ -293,8 +294,9 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     var val = p.Value;
                     try
                     {
-                        var thisformula = formula.RegReplace("val", " " + p.Value.ToString() + " ")
-                            .RegReplace("v", " " + p.Value.ToString() + " ");
+                        formula = formula.RegReplace("val", "v");
+                        var thisformula = formula.RegReplace("v", " " + p.Value.ToString() + " ");
+                            //.RegReplace("v", " " + p.Value.ToString() + " ");
 
                         val = new CompiledExpression<double>(thisformula).Eval();
                         //Logger.Debug(formula +":"+ p.Value + ":" + thisformula+"="+val);
