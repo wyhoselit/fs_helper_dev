@@ -88,16 +88,14 @@ namespace FsDashboard.Model
             get { return _monitorServiceRule; }
             set { _monitorServiceRule = value.UrlUnescape(); }
         }
-
-        [JsonIgnore]
+        
         [IgnoreDataMember]
         public virtual string RuleName
         {
             get { return _monitorServiceRule; }
             set { _monitorServiceRule = value.UrlUnescape(); }
         }
-
-        [JsonIgnore]
+        
         [IgnoreDataMember]
         public virtual string ServiceName
         {
@@ -112,6 +110,9 @@ namespace FsDashboard.Model
         }
 
         public DateTime ModificationTime { get; set; }
+
+        public DateTime UpdateTime { get; set; }
+
         public bool? InMaintenance { get; set; }
         public bool? IsAvailable { get; set; }
 
@@ -120,8 +121,7 @@ namespace FsDashboard.Model
             get { return _alertHealthState; }
             set { _alertHealthState = value; }
         }
-
-        [JsonIgnore]
+        
         [IgnoreDataMember]
         public virtual AlertState? HealthState
         {
@@ -130,8 +130,7 @@ namespace FsDashboard.Model
         }
 
         public double Value { get; set; }
-
-        [JsonIgnore]
+        
         [IgnoreDataMember]
         public string RawData { get; set; }
 

@@ -116,11 +116,13 @@ namespace FsWeb.Repository.Scom.Helpers
                 FullName = scomView.EntityFullName,
                 MonitorName = scomView.MonitorDisplayName,
                 Description = scomView.MonitorName + ";" + scomView.MonitorDisplayName,
+                RawData = scomView.EntityStateContext,
                 Host = topHost,
                 HostAlias = topHost.RegReplace(@"\..*", ""),
                 HostPath = scomView.EntityPath,
                 Value = scomView.EntityHealthState,
                 ModificationTime = scomView.LastModified,
+                UpdateTime = DateTime.Now,
                 SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId()
             };
         }

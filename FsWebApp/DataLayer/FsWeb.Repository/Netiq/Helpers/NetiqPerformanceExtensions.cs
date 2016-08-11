@@ -117,6 +117,7 @@ namespace FsWeb.Repository.Netiq.Helpers
                 Value = perfView.LastVal ?? -1,
                 ObjectName = perfView.ObjectName,
                 ModificationTime = perfView.ModificationTime,
+                UpdateTime = DateTime.Now,
                 SourceConnector = "NetIQRepo." + config.NetiqDb.GetConfigId()
             };
             //            {

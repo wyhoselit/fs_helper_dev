@@ -108,6 +108,8 @@
 
                     analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
 
+                    analysisView = analysisView.ApplyAnalysisColor(requestConfig);
+
                     analysisView.PerformanceView =
                         analysisView.PerformanceView.AsQueryable()
                             .ApplySort(requestConfig.Sort)

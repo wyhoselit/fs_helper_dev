@@ -129,6 +129,7 @@
                            Unit = perfRawView.NagiosPerfValue.Unit,
                            RawData = perfRawView.RawData,
                            ModificationTime = perfRawView.StatusUpdateTime,
+                           UpdateTime = DateTime.Now,
                            SourceConnector = "NagiosRepo." + config.GetConfigId()
                        };
         }

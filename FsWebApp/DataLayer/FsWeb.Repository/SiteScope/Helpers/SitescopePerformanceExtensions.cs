@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsHelper.SiteScope.Model;
@@ -57,6 +58,7 @@ namespace FsWeb.Repository.SiteScope.Helpers
                 ObjectName =
                     perfDataView.CounterName + valueObject,
                 ModificationTime = perfDataView.UpdateTime,
+                UpdateTime = DateTime.Now,
                 SourceConnector = "SitescopeRepo." + config.ConfigId()
             };
         }

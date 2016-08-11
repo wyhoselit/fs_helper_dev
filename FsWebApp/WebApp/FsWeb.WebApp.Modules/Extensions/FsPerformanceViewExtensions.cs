@@ -17,6 +17,31 @@
 
     public static class FsPerformanceViewExtensions
     {
+        public static TopNPerfAnalysisView ApplyAnalysisColor(this TopNPerfAnalysisView perfAnalysisView, ApiRequestConfig config)
+        {
+            if (perfAnalysisView.IsNull() ) return perfAnalysisView;
+
+            perfAnalysisView.AnalysisValueColor = new AnalysisValueColor()
+            {
+                Avg = perfAnalysisView.AnalysisValue.Avg.GetValueColor(config),
+                CompleteCase = (perfAnalysisView.AnalysisValueColor.CompleteCase == perfAnalysisView.AnalysisValueColor.SampleCount) ? config.OnLineColor : config.OffLineColor,
+                FirstQuartile = perfAnalysisView.AnalysisValue.FirstQuartile.GetValueColor(config),
+                InterQuartileRange =perfAnalysisView.AnalysisValue.InterQuartileRange.GetValueColor(config),
+                Max = perfAnalysisView.AnalysisValue.Max.GetValueColor(config),
+                Median = perfAnalysisView.AnalysisValue.Median.GetValueColor(config),
+                Min = perfAnalysisView.AnalysisValue.Min.GetValueColor(config),
+                StandardDeviation = perfAnalysisView.AnalysisValue.StandardDeviation.GetValueColor(config),
+                ThirdQuartile = perfAnalysisView.AnalysisValue.ThirdQuartile.GetValueColor(config),
+                
+            };
+            if (config.SampleCount.HasValue)
+            {
+                perfAnalysisView.AnalysisValueColor.SampleCount = (config.SampleCount.Value == perfAnalysisView.AnalysisValue.SampleCount) ? config.OnLineColor : config.OffLineColor;
+            }
+
+            return perfAnalysisView;
+        } 
+
         public static List<FsPerformanceView> ApplyReplace(
             this List<FsPerformanceView> perfViews,
             ApiRequestConfig config)

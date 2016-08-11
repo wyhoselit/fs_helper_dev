@@ -190,6 +190,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                             : config[AlertState.Unknown + "Color"],
                     IsHidden = false,
                     ModificationTime = healthState.ModificationTime,
+                    UpdateTime = healthState.UpdateTime,
                     RawData = healthState.RawData,
                     MonitorName = healthState.RuleName,
                     Url = healthState.Url,
@@ -362,7 +363,8 @@ namespace FsWeb.Repository.FsDashboard.HealthState
             }
             var config = FsDashboardRepository.FsDbConfig;
             analysisView.HealthStateView = healthState.ToFsHealthStateViews();
-            analysisView.LastUpdateTime = healthState.Max(t => t.ModificationTime);
+            analysisView.LastUpdateTime = healthState.Max(t => t.UpdateTime);
+            analysisView.LastModificationTime = healthState.Max(t => t.ModificationTime);
 
             var alertState = healthState.OrderBy(o => (int) o.AlertState).FirstOrDefault().AlertState ?? AlertState.Unknown;
             analysisView.AlertState = (double) alertState;

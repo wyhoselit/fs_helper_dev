@@ -86,6 +86,7 @@
     <Compile Include="ScomDb\ScomDbTopLevelHostGroupView.cs" />
     <Compile Include="ScomDb\ScomDbStateView.cs" />
     <Compile Include="ScomDb\ScomDbState.cs" />
+    <Compile Include="ScomDb\ScomDbStateChangeEvent.cs" />
     <Compile Include="ScomHealthStateDataFilter.cs" />
     <Compile Include="ScomHealthStateDataView.cs" />
     <Compile Include="ScomHealthStateDataViews.cs" />

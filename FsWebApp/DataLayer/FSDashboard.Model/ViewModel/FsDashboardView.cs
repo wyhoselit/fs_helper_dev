@@ -141,6 +141,11 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public string Description { get; set; }
 
+
+        public DateTime UpdateTime { get; set; }
+
+        public string UpdateTimeDisplay => this.UpdateTime.ToRelativeShortString();
+
         /// <summary>
         ///     Gets or sets the modification time.
         /// </summary>

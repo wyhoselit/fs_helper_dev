@@ -51,7 +51,13 @@ namespace FSHelper.Scom.Repository
                                 code = mDisplay.LanguageCode
                             } into dTmp
                         from mDisplay in dTmp.DefaultIfEmpty()
-                        select
+                            let lastStateEvent =
+                                DataContext.StateChangeEvents.Where(
+                                    e => e.StateId == s.StateId)
+                                    .OrderByDescending(o => o.TimeAdded)
+                                    .FirstOrDefault()
+
+                                     select
                             new ScomHealthStateDataView
                             {
                                 MonitorId = m.MonitorId,
@@ -70,6 +76,7 @@ namespace FSHelper.Scom.Repository
                                 TopLevelHostFullName = topEntity.FullName,
                                 EntityHealthState = s.HealthState,
                                 EntityStateLastModified = s.LastModified,
+                                EntityStateContext = lastStateEvent.Context,
                                 LastModified = s.LastModified,
                                 EntityInMaintenanceMode =
                                     mm != null && mm.IsInMaintenanceMode,
@@ -90,9 +97,10 @@ namespace FSHelper.Scom.Repository
                             select ((Func<ScomHealthStateDataView>) (() =>
                             {
                                 state.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
-
+                                
                                 state.EntityStateLastModified =
-                                    DateTime.SpecifyKind(state.EntityStateLastModified, DateTimeKind.Utc)
+                                    DateTime.SpecifyKind(
+                                       state.EntityStateLastModified, DateTimeKind.Utc)
                                         .ToLocalTime();
                                 state.EntityMaintenanceModeLastModified =
                                     DateTime.SpecifyKind(
@@ -102,11 +110,13 @@ namespace FSHelper.Scom.Repository
                                     DateTime.SpecifyKind(
                                         state.EntityAvailabilityLastModified,
                                         DateTimeKind.Utc).ToLocalTime();
-
+                                // isAvailable set updating, cause scom no modified time.
                                 state.LastModified =
                                     new[]
                                     {
-                                        DateTime.SpecifyKind(state.LastModified, DateTimeKind.Utc)
+                                        DateTime.SpecifyKind(
+                                             (state.EntityIsAvailable)? DateTime.UtcNow:
+                                            state.LastModified, DateTimeKind.Utc)
                                             .ToLocalTime(),
                                         state.EntityStateLastModified,
                                         state.EntityMaintenanceModeLastModified,

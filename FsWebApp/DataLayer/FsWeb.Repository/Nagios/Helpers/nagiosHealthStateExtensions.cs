@@ -152,6 +152,7 @@
                            Value = serviceState.ServiceCurrentState,
                            RawData = serviceState.RawData,
                            ModificationTime = serviceState.StatusUpdateTime,
+                           UpdateTime = DateTime.Now,
                            SourceConnector = "NagiosRepo." + config.GetConfigId()
                        };
         }

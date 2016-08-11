@@ -91,6 +91,7 @@
     <Compile Include="status\ExportDataItem.cs" />
     <Compile Include="Theme.cs" />
     <Compile Include="ViewModel\AlertAnalysisView.cs" />
+    <Compile Include="ViewModel\AnalysisValueColor.cs" />
     <Compile Include="ViewModel\FsDashboardQuery.cs" />
     <Compile Include="ViewModel\FSGroupByView.cs" />
     <Compile Include="ViewModel\StatusDataItem.cs" />

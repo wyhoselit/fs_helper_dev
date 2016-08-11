@@ -131,6 +131,7 @@ namespace FsWeb.Repository.Netiq.Helpers
                             ,
                 Value = view.LastVal ?? -1,
                 ModificationTime = view.ModificationTime,
+                UpdateTime = DateTime.Now,
                 SourceConnector = "NetIQRepo." + config.NetiqDb.GetConfigId()
             };
         }

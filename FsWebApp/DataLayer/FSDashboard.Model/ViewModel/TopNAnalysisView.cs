@@ -54,6 +54,7 @@ namespace FsDashboard.Model.ViewModel
                                     TimeRange = new DateRange(DateTime.Now, DateTime.Now),
                                     ThirdQuartile = 0
                                 };
+            AnalysisValueColor = new AnalysisValueColor();
         }
 
         /// <summary>
@@ -91,6 +92,7 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public AnalysisValue AnalysisValue { get; set; }
 
+        public AnalysisValueColor AnalysisValueColor { get; set; }
         /// <summary>
         ///     Gets or sets the health state view.
         /// </summary>
@@ -107,6 +109,8 @@ namespace FsDashboard.Model.ViewModel
         ///     Gets or sets the alert analysis view.
         /// </summary>
         public List<AlertAnalysisView> AlertAnalysisView { get; set; }
+
+        public DateTime LastModificationTime { get; set; }
 
         public DateTime LastUpdateTime { get; set; }
         /// <summary>

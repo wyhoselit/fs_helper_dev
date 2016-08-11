@@ -1,25 +1,26 @@
-﻿(function () {
-    'use strict';
+﻿(function() {
+    "use strict";
 
     angular
-        .module('app-fsDashboard')
-        .controller('fsdbHealthStateController', fsdbHealthStateController);
+        .module("app-fsDashboard")
+        .controller("fsdbHealthStateController", fsdbHealthStateController);
 
-    fsdbHealthStateController.$inject = ['$http', '$filter', '$httpParamSerializer','$httpParamSerializerJQLike', "NgTableParams", "apiService"];
+    fsdbHealthStateController.$inject = ["$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService"];
 
     //function fsdbController($location,$http) {
-    function fsdbHealthStateController($http, $filter, $httpParamSerializer,$httpParamSerializerJQLike , NgTableParams, apiService) {
+    function fsdbHealthStateController($http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService) {
         /* jshint validthis:true */
         var vm = this;
 
-        vm.title = 'Foreshow Dashboard Health State Data';
+        vm.title = "Foreshow Dashboard Health State Data";
         vm.optMessage = {};
         vm.query = "";
         vm.Filter = {};
         vm.ApiConfig = {};
 
         vm.tableParams = new NgTableParams({
-            page: 1, count: 10
+            page: 1,
+            count: 10
         }, {
             getData: ApiData
         });
@@ -38,7 +39,10 @@
             { field: "displayName", title: "Display Name", show: true, getValue: DirectValue },
             { field: "alertState", title: "Alert State", show: true, getValue: renderedAlert },
             {
-                field: "value", title: "Value", show: false, getValue: DirectValue
+                field: "value",
+                title: "Value",
+                show: false,
+                getValue: DirectValue
             },
             //{
             //    field: "valueDisplay", title: "Value Display", show: false,
@@ -50,8 +54,10 @@
             { field: "ruleName", title: "Rule Name", show: false, getValue: DirectValue },
             { field: "serviceName", title: "Service Name", show: false, getValue: DirectValue },
             { field: "description", title: "Description", show: false, getValue: DirectValue },
+            { field: "rawData", title: "Raw Data", show: false, getValue: DirectValue },
             //{ field: "modificationTimeDisplay", title: "Modification Time Display", show: true, getValue: DirectValue },
             { field: "modificationTime", title: "Modification Time", show: true, getValue: DirectValue },
+            { field: "updateTime", title: "Update Time", show: true, getValue: DirectValue },
             { field: "owner", title: "Owner", show: false, getValue: DirectValue },
             { field: "location", title: "Location", show: false, getValue: DirectValue },
             { field: "sourceConnector", title: "Connector ID", show: false, getValue: DirectValue },
@@ -70,16 +76,14 @@
 //"alertStateDesc": null,
 //"healthState": -1,
 //"value": "-1",
-//"rawData": "",
 //"url": "",
-        ]
-
+        ];
         vm.move = move;
 
         //////////
         function DirectValue($scope, row) {
 
-            var val = (angular.isUndefined(row[this.field]) || row[this.field] == null) ? '' : row[this.field];
+            var val = (angular.isUndefined(row[this.field]) || row[this.field] == null) ? "" : row[this.field];
 
             var color = row[this.field + "Color"];
             var display = row[this.field + "Display"];
@@ -102,28 +106,28 @@
             // to numbers, but a failed Date parse will not.
             if (isNaN(val) && !isNaN(parsedDate)) {
                 try {
-                    val = $filter('date')(val, 'MM-dd-yyyy HH:mm');
+                    val = $filter("date")(val, "MM-dd-yyyy HH:mm");
                 } catch (err) {
                     debugger;
-                    console.log(err.name + ': "' + err.message + '" occurred when filter date.');
+                    console.log(err.name + ": \"" + err.message + "\" occurred when filter date.");
                 }
             }
 
             var limit = 30;
             //debugger;
             if (angular.isString(display) && display.length > limit + 3) {
-                display = $filter('limitTo')(display, limit) + "..."
-
+                display = $filter("limitTo")(display, limit) + "...";
                 tooltipEnable = true;
             }
             return "<span " + bgStyle + " data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
         }
+
         function renderedSelect($scope, row) {
             //debugger;
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             if (!row[this.field]) return "";
 
-            var optionsplit = row[this.field].split(';');
+            var optionsplit = row[this.field].split(";");
             //console.log("optionsplit" + optionsplit);
             //return row[this.field].split(this.splitBy);
             //return "<input type='text' class='form-control input-sm' ng-model='row[col.field]' />";
@@ -134,6 +138,7 @@
                 + "<option value='' ng-show='false'></option>"
                 + " </select>";
         }
+
         function renderedValue($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
@@ -145,12 +150,14 @@
             //var val = row[this.field] || '';
             //return "<span>" + val + "</span>";
         }
+
         function renderedAlert($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
             return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='background-color: " + row.alertStateColor + "'>"
-                 + row.alertStateDesc + "  </span>";
+                + row.alertStateDesc + "  </span>";
         }
+
         function interpolatedValue($scope, row) {
             return this.interpolateExpr({
                 item: row
@@ -168,8 +175,38 @@
             vm.cols[newPosition] = column;
         }
 
+
+        vm.alertDisplay = function(msg) {
+
+
+            $alert({
+                title: msg.title,
+                content: msg.message,
+                placement: "bottom-right ",
+                container: "body",
+                //type: 'info',
+                type: msg.status ? "info" : "danger",
+                templateUrl: "/views/templates/alert.tpl.html",
+                show: true,
+                duration: 5
+            });
+        };
+        var reloadTimeout = $timeout(function() {
+        }, 60000);
+
         function ApiData(params) {
             console.log("call ApiData");
+
+            $timeout.cancel(reloadTimeout);
+            //var busyWarning = $alert({
+            //    title: 'Processing',
+            //    content: '<i class="fa fa-refresh fa-spin"></i> Please Wait.....',
+            //    placement: 'center callout',
+            //    type: 'warning',
+            //    templateUrl: '/views/templates/alert.tpl.html',
+            //    show: true
+            //});
+
             vm.ApiConfig.page = params.page();
             vm.ApiConfig.pagesize = params.count();
             //console.log("unescape($httpParamSerializer(vm.Filter)" + unescape($httpParamSerializer(vm.Filter)));
@@ -184,35 +221,55 @@
             //console.log(strt.join("&"));
             //send JSON object using GET method http://stackoverflow.com/questions/10948233/jquery-send-json-object-using-get-method
             //url: "/api/endpoint?parameters="+encodeURIComponent(JSON.stringify({"sort":"date"})),
-    
+
 
             return apiService.query({
-                module: 'healthstate',
+                module: "healthstate",
                 query: $httpParamSerializerJQLike(vm.Filter),
                 config: $httpParamSerializerJQLike(vm.ApiConfig),
-            }, function (data, headersGetter) {
+            }, function(data, headersGetter) {
                 try {
+
+                    vm.isApiError = false;
+
                     var pagination =
-                         JSON.parse(headersGetter()['x-pagination']);
+                        JSON.parse(headersGetter()["x-pagination"]);
 
                     var total = pagination.totalCount ? pagination.totalCount : params.count();
 
                     vm.query = unescape(pagination.currentPageLink);
                     params.total(total);
-                }
-                catch (err) {
+                    vm.alertDisplay({
+                        title: "Get Data Successed.",
+                        message: "Total Number of data: " + total,
+                        status: true
+                    });
+
+                    reloadTimeout = $timeout(function() {
+                        vm.tableParams.reload();
+                    }, 60000);
+
+                } catch (err) {
+
+                    vm.isApiError = true;
+                    vm.alertDisplay({
+                        title: "Get Data Error",
+                        message: err.name + ": \"" + err.message + "\" occurred when get data.",
+                        status: false
+                    });
+
                     vm.tableParams.page(1);
                     debugger;
-                    console.log(err.name + ': "' + err.message + '" occurred when get data.');
+                    console.log(err.name + ": \"" + err.message + "\" occurred when get data.");
                 }
                 console.log("call ApiData Done");
                 console.log(params.url());
+                //busyWarning.hide();
                 return data;
-            }).$promise;
-            ;
-        };//ApiData;
+            }).$promise;;
+        }; //ApiData;
 
-        vm.updateConfig = function (params) {
+        vm.updateConfig = function(params) {
             console.log("Update Config;");
             console.log(vm.Filter);
 

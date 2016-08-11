@@ -1,21 +1,21 @@
 ﻿/// <reference path="../../Views/templates/alert.tpl.html" />
 /// <reference path="../../Views/templates/alert.tpl.html" />
-(function () {
-    'use strict';
+(function() {
+    "use strict";
 
-   var app =  angular
-        .module('app-fsDashboard')
-        .controller('fsdbPerformanceController', fsdbPerformanceController);
+    var app = angular
+        .module("app-fsDashboard")
+        .controller("fsdbPerformanceController", fsdbPerformanceController);
 
-    fsdbPerformanceController.$inject = ['$http', '$filter', '$httpParamSerializerJQLike', '$alert', "NgTableParams", "apiService"];
+    fsdbPerformanceController.$inject = ["$http", "$filter", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService"];
 
     //function fsdbController($location,$http) {
-    function fsdbPerformanceController($http, $filter, $httpParamSerializerJQLike, $alert, NgTableParams, apiService) {
+    function fsdbPerformanceController($http, $filter, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService) {
         /* jshint validthis:true */
         var vm = this;
 
-        vm.title = 'Foreshow Dashboard Performance Data';
-       
+        vm.title = "Foreshow Dashboard Performance Data";
+
         vm.optMessage = {};
         vm.query = "";
         vm.Filter = {};
@@ -23,7 +23,8 @@
         //http://vitalets.github.io/angular-xeditable/#editable-row
         //angular - xeditable
         vm.tableParams = new NgTableParams({
-            page: 1, count: 10
+            page: 1,
+            count: 10
         }, {
             getData: ApiData
         });
@@ -37,7 +38,10 @@
             { field: "displayName", title: "Display Name", show: true, getValue: DirectValue },
             { field: "alertState", title: "Alert State", show: true, getValue: renderedAlert },
             {
-                field: "value", title: "Value", show: true, getValue: DirectValue
+                field: "value",
+                title: "Value",
+                show: true,
+                getValue: DirectValue
             },
             //{
             //    field: "valueDisplay", title: "Value Display", show: true,
@@ -50,32 +54,32 @@
             { field: "ruleName", title: "Rule Name", show: false, getValue: DirectValue },
             { field: "serviceName", title: "Service Name", show: false, getValue: DirectValue },
             { field: "description", title: "Description", show: false, getValue: DirectValue },
-            { field: "modificationTimeDisplay", title: "Modification Time Display", show: false, getValue: DirectValue },
+            //{ field: "modificationTimeDisplay", title: "Modification Time Display", show: false, getValue: DirectValue },
             { field: "modificationTime", title: "Modification Time", show: true, getValue: DirectValue },
+            { field: "updateTime", title: "Update Time", show: true, getValue: DirectValue },
             { field: "owner", title: "Owner", show: false, getValue: DirectValue },
             { field: "location", title: "Location", show: false, getValue: DirectValue },
             { field: "sourceConnector", title: "Connector ID", show: false, getValue: DirectValue },
             { field: "inMaintenance", title: "In Maintenance", show: false, getValue: DirectValue },
             { field: "isAvailable", title: "Is Available", show: false, getValue: DirectValue },
-        //"isHidden": true,
-        //"visibility": "Collapsed",
-        //"opacity": 0,
-        //"": "",
-        //"": "",
-        //"modificationTime": "0001-01-01T00:00:00.0000000+08:00",
-        //"ageInSecond": 63595708675.529945,
-        //"inMaintenance": false,
-        //"isAvailable": null,
-        //"alertState": -1,
-        //"alertStateDesc": null,
-        //"healthState": -1,
-        //"value": "-1",
-        //"rawData": "",
-        //"url": "",
-        ]
-        //////////
+            //"isHidden": true,
+            //"visibility": "Collapsed",
+            //"opacity": 0,
+            //"": "",
+            //"": "",
+            //"modificationTime": "0001-01-01T00:00:00.0000000+08:00",
+            //"ageInSecond": 63595708675.529945,
+            //"inMaintenance": false,
+            //"isAvailable": null,
+            //"alertState": -1,
+            //"alertStateDesc": null,
+            //"healthState": -1,
+            //"value": "-1",
+            //"rawData": "",
+            //"url": "",
+        ]; //////////
         function DirectValue($scope, row) {
-            var val = (angular.isUndefined(row[this.field]) || row[this.field] == null) ? '' : row[this.field];
+            var val = (angular.isUndefined(row[this.field]) || row[this.field] == null) ? "" : row[this.field];
 
             var color = row[this.field + "Color"];
             var display = row[this.field + "Display"];
@@ -86,7 +90,7 @@
             }
             var pullright = "";
             if (!isNaN(val) && angular.isNumber(val)) {
-                pullright = " pull-right "
+                pullright = " pull-right ";
             }
             var bgStyle = "";
             if (color) {
@@ -97,19 +101,18 @@
             // You want to check again for !isNaN(parsedDate) here because Dates can be converted
             // to numbers, but a failed Date parse will not.
             if (isNaN(val) && !isNaN(parsedDate)) {
-                try{
-                    val = $filter('date')(val, 'MM-dd-yyyy HH:mm');
+                try {
+                    val = $filter("date")(val, "MM-dd-yyyy HH:mm");
                 } catch (err) {
                     debugger;
-                    console.log(err.name + ': "' + err.message + '" occurred when filter date.');
+                    console.log(err.name + ": \"" + err.message + "\" occurred when filter date.");
                 }
             }
 
             var limit = 30;
             //debugger;
             if (angular.isString(display) && display.length > limit + 3) {
-                display = $filter('limitTo')(display, limit) + "..."
-
+                display = $filter("limitTo")(display, limit) + "...";
                 tooltipEnable = true;
             }
             return "<span " + bgStyle + " bs-tooltip data-placement='bottom-left' data-type='info'  data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
@@ -118,12 +121,12 @@
 
         function invertColor(hexTripletColor) {
             var color = hexTripletColor;
-            color = color.substring(1);           // remove #
-            color = parseInt(color, 16);          // convert to integer
-            color = 0xFFFFFF ^ color;             // invert three bytes
-            color = color.toString(16);           // convert to hex
+            color = color.substring(1); // remove #
+            color = parseInt(color, 16); // convert to integer
+            color = 0xFFFFFF ^ color; // invert three bytes
+            color = color.toString(16); // convert to hex
             color = ("000000" + color).slice(-6); // pad with leading zeros
-            color = "#" + color;                  // prepend #
+            color = "#" + color; // prepend #
             return color;
         }
 
@@ -152,7 +155,7 @@
         function renderedSelect($scope, row) {
             //debugger;
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
-            var optionsplit = row[this.field].split(';');
+            var optionsplit = row[this.field].split(";");
             //console.log("optionsplit" + optionsplit);
             //return row[this.field].split(this.splitBy);
             //return "<input type='text' class='form-control input-sm' ng-model='row[col.field]' />";
@@ -163,6 +166,7 @@
                 + "<option value='' ng-show='false'></option>"
                 + " </select>";
         }
+
         function renderedValue($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
@@ -171,18 +175,22 @@
                 "'>"
                 + row.valueDisplay + "</span> </nobr>";
         }
+
         function renderedAlert($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
             return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='color: " + idealTextColor(row.alertStateColor) + "; background-color: " + row.alertStateColor + "'>"
-                 + row.alertStateDesc + "</span>";
+                + row.alertStateDesc + "</span>";
         }
+
         function interpolatedValue($scope, row) {
             return this.interpolateExpr({
                 item: row
             });
         }
+
         vm.move = move;
+
         function move(column, currentIdx, value) {
             var newPosition = currentIdx + value;
             if (newPosition >= vm.cols.length || newPosition < 0) {
@@ -191,72 +199,77 @@
             vm.cols[currentIdx] = vm.cols[newPosition];
             vm.cols[newPosition] = column;
         }
-        vm.alertDisplay = function (msg) {
+
+        vm.alertDisplay = function(msg) {
+
             $alert({
                 title: msg.title,
-                content: msg.message + '<br/>' + msg.exceptionMessage,
-                placement: 'bottom-right ',
-                container: 'body',
+                content: msg.message,
+                placement: "bottom-right ",
+                container: "body",
                 //type: 'info',
-                type: msg.status ? 'info' : 'danger',
-                templateUrl: '/views/templates/alert.tpl.html',
+                type: msg.status ? "info" : "danger",
+                templateUrl: "/views/templates/alert.tpl.html",
                 show: true,
                 duration: 5
             });
-        }
-
-        
+        };
+        var reloadTimeout = $timeout(function() {
+        }, 60000);
 
         function ApiData(params) {
             console.log("call ApiData");
-            var busyWarning = $alert({
-                title: 'Processing',
-                content: '<i class="fa fa-refresh fa-spin"></i> Please Wait.....',
-                placement: 'center callout',
-                type: 'warning',
-                templateUrl: '/views/templates/alert.tpl.html',
-                show: true
-            });
-            
+            //var busyWarning = $alert({
+            //    title: 'Processing',
+            //    content: '<i class="fa fa-refresh fa-spin"></i> Please Wait.....',
+            //    placement: 'center callout',
+            //    type: 'warning',
+            //    templateUrl: '/views/templates/alert.tpl.html',
+            //    show: true
+            //});
+
+            $timeout.cancel(reloadTimeout);
             vm.ApiConfig.page = params.page();
             vm.ApiConfig.pagesize = params.count();
 
             return apiService.query({
-                module: 'performance',
+                module: "performance",
                 query: $httpParamSerializerJQLike(vm.Filter),
                 config: $httpParamSerializerJQLike(vm.ApiConfig),
-            }, function (data, headersGetter) {
+            }, function(data, headersGetter) {
                 try {
+
                     var pagination =
-                         JSON.parse(headersGetter()['x-pagination']);
+                        JSON.parse(headersGetter()["x-pagination"]);
                     var total = pagination.totalCount ? pagination.totalCount : params.count();
                     vm.query = unescape(pagination.currentPageLink);
                     params.total(total);
                     vm.alertDisplay({
                         title: "Get Data Successed.",
-                        message: 'Total Number of data: ' +total,
+                        message: "Total Number of data: " + total,
                         status: true
                     });
-                }
-                catch (err) {
-                    debugger;
+                    reloadTimeout = $timeout(function() {
+                        vm.tableParams.reload();
+                    }, 60000);
 
+                } catch (err) {
+                    debugger;
                     vm.alertDisplay({
                         title: "Get Data Error",
-                        message: err.name + ': "' + err.message + '" occurred when get data.',
+                        message: err.name + ": \"" + err.message + "\" occurred when get data.",
                         status: false
                     });
                     vm.tableParams.page(1);
-                    console.log(err.name + ': "' + err.message + '" occurred when get data.');
+                    console.log(err.name + ": \"" + err.message + "\" occurred when get data.");
                 }
                 console.log("call ApiData Done");
-                busyWarning.hide();
+                //busyWarning.hide();
                 return data;
-            }).$promise
-            ;
-        };//ApiData;
+            }).$promise;
+        }; //ApiData;
 
-        vm.updateConfig = function (params) {
+        vm.updateConfig = function(params) {
             console.log("Update Config;");
             console.log(vm.Filter);
 
@@ -280,4 +293,3 @@
     //    }
     //}]);
 })();
-

@@ -34,6 +34,8 @@
 
         public int EntityHealthState { get; set; }
 
+        public string EntityStateContext { get; set; }
+
         public DateTime EntityStateLastModified { get; set; }
 
         public bool EntityIsAvailable { get; set; }

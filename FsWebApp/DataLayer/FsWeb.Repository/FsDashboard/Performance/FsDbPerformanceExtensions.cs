@@ -212,6 +212,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                                 )
                             : config[AlertState.Unknown + "Color"],
                     ModificationTime = perfData.ModificationTime,
+                    UpdateTime = perfData.UpdateTime,
                     RawData = perfData.RawData,
                     MonitorName = perfData.RuleName,
                     IsHidden = false,
@@ -249,7 +250,9 @@ namespace FsWeb.Repository.FsDashboard.Performance
             {
                 return analysisView;
             }
-            analysisView.LastUpdateTime = dbPerformance.Max(t => t.ModificationTime);
+
+            analysisView.LastUpdateTime = dbPerformance.Max(t => t.UpdateTime);
+            analysisView.LastModificationTime = dbPerformance.Max(t => t.ModificationTime);
             analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
             var alertState =
                 dbPerformance.Where(a => a.AlertState.HasValue)

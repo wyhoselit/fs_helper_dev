@@ -1,4 +1,4 @@
-namespace Scom.CodeFirst
+namespace FSHelper.Scom.Model
 {
     #region
 

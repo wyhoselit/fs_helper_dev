@@ -120,6 +120,7 @@ namespace FsWeb.Repository.Scom.Helpers
                     scomPerfView.ObjectName + ";" + scomPerfView.CounterName + ";"
                     + scomPerfView.InstanceName,
                 ModificationTime = scomPerfView.LastModified,
+                UpdateTime = DateTime.Now,
                 SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId()
             };
         }
