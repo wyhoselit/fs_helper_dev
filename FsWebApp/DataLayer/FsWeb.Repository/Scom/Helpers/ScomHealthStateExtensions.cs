@@ -52,14 +52,18 @@ namespace FsWeb.Repository.Scom.Helpers
                         config.LastStatusTime = scomData.Max(m => m.ModificationTime);
                         config.NumberOfRetry = 0;
                         config.CanConnect = true;
+                        config.Message = "";
+                        config.ExceptionMessage = "";
                         dataList.AddRange(scomData);
+                        return dataList;
                     }
                     else
                     {
                         config.NumberOfStatus = 0;
-                        Logger.Warn("Scom GetDbHealthStateListAsync no data:" + config.ConfigId());
                         config.Message = "No Data Return.";
                         config.NumberOfRetry++;
+                        Logger.Warn("Scom GetDbHealthStateListAsync no data:" + config.ConfigId());
+                        
                     }
                 }
                 else
@@ -70,14 +74,19 @@ namespace FsWeb.Repository.Scom.Helpers
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
-                config.LastUpdateTime = DateTime.Now;
                 //todo: Crash
                 //webAppRepo.SaveScomConnectorConfig(config);
-
-                return dataList;
+                return null;
             }
             catch (Exception exp)
             {
+                config.LastUpdateTime = DateTime.Now;
+                config.NumberOfStatus = 0;
+                config.CanConnect = false;
+                config.NumberOfRetry++;
+                config.Message = "Exception: " + exp.Message;
+                config.ExceptionMessage = exp.Message;
+
                 Logger.Error("GetDbHealthStateListAsync Error." + config.ConfigId(), exp);
             }
             return null;
@@ -116,7 +125,7 @@ namespace FsWeb.Repository.Scom.Helpers
                 FullName = scomView.EntityFullName,
                 MonitorName = scomView.MonitorDisplayName,
                 Description = scomView.MonitorName + ";" + scomView.MonitorDisplayName,
-                RawData = scomView.EntityStateContext,
+                RawData = scomView.EntityStateContext.XmlToJson(),
                 Host = topHost,
                 HostAlias = topHost.RegReplace(@"\..*", ""),
                 HostPath = scomView.EntityPath,

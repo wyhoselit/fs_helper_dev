@@ -41,14 +41,18 @@ namespace FsWeb.Repository.Netiq.Helpers
 
                     var data = await engine.GetAllHealthStateAsync(filters);
 
+                    config.LastUpdateTime = DateTime.Now;
+
                     if (data.IsNotNull() && data.Any())
                     {
                         config.NumberOfStatus = data.Count;
                         config.LastStatusTime = data.Max(m => m.ModificationTime);
                         config.CanConnect = true;
                         config.NumberOfRetry = 0;
-
+                        config.Message = "";
+                        config.ExceptionMessage = "";
                         dataList.AddRange(data);
+                        return dataList;
                     }
                     else
                     {
@@ -61,19 +65,24 @@ namespace FsWeb.Repository.Netiq.Helpers
                 else
                 {
                     Logger.Info("Netiq GetDbHealthStateListAsync Config not Complete:" + config.ConfigId());
-
+                    config.NumberOfStatus = 0;
+                    config.Message = "Configuration Not Complete.";
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
-                config.LastUpdateTime = DateTime.Now;
 
                 //ToDo: Crash
                 //webAppRepo.SaveNetiqConnectorConfig(config);
 
-                return dataList;
             }
             catch (Exception exp)
             {
+                config.LastUpdateTime = DateTime.Now;
+                config.NumberOfStatus = 0;
+                config.CanConnect = false;
+                config.NumberOfRetry++;
+                config.Message = "Exception: " + exp.Message;
+                config.ExceptionMessage = exp.Message;
                 Logger.Error("GetDbHealthStateListAsync Error." + config.ConfigId(), exp);
             }
             return null;

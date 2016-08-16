@@ -42,7 +42,7 @@
                     <tr>
                         <th></th>
                         <th colspan="2" class="text-center">Collect</th>
-                        <th colspan="4" class="text-center"> Server Setting</th>
+                        <th colspan="7" class="text-center"> Server Setting</th>
                         <th></th>
                         <th></th>
                     </tr>
@@ -58,30 +58,34 @@
                         <th>Username</th>
 
                         <th>Cache in Minutes</th>
+                        <th># of Retry</th>
+                        <th>Update Time</th>
                         <th></th>
                     </tr>
-                    <tr ng-repeat="netiq in vm.NetiqConfigs">
+                    <tr ng-repeat="config in vm.NetiqConfigs">
                         <td>
 
-                            <input type="checkbox" ng-model="netiq.active" ng-disabled="true">
+                            <input type="checkbox" ng-model="config.active" ng-disabled="true">
 
                         </td>
                         <td>
-                            <input type="checkbox" ng-model="netiq.collectPerformance" ng-disabled="true">
+                            <input type="checkbox" ng-model="config.collectPerformance" ng-disabled="true">{{config.numberOfPerformance}}
                         </td>
                         <td>
-                            <input type="checkbox" ng-model="netiq.collectHealthState" ng-disabled="true">
+                            <input type="checkbox" ng-model="config.collectHealthState" ng-disabled="true">{{config.numberOfStatus}}
                         </td>
 
-                        <td> {{netiq.netiqDbDataSource}}</td>
-                        <td>{{netiq.netiqDbDatabase}}</td>
-                        <td>{{netiq.netiqDbIntegratedSerurity}}</td>
-                        <td>{{netiq.netiqDbUsername}}</td>
-                        <td>{{netiq.cacheDatabaseMinute}}</td>
+                        <td> {{config.netiqDbDataSource}}</td>
+                        <td>{{config.netiqDbDatabase}}</td>
+                        <td>{{config.netiqDbIntegratedSerurity}}</td>
+                        <td>{{config.netiqDbUsername}}</td>
+                        <td>{{config.cacheDatabaseMinute}}</td>
+                        <td>{{config.numberOfRetry}}</td>
+                        <td>{{config.lastUpdateTime | date:'MM-dd HH:mm'}}</td>
                         <td>
-                            <a href="#/netiqmanage/{{netiq.id}}" class="btn btn-sm btn-primary">Manage</a>
+                            <a href="#/netiqmanage/{{config.id}}" class="btn btn-sm btn-primary">Manage</a>
                             <button class="btn btn-small btn-danger" type="button"
-                                    ng-click="vm.deleteItem(netiq)">
+                                    ng-click="vm.deleteItem(config)">
                                 Delete
                             </button>
                         </td>

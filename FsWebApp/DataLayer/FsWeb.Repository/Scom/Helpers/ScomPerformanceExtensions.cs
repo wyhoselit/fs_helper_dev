@@ -44,13 +44,19 @@ namespace FsWeb.Repository.Scom.Helpers
                     //                   ObjectName  = "Processor Memory LogicalDisk"
                     //                });
                     var perfData = await scomEngine.GetAllScomPerformanceAsync(filters);
+
+                    config.LastUpdateTime = DateTime.Now;
+
                     if (perfData.IsNotNull() && perfData.Any())
                     {
                         config.NumberOfPerformance = perfData.Count;
                         config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
                         config.CanConnect = true;
                         config.NumberOfRetry = 0;
+                        config.Message = "";
+                        config.ExceptionMessage = "";
                         perfList.AddRange(perfData);
+                        return perfList;
                     }
                     else
                     {
@@ -68,14 +74,20 @@ namespace FsWeb.Repository.Scom.Helpers
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
-                config.LastUpdateTime = DateTime.Now;
+               
                 //todo: Crash
                 //webAppRepo.SaveScomConnectorConfig(config);
 
-                return perfList;
+                return null;
             }
             catch (Exception exp)
             {
+                config.LastUpdateTime = DateTime.Now;
+                config.NumberOfPerformance = 0;
+                config.CanConnect = false;
+                config.NumberOfRetry++;
+                config.Message = "Exception: " + exp.Message;
+                config.ExceptionMessage = exp.Message;
                 Logger.Error("GetDbPerformanceListAsync Error." + config.ConfigId(), exp);
             }
             return null;

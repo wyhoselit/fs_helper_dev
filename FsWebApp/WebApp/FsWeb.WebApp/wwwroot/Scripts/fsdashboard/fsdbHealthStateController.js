@@ -54,7 +54,7 @@
             { field: "ruleName", title: "Rule Name", show: false, getValue: DirectValue },
             { field: "serviceName", title: "Service Name", show: false, getValue: DirectValue },
             { field: "description", title: "Description", show: false, getValue: DirectValue },
-            { field: "rawData", title: "Raw Data", show: false, getValue: DirectValue },
+            { field: "rawData", title: "Raw Data", show: false, getValue: renderTextBox },
             //{ field: "modificationTimeDisplay", title: "Modification Time Display", show: true, getValue: DirectValue },
             { field: "modificationTime", title: "Modification Time", show: true, getValue: DirectValue },
             { field: "updateTime", title: "Update Time", show: true, getValue: DirectValue },
@@ -120,6 +120,50 @@
                 tooltipEnable = true;
             }
             return "<span " + bgStyle + " data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
+        }
+
+
+        function formatXml(xml) {
+            var formatted = '';
+            var reg = /(>)(<)(\/*)/g;
+            xml = xml.replace(reg, '$1\r\n$2$3');
+            var pad = 0;
+            jQuery.each(xml.split('\r\n'), function (index, node) {
+                var indent = 0;
+                if (node.match(/.+<\/\w[^>]*>$/)) {
+                    indent = 0;
+                } else if (node.match(/^<\/\w/)) {
+                    if (pad != 0) {
+                        pad -= 1;
+                    }
+                } else if (node.match(/^<\w[^>]*[^\/]>.*$/)) {
+                    indent = 1;
+                } else {
+                    indent = 0;
+                }
+
+                var padding = '';
+                for (var i = 0; i < pad; i++) {
+                    padding += '  ';
+                }
+
+                formatted += padding + node + '\r\n';
+                pad += indent;
+            });
+
+            return formatted;
+        }
+
+        function renderTextBox($scope, row) {
+            //debugger;
+            //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+            if (!row[this.field]) return "";
+            var  xml_formatted = formatXml(row[this.field]);
+            return "<span  data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + xml_formatted + "' bs-enabled='true'>RawData</span>";
+
+            //return "<textbox class='prettyprint lang-xml'  ng-model='group'  >"
+            //    + xml_formatted.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/ /g, '&nbsp;').replace(/\n/g, '<br />')
+            //    + " </textbox>";
         }
 
         function renderedSelect($scope, row) {

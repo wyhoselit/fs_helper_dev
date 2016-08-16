@@ -1,4 +1,10 @@
-﻿namespace Foreshow.Helper
+﻿using System.IO;
+using System.Reflection;
+using System.Text;
+using System.Xml;
+using log4net;
+
+namespace Foreshow.Helper
 {
     #region
 
@@ -16,6 +22,81 @@
 
     public static class JsonExtensions
     {
+
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        // Make a string safe for JSON
+        public static string ToSafeJson(this string sIn)
+        {
+            StringBuilder sbOut = new StringBuilder(sIn.Length);
+            foreach (char ch in sIn)
+            {
+                if (Char.IsControl(ch) || ch == '\'')
+                {
+                    int ich = (int)ch;
+                    sbOut.Append(@"\u" + ich.ToString("x4"));
+                    continue;
+                }
+                else if (ch == '\"' || ch == '\\' || ch == '/')
+                {
+                    sbOut.Append('\\');
+                }
+                sbOut.Append(ch);
+            }
+            return sbOut.ToString();
+        }
+
+        public static string XmlToJson(this string xml)
+        {
+            //http://stackoverflow.com/questions/814001/convert-json-to-xml-or-xml-to-json
+            //http://www.newtonsoft.com/json/help/html/ConvertingJSONandXML.htm
+            //http://stackoverflow.com/questions/12037085/convert-xml-to-json-using-c-linq
+            try
+            {
+                if (xml.IsEmpty()) return xml;
+
+                XmlDocument doc = new XmlDocument();
+                doc.LoadXml(xml);
+                return JsonConvert.SerializeXmlNode(doc);
+
+            }
+            catch (Exception exp)
+            {
+                Logger.ErrorFormat("XmlToJson: SerializeXmlNode {0} ", xml);
+                Logger.Error("XmlToJson: SerializeXmlNode Error", exp);
+                return xml;
+            }
+        }
+        public static string JsonToXml(this string json)
+        {
+            try
+            {
+                XmlDocument doc = (XmlDocument)JsonConvert.DeserializeXmlNode(json);
+                return doc.OuterXml;
+
+            }
+            catch (Exception exp)
+            {
+                Logger.ErrorFormat("XmlToJson: DeserializeXmlNode {0} ", json);
+                Logger.Error("XmlToJson: DeserializeXmlNode Error", exp);
+                return json;
+            }
+        }
+
+        public static string AsString(this XmlDocument xmlDoc)
+        {
+            //http://stackoverflow.com/questions/2407302/convert-xmldocument-to-string
+            using (StringWriter sw = new StringWriter())
+            {
+                using (XmlTextWriter tx = new XmlTextWriter(sw))
+                {
+                    xmlDoc.WriteTo(tx);
+                    string strXmlText = sw.ToString();
+                    return strXmlText;
+                }
+            }
+        }
+
         public static bool JsonCompare(this object obj, object other)
         {
             //http://stackoverflow.com/questions/10454519/best-way-to-compare-two-complex-object

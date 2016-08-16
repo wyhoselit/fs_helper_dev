@@ -28,7 +28,13 @@
             vm.errorState = {}
         }, function (error) {
             //Failure
-            vm.alertDisplay(error.data);
+            vm.alertDisplay(
+                {
+                    title: "Get Data Error: ",
+                    message: error.data,
+                    status: false
+                }
+                );
             vm.errorState = error;
             vm.errorMessage = "Failed to Load Data." + error;
         }

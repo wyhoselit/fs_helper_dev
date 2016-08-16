@@ -22,6 +22,7 @@
         'dialogs.main',
         'ui.knob',
         //'cgBusy',
+         "mgcrea.ngStrap",
         'angular-loading-bar',
         ])
         .config(['$compileProvider', function ($compileProvider) {
@@ -86,6 +87,12 @@
                 }
                 );
         }])
+        .config([
+            "cfpLoadingBarProvider", function (cfpLoadingBarProvider) {
+                cfpLoadingBarProvider.parentSelector = "#loading-bar-container";
+                cfpLoadingBarProvider.spinnerTemplate = "<div class=\"overlay\"><i class=\"fa fa-refresh fa-spin\"></i></div>";
+            }
+        ])
         .controller('webAppController', ['$scope', '$location', function ($scope, $location) {
             $scope.isActive = function (viewLocation) {
                 var active = false;

@@ -117,6 +117,7 @@
             vm.optMessage = {}; //reset;
             console.log("Update Sitescope.");
 
+            vm.sitescopeConnector.numberOfRetry = 0;
             $http.post(url, vm.sitescopeConnector)
                 .then(function (response) {
                     //success

@@ -73,6 +73,7 @@
     <Compile Include="StringCipherTests.cs" />
     <Compile Include="StringExtensionsTests.cs" />
     <Compile Include="StringFunctionTests.cs" />
+    <Compile Include="TimeExtensionsTests.cs" />
     <Compile Include="UriHelperTests.cs" />
     <Compile Include="Windows\FileExtensionsTests.cs" />
     <Compile Include="Windows\FileHelperTests.cs" />

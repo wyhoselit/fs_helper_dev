@@ -7,21 +7,20 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Text;
+using Foreshow.Helper.Model;
+using Itenso.TimePeriod;
+using log4net;
+
 namespace Foreshow.Helper
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Reflection;
-    using System.Text;
-
-    using Foreshow.Helper.Model;
-
-    using Itenso.TimePeriod;
-
-    using log4net;
+    
 
     #endregion
 
@@ -35,8 +34,7 @@ namespace Foreshow.Helper
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-
-        public static bool AgeFilter(this DateTime dateTime, string age, string format="c")
+        public static bool AgeFilter(this DateTime dateTime, string age, string format = "c")
         {
             if (age.IsEmpty()) return true;
             TimeSpan interval;
@@ -47,7 +45,6 @@ namespace Foreshow.Helper
             }
             return true;
         }
-
 
         public static TimeSpan ToTimeSpan(this long ticks)
         {
@@ -78,8 +75,9 @@ namespace Foreshow.Helper
         {
             return new DateTime(1970, 1, 1, 0, 0, 0, 0).AddSeconds(unixTime);
         }
+
         /// <summary>
-        /// milliseconds to datetime
+        ///     milliseconds to datetime
         /// </summary>
         /// <param name="unixTime">Milliseconds</param>
         /// <returns>Datetime</returns>
@@ -87,6 +85,7 @@ namespace Foreshow.Helper
         {
             return new DateTime(1970, 1, 1, 0, 0, 0, 0).AddMilliseconds(unixTime);
         }
+
         /// <summary>
         ///     The date time to unix timestamp.
         /// </summary>
@@ -101,8 +100,8 @@ namespace Foreshow.Helper
             // http://stackoverflow.com/questions/12821998/how-to-generate-a-utc-unix-timestamp-in-c-sharp
             // create Timespan by subtracting the value provided from
             // the Unix Epoch
-            TimeSpan span = TimeZoneInfo.ConvertTimeToUtc(dateTime)
-                            - new DateTime(1970, 1, 1, 0, 0, 0, 0);
+            var span = TimeZoneInfo.ConvertTimeToUtc(dateTime)
+                       - new DateTime(1970, 1, 1, 0, 0, 0, 0);
 
             // return the total seconds (which is a UNIX timestamp)
             return span.TotalSeconds;
@@ -124,7 +123,7 @@ namespace Foreshow.Helper
         /// </returns>
         public static DateTime RoundUpDiv(this DateTime dt, TimeSpan d)
         {
-            return new DateTime(((dt.Ticks + d.Ticks - 1) / d.Ticks) * d.Ticks);
+            return new DateTime(((dt.Ticks + d.Ticks - 1)/d.Ticks)*d.Ticks);
         }
 
         /// <summary>
@@ -142,7 +141,7 @@ namespace Foreshow.Helper
         public static DateTime RoundUp(this DateTime dt, TimeSpan d)
         {
             // http://stackoverflow.com/questions/7029353/how-can-i-round-up-the-time-to-the-nearest-x-minutes
-            var delta = (d.Ticks - (dt.Ticks % d.Ticks)) % d.Ticks;
+            var delta = (d.Ticks - (dt.Ticks%d.Ticks))%d.Ticks;
             return new DateTime(dt.Ticks + delta, dt.Kind);
         }
 
@@ -160,7 +159,7 @@ namespace Foreshow.Helper
         /// </returns>
         public static DateTime RoundDown(this DateTime dt, TimeSpan d)
         {
-            var delta = dt.Ticks % d.Ticks;
+            var delta = dt.Ticks%d.Ticks;
             return new DateTime(dt.Ticks - delta, dt.Kind);
         }
 
@@ -179,8 +178,8 @@ namespace Foreshow.Helper
         /// </returns>
         public static DateTime RoundToNearest(this DateTime dt, TimeSpan d)
         {
-            var delta = dt.Ticks % d.Ticks;
-            var roundUp = delta > d.Ticks / 2;
+            var delta = dt.Ticks%d.Ticks;
+            var roundUp = delta > d.Ticks/2;
 
             return roundUp ? dt.RoundUp(d) : dt.RoundDown(d);
         }
@@ -276,7 +275,7 @@ namespace Foreshow.Helper
                 timeSpan.Hours,
                 timeSpan.Minutes,
                 timeSpan.Seconds,
-                timeSpan.Milliseconds / 10);
+                timeSpan.Milliseconds/10);
         }
 
         public static string ToRelativeShortString(this DateTime value, bool approximate = true)
@@ -290,10 +289,13 @@ namespace Foreshow.Helper
 
             if (timeSpan.Days > 0)
             {
-                sb.AppendFormat("{0}{1}", timeSpan.Days.ToDisplayNumber("",1000,0),"D");
+                sb.AppendFormat("{0}{1}", timeSpan.Days.ToDisplayNumber("", 1000, 0), "D");
                 if (approximate)
                 {
-                        return suffix +sb + ((timeSpan.Hours > 0 ) ?"+":"");
+                    return suffix.AddString(
+                        sb,
+                        (timeSpan.TotalDays % timeSpan.Days > 0) ? "+" : ""
+                        );
                 }
             }
 
@@ -305,8 +307,10 @@ namespace Foreshow.Helper
                     "H");
                 if (approximate)
                 {
-                    return suffix + sb + ((timeSpan.Minutes > 0) ? "+" : "");
-                    
+                    return suffix.AddString(
+                        sb,
+                        (timeSpan.TotalHours % timeSpan.Hours > 0) ? "+" : ""
+                        );
                 }
             }
 
@@ -318,7 +322,10 @@ namespace Foreshow.Helper
                     "m");
                 if (approximate)
                 {
-                    return suffix + sb + ((timeSpan.Seconds > 0) ? "+" : "");
+                    return suffix.AddString(
+                        sb,
+                        (timeSpan.TotalMinutes % timeSpan.Minutes > 0) ? "+" : ""
+                        );
                 }
             }
 
@@ -330,7 +337,10 @@ namespace Foreshow.Helper
                     "s");
                 if (approximate)
                 {
-                    return suffix + sb + ((timeSpan.Minutes > 0) ? "+" : "");
+                    return suffix.AddString(
+                        sb,
+                        (timeSpan.TotalSeconds % timeSpan.Seconds > 0) ? "+" : ""
+                        );
                 }
             }
 
@@ -339,7 +349,7 @@ namespace Foreshow.Helper
                 return "";
             }
 
-          return suffix + sb;
+            return suffix + sb;
         }
 
         /// <summary>
@@ -448,13 +458,13 @@ namespace Foreshow.Helper
             maxNrOfElements = Math.Max(Math.Min(maxNrOfElements, 5), 1);
             var parts =
                 new[]
-                    {
-                        Tuple.Create(TimeSpanElement.Day, timeSpan.Days),
-                        Tuple.Create(TimeSpanElement.Hour, timeSpan.Hours),
-                        Tuple.Create(TimeSpanElement.Minute, timeSpan.Minutes),
-                        Tuple.Create(TimeSpanElement.Second, timeSpan.Seconds),
-                        Tuple.Create(TimeSpanElement.Millisecond, timeSpan.Milliseconds)
-                    }.SkipWhile(i => i.Item2 <= 0)
+                {
+                    Tuple.Create(TimeSpanElement.Day, timeSpan.Days),
+                    Tuple.Create(TimeSpanElement.Hour, timeSpan.Hours),
+                    Tuple.Create(TimeSpanElement.Minute, timeSpan.Minutes),
+                    Tuple.Create(TimeSpanElement.Second, timeSpan.Seconds),
+                    Tuple.Create(TimeSpanElement.Millisecond, timeSpan.Milliseconds)
+                }.SkipWhile(i => i.Item2 <= 0)
                     .Take(maxNrOfElements);
 
             return string.Join(
@@ -475,8 +485,8 @@ namespace Foreshow.Helper
         {
             var formatted = string.Format(
                 "{0}{1}{2}",
-                (span.Days / 7) > 0 ? string.Format("{0:0} weeks, ", span.Days / 7) : string.Empty,
-                span.Days % 7 > 0 ? string.Format("{0:0} days, ", span.Days % 7) : string.Empty,
+                (span.Days/7) > 0 ? string.Format("{0:0} weeks, ", span.Days/7) : string.Empty,
+                span.Days%7 > 0 ? string.Format("{0:0} days, ", span.Days%7) : string.Empty,
                 span.Hours > 0 ? string.Format("{0:0} hours, ", span.Hours) : string.Empty);
 
             if (formatted.EndsWith(", "))
@@ -501,15 +511,15 @@ namespace Foreshow.Helper
             // http://stackoverflow.com/questions/16689468/how-to-produce-human-readable-strings-to-represent-a-timespan
             // formats and its cutoffs based on totalseconds
             var cutoff = new SortedList<long, string>
-                             {
-                                 { 60, "{3:S}" },
-                                 { 60 * 60, "{2:M}, {3:S}" },
-                                 { 24 * 60 * 60, "{1:H}, {2:M}" },
-                                 { long.MaxValue, "{0:D}, {1:H}" }
-                             };
+            {
+                {60, "{3:S}"},
+                {60*60, "{2:M}, {3:S}"},
+                {24*60*60, "{1:H}, {2:M}"},
+                {long.MaxValue, "{0:D}, {1:H}"}
+            };
 
             // find nearest best match
-            var find = cutoff.Keys.ToList().BinarySearch((long)ts.TotalSeconds);
+            var find = cutoff.Keys.ToList().BinarySearch((long) ts.TotalSeconds);
 
             // negative values indicate a nearest match
             var near = find < 0 ? Math.Abs(find) - 1 : find;
@@ -602,7 +612,7 @@ namespace Foreshow.Helper
                         default:
 
                             // plural/ singular             
-                            fmt = string.Format((int)arg > 1 ? _plural : _singular, arg);
+                            fmt = string.Format((int) arg > 1 ? _plural : _singular, arg);
 
                             // watch the cast to int here...
                             break;
@@ -626,7 +636,7 @@ namespace Foreshow.Helper
             /// </returns>
             public object GetFormat(Type formatType)
             {
-                return formatType == typeof(ICustomFormatter) ? this : null;
+                return formatType == typeof (ICustomFormatter) ? this : null;
             }
         }
 

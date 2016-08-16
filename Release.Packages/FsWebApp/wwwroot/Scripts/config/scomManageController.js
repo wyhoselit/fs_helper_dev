@@ -120,6 +120,8 @@
             vm.optMessage = {}; //reset;
             console.log("Update Scom.");
 
+            vm.scomConnector.numberOfRetry = 0;
+
             $http.post(url, vm.scomConnector)
                 .then(function (response) {
                     //success
@@ -141,6 +143,9 @@
                 }
                 );
         };
+
+        //todo: http://jeremydorn.com/json-editor/
+
 
         vm.addFunction = function () {
             vm.isBusy = true;
@@ -193,5 +198,7 @@
                 }
             });
         }
+
+        
     }
 })();

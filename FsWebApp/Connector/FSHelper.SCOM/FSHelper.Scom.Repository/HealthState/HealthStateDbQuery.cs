@@ -54,7 +54,7 @@ namespace FSHelper.Scom.Repository
                             let lastStateEvent =
                                 DataContext.StateChangeEvents.Where(
                                     e => e.StateId == s.StateId)
-                                    .OrderByDescending(o => o.TimeAdded)
+                                    .OrderByDescending(o => o.TimeGenerated)
                                     .FirstOrDefault()
 
                                      select
@@ -111,12 +111,12 @@ namespace FSHelper.Scom.Repository
                                         state.EntityAvailabilityLastModified,
                                         DateTimeKind.Utc).ToLocalTime();
                                 // isAvailable set updating, cause scom no modified time.
+                                // may be miss understanding.
                                 state.LastModified =
                                     new[]
                                     {
                                         DateTime.SpecifyKind(
-                                             (state.EntityIsAvailable)? DateTime.UtcNow:
-                                            state.LastModified, DateTimeKind.Utc)
+                                             state.LastModified, DateTimeKind.Utc)
                                             .ToLocalTime(),
                                         state.EntityStateLastModified,
                                         state.EntityMaintenanceModeLastModified,

@@ -37,7 +37,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
         {
             var perfList = new FsDbPerformanceList();
             foreach (
-                var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectPerformance))
+                var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectPerformance && w.NumberOfRetry < 30))
             {
                 Logger.Debug("Get Nagios Performance From ".Add(nagiosConnector.ConfigId));
                 perfList.AddRange(nagiosConnector.GetDbPerformanceList(webAppRepo));
@@ -45,7 +45,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
 
             foreach (
                 var connector in
-                    webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+                    webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectPerformance && w.NumberOfRetry < 30))
             {
                 Logger.Debug("Get Scom Performance From ".Add(connector.ConfigId()));
                 perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
@@ -53,7 +53,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
 
             foreach (
                 var connector in
-                    webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+                    webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectPerformance && w.NumberOfRetry < 30))
             {
                 Logger.Debug("Get NetIQ Performance From ".Add(connector.ConfigId()));
                 perfList.AddRange(connector.GetDbPerformanceList(webAppRepo));
@@ -70,7 +70,10 @@ namespace FsWeb.Repository.FsDashboard.Performance
                 //todo: cache each result in memory?
                 var perfList = new FsDbPerformanceList();
                 foreach (
-                    var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectPerformance)
+                    var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(
+                        w => w.Active 
+                        && w.CollectPerformance 
+                        && w.NumberOfRetry < 30)
                     )
                 {
                     //get from cache first?
@@ -80,7 +83,10 @@ namespace FsWeb.Repository.FsDashboard.Performance
 
                 foreach (
                     var connector in
-                        webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+                        webAppRepo.GetAllScomConnectorConfigurations().Where(
+                            w => w.Active 
+                            && w.CollectPerformance 
+                            && w.NumberOfRetry < 30))
                 {
                     Logger.Debug("Get Scom Performance From ".Add(connector.ConfigId()));
                     allTask.Add(connector.GetDbPerformanceListAsync(webAppRepo));
@@ -88,7 +94,10 @@ namespace FsWeb.Repository.FsDashboard.Performance
 
                 foreach (
                     var connector in
-                        webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectPerformance))
+                        webAppRepo.GetAllNetiqConnectorConfigurations().Where(
+                            w => w.Active 
+                            && w.CollectPerformance 
+                            && w.NumberOfRetry < 30))
                 {
                     Logger.Debug("Get NetIQ Performance From ".Add(connector.ConfigId()));
                     allTask.Add(connector.GetDbPerformanceListAsync(webAppRepo));
@@ -96,7 +105,10 @@ namespace FsWeb.Repository.FsDashboard.Performance
 
                 foreach (
                     var connector in
-                        webAppRepo.GetAllSitescopeConnectorConfigurations().Where(w => w.Active && w.CollectPerformance)
+                        webAppRepo.GetAllSitescopeConnectorConfigurations().Where(
+                            w => w.Active 
+                            && w.CollectPerformance 
+                            && w.NumberOfRetry < 30)
                     )
                 {
                     Logger.Debug("Get Sitescope Performance From ".Add(connector.ConfigId()));

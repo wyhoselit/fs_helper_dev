@@ -19,24 +19,26 @@
     {
         public static TopNPerfAnalysisView ApplyAnalysisColor(this TopNPerfAnalysisView perfAnalysisView, ApiRequestConfig config)
         {
-            if (perfAnalysisView.IsNull() ) return perfAnalysisView;
-
+            if (perfAnalysisView.IsNull() || perfAnalysisView.AnalysisValue.IsNull() ) return perfAnalysisView;
+            var analysisValue = perfAnalysisView.AnalysisValue;
             perfAnalysisView.AnalysisValueColor = new AnalysisValueColor()
             {
-                Avg = perfAnalysisView.AnalysisValue.Avg.GetValueColor(config),
-                CompleteCase = (perfAnalysisView.AnalysisValueColor.CompleteCase == perfAnalysisView.AnalysisValueColor.SampleCount) ? config.OnLineColor : config.OffLineColor,
-                FirstQuartile = perfAnalysisView.AnalysisValue.FirstQuartile.GetValueColor(config),
-                InterQuartileRange =perfAnalysisView.AnalysisValue.InterQuartileRange.GetValueColor(config),
-                Max = perfAnalysisView.AnalysisValue.Max.GetValueColor(config),
-                Median = perfAnalysisView.AnalysisValue.Median.GetValueColor(config),
-                Min = perfAnalysisView.AnalysisValue.Min.GetValueColor(config),
-                StandardDeviation = perfAnalysisView.AnalysisValue.StandardDeviation.GetValueColor(config),
-                ThirdQuartile = perfAnalysisView.AnalysisValue.ThirdQuartile.GetValueColor(config),
-                
+                Avg = analysisValue.Avg.GetValueColor(config),
+                CompleteCase = (analysisValue.CompleteCase == analysisValue.SampleCount) ? config.OnLineColor : config.OffLineColor,
+                FirstQuartile = analysisValue.FirstQuartile.GetValueColor(config),
+                InterQuartileRange = analysisValue.InterQuartileRange.GetValueColor(config),
+                Max = analysisValue.Max.GetValueColor(config),
+                Median = analysisValue.Median.GetValueColor(config),
+                Mean = analysisValue.Mean.GetValueColor(config),
+                Min = analysisValue.Min.GetValueColor(config),
+                StandardDeviation = analysisValue.StandardDeviation.GetValueColor(config),
+                ThirdQuartile = analysisValue.ThirdQuartile.GetValueColor(config),
+                Sum = analysisValue.Sum.GetValueColor(config),
+                Range = analysisValue.Range.GetValueColor(config),
             };
             if (config.SampleCount.HasValue)
             {
-                perfAnalysisView.AnalysisValueColor.SampleCount = (config.SampleCount.Value == perfAnalysisView.AnalysisValue.SampleCount) ? config.OnLineColor : config.OffLineColor;
+                perfAnalysisView.AnalysisValueColor.SampleCount = (config.SampleCount.Value == analysisValue.SampleCount) ? config.OnLineColor : config.OffLineColor;
             }
 
             return perfAnalysisView;
@@ -152,7 +154,7 @@
             }
             return analysisValue;
         }
-
+        
         public static List<FsPerformanceView> ApplyColor(
             this List<FsPerformanceView> perfViews,
             ApiRequestConfig config)
@@ -163,8 +165,9 @@
                         p.ValueColor = p.Value.GetValueColor(config);
                         //apply numformat
                         double num = p.Value;
+
                         p.Value = p.Value.ToString(config.NumFormat).ParseOrDefault(num);
-                        //p.ValueDisplay = p.Value.ToDisplayNumber("", 1000);
+                        p.ValueDisplay = num.ToDisplayNumber("", 1000,format:config.NumFormat);
                         return p;
                     }).ToList();
         }

@@ -1167,9 +1167,11 @@ namespace Foreshow.Helper
         /// <param name="type">
         ///     The type.
         /// </param>
-        /// <param name="rateBy">
+        /// <param name="rateBy">1024
         ///     The rate by.
         /// </param>
+        /// <param name="round">2</param>
+        /// <param name="format">#.#</param>
         /// <returns>
         ///     The <see cref="string" />.
         /// </returns>
@@ -1177,7 +1179,8 @@ namespace Foreshow.Helper
             this object value,
             string type = "b/s",
             double rateBy = 1024,
-            int round = 2)
+            int round = 2,
+            string format="#")
         {
             try
             {
@@ -1194,9 +1197,8 @@ namespace Foreshow.Helper
                 {
                     if (rateBy == 1)
                     {
-                        return "{0} {1}{2}".FormatString(
-                            Math.Round(rate, round, MidpointRounding.AwayFromZero),
-                            ordinals[0],
+                        return "{0}{1}".FormatString(
+                            Math.Round(rate, round, MidpointRounding.AwayFromZero).ToString(format),
                             type);
                     }
 
@@ -1207,8 +1209,8 @@ namespace Foreshow.Helper
                         ordinal++;
                     }
 
-                    return "{0} {1}{2}".FormatString(
-                        Math.Round(rate, round, MidpointRounding.AwayFromZero),
+                    return "{0}{1}{2}".FormatString(
+                        Math.Round(rate, round, MidpointRounding.AwayFromZero).ToString(format),
                         ordinals[ordinal],
                         type);
                 }

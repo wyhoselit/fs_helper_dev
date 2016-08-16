@@ -198,7 +198,7 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the value display.
         /// </summary>
-        public string ValueDisplay => this.Value.ToDisplayNumber(string.Empty, 1000).Trim();
+        public string ValueDisplay { get; set; }
 
         /// <summary>
         ///     Gets or sets the raw data.

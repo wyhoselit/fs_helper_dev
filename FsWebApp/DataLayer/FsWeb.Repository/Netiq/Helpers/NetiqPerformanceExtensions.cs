@@ -27,45 +27,65 @@ namespace FsWeb.Repository.Netiq.Helpers
             this NetiqConnectorConfiguration config,
             IWebAppRepository webAppRepo)
         {
-            var perfList = new FsDbPerformanceList();
-            if (config.IsComplete)
+            try
             {
-                var netiqConfig =
-                    NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
-                var netiqEngine = new NetiqEngine(netiqConfig);
-                var filters = new List<NetiqPerformanceDataFilter>();
-                var perfData = await netiqEngine.GetAllPerformanceAsync(filters);
-                config.LastUpdateTime = DateTime.Now;
-
-                if (perfData.IsNotNull() && perfData.Any())
+                var perfList = new FsDbPerformanceList();
+                if (config.IsComplete)
                 {
-                    config.NumberOfPerformance = perfData.Count;
-                    config.NumberOfRetry = 0;
-                    config.CanConnect = true;
-                    config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
+                    var netiqConfig =
+                        NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
+                    var netiqEngine = new NetiqEngine(netiqConfig);
+                    var filters = new List<NetiqPerformanceDataFilter>();
+                    var perfData = await netiqEngine.GetAllPerformanceAsync(filters);
+                    config.LastUpdateTime = DateTime.Now;
 
+                    if (perfData.IsNotNull() && perfData.Any())
+                    {
+                        config.NumberOfPerformance = perfData.Count;
+                        config.NumberOfRetry = 0;
+                        config.CanConnect = true;
+                        config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
 
-                    perfList.AddRange(perfData);
+                        config.Message = "";
+                        config.ExceptionMessage = "";
+
+                        perfList.AddRange(perfData);
+
+                        return perfList;
+                    }
+                    else
+                    {
+                        config.NumberOfPerformance = 0;
+
+                        Logger.Warn("Netiq GetDbPerformanceListAsync no data:" + config.ConfigId());
+                        config.Message = "No Data Return.";
+                        config.NumberOfRetry++;
+                    }
                 }
                 else
                 {
                     config.NumberOfPerformance = 0;
-
-                    Logger.Warn("Netiq GetDbPerformanceListAsync no data:" + config.ConfigId());
-                    config.Message = "No Data Return.";
+                    config.Message = "Configuration Not Complete.";
+                    config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
+                //Todo: Crash
+                //webAppRepo.SaveNetiqConnectorConfig(config);
+                return null;
+
             }
-            else
+            catch (Exception exp)
             {
+                config.LastUpdateTime = DateTime.Now;
+                config.NumberOfPerformance = 0;
                 config.CanConnect = false;
                 config.NumberOfRetry++;
-            }
-            config.LastUpdateTime = DateTime.Now;
-            //Todo: Crash
-            //webAppRepo.SaveNetiqConnectorConfig(config);
+                config.Message = "Exception: " + exp.Message;
+                config.ExceptionMessage = exp.Message;
 
-            return perfList;
+                Logger.Error("GetDbPerformanceListAsync Error." + config.ConfigId(), exp);
+            }
+            return null;
         }
 
         public static FsDbPerformanceList ToFsDbPerformanceList(

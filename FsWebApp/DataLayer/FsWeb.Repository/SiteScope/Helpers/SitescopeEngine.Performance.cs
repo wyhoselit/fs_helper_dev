@@ -17,13 +17,18 @@ namespace FsWeb.Repository.SiteScope.Helpers
                 if (_configuration.IsComplete)
                 {
                     var perfData = await Task.Run(() => GetAllPerformanceAsync());
+                    _configuration.LastUpdateTime = DateTime.Now;
+
                     if (perfData.IsNotNull() && perfData.Any())
                     {
                         _configuration.NumberOfPerformance = perfData.Count;
                         _configuration.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
                         _configuration.CanConnect = true;
                         _configuration.NumberOfRetry = 0;
+                        _configuration.Message = "";
+                        _configuration.ExceptionMessage = "";
                         perfList.AddRange(perfData);
+                        return perfList;
                     }
                     else
                     {
@@ -42,13 +47,19 @@ namespace FsWeb.Repository.SiteScope.Helpers
                     _configuration.Message = "No Data Return.";
                     _configuration.NumberOfRetry++;
                 }
-                _configuration.LastUpdateTime = DateTime.Now;
                 //todo: move to outsite. crash
                 //_webAppRepo.SaveSitescopeConnectorConfig(_configuration);
-                return perfList;
+                return null;
             }
             catch (Exception exp)
             {
+                _configuration.LastUpdateTime = DateTime.Now;
+                _configuration.NumberOfPerformance = 0;
+                _configuration.CanConnect = false;
+                _configuration.NumberOfRetry++;
+                _configuration.Message = "Exception: " + exp.Message;
+                _configuration.ExceptionMessage = exp.Message;
+
                 Logger.Error("GetDbPerformanceListAsync Error." + _configuration.ConfigId(), exp);
             }
             return null;

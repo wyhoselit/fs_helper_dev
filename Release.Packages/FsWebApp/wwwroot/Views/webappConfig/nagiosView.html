@@ -54,29 +54,33 @@
                         <th>Database</th>
                         <th>Username</th>
                         <th>Cache in Minutes</th>
+                        <th># of Retry</th>
+                        <th>Update Time</th>
                         <th></th>
                     </tr>
-                    <tr ng-repeat="nagios in vm.NagiosConfigs">
+                    <tr ng-repeat="config in vm.NagiosConfigs">
                         <td>
 
-                            <input type="checkbox" ng-model="nagios.active" ng-disabled="true">
+                            <input type="checkbox" ng-model="config.active" ng-disabled="true">
 
                         </td>
                         <td>
-                            <input type="checkbox" ng-model="nagios.collectPerformance" ng-disabled="true" >
+                            <input type="checkbox" ng-model="config.collectPerformance" ng-disabled="true" >{{config.numberOfPerformance}}
                         </td>
                         <td>
-                            <input type="checkbox" ng-model="nagios.collectHealthState" ng-disabled="true">
+                            <input type="checkbox" ng-model="config.collectHealthState" ng-disabled="true">{{config.numberOfStatus}}
                         </td>
-                        <td> {{nagios.mysqlServer}}</td>
-                        <td>{{nagios.mysqlPort}}</td>
-                        <td>{{nagios.mysqlDatabase}}</td>
-                        <td>{{nagios.mysqlUsername}}</td>
-                        <td>{{nagios.cacheDatabaseMinute}}</td>
+                        <td> {{config.mysqlServer}}</td>
+                        <td>{{config.mysqlPort}}</td>
+                        <td>{{config.mysqlDatabase}}</td>
+                        <td>{{config.mysqlUsername}}</td>
+                        <td>{{config.cacheDatabaseMinute}}</td>
+                        <td>{{config.numberOfRetry}}</td>
+                        <td>{{config.lastUpdateTime | date:'MM-dd HH:mm'}}</td>
                         <td>
-                            <a href="#/nagiosmanage/{{nagios.id}}" class="btn btn-sm btn-primary">Manage</a>
+                            <a href="#/nagiosmanage/{{config.id}}" class="btn btn-sm btn-primary">Manage</a>
                             <button class="btn btn-small btn-danger" type="button"
-                                    ng-click="vm.deleteItem(nagios)">
+                                    ng-click="vm.deleteItem(config)">
                                 Delete
                             </button>
                         </td>

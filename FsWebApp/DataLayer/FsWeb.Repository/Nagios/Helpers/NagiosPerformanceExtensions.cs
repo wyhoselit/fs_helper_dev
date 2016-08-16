@@ -50,15 +50,27 @@
                     var filters = new List<NagiosServiceStateFilter>();
 
                     var perfData = nagiosEngine.GetAllNagiosPerformanceData(filters);
-                    config.NumberOfPerformance = perfData.Count;
 
+                    config.LastUpdateTime = DateTime.Now;
+                    
                     if (perfData.IsNotNull() && perfData.Any())
                     {
                         config.NumberOfRetry = 0;
+                        config.CanConnect = true;
+                        config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
+
+                        config.NumberOfPerformance = perfData.Count;
+
+                        config.Message = "";
+                        config.ExceptionMessage = "";
                         perfList.AddRange(perfData);
+                        return perfList;
                     }
                     else
                     {
+
+                        config.NumberOfPerformance = 0;
+                        config.Message = "No Data Return.";
                         Logger.Warn("Nagios GetDbPerformanceListAsync no data:" + config.ConfigId);
                         config.NumberOfRetry++;
                     }
@@ -66,21 +78,28 @@
                 else
                 {
                     Logger.Info("Nagios GetDbPerformanceListAsync Config not Complete:" + config.ConfigId);
+                    config.Message = "Config Not Complete.";
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
-                config.LastUpdateTime = DateTime.Now;
-                var nagisConfigView =
-                    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(config);
+                return null;
+                //var nagisConfigView =
+                //    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(config);
 
                 //Todo: crash
                 //webAppRepo.SaveNagiosConfiguration(nagisConfigView);
-
-                return perfList;
+                
             }
             catch (Exception exp)
             {
                 Logger.Error("Nagios GetDbPerformanceListAsync Error." + config.ConfigId, exp);
+                config.LastUpdateTime = DateTime.Now;
+                config.NumberOfPerformance = 0;
+                config.CanConnect = false;
+                config.NumberOfRetry++;
+                config.Message = "Exception: " + exp.Message;
+                config.ExceptionMessage = exp.Message;
+
             }
             return null;
             

@@ -228,7 +228,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
             try
             {
                 //http://stackoverflow.com/questions/853526/using-linq-to-remove-elements-from-a-listt
-                if (filter.IsEmpty)
+                if (filter.IsEmpty || filter.Equals(new FsDbHealthStateFilter()) || stateList.IsNull() || !stateList.Any())
                 {
                     return stateList;
                 }
@@ -281,7 +281,9 @@ namespace FsWeb.Repository.FsDashboard.HealthState
             }
             catch (Exception exp)
             {
-                Logger.Error("Filter: Error" + exp.Message, exp);
+                //System.ArgumentNullException: ­
+
+                Logger.Error("FsDbHealthStateList Filter: Error " , exp);
                 return new FsDbHealthStateList();
             }
         }

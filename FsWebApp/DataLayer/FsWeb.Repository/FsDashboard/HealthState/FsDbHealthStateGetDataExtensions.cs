@@ -36,9 +36,12 @@ namespace FsWeb.Repository.FsDashboard.HealthState
         {
             var healthStateList = new FsDbHealthStateList();
 
+            //Todo: add retry limit
             foreach (var connector in webAppRepo.GetAllNagiosConfigs()
                 .Where(w => w.Active
-                            && w.CollectHealthState))
+                            && w.CollectHealthState
+                            && w.NumberOfRetry < 30
+                            ))
             {
                 Logger.Debug("Get Health From ".Add(connector.ConfigId));
                 healthStateList.AddRange(connector.GetHealthStateList(webAppRepo));
@@ -46,7 +49,9 @@ namespace FsWeb.Repository.FsDashboard.HealthState
 
             foreach (var connector in webAppRepo.GetAllScomConnectorConfigurations()
                 .Where(w => w.Active
-                            && w.CollectHealthState))
+                            && w.CollectHealthState
+                            && w.NumberOfRetry < 30
+                            ))
             {
                 Logger.Debug("Get Health From ".Add(connector.ConfigId()));
                 healthStateList.AddRange(connector.GetDbHealthStateList(webAppRepo));
@@ -65,7 +70,10 @@ namespace FsWeb.Repository.FsDashboard.HealthState
 
                 var dataList = new FsDbHealthStateList();
                 foreach (
-                    var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(w => w.Active && w.CollectHealthState)
+                    var nagiosConnector in webAppRepo.GetAllNagiosConfigs().Where(
+                        w => w.Active 
+                        && w.CollectHealthState
+                        && w.NumberOfRetry < 30)
                     )
                 {
                     Logger.Debug("Get Nagios HealthState From ".Add(nagiosConnector.ConfigId));
@@ -74,7 +82,10 @@ namespace FsWeb.Repository.FsDashboard.HealthState
 
                 foreach (
                     var connector in
-                        webAppRepo.GetAllScomConnectorConfigurations().Where(w => w.Active && w.CollectHealthState))
+                        webAppRepo.GetAllScomConnectorConfigurations().Where(
+                            w => w.Active 
+                            && w.CollectHealthState
+                            && w.NumberOfRetry < 30))
                 {
                     Logger.Debug("Get Scom HealthState From ".Add(connector.ConfigId()));
                     allTask.Add(connector.GetDbHealthStateListAsync(webAppRepo));
@@ -82,7 +93,10 @@ namespace FsWeb.Repository.FsDashboard.HealthState
 
                 foreach (
                     var connector in
-                        webAppRepo.GetAllNetiqConnectorConfigurations().Where(w => w.Active && w.CollectHealthState))
+                        webAppRepo.GetAllNetiqConnectorConfigurations().Where(
+                            w => w.Active 
+                            && w.CollectHealthState 
+                            && w.NumberOfRetry < 30))
                 {
                     Logger.Debug("Get Netiq HealthState From ".Add(connector.ConfigId()));
                     allTask.Add(connector.GetDbHealthStateListAsync(webAppRepo));

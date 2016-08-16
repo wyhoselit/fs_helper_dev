@@ -13,11 +13,24 @@ namespace FsWeb.WebAppTests
     using Foreshow.Helper;
 
     using FsWeb.Repository.Helpers.FsDashboard;
-
+    
 
     [TestClass]
     public class FunctionTests
     {
+
+        [TestMethod]
+        public async Task TestNumberFormat()
+        {
+            var format = "0.0";
+            double value = 100.3733333333334;
+            Console.WriteLine("value Format {0} : {1} = {2} ({3})",
+                format,
+                value,
+                value.ToString(format).ParseOrDefault(value),
+                value.ToDisplayNumber("", 1000,format:format));
+        }
+
         [TestMethod]
         public async Task TestEncode()
         {

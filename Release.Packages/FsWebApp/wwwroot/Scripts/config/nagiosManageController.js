@@ -119,7 +119,7 @@
            vm.errorMessage = "";
            vm.optMessage = {}; //reset;
            console.log("Update Nagios.");
-
+           vm.NagiosConnector.numberOfRetry = 0;
            $http.post(url, vm.NagiosConnector)
                .then(function (response) {
                    //success

@@ -52,7 +52,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
         {
             try
             {
-                if (filter.IsEmpty || filter.Equals(new FsDbPerformanceFilter()))
+                if (filter.IsEmpty || filter.Equals(new FsDbPerformanceFilter()) || perfList.IsNull() || !perfList.Any())
                 {
                     return perfList;
                 }
@@ -110,7 +110,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
             }
             catch (Exception exp)
             {
-                Logger.Error("Filter: Error" + exp.Message, exp);
+                Logger.Error("FsDbPerformanceList Filter: Error" , exp);
                 return perfList;
             }
         }

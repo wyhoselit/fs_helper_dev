@@ -40,7 +40,7 @@
                     <tr>
                         <th></th>
                         <th colspan="2" class="text-center">Collect</th>
-                        <th colspan="4" class="text-center"> Server Setting</th>
+                        <th colspan="7" class="text-center"> Server Setting</th>
                         <th></th>
                         <th></th>
                     </tr>
@@ -56,30 +56,35 @@
                         <th>Username</th>
 
                         <th>Cache in Minutes</th>
+                        <th># of Retry</th>
+                        <th>Update Time</th>
                         <th></th>
                     </tr>
-                    <tr ng-repeat="scom in vm.ScomConfigs">
+                    <tr ng-repeat="config in vm.ScomConfigs">
                         <td>
 
-                            <input type="checkbox" ng-model="scom.active" ng-disabled="true">
+                            <input type="checkbox" ng-model="config.active" ng-disabled="true">
 
                         </td>
                         <td>
-                            <input type="checkbox" ng-model="scom.collectPerformance" ng-disabled="true">
+                            <input type="checkbox" ng-model="config.collectPerformance" ng-disabled="true">{{config.numberOfPerformance}}
                         </td>
                         <td>
-                            <input type="checkbox" ng-model="scom.collectHealthState" ng-disabled="true">
+                            <input type="checkbox" ng-model="config.collectHealthState" ng-disabled="true">{{config.numberOfStatus}}
                         </td>
 
-                        <td> {{scom.scomDbDataSource}}</td>
-                        <td>{{scom.scomDbDatabase}}</td>
-                        <td>{{scom.scomDbIntegratedSerurity}}</td>
-                        <td>{{scom.scomDbUsername}}</td>
-                        <td>{{scom.cacheDatabaseMinute}}</td>
+                        <td>{{config.scomDbDataSource}}</td>
+                        <td>{{config.scomDbDatabase}}</td>
+                        <td>{{config.scomDbIntegratedSerurity}}</td>
+                        <td>{{config.scomDbUsername}}</td>
+                        <td>{{config.cacheDatabaseMinute}}</td>
+                        <td>{{config.numberOfRetry}}</td>
+                        <td>{{config.lastUpdateTime | date:'MM-dd HH:mm'}}</td>
+                        
                         <td>
-                            <a href="#/scommanage/{{scom.id}}" class="btn btn-sm btn-primary">Manage</a>
+                            <a href="#/scommanage/{{config.id}}" class="btn btn-sm btn-primary">Manage</a>
                             <button class="btn btn-small btn-danger" type="button"
-                                    ng-click="vm.deleteItem(scom)">
+                                    ng-click="vm.deleteItem(config)">
                                 Delete
                             </button>
                         </td>

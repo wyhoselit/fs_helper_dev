@@ -7,7 +7,7 @@
         .module('app-webAppConfig')
         .controller("netiqManageController", netiqManageController);
 
-    function netiqManageController($routeParams, $filter, $http, $scope, $q) {
+    function netiqManageController($routeParams, $filter, $alert, $http, $scope, $q) {
 
         var vm = this;
         
@@ -36,9 +36,9 @@
         vm.connectionStatus = {};
 
         var urlBase = "/api/config/netiq/" + vm.id;
-        var urlFilter = "/api/config/netiq/" + vm.id + "/filters";
+        //var urlFilter = "/api/config/netiq/" + vm.id + "/filters";
         vm.getConfig = $http.get(urlBase, {cache: false});
-        vm.getFilter = $http.get(urlBase +"/filters", {cache: false});
+        //vm.getFilter = $http.get(urlBase +"/filters", {cache: false});
         $q.all([vm.getConfig
             //, vm.getFilter
             ])
@@ -46,20 +46,31 @@
                 //config
                 angular.copy(responses[0].data, vm.netiqConnector);
                 //vm.CheckConnection();
-                       vm.SummaryData();
-                //filter
-                if (responses[1]) {
-                    angular.forEach(responses[1].data, function (value, key) {
-                        value.filter = JSON.parse(value.filter);
-                        vm.netiqFilters.push(value);
-                    });
-                }
+                vm.SummaryData();
+                vm.alertDisplay({
+                    title: "Get Data Successed.",
+                    message: "",
+                    status: true
+                });
+                ////filter
+                //if (responses[1]) {
+                //    angular.forEach(responses[1].data, function (value, key) {
+                //        value.filter = JSON.parse(value.filter);
+                //        vm.netiqFilters.push(value);
+                //    });
+                //}
                        
 
             }, function(errors){
                 //config
                 
                 vm.errorMessage = "Get Config Message: " + errors[0];
+                vm.alertDisplay({
+                    title: "Get Config Message Error",
+                    message: errors[0].message,
+                    status: true
+                });
+
                 //connection state
                
                 //filter
@@ -67,6 +78,13 @@
                     vm.errorMessage += "\nFailed to load Netiq Filter" + errors[1].message;
 
                 }
+                vm.alertDisplay({
+                    title: "Get Config Error:",
+                    message: errors[0],
+                    status: false,
+
+                });
+
                 
             }
             
@@ -122,7 +140,7 @@
                vm.perfPercent = $filter('number')((100 * vm.netiqConnector.numberOfPerformance / vm.totalNumberData), 0);
            }
            catch (err) {
-               console.log()
+               console.log(err);
            }
        }
 
@@ -131,7 +149,8 @@
            vm.isBusy = true;
            vm.errorMessage = "";
            vm.optMessage = {}; //reset;
-           console.log("Update Netiq.");
+           //reset 
+           vm.netiqConnector.numberOfRetry = 0;
 
            $http.post(url, vm.netiqConnector)
                .then(function (response) {
@@ -141,19 +160,51 @@
                    vm.netiqConnector = response.data.data;
                    vm.optMessage = response.data;
                    vm.SummaryData();
+                   vm.alertDisplay({
+                       title: "Update Data Successed.",
+                       message: response.data.message,
+                       status: true,
+                       placement: "center",
+                       duration: 15
+
+                   });
+
                    //vm.CheckConnection();
                    //http://mgcrea.github.io/angular-strap/#/alerts
                },
                function (error) {
                    //failure
-                   console.log("Update Netiq Error." + error.message);
+                   console.log("Update Netiq Error." + error.data.message);
                    vm.optMessage = error.data;
+                   vm.alertDisplay({
+                       title: "Update Data Error:",
+                       message: error.data.message,
+                       status: true,
+                       placement: "center",
+                       duration: 15
+                   });
+
                })
                .finally(function () {
                    vm.isBusy = false;
                }
                );
        };
+
+
+       vm.alertDisplay = function (msg) {
+           $alert({
+               title: msg.title,
+               content: msg.message,
+               placement: msg.placement ? msg.placement : 'bottom-right',
+               container: 'body',
+               //type: 'info',
+               type: msg.status ? 'info' : 'danger',
+               show: true,
+               duration: msg.duration ? msg.duration : 5
+           });
+       }
+
 
         vm.addFunction = function () {
             vm.isBusy = true;

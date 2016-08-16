@@ -50,37 +50,51 @@
                     var filters = new List<NagiosServiceStateFilter>();
 
                     var nagiosData = nagiosEngine.GetAllNagiosHealthStateData(filters);
-                    config.NumberOfStatus = nagiosData.Count;
 
+                    config.LastUpdateTime = DateTime.Now;
                     if (nagiosData.IsNotNull() && nagiosData.Any())
                     {
+                        config.NumberOfStatus = nagiosData.Count;
+                        config.LastStatusTime = nagiosData.Max(m => m.ModificationTime);
                         config.NumberOfRetry = 0;
+                        config.CanConnect = true;
+                        config.Message = "";
+                        config.ExceptionMessage = "";
                         dataList.AddRange(nagiosData);
+                        return dataList;
                     }
                     else
                     {
                         Logger.Warn("Nagios GetDbHealthStateListAsync no data:" + config.ConfigId);
+                        config.NumberOfStatus = 0;
                         config.Message = "No Data Return.";
                         config.NumberOfRetry++;
+
                     }
                 }
                 else
                 {
                     Logger.Info("Nagios GetDbHealthStateListAsync Config not Complete:" + config.ConfigId);
-
+                    config.NumberOfStatus = 0;
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
-                config.LastUpdateTime = DateTime.Now;
-                var nagisConfigView =
-                    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(config);
-                //todo: crash
+                //var nagisConfigView =
+                //    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(config);
+                ////todo: crash
                 //webAppRepo.SaveNagiosConfiguration(nagisConfigView);
 
-                return dataList;
+                return null;
             }
             catch (Exception exp)
             {
+                config.LastUpdateTime = DateTime.Now;
+                config.NumberOfStatus = 0;
+                config.CanConnect = false;
+                config.NumberOfRetry++;
+                config.Message = "Exception: " + exp.Message;
+                config.ExceptionMessage = exp.Message;
+
                 Logger.Error("Nagios GetDbHealthStateListAsync Error." + config.ConfigId, exp);
             }
             return null;

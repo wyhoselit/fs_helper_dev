@@ -132,6 +132,8 @@
            vm.errorMessage = "";
            vm.optMessage = {}; //reset;
            console.log("Update Netiq.");
+           //reset 
+           vm.netiqConnector.numberOfRetry = 0;
 
            $http.post(url, vm.netiqConnector)
                .then(function (response) {
