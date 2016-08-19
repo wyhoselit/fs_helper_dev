@@ -51,11 +51,11 @@ namespace FSHelper.Scom.Repository
                                 code = mDisplay.LanguageCode
                             } into dTmp
                         from mDisplay in dTmp.DefaultIfEmpty()
-                            let lastStateEvent =
-                                DataContext.StateChangeEvents.Where(
-                                    e => e.StateId == s.StateId)
-                                    .OrderByDescending(o => o.TimeGenerated)
-                                    .FirstOrDefault()
+                            //let lastStateEvent =
+                            //    DataContext.StateChangeEvents.Where(
+                            //        e => e.StateId == s.StateId)
+                            //        .OrderByDescending(o => o.TimeGenerated)
+                            //        .FirstOrDefault()
 
                                      select
                             new ScomHealthStateDataView
@@ -76,7 +76,7 @@ namespace FSHelper.Scom.Repository
                                 TopLevelHostFullName = topEntity.FullName,
                                 EntityHealthState = s.HealthState,
                                 EntityStateLastModified = s.LastModified,
-                                EntityStateContext = lastStateEvent.Context,
+                                //EntityStateContext = lastStateEvent.Context,
                                 LastModified = s.LastModified,
                                 EntityInMaintenanceMode =
                                     mm != null && mm.IsInMaintenanceMode,

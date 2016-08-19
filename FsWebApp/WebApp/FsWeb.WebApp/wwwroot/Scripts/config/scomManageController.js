@@ -157,7 +157,7 @@
                     console.log("Update Scom Error." + error.data.message);
                     vm.optMessage = error.data;
                     vm.alertDisplay({
-                        title: "Update Data Successed.",
+                        title: "Update Data Error:",
                         message: error.data.message,
                         status: true,
                         placement: "center",

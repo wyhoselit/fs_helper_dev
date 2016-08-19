@@ -125,9 +125,11 @@ namespace FsWeb.Repository.Scom.Helpers
                 FullName = scomView.EntityFullName,
                 MonitorName = scomView.MonitorDisplayName,
                 Description = scomView.MonitorName + ";" + scomView.MonitorDisplayName,
-                RawData = scomView.EntityStateContext.XmlToJson(),
+                //RawData = scomView.EntityStateContext.XmlToJson(),
                 Host = topHost,
-                HostAlias = topHost.RegReplace(@"\..*", ""),
+                HostAlias = 
+                (topHost.Match(@":\/\/"))? topHost: 
+                topHost.RegReplace(@"\..*", ""),
                 HostPath = scomView.EntityPath,
                 Value = scomView.EntityHealthState,
                 ModificationTime = scomView.LastModified,
