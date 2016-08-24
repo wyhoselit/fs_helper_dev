@@ -55,7 +55,7 @@ namespace FsHelper.SiteScope.Repository.DataApi
                 {
                     foreach (var g in perfMonitors.Groups)
                     {
-                        perfData.AddRange(g.ToPerformanceData());
+                        perfData.AddRange(g.ToPerformanceData(g.Name));
                     }
                 }
                 if (perfMonitors.Monitors != null)

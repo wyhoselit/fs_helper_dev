@@ -1,3 +1,9 @@
+2016-08-24T14:29:01+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #485) :  WebApi Bugs + return RequestConfig + bugs fixed replace before sort for some case need to sort replaced string.  
+2016-08-19T10:33:13+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #451) :  Scom.Repo.HealthState Remove Healthstate Raw. may be performance issues  
+2016-08-16T16:47:31+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 bugs fixed more readable information. stop updating when error > 30  
+2016-08-11T11:59:57+08:00 :: (Issue #520) :  FsWebApp-Next + UpdateTime (Issue #519) :  FsWebApp RC 2 + AnalysisValueColor + auto refresh (Issue #451) :  Scom.Repo.HealthState + scom HealthState raw data  
+             * bugs fixed 
+2016-08-05T11:55:27+08:00 :: (Issue #519) :  FsWebApp RC 2 unnecessary exception and log to check how to improve  
 2016-08-05T09:39:32+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #485) :  WebApi Bugs Bugs Fixed For some value not show in FsDashboardView  
 2016-08-04T17:05:45+08:00 :: (Issue #519) :  FsWebApp RC 2 Improve Performance Value Display  
 2016-08-04T11:57:10+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #469) :  Connector (Issue #394) :  NetIQ.Query  
@@ -10,38 +16,3 @@
 2016-07-28T11:46:53+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #431) :  FsWebApp add angu-fixed-header-table for ui debug data fro twm raw data test.  
 2016-07-26T12:50:43+08:00 :: (Issue #485) :  WebApi Bugs (Issue #431) :  FsWebApp (Issue #519) :  FsWebApp RC 2 nuget update  
 2016-07-26T11:59:03+08:00 :: (Issue #485) :  WebApi Bugs (Issue #431) :  FsWebApp update nugets Newtonsoft.Json, SQLite.  
-2016-07-21T12:08:51+08:00 :: (Issue #431) :  FsWebApp update  
-2016-07-21T12:03:47+08:00 :: (Issue #517) :  FSWebApp Release (Issue #485) :  WebApi Bugs mark known issues. fixed auto update stop after exception [ERROR] FsWeb.Repository.WebAppRepository - GetFsDashboardConfig Error System.NullReferenceException: Object reference not set to an instance of an object.  
-2016-07-20T11:58:27+08:00 :: (Issue #517) :  FSWebApp Release (Issue #485) :  WebApi Bugs  
-             * Try to Fix: 
-             * FsWeb.Status.Engine.WebAppHelper - GetData: id dataItem.Value error 
-             * Known Issue. Sqlite may be return no data. 
-             * workaround with return last value. 
-2016-07-19T15:51:10+08:00 :: (Issue #517) :  FSWebApp Release (Issue #485) :  WebApi Bugs  
-             * try to fixed prevent data disappear 
-2016-07-19T10:20:41+08:00 :: (Issue #517) :  FSWebApp Release (Issue #467) :  [moea] 經濟部Connector 需求 (Issue #431) :  FsWebApp More info in status exception.  
-2016-07-18T11:52:42+08:00 :: (Issue #517) :  FSWebApp Release (Issue #485) :  WebApi Bugs Workaround : Return from memory GetAllNagiosConfigs Error: Unexpected connection state. When using a wrapping provider ensure that the StateChange event is implemented on the wrapped DbConnection. GetAllNetiqConnectorConfigurations Error: Unexpected connection state. When using a wrapping provider ensure that the StateChange event is implemented on the wrapped DbConnection. GetAllNetiqConnectorConfigurations Error: The underlying provider failed on Open. System.Data.Entity.Core.EntityException: The underlying provider failed on Open. ---> System.InvalidOperationException: Database is not open GetAllNagiosConfigs Error: The underlying provider failed on Open.  
-             * WebAppHelper.cs:125) [ERROR] FsWeb.Status.Engine.WebAppHelper - GetData Error. 
-             * System.NullReferenceException: Object reference not set to an instance of an object. 
-2016-07-15T15:47:49+08:00 :: (Issue #517) :  FSWebApp Release  
-             * cache info to log 
-2016-07-15T11:41:09+08:00 :: (Issue #495) :  Repository.Bugs  
-             * Try to fix 
-             * ToFsHealthStateViewErrorSystem.Collections.Generic.KeyNotFoundException: 
-             * (Issue #477) :  SiteScope 
-             * demo for web file 
-2016-07-13T16:20:04+08:00 :: (Issue #517) :  FSWebApp Release (Issue #495) :  Repository.Bugs (Issue #485) :  WebApi Bugs  
-             * Bug Fixed: FsDbHealthStateExtensions - ToFsHealthStateView Error 
-             * System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary. 
-2016-07-13T12:22:42+08:00 :: (Issue #517) :  FSWebApp Release (Issue #485) :  WebApi Bugs (Issue #431) :  FsWebApp  
-             * Provider bugs no update to status when value is no change. set all success data as changed value. 
-2016-07-12T14:15:30+08:00 :: (Issue #517) :  FSWebApp Release (Issue #485) :  WebApi Bugs (Issue #431) :  FsWebApp  
-             * Chinese chars search fixed. 
-2016-07-12T10:38:50+08:00 :: (Issue #517) :  FSWebApp Release (Issue #431) :  FsWebApp Improve Log information  
-2016-07-12T10:24:55+08:00 :: (Issue #517) :  FSWebApp Release Improve Log data  
-2016-07-12T10:17:21+08:00 :: (Issue #517) :  FSWebApp Release  
-             * Default Log start from debug+ 
-2016-07-11T17:03:51+08:00 :: (Issue #485) :  WebApi Bugs (Issue #466) :  [TWM] 臺灣大哥大Connector需求 Multi connector cache bug fixed  
-2016-07-09T20:37:10+08:00 :: (Issue #466) :  [TWM] 臺灣大哥大Connector需求 (Issue #431) :  FsWebApp  
-             * bug fixed and test passed 
-2016-07-08T21:49:09+08:00 :: (Issue #485) :  WebApi Bugs (Issue #466) :  [TWM] 臺灣大哥大Connector需求 (Issue #431) :  FsWebApp Async hanging fixed update cache memory Async other bugs fixed.  
