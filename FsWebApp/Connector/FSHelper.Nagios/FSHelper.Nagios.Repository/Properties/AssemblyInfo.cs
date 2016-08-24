@@ -33,8 +33,8 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2016.16231.0206")]
-[assembly: AssemblyFileVersion("1.2016.16231.0206")]
+[assembly: AssemblyVersion("1.2016.16236.0328")]
+[assembly: AssemblyFileVersion("1.2016.16236.0328")]
 
 [assembly: Repository("ForeshowHelper")]
 [assembly: XmlConfigurator(ConfigFile = @"FSHelper.Log.config", Watch = true)]

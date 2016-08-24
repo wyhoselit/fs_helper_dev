@@ -47,7 +47,9 @@
                     requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
 
                     var stateView = fsDbRepo
-                        .GetFsHealthStateViews(filter).AsQueryable()
+                        .GetFsHealthStateViews(filter)
+                            .ApplyReplace(requestConfig)
+                            .AsQueryable()
                         .ApplySort(requestConfig.Sort);
 
                     var totalCount = stateView.Count();
@@ -73,7 +75,6 @@
                             .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
                             .ToList()
-                            .ApplyReplace(requestConfig)
                             //.ApplyColor(requestConfig)
                             .DataShapedObject(requestConfig.Fields);
 
@@ -123,14 +124,16 @@
                            .ApplyColorSchema(webAppRepo)
                            .ApplyColorRange(analysisView.AnalysisValue);
 
+                analysisView.ApiRequestConfig = requestConfig;
+
                 analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
 
                 analysisView.HealthStateView = analysisView.HealthStateView
+                                                        .ApplyReplace(requestConfig)
                                                         .AsQueryable()
                                                         .ApplySort(requestConfig.Sort)
                                                         .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                                                         .Take(requestConfig.PageSize)
-                                                        .ApplyReplace(requestConfig)
                                                         .ToList()
                             ;
                 if (requestConfig.Fields.IsNotNull())
@@ -239,15 +242,15 @@
                                               .ApplyColorSchema(webAppRepo)
                                               .ApplyColorRange(analysisView.AnalysisValue);
 
+                    analysisView.ApiRequestConfig = requestConfig;
                     var totalPages = (int)Math.Ceiling((double)totalCount / requestConfig.PageSize);
 
                     analysisView.HealthStateView = analysisView.HealthStateView
+                                                            .ApplyReplace(requestConfig)
                                                             .AsQueryable()
                                                             .ApplySort(requestConfig.Sort)
                                                             .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                                                             .Take(requestConfig.PageSize)
-                                                            .ToList()
-                                                            .ApplyReplace(requestConfig)
                                                             .ToList();
                     if (requestConfig.Fields.IsNotNull())
                     {

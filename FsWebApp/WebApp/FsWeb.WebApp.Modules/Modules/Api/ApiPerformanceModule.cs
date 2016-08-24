@@ -96,6 +96,7 @@
                     requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
 
                     var perfView = fsDbRepo.GetFsPerformanceViews(filter)
+                            .ApplyReplace(requestConfig)
                         .AsQueryable()
                         .ApplySort(requestConfig.Sort);
 
@@ -111,7 +112,7 @@
 
                     requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
                     requestConfig = requestConfig.ApplyColorRange(analysisValue);
-
+                    
                     // ensure the page size isn't larger than the maximum.
                     //if (pageSize > maxPageSize)
                     //{
@@ -135,7 +136,6 @@
                         perfView.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
                             .ToList()
-                            .ApplyReplace(requestConfig)
                             .ApplyColor(requestConfig);
 
                     return Response.AsJson(returnView)

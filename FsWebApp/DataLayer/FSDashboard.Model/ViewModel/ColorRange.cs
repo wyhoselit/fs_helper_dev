@@ -1,31 +1,31 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Foreshow.Helper;
+using Foreshow.Helper.Model;
 
-namespace FsWeb.Models.ViewModels
+namespace FsDashboard.Model.ViewModel
 {
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
     public class ColorRange
     {
         private string _htmlColor;
 
         public ColorRange()
         {
-            
         }
+
         public ColorRange(double min, double max, string htmlColor)
         {
             Min = min;
             Max = max;
-            HtmlColor = htmlColor; 
+            HtmlColor = htmlColor;
         }
+
         public double? Min { get; set; }
         public double? Max { get; set; }
-        public string HtmlColor { get { return _htmlColor; } set { _htmlColor = value.UrlUnescape(); } }
+
+        public string HtmlColor
+        {
+            get { return _htmlColor; }
+            set { _htmlColor = value.UrlUnescape(); }
+        }
 
         public bool IsComplete()
         {
@@ -36,9 +36,10 @@ namespace FsWeb.Models.ViewModels
         {
             return Min.HasValue || Max.HasValue;
         }
+
         public DoubleRange Range()
         {
-            return DoubleRange.Range(Min,Max);
+            return DoubleRange.Range(Min, Max);
         }
     }
 }

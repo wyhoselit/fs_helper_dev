@@ -68,9 +68,9 @@ namespace FsWeb.WebApp.Modules.Api
                 var totalCount = sViews.Count();
 
                 var resultData = sViews
+                    .ApplyReplace(requestConfig)
                     .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                     .Take(requestConfig.PageSize)
-                    .ApplyReplace(requestConfig)
                     ;
                 return Response.AsJson(resultData)
                     .WithHeader(

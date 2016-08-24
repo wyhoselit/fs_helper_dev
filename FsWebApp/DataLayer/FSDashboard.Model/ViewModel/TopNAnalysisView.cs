@@ -55,6 +55,7 @@ namespace FsDashboard.Model.ViewModel
                                     ThirdQuartile = 0
                                 };
             AnalysisValueColor = new AnalysisValueColor();
+            ApiRequestConfig = new ApiRequestConfig();
         }
 
         /// <summary>
@@ -113,6 +114,9 @@ namespace FsDashboard.Model.ViewModel
         public DateTime LastModificationTime { get; set; }
 
         public DateTime LastUpdateTime { get; set; }
+
+        public ApiRequestConfig ApiRequestConfig { get; set; }
+
         /// <summary>
         ///     The to string.
         /// </summary>

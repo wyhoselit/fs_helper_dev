@@ -1,16 +1,15 @@
-﻿namespace FsWeb.WebApp.Modules.Extensions
+﻿using System.Collections.Generic;
+using System.Linq;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using FsDashboard.Model.ViewModel;
+using FsWeb.Repository;
+
+namespace FsWeb.WebApp.Modules.Extensions
 {
     #region
 
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
-    using FsWeb.Models;
-    using FsWeb.Models.ViewModels;
-    using FsWeb.Repository;
+    
 
     #endregion
 
@@ -62,7 +61,7 @@
 
         public static ApiRequestConfig ApplyColorRange(this ApiRequestConfig config, AnalysisValue analysisValue)
         {
-            if(config.LowValue.IsNotNull() && config.MiddleValue.IsNotNull() && config.HighValue.IsNotNull())
+            if (config.LowValue.IsNotNull() && config.MiddleValue.IsNotNull() && config.HighValue.IsNotNull())
             {
                 //if(config.LowValue > config.HighValue)
                 //{
@@ -73,12 +72,12 @@
                 //}
                 //else
                 //{
-                    //normal
-                    //config.CriticalRange.Max = config.HighValue;
-                    config.CriticalRange.Min = config.HighValue;
-                    config.WarnRange.Max = config.HighValue;
-                    config.WarnRange.Min = config.LowValue;
-                    config.InfoRange.Max = config.LowValue;
+                //normal
+                //config.CriticalRange.Max = config.HighValue;
+                config.CriticalRange.Min = config.HighValue;
+                config.WarnRange.Max = config.HighValue;
+                config.WarnRange.Min = config.LowValue;
+                config.InfoRange.Max = config.LowValue;
                 //}
             }
             if (!config.CriticalRange.IsComplete())
@@ -100,7 +99,7 @@
             {
                 if (!config.WarnRange.IsRangeComplete())
                 {
-                    config.WarnRange.Max = config.CriticalRange.Min?? analysisValue.ThirdQuartile;
+                    config.WarnRange.Max = config.CriticalRange.Min ?? analysisValue.ThirdQuartile;
                     config.WarnRange.Min = analysisValue.Mean;
                 }
                 if (config.WarnRange.HtmlColor.IsEmpty())
@@ -110,13 +109,13 @@
             }
             if (config.WarnRange.Max.HasValue)
             {
-                config.WarnRange.Max = config.CriticalRange.Min?? analysisValue.Mean;
+                config.WarnRange.Max = config.CriticalRange.Min ?? analysisValue.Mean;
             }
             if (!config.InfoRange.IsComplete())
             {
                 if (!config.InfoRange.IsRangeComplete())
                 {
-                    config.InfoRange.Max = config.WarnRange.Min ??  analysisValue.Mean;
+                    config.InfoRange.Max = config.WarnRange.Min ?? analysisValue.Mean;
                 }
                 if (config.InfoRange.HtmlColor.IsEmpty())
                 {

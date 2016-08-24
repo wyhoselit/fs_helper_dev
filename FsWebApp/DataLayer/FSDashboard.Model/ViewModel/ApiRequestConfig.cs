@@ -1,8 +1,7 @@
 ﻿using System.Collections.Generic;
 using Foreshow.Helper;
-using FsWeb.Models.ViewModels;
 
-namespace FsWeb.Models
+namespace FsDashboard.Model.ViewModel
 {
     public class ApiRequestConfig
     {
@@ -11,13 +10,13 @@ namespace FsWeb.Models
         private string _infoColor;
         private string _maColor;
         private string _naColor;
+        private string _numFomart;
         private string _offLineColor;
         private string _onLineColor;
         private string _sort;
         private string _title;
         private string _unKnownColor;
         private string _warnColor;
-        private string _numFomart;
         //private int _currentPage;
 
         //private int _pageSize;
@@ -52,6 +51,7 @@ namespace FsWeb.Models
 
         public int Page { get; set; }
         public int PageSize { get; set; }
+
         public string NumFormat
         {
             get { return _numFomart; }
@@ -67,7 +67,6 @@ namespace FsWeb.Models
         public double? LowValue { get; set; }
         public double? MiddleValue { get; set; }
         public double? HighValue { get; set; }
-
         public double? SampleCount { get; set; }
         //                  <input type="text" name="Tags" value="Tag1,Tag2,Tag3"/>
         //<input type="text" name="Ints" value="1,2,3,4,4,5,6,3,2,21,1"/>

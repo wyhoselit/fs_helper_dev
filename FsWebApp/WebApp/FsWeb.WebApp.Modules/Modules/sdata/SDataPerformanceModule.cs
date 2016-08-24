@@ -43,7 +43,9 @@
                     requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
 
                     var perfView = fsDbRepo
-                        .GetFsPerformanceViews(filter).AsQueryable()
+                        .GetFsPerformanceViews(filter)
+                            .ApplyReplace(requestConfig)
+                            .AsQueryable()
                         .ApplySort(requestConfig.Sort);
                     
                     var totalCount = perfView.Count();
@@ -66,7 +68,6 @@
                             .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
                             .ToList()
-                            .ApplyReplace(requestConfig)
                             .ApplyColor(requestConfig)
                             .DataShapedObject(requestConfig.Fields);
 
@@ -111,13 +112,15 @@
                     analysisView = analysisView.ApplyAnalysisColor(requestConfig);
 
                     analysisView.PerformanceView =
-                        analysisView.PerformanceView.AsQueryable()
+                        analysisView.PerformanceView
+                            .ApplyReplace(requestConfig)
+                            .AsQueryable()
                             .ApplySort(requestConfig.Sort)
                             .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
                             .ToList()
-                            .ApplyReplace(requestConfig)
-                            .ApplyColor(requestConfig);
+                            .ApplyColor(requestConfig)
+                            ;
 
                     if (requestConfig.Fields.IsNotNull())
                     {
@@ -138,7 +141,7 @@
                         //default 
                         analysisView.PerformanceView = new List<FsPerformanceView>();
                     }
-
+                    analysisView.ApiRequestConfig = requestConfig;
                     dataItem.TimeStamp = analysisView.LastUpdateTime;
                     dataItem.Value = analysisView;
                     //dataItem.ItemType = analysisView.GetType();
@@ -175,6 +178,7 @@
                     }
 
                     var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
+                    
 
                     if (getProp.Match(@"PerformanceView\."))
                     {
@@ -230,15 +234,17 @@
                     
                     analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
 
-                    
+
+                    analysisView.ApiRequestConfig = requestConfig;
+
                     analysisView.PerformanceView =
                         analysisView.PerformanceView
+                            .ApplyReplace(requestConfig)
                         .AsQueryable()
                             .ApplySort(requestConfig.Sort)
                             .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
                             .ToList()
-                            .ApplyReplace(requestConfig)
                             .ApplyColor(requestConfig);
                     if (requestConfig.Fields.IsNotNull())
                     {
