@@ -116,7 +116,7 @@ namespace FsHelper.SiteScope.Repository.DataApi
                 {
                     foreach (var g in group.Groups)
                     {
-                        perfData.AddRange(g.ToPerformanceData(group.Name));
+                        perfData.AddRange(g.ToPerformanceData(thisGroupName));
                     }
                 }
 

@@ -1,3 +1,4 @@
+2016-08-24T14:41:18+08:00 :: (Issue #470) :  HP Sitescope Bugs fixed for sitescope missing top group name.  
 2016-08-24T14:29:01+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #485) :  WebApi Bugs + return RequestConfig + bugs fixed replace before sort for some case need to sort replaced string.  
 2016-08-19T10:33:13+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #451) :  Scom.Repo.HealthState Remove Healthstate Raw. may be performance issues  
 2016-08-16T16:47:31+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 bugs fixed more readable information. stop updating when error > 30  
