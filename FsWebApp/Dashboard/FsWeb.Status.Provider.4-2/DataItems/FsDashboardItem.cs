@@ -107,7 +107,8 @@ namespace FsWeb.Status.Provider.DataItems
                 TimeStamp = DateTime.Now; //dataItem.TimeStamp;
                 //todo: no value change ?
                 //return isModified;
-                return true;
+                
+                return _webAppHelper.ForceUpdate || isModified ;
             }
             catch (Exception exp)
             {

@@ -37,7 +37,7 @@ namespace Foreshow.Helper
 
                 using (var r = await client.GetAsync(query))
                 {
-                    if (r.IsSuccessStatusCode)
+                    if (r.IsSuccessStatusCode || r.StatusCode == HttpStatusCode.NoContent)
                     {
                         string result = await r.Content.ReadAsStringAsync();
                         return result;
@@ -64,7 +64,7 @@ namespace Foreshow.Helper
                     opStatus.Data = await r.Content.ReadAsStringAsync();
                     opStatus.OperationID = r.StatusCode;
 
-                    if (r.IsSuccessStatusCode)
+                    if (r.IsSuccessStatusCode || r.StatusCode == HttpStatusCode.NoContent)
                     {
                         return opStatus;
                     }

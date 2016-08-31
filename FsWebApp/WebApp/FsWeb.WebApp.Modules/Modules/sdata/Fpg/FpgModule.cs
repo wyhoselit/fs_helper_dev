@@ -59,7 +59,7 @@
                     {
                         dataItem.Value = new TopNAnalysisView();
 
-                        return this.Response.AsJson(dataItem, HttpStatusCode.NoContent);
+                        return this.Response.AsJson(dataItem, HttpStatusCode.Accepted);
                     }
 
                     //requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
@@ -125,7 +125,7 @@
                     {
                         dataItem.Value = new TopNAnalysisView();
 
-                        return this.Response.AsJson(dataItem, HttpStatusCode.NoContent);
+                        return this.Response.AsJson(dataItem, HttpStatusCode.Accepted);
                     }
 
                     requestConfig = requestConfig.ApplyColorSchema(webAppRepo);

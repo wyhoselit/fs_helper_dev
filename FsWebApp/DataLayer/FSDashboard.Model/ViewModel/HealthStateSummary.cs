@@ -7,12 +7,14 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+
 namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
+    
 
     #endregion
 
@@ -21,51 +23,40 @@ namespace FsDashboard.Model.ViewModel
     /// </summary>
     public class HealthStateSummary
     {
-        public HealthStateSummary()
-        {
-            this.CriticalCount = 0;
-            this.WarningCount = 0;
-            this.InformationCount = 0;
-            this.OnLineCount = 0;
-            this.OffLineCount = 0;
-            this.UnKnownCount = 0;
-            this.TotalCount = 0;
-        }
-
         /// <summary>
         ///     Gets or sets the critical count.
         /// </summary>
-        public int CriticalCount { get; set; }
+        public int CriticalCount { get; set; } = 0;
 
         /// <summary>
         ///     Gets or sets the warning count.
         /// </summary>
-        public int WarningCount { get; set; }
+        public int WarningCount { get; set; } = 0;
 
         /// <summary>
         ///     Gets or sets the information count.
         /// </summary>
-        public int InformationCount { get; set; }
+        public int InformationCount { get; set; } = 0;
 
         /// <summary>
         ///     Gets or sets the on line count.
         /// </summary>
-        public int OnLineCount { get; set; }
+        public int OnLineCount { get; set; } = 0;
 
         /// <summary>
         ///     Gets or sets the off line count.
         /// </summary>
-        public int OffLineCount { get; set; }
+        public int OffLineCount { get; set; } = 0;
 
         /// <summary>
         ///     Gets or sets the un known count.
         /// </summary>
-        public int UnKnownCount { get; set; }
+        public int UnKnownCount { get; set; } = 0;
 
         /// <summary>
         ///     Gets or sets the total count.
         /// </summary>
-        public int TotalCount { get; set; }
+        public int TotalCount { get; set; } = 0;
 
         /// <summary>
         ///     Gets the critical percent.
@@ -76,7 +67,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (CriticalCount > 0 && TotalCount > 0)
                 {
-                    return this.CriticalCount.Percent(this.TotalCount);
+                    return CriticalCount.Percent(TotalCount);
                 }
 
                 return 0;
@@ -92,7 +83,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (WarningCount > 0 && TotalCount > 0)
                 {
-                    return this.WarningCount.Percent(this.TotalCount);
+                    return WarningCount.Percent(TotalCount);
                 }
                 return 0;
             }
@@ -107,7 +98,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (InformationCount > 0 && TotalCount > 0)
                 {
-                    return this.InformationCount.Percent(this.TotalCount);
+                    return InformationCount.Percent(TotalCount);
                 }
                 return 0;
             }
@@ -122,7 +113,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (OnLineCount > 0 && TotalCount > 0)
                 {
-                    return this.OnLineCount.Percent(this.TotalCount);
+                    return OnLineCount.Percent(TotalCount);
                 }
                 return 0;
             }
@@ -137,7 +128,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (OffLineCount > 0 && TotalCount > 0)
                 {
-                    return this.OffLineCount.Percent(this.TotalCount);
+                    return OffLineCount.Percent(TotalCount);
                 }
                 return 0;
             }
@@ -152,7 +143,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (UnKnownCount > 0 && TotalCount > 0)
                 {
-                    return this.UnKnownCount.Percent(this.TotalCount);
+                    return UnKnownCount.Percent(TotalCount);
                 }
                 return 0;
             }

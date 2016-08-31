@@ -18,9 +18,8 @@ using Timer = System.Timers.Timer;
 
 namespace FsWeb.Status.Provider
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -39,13 +38,15 @@ namespace FsWeb.Status.Provider
         /// </summary>
         private readonly Timer _timer = new Timer();
 
+        private bool _forceUpdate;
+
         /// <summary>
         ///     The _is suspended.
         /// </summary>
         private bool _isSuspended;
 
-        private uint _updateRate;
-        private uint _webApiCacheSec;
+        private uint _updateRate = 10;
+        private uint _webApiCacheSec = 19;
         private string _webApiUrl;
         // worker thread
         /// <summary>
@@ -61,14 +62,12 @@ namespace FsWeb.Status.Provider
         //private FolderItemDescription _rootFolder;
         public FsWebProvider()
         {
-            _updateRate = 10;
-            _webApiCacheSec = 19;
-
             //read config.
             try
             {
                 _webApiUrl = WebAppHelper.GetWebUrlFromRegistry();
                 webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec);
+                webAppHelper.ForceUpdate = _forceUpdate;
             }
             catch (Exception exp)
             {
@@ -123,9 +122,16 @@ namespace FsWeb.Status.Provider
             set { SetPropertyField("WebApiUrl", ref _webApiUrl, value); }
         }
 
+        public bool ForceUpdate
+        {
+            get { return _forceUpdate; }
+            set { SetPropertyField("ForceUpdate", ref _forceUpdate, value); }
+        }
+
         private void FsWebProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec);
+            webAppHelper.ForceUpdate = _forceUpdate;
         }
 
         private void _timer_Elapsed(object sender, ElapsedEventArgs e)

@@ -1,43 +1,25 @@
-﻿namespace FsDashboard.Model.ViewModel
+﻿using System;
+using System.Collections.Generic;
+
+namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-
-    using FsDashboard.Model.ViewModel;
+    
 
     #endregion
 
     public class FsGroupByView
     {
-        public FsGroupByView()
-        {
-            this.ModificationTime = DateTime.Now;
-            this.TotalCount = 0;
-            this.MaintenanceCount = 0;
-            this.AlertState = 0;
-            this.InMaintenance = false;
-        }
-
-        public string GroupByName { get; set; }
-
-        public int? AlertState { get; set; }
-
-        public string AlertStateColor { get; set; }
-
-        public DateTime ModificationTime { get; set; }
-
-        public int TotalCount { get; set; }
-
-        public int MaintenanceCount { get; set; }
-
-        public bool? InMaintenance { get; set; }
-
-        public List<FsHealthStateView> HealthStateView { get; set; }
-
-        public List<FsPerformanceView> PerformanceView { get; set; }
-
-        public List<AlertAnalysisView> AlertAnalysisView { get; set; }
+        public string GroupByName { get; set; } = string.Empty;
+        public int? AlertState { get; set; } = 0;
+        public string AlertStateColor { get; set; } = string.Empty;
+        public DateTime ModificationTime { get; set; } = DateTime.Now;
+        public int TotalCount { get; set; } = 0;
+        public int MaintenanceCount { get; set; } = 0;
+        public bool? InMaintenance { get; set; } = false;
+        public List<FsHealthStateView> HealthStateView { get; set; } = new List<FsHealthStateView>();
+        public List<FsPerformanceView> PerformanceView { get; set; } = new List<FsPerformanceView>();
+        public List<AlertAnalysisView> AlertAnalysisView { get; set; } = new List<AlertAnalysisView>();
     }
 }

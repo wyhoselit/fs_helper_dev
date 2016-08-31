@@ -1,100 +1,81 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Foreshow.Helper.Model
 {
-
     /// <summary>
-    /// The analysis.
+    ///     The analysis.
     /// </summary>
     public class AnalysisValue
     {
         /// <summary>
-        /// The complete case.
+        ///     The complete case.
         /// </summary>
-        public uint CompleteCase;
+        public uint CompleteCase { get; set; } = 0;
 
         /// <summary>
-        /// The count.
+        ///     The count.
         /// </summary>
-        public uint SampleCount;
+        public uint SampleCount { get; set; } = 0;
 
         /// <summary>
-        /// Gets or sets the min.
+        ///     Gets or sets the min.
         /// </summary>
-        public double Min { get; set; }
+        public double Min { get; set; } = 0;
 
         /// <summary>
-        /// Gets or sets the max.
+        ///     Gets or sets the max.
         /// </summary>
-        public double Max { get; set; }
+        public double Max { get; set; } = 0;
 
         /// <summary>
-        /// Gets or sets the avg.
+        ///     Gets or sets the avg.
         /// </summary>
-        public double Avg { get; set; }
+        public double Avg { get; set; } = 0;
 
         /// <summary>
-        /// Gets the range.
+        ///     Gets the range.
         /// </summary>
-        public double Range
-        {
-            get
-            {
-                return Max - Min;
-            }
-        }
+        public double Range => Max - Min;
 
         /// <summary>
-        /// Gets or sets the sum.
+        ///     Gets or sets the sum.
         /// </summary>
-        public double Sum { get; set; }
+        public double Sum { get; set; } = 0;
 
         /// <summary>
-        /// Gets or sets the mean.
+        ///     Gets or sets the mean.
         /// </summary>
-        public double Mean { get; set; }
+        public double Mean { get; set; } = 0;
 
         /// <summary>
-        /// Gets or sets the standard deviation.
+        ///     Gets or sets the standard deviation.
         /// </summary>
-        public double StandardDeviation { get; set; }
+        public double StandardDeviation { get; set; } = 0;
 
         /// <summary>
-        /// Gets or sets the median.
+        ///     Gets or sets the median.
         /// </summary>
-        public double Median { get; set; }
+        public double Median { get; set; } = 0;
 
         /// <summary>
-        /// Gets or sets the first quartile.
+        ///     Gets or sets the first quartile.
         /// </summary>
-        public double FirstQuartile { get; set; }
+        public double FirstQuartile { get; set; } = 0;
 
         /// <summary>
-        /// Gets or sets the third quartile.
+        ///     Gets or sets the third quartile.
         /// </summary>
-        public double ThirdQuartile { get; set; }
+        public double ThirdQuartile { get; set; } = 0;
 
         /// <summary>
-        /// Gets the inter quartile range.
+        ///     Gets the inter quartile range.
         /// </summary>
-        public double InterQuartileRange
-        {
-            get
-            {
-                return ThirdQuartile - FirstQuartile;
-            }
-        }
+        public double InterQuartileRange => ThirdQuartile - FirstQuartile;
 
         /// <summary>
-        /// Gets or sets the time range.
+        ///     Gets or sets the time range.
         /// </summary>
-        public DateRange TimeRange { get; set; }
-
-        // http://www.codeproject.com/Articles/27340/A-User-Friendly-C-Descriptive-Statistic-Class
-
+        public DateRange TimeRange { get; set; } =
+            new DateRange(DateTime.Now, DateTime.Now);
     }
 }

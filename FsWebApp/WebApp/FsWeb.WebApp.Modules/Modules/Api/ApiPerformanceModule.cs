@@ -106,7 +106,7 @@
                                                    {
                                                        new FsPerformanceView("NA")
                                                    }, 
-                            HttpStatusCode.NoContent);
+                            HttpStatusCode.Accepted);
                     }
                     var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
 
@@ -186,7 +186,7 @@
                         if (!perfList.Any())
                         {
                             var data = new List<string>();
-                            Response.AsJson(data, HttpStatusCode.NoContent);
+                            Response.AsJson(data, HttpStatusCode.Accepted);
                         }
                         var propList =
                             perfList.GroupBy(c => c.GetPropertyValue(getProp))

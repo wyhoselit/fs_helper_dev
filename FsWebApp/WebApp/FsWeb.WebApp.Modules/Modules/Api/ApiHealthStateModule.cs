@@ -63,7 +63,7 @@ namespace FsWeb.WebApp.Modules.Api
                     {
                         new FsHealthStateView()
                     },
-                        HttpStatusCode.NoContent);
+                        HttpStatusCode.Accepted);
                 }
                 var totalCount = sViews.Count();
 
@@ -112,7 +112,7 @@ namespace FsWeb.WebApp.Modules.Api
                     {
                         new FsHealthStateView()
                     },
-                        HttpStatusCode.NoContent);
+                        HttpStatusCode.Accepted);
                 }
                 var totalCount = sViews.Count();
 

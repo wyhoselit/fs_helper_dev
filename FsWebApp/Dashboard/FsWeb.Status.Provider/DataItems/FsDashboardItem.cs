@@ -105,10 +105,11 @@ namespace FsWeb.Status.Provider.DataItems
                 //this.DisplayName = dataItem.DisplayName;
                 //demo if same datetime not update value.
                 TimeStamp = DateTime.Now; //dataItem.TimeStamp;
-                
+
                 //todo: no value change ?
                 //return isModified;
-                return true;
+
+                return _webAppHelper.ForceUpdate || isModified;
             }
             catch (Exception exp)
             {

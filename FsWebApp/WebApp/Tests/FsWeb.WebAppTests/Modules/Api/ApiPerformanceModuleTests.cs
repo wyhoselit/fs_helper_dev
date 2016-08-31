@@ -131,7 +131,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
                 //with.Query("page","2");
                 with.Query("group", "nothgings");
             });
-            Assert.AreEqual(HttpStatusCode.NoContent, response.StatusCode);
+            Assert.AreEqual(HttpStatusCode.Accepted, response.StatusCode);
             //Console.WriteLine(response.Headers.ToJsonNullIgnore());
 
 

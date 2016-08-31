@@ -7,16 +7,14 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using Foreshow.Helper;
+
 namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-
-    using Foreshow.Helper;
-
-    using Newtonsoft.Json;
+    
 
     #endregion
 
@@ -25,126 +23,85 @@ namespace FsDashboard.Model.ViewModel
     /// </summary>
     public class FsDashboardView
     {
-        public FsDashboardView()
-        {
-            this.Group = string.Empty;
-            this.Host = string.Empty;
-            this.Owner = string.Empty;
-            this.Location = string.Empty;
-            this.HostAlias = string.Empty;
-            this.HostPath = string.Empty;
-            this.DisplayName = string.Empty;
-            this.FullName = string.Empty;
-            this.MonitorName = string.Empty;
-            this.Description = string.Empty;
-            this.AlertStateColor = string.Empty;
-            this.Value = -1;
-            this.RawData = string.Empty;
-            this.SourceConnector = string.Empty;
-            this.Url = string.Empty;
-            this.AlertState = -1;
-            this.InMaintenance = false;
-        }
-
         /// <summary>
         ///     Gets or sets the group.
         /// </summary>
-        public string Group { get; set; }
+        public string Group { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the host.
         /// </summary>
-        public string Host { get; set; }
+        public string Host { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the owner.
         /// </summary>
-        public string Owner { get; set; }
+        public string Owner { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the location.
         /// </summary>
-        public string Location { get; set; }
+        public string Location { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets a value indicating whether is hidden.
         /// </summary>
-        public bool IsHidden { get; set; }
+        public bool IsHidden { get; set; } = true;
 
         /// <summary>
         ///     Gets the visibility.
         /// </summary>
-        public virtual string Visibility
-        {
-            get
-            {
-                return this.IsHidden ? "Collapsed" : "Visible";
-            }
-        }
-        
-        public virtual int Opacity
-        {
-            get
-            {
-                return this.IsHidden ? 0 : 1;
-            }
-        }
+        public virtual string Visibility => IsHidden ? "Collapsed" : "Visible";
+
+        public virtual int Opacity => IsHidden ? 0 : 1;
 
         /// <summary>
         ///     Gets the server.
         /// </summary>
-        public virtual string Server
-        {
-            get
-            {
-                return this.Host;
-            }
-        }
+        public virtual string Server => Host;
 
         /// <summary>
         ///     Gets or sets the host alias.
         /// </summary>
-        public string HostAlias { get; set; }
+        public string HostAlias { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the host path.
         /// </summary>
-        public string HostPath { get; set; }
+        public string HostPath { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the display name.
         /// </summary>
-        public string DisplayName { get; set; }
+        public string DisplayName { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the full name.
         /// </summary>
-        public string FullName { get; set; }
+        public string FullName { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the rule name.
         /// </summary>
-        public string MonitorName { get; set; }
+        public string MonitorName { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets the rule name.
         /// </summary>
-        public virtual string RuleName => this.MonitorName;
+        public virtual string RuleName => MonitorName;
 
         /// <summary>
         ///     Gets the service name.
         /// </summary>
-        public virtual string ServiceName => this.MonitorName;
+        public virtual string ServiceName => MonitorName;
 
         /// <summary>
         ///     Gets or sets the description.
         /// </summary>
-        public string Description { get; set; }
+        public string Description { get; set; } = string.Empty;
 
-
-        public DateTime UpdateTime { get; set; }
-
-        public string UpdateTimeDisplay => this.UpdateTime.ToRelativeShortString();
+        public DateTime UpdateTime { get; set; } = DateTime.Now;
+        public string UpdateTimeDisplay => UpdateTime.ToRelativeShortString();
 
         /// <summary>
         ///     Gets or sets the modification time.
@@ -154,66 +111,63 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the modification time display.
         /// </summary>
-        
-        public string ModificationTimeDisplay => this.ModificationTime.ToRelativeShortString();
+        public string ModificationTimeDisplay => ModificationTime.ToRelativeShortString();
 
         public double AgeInSecond => DateTime.Now.Subtract(ModificationTime).TotalSeconds;
 
         /// <summary>
         ///     Gets or sets a value indicating whether is maintenance.
         /// </summary>
-        public bool? InMaintenance { get; set; }
-
+        public bool? InMaintenance { get; set; } = false;
 
         public string InMaintenanceColor { get; set; }
-
-        public string IsAvailableColor { get; set; }
+        public string IsAvailableColor { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets a value indicating whether is available.
         /// </summary>
-        public bool? IsAvailable { get; set; }
+        public bool? IsAvailable { get; set; } = false;
 
         /// <summary>
         ///     Gets or sets the alert state.
         /// </summary>
-        public double? AlertState { get; set; }
+        public double? AlertState { get; set; } = -1;
 
-        public string AlertStateDesc { get; set; }
+        public string AlertStateDesc { get; set; } = string.Empty;
+
         /// <summary>
         ///     Gets or sets the alert state color.
         /// </summary>
-        public string AlertStateColor { get; set; }
+        public string AlertStateColor { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets the health state.
         /// </summary>
-        public virtual double? HealthState => this.AlertState;
+        public virtual double? HealthState => AlertState;
 
         /// <summary>
         ///     Gets or sets the value.
         /// </summary>
-        public double Value { get; set; }
+        public double Value { get; set; } = -1;
 
         /// <summary>
         ///     Gets the value display.
         /// </summary>
-        public string ValueDisplay { get; set; }
+        public string ValueDisplay { get; set; } = String.Empty;
 
         /// <summary>
         ///     Gets or sets the raw data.
         /// </summary>
-        public string RawData { get; set; }
+        public string RawData { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the url.
         /// </summary>
-        public string Url { get; set; }
+        public string Url { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the source connector.
         /// </summary>
-        public string SourceConnector { get; set; }
-
+        public string SourceConnector { get; set; } = string.Empty;
     }
 }

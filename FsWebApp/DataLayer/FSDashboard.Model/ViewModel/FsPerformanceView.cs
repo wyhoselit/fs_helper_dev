@@ -7,15 +7,15 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System.Reflection;
+using Foreshow.Helper;
+using log4net;
+
 namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using System.Reflection;
-
-    using Foreshow.Helper;
-
-    using log4net;
+    
 
     #endregion
 
@@ -28,9 +28,6 @@ namespace FsDashboard.Model.ViewModel
 
         public FsPerformanceView()
         {
-            this.IsHidden = true;
-            this.ObjectName = string.Empty;
-            this.Unit = string.Empty;
         }
 
         public FsPerformanceView(string initString)
@@ -39,23 +36,21 @@ namespace FsDashboard.Model.ViewModel
 
             foreach (var propertyInfo in objInfo)
             {
-                if (propertyInfo.PropertyType == typeof(string) && propertyInfo.CanWrite)
+                if (propertyInfo.PropertyType == typeof (string) && propertyInfo.CanWrite)
                 {
                     propertyInfo.SetValue(this, initString);
                 }
             }
         }
 
-        public string ObjectName { get; set; }
-
-        public string ValueColor { get; set; }
-
+        public string ObjectName { get; set; } = string.Empty;
+        public string ValueColor { get; set; } = string.Empty;
         public string ValueTextColor => ValueColor.ToIdealTextColor();
 
         /// <summary>
         ///     Gets or sets the unit.
         /// </summary>
-        public string Unit { get; set; }
+        public string Unit { get; set; } = string.Empty;
 
         public override string ToString()
         {

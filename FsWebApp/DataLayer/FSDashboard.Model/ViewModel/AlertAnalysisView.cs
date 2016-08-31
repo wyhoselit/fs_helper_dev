@@ -2,16 +2,17 @@
 {
     public class AlertAnalysisView
     {
-        public double AlertTotal { get; set; }
+        
+        public double AlertTotal { get; set; } = 0;
 
-        public double AlertCritialTotal { get; set; }
+        public double AlertCritialTotal { get; set; } = 0;
 
-        public double AlertWarningTotal { get; set; }
+        public double AlertWarningTotal { get; set; } = 0;
 
-        public double AlertInformationTotal { get; set; }
+        public double AlertInformationTotal { get; set; } = 0;
 
-        public double AlertGoodTotal { get; set; }
+        public double AlertGoodTotal { get; set; } = 0;
 
-        public double AlertUnknownTotal { get; set; }
+        public double AlertUnknownTotal { get; set; } = 0;
     }
 }

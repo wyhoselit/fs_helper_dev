@@ -6,11 +6,11 @@ namespace FsDashboard.Model.ViewModel
     public class ApiRequestConfig
     {
         private string _criticalColor;
-        private string _formula;
+        private string _formula = "val";
         private string _infoColor;
         private string _maColor;
         private string _naColor;
-        private string _numFomart;
+        private string _numFomart = "0.0";
         private string _offLineColor;
         private string _onLineColor;
         private string _sort;
@@ -22,20 +22,6 @@ namespace FsDashboard.Model.ViewModel
         //private int _pageSize;
 
         //private string _sortBy;
-
-        public ApiRequestConfig()
-        {
-            PageSize = 10;
-            Page = 1;
-            NumFormat = "0.0";
-            Formula = "val";
-            ReplaceSplit = "||";
-            ColorRanges = new List<ColorRange>();
-            CriticalRange = new ColorRange();
-            WarnRange = new ColorRange();
-            CriticalRange = new ColorRange();
-            InfoRange = new ColorRange();
-        }
 
         public string Title
         {
@@ -49,8 +35,8 @@ namespace FsDashboard.Model.ViewModel
             set { _sort = value.UrlUnescape(); }
         }
 
-        public int Page { get; set; }
-        public int PageSize { get; set; }
+        public int Page { get; set; } = 1;
+        public int PageSize { get; set; } = 10;
 
         public string NumFormat
         {
@@ -77,12 +63,12 @@ namespace FsDashboard.Model.ViewModel
 
 
         public string[] Replace { get; set; }
-        public string ReplaceSplit { get; set; }
+        public string ReplaceSplit { get; set; } = "||";
         public string[] Fields { get; set; }
-        public ColorRange InfoRange { get; set; }
-        public ColorRange WarnRange { get; set; }
-        public ColorRange CriticalRange { get; set; }
-        public List<ColorRange> ColorRanges { get; set; }
+        public ColorRange InfoRange { get; set; } = new ColorRange();
+        public ColorRange WarnRange { get; set; } = new ColorRange();
+        public ColorRange CriticalRange { get; set; } = new ColorRange();
+        public List<ColorRange> ColorRanges { get; set; } = new List<ColorRange>();
 
         public string InfoColor
         {

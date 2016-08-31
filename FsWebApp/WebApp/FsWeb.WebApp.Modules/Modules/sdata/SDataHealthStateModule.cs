@@ -60,7 +60,7 @@
 
                         dataItem.Value = new List<FsHealthStateView>();
 
-                        return Response.AsJson(dataItem, HttpStatusCode.NoContent);
+                        return Response.AsJson(dataItem, HttpStatusCode.Accepted);
                     }
 
                     dataItem.TimeStamp = stateView.Max(o => o.ModificationTime);
@@ -116,7 +116,7 @@
 
                     Logger.WarnFormat("/sdata/healthstate/topNstateAnalysisView: no data.\nFitler{0}", filter.ToJson());
                     return Response.AsJson(dataItem,
-                            HttpStatusCode.NoContent);
+                            HttpStatusCode.Accepted);
                     
                 }
 

@@ -26,7 +26,11 @@ namespace Foreshow.Helper.Tests
         [TestMethod()]
         public async Task GetAsyncOperationStatusTest()
         {
-             var r = await "http://localhost:55555/api/config/nagios/1".GetAsyncOperationStatus();
+            var r = await "http://localhost:55555/sdata/performance/topNPerfAnalysisView?servicename=empty".GetAsyncOperationStatus();
+            Console.WriteLine(r.ToJsonNullIgnore());
+
+
+             r = await "http://localhost:55555/api/config/nagios/1".GetAsyncOperationStatus();
             Console.WriteLine(r.ToJsonNullIgnore());
             r = await "http://localhost:55555/api/config/nagios?q=test".GetAsyncOperationStatus();
             Console.WriteLine(r.ToJsonNullIgnore());

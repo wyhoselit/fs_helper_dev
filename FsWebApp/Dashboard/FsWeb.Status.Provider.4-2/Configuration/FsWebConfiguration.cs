@@ -55,13 +55,7 @@
         /// <summary>
         /// Gets the display name.
         /// </summary>
-        public string DisplayName
-        {
-            get
-            {
-                return "Foreshow WebApi Provider";
-            }
-        }
+        public string DisplayName => "Foreshow WebApi Provider";
 
         /// <summary>
         ///     The get configuration gui.
@@ -126,13 +120,7 @@
             }
         }
 
-        public string CategoryName
-        {
-            get
-            {
-                return "Foreshow";
-            }
-        }
+        public string CategoryName => "Foreshow";
 
         public override string ToString()
         {

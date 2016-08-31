@@ -23,7 +23,7 @@ namespace FsWeb.Status.Engine
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private string _baseUrl;
         private TimeSpan _cacheTime;
-
+        
         public WebAppHelper(string baseUrl)
         {
             _baseUrl = baseUrl;
@@ -61,6 +61,8 @@ namespace FsWeb.Status.Engine
                 return _baseUrl.GetAsyncOperationStatus().Result.Status;
             }
         }
+
+        public bool ForceUpdate = false;
 
         public TimeSpan CacheTime
         {
@@ -109,7 +111,7 @@ namespace FsWeb.Status.Engine
                         var result = GetServerData(id);
 
                         //no value.
-                        if (result == null || !result.Status || result.Data.IsNull()|| result.Data.ToString().IsEmpty())
+                        if (result == null || !result.Status || result.Data.IsNull()) // || result.Data.ToString().IsEmpty())
                         {
                             if(result.IsNotNull()) result.Status = false;
                             Logger.WarnFormat("GetData: id {0} result: no data return {1}", 

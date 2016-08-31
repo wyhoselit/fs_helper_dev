@@ -64,6 +64,24 @@ namespace FsWeb.Status.Engine.Tests
 
         }
 
+        [TestMethod]
+        public async Task GetTopNPerfAnalysisViewSingleSummaryTest()
+        {
+            var perfValueAvg = "/sdata/performance/topNPerfAnalysisView/analysisValue.avg";
+                //healthStateview +=
+                //    "?title=eStore ?梢?隞蝟餌絞&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
+
+                var opStaus = _webHelper.GetData(perfValueAvg);
+                Assert.AreEqual(true, opStaus.Status);
+                Console.WriteLine(opStaus.Data.ToJson());
+                var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
+
+                Console.WriteLine(dataitem.DisplayName);
+                Console.WriteLine(dataitem.Value);
+                Console.WriteLine(dataitem.TimeStamp);
+
+         }
+
         [TestMethod()]
         public void GetTopNPerfAnalysisViewGetDataTest()
         {
@@ -74,6 +92,24 @@ namespace FsWeb.Status.Engine.Tests
 
             var opStaus = _webHelper.GetData(perfAnalysisView);
             Assert.AreEqual(true, opStaus.Status);
+            Console.WriteLine(opStaus.Data.ToJson());
+            var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
+
+            Console.WriteLine(dataitem.DisplayName);
+            Console.WriteLine(dataitem.Value);
+            Console.WriteLine(dataitem.TimeStamp);
+        }
+
+        [TestMethod()]
+        public void GetTopNPerfAnalysisViewGetDataEmptyTest()
+        {
+            var perfAnalysisView = "/sdata/performance/topNPerfAnalysisView";
+            //healthStateview +=
+            //    "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
+            perfAnalysisView += "?servicename=empty&page=1&pagesize=1@@analysisValue.avg";
+
+            var opStaus = _webHelper.GetData(perfAnalysisView);
+            Assert.AreEqual(true, opStaus.Status, opStaus.ToJson());
             Console.WriteLine(opStaus.Data.ToJson());
             var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
 
