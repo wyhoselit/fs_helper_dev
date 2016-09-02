@@ -1,3 +1,7 @@
+2016-09-02T12:07:21+08:00 :: (Issue #519) :  FsWebApp RC 2 bug fixed default value  
+2016-09-02T09:29:59+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #485) :  WebApi Bugs (Issue #467) :  [moea] 經濟部Connector 需求  
+             * Return default when filter no data return. 
+             * Bugs Fixed. 
 2016-08-31T21:16:23+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #521) :  FsDashboardDemo  
              * Fixed when no data to default value 
              * connector當他在搜尋資料可是是找不到任何一筆的時候，他會沒有回傳任何值，可是正常應該要有一個"0"才對 
