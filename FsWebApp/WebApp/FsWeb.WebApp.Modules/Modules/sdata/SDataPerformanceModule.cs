@@ -95,6 +95,16 @@
                     requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
 
                     TopNPerfAnalysisView analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
+
+                    
+                    analysisView.Title = requestConfig.Title;
+                    requestConfig = requestConfig
+                            .ApplyColorSchema(webAppRepo)
+                            .ApplyColorRange(analysisView.AnalysisValue);
+                    analysisView.ApiRequestConfig = requestConfig;
+                    analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                    analysisView = analysisView.ApplyAnalysisColor(requestConfig);
+
                     if (!analysisView.PerformanceView.Any())
                     {
                         Logger.WarnFormat("/sdata/performance/topNPerfAnalysisView: no data.\nFitler{0}", filter.ToJson());
@@ -104,17 +114,10 @@
                         dataItem.Value = analysisView;
                         return Response.AsJson(dataItem, HttpStatusCode.Accepted);
                     }
-                    analysisView.Title = requestConfig.Title;
+                    
 
                     var totalCount = analysisView.PerformanceView.Count();
-                    requestConfig = requestConfig
-                            .ApplyColorSchema(webAppRepo)
-                            .ApplyColorRange(analysisView.AnalysisValue);
-
-                    analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
-
-                    analysisView = analysisView.ApplyAnalysisColor(requestConfig);
-
+                    
                     analysisView.PerformanceView =
                         analysisView.PerformanceView
                             .ApplyReplace(requestConfig)
@@ -145,7 +148,6 @@
                         //default 
                         analysisView.PerformanceView = new List<FsPerformanceView>();
                     }
-                    analysisView.ApiRequestConfig = requestConfig;
                     dataItem.TimeStamp = analysisView.LastUpdateTime;
                     dataItem.Value = analysisView;
                     //dataItem.ItemType = analysisView.GetType();
@@ -233,13 +235,13 @@
                     var totalCount = analysisView.PerformanceView.Count();
 
                     requestConfig = requestConfig
-                                                .ApplyColorSchema(webAppRepo)
-                                                .ApplyColorRange(analysisView.AnalysisValue);
-                    
-                    analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
-
+                        .ApplyColorSchema(webAppRepo)
+                        .ApplyColorRange(analysisView.AnalysisValue);
 
                     analysisView.ApiRequestConfig = requestConfig;
+
+                    analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+
 
                     analysisView.PerformanceView =
                         analysisView.PerformanceView

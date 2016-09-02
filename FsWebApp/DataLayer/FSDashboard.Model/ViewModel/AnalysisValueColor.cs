@@ -8,19 +8,19 @@ namespace FsDashboard.Model.ViewModel
 {
     public class AnalysisValueColor
     {
-        public string Avg { get; set; }
-        public string FirstQuartile { get; set; }
-        public string InterQuartileRange { get; set; }
-        public string Max { get; set; }
-        public string Mean { get; set; }
-        public string Median { get; set; }
-        public string Min { get; set; }
-        public string Range { get; set; }
-        public string StandardDeviation { get; set; }
-        public string Sum { get; set; }
-        public string ThirdQuartile { get; set; }
-            
-        public string CompleteCase;
-        public string SampleCount;
+        public string Avg { get; set; } = string.Empty;
+        public string FirstQuartile { get; set; } = string.Empty;
+        public string InterQuartileRange { get; set; } = string.Empty;
+        public string Max { get; set; } = string.Empty;
+        public string Mean { get; set; } = string.Empty;
+        public string Median { get; set; } = string.Empty;
+        public string Min { get; set; } = string.Empty;
+        public string Range { get; set; } = string.Empty;
+        public string StandardDeviation { get; set; } = string.Empty;
+        public string Sum { get; set; } = string.Empty;
+        public string ThirdQuartile { get; set; } = string.Empty;
+
+        public string CompleteCase = string.Empty;
+        public string SampleCount = string.Empty;
     }
 }
