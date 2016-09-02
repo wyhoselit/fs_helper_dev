@@ -106,7 +106,7 @@ namespace FsWeb.Status.Engine.Tests
             var perfAnalysisView = "/sdata/performance/topNPerfAnalysisView";
             //healthStateview +=
             //    "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
-            perfAnalysisView += "?servicename=empty&page=1&pagesize=1@@analysisValue.avg";
+            perfAnalysisView += "?servicename=empty&page=1&pagesize=1@@analysisValue.sampleCount";
 
             var opStaus = _webHelper.GetData(perfAnalysisView);
             Assert.AreEqual(true, opStaus.Status, opStaus.ToJson());

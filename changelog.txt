@@ -1,3 +1,11 @@
+2016-08-31T21:16:23+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #521) :  FsDashboardDemo  
+             * Fixed when no data to default value 
+             * connector當他在搜尋資料可是是找不到任何一筆的時候，他會沒有回傳任何值，可是正常應該要有一個"0"才對 
+             * 尤其在計算Count筆數時 
+             * + Simulation topN Sample data 
+             * + add Force update or modifiy update only in status provider. 
+             * HttpStatus.NotFound body is null. no data. change to accept. 
+2016-08-25T10:11:10+08:00 :: (Issue #519) :  FsWebApp RC 2  
 2016-08-25T10:10:04+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #470) :  HP Sitescope (Issue #467) :  [moea] 經濟部Connector 需求 Fixed Sitescope Group  
 2016-08-24T14:41:18+08:00 :: (Issue #470) :  HP Sitescope Bugs fixed for sitescope missing top group name.  
 2016-08-24T14:29:01+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #485) :  WebApi Bugs + return RequestConfig + bugs fixed replace before sort for some case need to sort replaced string.  
@@ -10,11 +18,3 @@
 2016-08-04T17:05:45+08:00 :: (Issue #519) :  FsWebApp RC 2 Improve Performance Value Display  
 2016-08-04T11:57:10+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #469) :  Connector (Issue #394) :  NetIQ.Query  
 2016-08-02T17:30:29+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #486) :  NetIQ.HealthState.Repo (Issue #485) :  WebApi Bugs (Issue #394) :  NetIQ.Query update netIQ query, format Note: NetIQ Data Must automatically update Last/min/Max/avg for garph data  
-2016-07-29T17:30:12+08:00 :: (Issue #519) :  FsWebApp RC 2 + Performance Custom Value color Try to fix: [ERROR] FsWeb.Repository.WebAppRepository - GetFsDashboardConfig Error return from memory, update when save or empty.  
-2016-07-29T16:24:26+08:00 :: (Issue #519) :  FsWebApp RC 2 add performance custom ColorRange  
-2016-07-28T14:45:50+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #388) :  Scom.Repo.Performance improve scom Availabilities using view  
-2016-07-28T12:18:25+08:00 :: (Issue #519) :  FsWebApp RC 2 clean unused files.  
-2016-07-28T12:07:18+08:00 :: (Issue #519) :  FsWebApp RC 2 Clean files add table header fixed.  
-2016-07-28T11:46:53+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #431) :  FsWebApp add angu-fixed-header-table for ui debug data fro twm raw data test.  
-2016-07-26T12:50:43+08:00 :: (Issue #485) :  WebApi Bugs (Issue #431) :  FsWebApp (Issue #519) :  FsWebApp RC 2 nuget update  
-2016-07-26T11:59:03+08:00 :: (Issue #485) :  WebApi Bugs (Issue #431) :  FsWebApp update nugets Newtonsoft.Json, SQLite.  
