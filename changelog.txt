@@ -1,3 +1,5 @@
+2016-09-05T10:43:21+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #466) :  [TWM] 臺灣大哥大Connector需求 + Filter valuefrom, valueto, AgeFilter(format: D.H:M), alertstatefiler(Critical,Warning,Information,Offline,OnLine) json to csv for twm  
+2016-09-02T12:07:52+08:00 :: (Issue #519) :  FsWebApp RC 2  
 2016-09-02T12:07:21+08:00 :: (Issue #519) :  FsWebApp RC 2 bug fixed default value  
 2016-09-02T09:29:59+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #485) :  WebApi Bugs (Issue #467) :  [moea] 經濟部Connector 需求  
              * Return default when filter no data return. 
@@ -18,7 +20,3 @@
 2016-08-11T11:59:57+08:00 :: (Issue #520) :  FsWebApp-Next + UpdateTime (Issue #519) :  FsWebApp RC 2 + AnalysisValueColor + auto refresh (Issue #451) :  Scom.Repo.HealthState + scom HealthState raw data  
              * bugs fixed 
 2016-08-05T11:55:27+08:00 :: (Issue #519) :  FsWebApp RC 2 unnecessary exception and log to check how to improve  
-2016-08-05T09:39:32+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #485) :  WebApi Bugs Bugs Fixed For some value not show in FsDashboardView  
-2016-08-04T17:05:45+08:00 :: (Issue #519) :  FsWebApp RC 2 Improve Performance Value Display  
-2016-08-04T11:57:10+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #469) :  Connector (Issue #394) :  NetIQ.Query  
-2016-08-02T17:30:29+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #486) :  NetIQ.HealthState.Repo (Issue #485) :  WebApi Bugs (Issue #394) :  NetIQ.Query update netIQ query, format Note: NetIQ Data Must automatically update Last/min/Max/avg for garph data  
