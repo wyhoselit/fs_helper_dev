@@ -131,7 +131,7 @@ namespace FsWeb.Status.Provider
         private void FsWebProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec);
-                webAppHelper.ForceUpdate = _forceUpdate;
+            webAppHelper.ForceUpdate = _forceUpdate;
         }
 
         private void _timer_Elapsed(object sender, ElapsedEventArgs e)

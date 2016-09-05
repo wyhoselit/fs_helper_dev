@@ -1,27 +1,25 @@
-﻿namespace FsWeb.Status.Provider.Configuration
+﻿using System;
+using System.ComponentModel;
+using System.ComponentModel.Composition;
+using System.Reflection;
+using System.Windows;
+using Foreshow.Helper;
+using log4net;
+using Opc.Ua;
+using Status.Common.Diagnostics;
+using Status.DataConnector.Interfaces;
+using Status.Resources.CommonResources;
+
+namespace FsWeb.Status.Provider.Configuration
 {
     #region
 
-    using System;
-    using System.ComponentModel;
-    using System.ComponentModel.Composition;
-    using System.Reflection;
-    using System.Windows;
-
-    using Foreshow.Helper;
-
-    using global::Status.Common.Diagnostics;
-    using global::Status.DataConnector.Interfaces;
-    using global::Status.Resources.CommonResources;
-
-    using log4net;
-
-    using Opc.Ua;
+    
 
     #endregion
 
-    [Export(typeof(IDataProviderConfiguration))]
-    public class FsWebConfiguration :IDataProviderConfiguration
+    [Export(typeof (IDataProviderConfiguration))]
+    public class FsWebConfiguration : IDataProviderConfiguration
     {
         /// <summary>
         ///     The logger.
@@ -48,12 +46,12 @@
         {
             var provider = new FsWebProvider();
             provider.DisplayName = name;
-            provider.ProviderTypeId = this.Id;
+            provider.ProviderTypeId = Id;
             return provider;
         }
 
         /// <summary>
-        /// Gets the display name.
+        ///     Gets the display name.
         /// </summary>
         public string DisplayName => "Foreshow WebApi Provider";
 
@@ -84,31 +82,17 @@
             return SResult.Good;
         }
 
-        private void DataProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)
-        {
-            IsDirty = true;
-        }
-
         /// <summary>
         ///     Gets the id.
         /// </summary>
-        public string Id
-        {
-            get
-            {
-                return "F9741784-9EB7-467A-BF2A-889697417849";
-            }
-        }
+        public string Id => "F9741784-9EB7-467A-BF2A-889697417849";
 
         /// <summary>
         ///     Gets or sets a value indicating whether is dirty.
         /// </summary>
         public bool IsDirty
         {
-            get
-            {
-                return _isDirty;
-            }
+            get { return _isDirty; }
 
             set
             {
@@ -121,12 +105,16 @@
         }
 
         public string CategoryName => "Foreshow";
+        public event EventHandler IsDirtyChanged;
+
+        private void DataProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            IsDirty = true;
+        }
 
         public override string ToString()
         {
             return DisplayName;
         }
-
-        public event EventHandler IsDirtyChanged;
     }
 }

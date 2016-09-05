@@ -1,61 +1,42 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using Status.Common.Diagnostics;
+using Status.DataConnector.Interfaces;
+using Status.Resources.StatusResources;
 
 namespace FsWeb.Status.Provider.Configuration
 {
-    using System.Reflection;
-
-    using global::Status.Common.Diagnostics;
-    using global::Status.DataConnector.Interfaces;
-    using global::Status.Resources.StatusResources;
-
-    using log4net;
-
     /// <summary>
-    /// Interaction logic for FsWebConfigurationForm.xaml
+    ///     Interaction logic for FsWebConfigurationForm.xaml
     /// </summary>
     public partial class FsWebConfigurationForm : UserControl
     {
         //private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        private FsWebProvider _dataProvider = null;
-
-        public event EventHandler IsDirtyChanged;
+        private FsWebProvider _dataProvider;
 
         public FsWebConfigurationForm()
         {
             InitializeComponent();
         }
 
+        public IDataProvider DataProvider
+        {
+            get { return _dataProvider; }
+            set
+            {
+                _dataProvider = value as FsWebProvider;
+                DataContext = _dataProvider;
+            }
+        }
+
+        public event EventHandler IsDirtyChanged;
+
         public void Connect(int connectionId, object target)
         {
             throw new NotImplementedException();
         }
 
-        public IDataProvider DataProvider
-        {
-            get
-            {
-                return _dataProvider;
-            }
-            set
-            {
-                _dataProvider = value as FsWebProvider;
-                this.DataContext = _dataProvider;
-            } 
-        }
         internal bool Save()
         {
             try
@@ -70,6 +51,5 @@ namespace FsWeb.Status.Provider.Configuration
                 return false;
             }
         }
-
     }
 }
