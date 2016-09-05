@@ -120,6 +120,7 @@
     <Compile Include="Helpers\Nagios\NagiosEngineTests.cs" />
     <Compile Include="Helpers\Scom\ScomEngineTests.cs" />
     <Compile Include="JsonCheck\topNstateAnalysisViewRaw.cs" />
+    <Compile Include="JsonCheck\TWMJsonToCsv.cs" />
     <Compile Include="JsonCheck\TWMJsonTests.cs" />
     <Compile Include="Nagios\Helpers\NagiosEngineTests.cs" />
     <Compile Include="Netiq\Helpers\NetiqEngineTests.cs" />

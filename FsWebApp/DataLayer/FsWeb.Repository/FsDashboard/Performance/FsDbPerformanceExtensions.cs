@@ -75,6 +75,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                                 || s.RawData.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Url.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Unit.StringFilter(filter.Search, filter.SplitBy)
+                                || s.AlertState.ToString().StringFilter(filter.Search, filter.SplitBy)
                                 || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)).ToList();
                 }
 
@@ -92,18 +93,12 @@ namespace FsWeb.Repository.FsDashboard.Performance
                             && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                             && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
                             && s.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
-                                // // && ( //todo: problem
-                                // // filter.AlertState.IsNull()
-                                // // || s.AlertState == filter.AlertState
-                                // // )
-                                //&&(
-                                //   !s.AlertState.HasValue || s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter, filter.SplitBy)
-                                //) 
+                            && ( !s.AlertState.HasValue || s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter,filter.SplitBy))
                             && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
                             && s.Url.StringFilter(filter.Url, filter.SplitBy)
                             && s.Unit.StringFilter(filter.Unit, filter.SplitBy)
                             && s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
-                            && (filter.ModifiDateRange.IsNull() || filter.ModifiDateRange.Includes(s.ModificationTime))
+                            && (filter.ModifiyDateRange.IsNull() || filter.ModifiyDateRange.Includes(s.ModificationTime))
                             && s.ModificationTime.AgeFilter(filter.AgeFilter)
                             && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value))).ToList();
                 return filterPerf.ToFsDbPerformanceList();

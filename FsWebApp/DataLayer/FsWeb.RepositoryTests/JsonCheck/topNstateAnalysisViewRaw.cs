@@ -34,36 +34,36 @@ namespace FsWeb.RepositoryTests.JsonCheck
 
     public class Alertsummary
     {
-        public int criticalCount { get; set; }
-        public int warningCount { get; set; }
-        public int informationCount { get; set; }
-        public int onLineCount { get; set; }
-        public int offLineCount { get; set; }
-        public int unKnownCount { get; set; }
-        public int totalCount { get; set; }
-        public int criticalPercent { get; set; }
-        public int warningPercent { get; set; }
-        public int informationPercent { get; set; }
+        public float criticalCount { get; set; }
+        public float warningCount { get; set; }
+        public float informationCount { get; set; }
+        public float onLineCount { get; set; }
+        public float offLineCount { get; set; }
+        public float unKnownCount { get; set; }
+        public float totalCount { get; set; }
+        public float criticalPercent { get; set; }
+        public float warningPercent { get; set; }
+        public float informationPercent { get; set; }
         public float onLinePercent { get; set; }
-        public int offLinePercent { get; set; }
+        public float offLinePercent { get; set; }
         public float unKnownPercent { get; set; }
     }
 
     public class Analysisvalue
     {
-        public int completeCase { get; set; }
-        public int sampleCount { get; set; }
-        public int min { get; set; }
-        public int max { get; set; }
+        public float completeCase { get; set; }
+        public float sampleCount { get; set; }
+        public float min { get; set; }
+        public float max { get; set; }
         public float avg { get; set; }
-        public int range { get; set; }
-        public int sum { get; set; }
+        public float range { get; set; }
+        public float sum { get; set; }
         public float mean { get; set; }
         public float standardDeviation { get; set; }
-        public int median { get; set; }
-        public int firstQuartile { get; set; }
-        public int thirdQuartile { get; set; }
-        public int interQuartileRange { get; set; }
+        public float median { get; set; }
+        public float firstQuartile { get; set; }
+        public float thirdQuartile { get; set; }
+        public float interQuartileRange { get; set; }
         public Timerange timeRange { get; set; }
     }
 

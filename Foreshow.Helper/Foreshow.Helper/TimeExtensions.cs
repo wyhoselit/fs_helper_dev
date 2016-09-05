@@ -36,14 +36,36 @@ namespace Foreshow.Helper
 
         public static bool AgeFilter(this DateTime dateTime, string age, string format = "c")
         {
-            if (age.IsEmpty()) return true;
-            TimeSpan interval;
-
-            if (TimeSpan.TryParseExact(age, format, null, out interval))
+            try
             {
-                return DateTime.Now.Subtract(dateTime).TotalMinutes < interval.TotalMinutes;
+                if (age.IsEmpty()) return true;
+                TimeSpan interval;
+
+                //Logger.DebugFormat("AgeFilter: TryTryParseExactParse:age: {0} format:{1}", age,format);
+                if (TimeSpan.TryParseExact(age, format, null, out interval))
+                {
+
+                    //Logger.DebugFormat("Check Datetime: {0}(now: {1}): {2} ", DateTime.Now,dateTime, inAged);
+                    var inAged = DateTime.Now.Subtract(dateTime).TotalMinutes < interval.TotalMinutes;
+                   
+
+                    return inAged;
+                }
+                
+                Logger.WarnFormat("AgeFilter: TryParseExactParse: Problem check: {0}, age: {1}, format: {2}", 
+                    dateTime, 
+                    age,
+                    format);
+                   
+                return true;
             }
-            return true;
+            catch (Exception exp)
+            {
+                Logger.ErrorFormat("check: {0}, age:{1}, format{2}", dateTime, age,format);
+                Logger.Error("AgeFilter: Error", exp);
+                return true; 
+            }
+            
         }
 
         public static TimeSpan ToTimeSpan(this long ticks)

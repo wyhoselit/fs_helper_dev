@@ -8,6 +8,7 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 using System;
+using System.Data.SqlTypes;
 using System.Linq;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -39,13 +40,18 @@ namespace FsDashboard.Model
         /// <summary>
         ///     Gets or sets the modifi date range.
         /// </summary>
-        public DateRange ModifiDateRange { get; set; }
+        public DateRange ModifiyDateRange => DateRange.Range(ModDateFrom,ModDateTo);
 
+        public DateTime?  ModDateFrom { get; set; }
+        public DateTime? ModDateTo { get; set; }
         /// <summary>
         ///     Gets or sets the value range.
         /// </summary>
-        public DoubleRange ValueRange { get; set; }
+        public DoubleRange ValueRange => DoubleRange.Range(ValueFrom, ValueTo);
 
+        public Double? ValueFrom { get; set; }
+
+        public Double? ValueTo { get; set; }
         /// <summary>
         ///     Gets or sets the alert state filter.
         /// </summary>
