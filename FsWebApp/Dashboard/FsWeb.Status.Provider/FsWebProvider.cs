@@ -327,7 +327,8 @@ namespace FsWeb.Status.Provider
             if (field == null || !field.Equals(newValue))
             {
                 field = newValue;
-                OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+                OnPropertyChanged(propertyName);
+                //OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
             }
         }
 
