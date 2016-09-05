@@ -54,6 +54,9 @@
     <Reference Include="Status.Resources.StatusResources">
       <HintPath>..\Status.Libs.4-2\Status.Resources.StatusResources.dll</HintPath>
     </Reference>
+    <Reference Include="Status.StatusServer.Common">
+      <HintPath>..\Status.Libs.4-2\Status.StatusServer.Common.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xaml" />
@@ -67,6 +70,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="DataItemDescriptions\FolderItemDescription.cs" />
+    <Compile Include="DataItemDescriptions\PropertyDescription.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WebAppConfig.cs" />
     <Compile Include="WebAppExtensions.cs" />
@@ -81,9 +85,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

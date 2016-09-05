@@ -7,6 +7,7 @@ using System.Threading;
 using System.Timers;
 using Foreshow.Helper;
 using FsWeb.Status.Engine;
+using FsWeb.Status.Engine.DataItemDescriptions;
 using FsWeb.Status.Provider.DataItems;
 using log4net;
 using Opc.Ua;
@@ -15,6 +16,7 @@ using Status.DataConnector.Common;
 using Status.DataConnector.Interfaces;
 using Status.Resources.StatusResources;
 using Timer = System.Timers.Timer;
+using System.Windows;
 
 namespace FsWeb.Status.Provider
 {
@@ -48,6 +50,9 @@ namespace FsWeb.Status.Provider
         private uint _updateRate = 10;
         private uint _webApiCacheSec = 19;
         private string _webApiUrl;
+
+        FolderItemDescription _rootFolder = null;
+
         // worker thread
         /// <summary>
         ///     The m_ worker thread.
@@ -264,7 +269,29 @@ namespace FsWeb.Status.Provider
             {
                 return SResult.Good;
             }
+            _rootFolder = WebAppStatusHelper.BrowseFolder();
+
+            // the browse call populates the children of this DataItemDescription async
+            m_WorkerThread = new Thread(new ThreadStart(this.WorkerThreadFunction));
+            m_WorkerThread.Name = "Loading Stock Descriptions";   // looks nice in Output window
+            m_WorkerThread.Start();
+
+
             return SResult.Good;
+        }
+
+        private void WorkerThreadFunction()
+        {
+            Application.Current.Dispatcher.Invoke(
+            System.Windows.Threading.DispatcherPriority.Normal,
+            new Action(
+                delegate ()
+                {
+                    lock (_lockObject)
+                    {
+                        _availableDataItems.Add(_rootFolder);
+                    }
+                }));
         }
 
         public override SResult Subscribe(List<DataItemSubscription> itemSubscriptions)
