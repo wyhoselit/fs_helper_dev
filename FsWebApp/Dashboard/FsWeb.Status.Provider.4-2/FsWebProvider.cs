@@ -273,7 +273,7 @@ namespace FsWeb.Status.Provider
 
             // the browse call populates the children of this DataItemDescription async
             m_WorkerThread = new Thread(new ThreadStart(this.WorkerThreadFunction));
-            m_WorkerThread.Name = "Loading Stock Descriptions";   // looks nice in Output window
+            m_WorkerThread.Name = "Loading WebApi Descriptions";   // looks nice in Output window
             m_WorkerThread.Start();
 
 

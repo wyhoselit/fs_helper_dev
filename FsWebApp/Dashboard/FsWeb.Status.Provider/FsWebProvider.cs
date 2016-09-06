@@ -5,9 +5,12 @@ using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Timers;
+using System.Windows;
+using System.Windows.Threading;
 using Foreshow.Helper;
 using FsWeb.Status.Engine;
 using FsWeb.Status.Provider.DataItems;
+using FsWeb.Status.Provider.Helpers;
 using log4net;
 using Opc.Ua;
 using Status.Common.Diagnostics;
@@ -45,6 +48,7 @@ namespace FsWeb.Status.Provider
         /// </summary>
         private bool _isSuspended;
 
+        private FolderItemDescription _rootFolder;
         private uint _updateRate = 10;
         private uint _webApiCacheSec = 19;
         private string _webApiUrl;
@@ -264,7 +268,28 @@ namespace FsWeb.Status.Provider
             {
                 return SResult.Good;
             }
+            _rootFolder = StatusHelper.BrowseFolder();
+
+            // the browse call populates the children of this DataItemDescription async
+            m_WorkerThread = new Thread(WorkerThreadFunction);
+            m_WorkerThread.Name = "Loading WebApi Descriptions"; // looks nice in Output window
+            m_WorkerThread.Start();
+
             return SResult.Good;
+        }
+
+        private void WorkerThreadFunction()
+        {
+            Application.Current.Dispatcher.Invoke(
+                DispatcherPriority.Normal,
+                new Action(
+                    delegate
+                    {
+                        lock (_lockObject)
+                        {
+                            _availableDataItems.Add(_rootFolder);
+                        }
+                    }));
         }
 
         public override SResult Subscribe(List<DataItemSubscription> itemSubscriptions)

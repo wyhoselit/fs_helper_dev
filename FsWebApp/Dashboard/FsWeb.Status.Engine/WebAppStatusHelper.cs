@@ -28,7 +28,6 @@ namespace FsWeb.Status.Engine
 
         public static FolderItemDescription TopNPerfAnalysisView()
         {
-
             var path = "/sdata/performance/topNPerfAnalysisView?";
             //TopNPerfAnalysisView
             var topNPerfAnalysisView = new FolderItemDescription(
@@ -104,7 +103,6 @@ namespace FsWeb.Status.Engine
                 );
             return topNPerfAnalysisView;
         }
-
 
         public static FolderItemDescription TopNHealthStateAnalysisView()
         {

@@ -101,6 +101,9 @@
     </Compile>
     <Compile Include="DataItems\FsDashboardItem.cs" />
     <Compile Include="FsWebProvider.cs" />
+    <Compile Include="Helpers\FolderItemDescription.cs" />
+    <Compile Include="Helpers\PropertyDescription.cs" />
+    <Compile Include="Helpers\StatusHelper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
