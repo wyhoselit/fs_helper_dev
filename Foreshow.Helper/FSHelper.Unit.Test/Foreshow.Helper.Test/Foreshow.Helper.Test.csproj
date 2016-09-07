@@ -65,6 +65,7 @@
     <Compile Include="HttpClientExtensionsTests.cs" />
     <Compile Include="IEnumerableExtensionsTests.cs" />
     <Compile Include="IntExtensionsTests.cs" />
+    <Compile Include="JsonStatusArray.cs" />
     <Compile Include="JsonExtensionsTests.cs" />
     <Compile Include="ObjectExtensionsTests.cs" />
     <Compile Include="StatisticsExtensionTest.cs" />

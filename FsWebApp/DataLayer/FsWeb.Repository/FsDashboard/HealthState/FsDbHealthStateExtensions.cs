@@ -338,7 +338,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
 
             analysisView.MaintenanceCount =
                 analysisView.FsGroupByViews.Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value);
-
+            
             return analysisView;
         }
 
@@ -389,7 +389,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
             analysisView.AlertSummary = healthState.GetHealthStateSummary();
 
             analysisView.MaintenanceCount = healthState.Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value);
-
+            analysisView.NotAvailableCount = healthState.Count(a => a.IsAvailable.HasValue && a.IsAvailable.Value);
             return analysisView;
         }
     }

@@ -141,6 +141,8 @@ namespace FsWeb.Status.Engine
                         var resultDic = dataItem.Value.ParseObjectProperties();
                         var allValue = new List<string>();
                         object[,] resultArray = null;
+                        object[] result1DArray = null;
+
                         var getValue = new OperationStatus { Status = true };
 
                         foreach (var valueKey in statusUrl.GetValue.Split(","))
@@ -153,6 +155,10 @@ namespace FsWeb.Status.Engine
                                 {
                                     resultArray = thisVal.FromJson<List<object>>()
                                         .To2DArray(statusUrl.GetFields());
+                                }
+                                if (thisVal.StartsWith("{"))
+                                {
+                                    result1DArray = thisVal.To1DArray();
                                 }
                                 allValue.Add(thisVal);
                             }
@@ -168,14 +174,11 @@ namespace FsWeb.Status.Engine
                             }
                         }
                         var returnData = new StatusDataItem {TimeStamp = dataItem.TimeStamp};
-                        if (resultArray.IsNull())
-                        {
-                            returnData.Value = allValue.JoinFormat(" ", "");
-                        }
-                        else
-                        {
-                            returnData.Value = resultArray;
-                        }
+                        returnData.Value = allValue.JoinFormat(" ", "");
+                        if (resultArray.IsNotNull()) returnData.Value = resultArray;
+                        if (result1DArray.IsNotNull()) returnData.Value = result1DArray;
+                        
+                        
 
                         getValue.Data = returnData;
 

@@ -152,6 +152,7 @@ namespace Foreshow.Helper
             JArray jArray = (JArray)item.Value;
 
             paramName = (paramName.Any() ? paramName + splitWith : "") + item.Name;
+            
             jsonKeyValues.Add(paramName, item.Value.ToString());
 
             string currentParamName = paramName; //Need track where we are
@@ -163,10 +164,11 @@ namespace Foreshow.Helper
                     paramName = currentParamName;
 
                     paramName = paramName + "_" + i;
-                    
-                    jsonKeyValues.Add(paramName, jArray.Values().ElementAt(i).ToString());
 
                     var value = jArray[i].ToString();
+
+                    jsonKeyValues.Add(paramName, value.ToString());
+
                     if (value.Substring(0, 1) == "[")
                     {
                         //todo: problem
@@ -349,6 +351,25 @@ namespace Foreshow.Helper
                 case JsonFormatting.None:
                 default:
                     return Formatting.None;
+            }
+        }
+
+        public static object[] To1DArray(this string jsonObject)
+        {
+            return jsonObject.ToJObject().Properties().Select(v => v.Value.ToString()).ToArray();
+        }
+        public static JObject ToJObject(this string valString)
+        {
+            try
+            {
+                return JObject.Parse(valString);
+            }
+            catch (Exception exp)
+            {
+
+                throw new ArgumentOutOfRangeException(
+                    valString.ToJsonNullIgnore() + " cannot convert to JObject."
+                    , exp);
             }
         }
 

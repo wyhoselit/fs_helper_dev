@@ -165,6 +165,31 @@ namespace FsWeb.Status.Engine.Tests
 
         }
 
+        [TestMethod()]
+        public void GetTopNPerfAnalysisViewTopNArrayOneDiemnsionGetFieldsDataTest()
+        {
+            var perfAnalysisView = "/sdata/performance/topNPerfAnalysisView";
+            //healthStateview +=
+            //    "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
+            perfAnalysisView += "?unit=%&page=2&pagesize=10&fields=hostAlias,modificationTime,modificationTimeDisplay,objectName@@TopNArray_0";
+
+            var opStaus = _webHelper.GetData(perfAnalysisView);
+            Assert.AreEqual(true, opStaus.Status);
+
+
+            var dataitem = opStaus.Data as StatusDataItem;
+
+            var jsonObject = (object[])dataitem.Value;
+
+
+            foreach (var obj in jsonObject)
+            {
+                Console.WriteLine(obj.ToJson());
+            }
+
+            Console.WriteLine(jsonObject[0]);
+            Console.WriteLine(jsonObject[1]);
+        }
 
         [TestMethod()]
         public void GetTopNPerfAnalysisViewFormulaGetDataTest()

@@ -50,6 +50,8 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public int MaintenanceCount { get; set; } = 0;
 
+        public int NotAvailableCount { get; set; } = 0;
+
         /// <summary>
         ///     Gets or sets the total count.
         /// </summary>
