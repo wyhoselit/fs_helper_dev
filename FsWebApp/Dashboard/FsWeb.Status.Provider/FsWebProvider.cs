@@ -89,6 +89,7 @@ namespace FsWeb.Status.Provider
             {
                 if (value > 0)
                 {
+                    webAppHelper.CacheTime = TimeSpan.FromSeconds(_webApiCacheSec);
                     SetPropertyField("WebApiCacheSec", ref _webApiCacheSec, value);
                 }
                 else
@@ -123,19 +124,23 @@ namespace FsWeb.Status.Provider
         public string WebApiUrl
         {
             get { return _webApiUrl; }
-            set { SetPropertyField("WebApiUrl", ref _webApiUrl, value); }
+            set {
+                webAppHelper.BaseUrl = value;
+                SetPropertyField("WebApiUrl", ref _webApiUrl, value); }
         }
 
         public bool ForceUpdate
         {
             get { return _forceUpdate; }
-            set { SetPropertyField("ForceUpdate", ref _forceUpdate, value); }
+            set {
+                webAppHelper.ForceUpdate = value;
+                SetPropertyField("ForceUpdate", ref _forceUpdate, value); }
         }
 
         private void FsWebProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
-            webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec);
-            webAppHelper.ForceUpdate = _forceUpdate;
+            //webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec);
+            //webAppHelper.ForceUpdate = _forceUpdate;
         }
 
         private void _timer_Elapsed(object sender, ElapsedEventArgs e)

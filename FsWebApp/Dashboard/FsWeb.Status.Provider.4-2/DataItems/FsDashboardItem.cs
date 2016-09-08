@@ -54,7 +54,7 @@ namespace FsWeb.Status.Provider.DataItems
 
                 if (opData == null || !opData.Status)
                 {
-                    Logger.Warn("cannot get ".Add(Id, opData.ToJsonNullIgnore()));
+                    Logger.WarnFormat("UpdateData: cannot get {0}: {1} ",Id, opData.ToJsonNullIgnore() );
                     return isModified;
                 }
                 //Logger.Debug("check this:" + this.ToJson());
@@ -65,13 +65,13 @@ namespace FsWeb.Status.Provider.DataItems
                     dataItem = opData.Data as StatusDataItem;
                     if (dataItem.IsNull())
                     {
-                        Logger.Warn("No dataItem :".Add(opData.ToJsonNullIgnore()));
+                        Logger.WarnFormat("UpdateData: No dataItem :{0}", opData.ToJsonNullIgnore());
                         return isModified;
                     }
                 }
                 catch (Exception exp)
                 {
-                    Logger.Error("Get Data Error".Add(opData.ToJsonNullIgnore()), exp);
+                    Logger.Error("UpdateData: Get Data Error".Add(opData.ToJsonNullIgnore()), exp);
                 }
 
                 //// getdata;
@@ -99,7 +99,8 @@ namespace FsWeb.Status.Provider.DataItems
 
                 if (isModified)
                 {
-                    Logger.Debug("Value Update for ".Add(Id, dataItemJson.TruncStringWithLast(500, 50)));
+                    //Logger.Debug($"Alway Update: {_webAppHelper.ForceUpdate}");
+                    Logger.DebugFormat("Value Update for {0}:{1}", Id, dataItemJson.TruncStringWithLast(500, 50));
                 }
                 Value = dataItem.Value;
                 //this.DisplayName = dataItem.DisplayName;
@@ -112,9 +113,12 @@ namespace FsWeb.Status.Provider.DataItems
             }
             catch (Exception exp)
             {
+
+                Logger.Error($"FsWebProvider : {_webAppHelper.ToJson()}");
+
                 // this.Value = typeObject;
                 Logger.Error(
-                    "Get value Error:".Add(
+                    "Get value Error: ".Add(
                         exp.Message,
                         //dashboardRepo.Configuration.ToJsonNullIgnore(JsonFormatting.Indented),
                         "Id: " + Id),

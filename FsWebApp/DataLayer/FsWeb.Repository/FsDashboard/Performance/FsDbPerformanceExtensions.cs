@@ -276,7 +276,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     dbPerformance.OrderBy(t => t.ModificationTime).Last().ModificationTime);
             //analysisView.HealthStateSummary
             analysisView.MaintenanceCount = dbPerformance.Count(m => m.InMaintenance.HasValue && m.InMaintenance.Value);
-            analysisView.NotAvailableCount = dbPerformance.Count(a => a.IsAvailable.HasValue && a.IsAvailable.Value);
+            analysisView.NotAvailableCount = dbPerformance.Count(a => a.IsAvailable.HasValue && !a.IsAvailable.Value);
             return analysisView;
         }
 

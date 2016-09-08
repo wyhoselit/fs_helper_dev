@@ -62,7 +62,7 @@ namespace FsWeb.Status.Engine
             }
         }
 
-        public bool ForceUpdate = false;
+        public bool ForceUpdate { get; set; } = false;
 
         public TimeSpan CacheTime
         {
