@@ -1,3 +1,6 @@
+2016-09-08T15:42:38+08:00 :: (Issue #442) :  FsWeb.Status.Provider (Issue #519) :  FsWebApp RC 2 Fixed for not available count fixed provider value not update(ForceUpdate)  
+2016-09-07T16:42:43+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider + one dimension array , not work with html5  
+2016-09-06T11:50:24+08:00 :: (Issue #519) :  FsWebApp RC 2  
 2016-09-06T11:49:56+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider + Status Browse for topN(Perf/State)  
 2016-09-05T17:44:13+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider add Status Browse sample.  
 2016-09-05T14:10:25+08:00 :: (Issue #519) :  FsWebApp RC 2 Bugs Fixed for Status Provider detect Property Changed  
