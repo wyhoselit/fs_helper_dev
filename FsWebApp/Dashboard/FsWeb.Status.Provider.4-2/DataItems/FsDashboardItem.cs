@@ -54,7 +54,9 @@ namespace FsWeb.Status.Provider.DataItems
 
                 if (opData == null || !opData.Status)
                 {
-                    Logger.WarnFormat("UpdateData: cannot get {0}: {1} ",Id, opData.ToJsonNullIgnore() );
+                    Logger.WarnFormat("UpdateData: cannot get {0}: return {1}",
+                        Id,
+                        opData.ToJsonNullIgnore());
                     return isModified;
                 }
                 //Logger.Debug("check this:" + this.ToJson());
@@ -74,24 +76,20 @@ namespace FsWeb.Status.Provider.DataItems
                     Logger.Error("UpdateData: Get Data Error".Add(opData.ToJsonNullIgnore()), exp);
                 }
 
-                //// getdata;
-                //var thisVal = this.dashboardRepo.GetDashboardDataItem(Id);
-                //if (thisVal.IsNull() || thisVal.Value.IsNull())
-                //{
-                //    Logger.Warn("No Value return".Add(thisVal, this.Id));
-                //    return isModified;
-                //}
-                ////todo: need onvalue change property
+                if (_webAppHelper.ForceUpdate)
+                {
+                    Value = dataItem?.Value;
+                    TimeStamp = DateTime.Now;
+                    Logger.DebugFormat("UpdateData: Value Always Update: {0}({1})", Id,
+                        Value.ToJsonNullIgnore().TruncStringWithLast(100, 30));
 
-                //demo
+                    return true;
+                }
 
-                //if (!this.TimeStamp.IsEqual(dataItem.TimeStamp))
-                //{
-                //    isModified = true;
-                //}
-                var dataItemJson = dataItem.Value.ToJsonNullIgnore();
-                var currentJson = Value.ToJsonNullIgnore();
-                if (currentJson.HashSha1() != dataItemJson.HashSha1())
+                var dataItemJson = dataItem?.Value.ToJsonNullIgnore();
+                //var currentJson = Value.ToJsonNullIgnore();
+                //currentJson.HashSha1() != dataItemJson.HashSha1()
+                if (TimeStamp != dataItem?.TimeStamp || !Value.ToJsonNullIgnore().FastCompare(dataItemJson, true) )
                 {
                     //Logger.Debug(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
                     isModified = true;
@@ -100,28 +98,25 @@ namespace FsWeb.Status.Provider.DataItems
                 if (isModified)
                 {
                     //Logger.Debug($"Alway Update: {_webAppHelper.ForceUpdate}");
-                    Logger.DebugFormat("Value Update for {0}:{1}", Id, dataItemJson.TruncStringWithLast(500, 50));
+                    Logger.DebugFormat("Value Update for {0}:{1}({2})",
+                        Id,
+                        dataItem?.TimeStamp.ToString("dd HH:mm"),
+                        dataItemJson.TruncStringWithLast(200, 50));
                 }
+
+
                 Value = dataItem.Value;
-                //this.DisplayName = dataItem.DisplayName;
-                //demo if same datetime not update value.
-                TimeStamp = DateTime.Now; //dataItem.TimeStamp;
-                //todo: no value change ?
-                //return isModified;
-                
-                return _webAppHelper.ForceUpdate || isModified ;
+                TimeStamp = dataItem.TimeStamp;
+
+                return isModified;
             }
             catch (Exception exp)
             {
-
                 Logger.Error($"FsWebProvider : {_webAppHelper.ToJson()}");
 
                 // this.Value = typeObject;
                 Logger.Error(
-                    "Get value Error: ".Add(
-                        exp.Message,
-                        //dashboardRepo.Configuration.ToJsonNullIgnore(JsonFormatting.Indented),
-                        "Id: " + Id),
+                    $"UpdateData: Error(Id: {Id})  ",
                     exp);
             }
 

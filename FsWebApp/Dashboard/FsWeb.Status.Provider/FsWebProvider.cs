@@ -124,17 +124,21 @@ namespace FsWeb.Status.Provider
         public string WebApiUrl
         {
             get { return _webApiUrl; }
-            set {
+            set
+            {
                 webAppHelper.BaseUrl = value;
-                SetPropertyField("WebApiUrl", ref _webApiUrl, value); }
+                SetPropertyField("WebApiUrl", ref _webApiUrl, value);
+            }
         }
 
         public bool ForceUpdate
         {
             get { return _forceUpdate; }
-            set {
+            set
+            {
                 webAppHelper.ForceUpdate = value;
-                SetPropertyField("ForceUpdate", ref _forceUpdate, value); }
+                SetPropertyField("ForceUpdate", ref _forceUpdate, value);
+            }
         }
 
         private void FsWebProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)

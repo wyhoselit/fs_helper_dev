@@ -25,9 +25,8 @@ using Microsoft.Win32;
 
 namespace Foreshow.Helper
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -40,6 +39,19 @@ namespace Foreshow.Helper
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static bool FastCompare(this string val, string compareTo, bool caseSensitive = false)
+        {
+            if (val.IsNull() && compareTo.IsNull()) return true;
+            if (val.IsNull() || compareTo.IsNull()) return false;
+
+            //http://cc.davelozinski.com/c-sharp/fastest-way-to-compare-strings
+            //http://cc.davelozinski.com/c-sharp/fastest-collection-for-string-lookups
+            //This method performs a case-sensitive comparison using ordinal sort rules.For more information about word, string, and ordinal sorts, see System.Globalization.CompareOptions.To perform a case-insensitive comparison using ordinal sort rules, call the Compare(String, String, StringComparison) method with the comparisonType argument set to StringComparison.OrdinalIgnoreCase.
+            if (caseSensitive)
+                return string.CompareOrdinal(val, compareTo) == 0;
+            return string.Equals(val, compareTo, StringComparison.OrdinalIgnoreCase);
+        }
 
         public static string UrlUnescape(this string val)
         {
@@ -1167,7 +1179,8 @@ namespace Foreshow.Helper
         /// <param name="type">
         ///     The type.
         /// </param>
-        /// <param name="rateBy">1024
+        /// <param name="rateBy">
+        ///     1024
         ///     The rate by.
         /// </param>
         /// <param name="round">2</param>
@@ -1180,7 +1193,7 @@ namespace Foreshow.Helper
             string type = "b/s",
             double rateBy = 1024,
             int round = 2,
-            string format="#")
+            string format = "#")
         {
             try
             {
