@@ -1,3 +1,4 @@
+2016-09-13T13:20:18+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider improve status update check time and string compare  
 2016-09-08T15:43:10+08:00 :: (Issue #519) :  FsWebApp RC 2  
 2016-09-08T15:42:38+08:00 :: (Issue #442) :  FsWeb.Status.Provider (Issue #519) :  FsWebApp RC 2 Fixed for not available count fixed provider value not update(ForceUpdate)  
 2016-09-07T16:42:43+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider + one dimension array , not work with html5  
@@ -26,5 +27,3 @@
 2016-08-24T14:29:01+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #485) :  WebApi Bugs + return RequestConfig + bugs fixed replace before sort for some case need to sort replaced string.  
 2016-08-19T10:33:13+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #451) :  Scom.Repo.HealthState Remove Healthstate Raw. may be performance issues  
 2016-08-16T16:47:31+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 bugs fixed more readable information. stop updating when error > 30  
-2016-08-11T11:59:57+08:00 :: (Issue #520) :  FsWebApp-Next + UpdateTime (Issue #519) :  FsWebApp RC 2 + AnalysisValueColor + auto refresh (Issue #451) :  Scom.Repo.HealthState + scom HealthState raw data  
-             * bugs fixed 
