@@ -406,7 +406,11 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\Logs\*.log"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\de"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
 
-xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp"</PostBuildEvent>
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp"
+
+del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\\Packages\FsWebApp.zip"
+"D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip -w $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage
+</PostBuildEvent>
   </PropertyGroup>
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Import Project="..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets" Condition="Exists('..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets')" />
@@ -422,7 +426,7 @@ xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(Solutio
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
+      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

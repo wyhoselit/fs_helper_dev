@@ -25,6 +25,9 @@ namespace FSHelper.Scom.Repository
         }
 
         public DbSet<ScomDbManagedEntityGenericView> ManagedEntityGenericViews { get; set; }
+
+        public DbSet<ScomDbRelationshipGenericView> RelationshipGenericViews { get; set; }
+
         public DbSet<ScomDbPerformanceCounterView> PerformanceCounterViews { get; set; }
         public DbSet<ScomDbPerformanceCounter> PerformanceCounters { get; set; }
         public DbSet<ScomDbPerformanceSource> PerformanceSources { get; set; }

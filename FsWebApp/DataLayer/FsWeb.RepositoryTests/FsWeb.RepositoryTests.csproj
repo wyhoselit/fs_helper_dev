@@ -181,6 +181,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <None Include="app.config" />
     <None Include="packages.config" />
     <Compile Include="WebAppRepo.SitescopeTests.cs" />
   </ItemGroup>

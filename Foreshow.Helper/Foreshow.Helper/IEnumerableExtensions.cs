@@ -7,22 +7,22 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Linq.Dynamic;
+using System.Linq.Expressions;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using log4net;
+
 namespace Foreshow.Helper
 {
     #region
 
-    using System;
-    using System.Collections;
-    using System.Collections.Generic;
-    using System.Dynamic;
-    using System.Globalization;
-    using System.Linq;
-    using System.Linq.Dynamic;
-    using System.Linq.Expressions;
-    using System.Reflection;
-    using System.Text.RegularExpressions;
-
-    using log4net;
+    
 
     #endregion
 
@@ -37,10 +37,87 @@ namespace Foreshow.Helper
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private static readonly MethodInfo OrderByMethod =
-                    typeof(Queryable).GetMethods()
-                        .Where(method => method.Name == "OrderBy")
-                        .Where(method => method.GetParameters().Length == 2)
-                        .Single();
+            typeof (Queryable).GetMethods()
+                .Where(method => method.Name == "OrderBy")
+                .Where(method => method.GetParameters().Length == 2)
+                .Single();
+
+        /// <summary>
+        /// IEnumerable<MyNode> tree = ....
+        /// var res = tree.Flatten(node => node.Elements);
+        /// </summary>
+        /// <typeparam name="T"></typeparam>
+        /// <param name="items"></param>
+        /// <param name="getChildren"></param>
+        /// <returns></returns>
+        public static IEnumerable<T> Flatten<T>(
+        this IEnumerable<T> items,
+        Func<T, IEnumerable<T>> getChildren)
+        {
+            //http://stackoverflow.com/questions/11830174/how-to-flatten-tree-via-linq
+            var stack = new Stack<T>();
+            foreach (var item in items)
+                stack.Push(item);
+
+            while (stack.Count > 0)
+            {
+                var current = stack.Pop();
+                yield return current;
+
+                var children = getChildren(current);
+                if (children == null) continue;
+
+                foreach (var child in children)
+                    stack.Push(child);
+            }
+        }
+
+        public static IEnumerable<T> Expand<T>(
+        this IEnumerable<T> source, Func<T, IEnumerable<T>> elementSelector)
+        {
+            var stack = new Stack<IEnumerator<T>>();
+            var e = source.GetEnumerator();
+            try
+            {
+                while (true)
+                {
+                    while (e.MoveNext())
+                    {
+                        var item = e.Current;
+                        yield return item;
+                        var elements = elementSelector(item);
+                        if (elements == null) continue;
+                        stack.Push(e);
+                        e = elements.GetEnumerator();
+                    }
+                    if (stack.Count == 0) break;
+                    e.Dispose();
+                    e = stack.Pop();
+                }
+            }
+            finally
+            {
+                e.Dispose();
+                while (stack.Count != 0) stack.Pop().Dispose();
+            }
+        }
+
+        public static IEnumerable<Tuple<T, int>> FlattenWithLevel<T>(
+            this IEnumerable<T> items,
+            Func<T, IEnumerable<T>> getChilds)
+        {
+            var stack = new Stack<Tuple<T, int>>();
+            foreach (var item in items)
+                stack.Push(new Tuple<T, int>(item, 1));
+
+            while (stack.Count > 0)
+            {
+                var current = stack.Pop();
+                yield return current;
+                foreach (var child in getChilds(current.Item1))
+                    stack.Push(new Tuple<T, int>(child, current.Item2 + 1));
+            }
+        }
 
         /// <summary>
         /// </summary>
@@ -70,7 +147,7 @@ namespace Foreshow.Helper
             // order, otherwise results will come out sorted by the last 
             // item in the string first!
 
-            IQueryable<T> result = source;
+            var result = source;
             foreach (var s in lstSort.Reverse())
             {
                 try
@@ -106,10 +183,10 @@ namespace Foreshow.Helper
             {
                 throw new ArgumentNullException("source");
             }
-            var listToReturn = new List<Object>();
+            var listToReturn = new List<object>();
 
             var enumerable = source as List<T> ?? source.ToList();
-            var typeProperty = typeof(T).GetProperties().Select(s => s.Name).ToArray();
+            var typeProperty = typeof (T).GetProperties().Select(s => s.Name).ToArray();
             if (lstOfFields.IsNull() || !lstOfFields.Any())
             {
                 lstOfFields = typeProperty.OrderBy(s => s).ToArray();
@@ -177,14 +254,14 @@ namespace Foreshow.Helper
         public static IQueryable<TSource> OrderByProperty<TSource>(this IQueryable<TSource> source, string propertyName)
         {
             //http://stackoverflow.com/questions/2841585/create-linq-to-entities-orderby-expression-on-the-fly
-            ParameterExpression parameter = Expression.Parameter(typeof(TSource), "posting");
+            var parameter = Expression.Parameter(typeof (TSource), "posting");
             Expression orderByProperty = Expression.Property(parameter, propertyName);
 
-            LambdaExpression lambda = Expression.Lambda(orderByProperty, parameter);
+            var lambda = Expression.Lambda(orderByProperty, parameter);
             Logger.Debug("lambda: ".Add(lambda));
-            MethodInfo genericMethod = OrderByMethod.MakeGenericMethod(typeof(TSource), orderByProperty.Type);
-            object ret = genericMethod.Invoke(null, new object[] { source, lambda });
-            return (IQueryable<TSource>)ret;
+            var genericMethod = OrderByMethod.MakeGenericMethod(typeof (TSource), orderByProperty.Type);
+            var ret = genericMethod.Invoke(null, new object[] {source, lambda});
+            return (IQueryable<TSource>) ret;
         }
 
         /// <summary>
@@ -210,23 +287,23 @@ namespace Foreshow.Helper
             var itemCounter = 0;
             enumerable.ForEach(
                 item =>
+                {
+                    var pCount = 0;
+                    var dataDic = item.ParseObjectProperties();
+
+                    foreach (var property in fields)
                     {
-                        var pCount = 0;
-                        var dataDic = item.ParseObjectProperties();
-
-                        foreach (var property in fields)
+                        object thisValue = null;
+                        if (dataDic.ContainsKey(property))
                         {
-                            object thisValue = null;
-                            if (dataDic.ContainsKey(property))
-                            {
-                                thisValue = dataDic[property];
-                            }
-                            array[itemCounter, pCount] = thisValue;
-                            pCount++;
+                            thisValue = dataDic[property];
                         }
+                        array[itemCounter, pCount] = thisValue;
+                        pCount++;
+                    }
 
-                        itemCounter++;
-                    });
+                    itemCounter++;
+                });
 
             return array;
         }
@@ -247,13 +324,13 @@ namespace Foreshow.Helper
                 throw new ArgumentNullException("source");
             }
 
-            int max = source.Select(l => l).Max(l => l.Count());
+            var max = source.Select(l => l).Max(l => l.Count());
 
             var result = new T[source.Count, max];
 
-            for (int i = 0; i < source.Count; i++)
+            for (var i = 0; i < source.Count; i++)
             {
-                for (int j = 0; j < source[i].Count(); j++)
+                for (var j = 0; j < source[i].Count(); j++)
                 {
                     result[i, j] = source[i][j]; //(source[i][j]).IsNull() ? string.Empty.Convert<T>() : 
                 }
@@ -289,23 +366,23 @@ namespace Foreshow.Helper
 
             enumerable.ForEach(
                 item =>
+                {
+                    var pCount = 0;
+                    var dataDic = item.ParseObjectProperties();
+
+                    foreach (var property in fields)
                     {
-                        var pCount = 0;
-                        var dataDic = item.ParseObjectProperties();
-
-                        foreach (var property in fields)
+                        var thisValue = string.Empty;
+                        if (dataDic.ContainsKey(property))
                         {
-                            var thisValue = string.Empty;
-                            if (dataDic.ContainsKey(property))
-                            {
-                                thisValue = dataDic[property];
-                            }
-                            array[itemCounter, pCount] = thisValue;
-                            pCount++;
+                            thisValue = dataDic[property];
                         }
+                        array[itemCounter, pCount] = thisValue;
+                        pCount++;
+                    }
 
-                        itemCounter++;
-                    });
+                    itemCounter++;
+                });
             return array;
         }
 

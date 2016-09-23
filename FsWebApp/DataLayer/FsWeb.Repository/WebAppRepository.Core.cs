@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Data.SQLite;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using Foreshow.Helper;
@@ -9,6 +10,7 @@ using Foreshow.Helper.Model;
 using Foreshow.Helper.Repository;
 using Foreshow.Helper.Repository.Entity;
 using FsWeb.Models;
+using FsWeb.Repository.Configuration;
 using log4net;
 
 namespace FsWeb.Repository
@@ -21,6 +23,8 @@ namespace FsWeb.Repository
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly IAmbientDbContextLocator _ambientDbContextLocator;
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
+
+        public static int RequiredDatabaseVersion = 1;
 
         #region ctor Init
 
@@ -48,8 +52,45 @@ namespace FsWeb.Repository
                 );
             // AutoMapperConfiguration.Configuration();
             _configuration = configuration;
+            DbMigrate();
         }
+         
+        private void DbMigrate()
+        {
+            lock (CacheLockObject)
+            {
+                //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/
+                //Logger.Debug("DbMigrate: Called");
+                
+                    var currentVersion = 0;
+                var schemaInfo = DataContext.SchemaInfoes;
+                    if (schemaInfo.Any() )
+                    {
+                        currentVersion = schemaInfo.Max(x => x.Version);
+                    }
+                    var sqliteHelper = new WebAppContextHelper();
+                    while (currentVersion < RequiredDatabaseVersion)
+                    {
+                        Logger.DebugFormat("DbMigrate: Run current Ver: {0}", currentVersion);
+                        currentVersion++;
+                        foreach (var migration in sqliteHelper.Migrations[currentVersion])
+                        {
+                            try
+                            {
+                                Logger.DebugFormat("DbMigrate: Run Migration: {0}", migration);
+                                DataContext.Database.ExecuteSqlCommand(migration);
+                            }
+                            catch (Exception exp)
+                            {
+                                Logger.Error("DbMigrate: Run Migration: Error{0}", exp);
+                            }
 
+                        }
+                    DataContext.SchemaInfoes.Add(new SchemaInfo { Version = currentVersion });
+                    DataContext.SaveChanges();
+                    }
+            }
+        }
 
         public OperationStatus SaveDbChanges()
         {

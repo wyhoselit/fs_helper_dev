@@ -37,6 +37,7 @@
         private bool _collectAlert;
 
         private DateTime _lastUpdateTime;
+        private string _scomWebUrl;
 
         [Key]
         public int Id { get; set; }
@@ -99,6 +100,18 @@
             set
             {
                 this.SetPropertyField("ScomDbPassword", ref this._scomDbPassword, value);
+            }
+        }
+
+        public string ScomWebUrl
+        {
+            get
+            {
+                return this._scomWebUrl;
+            }
+            set
+            {
+                this.SetPropertyField("ScomWebUrl", ref this._scomWebUrl, value);
             }
         }
 

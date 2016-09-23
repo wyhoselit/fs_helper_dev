@@ -1,4 +1,7 @@
-﻿namespace FSHelper.Scom.Repository
+﻿using System.Data.Entity;
+using CsQuery.ExtensionMethods;
+
+namespace FSHelper.Scom.Repository
 {
     #region
 
@@ -15,6 +18,105 @@
 
     public partial class ScomRepository
     {
+        
+        public IEnumerable<ScomDbRelationshipGenericView> GetAllParent(List<ScomDbRelationshipGenericView> allRelation,
+            ScomDbRelationshipGenericView currentRoot)
+        {
+            var stack = new Stack<ScomDbRelationshipGenericView>();
+            stack.Push(currentRoot);
+
+            while (stack.Count > 0)
+            {
+                var current = stack.Pop();
+                yield return current;
+                var parents = allRelation.Where(w => w.TargetObjectId == current.SourceObjectId);
+                if(parents == null || !parents.Any()) continue; 
+
+                foreach (var parent in parents)
+                {
+                    foreach (var thisParent in GetAllParent(allRelation, parent))
+                    {
+                            stack.Push(thisParent);
+                    }
+                }
+            }
+        } 
+
+        public async Task<IEnumerable<ScomDbTopLevelHostGroupView> >GetTopLevelHostGroupsAsync()
+        {
+            
+                //return _cacheData.GetOrSet(
+                //    () =>
+                //        {
+                try
+                {
+                    var allGroup =await DataContext.RelationshipGenericViews
+                         .Where(w => w.IsDeleted == false)
+                         .Where(w => w.SourceObjectFullName.Contains("group")
+                          || w.SourceObjectFullName.Contains("UINameSpace"))
+                         .ToListAsync();
+               
+                var topGroupView = allGroup.Select(currentRoot => new ScomDbTopLevelHostGroupView
+                {
+                    TopLevelHostId = currentRoot.TargetObjectId, GroupList = GetAllParent(allGroup, currentRoot).Select(s => s.SourceObjectDisplayName).ToList()
+                }).ToList();
+
+
+                    return topGroupView.GroupBy(g => g.TopLevelHostId)
+                        .Select(t =>
+                        new ScomDbTopLevelHostGroupView()
+                        {
+                            TopLevelHostId = t.Key,
+                            Groups = t.SelectMany(s => s.GroupList).Distinct().JoinFormat(";","")
+                            
+                        }
+
+
+                        );
+                ////recursion lambda
+                // http://testasoftware.com/steve/blog/recursion-using-c-lambda-expressions
+                //Action<ScomDbRelationshipGenericView> traverseAction = null;
+                //traverseAction = (current) =>
+                //{
+                //    // do with node
+
+                //    allGroup.Where(w => w.TargetObjectId == current.SourceObjectId)
+                //    .ForEach(traverseAction);
+                //};
+
+                //return allGroup.GroupBy(g => g.TargetObjectId)
+                //    .Select(t => new ScomDbTopLevelHostGroupView()
+                //    {
+                //        TopLevelHostId = t.Key,
+                //        GroupList = allGroup.traverseAction(t.First())
+                //    });
+
+
+                //return
+                //     allGroup
+                //         .GroupBy(g => g.TargetObjectId)
+                //             .Select(
+                //                 t =>
+                //                 new ScomDbTopLevelHostGroupView
+                //                 {
+                //                     TopLevelHostId = t.Key,
+                //                     Groups =
+                //                             t.Select(s => s.SourceObjectDisplayName)
+                //                             .JoinFormat(";", "")
+                //                 })
+                //             ;
+                }
+                catch (Exception exp)
+                {
+                    Logger.Error("GetTopLevelHostGroups", exp);
+                    return new List<ScomDbTopLevelHostGroupView>();
+                }
+                //    },
+                //this.GetType().FullName + GetSqlConnectionString,
+                //_cacheTimeSpan);
+            
+        }
+
         public IEnumerable<ScomDbTopLevelHostGroupView> GetTopLevelHostGroups
         {
             get
@@ -24,8 +126,14 @@
                 //        {
                 try
                 {
-                    return
-                        GetRelationshipGenericViews.GroupBy(g => g.TargetObjectId)
+                   var allGroup =  DataContext.RelationshipGenericViews
+                        .Where(w => w.IsDeleted == false)
+                        .Where(w => w.SourceObjectFullName.Contains("group")
+                         || w.SourceObjectFullName.Contains("UINameSpace"))
+                        .ToList();
+                   return
+                        allGroup
+                        .GroupBy(g => g.TargetObjectId)
                             .Select(
                                 t =>
                                 new ScomDbTopLevelHostGroupView
@@ -63,6 +171,8 @@
                 //{
                 // Your LINQ to SQL query goes here
 
+
+                //cannot get sub-group info
                 string mgVersion = DataContext.MomManagementGroupInfo.Select(v => v.DBVersion).FirstOrDefault();
 
                 try

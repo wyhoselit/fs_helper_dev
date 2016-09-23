@@ -93,10 +93,12 @@ namespace FSHelper.Scom.Repository
                         var scomPerfResult = await scomQuery.ToListAsync();
                         if (scomPerfResult.IsNotNull() && scomPerfResult.Any())
                         {
+                            var getTopGroups = await GetTopLevelHostGroupsAsync();
+
                             var perfData = (from perf in scomPerfResult
                                 join r in GetRuleViews on perf.RuleId equals r.Id into tr
                                 from r in tr.DefaultIfEmpty()
-                                join g in GetTopLevelHostGroups on perf.TopLevelHostEntityId equals g.TopLevelHostId
+                                join g in getTopGroups on perf.TopLevelHostEntityId equals g.TopLevelHostId
                                     into gtmp
                                 from g in gtmp.DefaultIfEmpty()
                                 //where r.Enabled == 4

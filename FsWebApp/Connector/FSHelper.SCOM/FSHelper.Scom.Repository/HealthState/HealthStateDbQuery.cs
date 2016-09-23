@@ -90,8 +90,10 @@ namespace FSHelper.Scom.Repository
                     var scomResult = await scomQuery.ToListAsync();
                     if (scomResult.IsNotNull() && scomResult.Any())
                     {
+                        var getTopGroups = await GetTopLevelHostGroupsAsync();
+
                         var stateData = (from state in scomResult
-                            join g in GetTopLevelHostGroups on state.TopLevelHostEntityId equals
+                            join g in getTopGroups on state.TopLevelHostEntityId equals
                                 g.TopLevelHostId into gtmp
                             from g in gtmp.DefaultIfEmpty()
                             select ((Func<ScomHealthStateDataView>) (() =>

@@ -136,7 +136,7 @@
     <Compile Include="Netiq\WebAppRepository.Netiq.Scope.cs" />
     <Compile Include="Plugins\TStartelExtensions.cs" />
     <Compile Include="Scom\Helpers\ScomEngine.cs" />
-    <Compile Include="Helpers\WebAppContextHelper.cs" />
+    <Compile Include="Configuration\WebAppContextHelper.cs" />
     <Compile Include="IFsDashboardRepository.cs" />
     <Compile Include="FsDashboard\IWebAppRepository.FsDashboard.cs" />
     <Compile Include="Nagios\IWebAppRepository.Nagios.cs" />

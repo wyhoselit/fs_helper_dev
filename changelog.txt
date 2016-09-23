@@ -1,3 +1,4 @@
+2016-09-13T13:46:57+08:00 :: (Issue #519) :  FsWebApp RC 2  
 2016-09-13T13:20:18+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider improve status update check time and string compare  
 2016-09-08T15:43:10+08:00 :: (Issue #519) :  FsWebApp RC 2  
 2016-09-08T15:42:38+08:00 :: (Issue #442) :  FsWeb.Status.Provider (Issue #519) :  FsWebApp RC 2 Fixed for not available count fixed provider value not update(ForceUpdate)  
