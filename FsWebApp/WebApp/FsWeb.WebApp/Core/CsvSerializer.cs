@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
 using log4net;
@@ -26,15 +25,15 @@ namespace fsWeb.WebApp.Core
             try
             {
                 var token = JToken.Parse(model.ToJson());
-                if(token is JArray)
+                if (token is JArray)
                 {
                     using (var writer = new StreamWriter(new UnclosableStreamWrapper(outputStream)))
                     {
-                       //https://github.com/ServiceStack/ServiceStack.Text
+                        //https://github.com/ServiceStack/ServiceStack.Text
                         ServiceStack.Text.CsvSerializer.SerializeToWriter(model, writer);
                     }
-
-                } else if(token is JObject)
+                }
+                else if (token is JObject)
                 {
                     var csvData = model.ToJson().ToNestJsonObjectCsv();
 
@@ -42,16 +41,14 @@ namespace fsWeb.WebApp.Core
                     {
                         writer.Write(csvData);
                         //writer.Flush();
-                       
+
                         //ServiceStack.Text.CsvSerializer.SerializeToWriter(csvData, writer);
                     }
                 }
-
-                
             }
             catch (Exception exp)
             {
-                Logger.Error("CSv Serialize Error", exp);
+                Logger.Error("CSV Serialize Error", exp);
             }
         }
 

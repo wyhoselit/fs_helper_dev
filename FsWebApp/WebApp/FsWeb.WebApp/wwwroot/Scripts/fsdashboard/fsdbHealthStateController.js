@@ -63,6 +63,7 @@
             { field: "sourceConnector", title: "Connector ID", show: false, getValue: DirectValue },
             { field: "inMaintenance", title: "In Maintenance", show: false, getValue: DirectValue },
             { field: "isAvailable", title: "Is Available", show: false, getValue: DirectValue },
+            { field: "url", title: "Url", show: false, getValue: renderedUrl },
 //"isHidden": true,
 //"visibility": "Collapsed",
 //"opacity": 0,
@@ -79,8 +80,17 @@
 //"url": "",
         ];
         vm.move = move;
+        ////
 
-        //////////
+        function renderedUrl($scope, row) {
+            //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+            //debugger;
+            if (angular.isUndefined(row[this.field]) || row[this.field] == null)
+                return "";
+
+            return "<a href ='" + row[this.field]  + "' target=_blank>Url</a>";
+        }
+
         function DirectValue($scope, row) {
 
             var val = (angular.isUndefined(row[this.field]) || row[this.field] == null) ? "" : row[this.field];

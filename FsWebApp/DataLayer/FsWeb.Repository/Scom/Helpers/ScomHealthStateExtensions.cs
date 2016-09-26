@@ -113,6 +113,9 @@ namespace FsWeb.Repository.Scom.Helpers
             var topHost = (scomView.TopLevelHostDisplayName.Match("Microsoft.SystemCenter"))
                 ? scomView.EntityDisplayName
                 : scomView.TopLevelHostDisplayName;
+            var mViewUrl = "";
+            if(!config.ScomWebUrl.IsEmpty())
+                mViewUrl = config.ScomWebUrl.Replace("/OperationsManager/", "/MonitoringView/ResultViews/ViewTypeHealthExplorer.aspx?targetId=");
 
             return new FsDbHealthState
             {
@@ -134,7 +137,8 @@ namespace FsWeb.Repository.Scom.Helpers
                 Value = scomView.EntityHealthState,
                 ModificationTime = scomView.LastModified,
                 UpdateTime = DateTime.Now,
-                SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId()
+                SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId(),
+                Url =  mViewUrl + scomView.ManagedEntityId 
             };
         }
 

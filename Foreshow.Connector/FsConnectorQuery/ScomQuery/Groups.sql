@@ -6,32 +6,87 @@ select * from basemanagedentity
 
 --Groups Section:
 
+SELECT *
+FROM RelationshipGenericView 
+WHERE 
+ (IsDeleted = 0 AND 
+  ( SourceObjectFullName like '%Group'
+	OR SourceObjectFullName like 'UINameSpace%'
+  )
+   )
+ AND
+targetobjectdisplayname = 'RD-HV01.FSRD.Foreshow' 
 
+SELECT 
+    [Extent1].[Id] AS [Id], 
+    [Extent1].[SourceObjectFullName] AS [SourceObjectFullName], 
+    [Extent1].[SourceObjectDisplayName] AS [SourceObjectDisplayName], 
+    [Extent1].[SourceObjectId] AS [SourceObjectId], 
+    [Extent1].[RelationshipId] AS [RelationshipId], 
+    [Extent1].[TargetObjectDisplayName] AS [TargetObjectDisplayName], 
+    [Extent1].[TargetObjectId] AS [TargetObjectId], 
+    [Extent1].[IsDeleted] AS [IsDeleted], 
+    [Extent1].[LastModified] AS [LastModified], 
+    [Extent1].[SourceObjectName] AS [SourceObjectName], 
+    [Extent1].[SourceObjectPath] AS [SourceObjectPath], 
+    [Extent1].[TargetObjectFullName] AS [TargetObjectFullName], 
+    [Extent1].[TargetObjectName] AS [TargetObjectName], 
+    [Extent1].[TargetObjectPath] AS [TargetObjectPath]
+    FROM [dbo].[RelationshipGenericView] AS [Extent1]
+    WHERE (0 = [Extent1].[IsDeleted]) AND (([Extent1].[SourceObjectFullName] LIKE N'%group%') OR ([Extent1].[SourceObjectFullName] LIKE N'%UINameSpace%'))
+
+
+select * from RelationshipGenericView
+
+where 
+
+-- SourceObjectDisplayName like 'foreshow%' OR SourceObjectDisplayName like 'fs-hs%'
+TargetObjectName is null
 
 --To find all groups for a given computer/object (change ¡§computername¡¨ in the query below):
+
+
 
 SELECT SourceObjectDisplayName AS 'Group' , TargetObjectDisplayName
 FROM RelationshipGenericView 
 WHERE 
+targetobjectdisplayname = 'RD-HV01.FSRD.Foreshow' AND
 --TargetObjectDisplayName like ('%computername%') AND 
 (SourceObjectDisplayName IN 
 	(SELECT ManagedEntityGenericView.DisplayName 
-			FROM ManagedEntityGenericView INNER JOIN 
+			FROM ManagedEntityGenericView 
+			INNER JOIN 
 				(SELECT     BaseManagedEntityId 
 						FROM          BaseManagedEntity WITH (NOLOCK) 
-									WHERE      (BaseManagedEntityId = TopLevelHostEntityId) AND (BaseManagedEntityId NOT IN 
-												(SELECT     R.TargetEntityId 
+									WHERE      
+									(BaseManagedEntityId = TopLevelHostEntityId) AND
+									(BaseManagedEntityId NOT IN 
+													(
+													--BaseManagedEntityId not TargetEntityId
+														SELECT     R.TargetEntityId 
 														FROM          Relationship AS R WITH (NOLOCK) INNER JOIN 
 														dbo.fn_ContainmentRelationshipTypes() AS CRT ON R.RelationshipTypeId = CRT.RelationshipTypeId 
-														WHERE      (R.IsDeleted = 0)))) AS GetTopLevelEntities ON 
+														WHERE      (R.IsDeleted = 0)
+													--TargetEntityId	
+														)
+														)
+														) AS GetTopLevelEntities ON 
 															GetTopLevelEntities.BaseManagedEntityId = ManagedEntityGenericView.Id INNER JOIN 
-																(SELECT DISTINCT BaseManagedEntityId 
-																			FROM          TypedManagedEntity WITH (NOLOCK) 
+																(
+																--GetOnlyGroups
+																SELECT DISTINCT BaseManagedEntityId 
+																	FROM          TypedManagedEntity WITH (NOLOCK) 
 																		WHERE      (ManagedTypeId IN 
-																							(SELECT     DerivedManagedTypeId 
-																							FROM dbo.fn_DerivedManagedTypes(dbo.fn_ManagedTypeId_Group()) AS fn_DerivedManagedTypes_1))) 
-																							AS GetOnlyGroups ON 
-																											GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) 
+																						(
+																							SELECT     DerivedManagedTypeId 
+																							FROM dbo.fn_DerivedManagedTypes(dbo.fn_ManagedTypeId_Group()) AS fn_DerivedManagedTypes_1
+																							))
+																--GetOnlyGroups
+																) 
+																AS GetOnlyGroups 
+																ON 
+																GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id
+																)) 
 ORDER BY 'Group'
 
 SELECT BaseTypeId AS ManagedTypeId, DerivedTypeId AS DerivedManagedTypeId, Level AS Depth, DerivedIsAbstract AS IsAbstract, Level

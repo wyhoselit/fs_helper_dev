@@ -1,42 +1,31 @@
-﻿namespace FsWeb.Models
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using Foreshow.Helper;
+
+namespace FsWeb.Models
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.ComponentModel.DataAnnotations;
-    using System.IO;
-
-    using Foreshow.Helper;
+    
 
     #endregion
 
     public class ScomConnectorConfiguration : IConnectorStatus
     {
-        private string _scomDbDataSource;
-
-        private bool _scomDbIntegradeSecurity;
-
-        private string _scomDbDatabase;
-
-        private string _scomDbUsername;
-
-        private string _scomDbPassword;
-
-        private long _cacheDbMinute;
-
-        private string _cacheFolder = string.Empty;
-
         private bool _active;
-
-        private bool _collectHealthState;
-
-        private bool _collectPerformance;
-
+        private long _cacheDbMinute;
+        private string _cacheFolder = string.Empty;
         private bool _collectAlert;
-
+        private bool _collectHealthState;
+        private bool _collectPerformance;
         private DateTime _lastUpdateTime;
+        private string _scomDbDatabase;
+        private string _scomDbDataSource;
+        private bool _scomDbIntegradeSecurity;
+        private string _scomDbPassword;
+        private string _scomDbUsername;
         private string _scomWebUrl;
 
         [Key]
@@ -44,99 +33,57 @@
 
         public string ScomDbDataSource
         {
-            get
-            {
-                return this._scomDbDataSource;
-            }
-            set
-            {
-                this.SetPropertyField("ScomDbDataSource", ref this._scomDbDataSource, value);
-            }
+            get { return _scomDbDataSource; }
+            set { SetPropertyField("ScomDbDataSource", ref _scomDbDataSource, value); }
         }
 
         public bool ScomDbIntegratedSerurity
         {
             get
             {
-                return this._scomDbIntegradeSecurity;
+                return _scomDbIntegradeSecurity;
                 ;
             }
-            set
-            {
-                this.SetPropertyField("ScomDbIntegratedSerurity", ref this._scomDbIntegradeSecurity, value);
-            }
+            set { SetPropertyField("ScomDbIntegratedSerurity", ref _scomDbIntegradeSecurity, value); }
         }
 
         public string ScomDbDatabase
         {
-            get
-            {
-                return this._scomDbDatabase;
-            }
-            set
-            {
-                this.SetPropertyField("ScomDbDatabase", ref this._scomDbDatabase, value);
-            }
+            get { return _scomDbDatabase; }
+            set { SetPropertyField("ScomDbDatabase", ref _scomDbDatabase, value); }
         }
 
         public string ScomDbUsername
         {
-            get
-            {
-                return this._scomDbUsername;
-            }
-            set
-            {
-                this.SetPropertyField("ScomDbUsername", ref this._scomDbUsername, value);
-            }
+            get { return _scomDbUsername; }
+            set { SetPropertyField("ScomDbUsername", ref _scomDbUsername, value); }
         }
 
         public string ScomDbPassword
         {
-            get
-            {
-                return this._scomDbPassword;
-            }
-            set
-            {
-                this.SetPropertyField("ScomDbPassword", ref this._scomDbPassword, value);
-            }
+            get { return _scomDbPassword; }
+            set { SetPropertyField("ScomDbPassword", ref _scomDbPassword, value); }
         }
 
         public string ScomWebUrl
         {
-            get
-            {
-                return this._scomWebUrl;
-            }
-            set
-            {
-                this.SetPropertyField("ScomWebUrl", ref this._scomWebUrl, value);
-            }
+            get { return _scomWebUrl; }
+            set { SetPropertyField("ScomWebUrl", ref _scomWebUrl, value); }
         }
 
         public long CacheDatabaseMinute
         {
-            get
-            {
-                return this._cacheDbMinute;
-            }
-            set
-            {
-                this.SetPropertyField("CacheDatabaseMinute", ref this._cacheDbMinute, value);
-            }
+            get { return _cacheDbMinute; }
+            set { SetPropertyField("CacheDatabaseMinute", ref _cacheDbMinute, value); }
         }
 
         public string CacheFolder
         {
-            get
-            {
-                return _cacheFolder;
-            }
+            get { return _cacheFolder; }
             set
             {
                 //Logger.Debug("FsNagiosConfiguration set CacheFolder: " + value);
-                this.SetPropertyField("CacheFolder", ref this._cacheFolder, value);
+                SetPropertyField("CacheFolder", ref _cacheFolder, value);
             }
         }
 
@@ -144,16 +91,16 @@
         {
             get
             {
-                if (this._scomDbDataSource.IsEmpty() || this._scomDbDatabase.IsEmpty())
+                if (_scomDbDataSource.IsEmpty() || _scomDbDatabase.IsEmpty())
                 {
                     return false;
                 }
-                if (this._scomDbIntegradeSecurity)
+                if (_scomDbIntegradeSecurity)
                 {
                     return true;
                 }
 
-                if (this._scomDbUsername.IsEmpty() && this._scomDbPassword.IsEmpty())
+                if (_scomDbUsername.IsEmpty() && _scomDbPassword.IsEmpty())
                 {
                     return false;
                 }
@@ -164,57 +111,50 @@
 
         public bool Active
         {
-            get
-            {
-                return _active;
-            }
-            set
-            {
-                SetPropertyField("Active", ref _active, value);
-            }
+            get { return _active; }
+            set { SetPropertyField("Active", ref _active, value); }
         }
 
         public bool CollectPerformance
         {
-            get
-            {
-                return _collectPerformance;
-            }
-            set
-            {
-                SetPropertyField("CollectPerformance", ref _collectPerformance, value);
-            }
+            get { return _collectPerformance; }
+            set { SetPropertyField("CollectPerformance", ref _collectPerformance, value); }
         }
 
         public bool CollectHealthState
         {
-            get
-            {
-                return _collectHealthState;
-            }
-            set
-            {
-                SetPropertyField("CollectHealthState", ref _collectHealthState, value);
-            }
+            get { return _collectHealthState; }
+            set { SetPropertyField("CollectHealthState", ref _collectHealthState, value); }
         }
 
         public bool CollectAlert
         {
-            get
-            {
-                return _collectAlert;
-            }
-            set
-            {
-                SetPropertyField("CollectAlert", ref _collectAlert, value);
-            }
+            get { return _collectAlert; }
+            set { SetPropertyField("CollectAlert", ref _collectAlert, value); }
         }
+
+        public DateTime LastUpdateTime
+        {
+            get { return _lastUpdateTime; }
+            set { SetPropertyField("LastUpdateTime", ref _lastUpdateTime, value); }
+        }
+
+        public int NumberOfStatus { get; set; }
+        public DateTime LastStatusTime { get; set; }
+        public int NumberOfPerformance { get; set; }
+        public DateTime LastPerformanceTime { get; set; }
+        public int NumberOfAlert { get; set; }
+        public DateTime LastAlertTime { get; set; }
+        public int NumberOfRetry { get; set; }
+        public bool CanConnect { get; set; }
+        public string Message { get; set; }
+        public string ExceptionMessage { get; set; }
 
         #region PropertyChanged
 
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-            PropertyChangedEventHandler handler = this.PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);
@@ -226,44 +166,12 @@
             if (!EqualityComparer<T>.Default.Equals(field, newValue))
             {
                 field = newValue;
-                this.OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+                OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
             }
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
 
         #endregion
-
-        public DateTime LastUpdateTime
-        {
-            get
-            {
-                return _lastUpdateTime;
-            }
-            set
-            {
-                SetPropertyField("LastUpdateTime", ref _lastUpdateTime, value);
-            }
-        }
-
-        public int NumberOfStatus { get; set; }
-
-        public DateTime LastStatusTime { get; set; }
-
-        public int NumberOfPerformance { get; set; }
-
-        public DateTime LastPerformanceTime { get; set; }
-
-        public int NumberOfAlert { get; set; }
-
-        public DateTime LastAlertTime { get; set; }
-
-        public int NumberOfRetry { get; set; }
-
-        public bool CanConnect { get; set; }
-
-        public string Message { get; set; }
-
-        public string ExceptionMessage { get; set; }
     }
 }

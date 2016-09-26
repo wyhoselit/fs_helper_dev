@@ -27,6 +27,7 @@
         private TimeSpan _cacheDbTime;
 
         private DbSetting _scomDb = new DbSetting();
+        private string _scomWebUrl;
 
         public ScomConfiguration()
             : this(new DbSetting())
@@ -65,6 +66,19 @@
                 SetPropertyField("ScomDb", ref _scomDb, value);
             }
         }
+
+        public string ScomWebUrl
+        {
+            get
+            {
+                return _scomWebUrl;
+            }
+            set
+            {
+                SetPropertyField("ScomWebUrl", ref _scomWebUrl, value);
+            }
+        }
+
 
         public TimeSpan CacheDatabaseTime
         {

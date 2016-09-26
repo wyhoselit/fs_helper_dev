@@ -113,6 +113,11 @@ namespace FsWeb.Repository.Scom.Helpers
             this ScomPerformanceDataView scomPerfView,
             ScomConfiguration config)
         {
+            var mPerfUrl = "";
+            if (!config.ScomWebUrl.IsEmpty())
+                mPerfUrl = config.ScomWebUrl.Replace("/OperationsManager/", "/MonitoringView/default.aspx?DisplayMode=Pivot&ViewType=PerformanceView&PmoID=");
+
+
             return new FsDbPerformance
             {
                 Guid = scomPerfView.ManagedEntityId,
@@ -133,7 +138,8 @@ namespace FsWeb.Repository.Scom.Helpers
                     + scomPerfView.InstanceName,
                 ModificationTime = scomPerfView.LastModified,
                 UpdateTime = DateTime.Now,
-                SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId()
+                SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId(),
+                Url = mPerfUrl + scomPerfView.ManagedEntityId
             };
         }
     }
