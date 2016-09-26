@@ -123,6 +123,10 @@
       <HintPath>..\..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="ServiceStack.Text, Version=4.5.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\ServiceStack.Text.4.5.0\lib\net45\ServiceStack.Text.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
@@ -158,6 +162,9 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Core\CsvProcessor.cs" />
+    <Compile Include="Core\CsvResponse.cs" />
+    <Compile Include="Core\CsvSerializer.cs" />
     <Compile Include="Core\Data\UnitOfWork.cs" />
     <Compile Include="Helpers\NancyConfigHelper.cs" />
     <Compile Include="Core\Bootstrapper.cs" />
@@ -377,9 +384,6 @@
     <Folder Include="App_Data\" />
     <Folder Include="Content\" />
   </ItemGroup>
-  <ItemGroup>
-    <WCFMetadata Include="Service References\" />
-  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>if exist "$(DevEnvDir)..\tools\vsvars32.bat" (
@@ -426,7 +430,7 @@ del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\\Packages\FsWebApp.zip"
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
+      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

@@ -63,7 +63,7 @@ namespace FsDashboard.Model.ViewModel
 
 
         public string[] Replace { get; set; }
-        public string ReplaceSplit { get; set; } = "||";
+        public string ReplaceSplit { get; set; } = "!!";
         public string[] Fields { get; set; }
         public ColorRange InfoRange { get; set; } = new ColorRange();
         public ColorRange WarnRange { get; set; } = new ColorRange();

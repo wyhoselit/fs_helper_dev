@@ -78,7 +78,12 @@ namespace fsWeb.WebApp.Core
                 });
 
             XmlConfigurator.Configure();
-
+            pipelines.AfterRequest += ctx =>
+            {
+                //http://stackoverflow.com/questions/17232169/data-not-updating-on-ie-9-10-in-application-developed-using-angularjs
+                if(!ctx.Response.Headers.ContainsKey("Cache-Control"))
+                ctx.Response.Headers.Add("Cache-Control", "no-store");
+            };
             _fsdbRepo.StartUpdateCache();
 
 
@@ -90,6 +95,8 @@ namespace fsWeb.WebApp.Core
             //Elmahlogging.Enable(pipelines, "elmah", new[] { "administrator" });
             //Elmahlogging.Enable(pipelines, "elmah", new string[0], new HttpStatusCode[] { HttpStatusCode.NotFound, HttpStatusCode.InsufficientStorage, });
         }
+        
+
 
         public Response LogRequest(NancyContext ctx)
         {

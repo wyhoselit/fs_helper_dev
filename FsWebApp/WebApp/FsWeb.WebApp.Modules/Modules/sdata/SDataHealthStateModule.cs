@@ -15,9 +15,8 @@ using Nancy.ModelBinding;
 
 namespace FsWeb.WebApp.Modules
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -73,13 +72,23 @@ namespace FsWeb.WebApp.Modules
                         //.ApplyColor(requestConfig)
                         .DataShapedObject(requestConfig.Fields);
 
-                return Response
-                    .AsJson(dataItem)
+                return Negotiate
+                    .WithView("index")
+                    .WithModel(dataItem.Value)
+                    .OrPartial(dataItem)
+                    //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
                             .GetPaginationHeader(Request.Url, requestConfig, totalCount)
-                    )
-                    ;
+                    );
+
+                //return Response
+                //    .AsJson(dataItem)
+                //    .WithHeader("X-Pagination",
+                //        this.BindTo(new Dictionary<string, string>())
+                //            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                //    )
+                //    ;
             };
 
             Get["/topNstateAnalysisView"] = _ =>
@@ -149,10 +158,20 @@ namespace FsWeb.WebApp.Modules
                 dataItem.TimeStamp = analysisView.LastUpdateTime;
                 dataItem.Value = analysisView;
                 //dataItem.ItemType = analysisView.GetType();
-                return Response.AsJson(dataItem).WithHeader(
-                    "X-Pagination",
-                    this.BindTo(new Dictionary<string, string>())
-                        .GetPaginationHeader(Request.Url, requestConfig, totalCount));
+                return Negotiate
+                    .WithView("index")
+                    .WithModel(dataItem.Value)
+                    .OrPartial(dataItem)
+                    //.WithHeader("Cache-Control", "no-store")
+                    .WithHeader("X-Pagination",
+                        this.BindTo(new Dictionary<string, string>())
+                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                    );
+
+                //return Response.AsJson(dataItem).WithHeader(
+                //    "X-Pagination",
+                //    this.BindTo(new Dictionary<string, string>())
+                //        .GetPaginationHeader(Request.Url, requestConfig, totalCount));
             };
 
             Get["/topNstateAnalysisView/{getProp}"] = _ =>
@@ -197,7 +216,7 @@ namespace FsWeb.WebApp.Modules
                             var match = matches[0];
                             var index =
                                 int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value);
-                                //the regex guarantees that the second group is an integer, so no further check is needed
+                            //the regex guarantees that the second group is an integer, so no further check is needed
                             if (index > 0)
                             {
                                 //from 0
@@ -216,7 +235,7 @@ namespace FsWeb.WebApp.Modules
                         var matches = getProp.RegMatchs(pattern);
                         var match = matches[0];
                         var index = int.Parse(match.Groups[2].Success ? match.Groups[2].Value : match.Groups[4].Value);
-                            //the regex guarantees that the second group is an integer, so no further check is needed
+                        //the regex guarantees that the second group is an integer, so no further check is needed
                         if (index > 0)
                         {
                             //from 0

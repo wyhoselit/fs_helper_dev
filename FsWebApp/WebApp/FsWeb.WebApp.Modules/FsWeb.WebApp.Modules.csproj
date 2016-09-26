@@ -88,6 +88,7 @@
   <ItemGroup>
     <Compile Include="Extensions\ApiRequestExtensions.cs" />
     <Compile Include="Extensions\FsHealthStateViewExtensions.cs" />
+    <Compile Include="Extensions\NegotiateExtensions.cs" />
     <Compile Include="Helper\DynamicModelBinder.cs" />
     <Compile Include="Extensions\FsPerformanceViewExtensions.cs" />
     <Compile Include="Helper\NancyConfigHelper.cs" />
@@ -114,6 +115,15 @@
   <ItemGroup>
     <None Include="App.config" />
     <None Include="packages.config" />
+    <Content Include="Views\SDataPerformance\index.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Include="Views\ApiConfiguration\repoConfig.sshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <Content Include="Views\SDataHealthState\index.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Modules\Connector\" />

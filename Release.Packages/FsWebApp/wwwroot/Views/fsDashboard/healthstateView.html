@@ -64,7 +64,7 @@
                                    onaftersave="vm.updateConfig()">
                                     {{ vm.ApiConfig.replace || 'empty' }}
                                 </a>
-                                <small>(.*?)\.*:$1,notuse,this:that</small>
+                                <small>(.*?)\.*!!$1, notuse, this!!that</small>
                             </span>
                         </li>
                         <li>
@@ -75,7 +75,7 @@
                                    onaftersave="vm.updateConfig()">
                                     {{ vm.ApiConfig.replaceSplit || 'empty' }}
                                 </a>
-                                default(||)
+                                default(!!)
                             </span>
                         </li>
 

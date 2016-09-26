@@ -1,4 +1,8 @@
-﻿namespace FsWeb.WebApp.Modules.Api
+﻿using System.Dynamic;
+using CsQuery.ExtensionMethods;
+using FsWeb.WebApp.Modules.Extensions;
+
+namespace FsWeb.WebApp.Modules.Api
 {
     #region
 
@@ -24,13 +28,23 @@
         private IWebAppRepository _webAppRepo;
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        public dynamic Model = new ExpandoObject();
 
         public ApiConfigurationModule(IWebAppRepository repository)
             : base("/api/config")
         {
             _webAppRepo = repository;
 
-            Get["/"] = _ => { return Response.AsJson(_webAppRepo.GetRepositoryConfig()); };
+            Get["/"] = _ =>
+            {
+                var repoConfig = _webAppRepo.GetRepositoryConfig();
+
+                return Negotiate
+                            .WithView("repoConfig")
+                            .WithModel(repoConfig)
+                        .OrPartial(repoConfig)
+                        ;
+            };
 
             Put["/", true] = async (x, ctx) =>
                 {

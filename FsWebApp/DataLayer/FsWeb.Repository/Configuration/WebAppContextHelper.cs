@@ -12,11 +12,11 @@ namespace FsWeb.Repository.Configuration
         {
             Migrations = new Dictionary<int, IList<string>>();
 
-            MigrationVersionScom1();
+            MigrationVersionScom20160923();
         }
         public Dictionary<int, IList<string>> Migrations { get; set; }
 
-        private void MigrationVersionScom1()
+        private void MigrationVersionScom20160923()
         {
             //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/
             

@@ -54,7 +54,7 @@
                         <th>Database</th>
                         <th>Integrated Auth</th>
                         <th>Username</th>
-
+                        <th>WebUI</th>
                         <th>Cache in Minutes</th>
                         <th># of Retry</th>
                         <th>Update Time</th>
@@ -77,6 +77,7 @@
                         <td>{{config.scomDbDatabase}}</td>
                         <td>{{config.scomDbIntegratedSerurity}}</td>
                         <td>{{config.scomDbUsername}}</td>
+                        <td><a href="{{config.scomWebUrl}}" target="_blank" ng-show="config.scomWebUrl">{{config.scomWebUrl}}</a></td>
                         <td>{{config.cacheDatabaseMinute}}</td>
                         <td>{{config.numberOfRetry}}</td>
                         <td>{{config.lastUpdateTime | date:'MM-dd HH:mm'}}</td>

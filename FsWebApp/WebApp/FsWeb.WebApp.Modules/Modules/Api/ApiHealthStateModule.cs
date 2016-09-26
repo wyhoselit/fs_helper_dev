@@ -56,27 +56,47 @@ namespace FsWeb.WebApp.Modules.Api
                 var requestConfig = this.Bind<ApiRequestConfig>();
 
                 requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
-                var sViews = fsDbRepo.GetFsHealthStateViews(filter).AsQueryable().ApplySort(requestConfig.Sort);
+
+                var sViews = fsDbRepo.GetFsHealthStateViews(filter)
+                    .ApplyReplace(requestConfig)
+                    .AsQueryable()
+                    .ApplySort(requestConfig.Sort);
                 if (!sViews.Any())
                 {
-                    return Response.AsJson(new List<FsHealthStateView>
+                    var empty = new List<FsHealthStateView>
                     {
                         new FsHealthStateView()
-                    },
-                        HttpStatusCode.Accepted);
+                    };
+                    return
+                    Negotiate
+                    .WithView("index")
+                    .WithModel(empty)
+                    .OrPartial(empty)
+                    .WithStatusCode(HttpStatusCode.Accepted);
+                    
                 }
                 var totalCount = sViews.Count();
 
                 var resultData = sViews
-                    .ApplyReplace(requestConfig)
                     .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                     .Take(requestConfig.PageSize)
                     ;
-                return Response.AsJson(resultData)
-                    .WithHeader(
-                        "X-Pagination",
+
+                return Negotiate
+                    .WithView("index")
+                    .WithModel(resultData)
+                    .OrPartial(resultData)
+                    //.WithHeader("Cache-Control", "no-store")
+                    .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
-                            .GetPaginationHeader(Request.Url, requestConfig, totalCount));
+                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                    );
+
+                //return Response.AsJson(resultData)
+                //    .WithHeader(
+                //        "X-Pagination",
+                //        this.BindTo(new Dictionary<string, string>())
+                //            .GetPaginationHeader(Request.Url, requestConfig, totalCount));
             };
 
             Get["/list"] = p => { return "Get Health State List.".ToJson(); };

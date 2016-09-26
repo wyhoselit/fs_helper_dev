@@ -209,6 +209,22 @@ namespace FsWeb.Status.Engine.Tests
             Console.WriteLine(dataitem.TimeStamp);
         }
 
+        [TestMethod()]
+        public void GetTopNPerfViewFormatTest()
+        {
+            var perfAnalysisView = "/sdata/performance/topNPerfView";
+            //healthStateview +=
+            //    "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
+            //perfAnalysisView += @"?title=Freespace To Usage&objectName=""Free+Space+\(%\)""&formula=100-v&replace=.*\|(.*)||$1&replace=(.*?)\..*||$1";
 
+            var opStaus = _webHelper.GetData(perfAnalysisView);
+            Assert.AreEqual(true, opStaus.Status);
+            Console.WriteLine(opStaus.Data.ToJson());
+            var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
+
+            Console.WriteLine(dataitem.DisplayName);
+            Console.WriteLine(dataitem.Value);
+            Console.WriteLine(dataitem.TimeStamp);
+        }
     }
 }

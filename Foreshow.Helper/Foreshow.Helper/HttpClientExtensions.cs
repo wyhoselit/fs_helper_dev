@@ -1,64 +1,92 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Text;
 using System.Threading.Tasks;
+using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper
 {
-    using System.Net;
-    using System.Net.Http;
-
-    using Foreshow.Helper.Model;
-
     public static class HttpClientExtensions
     {
-        
         //https://gist.github.com/alexandrevicenzi/9216739
         public const string MimeJson = "application/json";
-        public static Task<HttpResponseMessage> PatchAsync(this HttpClient client, string requestUri, HttpContent content)
+
+        public static Task<HttpResponseMessage> PatchAsync(this HttpClient client, string requestUri,
+            HttpContent content)
         {
-            HttpRequestMessage request = new HttpRequestMessage
+            var request = new HttpRequestMessage
             {
                 Method = new HttpMethod("PATCH"),
                 RequestUri = new Uri(client.BaseAddress + requestUri),
-                Content = content,
+                Content = content
             };
 
             return client.SendAsync(request);
         }
 
-        public static async Task<string> GetAsync(this string url, string query = "")
+        public static async Task<string> PostAsync(this string url, string postData = "",
+            string format = "application/json")
+        {
+            //http://stackoverflow.com/questions/10679214/how-do-you-set-the-content-type-header-for-an-httpclient-request
+            using (var client = new HttpClient())
+            {
+                client.BaseAddress = new Uri(url);
+
+                client.DefaultRequestHeaders.Accept
+                    .Add(new MediaTypeWithQualityHeaderValue(format));
+
+                var request = new HttpRequestMessage(HttpMethod.Post, "relativeAddress");
+                request.Content = new StringContent(postData,
+                    Encoding.UTF8,
+                    format); //CONTENT-TYPE header
+
+
+                using (var r = await client.SendAsync(request))
+                {
+                    if (r.IsSuccessStatusCode || r.StatusCode == HttpStatusCode.Accepted)
+                    {
+                        var result = await r.Content.ReadAsStringAsync();
+                        return result;
+                    }
+                    return "";
+                }
+            }
+        }
+
+        public static async Task<string> GetAsync(this string url, string query = "", string format = "application/json")
         {
             using (var client = new HttpClient())
             {
                 client.BaseAddress = new Uri(url);
                 query = Uri.EscapeUriString("?" + query.TrimStart('?'));
-
+                client.DefaultRequestHeaders.Accept
+                    .Add(new MediaTypeWithQualityHeaderValue(format));
                 using (var r = await client.GetAsync(query))
                 {
                     if (r.IsSuccessStatusCode || r.StatusCode == HttpStatusCode.Accepted)
                     {
-                        string result = await r.Content.ReadAsStringAsync();
+                        var result = await r.Content.ReadAsStringAsync();
                         return result;
                     }
-                    else
-                    {
-                        return "";
-                    }
-                    
+                    return "";
                 }
             }
         }
-        public static async Task<OperationStatus> GetAsyncOperationStatus(this string url, string query = "")
+
+        public static async Task<OperationStatus> GetAsyncOperationStatus(this string url, string query = "",
+            string format = "application/json")
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
 
             using (var client = new HttpClient())
             {
                 client.BaseAddress = new Uri(url);
                 query = Uri.EscapeUriString("?" + query.TrimStart('?'));
-
+                //http://stackoverflow.com/questions/10679214/how-do-you-set-the-content-type-header-for-an-httpclient-request
+                client.DefaultRequestHeaders.Accept
+                    .Add(new MediaTypeWithQualityHeaderValue(format));
                 using (var r = await client.GetAsync(query))
                 {
                     opStatus.Data = await r.Content.ReadAsStringAsync();
@@ -68,29 +96,11 @@ namespace Foreshow.Helper
                     {
                         return opStatus;
                     }
-                    else
-                    {
-                        opStatus.Status = false;
-                        opStatus.Message = r.StatusCode.ToString();
-                        return opStatus;
-                    }
+                    opStatus.Status = false;
+                    opStatus.Message = r.StatusCode.ToString();
+                    return opStatus;
                 }
             }
         }
-
-        //public static Task<HttpResponseMessage> PostJsonAsync(this HttpClient client, string requestUri, Type type, object value)
-        //{
-        //    return client.PostAsync(requestUri, new ObjectContent(type, value, new JsonMediaTypeFormatter(), MimeJson));
-        //}
-
-        //public static Task<HttpResponseMessage> PutJsonAsync(this HttpClient client, string requestUri, Type type, object value)
-        //{
-        //    return client.PutAsync(requestUri, new ObjectContent(type, value, new JsonMediaTypeFormatter(), MimeJson));
-        //}
-
-        //public static Task<HttpResponseMessage> PatchJsonAsync(this HttpClient client, string requestUri, Type type, object value)
-        //{
-        //    return client.PatchAsync(requestUri, new ObjectContent(type, value, new JsonMediaTypeFormatter(), MimeJson));
-        //}
     }
 }

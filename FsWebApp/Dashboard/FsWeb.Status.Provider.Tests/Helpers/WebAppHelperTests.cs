@@ -64,6 +64,25 @@ namespace FsWeb.Status.Provider.Helpers.Tests
 
         }
 
+        [TestMethod]
+        public void GetTopNPerfFormatTest()
+        {
+            var perfAnalysisView = "/sdata/performance/topNPerfView";
+            //healthStateview +=
+            //    "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
+            //perfAnalysisView += "?unit=%&page=2&pagesize=1@@TopNArray_0.DisplayName";
+
+            var opStaus = _webHelper.GetData(perfAnalysisView);
+            Assert.AreEqual(true, opStaus.Status);
+            Console.WriteLine(opStaus.Data.ToJson());
+            var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
+
+            Console.WriteLine(dataitem.DisplayName);
+            Console.WriteLine(dataitem.Value);
+            Console.WriteLine(dataitem.TimeStamp);
+        }
+
+
         [TestMethod()]
         public void GetTopNPerfAnalysisViewGetDataTest()
         {
