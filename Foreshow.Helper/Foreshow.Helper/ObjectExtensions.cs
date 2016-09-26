@@ -88,14 +88,14 @@ namespace Foreshow.Helper
 
         public static string GetUniquePropertyName(this ExpandoObject expObject, string propName)
         {
-            if (!((IDictionary<String, object>)expObject).ContainsKey(propName))
+            if (!((IDictionary<string, object>) expObject).ContainsKey(propName))
             {
                 return propName;
             }
             propName = propName + "_1";
             return expObject.GetUniquePropertyName(propName);
-
         }
+
         public static object CreateDataShapedObject(this object source, params string[] lstOfFields)
         {
             if (lstOfFields.IsNull() || !lstOfFields.Any())
@@ -120,7 +120,8 @@ namespace Foreshow.Helper
                 }
 
                 // add the field to the ExpandoObject
-                ((IDictionary<string, object>) objectToReturn).Add(objectToReturn.GetUniquePropertyName(propName), fieldValue);
+                ((IDictionary<string, object>) objectToReturn).Add(objectToReturn.GetUniquePropertyName(propName),
+                    fieldValue);
             }
 
             return objectToReturn;

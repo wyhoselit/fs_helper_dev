@@ -42,6 +42,12 @@ namespace Foreshow.Helper
                 .Where(method => method.GetParameters().Length == 2)
                 .Single();
 
+        // http://stackoverflow.com/questions/3471899/how-to-convert-linq-results-to-hashset-or-hashedset
+        public static HashSet<T> ToHashSet<T>(this IEnumerable<T> source)
+        {
+            return new HashSet<T>(source);
+        }
+
         /// <summary>
         /// IEnumerable<MyNode> tree = ....
         /// var res = tree.Flatten(node => node.Elements);

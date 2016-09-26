@@ -1,43 +1,91 @@
-﻿using System.IO;
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Xml;
+using Foreshow.Helper.Model;
 using log4net;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Serialization;
+using Formatting = Newtonsoft.Json.Formatting;
 
 namespace Foreshow.Helper
 {
+
     #region
-
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-
-    using Foreshow.Helper.Model;
-
-    using Newtonsoft.Json;
-    using Newtonsoft.Json.Linq;
-    using Newtonsoft.Json.Serialization;
 
     #endregion
 
     public static class JsonExtensions
     {
-
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        //public static string ToNestJsonCsv(this string jsonValue)
+        //{
+        //    var token = JToken.Parse(jsonValue);
+        //    if (token is JArray)
+        //    {
+        //        Console.WriteLine("is Array.");
+        //    }
+        //}
+
+        public static string ToNestJsonObjectCsv(this string jsonValue)
+        {
+            //http://stackoverflow.com/questions/20620381/determine-if-json-results-is-object-or-array
+            var token = JToken.Parse(jsonValue);
+            if (!(token is JObject)) return "";
+
+            var obj = JObject.Parse(jsonValue);
+            // Collect column titles: all property names whose values are of type JValue, distinct, in order of encountering them.
+            var values = obj.DescendantsAndSelf()
+                .OfType<JProperty>()
+                .Where(p => p.Value is JValue)
+                .GroupBy(p => p.Name)
+                .ToList();
+            var columns = values.Select(g => g.Key).ToArray();
+            // Filter JObjects that have child objects that have values.
+            var parentsWithChildren =
+                values.SelectMany(g => g)
+                    .SelectMany(v => v.AncestorsAndSelf().OfType<JObject>().Skip(1))
+                    .ToHashSet();
+            // Collect all data rows: for every object, go through the column titles and get the value of that property in the closest ancestor or self that has a value of that name.
+            var rows = obj
+                .DescendantsAndSelf()
+                .OfType<JObject>()
+                .Where(o => o.PropertyValues().OfType<JValue>().Any())
+                .Where(o => o == obj || !parentsWithChildren.Contains(o))
+                // Show a row for the root object + objects that have no children.
+                .Select(o => columns.Select(c => o.AncestorsAndSelf()
+                    .OfType<JObject>()
+                    .Select(parent => parent[c])
+                    .Where(v => v is JValue)
+                    .Select(v => (string) v)
+                    .FirstOrDefault())
+                    .Reverse() // Trim trailing nulls
+                    .SkipWhile(s => s == null)
+                    .Reverse());
+            // Convert to CSV
+            var csvRows = new[] { columns }.Concat(rows).Select(r => "\"" + string.Join("\",\"", r) + "\"");
+            //var csvRows = new[] {columns}.Concat(rows).Select(r => string.Join(",", r));
+            var csv = string.Join(Environment.NewLine, csvRows);
+            return csv;
+        }
 
         // Make a string safe for JSON
         public static string ToSafeJson(this string sIn)
         {
-            StringBuilder sbOut = new StringBuilder(sIn.Length);
-            foreach (char ch in sIn)
+            var sbOut = new StringBuilder(sIn.Length);
+            foreach (var ch in sIn)
             {
-                if (Char.IsControl(ch) || ch == '\'')
+                if (char.IsControl(ch) || ch == '\'')
                 {
-                    int ich = (int)ch;
+                    int ich = ch;
                     sbOut.Append(@"\u" + ich.ToString("x4"));
                     continue;
                 }
-                else if (ch == '\"' || ch == '\\' || ch == '/')
+                if (ch == '\"' || ch == '\\' || ch == '/')
                 {
                     sbOut.Append('\\');
                 }
@@ -55,10 +103,9 @@ namespace Foreshow.Helper
             {
                 if (xml.IsEmpty()) return xml;
 
-                XmlDocument doc = new XmlDocument();
+                var doc = new XmlDocument();
                 doc.LoadXml(xml);
                 return JsonConvert.SerializeXmlNode(doc);
-
             }
             catch (Exception exp)
             {
@@ -67,13 +114,13 @@ namespace Foreshow.Helper
                 return xml;
             }
         }
+
         public static string JsonToXml(this string json)
         {
             try
             {
-                XmlDocument doc = (XmlDocument)JsonConvert.DeserializeXmlNode(json);
+                var doc = JsonConvert.DeserializeXmlNode(json);
                 return doc.OuterXml;
-
             }
             catch (Exception exp)
             {
@@ -86,12 +133,12 @@ namespace Foreshow.Helper
         public static string AsString(this XmlDocument xmlDoc)
         {
             //http://stackoverflow.com/questions/2407302/convert-xmldocument-to-string
-            using (StringWriter sw = new StringWriter())
+            using (var sw = new StringWriter())
             {
-                using (XmlTextWriter tx = new XmlTextWriter(sw))
+                using (var tx = new XmlTextWriter(sw))
                 {
                     xmlDoc.WriteTo(tx);
-                    string strXmlText = sw.ToString();
+                    var strXmlText = sw.ToString();
                     return strXmlText;
                 }
             }
@@ -106,27 +153,26 @@ namespace Foreshow.Helper
             return obj.ToJson().Equals(other.ToJson());
         }
 
-        public static T FromJson<T>(this string jsonString) 
+        public static T FromJson<T>(this string jsonString)
         {
             try
             {
-                JsonSerializerSettings settings = new JsonSerializerSettings
-                                                      {
-                                                          ContractResolver =
-                                                              new CamelCasePropertyNamesContractResolver
-                                                              ()
-                                                      };
-            //http://irisclasson.com/2012/09/07/stupid-question-39-why-cant-i-return-null-from-a-generic-method-and-what-should-i-return/
+                var settings = new JsonSerializerSettings
+                {
+                    ContractResolver =
+                        new CamelCasePropertyNamesContractResolver
+                            ()
+                };
+                //http://irisclasson.com/2012/09/07/stupid-question-39-why-cant-i-return-null-from-a-generic-method-and-what-should-i-return/
                 return (jsonString.IsEmpty()) ? default(T) : JsonConvert.DeserializeObject<T>(jsonString, settings);
             }
             catch (Exception ex)
             {
                 OperationStatus.CreateFromException("Json Deserialize Exception", ex);
-                return default(T); 
+                return default(T);
                 //return "Obj Type: {0}\nError: {1}\n".FormatString(jsonString , optStatus.ToJson());
             }
         }
-
 
         /// <summary>
         ///     Jsons to list.
@@ -147,19 +193,19 @@ namespace Foreshow.Helper
             string paramName,
             string splitWith = ".")
         {
-            Dictionary<string, string> jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
+            var jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
 
-            JArray jArray = (JArray)item.Value;
+            var jArray = (JArray) item.Value;
 
             paramName = (paramName.Any() ? paramName + splitWith : "") + item.Name;
-            
+
             jsonKeyValues.Add(paramName, item.Value.ToString());
 
-            string currentParamName = paramName; //Need track where we are
+            var currentParamName = paramName; //Need track where we are
 
             try
             {
-                for (int i = 0; i < jArray.Count; i++)
+                for (var i = 0; i < jArray.Count; i++)
                 {
                     paramName = currentParamName;
 
@@ -167,21 +213,21 @@ namespace Foreshow.Helper
 
                     var value = jArray[i].ToString();
 
-                    jsonKeyValues.Add(paramName, value.ToString());
+                    jsonKeyValues.Add(paramName, value);
 
                     if (value.Substring(0, 1) == "[")
                     {
                         //todo: problem
-                    //http://stackoverflow.com/questions/18242429/how-to-deserialize-json-data
+                        //http://stackoverflow.com/questions/18242429/how-to-deserialize-json-data
                         //List<string[]> data = JsonConvert.DeserializeObject<List<string[]>>(jsonString);
-                       continue;
+                        continue;
                     }
 
-                    JObject jo = new JObject();
+                    var jo = new JObject();
                     jo = JObject.Parse(value);
-                    IEnumerable<JProperty> jArrayEnum = jo.Properties();
+                    var jArrayEnum = jo.Properties();
 
-                    foreach (JProperty jaItem in jArrayEnum)
+                    foreach (var jaItem in jArrayEnum)
                     {
                         // Prior to JSON.NET VER 5.0, there was no Path property on JTokens. So we had to track the path on our own.
                         var paramNameWithJaItem = (paramName.Any() ? paramName + splitWith : "") + jaItem.Name;
@@ -198,7 +244,7 @@ namespace Foreshow.Helper
 
                                 case "{":
                                     //Create a new JObject and parse
-                                    JObject joObject = new JObject();
+                                    var joObject = new JObject();
                                     joObject = JObject.Parse(itemValue);
 
                                     //For this value, reparse from the top
@@ -225,13 +271,13 @@ namespace Foreshow.Helper
 
         public static Dictionary<string, string> ParseJsonKeyValue(this JProperty item, string paramName)
         {
-            Dictionary<string, string> jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase)
-                                                           {
-                                                               {
-                                                                   paramName,
-                                                                   item.Value.ToString()
-                                                               }
-                                                           };
+            var jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase)
+            {
+                {
+                    paramName,
+                    item.Value.ToString()
+                }
+            };
 
             return jsonKeyValues;
         }
@@ -249,15 +295,22 @@ namespace Foreshow.Helper
             string paramName = "",
             string splitWith = ".")
         {
+            var token = JToken.Parse(jsonString);
+            if (token is JArray)
+            {
+                var JArray = Newtonsoft.Json.Linq.JArray.Parse(jsonString);
+                return JArray.First.Value<JObject>().ParseJsonProperties(paramName, splitWith);
+            }
+            return jsonString.FromJson<JObject>().ParseJsonProperties(paramName, splitWith);
             //if (jsonString.StartsWith("{"))
-                return jsonString.FromJson<JObject>().ParseJsonProperties(paramName, splitWith);
-   
+
+
             //if (jsonString.StartsWith("["))
             //{
             //    var jArray = JArray.Parse(jsonString);
             //    foreach (var VARIABLE in jArray)
             //    {
-                    
+
             //    }
             //}
         }
@@ -267,27 +320,27 @@ namespace Foreshow.Helper
             string paramName = "",
             string splitWith = ".")
         {
-            Dictionary<string, string> jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
+            var jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
 
             //https://adevelopersnotes.wordpress.com/2013/11/10/parsing-json-to-key-value-pairs-with-json-net/
-            IEnumerable<JProperty> jObject_Properties = jObject.Properties();
+            var jObject_Properties = jObject.Properties();
 
             // Build list of valid property and object types
             JTokenType[] validPropertyValueTypes =
-                {
-                    JTokenType.String, JTokenType.Integer, JTokenType.Float,
-                    JTokenType.Boolean, JTokenType.Null, JTokenType.Date,
-                    JTokenType.Bytes, JTokenType.Guid, JTokenType.Uri,
-                    JTokenType.TimeSpan
-                };
-            List<JTokenType> propertyTypes = new List<JTokenType>(validPropertyValueTypes);
+            {
+                JTokenType.String, JTokenType.Integer, JTokenType.Float,
+                JTokenType.Boolean, JTokenType.Null, JTokenType.Date,
+                JTokenType.Bytes, JTokenType.Guid, JTokenType.Uri,
+                JTokenType.TimeSpan
+            };
+            var propertyTypes = new List<JTokenType>(validPropertyValueTypes);
 
-            JTokenType[] validObjectTypes = { JTokenType.String, JTokenType.Array, JTokenType.Object };
-            List<JTokenType> objectTypes = new List<JTokenType>(validObjectTypes);
+            JTokenType[] validObjectTypes = {JTokenType.String, JTokenType.Array, JTokenType.Object};
+            var objectTypes = new List<JTokenType>(validObjectTypes);
 
-            string currentParamName = paramName; //Need to track where we are.
+            var currentParamName = paramName; //Need to track where we are.
 
-            foreach (JProperty property in jObject_Properties)
+            foreach (var property in jObject_Properties)
             {
                 paramName = currentParamName;
 
@@ -309,7 +362,7 @@ namespace Foreshow.Helper
                         //Objects ex. { name: "john"}
                         if (property.Value.Type == JTokenType.Object)
                         {
-                            JObject jo = new JObject();
+                            var jo = new JObject();
                             jo = JObject.Parse(property.Value.ToString());
                             paramName = (paramName.Any() ? paramName + splitWith : "") + property.Name;
 
@@ -358,6 +411,7 @@ namespace Foreshow.Helper
         {
             return jsonObject.ToJObject().Properties().Select(v => v.Value.ToString()).ToArray();
         }
+
         public static JObject ToJObject(this string valString)
         {
             try
@@ -366,7 +420,6 @@ namespace Foreshow.Helper
             }
             catch (Exception exp)
             {
-
                 throw new ArgumentOutOfRangeException(
                     valString.ToJsonNullIgnore() + " cannot convert to JObject."
                     , exp);
@@ -381,12 +434,12 @@ namespace Foreshow.Helper
             }
             catch (Exception exp)
             {
-                
                 throw new ArgumentOutOfRangeException(
-                    obj.ToJsonNullIgnore()+" cannot convert to JObject."
-                    ,exp);
+                    obj.ToJsonNullIgnore() + " cannot convert to JObject."
+                    , exp);
             }
         }
+
         /// <summary>
         ///     To the json.
         /// </summary>
@@ -403,12 +456,12 @@ namespace Foreshow.Helper
         {
             try
             {
-                JsonSerializerSettings settings = new JsonSerializerSettings
-                                                      {
-                                                          ContractResolver =
-                                                              new CamelCasePropertyNamesContractResolver
-                                                              ()
-                                                      };
+                var settings = new JsonSerializerSettings
+                {
+                    ContractResolver =
+                        new CamelCasePropertyNamesContractResolver
+                            ()
+                };
 
                 return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, format.ToFormatting(), settings);
             }
@@ -424,7 +477,7 @@ namespace Foreshow.Helper
             try
             {
                 //http://stackoverflow.com/questions/6507889/how-to-ignore-a-property-in-class-if-null-using-json-net
-                JsonSerializerSettings settings = new JsonSerializerSettings();
+                var settings = new JsonSerializerSettings();
                 settings.NullValueHandling = NullValueHandling.Ignore;
                 settings.Formatting = format.ToFormatting();
                 settings.ContractResolver = new CamelCasePropertyNamesContractResolver();
