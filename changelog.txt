@@ -1,3 +1,11 @@
+2016-09-26T18:03:22+08:00 :: (Issue #525) :  [TSMC] 臺積電 (Issue #520) :  FsWebApp-Next (Issue #386) :  SCOMConnector [+] url to monitoring view, performance view  
+2016-09-26T16:11:27+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 improve nest JSON to CSV format  
+2016-09-26T11:32:35+08:00 :: (Issue #519) :  FsWebApp RC 2 avoid duplicate key in Dictionary<string,object>  
+2016-09-26T10:17:08+08:00 :: (Issue #525) :  [TSMC] 臺積電 (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider (Issue #390) :  FSHelper.Scom.Repository  
+             * [+] more format csv/json Need to update Dashboard Provider 
+             * [+] auto migrate sqLite 
+             * [+] scom weburl 
+2016-09-23T10:55:51+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 Add sqLite db auto-migration  
 2016-09-13T13:46:57+08:00 :: (Issue #519) :  FsWebApp RC 2  
 2016-09-13T13:20:18+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider improve status update check time and string compare  
 2016-09-08T15:43:10+08:00 :: (Issue #519) :  FsWebApp RC 2  
@@ -22,9 +30,3 @@
              * + Simulation topN Sample data 
              * + add Force update or modifiy update only in status provider. 
              * HttpStatus.NotFound body is null. no data. change to accept. 
-2016-08-25T10:11:10+08:00 :: (Issue #519) :  FsWebApp RC 2  
-2016-08-25T10:10:04+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #470) :  HP Sitescope (Issue #467) :  [moea] 經濟部Connector 需求 Fixed Sitescope Group  
-2016-08-24T14:41:18+08:00 :: (Issue #470) :  HP Sitescope Bugs fixed for sitescope missing top group name.  
-2016-08-24T14:29:01+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #485) :  WebApi Bugs + return RequestConfig + bugs fixed replace before sort for some case need to sort replaced string.  
-2016-08-19T10:33:13+08:00 :: (Issue #519) :  FsWebApp RC 2 (Issue #451) :  Scom.Repo.HealthState Remove Healthstate Raw. may be performance issues  
-2016-08-16T16:47:31+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 bugs fixed more readable information. stop updating when error > 30  
