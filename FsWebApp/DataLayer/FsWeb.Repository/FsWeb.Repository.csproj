@@ -123,7 +123,6 @@
     <Compile Include="Helpers\FsDashboard\FsDashboardGetDataExtension.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardQueryExtensions.cs" />
     <Compile Include="Helpers\FsDashboard\StatusMappingExtensions.cs" />
-    <Compile Include="Nagios\Helpers\NagiosAutoMapperConfig.cs" />
     <Compile Include="Nagios\Helpers\NagiosEngine.cs" />
     <Compile Include="Nagios\Helpers\NagiosExtensions.cs" />
     <Compile Include="Nagios\Helpers\NagiosHealthStateExtensions.cs" />
@@ -141,11 +140,9 @@
     <Compile Include="FsDashboard\IWebAppRepository.FsDashboard.cs" />
     <Compile Include="Nagios\IWebAppRepository.Nagios.cs" />
     <Compile Include="IWebAppRepository.cs" />
-    <Compile Include="Netiq\Helpers\NetiqAutoMapperConfig.cs" />
     <Compile Include="Netiq\Helpers\NetiqExtensions.cs" />
     <Compile Include="Netiq\IWebAppRepository.Netiq.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Scom\Helpers\ScomAutoMapperConfig.cs" />
     <Compile Include="Scom\Helpers\ScomEngine.HealthState.cs" />
     <Compile Include="Scom\Helpers\ScomExtensions.cs" />
     <Compile Include="Scom\Helpers\ScomHealthStateExtensions.cs" />

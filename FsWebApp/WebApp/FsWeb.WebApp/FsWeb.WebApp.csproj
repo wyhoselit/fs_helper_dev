@@ -197,6 +197,9 @@
   <ItemGroup>
     <Content Include="App_Readme\Elmah.txt" />
     <Content Include="gulpfile.js" />
+    <Content Include="Tools\checkFsWebApi.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="wwwroot\css\fswebapp.css" />
     <Content Include="wwwroot\imgs\fs_logo.png" />
     <Content Include="wwwroot\Scripts\config\netiqManageController.js" />
@@ -430,7 +433,7 @@ del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\\Packages\FsWebApp.zip"
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
+      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

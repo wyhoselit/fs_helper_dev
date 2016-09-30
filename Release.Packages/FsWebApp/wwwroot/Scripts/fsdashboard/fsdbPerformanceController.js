@@ -229,7 +229,7 @@
             });
         };
         var reloadTimeout = $timeout(function() {
-        }, 60000);
+        }, 180000);
 
         function ApiData(params) {
             console.log("call ApiData");
@@ -265,7 +265,7 @@
                     });
                     reloadTimeout = $timeout(function() {
                         vm.tableParams.reload();
-                    }, 60000);
+                    }, 180000);
 
                 } catch (err) {
                     debugger;

@@ -42,10 +42,7 @@
 
                 if (config.IsComplete())
                 {
-                    var nagiosConfig =
-                        NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConfiguration>(config);
-
-                    var nagiosEngine = new NagiosEngine(nagiosConfig);
+                    var nagiosEngine = new NagiosEngine(config.ToNagiosConfiguration());
                     //Todo: get filter from webappRepo.
                     var filters = new List<NagiosServiceStateFilter>();
 

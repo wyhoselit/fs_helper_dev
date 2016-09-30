@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+
 namespace FsWeb.Repository.Nagios.Helpers
 {
     #region
@@ -35,6 +37,25 @@ namespace FsWeb.Repository.Nagios.Helpers
             return
                 !(config.MysqlServer.IsEmpty() || config.MysqlDatabase.IsEmpty() || config.MysqlPort <= 0
                   || config.MysqlUsername.IsEmpty() || config.MysqlPassword.IsEmpty());
+        }
+
+        public static NagiosConfiguration ToNagiosConfiguration(this NagiosConnectorConfiguration config)
+        {
+            if (config.IsNull()) return null;
+
+            return new NagiosConfiguration
+            {
+                Mysql = new MysqlDbSetting()
+                {
+                    Server = config.MysqlServer,
+                    Database = config.MysqlDatabase,
+                    Port = config.MysqlPort,
+                    UserName = config.MysqlUsername,
+                    Password = config.MysqlPassword.Decrypt()
+                },
+                CacheDatabaseTime = TimeSpan.FromMinutes(config.CacheDatabaseMinute),
+                CacheFolder = config.CacheFolder
+            };
         }
 
         /// <summary>

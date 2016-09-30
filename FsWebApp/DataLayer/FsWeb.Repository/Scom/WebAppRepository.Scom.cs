@@ -24,9 +24,7 @@
             var opStatus = new OperationStatus { Status = true };
             try
             {
-                //var saveConfig = scomConnectorView;
-                //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfigView, ScomConnectorConfiguration>(
-                //    scomConnectorView);
+                
                 Logger.Debug("Scom Config Save: ".Add(saveConfig.ToJsonNullIgnore()));
                 if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                 {
@@ -55,7 +53,7 @@
                     
                     opStatus.Data = saveConfig;
 
-                    //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
+                    
                     if (opStatus.RecordsAffected > 0)
                     {
                         return opStatus;
@@ -74,7 +72,7 @@
                 }
                 
                 opStatus.Data = saveConfig;
-                //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
+                
                 if (opStatus.RecordsAffected > 0)
                 {
                     return opStatus;
@@ -118,12 +116,7 @@
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
                 var query = DataContext.ScomConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
                 return query;
-                //return ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(query);
-                //var data =
-                //    DataContext.ScomConnectorConfigurations
-                //    .ProjectTo<ScomConnectorConfiguration, ScomConnectorConfigView>()
-                //    .SingleOrDefault(i => i.Id == configId);
-                //return data;
+                
             }
             catch (Exception ex)
             {

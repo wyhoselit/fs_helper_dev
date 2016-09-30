@@ -82,7 +82,6 @@ namespace FsWeb.Models
             get { return _cacheFolder; }
             set
             {
-                //Logger.Debug("FsNagiosConfiguration set CacheFolder: " + value);
                 SetPropertyField("CacheFolder", ref _cacheFolder, value);
             }
         }

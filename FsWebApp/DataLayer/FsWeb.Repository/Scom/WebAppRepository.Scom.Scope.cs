@@ -22,9 +22,7 @@ namespace FsWeb.Repository
                 {
                     var dbContext = dbContextScope.DbContexts.Get<WebAppDbContext>();
 
-                    //var saveConfig = scomConnectorView;
-                    //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfigView, ScomConnectorConfiguration>(
-                    //    scomConnectorView);
+                    
                     Logger.Debug("Scom Config Save: ".Add(saveConfig.ToJsonNullIgnore()));
                     if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                     {
@@ -52,7 +50,6 @@ namespace FsWeb.Repository
                         opStatus.RecordsAffected = dbContextScope.SaveChanges();
                         opStatus.Data = saveConfig;
 
-                        //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                         if (opStatus.RecordsAffected > 0)
                         {
                             return opStatus;

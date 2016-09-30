@@ -1,5 +1,7 @@
-﻿using System.Reflection;
+﻿using System;
+using System.Reflection;
 using Foreshow.Helper;
+using Foreshow.Helper.Repository.Model;
 using FsHelper.Netiq.Model;
 using FsWeb.Models;
 using log4net;
@@ -14,6 +16,34 @@ namespace FsWeb.Repository.Netiq.Helpers
     public static class NetiqExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static NetiqConfiguration ToNetiqConfiguration( this NetiqConnectorConfiguration config)
+        {
+            var dbSetting = new DbSetting
+            {
+                DataSource = config.NetiqDbDataSource,
+                Database = config.NetiqDbDatabase,
+                IntegratedSecuity = config.NetiqDbIntegratedSerurity,
+                UserName = config.NetiqDbUsername,
+                Password = config.NetiqDbPassword.Decrypt()
+            };
+            return new NetiqConfiguration
+            {
+                NetiqDb = dbSetting,
+               CacheDatabaseTime = TimeSpan.FromMinutes(config.CacheDatabaseMinute)
+            };
+        }
+
+        //public static NetiqConnectorConfiguration ToNetiqConnectorConfiguration(this NetiqConfiguration config)
+        //{
+           
+        //    return new NetiqConnectorConfiguration()
+        //    {
+        //        NetiqDbDataSource = config.NetiqDb.DataSource,
+        //        NetiqDbPassword = config.NetiqDb.Password.Encrypt(),
+                
+        //    };
+        //}
 
         public static string ConfigId(this NetiqConnectorConfiguration config)
         {

@@ -15,6 +15,7 @@
 
     public static class NagiosAutoMapperConfig
     {
+        [Obsolete("Memory Usage issues.")]
         public static MapperConfiguration Config
         {
             get

@@ -32,8 +32,7 @@ namespace FsWeb.Repository.Netiq.Helpers
                 var perfList = new FsDbPerformanceList();
                 if (config.IsComplete)
                 {
-                    var netiqConfig =
-                        NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
+                    var netiqConfig = config.ToNetiqConfiguration();
                     var netiqEngine = new NetiqEngine(netiqConfig);
                     var filters = new List<NetiqPerformanceDataFilter>();
                     var perfData = await netiqEngine.GetAllPerformanceAsync(filters);

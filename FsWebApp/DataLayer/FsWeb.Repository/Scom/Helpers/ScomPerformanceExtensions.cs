@@ -32,8 +32,7 @@ namespace FsWeb.Repository.Scom.Helpers
                 var perfList = new FsDbPerformanceList();
                 if (config.IsComplete)
                 {
-                    var scomConfig =
-                        ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConfiguration>(config);
+                    var scomConfig = config.ToScomConfiguration();
                     var scomEngine = new ScomEngine(scomConfig);
                     //Todo: get filter from webappRepo.
 

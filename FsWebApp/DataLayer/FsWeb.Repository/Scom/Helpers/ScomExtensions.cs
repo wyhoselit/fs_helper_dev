@@ -35,8 +35,28 @@
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        public static ScomConfiguration ToScomConfiguration(this ScomConnectorConfiguration config)
+        {
+            if (config.IsNull())
+            {
+                return null;
+            }
+            var dbsetting = new DbSetting
+            {
+                Database = config.ScomDbDatabase,
+                DataSource = config.ScomDbDataSource,
+                IntegratedSecuity = config.ScomDbIntegratedSerurity,
+                UserName = config.ScomDbUsername,
+                Password = config.ScomDbPassword.Decrypt()
+            };
+            return new ScomConfiguration(dbsetting)
+            {
+                CacheDatabaseTime = TimeSpan.FromMinutes(config.CacheDatabaseMinute),
+                CacheFolder = config.CacheFolder
+            };
+        }
 
-        [Obsolete("Use ScomAutoMapperConfig")]
+
         public static ScomConfiguration ToScomConfiguration(this FsScomConfiguration fsConfig)
         {
             if (fsConfig.IsNull() || !fsConfig.IsComplete)

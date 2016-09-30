@@ -13,9 +13,10 @@ namespace FsWeb.Repository.Scom.Helpers
     
 
     #endregion
-
+    
     public static class ScomAutoMapperConfig
     {
+        [Obsolete("Memory usage issues.")]
         public static MapperConfiguration Config
         {
             get

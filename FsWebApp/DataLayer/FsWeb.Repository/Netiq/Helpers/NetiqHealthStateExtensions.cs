@@ -32,8 +32,9 @@ namespace FsWeb.Repository.Netiq.Helpers
                 var dataList = new FsDbHealthStateList();
                 if (config.IsComplete)
                 {
-                    var netiqConfig =
-                        NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(config);
+
+                    var netiqConfig = config.ToNetiqConfiguration();
+                    
                     var engine = new NetiqEngine(netiqConfig);
                     var filters = new List<NetiqHealthStateDataFilter>();
 

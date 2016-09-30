@@ -20,6 +20,7 @@
 
     public static class NetiqAutoMapperConfig
     {
+        [Obsolete("Memory usage issues. use .ToNetiqConfiguration() ")]
         public static MapperConfiguration Config
         {
             get
