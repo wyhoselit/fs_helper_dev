@@ -200,7 +200,6 @@
     <Content Include="Tools\checkFsWebApi.exe">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="Views\main.sshtml" />
     <Content Include="wwwroot\css\fswebapp.css" />
     <Content Include="wwwroot\imgs\fs_logo.png" />
     <Content Include="wwwroot\Scripts\config\netiqManageController.js" />
@@ -366,6 +365,10 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
+      <Name>FsDashboard.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
       <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
       <Name>FsWeb.Models</Name>
@@ -434,7 +437,7 @@ del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\\Packages\FsWebApp.zip"
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
+      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

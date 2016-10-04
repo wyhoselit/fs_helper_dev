@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Foreshow.Helper;
 using Foreshow.Helper.Model;
 
 namespace FsDashboard.Model.ViewModel

@@ -49,7 +49,7 @@
 
                 <div class="small-box bg-green">
                     <div class="inner">
-                        <h3>@Model.TotalDatas</h3>
+                        <h3>@Foreshow.Helper.StringExtensions.ToDisplayNumber(Model.TotalDatas,"",1000,3,"#.##")</h3>
                         <h3>&nbsp;</h3>
                         <p>Total Datas</p>
                     </div>
@@ -117,15 +117,13 @@
                             @c.Active
                         </td>
                         <td>
-                            <span class="badge @( (c.NumberOfRetry > 0) ? "bg-red" : "bg-green")">@c.Stopped</span>
-
-                                    
+                            <span class="badge @( (c.NumberOfRetry > 0) ? "bg-red" : "bg-green")">@c.Stopped</span>     
                         </td>
                         <td>
-                            <span class="badge @( (c.NumberOfRetry > 0) ? "bg-red" : "bg-green") "> @c.NumberOfRetry</span>
+                            <span class="badge @( (c.NumberOfRetry > 0) ? "bg-red" : "bg-green") pull-right"> @c.NumberOfRetry</span>
                         </td>
                         <td>
-                            <span class="badge @( (c.NumberOfDatas > 0) ? "bg-green" : "bg-red") "> @c.NumberOfDatas</span>
+                            <span class="badge @( (c.NumberOfDatas > 0) ? "bg-green" : "bg-red") pull-right"> @Foreshow.Helper.StringExtensions.ToDisplayNumber(c.NumberOfDatas,"", 1000, 3,"#.###")</span>
                         </td>
                         <td>
                             <span class="badge @( (c.Stopped && c.Active) ? "bg-red" : "bg-green") "> @c.Message</span>
