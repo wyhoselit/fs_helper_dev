@@ -2,6 +2,47 @@
 -- complete list of objects/entities.
 select * from basemanagedentity
 
+(select charindex('7.', DBVersion) from __MOMManagementGroupInfo__)
+
+Declare @version int
+select @version = charindex('7.', DBVersion) from __MOMManagementGroupInfo__
+print @version
+if @version > 0
+
+	(select * from RelationshipGenericView 
+                                        where [IsDeleted] =0 
+                                        and (SourceObjectFullName like N'%group' OR SourceObjectFullName like N'UINameSpace%'));
+else
+	(SELECT      [Id] AS [Id], 
+                                [SourceMonitoringObjectFullName] AS[SourceObjectFullName], 
+                                [SourceMonitoringObjectDisplayName]
+                                        AS [SourceObjectDisplayName], 
+                                [SourceMonitoringObjectId]
+                                        AS [SourceObjectId], 
+                                [MonitoringRelationshipClassId]
+                                        AS [RelationshipId], 
+                                [TargetMonitoringObjectDisplayName]
+                                        AS [TargetObjectDisplayName], 
+                                [TargetMonitoringObjectId]
+                                        AS [TargetObjectId], 
+                                [IsDeleted]
+                                        AS [IsDeleted], 
+                                [LastModified]
+                                        AS [LastModified], 
+                                [SourceMonitoringObjectName]
+                                        AS [SourceObjectName], 
+                                [SourceMonitoringObjectPath]
+                                        AS [SourceObjectPath], 
+                                [TargetMonitoringObjectFullName]
+                                        AS [TargetObjectFullName], 
+                                [TargetMonitoringObjectName]
+                                        AS [TargetObjectName], 
+                                [TargetMonitoringObjectPath]
+                                        AS [TargetObjectPath]
+                                        FROM RelationshipGenericView 
+                                where [IsDeleted] =0 and (SourceMonitoringObjectFullName like N'%group' OR SourceMonitoringObjectFullName like N'UINameSpace%'));
+
+
 
 
 --Groups Section:

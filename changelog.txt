@@ -1,3 +1,4 @@
+2016-10-04T14:31:08+08:00 :: (Issue #526) :  FsWebApp RC3 [+] FSConnector State as Default page  
 2016-10-04T11:33:07+08:00 :: (Issue #526) :  FsWebApp RC3 (Issue #525) :  [TSMC] 臺積電 (Issue #520) :  FsWebApp-Next (Issue #466) :  [TWM] 臺灣大哥大Connector需求 [+] Get Fs Connector State [!] update Nuget  
 2016-09-30T14:41:32+08:00 :: (Issue #526) :  FsWebApp RC3  
              * [!] try to fix memory usage. 

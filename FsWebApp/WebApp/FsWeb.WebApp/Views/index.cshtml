@@ -49,10 +49,10 @@
                             <p>Stopped Connectors</p>
 
                             <h4>@Model.TotalErrors</h4>
-                            <p>Total Erros</p>
+                            <p>Total Errors</p>
                         </div>
                         <div class="icon">
-                            <i class="fa fa-times-circle"></i>
+                            <i class="fa @((Model.StoppedConnectors > 0 || Model.TotalErrors > 0) ? " fa-times-circle" : "fa-check")"  ></i>
                         </div>
                         <span class="small-box-footer"> </span>
                     </div>
@@ -63,7 +63,7 @@
                         <div class="inner">
                             <h3>@Foreshow.Helper.StringExtensions.ToDisplayNumber(Model.TotalDatas, "", 1000, 3, "#.##")</h3>
                             <h3>&nbsp;</h3>
-                            <p>Total Datas</p>
+                            <p>Total number of Data</p>
                         </div>
                         <div class="icon">
                             <i class="fa  fa-area-chart" "></i>
