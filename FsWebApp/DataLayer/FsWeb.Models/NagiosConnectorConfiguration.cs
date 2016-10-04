@@ -181,7 +181,7 @@
         {
             get
             {
-                return "{0}{1}{2}{3}".FormatString(MysqlServer, MysqlPort, MysqlDatabase, MysqlUsername);
+                return "{0}-{1}-{2}-{3}".FormatString(MysqlServer, MysqlPort, MysqlDatabase, MysqlUsername);
             }
         }
 

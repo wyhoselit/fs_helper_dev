@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data.SQLite;
 using System.IO;
 using System.Linq;
@@ -21,15 +20,19 @@ namespace FsWeb.Repository
         private static readonly InMemoryCache cacheMemory = new InMemoryCache();
         private static WebAppRepositoryConfig _configuration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        public static int RequiredDatabaseVersion = 1;
         private readonly IAmbientDbContextLocator _ambientDbContextLocator;
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
-
-        public static int RequiredDatabaseVersion = 1;
 
         #region ctor Init
 
         public WebAppRepository()
             : this(new WebAppRepositoryConfig())
+        {
+        }
+
+        public WebAppRepository(string dbPath)
+            : this(new WebAppRepositoryConfig {WebAppRepositoryDbPath = dbPath})
         {
         }
 
@@ -48,47 +51,46 @@ namespace FsWeb.Repository
                     "webappConfig.sqlite");
             }
             Logger.InfoFormat("WebAppRepository Current Version: {0}"
-                , WebAppRepository.Version
+                , Version
                 );
             // AutoMapperConfiguration.Configuration();
             _configuration = configuration;
             DbMigrate();
         }
-         
+
         private void DbMigrate()
         {
             lock (CacheLockObject)
             {
                 //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/
                 //Logger.Debug("DbMigrate: Called");
-                
-                    var currentVersion = 0;
-                var schemaInfo = DataContext.SchemaInfoes;
-                    if (schemaInfo.Any() )
-                    {
-                        currentVersion = schemaInfo.Max(x => x.Version);
-                    }
-                    var sqliteHelper = new WebAppContextHelper();
-                    while (currentVersion < RequiredDatabaseVersion)
-                    {
-                        Logger.DebugFormat("DbMigrate: Run current Ver: {0}", currentVersion);
-                        currentVersion++;
-                        foreach (var migration in sqliteHelper.Migrations[currentVersion])
-                        {
-                            try
-                            {
-                                Logger.DebugFormat("DbMigrate: Run Migration: {0}", migration);
-                                DataContext.Database.ExecuteSqlCommand(migration);
-                            }
-                            catch (Exception exp)
-                            {
-                                Logger.Error("DbMigrate: Run Migration: Error{0}", exp);
-                            }
 
+                var currentVersion = 0;
+                var schemaInfo = DataContext.SchemaInfoes;
+                if (schemaInfo.Any())
+                {
+                    currentVersion = schemaInfo.Max(x => x.Version);
+                }
+                var sqliteHelper = new WebAppContextHelper();
+                while (currentVersion < RequiredDatabaseVersion)
+                {
+                    Logger.DebugFormat("DbMigrate: Run current Ver: {0}", currentVersion);
+                    currentVersion++;
+                    foreach (var migration in sqliteHelper.Migrations[currentVersion])
+                    {
+                        try
+                        {
+                            Logger.DebugFormat("DbMigrate: Run Migration: {0}", migration);
+                            DataContext.Database.ExecuteSqlCommand(migration);
                         }
-                    DataContext.SchemaInfoes.Add(new SchemaInfo { Version = currentVersion });
-                    DataContext.SaveChanges();
+                        catch (Exception exp)
+                        {
+                            Logger.Error("DbMigrate: Run Migration: Error{0}", exp);
+                        }
                     }
+                    DataContext.SchemaInfoes.Add(new SchemaInfo {Version = currentVersion});
+                    DataContext.SaveChanges();
+                }
             }
         }
 
@@ -96,18 +98,12 @@ namespace FsWeb.Repository
         {
             lock (CacheLockObject)
             {
-                var opStatus = new OperationStatus { Status = true };
+                var opStatus = new OperationStatus {Status = true};
                 opStatus.RecordsAffected = DataContext.SaveChanges();
                 return opStatus;
             }
         }
 
-
-
-        public WebAppRepository(string dbPath)
-            : this(new WebAppRepositoryConfig {WebAppRepositoryDbPath = dbPath})
-        {
-        }
 
         public WebAppRepositoryConfig Configuration => _configuration;
 
@@ -132,12 +128,12 @@ namespace FsWeb.Repository
                             .UnixEpoch,
                     DateTimeKind =
                         DateTimeKind.Utc,
-                    JournalMode = SQLiteJournalModeEnum.Wal 
+                    JournalMode = SQLiteJournalModeEnum.Wal
                 }
                     .ConnectionString
         };
 
-        public static readonly Version Version = Assembly.GetEntryAssembly().GetName().Version;
+        public static readonly Version Version = typeof (WebAppRepository).Assembly.GetName().Version;
 
         #endregion
     }

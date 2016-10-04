@@ -137,15 +137,33 @@ namespace FSHelper.Scom.Repository.Tests
         }
 
         [TestMethod()]
-        public async  Task GetTopestHostLevelEntityTest()
+        public async Task GetTopestHostLevelEntityTest()
         {
             ScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
             var groups = await scomRepo.GetTopLevelHostGroupsAsync();
-            
+
             foreach (var group in groups)
             {
                 Console.WriteLine($"{group.TopLevelHostId}:{group.Groups}");
             }
+        }
+
+        [TestMethod()]
+        public void GetAllParentTest()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTopLevelHostGroupsAsyncTest()
+        {
+            Assert.Fail();
+        }
+
+        [TestMethod()]
+        public void GetTopestHostLevelEntityTest1()
+        {
+            Assert.Fail();
         }
     }
 }

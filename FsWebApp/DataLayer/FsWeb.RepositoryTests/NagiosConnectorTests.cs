@@ -69,10 +69,9 @@ namespace FsWeb.RepositoryTests
             Console.WriteLine(data.ToJsonNullIgnore());
 
             data.Active = !data.Active;
-            var dataView =
-                NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(data);
+            
 
-            var update = _webAppRepo.SaveNagiosConfiguration(dataView);
+            var update = _webAppRepo.SaveNagiosConfiguration(data);
             Assert.AreEqual(true, update.Status, update.Message);
 
             Console.WriteLine(_webAppRepo.GetAllNagiosConfigs().ToJson());
@@ -85,10 +84,9 @@ namespace FsWeb.RepositoryTests
         public async Task DeleteNagiosConfigurationTest()
         {
             var lastConfig = _webAppRepo.GetAllNagiosConfigs().Last();
-            var lastConfigView =
-                NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(lastConfig);
+            
 
-            OperationStatus saved = _webAppRepo.DeleteNagiosConfig(lastConfigView);
+            OperationStatus saved = _webAppRepo.DeleteNagiosConfig(lastConfig);
             Assert.AreEqual(true, saved.Status, saved.Message);
             Console.WriteLine(_webAppRepo.GetAllNagiosConfigs().ToJson());
 

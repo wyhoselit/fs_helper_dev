@@ -23,7 +23,7 @@ namespace fsWeb.WebApp.Core
         private readonly ISerializer serializer;
         private static readonly IEnumerable<Tuple<string, MediaRange>> extensionMappings = new[]
         {
-            new Tuple<string, MediaRange>("csv",  MediaRange.FromString("text/csv")),
+            new Tuple<string, MediaRange>("csv", new MediaRange("text/csv")),
         };
 
         public CsvProcessor(IEnumerable<ISerializer> serializers )

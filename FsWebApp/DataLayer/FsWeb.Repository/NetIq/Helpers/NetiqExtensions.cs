@@ -55,7 +55,7 @@ namespace FsWeb.Repository.Netiq.Helpers
 
         public static string ConfigId(this NetiqConfiguration config)
         {
-            return "{0}-{1}{2}".FormatString(
+            return "{0}-{1}-{2}".FormatString(
                 config.NetiqDb.DataSource,
                 config.NetiqDb.Database,
                 config.NetiqDb.IntegratedSecuity ? "Integrated" : config.NetiqDb.UserName);

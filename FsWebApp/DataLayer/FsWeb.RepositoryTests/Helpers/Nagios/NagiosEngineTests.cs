@@ -44,63 +44,63 @@
             Console.WriteLine("Health State: " + stateData.Count);
         }
 
-        [TestMethod]
-        public void NagiosAutoMapperConfig_IsVaild()
-        {
-            NagiosAutoMapperConfig.Mapper.ConfigurationProvider.AssertConfigurationIsValid();
-        }
+        //[TestMethod]
+        //public void NagiosAutoMapperConfig_IsVaild()
+        //{
+        //    NagiosAutoMapperConfig.Mapper.ConfigurationProvider.AssertConfigurationIsValid();
+        //}
 
-        [TestMethod]
-        public void NagiosEngineAutoMapperTest()
-        {
+        //[TestMethod]
+        //public void NagiosEngineAutoMapperTest()
+        //{
  
-            var nagiosConnectorFromNagios =
-                NagiosAutoMapperConfig.Mapper.Map<NagiosConfiguration, NagiosConnectorConfiguration>(
-                    _nagiosEngine.Configuration);
-            Console.WriteLine("NagiosConfig to NagiosConnector");
-            Console.WriteLine(nagiosConnectorFromNagios.ToJsonNullIgnore());
-            Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Server, nagiosConnectorFromNagios.MysqlServer);
-            Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Password, nagiosConnectorFromNagios.MysqlPassword.Decrypt());
+        //    var nagiosConnectorFromNagios =
+        //        NagiosAutoMapperConfig.Mapper.Map<NagiosConfiguration, NagiosConnectorConfiguration>(
+        //            _nagiosEngine.Configuration);
+        //    Console.WriteLine("NagiosConfig to NagiosConnector");
+        //    Console.WriteLine(nagiosConnectorFromNagios.ToJsonNullIgnore());
+        //    Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Server, nagiosConnectorFromNagios.MysqlServer);
+        //    Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Password, nagiosConnectorFromNagios.MysqlPassword.Decrypt());
 
 
-            var nagiosFromConnector =
-                NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConfiguration>(
-                    nagiosConnectorFromNagios);
-            Console.WriteLine("NagiosConector to NagiosConfig");
-            Console.WriteLine(nagiosFromConnector.ToJsonNullIgnore());
-            Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Server, nagiosFromConnector.Mysql.Server);
-            Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Password, nagiosFromConnector.Mysql.Password);
+        //    var nagiosFromConnector =
+        //        NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConfiguration>(
+        //            nagiosConnectorFromNagios);
+        //    Console.WriteLine("NagiosConector to NagiosConfig");
+        //    Console.WriteLine(nagiosFromConnector.ToJsonNullIgnore());
+        //    Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Server, nagiosFromConnector.Mysql.Server);
+        //    Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Password, nagiosFromConnector.Mysql.Password);
 
-            var nagiosConnectorView =
-                NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(
-                    nagiosConnectorFromNagios);
-            Console.WriteLine("NagiosConnector to NagiosView");
-            Console.WriteLine(nagiosConnectorView.ToJsonNullIgnore());
-            Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Server, nagiosConnectorView.MysqlServer);
-            Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Password, nagiosConnectorView.MysqlPassword);
-
-
-            var nagiosConnectorViewFromNagios =
-                NagiosAutoMapperConfig.Mapper.Map<NagiosConfiguration, NagiosConnectorConfigView>(
-                    _nagiosEngine.Configuration);
-            Console.WriteLine("NagiosConfig to NagiosView");
-            Console.WriteLine(nagiosConnectorViewFromNagios.ToJsonNullIgnore());
-            Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Server, nagiosConnectorViewFromNagios.MysqlServer);
-            Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Password, nagiosConnectorViewFromNagios.MysqlPassword);
+        //    var nagiosConnectorView =
+        //        NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(
+        //            nagiosConnectorFromNagios);
+        //    Console.WriteLine("NagiosConnector to NagiosView");
+        //    Console.WriteLine(nagiosConnectorView.ToJsonNullIgnore());
+        //    Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Server, nagiosConnectorView.MysqlServer);
+        //    Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Password, nagiosConnectorView.MysqlPassword);
 
 
-
-            var nagiosConnectorFromView =
-                NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfigView, NagiosConnectorConfiguration>(
-                    nagiosConnectorView);
-
-            Console.WriteLine("NagiosConnectorView to NagiosConnector");
-            Console.WriteLine(nagiosConnectorFromView.ToJsonNullIgnore());
-            Assert.AreEqual(nagiosConnectorFromNagios.MysqlServer, nagiosConnectorFromView.MysqlServer);
-            Assert.AreEqual(nagiosConnectorFromNagios.MysqlPassword.Decrypt(), nagiosConnectorView.MysqlPassword);
+        //    var nagiosConnectorViewFromNagios =
+        //        NagiosAutoMapperConfig.Mapper.Map<NagiosConfiguration, NagiosConnectorConfigView>(
+        //            _nagiosEngine.Configuration);
+        //    Console.WriteLine("NagiosConfig to NagiosView");
+        //    Console.WriteLine(nagiosConnectorViewFromNagios.ToJsonNullIgnore());
+        //    Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Server, nagiosConnectorViewFromNagios.MysqlServer);
+        //    Assert.AreEqual(_nagiosEngine.Configuration.Mysql.Password, nagiosConnectorViewFromNagios.MysqlPassword);
 
 
 
-        }
+        //    var nagiosConnectorFromView =
+        //        NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfigView, NagiosConnectorConfiguration>(
+        //            nagiosConnectorView);
+
+        //    Console.WriteLine("NagiosConnectorView to NagiosConnector");
+        //    Console.WriteLine(nagiosConnectorFromView.ToJsonNullIgnore());
+        //    Assert.AreEqual(nagiosConnectorFromNagios.MysqlServer, nagiosConnectorFromView.MysqlServer);
+        //    Assert.AreEqual(nagiosConnectorFromNagios.MysqlPassword.Decrypt(), nagiosConnectorView.MysqlPassword);
+
+
+
+        //}
     }
 }

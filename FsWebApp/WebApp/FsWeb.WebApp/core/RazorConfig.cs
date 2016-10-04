@@ -21,6 +21,7 @@ namespace fsWeb.WebApp.Core
         public IEnumerable<string> GetDefaultNamespaces()
         {
             //http://stackoverflow.com/questions/15199555/razor-compilation-error-using-nancyfx
+            //https://github.com/NancyFx/Nancy/wiki/Razor-View-Engine
             yield return "Nancy.Validation";
             yield return "System.Globalization";
             yield return "System.Collections.Generic";

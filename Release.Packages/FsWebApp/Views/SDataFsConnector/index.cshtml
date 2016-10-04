@@ -1,0 +1,155 @@
+﻿@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
+@{
+    ViewBag.Title = "Dashboard Connector Status";
+}
+<div class="box box-default box-solid">
+    <div class="box-header with-border">
+        <h3 class="box-title">/sdata/fsConnector API List:</h3>
+    </div>
+    <!-- /.box-header -->
+    <div class="box-body" style="display: block;">
+        <div class="row">
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <div class="small-box bg-aqua">
+                    <div class="inner">
+                        <h4>@Model.TotalConnectors</h4>
+                        <p>Total Connectors</p>
+                        <h4>@Model.ActiveConnectors</h4>
+                        <p>Active Connectors</p>
+
+                    </div>
+                    <div class="icon">
+                        <i class="fa fa-plug"></i>
+                    </div>
+
+                    <span class="small-box-footer"> </span>
+                </div>
+
+
+            </div>
+            <!-- /.col -->
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <div class="small-box @((Model.StoppedConnectors > 0 || Model.TotalErrors > 0) ? "bg-red" : "bg-green")">
+                    <!-- small box -->
+                    <div class="inner">
+                        <h4>@Model.StoppedConnectors</h4>
+
+                        <p>Stopped Connectors</p>
+
+                        <h4>@Model.TotalErrors</h4>
+                        <p>Total Erros</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa fa-times-circle"></i>
+                    </div>
+                    <span class="small-box-footer"> </span>
+                </div>
+            </div> <!-- /.col -->
+            <div class="col-md-3 col-sm-6 col-xs-12">
+
+                <div class="small-box bg-green">
+                    <div class="inner">
+                        <h3>@Model.TotalDatas</h3>
+                        <h3>&nbsp;</h3>
+                        <p>Total Datas</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa  fa-area-chart""></i>
+                    </div>
+
+                    <span class="small-box-footer"> </span>
+                </div>
+            </div>
+            <!-- /.col -->
+            <div class="col-md-3 col-sm-6 col-xs-12">
+                <div class="small-box bg-yellow">
+                    <div class="inner">
+                        <h4>Current: @DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss")</h4>
+                        <h4>From: @Model.UpdateRange.Start.ToString("yyyy/MM/dd HH:mm:ss")</h4>
+                        <h4>To: @Model.UpdateRange.End.ToString("yyyy/MM/dd HH:mm:ss") </h4>
+                        <p>Update Range</p>
+
+                    </div>
+                    <div class="icon">
+                        <i class="fa fa-calendar"></i>
+                    </div>
+
+                    <span class="small-box-footer"> </span>
+                </div>
+
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.col -->
+    </div>
+
+    <div class="box">
+
+        <div class="box-header with-border">
+            <h3 class="box-title">Connectors Detail</h3>
+        </div>
+
+        <div class="box-body">
+            <table class="table table-bordered">
+                <!-- table rows here -->
+                <tbody>
+                <tr>
+                    <th>ID</th>
+                    <th>Last UpdateTime</th>
+                    <th>Active</th>
+                    <th>Stopped</th>
+                    <th>Number Of Retry</th>
+                    <th>Number Of Data</th>
+                    <th>Message</th>
+                    <th>Exception</th>
+                </tr>
+                @foreach (var c in Model.ConnectorInfos)
+                {
+                    @{
+                        string link = "/Admin/Configuration#/" + c.Connector + "manage/" + c.Id;
+                    }
+                    <tr>
+                        <td>
+                            <a href="@link" target="_config">@c.ConnectorId</a>
+                        </td>
+                        <td>
+                            @c.LastUpdateTime.ToString("yyyy/MM/dd HH:mm:ss")
+                        </td>
+                        <td>
+                            @c.Active
+                        </td>
+                        <td>
+                            <span class="badge @( (c.NumberOfRetry > 0) ? "bg-red" : "bg-green")">@c.Stopped</span>
+
+                                    
+                        </td>
+                        <td>
+                            <span class="badge @( (c.NumberOfRetry > 0) ? "bg-red" : "bg-green") "> @c.NumberOfRetry</span>
+                        </td>
+                        <td>
+                            <span class="badge @( (c.NumberOfDatas > 0) ? "bg-green" : "bg-red") "> @c.NumberOfDatas</span>
+                        </td>
+                        <td>
+                            <span class="badge @( (c.Stopped && c.Active) ? "bg-red" : "bg-green") "> @c.Message</span>
+                        </td>
+                        <td>
+                            @c.ExceptionMessage
+                        </td>
+                    </tr>
+                }
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+    <ui>
+        <li>
+            <a href="/sdata/fsConnector" target="_blank">/sdata/fsConnector</a>
+            (<a href="/sdata/fsConnector.csv">csv</a>)
+            (<a href="/sdata/fsConnector.json">json</a>)
+        </li>
+    </ui>
+</div>
+</div>

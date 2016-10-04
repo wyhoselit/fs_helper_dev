@@ -5,15 +5,12 @@ using System.Linq;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsWeb.Models;
-using FsWeb.Models.ViewModels;
 using FsWeb.Repository.Nagios.Helpers;
-using FSHelper.Nagios.Model;
 
 namespace FsWeb.Repository
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -21,15 +18,11 @@ namespace FsWeb.Repository
     {
         private List<NagiosConnectorConfiguration> _allNagiosConnectorConfigurations;
 
-        public OperationStatus SaveNagiosConfiguration(NagiosConnectorConfigView nagiosConfig)
+        public OperationStatus SaveNagiosConfiguration(NagiosConnectorConfiguration saveConfig)
         {
             var opStatus = new OperationStatus {Status = true};
             try
             {
-                var saveConfig =
-                    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfigView, NagiosConnectorConfiguration>(
-                        nagiosConfig);
-
                 Logger.Debug("nagiosConfig Save:".Add(saveConfig.ToJsonNullIgnore()));
                 if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                 {
@@ -63,8 +56,7 @@ namespace FsWeb.Repository
                     DataContext.Entry(saveConfig).State = EntityState.Modified;
 
                     opStatus.RecordsAffected = DataContext.SaveChanges();
-                    opStatus.Data = NagiosAutoMapperConfig.Mapper
-                        .Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(saveConfig);
+                    opStatus.Data = saveConfig;
                     if (opStatus.RecordsAffected > 0)
                     {
                         return opStatus;
@@ -78,11 +70,7 @@ namespace FsWeb.Repository
                 opStatus.RecordsAffected = DataContext.SaveChanges();
                 if (opStatus.RecordsAffected > 0)
                 {
-                    opStatus.Data = NagiosAutoMapperConfig
-                        .Mapper.
-                        Map<NagiosConnectorConfiguration,
-                            NagiosConnectorConfigView>
-                        (saveConfig);
+                    opStatus.Data = saveConfig;
                     return opStatus;
                 }
                 opStatus.Status = false;
@@ -91,7 +79,7 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
-                Logger.Error("Save Nagios Config Error: ".Add(nagiosConfig.ToJsonNullIgnore(), exp.Message), exp);
+                Logger.Error("Save Nagios Config Error: ".Add(saveConfig.ToJsonNullIgnore(), exp.Message), exp);
                 //return new RepositoryActionResult<ExpenseGroup>(null, RepositoryActionStatus.Error, ex);
                 return OperationStatus.CreateFromException("Save Nagios Connector Error. ".Add(exp.Message), exp);
             }
@@ -129,7 +117,7 @@ namespace FsWeb.Repository
             }
         }
 
-        public NagiosConnectorConfigView GetNagiosConfig(int configId)
+        public NagiosConnectorConfiguration GetNagiosConfig(int configId)
         {
             try
             {
@@ -141,9 +129,7 @@ namespace FsWeb.Repository
                 var query = DataContext.NagiosConfigurations
                     .SingleOrDefault(q => q.Id == configId);
 
-                return NagiosAutoMapperConfig.Mapper
-                    .Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>
-                    (query);
+                return query;
             }
             catch (Exception ex)
             {
@@ -163,7 +149,7 @@ namespace FsWeb.Repository
             return DeleteNagiosConfig(deleteConfig);
         }
 
-        public OperationStatus DeleteNagiosConfig(NagiosConnectorConfigView nagiosView)
+        public OperationStatus DeleteNagiosConfig(NagiosConnectorConfiguration nagiosView)
         {
             var opStatus = new OperationStatus {Status = true};
             try
@@ -195,13 +181,9 @@ namespace FsWeb.Repository
             }
         }
 
-        public OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfigView nagiosView)
+        public OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration nagiosConfig)
         {
-            var nagiosConfig =
-                NagiosAutoMapperConfig.Mapper
-                    .Map<NagiosConnectorConfigView, NagiosConfiguration>(nagiosView);
-
-            var engine = new NagiosEngine(nagiosConfig);
+            var engine = new NagiosEngine(nagiosConfig.ToNagiosConfiguration());
 
             return engine.DbConnectionStatus;
         }
@@ -226,12 +208,9 @@ namespace FsWeb.Repository
                         new NullReferenceException("Cannot found data in db."));
                 }
 
-                var ngConfig =
-                    NagiosAutoMapperConfig.Mapper
-                        .Map<NagiosConnectorConfiguration, NagiosConfiguration>(config);
 
                 //var config = query;
-                var engine = new NagiosEngine(ngConfig);
+                var engine = new NagiosEngine(config.ToNagiosConfiguration());
 
                 var dbStatus = engine.GetDatabaseStatus;
                 if (!dbStatus.Status)
@@ -254,10 +233,8 @@ namespace FsWeb.Repository
                     config.NumberOfStatus = data.StatusCount;
                     config.NumberOfPerformance = data.PerformanceCount;
                 }
-                var saveConfig =
-                    NagiosAutoMapperConfig.Mapper
-                        .Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(config);
-                SaveNagiosConfiguration(saveConfig);
+
+                SaveNagiosConfiguration(config);
                 return dbStatus;
             }
             catch (Exception exp)

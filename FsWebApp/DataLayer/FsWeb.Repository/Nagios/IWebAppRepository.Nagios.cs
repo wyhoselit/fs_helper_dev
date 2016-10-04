@@ -13,20 +13,20 @@
 
     public partial interface IWebAppRepository
     {
-        OperationStatus SaveNagiosConfiguration(NagiosConnectorConfigView nagiosConfig);
+        OperationStatus SaveNagiosConfiguration(NagiosConnectorConfiguration nagiosConfig);
 
         List<NagiosConnectorConfiguration> GetAllNagiosConfigs();
 
-        NagiosConnectorConfigView GetNagiosConfig(int configId);
+        NagiosConnectorConfiguration GetNagiosConfig(int configId);
 
         List<NagiosConnectorConfiguration> GetAllNagiosConfigsWithFilters();
 
-        OperationStatus DeleteNagiosConfig(NagiosConnectorConfigView nagiosConfig);
+        OperationStatus DeleteNagiosConfig(NagiosConnectorConfiguration nagiosConfig);
         OperationStatus DeleteNagiosConfig(int configId);
 
         OperationStatus GetNagiosConfigConnectionState(int configId);
 
-        OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfigView connectorConfig);
+        OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration connectorConfig);
         
     }
 }

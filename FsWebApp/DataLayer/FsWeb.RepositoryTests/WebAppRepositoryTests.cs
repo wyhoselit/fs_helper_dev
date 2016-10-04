@@ -1,24 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
+using System.IO;
 using System.Threading.Tasks;
-using CsQuery.ExtensionMethods;
-using FsWeb.Models.ViewModels;
-using FsWeb.Repository;
+using Foreshow.Helper;
+using FsWeb.Models;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 namespace FsWeb.Repository.Tests
 {
-    using System.Dynamic;
-    using System.IO;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
-    using FsWeb.Models;
-
-    [TestClass()]
+    [TestClass]
     public class WebAppRepositoryTests
     {
         private static IWebAppRepository _webAppRepo;
@@ -29,30 +18,27 @@ namespace FsWeb.Repository.Tests
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
             if (File.Exists(dbPath)) File.Delete(dbPath);
             _webAppRepo = new WebAppRepository(dbPath);
-
         }
 
         [TestMethod]
         public async Task GetFsDashboardConfigTest()
         {
-            Dictionary<string, string> config = _webAppRepo.GetFsDashboardConfigCache();
+            var config = _webAppRepo.GetFsDashboardConfigCache();
             foreach (var keylist in config)
             {
                 Console.WriteLine(keylist.Key + ":" + keylist.Value);
             }
             Console.WriteLine("CachePath: " + config["CachePath"]);
-
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void WebAppRepositoryInitTest()
         {
             var config = _webAppRepo.GetAllRepositoryConfigs();
             Console.WriteLine(config.ToJson());
-
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void SaveWebAppRepositoryConfigTest()
         {
             var config = _webAppRepo.GetRepositoryConfig();
@@ -60,10 +46,9 @@ namespace FsWeb.Repository.Tests
             var saved = _webAppRepo.SaveWebAppRepositoryConfig(config);
             Assert.AreEqual(true, saved.Status, saved.Message);
             Console.WriteLine(_webAppRepo.GetRepositoryConfig().ToJsonNullIgnore());
-
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void SaveFsDashboardConfigTest()
         {
             var config = _webAppRepo.GetFsDashboardConfig();
@@ -77,32 +62,32 @@ namespace FsWeb.Repository.Tests
             Console.WriteLine(saved.Data.ToJsonNullIgnore());
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void GetFsDashboardConfigCacheTest()
         {
             var config = _webAppRepo.GetFsDashboardConfigCache();
             Console.WriteLine(config.ToJsonNullIgnore());
-
         }
-        [TestMethod()]
+
+        [TestMethod]
         public void GetFsDashboardConfigObjectTest()
         {
-            ExpandoObject config = _webAppRepo.GetFsDashboardConfigObject() as ExpandoObject;
+            var config = _webAppRepo.GetFsDashboardConfigObject();
             Console.WriteLine(config.ToJsonNullIgnore());
             //Console.WriteLine(config.version);
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void GetAllRepositoryConfigsScopeTest()
         {
             var config = _webAppRepo.GetAllRepositoryConfigsScope();
             Console.WriteLine(config.ToJson());
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void SaveWebAppRepositoryConfigScopeTest()
         {
-            WebAppRepositoryConfig config = _webAppRepo.GetRepositoryConfigScope();
+            var config = _webAppRepo.GetRepositoryConfigScope();
             Console.WriteLine(config.ToJsonNullIgnore());
             config.DbCacheMinute++;
 
@@ -113,10 +98,20 @@ namespace FsWeb.Repository.Tests
             Console.WriteLine(saved.Data.ToJsonNullIgnore());
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void SaveSitescopeConnectorConfigTest()
         {
+        }
 
+        [TestMethod]
+        public void GetFsConnectorStateViewTest()
+        {
+            _webAppRepo.SaveScomConnectorConfig(new ScomConnectorConfiguration());
+            var connectorsInfo = _webAppRepo.GetFsConnectorStateView();
+
+            Assert.AreNotEqual(0, connectorsInfo.TotalConnectors);
+
+            Console.WriteLine(connectorsInfo.ToJson());
         }
     }
 }

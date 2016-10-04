@@ -93,34 +93,34 @@ namespace FsWeb.Repository.Netiq.Helpers.Tests
             }
         }
 
-        [TestMethod]
-        public async Task NetiqAutoMapperTest()
-        {
-            var connector = new NetiqConnectorConfiguration()
-            {
-                NetiqDbDataSource = ".",
-                NetiqDbDatabase = "QDBdemo",
-                NetiqDbIntegratedSerurity = false,
-                NetiqDbUsername = "dashboard",
-                NetiqDbPassword = "dashboard".Encrypt()
-            };
-            var netiqConfigFromConnector =
-                NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(connector);
-            Console.WriteLine("Netiq Config: ".Add(netiqConfigFromConnector.ToJsonNullIgnore()));
+        //[TestMethod]
+        //public async Task NetiqAutoMapperTest()
+        //{
+        //    var connector = new NetiqConnectorConfiguration()
+        //    {
+        //        NetiqDbDataSource = ".",
+        //        NetiqDbDatabase = "QDBdemo",
+        //        NetiqDbIntegratedSerurity = false,
+        //        NetiqDbUsername = "dashboard",
+        //        NetiqDbPassword = "dashboard".Encrypt()
+        //    };
+        //    var netiqConfigFromConnector =
+        //        NetiqAutoMapperConfig.Mapper.Map<NetiqConnectorConfiguration, NetiqConfiguration>(connector);
+        //    Console.WriteLine("Netiq Config: ".Add(netiqConfigFromConnector.ToJsonNullIgnore()));
 
-            Assert.AreEqual(connector.NetiqDbDataSource, netiqConfigFromConnector.NetiqDb.DataSource);
-            Assert.AreEqual(
-                connector.NetiqDbPassword.Decrypt(),
-                netiqConfigFromConnector.NetiqDb.Password);
+        //    Assert.AreEqual(connector.NetiqDbDataSource, netiqConfigFromConnector.NetiqDb.DataSource);
+        //    Assert.AreEqual(
+        //        connector.NetiqDbPassword.Decrypt(),
+        //        netiqConfigFromConnector.NetiqDb.Password);
 
-            var netiqConnectorFromConfig =
-                NetiqAutoMapperConfig.Mapper.Map<NetiqConfiguration, NetiqConnectorConfiguration>(
-                    netiqConfigFromConnector);
-            Console.WriteLine("NetiqConnector: ".Add(netiqConnectorFromConfig.ToJsonNullIgnore()));
-            Assert.AreEqual(connector.NetiqDbPassword, netiqConnectorFromConfig.NetiqDbPassword);
+        //    var netiqConnectorFromConfig =
+        //        NetiqAutoMapperConfig.Mapper.Map<NetiqConfiguration, NetiqConnectorConfiguration>(
+        //            netiqConfigFromConnector);
+        //    Console.WriteLine("NetiqConnector: ".Add(netiqConnectorFromConfig.ToJsonNullIgnore()));
+        //    Assert.AreEqual(connector.NetiqDbPassword, netiqConnectorFromConfig.NetiqDbPassword);
 
 
-        }
+        //}
         
     }
 }

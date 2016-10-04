@@ -63,11 +63,10 @@
             var scomConnector = _webAppRepo.GetAllScomConnectorConfigurations().FirstOrDefault();
             Console.WriteLine(scomConnector.ToJsonNullIgnore());
 
-            var scomConnectorView =
-                ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(scomConnector);
-            scomConnectorView.Active = !scomConnectorView.Active;
 
-            OperationStatus saved = _webAppRepo.SaveScomConnectorConfig(scomConnectorView);
+            scomConnector.Active = !scomConnector.Active;
+
+            OperationStatus saved = _webAppRepo.SaveScomConnectorConfig(scomConnector);
 
             Assert.AreEqual(true, saved.Status, saved.Message);
 

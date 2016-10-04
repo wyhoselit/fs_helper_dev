@@ -33,30 +33,6 @@ namespace FsWeb.WebApp.Modules
             
         Get["/"] = _ =>
             {
-
-                //var filter = this.Bind<FsDbPerformanceFilter>();
-                ////Logger.Debug("filter: " + filter.ToJsonNullIgnore());
-
-                //var requestConfig = this.Bind<ApiRequestConfig>();
-                ////Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
-
-                ////Default Value;
-                //var dataItem = new StatusDataItem();
-                //requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
-
-                //var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
-
-
-                //analysisView.Title = requestConfig.Title;
-                //requestConfig = requestConfig
-                //    .ApplyColorSchema(webAppRepo)
-                //    .ApplyColorRange(analysisView.AnalysisValue);
-                //analysisView.ApiRequestConfig = requestConfig;
-                //analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
-                //analysisView = analysisView.ApplyAnalysisColor(requestConfig);
-
-                Model.Data = "Test";// analysisView;
-
                 return View["index"]; 
             };
 

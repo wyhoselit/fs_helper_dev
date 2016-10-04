@@ -27,6 +27,12 @@ namespace FsWeb.WebApp.Modules
         public SDataHealthStateModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/healthstate")
         {
+
+            Get["/"] = _ =>
+            {
+                return View["index"];
+            };
+
             Get["/topNstateView"] = _ =>
             {
                 //var id = _.getid;
