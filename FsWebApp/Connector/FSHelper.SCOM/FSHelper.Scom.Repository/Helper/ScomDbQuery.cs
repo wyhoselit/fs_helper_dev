@@ -86,6 +86,7 @@ namespace FSHelper.Scom.Repository
                 }
                 catch (Exception exp)
                 {
+                    _repoOperationStatus.Add($"GetTopLevelHostGroups: Exception", exp);
                     Logger.Error("GetTopLevelHostGroups", exp);
                     return new List<ScomDbTopLevelHostGroupView>();
                 }
@@ -225,7 +226,8 @@ namespace FSHelper.Scom.Repository
             }
             catch (Exception exp)
             {
-                Logger.Error("GetTopLevelHostGroups", exp);
+                _repoOperationStatus.Add($"GetTopLevelHostGroupsAsync: Exception", exp);
+                Logger.Error("GetTopLevelHostGroupsAsync", exp);
                 return new List<ScomDbTopLevelHostGroupView>();
             }
             //    },
@@ -317,6 +319,7 @@ namespace FSHelper.Scom.Repository
                 }
                 catch (Exception exp)
                 {
+                    _repoOperationStatus.Add($"GetRelationshipGenericViews: From {mgVersion} Exception", exp);
                     Logger.Error("GetRelationshipGenericViews From " + mgVersion + " Error.", exp);
                 }
                 return new List<ScomDbRelationshipGenericView>();

@@ -120,8 +120,6 @@
     <Compile Include="Modules\Api\NetiqModuleTests.cs" />
     <Compile Include="Modules\Api\ApiPerformanceModuleTests.cs" />
     <Compile Include="Modules\Api\SitescopeModuleTests.cs" />
-    <Compile Include="Modules\sdata\Fpg\FpgExtensionsTests.cs" />
-    <Compile Include="Modules\sdata\Fpg\SdataFpgModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />

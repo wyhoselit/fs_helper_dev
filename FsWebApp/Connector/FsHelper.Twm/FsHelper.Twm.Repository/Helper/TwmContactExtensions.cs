@@ -26,7 +26,7 @@ namespace FsHelper.Twm.Repository.Helper
 
         }
 
-        public static List<TwmContact> JsonToTWmContacts(this string twmFormat)
+        public static List<TwmContact> JsonToTwmContacts(this string twmFormat)
         {
         //http://forums.asp.net/t/1934999.aspx?Convert+any+json+string+to+an+array+or+object+in+c+
             return twmFormat.FromJson<SortedList<string, TwmContact>>().ToContactList();

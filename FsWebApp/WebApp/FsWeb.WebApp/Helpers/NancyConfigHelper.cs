@@ -21,5 +21,14 @@ namespace FsWeb.WebApp.Helpers
                 return Path.Combine(rootPath,"App_Data","webAppDb.db");
             }
         }
+
+        public static string GetPluginsPath
+        {
+            get
+            {
+                var rootPath = new ServiceRootPathProvider().GetRootPath();
+                return Path.Combine(rootPath, "Plugins");
+            }
+        }
     }
 }

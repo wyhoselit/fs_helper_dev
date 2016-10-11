@@ -115,7 +115,7 @@ namespace FsWeb.Repository.Scom.Helpers
                 : scomView.TopLevelHostDisplayName;
             var mViewUrl = "";
             if(!config.ScomWebUrl.IsEmpty())
-                mViewUrl = config.ScomWebUrl.Replace("/OperationsManager/", "/MonitoringView/ResultViews/ViewTypeHealthExplorer.aspx?targetId=");
+                mViewUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=HealthExplorer&targetId=" + scomView.ManagedEntityId;
 
             return new FsDbHealthState
             {
@@ -138,7 +138,7 @@ namespace FsWeb.Repository.Scom.Helpers
                 ModificationTime = scomView.LastModified,
                 UpdateTime = DateTime.Now,
                 SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId(),
-                Url =  mViewUrl + scomView.ManagedEntityId 
+                Url =  mViewUrl 
             };
         }
 

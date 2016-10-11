@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
 using Foreshow.Helper.Repository.Entity;
@@ -62,6 +63,14 @@ namespace fsWeb.WebApp.Core
 
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
+            var newModules = Modules.ToList();
+            var pluginsModules = NancyModuleHelper.GetModulesFromPlugins();
+            newModules.AddRange(pluginsModules);
+            RegisterModules(container, newModules);
+
+            RegisterRequestContainerModules(container, pluginsModules);
+
+
             //https://github.com/OmniSharp/omnisharp-server/blob/master/OmniSharp/Bootstrapper.cs
             JsonSettings.MaxJsonLength = int.MaxValue;
 
@@ -81,8 +90,8 @@ namespace fsWeb.WebApp.Core
             pipelines.AfterRequest += ctx =>
             {
                 //http://stackoverflow.com/questions/17232169/data-not-updating-on-ie-9-10-in-application-developed-using-angularjs
-                if(!ctx.Response.Headers.ContainsKey("Cache-Control"))
-                ctx.Response.Headers.Add("Cache-Control", "no-store");
+                if (!ctx.Response.Headers.ContainsKey("Cache-Control"))
+                    ctx.Response.Headers.Add("Cache-Control", "no-store");
             };
             _fsdbRepo.StartUpdateCache();
 
@@ -95,8 +104,6 @@ namespace fsWeb.WebApp.Core
             //Elmahlogging.Enable(pipelines, "elmah", new[] { "administrator" });
             //Elmahlogging.Enable(pipelines, "elmah", new string[0], new HttpStatusCode[] { HttpStatusCode.NotFound, HttpStatusCode.InsufficientStorage, });
         }
-        
-
 
         public Response LogRequest(NancyContext ctx)
         {

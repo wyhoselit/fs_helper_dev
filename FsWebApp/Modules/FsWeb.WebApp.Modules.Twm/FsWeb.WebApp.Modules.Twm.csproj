@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B2DB926A-1053-451F-BD2A-87C3A308D169}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FsWeb.WebApp.Modules.Twm</RootNamespace>
+    <AssemblyName>FsWeb.WebApp.Modules.Twm</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Foreshow.Helper">
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Model">
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy, Version=1.4.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Nancy.1.4.3\lib\net40\Nancy.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="sdata\TwmModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Connector\FsHelper.Twm\FsHelper.Twm.Repository\FsHelper.Twm.Repository.csproj">
+      <Project>{1b74e696-ebea-489f-919e-2ea468adf228}</Project>
+      <Name>FsHelper.Twm.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
+      <Name>FsDashboard.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
+      <Project>{19A71EA4-D103-4540-954A-34E3FE86C427}</Project>
+      <Name>FsWeb.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FsWeb.WebApp.Helpers\FsWeb.WebApp.Helpers.csproj">
+      <Project>{395c1b30-69f6-4472-8a2c-4f083cedbb77}</Project>
+      <Name>FsWeb.WebApp.Helpers</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="packages.config" />
+    <Content Include="Views\Twm\index.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="wwwroot\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>xcopy /d /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+
+del /Q /F  "$(TargetDir)*.pdb"
+del /Q /F  "$(TargetDir)*.xml"
+
+del /Q /F  "$(TargetDir)*.config"
+md "$(TargetDir)FsLibs\"
+echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
+move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
+md "$(TargetDir)Plugins\"
+echo move "$(TargetDir)FsLibs\*Modules*.dll" "$(TargetDir)Plugins\"
+move "$(TargetDir)FsLibs\*Modules*.dll" "$(TargetDir)Plugins\"
+
+xcopy /d /Q /R /E /Y /I "$(TargetDir)wwwroot"  "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\"
+
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm" 
+
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
+
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
+
+
+
+del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\Packages\FsWebApp.zip"
+"D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\Packages\FsWebApp.zip -w $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage
+
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

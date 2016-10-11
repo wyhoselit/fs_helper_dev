@@ -1,4 +1,6 @@
-﻿namespace FSHelper.Scom.Repository
+﻿using Foreshow.Helper.Model;
+
+namespace FSHelper.Scom.Repository
 {
     #region
 
@@ -13,6 +15,6 @@
     {
 
         ScomConfiguration ScomConfiguration { get; }
-
+        OperationStatus RepoOperationStatus { get; }
     }
 }

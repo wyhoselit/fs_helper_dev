@@ -11,5 +11,6 @@
         public string Instance { get; set; }
         public string Db_name { get; set; }
 
+        public string Key { get; set; }
     }
 }

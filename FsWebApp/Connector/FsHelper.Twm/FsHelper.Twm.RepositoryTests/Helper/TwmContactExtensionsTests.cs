@@ -15,7 +15,7 @@ namespace FsHelper.Twm.Repository.Helper.Tests
         [TestMethod()]
         public void JsonToTWmContactsTest()
         {
-            var contactMachine = _contactMachine.JsonToTWmContacts();
+            var contactMachine = _contactMachine.JsonToTwmContacts();
 
             Assert.AreEqual(2, contactMachine.Count);
             //foreach (var twmContact in contactMachine)
@@ -24,14 +24,14 @@ namespace FsHelper.Twm.Repository.Helper.Tests
             //}
 
 
-            var contactAp = _contactAp.JsonToTWmContacts();
+            var contactAp = _contactAp.JsonToTwmContacts();
             Assert.AreEqual(2,contactAp.Count);
             //foreach (var twmContact in contactAp)
             //{
             //    Console.WriteLine(twmContact.Hostname +"<"+twmContact.Instance+">"+ ": " + twmContact.AdminPhone());
             //}
 
-            var contactDb = _contactDb.JsonToTWmContacts();
+            var contactDb = _contactDb.JsonToTwmContacts();
             Assert.AreEqual(1, contactDb.Count);
             //foreach (var twmContact in contactDb)
             //{

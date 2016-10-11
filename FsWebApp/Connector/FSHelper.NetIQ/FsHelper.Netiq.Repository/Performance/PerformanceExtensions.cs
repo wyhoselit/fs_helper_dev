@@ -1,4 +1,6 @@
-﻿namespace FsHelper.Netiq.Repository.Performance
+﻿using Foreshow.Helper.Model;
+
+namespace FsHelper.Netiq.Repository.Performance
 {
     #region
 
@@ -33,7 +35,8 @@
             }
             catch (Exception exp)
             {
-                Logger.Error("Netiq Except Error: ".Add(exp.Message), exp);
+                //NetiqRepository.OperationStatus("Except Error", exp);
+                Logger.Error("Netiq Except Error: ", exp);
                 return perfDataViews;
             }
         }
@@ -75,7 +78,8 @@
             }
             catch (Exception exp)
             {
-                Logger.Error("NetIQ Performance Filter Error: ".Add(exp.Message), exp);
+                //NetiqRepository.OperationStatus("Performance Filter Error", exp);
+                Logger.Error("NetIQ Performance Filter Error: ", exp);
                 return perfDataViews;
             }
         }

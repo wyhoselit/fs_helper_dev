@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using FsHelper.Netiq.Model;
 using log4net;
 
@@ -214,6 +215,7 @@ namespace FsHelper.Netiq.Repository.HealthState
             }
             catch (Exception exp)
             {
+                
                 Logger.Error("NetIQ HealthState Filter Error: ".Add(exp.Message), exp);
                 return stateViews;
             }

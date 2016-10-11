@@ -89,6 +89,7 @@
     <Compile Include="Helpers\NetiqExtensions.cs" />
     <Compile Include="INetiqRepository.cs" />
     <Compile Include="NetiqDbContext.cs" />
+    <Compile Include="NetiqRepository.Core.cs" />
     <Compile Include="NetiqRepository.cs" />
     <Compile Include="Performance\INetiqRepository.Perf.cs" />
     <Compile Include="Performance\NetiqRepository.Perf.cs" />

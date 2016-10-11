@@ -1,4 +1,6 @@
-﻿namespace FsHelper.Netiq.Repository
+﻿using Foreshow.Helper.Model;
+
+namespace FsHelper.Netiq.Repository
 {
     #region
 
@@ -39,8 +41,10 @@
             if (config.IsNull())
             {
                 Logger.Error("config is Null?");
+                _repoOperationStatus.Add("config is null", new ArgumentNullException("Config not defined"));
                 throw new ArgumentNullException("Config not defined");
             }
+            
             _cacheTimeSpan = TimeSpan.FromSeconds(5);
             _netiqConfiguration = config;
         }

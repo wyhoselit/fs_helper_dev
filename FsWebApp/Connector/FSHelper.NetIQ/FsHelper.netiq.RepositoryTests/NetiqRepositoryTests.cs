@@ -65,7 +65,7 @@ namespace FsHelper.Netiq.Repository.Tests
                     DataSource = "10.2.10.13",
                     Database = "qdb",
                     IntegratedSecuity = false,
-                    UserName = "dashboard",
+                    UserName = "dashboard2",
                     Password = "dashboard"
                 };
                 return new NetiqConfiguration(dbsetting);
@@ -77,7 +77,7 @@ namespace FsHelper.Netiq.Repository.Tests
         public async Task GetHealthStateDataViewTest()
         {
             var allHealthState = _netiqRepo.GetHealthStateDataView();
-            Assert.AreNotEqual(0, allHealthState.Count);
+            Assert.AreNotEqual(0, allHealthState.Count, _netiqRepo.RepoOperationStatus.ToJson());
             Console.WriteLine("All Health State Count:" + allHealthState.Count);
 
             foreach (var netiqHealthStateDataView in allHealthState)

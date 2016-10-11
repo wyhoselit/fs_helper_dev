@@ -7,8 +7,7 @@ using Foreshow.Helper.Statistics;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Repository;
-using FsWeb.WebApp.Modules.Extensions;
-using FsWeb.WebApp.Modules.Helper;
+using FsWeb.WebApp.Helpers.Extensions;
 using log4net;
 using Nancy;
 using Nancy.ModelBinding;
@@ -27,11 +26,7 @@ namespace FsWeb.WebApp.Modules
         public SDataHealthStateModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/healthstate")
         {
-
-            Get["/"] = _ =>
-            {
-                return View["index"];
-            };
+            Get["/"] = _ => { return View["index"]; };
 
             Get["/topNstateView"] = _ =>
             {

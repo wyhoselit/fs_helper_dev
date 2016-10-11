@@ -166,7 +166,6 @@
     <Compile Include="Core\CsvResponse.cs" />
     <Compile Include="Core\CsvSerializer.cs" />
     <Compile Include="Core\Data\UnitOfWork.cs" />
-    <Compile Include="Helpers\NancyConfigHelper.cs" />
     <Compile Include="Core\Bootstrapper.cs" />
     <Compile Include="Extensions\WebAppConfigExtensions.cs" />
     <Compile Include="Core\CustomJsonSerializer.cs" />
@@ -377,6 +376,10 @@
       <Project>{19a71ea4-d103-4540-954a-34e3fe86c427}</Project>
       <Name>FsWeb.Repository</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\FsWeb.WebApp.Helpers\FsWeb.WebApp.Helpers.csproj">
+      <Project>{395C1B30-69F6-4472-8A2C-4F083CEDBB77}</Project>
+      <Name>FsWeb.WebApp.Helpers</Name>
+    </ProjectReference>
     <ProjectReference Include="..\FsWeb.WebApp.Modules\FsWeb.WebApp.Modules.csproj">
       <Project>{93322748-ad0b-46a7-a8ae-fc10cc073bdd}</Project>
       <Name>FsWeb.WebApp.Modules</Name>
@@ -390,6 +393,8 @@
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Content\" />
+    <Folder Include="Helpers\" />
+    <Folder Include="Plugins\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
@@ -407,7 +412,10 @@ xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 md "$(TargetDir)FsLibs\"
 echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
 move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
-move "$(TargetDir)FsLibs\FsWeb.WebApp.Modules.dll" "$(TargetDir)"
+md "$(TargetDir)Plugins\"
+echo move "$(TargetDir)FsLibs\*Modules.dll" "$(TargetDir)Plugins\"
+move "$(TargetDir)FsLibs\*Modules.dll" "$(TargetDir)Plugins\"
+
 move "$(TargetDir)*.xml" "$(TargetDir)FsLibs\"
 
 xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
@@ -437,7 +445,7 @@ del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\\Packages\FsWebApp.zip"
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
+      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

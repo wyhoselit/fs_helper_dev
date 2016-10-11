@@ -2,15 +2,13 @@
 using Foreshow.Helper;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Repository;
-using FsWeb.WebApp.Modules.Extensions;
+using FsWeb.WebApp.Helpers.Extensions;
+using FsWeb.WebApp.Models;
+using Nancy;
 using Nancy.ModelBinding;
 
 namespace FsWeb.WebApp.Modules
 {
-    using FsWeb.WebApp.Models;
-
-    using Nancy;
-
     public class IndexModule : NancyModule
     {
         //http://www.jhovgaard.com/from-aspnet-mvc-to-nancy-part-1/
@@ -18,27 +16,19 @@ namespace FsWeb.WebApp.Modules
         public IndexModule(IWebAppRepository webAppRepo)
         {
             //todo: http://www.endycahyono.com/article/nancy-from-mvc-dev/
-            this.Get["/"] = _ =>
-                {
-                    return GetFsConnectorState(webAppRepo);
-                };
-            this.Get["/fsconnector"] = _ =>
+            Get["/"] = _ => { return GetFsConnectorState(webAppRepo); };
+            Get["/fsconnector"] = _ => { return GetFsConnectorState(webAppRepo); };
+            Get["/webAppConfig"] = _ =>
             {
-                return GetFsConnectorState(webAppRepo);
+                var webconfig = new WebAppConfig();
+                return View["webAppConfig", webconfig];
             };
-            this.Get["/webAppConfig"] = _ =>
-                {
-                    var webconfig = new WebAppConfig();
-                    return this.View["webAppConfig", webconfig];
-                };
 
-            this.Get["/home"] = _ =>
-                { return this.View["home"]; };
+            Get["/home"] = _ => { return View["home"]; };
         }
 
         private dynamic GetFsConnectorState(IWebAppRepository webAppRepo)
         {
-            
             var requestConfig = this.Bind<ApiRequestConfig>();
             requestConfig.Sort = requestConfig.Sort ?? "-active,-stopped,-numberOfRetry,-lastUpdateTime";
 

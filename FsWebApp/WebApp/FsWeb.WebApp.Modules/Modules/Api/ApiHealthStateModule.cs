@@ -5,13 +5,11 @@ using System.Text.RegularExpressions;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
-using FsWeb.Models;
 using FsWeb.Repository;
-using FsWeb.WebApp.Modules.Extensions;
-using FsWeb.WebApp.Modules.Helper;
 using log4net;
 using Nancy;
 using Nancy.ModelBinding;
+using FsWeb.WebApp.Helpers.Extensions;
 
 namespace FsWeb.WebApp.Modules.Api
 {
@@ -68,12 +66,11 @@ namespace FsWeb.WebApp.Modules.Api
                         new FsHealthStateView()
                     };
                     return
-                    Negotiate
-                    .WithView("index")
-                    .WithModel(empty)
-                    .OrPartial(empty)
-                    .WithStatusCode(HttpStatusCode.Accepted);
-                    
+                        Negotiate
+                            .WithView("index")
+                            .WithModel(empty)
+                            .OrPartial(empty)
+                            .WithStatusCode(HttpStatusCode.Accepted);
                 }
                 var totalCount = sViews.Count();
 

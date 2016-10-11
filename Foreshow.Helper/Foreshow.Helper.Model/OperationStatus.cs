@@ -61,7 +61,8 @@ namespace Foreshow.Helper.Model
 
             set
             {
-                _message += (_message.Any() ? Environment.NewLine : string.Empty) + value;
+                _message = value;
+                //_message += (_message.Any() ? Environment.NewLine : string.Empty) + value;
             }
         }
 

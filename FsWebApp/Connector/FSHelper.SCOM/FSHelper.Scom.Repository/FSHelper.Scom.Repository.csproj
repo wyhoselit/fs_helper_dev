@@ -105,6 +105,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ScomDbContext.cs" />
     <Compile Include="Helper\ScomDbExtensions.cs" />
+    <Compile Include="ScomRepository.Core.cs" />
     <Compile Include="ScomRepository.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -125,16 +125,19 @@
                                     pdv.Views = (v.IsNull()) ? string.Empty : v.Views;
                                     return pdv;
                                 }))());
+                    _repoOperationStatus.Add($"GetAllPerformanceDataViewsFromDbAsync #{perfDataViews.Count()}");
                         Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync Data From Db {0}. # {1}",
                              _netiqConfiguration.GetConfigId(),
                             perfDataViews.Count());
                         //_cacheData = new InMemoryCache();
                         return perfDataViews;
                     }
-                    Logger.Info("Cannot Get data from db.".Add(_netiqConfiguration.ToJsonNullIgnore()));
+                _repoOperationStatus.Add($"GetAllPerformanceDataViewsFromDbAsync no Data Return");
+                Logger.Info("Cannot Get data from db.".Add(_netiqConfiguration.ToJsonNullIgnore()));
                 }
                 catch (Exception ex)
                 {
+                _repoOperationStatus.Add("Get NetIQ Db Error", ex);
                     Logger.Error("Get NetIQ Db Error".Add(_netiqConfiguration.ToJsonNullIgnore()), ex);
                 }
 
@@ -194,6 +197,7 @@
                                                 pdv.Views = (v.IsNull()) ? string.Empty : v.Views;
                                                 return pdv;
                                             }))());
+                                    _repoOperationStatus.Add($"GetAllPerformanceDataViewsFromDb #{perfDataViews.Count()}");
                                     Logger.DebugFormat("GetAllPerformanceDataViewsFromDb Data From Db {0}. # {1} Memory Cache Until {2}",
                                             _netiqConfiguration.GetConfigId(),
                                            perfDataViews.Count(),
@@ -201,10 +205,13 @@
                                     
                                     return perfDataViews;
                                 }
+
+                                _repoOperationStatus.Add($"GetAllPerformanceDataViewsFromDb no Data Return");
                                 Logger.Info("Cannot Get data from db.".Add(_netiqConfiguration.ToJsonNullIgnore()));
                             }
                             catch (Exception ex)
                             {
+                                _repoOperationStatus.Add($"GetAllPerformanceDataViewsFromDb DB Error", ex);
                                 Logger.Error("Get NetIQ Db Error".Add(_netiqConfiguration.ToJsonNullIgnore()), ex);
                             }
                             
@@ -219,20 +226,30 @@
         {
             get
             {
-                var views = from vs in DataContext.VViewServer
-                            join v in DataContext.View on vs.ViewID equals v.ViewID
-                            select new { vViewServer = vs, View = v };
+                try
+                {
+                    var views = from vs in DataContext.VViewServer
+                                join v in DataContext.View on vs.ViewID equals v.ViewID
+                                select new { vViewServer = vs, View = v };
 
-                return
-                    views.ToList()
-                        .GroupBy(g => g.vViewServer.ServerObjID)
-                        .Select(
-                            t =>
-                            new NetiqDbServerObjViews
+                    return
+                        views.ToList()
+                            .GroupBy(g => g.vViewServer.ServerObjID)
+                            .Select(
+                                t =>
+                                new NetiqDbServerObjViews
                                 {
                                     ServerObjID = t.Key,
                                     Views = t.Select(s => s.View.Name).JoinFormat(";", "")
                                 });
+                }
+                catch (Exception exp)
+                {
+                    _repoOperationStatus.Add($"GetServerObjectViews DB Error", exp);
+                    Logger.Error("GetServerObjectViews Db Error".Add(_netiqConfiguration.ToJsonNullIgnore()), exp);
+                    return new List<NetiqDbServerObjViews>();
+                }
+               
             }
         }
     }

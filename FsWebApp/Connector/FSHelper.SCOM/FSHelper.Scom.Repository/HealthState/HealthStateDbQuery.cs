@@ -129,6 +129,7 @@ namespace FSHelper.Scom.Repository
                             }))()).ToList();
 
                         var stateDatas = new ScomHealthStateDataViews(stateData);
+                        _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync from Db. # {stateDatas.Count}");
                         Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync from Db {0}. # {1} Memory cache Until: {2}",
                                         _scomConfiguration.GetConfigId(),
                                         stateDatas.Count,
@@ -139,10 +140,13 @@ namespace FSHelper.Scom.Repository
 
                         return stateDatas;
                     }
+                    _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync from Db. No Data");
                     Logger.Info("GetAllHealthStateDataViewsFromDbAsync: No Data return from db.".Add(_scomConfiguration.GetConfigId()));
                 }
                 catch (Exception exp)
                 {
+                    _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync Exception.", exp);
+
                     var debugConfig = _scomConfiguration;
                     debugConfig.ScomDb.Password = "XXXXX";
                     Logger.Error("GetAllHealthStateDataViewsFromDbAsync Scom Db Error".Add(debugConfig.ToJsonNullIgnore()), exp);
@@ -155,12 +159,15 @@ namespace FSHelper.Scom.Repository
 
             if (dataReturn != null)
             {
+                _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync :#{dataReturn.Count}");
+
                 Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync from {0}. # {1}",
                                         _scomConfiguration.GetConfigId() ,
                                         dataReturn.Count);
             }
             else
             {
+                _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync : Return null.");
                 Logger.WarnFormat("GetAllHealthStateDataViewsFromDbAsync from {0}. Return null" , _scomConfiguration.GetConfigId() );
             }
             return dataReturn;

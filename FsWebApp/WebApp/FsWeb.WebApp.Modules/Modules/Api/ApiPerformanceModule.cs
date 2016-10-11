@@ -8,17 +8,15 @@ using Foreshow.Helper.Statistics;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Repository;
-using FsWeb.WebApp.Modules.Extensions;
-using FsWeb.WebApp.Modules.Helper;
+using FsWeb.WebApp.Helpers.Extensions;
 using log4net;
 using Nancy;
 using Nancy.ModelBinding;
 
 namespace FsWeb.WebApp.Modules.Api
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -102,12 +100,11 @@ namespace FsWeb.WebApp.Modules.Api
                         new FsPerformanceView("NA")
                     };
                     return
-                    Negotiate
-                    .WithView("index")
-                    .WithModel(empty)
-                    .OrPartial(empty)
-                    .WithStatusCode(HttpStatusCode.Accepted);
-                    
+                        Negotiate
+                            .WithView("index")
+                            .WithModel(empty)
+                            .OrPartial(empty)
+                            .WithStatusCode(HttpStatusCode.Accepted);
                 }
                 var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
 

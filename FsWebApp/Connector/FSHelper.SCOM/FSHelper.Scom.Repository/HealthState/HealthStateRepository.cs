@@ -23,6 +23,8 @@ namespace FSHelper.Scom.Repository
             }
             catch (Exception exp)
             {
+                _repoOperationStatus.Add($"GetHealthStateDataViewsAsync: Exception" , exp);
+
                 Logger.Error("GetHealthStateDataViewsAsync Error.", exp);
                 return null;
             }
@@ -52,7 +54,8 @@ namespace FSHelper.Scom.Repository
                     }
                     catch (Exception exp)
                     {
-                        Logger.Error("GetHealthStateDataViewsAsync Error.", exp);
+                _repoOperationStatus.Add($"GetHealthStateDataViewsAsync: Exception", exp);
+                Logger.Error("GetHealthStateDataViewsAsync Error.", exp);
                         return null;
                     }
                 //}

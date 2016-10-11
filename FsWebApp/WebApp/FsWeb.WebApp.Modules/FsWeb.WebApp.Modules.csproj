@@ -95,14 +95,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Extensions\ApiRequestExtensions.cs" />
-    <Compile Include="Extensions\FsHealthStateViewExtensions.cs" />
-    <Compile Include="Extensions\NegotiateExtensions.cs" />
-    <Compile Include="Helper\DynamicModelBinder.cs" />
-    <Compile Include="Extensions\FsPerformanceViewExtensions.cs" />
-    <Compile Include="Helper\NancyConfigHelper.cs" />
-    <Compile Include="Extensions\NancyExtensions.cs" />
-    <Compile Include="Helper\StringDictionaryBinder.cs" />
     <Compile Include="Modules\Admin\AdminModule.cs" />
     <Compile Include="Modules\Api\ApiFsDashboardConfigModule.cs" />
     <Compile Include="Modules\Api\ApiConfigurationModule.cs" />
@@ -113,9 +105,6 @@
     <Compile Include="Modules\Api\ApiPerformanceModule.cs" />
     <Compile Include="Modules\Api\ScomModule.cs" />
     <Compile Include="Modules\Api\SitescopeModule.cs" />
-    <Compile Include="Modules\sdata\Fpg\FpgExtensions.cs" />
-    <Compile Include="Modules\sdata\Fpg\FpgModule.cs" />
-    <Compile Include="Modules\sdata\Fpg\FpgWinRtView.cs" />
     <Compile Include="Modules\sdata\SDataFsConnectorModule.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModule.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModule.cs" />
@@ -153,6 +142,10 @@
     <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
       <Project>{19a71ea4-d103-4540-954a-34e3fe86c427}</Project>
       <Name>FsWeb.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FsWeb.WebApp.Helpers\FsWeb.WebApp.Helpers.csproj">
+      <Project>{395c1b30-69f6-4472-8a2c-4f083cedbb77}</Project>
+      <Name>FsWeb.WebApp.Helpers</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

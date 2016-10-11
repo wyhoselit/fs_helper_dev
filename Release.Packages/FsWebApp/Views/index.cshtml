@@ -52,7 +52,7 @@
                             <p>Total Errors</p>
                         </div>
                         <div class="icon">
-                            <i class="fa fa-times-circle"></i>
+                            <i class="fa @((Model.StoppedConnectors > 0 || Model.TotalErrors > 0) ? " fa-times-circle" : "fa-check")"  ></i>
                         </div>
                         <span class="small-box-footer"> </span>
                     </div>
