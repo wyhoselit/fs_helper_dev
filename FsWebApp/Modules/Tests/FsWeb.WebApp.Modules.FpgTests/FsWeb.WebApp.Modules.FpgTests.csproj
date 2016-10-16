@@ -46,8 +46,9 @@
     <Reference Include="Foreshow.Helper.Model">
       <HintPath>..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
-    <Reference Include="Foreshow.Helper.Repository">
-      <HintPath>..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
+    <Reference Include="Foreshow.Helper.Repository, Version=1.2016.16281.943, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
     <Reference Include="Nancy, Version=1.4.2.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Nancy.1.4.3\lib\net40\Nancy.dll</HintPath>
@@ -88,11 +89,11 @@
       <Name>FsWeb.Models</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
-      <Project>{19A71EA4-D103-4540-954A-34E3FE86C427}</Project>
+      <Project>{19a71ea4-d103-4540-954a-34e3fe86c427}</Project>
       <Name>FsWeb.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\FsWeb.WebApp.Modules.Fpg\FsWeb.WebApp.Modules.Fpg.csproj">
-      <Project>{3C1C6A4A-C713-4A69-911E-F0412F949AD8}</Project>
+      <Project>{3c1c6a4a-c713-4a69-911e-f0412f949ad8}</Project>
       <Name>FsWeb.WebApp.Modules.Fpg</Name>
     </ProjectReference>
   </ItemGroup>

@@ -67,7 +67,7 @@ namespace Foreshow.Helper
                     .SkipWhile(s => s == null)
                     .Reverse());
             // Convert to CSV
-            var csvRows = new[] { columns }.Concat(rows).Select(r => "\"" + string.Join("\",\"", r) + "\"");
+            var csvRows = new[] {columns}.Concat(rows).Select(r => "\"" + string.Join("\",\"", r) + "\"");
             //var csvRows = new[] {columns}.Concat(rows).Select(r => string.Join(",", r));
             var csv = string.Join(Environment.NewLine, csvRows);
             return csv;
@@ -467,8 +467,8 @@ namespace Foreshow.Helper
             }
             catch (Exception ex)
             {
-                var optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
-                return "Obj Type: {0}\nError: {1}\n".FormatString(obj.GetType().Name, optStatus.ToJson());
+                Logger.Error($"ToJson Exception: {obj.GetType().FullName}", ex);
+                return string.Empty;
             }
         }
 
@@ -486,9 +486,8 @@ namespace Foreshow.Helper
             }
             catch (Exception ex)
             {
-                var optStatus = OperationStatus.CreateFromException("Json Serialize Exception", ex);
-
-                return "Obj Type: {0}\nError: {1}\n".FormatString(obj.GetType().Name, ex.Message);
+                Logger.Error($"ToJsonNullIgnore:  Exception: {obj.GetType().FullName}", ex);
+                return string.Empty;
             }
         }
 

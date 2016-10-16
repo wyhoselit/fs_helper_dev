@@ -131,10 +131,10 @@ namespace Foreshow.Helper.Model
         {
             try
             {
-                var callStack = new StackFrame(1, true);
-                message += " Method: " + callStack.GetMethod() + " File: " + callStack.GetFileName() + " Line: "
-                           + callStack.GetFileLineNumber();
-                Logger.Error("OperationStatus: " + message);
+                //var callStack = new StackFrame(1, true);
+                //message += " Method: " + callStack.GetMethod() + " File: " + callStack.GetFileName() + " Line: "
+                //           + callStack.GetFileLineNumber();
+                Logger.Error("OperationStatus CreateFromException: " + message, ex);
             }
             catch (Exception)
             {}

@@ -63,6 +63,7 @@
     <Compile Include="Extensions\NancyExtensions.cs" />
     <Compile Include="Extensions\NegotiateExtensions.cs" />
     <Compile Include="NancyConfigHelper.cs" />
+    <Compile Include="NancyMenuHelper.cs" />
     <Compile Include="NancyModuleHelper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="StringDictionaryBinder.cs" />
@@ -71,6 +72,10 @@
     <ProjectReference Include="..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
+      <Project>{2DA9B911-3B79-4554-AE49-9D18C246F903}</Project>
+      <Name>FsWeb.Models</Name>
     </ProjectReference>
     <ProjectReference Include="..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
       <Project>{19a71ea4-d103-4540-954a-34e3fe86c427}</Project>

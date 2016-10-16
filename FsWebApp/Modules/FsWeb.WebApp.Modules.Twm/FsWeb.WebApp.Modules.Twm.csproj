@@ -37,9 +37,16 @@
     <Reference Include="Foreshow.Helper.Model">
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
+    <Reference Include="Foreshow.Helper.Repository">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
+    </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
+    </Reference>
+    <Reference Include="MySql.Data.Entity.EF6, Version=6.9.9.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.Entity.EF6.dll</HintPath>
     </Reference>
     <Reference Include="Nancy, Version=1.4.2.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\packages\Nancy.1.4.3\lib\net40\Nancy.dll</HintPath>
@@ -55,7 +62,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="sdata\TwmModule.cs" />
+    <Compile Include="Helper\TwmDcmsExtensions.cs" />
+    <Compile Include="sdata\TwmDcmsModule.cs" />
+    <Compile Include="TwmModule.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -67,6 +76,10 @@
       <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
       <Name>FsDashboard.Model</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
+      <Project>{2DA9B911-3B79-4554-AE49-9D18C246F903}</Project>
+      <Name>FsWeb.Models</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
       <Project>{19A71EA4-D103-4540-954A-34E3FE86C427}</Project>
       <Name>FsWeb.Repository</Name>
@@ -77,40 +90,42 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
+    <Content Include="wwwroot\Scripts\TWM\app-twm.js" />
+    <Content Include="wwwroot\Scripts\TWM\twmDcmsController.js" />
+    <Content Include="wwwroot\Scripts\TWM\twmRepoConfig.js" />
+    <Content Include="wwwroot\Views\Twm\repoConfig.html" />
     <None Include="packages.config" />
     <Content Include="Views\Twm\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="wwwroot\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>xcopy /d /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
 xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
 xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
-del /Q /F  "$(TargetDir)*.pdb"
-del /Q /F  "$(TargetDir)*.xml"
 
-del /Q /F  "$(TargetDir)*.config"
-md "$(TargetDir)FsLibs\"
-echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
-move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
-md "$(TargetDir)Plugins\"
-echo move "$(TargetDir)FsLibs\*Modules*.dll" "$(TargetDir)Plugins\"
-move "$(TargetDir)FsLibs\*Modules*.dll" "$(TargetDir)Plugins\"
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\" 
 
-xcopy /d /Q /R /E /Y /I "$(TargetDir)wwwroot"  "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\"
+md "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
+echo move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
+md "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\Plugins\"
 
-xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm" 
+move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\Plugins\"
+
 
 xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
 
 xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
 
+
+move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
+move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
 
 
 del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\Packages\FsWebApp.zip"

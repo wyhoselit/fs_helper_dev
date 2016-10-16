@@ -63,9 +63,12 @@ namespace fsWeb.WebApp.Core
 
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
+            //https://kev7n.com/2016/05/03/make-the-nancy-framework-support-hot-plugging/
             var newModules = Modules.ToList();
-            var pluginsModules = NancyModuleHelper.GetModulesFromPlugins();
+            var pluginsModules = NancyModuleHelper.GetModulesFromPlugins().ToList();
+                        //.Except(newModules); 
             newModules.AddRange(pluginsModules);
+            
             RegisterModules(container, newModules);
 
             RegisterRequestContainerModules(container, pluginsModules);

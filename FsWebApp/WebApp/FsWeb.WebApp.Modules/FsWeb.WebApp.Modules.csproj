@@ -64,10 +64,6 @@
       <HintPath>..\..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Marvin.JsonPatch, Version=0.9.0.0, Culture=neutral, PublicKeyToken=686c63b2d045ab44, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\Marvin.JsonPatch.Signed.0.9.0\lib\portable-net40+win+wpa81\Marvin.JsonPatch.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="Nancy, Version=1.4.2.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\packages\Nancy.1.4.3\lib\net40\Nancy.dll</HintPath>
@@ -112,7 +108,61 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <Content Include="wwwroot\Scripts\config\app-webAppConfig.js" />
+    <Content Include="wwwroot\Scripts\config\model.js" />
+    <Content Include="wwwroot\Scripts\config\nagiosConfigController.js" />
+    <Content Include="wwwroot\Scripts\config\nagiosManageController.js" />
+    <Content Include="wwwroot\Scripts\config\nagiosNewController.js" />
+    <Content Include="wwwroot\Scripts\config\nagiosNewFilterController.js" />
+    <Content Include="wwwroot\Scripts\config\NagiosService.js" />
+    <Content Include="wwwroot\Scripts\config\netiqConfigController.js" />
+    <Content Include="wwwroot\Scripts\config\netiqManageController.js" />
+    <Content Include="wwwroot\Scripts\config\netiqNewController.js" />
+    <Content Include="wwwroot\Scripts\config\scomConfigController.js" />
+    <Content Include="wwwroot\Scripts\config\scomFormController.js" />
+    <Content Include="wwwroot\Scripts\config\scomManageController.js" />
+    <Content Include="wwwroot\Scripts\config\scomNewController.js" />
+    <Content Include="wwwroot\Scripts\config\sitescope\ConfigController.js" />
+    <Content Include="wwwroot\Scripts\config\sitescope\FormController.js" />
+    <Content Include="wwwroot\Scripts\config\sitescope\ManageController.js" />
+    <Content Include="wwwroot\Scripts\config\webAppConfigController.js" />
+    <Content Include="wwwroot\Scripts\FsConnectorConfigViewModel.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\apiService.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\app-fsDashboard.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\appBindCompiledHtml.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\fsdbController.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\fsdbHealthStateController.js" />
+    <Content Include="wwwroot\Scripts\fsdashboard\fsdbPerformanceController.js" />
+    <Content Include="wwwroot\Scripts\FsWebAppConfigViewModel.js" />
+    <Content Include="wwwroot\Views\FsDashboard\configView.html" />
+    <Content Include="wwwroot\Views\FsDashboard\healthstateView.html" />
+    <Content Include="wwwroot\Views\FsDashboard\partials\perfTable.html" />
+    <Content Include="wwwroot\Views\FsDashboard\performanceView.html" />
+    <Content Include="wwwroot\Views\webappConfig\configView.html" />
+    <Content Include="wwwroot\Views\webappConfig\nagiosManage.html" />
+    <Content Include="wwwroot\Views\webappConfig\nagiosView.html" />
+    <Content Include="wwwroot\Views\webappConfig\netiqManage.html" />
+    <Content Include="wwwroot\Views\webappConfig\netiqView.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosDataSummary.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosFilter.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosFilterForm.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosForm.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosFormTemplate.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\nagiosStatusData.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\netiqDataSummary.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\netiqForm.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\netiqFormTemplate.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomDataSummary.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomForm.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomForm.modal.tpl.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomFormTemplate.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\sitescopeDataSummary.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\sitescopeForm.modal.tpl.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\sitescopeForm.tpl.html" />
+    <Content Include="wwwroot\Views\webappConfig\scomManage.html" />
+    <Content Include="wwwroot\Views\webappConfig\scomView.html" />
+    <Content Include="wwwroot\Views\webappConfig\sitescopeManage.html" />
+    <Content Include="wwwroot\Views\webappConfig\sitescopeView.html" />
     <None Include="packages.config" />
     <Content Include="Views\SDataPerformance\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -126,6 +176,8 @@
     <Content Include="Views\SDataFsConnector\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <None Include="Views\Configuration\index.cshtml" />
+    <None Include="Views\FsDashboard\index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Modules\Connector\" />
@@ -158,6 +210,27 @@
   </Target>
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Import Project="..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets" Condition="Exists('..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets')" />
+  <PropertyGroup>
+    <PostBuildEvent>xcopy /d /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
+
+md "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+echo move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+
+md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+
+move "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+
+
+
+
+</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

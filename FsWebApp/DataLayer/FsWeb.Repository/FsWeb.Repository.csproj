@@ -106,7 +106,6 @@
     <Compile Include="FsConnector\FsConnectorExtensions.cs" />
     <Compile Include="FsConnector\IWebAppRepository.FsConnector.cs" />
     <Compile Include="FsConnector\WebAppRepository.FsConnector.cs" />
-    <Compile Include="FsDashboardAutoMapperConfig.cs" />
     <Compile Include="FsDashboardRepository.cs" />
     <Compile Include="FsDashboard\HealthState\FsDbHealthStateExtensions.cs" />
     <Compile Include="FsDashboard\HealthState\FsDbHealthStateGetDataExtensions.cs" />
@@ -119,7 +118,6 @@
     <Compile Include="FsDashboard\Performance\FsDashboardEngine.Performance.cs" />
     <Compile Include="FsDashboard\Performance\FsDashboardRepository.Performance.cs" />
     <Compile Include="FsDashboard\WebAppRepository.FsDashboard.Scope.cs" />
-    <Compile Include="Helpers\AutoMapperExtensions.cs" />
     <Compile Include="Helpers\FsDashboardEngine.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentions.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardFactory.cs" />

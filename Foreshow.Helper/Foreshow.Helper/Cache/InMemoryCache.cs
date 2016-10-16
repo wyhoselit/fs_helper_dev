@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using log4net;
 
@@ -38,6 +39,22 @@ namespace Foreshow.Helper
 
         private MemoryCache _cache = MemoryCache.Default;
         
+        public List<string> CleanCache(string cacheKey = "")
+        {
+            List<string> cacheKeys = _cache.Select(kvp => kvp.Key).ToList();
+            foreach (string key in cacheKeys)
+            {
+                if(cacheKey.IsEmpty() || key == cacheKey)
+                    _cache.Remove(key);
+            }
+            return CacheStatus();
+        }
+        public List<string> CacheStatus()
+        {
+           List<string> cacheKeys = _cache.Select(kvp => kvp.Key).OrderBy(o=> o).ToList();
+            return cacheKeys;
+        }
+
         public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
             where T : class, new()
         {

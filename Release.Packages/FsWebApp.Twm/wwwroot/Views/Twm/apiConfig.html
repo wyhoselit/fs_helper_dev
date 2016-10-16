@@ -1,0 +1,82 @@
+﻿<div class="row">
+
+    <div class="col-xs-12">
+        <div class="box box-default box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">
+                    DCMS Setting
+                </h3>
+                <br/>
+                <div class="col-md-3 col-sm-6 col-xs-12">
+
+                    <div class="info-box">
+                        <span class="info-box-icon bg-aqua"><i class="ion ion-ios-gear-outline"></i></span>
+
+                        <div class="info-box-content">
+                            <span class="info-box-text">Cache in Minutes: </span>
+                            <span class="info-box-number">
+                                <a href="#"
+                                   editable-number="vm.fsdbConfig.repocacheminute"
+                                   e-min="1"
+                                   e-required
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.fsdbConfig.repocacheminute || 'empty' }}
+                                </a>
+                            </span>
+                        </div>
+                        <!-- /.info-box-content -->
+                    </div>
+                    <!-- /.info-box -->
+                </div>
+
+
+                
+                <div class="box-header">
+                    <button type="button" class="btn btn-primary btn-flat" ng-click="vm.showAddModal()">Add New DCMS API</button>
+
+                </div>
+
+                <div class="box-tools pull-right">
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <!-- /.box-tools -->
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="display: block;">
+                
+                <table class="table table-responsive table-striped">
+                    <tr>
+                        <th>Active</th>
+                        <th>API Url</th>
+                        <th># of Retry</th>
+                        <th>Update Time</th>
+                        <th></th>
+                    </tr>
+                    <tr ng-repeat="config in vm.ApiSettings">
+                        <td>
+
+                            <input type="checkbox" ng-model="config.active" ng-disabled="true">
+
+                        </td>
+
+                        <td>{{config.apiUrl}}</td>
+                        <td>{{config.numberOfRetry}}</td>
+                        <td>{{config.lastUpdateTime | date:'MM-dd HH:mm'}}</td>
+
+                        <td>
+                            <a href="#/dcmsmanage/{{config.id}}" class="btn btn-sm btn-primary">Manage</a>
+                            <button class="btn btn-small btn-danger" type="button"
+                                    ng-click="vm.deleteItem(config)">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <!-- /.box-body -->
+        </div>
+    </div>
+</div>
+

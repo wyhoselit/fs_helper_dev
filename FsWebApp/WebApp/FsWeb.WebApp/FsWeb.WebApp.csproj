@@ -201,80 +201,25 @@
     </Content>
     <Content Include="wwwroot\css\fswebapp.css" />
     <Content Include="wwwroot\imgs\fs_logo.png" />
-    <Content Include="wwwroot\Scripts\config\netiqManageController.js" />
-    <Content Include="wwwroot\Scripts\config\scomManageController.js" />
-    <Content Include="wwwroot\Scripts\config\netiqNewController.js" />
-    <Content Include="wwwroot\Scripts\config\scomFormController.js" />
-    <Content Include="wwwroot\Scripts\config\scomNewController.js" />
-    <Content Include="wwwroot\Scripts\config\scomConfigController.js" />
-    <Content Include="wwwroot\Scripts\config\nagiosNewController.js" />
-    <Content Include="wwwroot\Scripts\config\nagiosNewFilterController.js" />
-    <Content Include="wwwroot\Scripts\config\model.js" />
-    <Content Include="wwwroot\Scripts\config\nagiosManageController.js" />
-    <Content Include="wwwroot\Scripts\config\nagiosService.js" />
-    <Content Include="wwwroot\Scripts\config\netiqConfigController.js" />
-    <Content Include="wwwroot\Scripts\config\nagiosConfigController.js" />
-    <Content Include="wwwroot\Scripts\config\sitescope\ConfigController.js" />
-    <Content Include="wwwroot\Scripts\config\sitescope\FormController.js" />
-    <Content Include="wwwroot\Scripts\config\sitescope\ManageController.js" />
-    <Content Include="wwwroot\Scripts\fsdashboard\app-fsDashboard.js" />
-    <Content Include="wwwroot\Scripts\fsdashboard\appBindCompiledHtml.js" />
-    <Content Include="wwwroot\Scripts\fsdashboard\fsdbHealthStateController.js" />
-    <Content Include="wwwroot\Scripts\fsdashboard\fsdbPerformanceController.js" />
-    <Content Include="wwwroot\Scripts\fsdashboard\apiService.js" />
-    <Content Include="wwwroot\Scripts\fsdashboard\fsdbController.js" />
     <Content Include="wwwroot\Scripts\optMessageControls.js" />
     <Content Include="wwwroot\Scripts\_references.js" />
-    <Content Include="wwwroot\Views\fsDashboard\healthstateView.html" />
-    <Content Include="wwwroot\Views\fsDashboard\performanceView.html" />
-    <Content Include="wwwroot\Views\fsDashboard\configView.html" />
-    <Content Include="wwwroot\Views\fsDashboard\partials\perfTable.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusModal.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
     <Content Include="wwwroot\Views\templates\operationStatus.tpl.html" />
     <Content Include="wwwroot\Views\templates\alert.tpl.html" />
     <Content Include="wwwroot\Views\waitCursor.html" />
     <Content Include="icon.png" />
-    <Content Include="wwwroot\Views\webappConfig\partials\netiqDataSummary.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\sitescopeForm.tpl.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\sitescopeDataSummary.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\scomDataSummary.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\nagiosFormTemplate.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\netiqForm.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\netiqFormTemplate.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\sitescopeForm.modal.tpl.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\scomForm.modal.tpl.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\scomFormTemplate.html" />
-    <Content Include="wwwroot\Views\webappConfig\netiqManage.html" />
-    <Content Include="wwwroot\Views\webappConfig\sitescopeView.html" />
-    <Content Include="wwwroot\Views\webappConfig\sitescopeManage.html" />
-    <Content Include="wwwroot\Views\webappConfig\scomManage.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\scomForm.html" />
-    <Content Include="wwwroot\Views\webappConfig\scomView.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\nagiosFilter.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\nagiosFilterForm.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\nagiosForm.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\nagiosDataSummary.html" />
-    <Content Include="wwwroot\Views\webappConfig\partials\nagiosStatusData.html" />
     <None Include=".bin\node.cmd" />
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
     <Content Include="npmPlaceholder.txt" />
     <Content Include="packages.config" />
-    <Content Include="wwwroot\Views\webappConfig\nagiosManage.html" />
-    <Content Include="wwwroot\Views\webappConfig\netiqView.html" />
-    <Content Include="wwwroot\Views\webappConfig\nagiosView.html" />
-    <Content Include="wwwroot\Views\webappConfig\configView.html" />
-    <Content Include="wwwroot\Scripts\config\app-webAppConfig.js" />
     <Content Include="wwwroot\Scripts\flot-data.js" />
-    <Content Include="wwwroot\Scripts\FsConnectorConfigViewModel.js" />
     <Content Include="wwwroot\Scripts\jquery-2.2.0.intellisense.js" />
     <Content Include="wwwroot\Scripts\morris-data.js" />
     <Content Include="wwwroot\Scripts\sb-admin-2.js" />
-    <Content Include="wwwroot\Scripts\FsWebAppConfigViewModel.js" />
     <Content Include="wwwroot\Scripts\simpleControls.js" />
-    <Content Include="wwwroot\Scripts\config\webAppConfigController.js" />
     <Content Include="Views\home.html" />
     <EmbeddedResource Include="Views\index.cshtml" />
     <None Include="app.manifest" />
@@ -290,8 +235,8 @@
     <None Include="Logs\FsWeblog4net.db">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <EmbeddedResource Include="Views\FsDashboard\index.cshtml" />
     <None Include="package.json" />
+    <None Include="Views\_fsConnectorInfo.cshtml" />
     <None Include="wwwroot\Scripts\mixins.less" />
     <None Include="wwwroot\Scripts\sb-admin-2.less" />
     <None Include="wwwroot\Scripts\variables.less" />
@@ -335,7 +280,6 @@
     <None Include="Views\AdminLTE2\_NavigationTop.cshtml" />
     <EmbeddedResource Include="Views\Admin\Detail.cshtml" />
     <EmbeddedResource Include="Views\Connector\Details.cshtml" />
-    <EmbeddedResource Include="Views\Configuration\index.cshtml" />
     <EmbeddedResource Include="Views\Shared\_MainSidebar.cshtml" />
     <EmbeddedResource Include="Views\Shared\_MainHeader.cshtml" />
     <EmbeddedResource Include="Views\Shared\_ControlSidebar.cshtml" />
@@ -380,10 +324,6 @@
       <Project>{395C1B30-69F6-4472-8A2C-4F083CEDBB77}</Project>
       <Name>FsWeb.WebApp.Helpers</Name>
     </ProjectReference>
-    <ProjectReference Include="..\FsWeb.WebApp.Modules\FsWeb.WebApp.Modules.csproj">
-      <Project>{93322748-ad0b-46a7-a8ae-fc10cc073bdd}</Project>
-      <Name>FsWeb.WebApp.Modules</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="WinSetting\WebAppConfigSetting.resx">
@@ -412,13 +352,14 @@ xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 md "$(TargetDir)FsLibs\"
 echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
 move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
-md "$(TargetDir)Plugins\"
-echo move "$(TargetDir)FsLibs\*Modules.dll" "$(TargetDir)Plugins\"
-move "$(TargetDir)FsLibs\*Modules.dll" "$(TargetDir)Plugins\"
+
 
 move "$(TargetDir)*.xml" "$(TargetDir)FsLibs\"
 
 xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
+md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\Logs\*.log"
@@ -445,7 +386,7 @@ del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\\Packages\FsWebApp.zip"
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
+      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

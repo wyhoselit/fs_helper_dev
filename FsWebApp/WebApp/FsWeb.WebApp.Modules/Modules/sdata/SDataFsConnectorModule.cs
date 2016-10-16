@@ -24,7 +24,10 @@ namespace FsWeb.WebApp.Modules
 
                 var dataItem = new StatusDataItem();
                 var fsState = webAppRepo.GetFsConnectorStateView();
-                fsState.ConnectorInfos = fsState.ConnectorInfos.AsQueryable().ApplySort(requestConfig.Sort).ToList();
+                fsState.ConnectorInfos = fsState.ConnectorInfos
+                        .AsQueryable()
+                        .ApplySort(requestConfig.Sort)
+                        .ToList();
 
                 dataItem.Value = fsState;
 

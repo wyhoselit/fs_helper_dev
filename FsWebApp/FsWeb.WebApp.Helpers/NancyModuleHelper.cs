@@ -14,6 +14,7 @@ namespace FsWeb.WebApp.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        
         public static IEnumerable<ModuleRegistration> GetModulesFromPlugins()
         {
             var modules = new List<ModuleRegistration>();

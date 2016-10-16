@@ -9,6 +9,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
 using Foreshow.Helper;
@@ -238,6 +239,24 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
+        public OperationStatus CleanCacheHistory()
+        {
+            var optStatus = new OperationStatus { Status = true };
+            try
+            {
+                DataContext.CacheHistory.RemoveRange(DataContext.CacheHistory);
+
+                var affect = DataContext.SaveChanges();
+                DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
+                Logger.Debug($"CleanCacheHistory : # of change: {affect}");
+                return optStatus;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("CleanCacheHistory Error:" , exp);
+                return OperationStatus.CreateFromException("CleanCacheHistory Error: ", exp);
+            }
+        }
         /// <summary>
         ///     The delete cache histories.
         /// </summary>
@@ -270,12 +289,12 @@ namespace FSHelper.Repo.SqLite
                     optStatus.Message = "DeleteCacheHistories Will Delete # " + records.Count;
 
                     DataContext.CacheHistory.RemoveRange(records);
-                    DataContext.SaveChanges();
+                    var numChange =  DataContext.SaveChanges();
 
                     // http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
                     //todo: tolong
                     //DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
-                    Logger.Debug("DeleteCacheHistories Deleted #" + records.Count);
+                    Logger.Debug("DeleteCacheHistories Deleted #" + numChange);
                 }
 
                 return optStatus;

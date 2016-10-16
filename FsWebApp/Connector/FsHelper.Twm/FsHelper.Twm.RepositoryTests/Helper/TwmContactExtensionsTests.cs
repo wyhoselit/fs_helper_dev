@@ -1,18 +1,18 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using FsHelper.Twm.Repository.Helper;
+using FsHelper.Twm.Repository.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+
 namespace FsHelper.Twm.Repository.Helper.Tests
 {
-    using FsHelper.Twm.Repository.Model;
-
-    [TestClass()]
+    [TestClass]
     public class TwmContactExtensionsTests
     {
-        [TestMethod()]
+        public string _contactAp;
+        public string _contactDb;
+        public string _contactMachine;
+
+        [TestMethod]
         public void JsonToTWmContactsTest()
         {
             var contactMachine = _contactMachine.JsonToTwmContacts();
@@ -25,7 +25,7 @@ namespace FsHelper.Twm.Repository.Helper.Tests
 
 
             var contactAp = _contactAp.JsonToTwmContacts();
-            Assert.AreEqual(2,contactAp.Count);
+            Assert.AreEqual(2, contactAp.Count);
             //foreach (var twmContact in contactAp)
             //{
             //    Console.WriteLine(twmContact.Hostname +"<"+twmContact.Instance+">"+ ": " + twmContact.AdminPhone());
@@ -43,22 +43,15 @@ namespace FsHelper.Twm.Repository.Helper.Tests
             twmAllContact.AddRange(contactAp);
             twmAllContact.AddRange(contactDb);
             PrintTwmContacts(twmAllContact);
-
         }
 
         public void PrintTwmContacts(List<TwmContact> twmContacts)
         {
             foreach (var twmContact in twmContacts)
             {
-                Console.WriteLine(twmContact.Hostname + "<" +twmContact.Instance + twmContact.Db_name + ">" + ": " + twmContact.AdminPhone());
+                Console.WriteLine(twmContacts.ToString());
             }
         }
-        public string _contactMachine;
-
-        public string _contactDb;
-
-        public string _contactAp;
-
 
         [TestInitialize]
         public void TestInit()
@@ -117,8 +110,6 @@ namespace FsHelper.Twm.Repository.Helper.Tests
                             ""DATA_DT"": ""2013-09-13""
                         }
                     }";
-
         }
-
     }
 }

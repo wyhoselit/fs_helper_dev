@@ -1,95 +1,63 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel;
+using System.IO;
+using System.Reflection;
+using log4net;
 
 namespace FsHelper.Twm.Repository.Model
 {
-    using System.ComponentModel;
-    using System.IO;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-
-    using log4net;
-
     public class TwmContactConfiguration
     {
-        private string _baseApiUrl = string.Empty;
-        private string _cacheFolder = string.Empty;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private TimeSpan _cacheDbTime;
-
+        private string _repositoryDbPath;
 
         public TwmContactConfiguration()
         {
-            _cacheDbTime = TimeSpan.FromDays(1);
+            _repositoryDbPath = Path.Combine(GetRootPath(),"App_Data", "TWM_Contact.db");
+            _cacheDbTime = TimeSpan.FromHours(1);
         }
 
-        public string BaseApiUrl { 
-            get
-            {
-                return _baseApiUrl;
-            }
-            set
-            {
-                SetPropertyField("BaseApiUrl", ref _baseApiUrl, value);
-            }
+        public static string GetRootPath()
+        {
+            // This is similar to the Self/Wcf Host FileSystemRootPathProvider
+            var assembly =
+                Assembly.GetEntryAssembly() ??
+                Assembly.GetExecutingAssembly();
+
+            var assemblyPath =
+                Path.GetDirectoryName(assembly.Location) ??
+                Environment.CurrentDirectory;
+
+            // We want to move two directories up (to the project root).
+            // Nancy does not allow relative paths for static content,
+            // so we make sure we have an absolute path using GetFullPath()
+            var rootPath =
+                Path.GetFullPath(Path.Combine(assemblyPath));
+            //Path.Combine(assemblyPath, "..", "..")
+            //Logger.Debug("Server Root Path: " + rootPath);
+            return rootPath;
         }
 
-        
-        public string CacheFolder
+        public string RepositoryDbPath
         {
             get
             {
-                try
-                {
-                    if (_cacheFolder.IsEmpty()) return Path.Combine(Path.GetTempPath(), ".Cache");
-                    _cacheFolder = Path.GetFullPath(_cacheFolder);
-
-                    if (!Directory.Exists(_cacheFolder))
-                    {
-                        Directory.CreateDirectory(_cacheFolder);
-                    }
-                    if (Directory.Exists(_cacheFolder))
-                    {
-                        return _cacheFolder;
-                    }
-                }
-                catch (Exception exp)
-                {
-                    Logger.Error("CreateCacheFolder Error".Add(exp.Message), exp);
-                }
-
-                return Path.Combine(Path.GetTempPath(), ".Cache");
+                return _repositoryDbPath;
             }
             set
             {
-                SetPropertyField("CacheFolder", ref _cacheFolder, value);
+                SetPropertyField("RepositoryDbPath", ref _repositoryDbPath, value);
             }
         }
 
-        public virtual string CachePath
-        {
-            get
-            {
-                return Path.Combine(
-                    CacheFolder,
-                    "TwmContact.db");
-            }
-        }
         public TimeSpan CacheDatabaseTime
         {
-            get
-            {
-                return _cacheDbTime;
-            }
-            set
-            {
-                SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value);
-            }
+            get { return _cacheDbTime; }
+            set { SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value); }
         }
+
         #region PropertyChanged
 
         /// <summary>
@@ -100,7 +68,7 @@ namespace FsHelper.Twm.Repository.Model
         /// </param>
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-            PropertyChangedEventHandler handler = PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);
@@ -136,7 +104,5 @@ namespace FsHelper.Twm.Repository.Model
         public event PropertyChangedEventHandler PropertyChanged;
 
         #endregion
-
-
     }
 }

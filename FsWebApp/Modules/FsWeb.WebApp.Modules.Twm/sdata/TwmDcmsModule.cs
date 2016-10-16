@@ -5,24 +5,36 @@ using System.Reflection;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
+using FsHelper.Twm.Repository;
 using FsWeb.Repository;
 using FsWeb.WebApp.Helpers.Extensions;
+using FsWeb.WebApp.Modules.Twm.Helper;
 using log4net;
 using Nancy;
 using Nancy.ModelBinding;
 
 namespace FsWeb.WebApp.Modules.Twm.sdata
 {
-    public class TwmModule : NancyModule
+    public class TwmDcmsModule : NancyModule
     {
         private static InMemoryCache _cacheMemory = new InMemoryCache();
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private static readonly TwmRepository _twmRepo = new TwmRepository();
 
-        public TwmModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
+        public TwmDcmsModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/twm")
         {
-            //host.csv
 
+            Get["/CleanCache"] = _ =>
+            {
+                return Response.AsJson(_twmRepo.CleanCache());
+            };
+            Get["/CacheStatus"] = _ =>
+            {
+                return Response.AsJson(_twmRepo.CacheStatus());
+            };
+
+            //host.csv
             Get["/host"] = _ =>
             {
                 //monitorName=Computer.Not.Reachable pingmachine&fields=hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner&pagesize=30
@@ -68,6 +80,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
+                    .ApplyDcms(_twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -157,6 +170,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
+                    .ApplyDcms(_twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -248,6 +262,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
+                    .ApplyDcms(_twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -338,6 +353,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
+                    .ApplyDcms(_twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -427,6 +443,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
+                    .ApplyDcms(_twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -511,6 +528,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
+                    .ApplyDcms(_twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)

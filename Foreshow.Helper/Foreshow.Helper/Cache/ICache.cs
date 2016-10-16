@@ -1,4 +1,6 @@
-﻿namespace Foreshow.Helper
+﻿using System.Collections.Generic;
+
+namespace Foreshow.Helper
 {
     #region
 
@@ -17,5 +19,9 @@
 
         Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
             where T : class, new();
+
+        List<string> CleanCache(string cacheKey = "");
+
+        List<string> CacheStatus();
     }
 }

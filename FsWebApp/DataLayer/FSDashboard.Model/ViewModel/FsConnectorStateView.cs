@@ -20,8 +20,8 @@ namespace FsDashboard.Model.ViewModel
                 TotalConnectors = connectorInfos.Count;
                 ActiveConnectors = connectorInfos.Count(w => w.Active);
                 StoppedConnectors = connectorInfos.Count(w => w.Stopped);
-                TotalErrors = connectorInfos.Sum(w => w.NumberOfRetry);
-                TotalDatas = connectorInfos.Sum(w => w.NumberOfDatas);
+                TotalErrors = connectorInfos.Where(w => w.Active).Sum(w => w.NumberOfRetry);
+                TotalDatas = connectorInfos.Where(w => w.Active).Sum(w => w.NumberOfDatas);
                 UpdateRange = new DateRange(
                     connectorInfos.Where(w => w.Active).Min(s => s.LastUpdateTime), 
                     connectorInfos.Where(w => w.Active).Max(m => m.LastUpdateTime));

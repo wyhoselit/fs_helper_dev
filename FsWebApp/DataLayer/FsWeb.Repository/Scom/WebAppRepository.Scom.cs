@@ -60,7 +60,7 @@
                     }
 
                     opStatus.Status = false;
-                    opStatus.Message = "No more Rule Affected on update";
+                    opStatus.Message = "No Affect record after Update.";
                     return opStatus;
                 }
                 //is new password need encrypt.

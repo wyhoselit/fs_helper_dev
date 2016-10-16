@@ -10,7 +10,9 @@
         public string Adm2_Phone { get; set; }
         public string Instance { get; set; }
         public string Db_name { get; set; }
-
-        public string Key { get; set; }
+        public override string ToString()
+        {
+            return $"{Hostname}<{Instance + Db_name}>: {Adm1}({Adm1_Phone})\n {Adm2}({Adm2_Phone})";
+        }
     }
 }

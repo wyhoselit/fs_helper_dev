@@ -4,30 +4,25 @@ using System.Data.Entity.Migrations;
 using System.Data.SQLite;
 using System.Drawing;
 using System.IO;
-using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsWeb.Models;
-using FsWeb.Repository.Helpers;
 using log4net;
 using SQLite.CodeFirst;
 
 namespace FsWeb.Repository.Configuration
 {
-    #region
 
-    
+    #region
 
     #endregion
 
     //https://github.com/msallin/SQLiteCodeFirst
     public class WebAppRepositoryInitializer : SqliteCreateDatabaseIfNotExists<WebAppDbContext>
     {
-
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        
         public WebAppRepositoryInitializer(DbModelBuilder modelBuilder)
             : base(modelBuilder)
         {
@@ -36,7 +31,7 @@ namespace FsWeb.Repository.Configuration
         protected override void Seed(WebAppDbContext context)
         {
             var dbFileName = ((SQLiteConnection) (context.Database.Connection)).FileName;
-            
+
             SetWebAppDefaultSetting(context, dbFileName);
             SetFsDashboardDefaultSetting(context, dbFileName);
             //context.Set<WebAppRepositoryConfig>().Add(new WebAppRepositoryConfig());
@@ -112,6 +107,5 @@ namespace FsWeb.Repository.Configuration
                 },
                 new WebAppSetting {Name = "LocalDbPath", Value = dbFileName.GetFolder(), UpdateOn = DateTime.Now});
         }
-        
     }
 }
