@@ -201,8 +201,11 @@
     </Content>
     <Content Include="wwwroot\css\fswebapp.css" />
     <Content Include="wwwroot\imgs\fs_logo.png" />
+    <Content Include="wwwroot\Scripts\fsweb\app-fsweb.js" />
+    <Content Include="wwwroot\Scripts\fsweb\fsweb-menu.js" />
     <Content Include="wwwroot\Scripts\optMessageControls.js" />
     <Content Include="wwwroot\Scripts\_references.js" />
+    <Content Include="wwwroot\Views\fsweb\fsweb-menu.tpl.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusModal.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
     <Content Include="wwwroot\Views\templates\operationStatus.tpl.html" />
@@ -236,7 +239,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="package.json" />
-    <None Include="Views\_fsConnectorInfo.cshtml" />
+    <None Include="Views\Shared\_MainStyle.cshtml" />
+    <None Include="Views\Shared\_MainScript.cshtml" />
+    <None Include="Views\Shared\_MainSidebarMenu.cshtml" />
     <None Include="wwwroot\Scripts\mixins.less" />
     <None Include="wwwroot\Scripts\sb-admin-2.less" />
     <None Include="wwwroot\Scripts\variables.less" />
@@ -335,6 +340,7 @@
     <Folder Include="Content\" />
     <Folder Include="Helpers\" />
     <Folder Include="Plugins\" />
+    <Folder Include="Views\Plugins\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
@@ -386,7 +392,7 @@ del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\\Packages\FsWebApp.zip"
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
+      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

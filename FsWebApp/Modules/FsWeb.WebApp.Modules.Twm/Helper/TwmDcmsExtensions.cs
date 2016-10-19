@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Foreshow.Helper;
+using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using FsHelper.Twm.Repository;
 
@@ -22,11 +23,16 @@ namespace FsWeb.WebApp.Modules.Twm.Helper
 
         public static string GetOwner(this FsHealthStateView stateView, TwmRepository twmRepo)
         {
-            var owner = twmRepo.GetContactView(stateView.GetHealthStateKey());
-            if (!owner.AdminsPhone.IsEmpty()) return owner.AdminsPhone;
+            var owner = twmRepo.GetContactView("^"+stateView.GetHealthStateKey()+"$");
+            var needPhone = stateView.AlertState == (int)AlertState.OffLine || stateView.AlertState == (int)AlertState.Critical;
 
-            owner = twmRepo.GetContactView(stateView.HostAlias);
-            return owner.AdminsPhone;
+            if (!owner.AdminsPhone.IsEmpty())
+            {
+                return needPhone ? owner.AdminsPhone : owner.Admins;
+            }
+
+            owner = twmRepo.GetContactView("^" + stateView.HostAlias+"$");
+            return needPhone ? owner.AdminsPhone : owner.Admins;
         }
 
         public static string GetHealthStateKey(this FsHealthStateView healthStateView)

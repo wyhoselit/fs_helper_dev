@@ -11,6 +11,7 @@
         "angular-animate": "latest",
         "angular-sanitize": "latest",
         "angular-motion": "latest",
+        "ng-module": "latest",
         "ng-sortable": "latest",
         "ng-knob": "latest",
         "ng-table": "latest",

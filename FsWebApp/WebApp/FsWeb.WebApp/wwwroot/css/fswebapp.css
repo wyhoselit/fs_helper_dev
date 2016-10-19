@@ -46,3 +46,7 @@
 .box-body{
     	overflow: auto;
 }
+
+#loading-bar .bar {
+  position: relative;
+}

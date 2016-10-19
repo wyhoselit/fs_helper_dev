@@ -19,19 +19,18 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
     {
         private static InMemoryCache _cacheMemory = new InMemoryCache();
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private static readonly TwmRepository _twmRepo = new TwmRepository();
 
-        public TwmDcmsModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
+        public TwmDcmsModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo, TwmRepository twmRepo)
             : base("/sdata/twm")
         {
 
             Get["/CleanCache"] = _ =>
             {
-                return Response.AsJson(_twmRepo.CleanCache());
+                return Response.AsJson(twmRepo.CleanCache());
             };
             Get["/CacheStatus"] = _ =>
             {
-                return Response.AsJson(_twmRepo.CacheStatus());
+                return Response.AsJson(twmRepo.CacheStatus());
             };
 
             //host.csv
@@ -53,8 +52,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
-                requestConfig.Fields =
-                    "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector"
+                requestConfig.Fields = requestConfig.Fields ?? "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector"
                         .Split(",");
 
                 var analysisView = fsDbRepo
@@ -80,7 +78,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
+                    .ApplyDcms(twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -113,6 +111,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                     .WithView("index")
                     .WithModel(dataItem.Value)
                     .OrPartial(dataItem)
+                    .ForCsv(analysisView.TopNArray)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
@@ -133,7 +132,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
-                requestConfig.Fields =
+                requestConfig.Fields = requestConfig.Fields ??
                     "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector"
                         .Split(",");
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
@@ -170,7 +169,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
+                    .ApplyDcms(twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -203,6 +202,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                     .WithView("index")
                     .WithModel(dataItem.Value)
                     .OrPartial(dataItem)
+                    .ForCsv(analysisView.TopNArray)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
@@ -226,7 +226,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
-                requestConfig.Fields =
+                requestConfig.Fields = requestConfig.Fields ??
                     "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector"
                         .Split(",");
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
@@ -262,7 +262,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
+                    .ApplyDcms(twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -295,6 +295,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                     .WithView("index")
                     .WithModel(dataItem.Value)
                     .OrPartial(dataItem)
+                    .ForCsv(analysisView.TopNArray)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
@@ -316,7 +317,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
-                requestConfig.Fields =
+                requestConfig.Fields = requestConfig.Fields ??
                     "displayname,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector"
                         .Split(",");
 
@@ -353,7 +354,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
+                    .ApplyDcms(twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -386,6 +387,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                     .WithView("index")
                     .WithModel(dataItem.Value)
                     .OrPartial(dataItem)
+                    .ForCsv(analysisView.TopNArray)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
@@ -406,7 +408,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
-                requestConfig.Fields =
+                requestConfig.Fields = requestConfig.Fields ??
                     "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,fullname,sourceConnector"
                         .Split(",");
 
@@ -443,7 +445,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
+                    .ApplyDcms(twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -476,6 +478,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                     .WithView("index")
                     .WithModel(dataItem.Value)
                     .OrPartial(dataItem)
+                    .ForCsv(analysisView.TopNArray)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
@@ -495,7 +498,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
-                requestConfig.Fields =
+                requestConfig.Fields = requestConfig.Fields ??
                     "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector"
                         .Split(",");
 
@@ -528,7 +531,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
 
                 analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
+                    .ApplyDcms(twmRepo)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort)
@@ -561,6 +564,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                     .WithView("index")
                     .WithModel(dataItem.Value)
                     .OrPartial(dataItem)
+                    .ForCsv(analysisView.TopNArray)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())

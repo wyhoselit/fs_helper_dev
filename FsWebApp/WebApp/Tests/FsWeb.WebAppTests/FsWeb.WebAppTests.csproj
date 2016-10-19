@@ -114,19 +114,7 @@
     <Compile Include="FunctionTests.cs" />
     <Compile Include="Helpers\WebAppHelperTests.cs" />
     <Compile Include="HostServices\RazorConfigTests.cs" />
-    <Compile Include="Modules\Api\ApiFsDashboardConfigModuleTests.cs" />
-    <Compile Include="Modules\Api\ApiHealthStateModuleTests.cs" />
-    <Compile Include="Modules\Api\ApiStatusModuleTests.cs" />
-    <Compile Include="Modules\Api\NetiqModuleTests.cs" />
-    <Compile Include="Modules\Api\ApiPerformanceModuleTests.cs" />
-    <Compile Include="Modules\Api\SitescopeModuleTests.cs" />
-    <Compile Include="Modules\sdata\SDataPerformanceModuleTests.cs" />
-    <Compile Include="Modules\sdata\SDataHealthStateModuleTests.cs" />
-    <Compile Include="Modules\sdata\SDataModuleTests.cs" />
     <Compile Include="ModuleTestBase.cs" />
-    <Compile Include="Modules\Api\NagiosConfigTests.cs" />
-    <Compile Include="Modules\Api\ScomConfigTests.cs" />
-    <Compile Include="Modules\Api\WebAppConfigTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
@@ -150,10 +138,6 @@
       <Project>{19A71EA4-D103-4540-954A-34E3FE86C427}</Project>
       <Name>FsWeb.Repository</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\FsWeb.WebApp.Modules\FsWeb.WebApp.Modules.csproj">
-      <Project>{93322748-AD0B-46A7-A8AE-FC10CC073BDD}</Project>
-      <Name>FsWeb.WebApp.Modules</Name>
-    </ProjectReference>
     <ProjectReference Include="..\..\FsWeb.WebApp\FsWeb.WebApp.csproj">
       <Project>{86a01b44-16c9-4139-b95c-a57f08bf9930}</Project>
       <Name>FsWeb.WebApp</Name>
@@ -166,6 +150,10 @@
     <Content Include="x86\SQLite.Interop.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Modules\Api\" />
+    <Folder Include="Modules\sdata\" />
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

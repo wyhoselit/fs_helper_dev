@@ -11,6 +11,8 @@
         "gulp-filter": "latest",
         "gulp-concat": "latest",
         "gulp-uglify": "latest",
-        "gulp-minify": "latest"
+        "gulp-minify": "latest",
+        "gulp-util": "latest",
+        "gulp-print": "latest"
     }
 }

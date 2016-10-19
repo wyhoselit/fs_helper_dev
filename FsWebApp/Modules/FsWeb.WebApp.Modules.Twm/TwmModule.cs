@@ -8,6 +8,7 @@ using FsHelper.Twm.Repository;
 using FsHelper.Twm.Repository.Model;
 using FsWeb.Models;
 using FsWeb.Repository;
+using FsWeb.Repository.Helpers;
 using log4net;
 using Nancy;
 using Nancy.Extensions;
@@ -20,31 +21,36 @@ namespace FsWeb.WebApp.Modules.Twm
     {
         private static InMemoryCache _cacheMemory = new InMemoryCache();
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private static readonly TwmRepository _twmRepo = new TwmRepository();
+        private static bool _menuAdded;
 
-        
-        public TwmModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
+        static TwmModule()
+        {
+            _menuAdded = false;
+        }
+
+        public TwmModule(TwmRepository twmRepo, IWebAppRepository webAppRepo)
             : base("/twm")
         {
+            if (!_menuAdded)
+            {
+                //Logger.Debug("TwmModule: Add SideMenus");
+                webAppRepo.SideMenus.AddMenu("TWM Setting", "Dcms", "/twm");
+                _menuAdded = true;
+            }
+
             Get["/"] = _ =>
             {
-                _twmRepo.GetRepoConfig();
+                //twmRepo.GetRepoConfig();
                 return Negotiate
                     .WithView("index")
                     ;
             };
-            Get["/CleanCache"] = _ =>
-            {
-                return Response.AsJson(_twmRepo.CleanCache());
-            };
-            Get["/CacheStatus"] = _ =>
-            {
-                return Response.AsJson(_twmRepo.CacheStatus());
-            };
+            Get["/CleanCache"] = _ => { return Response.AsJson(twmRepo.CleanCache()); };
+            Get["/CacheStatus"] = _ => { return Response.AsJson(twmRepo.CacheStatus()); };
 
             Get["/repoConfig"] = _ =>
             {
-                var config = _twmRepo.GetRepoConfig();
+                var config = twmRepo.GetRepoConfig();
                 var stateCode = (config.Any()) ? HttpStatusCode.OK : HttpStatusCode.ServiceUnavailable;
 
                 return Response.AsJson(config, stateCode);
@@ -77,7 +83,7 @@ namespace FsWeb.WebApp.Modules.Twm
                                     new ArgumentNullException("Not define config.")),
                                 HttpStatusCode.BadRequest);
                     }
-                    var saveConfig = _twmRepo.SaveRepoConfig(dbConfig);
+                    var saveConfig = twmRepo.SaveRepoConfig(dbConfig);
                     var statusCode = saveConfig.Status ? HttpStatusCode.Created : HttpStatusCode.ServiceUnavailable;
 
 
@@ -93,7 +99,7 @@ namespace FsWeb.WebApp.Modules.Twm
                 }
             };
 
-            Get["/dcmssettings"] = _ => { return Response.AsJson(_twmRepo.GetAllDcmsSettings()); };
+            Get["/dcmssettings"] = _ => { return Response.AsJson(twmRepo.GetAllDcmsSettings()); };
 
             Post["/dcmssave", true] = async (x, ctx) =>
             {
@@ -109,7 +115,7 @@ namespace FsWeb.WebApp.Modules.Twm
                             HttpStatusCode.BadRequest
                             );
                     }
-                    var saveStatus = _twmRepo.SaveDcmsSetting(setting);
+                    var saveStatus = twmRepo.SaveDcmsSetting(setting);
 
                     var statusCode = saveStatus.Status
                         ? HttpStatusCode.OK
@@ -141,7 +147,7 @@ namespace FsWeb.WebApp.Modules.Twm
                                     new NullReferenceException("cannot get dcmsSetting")),
                                 HttpStatusCode.BadRequest);
                     }
-                    var deleteStatus = _twmRepo.DeleteDcmsSetting(delItem);
+                    var deleteStatus = twmRepo.DeleteDcmsSetting(delItem);
                     var statusCode = deleteStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
 
                     return Response.AsJson(deleteStatus, statusCode);
@@ -172,7 +178,7 @@ namespace FsWeb.WebApp.Modules.Twm
                                     new NullReferenceException("cannot get dcmsSetting")),
                                 HttpStatusCode.BadRequest);
                     }
-                    OperationStatus deleteStatus = _twmRepo.DeleteDcmsSetting(delItem);
+                    OperationStatus deleteStatus = twmRepo.DeleteDcmsSetting(delItem);
                     var statusCode = deleteStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
 
                     return Response.AsJson(deleteStatus, statusCode);
