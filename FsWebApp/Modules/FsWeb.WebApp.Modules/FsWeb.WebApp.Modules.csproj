@@ -231,6 +231,9 @@ md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
 
 move "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
 
+
+del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip"
+"D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip -w $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage
 </PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

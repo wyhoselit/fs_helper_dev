@@ -320,7 +320,7 @@ namespace FsWeb.Status.Provider
                 _dataItemSubscriptions.Add(dataItemSubscription);
 
                 // Update First Data
-                ((FsDashboardItem) item).UpdateData();
+                //((FsDashboardItem) item).UpdateData();
             }
 
             if (itemSubscriptions.Any())
@@ -329,7 +329,7 @@ namespace FsWeb.Status.Provider
                 // fire the items changed event.
                 //Update to db.
                 //Logger.Debug(itemSubscriptions.ToJson());
-                OnDataItemsChanged(itemSubscriptions.Select(s => s.DataItem).ToList());
+                //OnDataItemsChanged(itemSubscriptions.Select(s => s.DataItem).ToList());
             }
 
             return SResult.Good;

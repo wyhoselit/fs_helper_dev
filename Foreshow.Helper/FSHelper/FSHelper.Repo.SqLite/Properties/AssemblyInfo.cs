@@ -34,7 +34,7 @@ using log4net.Config;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2016.16290.1223")]
-[assembly: AssemblyFileVersion("1.2016.16290.1223")]
+[assembly: AssemblyVersion("1.2016.16293.0810")]
+[assembly: AssemblyFileVersion("1.2016.16293.0810")]
 [assembly: Repository("ForeshowHelper")]
 [assembly: XmlConfigurator(ConfigFile = @"FSHelper.Log.config", Watch = true)]

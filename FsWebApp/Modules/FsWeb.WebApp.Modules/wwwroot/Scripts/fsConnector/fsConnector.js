@@ -38,7 +38,7 @@
             ).finally(function () {
                 $timeout(function () {
                     vm.ReloadFsConnector();
-                }, 30000)
+                }, 30000);
             });
 
         }

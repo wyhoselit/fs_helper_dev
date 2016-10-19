@@ -9,6 +9,7 @@ using Foreshow.Helper.Windows;
 using FsDashboard.Model.ViewModel;
 using log4net;
 using Microsoft.Win32;
+using Newtonsoft.Json;
 
 namespace FsWeb.Status.Engine
 {
@@ -23,7 +24,7 @@ namespace FsWeb.Status.Engine
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private string _baseUrl;
         private TimeSpan _cacheTime;
-        
+
         public WebAppHelper(string baseUrl)
         {
             _baseUrl = baseUrl;
@@ -48,17 +49,25 @@ namespace FsWeb.Status.Engine
         //        _baseUrl + item.Id,
         //        this.CacheTime);
         //}
-
+        [JsonIgnore]
         public bool CanConnect
         {
             get
             {
-                if (_baseUrl.IsEmpty())
+                try
                 {
+                    if (_baseUrl.IsEmpty() || _baseUrl == "http://" || _baseUrl == "https://")
+                    {
+                        return false;
+                    }
+                    Logger.Debug($"CanConnect: {_baseUrl}");
+                    return _baseUrl.GetAsyncOperationStatus().Result.Status;
+                }
+                catch (Exception exp)
+                {
+                    Logger.Error("CanConnect Error", exp);
                     return false;
                 }
-
-                return _baseUrl.GetAsyncOperationStatus().Result.Status;
             }
         }
 
@@ -85,9 +94,9 @@ namespace FsWeb.Status.Engine
                     () =>
                     {
                         Logger.DebugFormat("GetServerData {0} Memory Cache Until: {1} ",
-                                   statusUrl.GetRequestId(),
-                               DateTime.Now.Add(_cacheTime)
-                               );
+                            statusUrl.GetRequestId(),
+                            DateTime.Now.Add(_cacheTime)
+                            );
                         return statusUrl.BaseUrl.GetAsyncOperationStatus(statusUrl.Query).Result;
                     },
                     statusUrl.GetRequestId(),
@@ -99,7 +108,7 @@ namespace FsWeb.Status.Engine
             if (id.IsEmpty())
             {
                 Logger.Warn("GetData: id is not define. ");
-                return new OperationStatus { Status = false, Data = null };
+                return new OperationStatus {Status = false, Data = null};
             }
             var statusUrl = new StatusUrlFormat(_baseUrl, id.Trim());
 
@@ -111,10 +120,11 @@ namespace FsWeb.Status.Engine
                         var result = GetServerData(id);
 
                         //no value.
-                        if (result == null || !result.Status || result.Data.IsNull()) // || result.Data.ToString().IsEmpty())
+                        if (result == null || !result.Status || result.Data.IsNull())
+                            // || result.Data.ToString().IsEmpty())
                         {
-                            if(result.IsNotNull()) result.Status = false;
-                            Logger.WarnFormat("GetData: id {0} result: no data return {1}", 
+                            if (result.IsNotNull()) result.Status = false;
+                            Logger.WarnFormat("GetData: id {0} result: no data return {1}",
                                 id,
                                 result.ToJsonNullIgnore());
                             return result;
@@ -130,9 +140,9 @@ namespace FsWeb.Status.Engine
                         //get RequestValue
                         if (dataItem.IsNull() || dataItem.Value.IsNull() || dataItem.Value.ToString().IsEmpty())
                         {
-                            Logger.WarnFormat("GetData: id:{0} result.Data: {1}\n dataItem.Value:{2}", 
-                                id, 
-                                result.Data.ToString(),
+                            Logger.WarnFormat("GetData: id:{0} result.Data: {1}\n dataItem.Value:{2}",
+                                id,
+                                result.Data,
                                 dataItem.ToJson());
                             result.Status = false;
                             return result;
@@ -143,7 +153,7 @@ namespace FsWeb.Status.Engine
                         object[,] resultArray = null;
                         object[] result1DArray = null;
 
-                        var getValue = new OperationStatus { Status = true };
+                        var getValue = new OperationStatus {Status = true};
 
                         foreach (var valueKey in statusUrl.GetValue.Split(","))
                         {
@@ -165,20 +175,19 @@ namespace FsWeb.Status.Engine
                             else
                             {
                                 getValue.Status = false;
-                                Logger.WarnFormat("GetData: result.Data: {0}", result.Data.ToString());
+                                Logger.WarnFormat("GetData: result.Data: {0}", result.Data);
 
                                 Logger.WarnFormat("GetData: {0}: key:{1} not Found\n{2}",
                                     statusUrl.GetRequestId(),
                                     valueKey,
-                                    result.Data.ToString());
+                                    result.Data);
                             }
                         }
                         var returnData = new StatusDataItem {TimeStamp = dataItem.TimeStamp};
                         returnData.Value = allValue.JoinFormat(" ", "");
                         if (resultArray.IsNotNull()) returnData.Value = resultArray;
                         if (result1DArray.IsNotNull()) returnData.Value = result1DArray;
-                        
-                        
+
 
                         getValue.Data = returnData;
 
@@ -186,8 +195,7 @@ namespace FsWeb.Status.Engine
                     }
                     catch (Exception exp)
                     {
-
-                        Logger.ErrorFormat("Request: Url:{0}(id: {1})", statusUrl.ToJson(),id);
+                        Logger.ErrorFormat("Request: Url:{0}(id: {1})", statusUrl.ToJson(), id);
                         Logger.Error("GetData Error.", exp);
 
                         return new OperationStatus {Status = false, Data = null};
