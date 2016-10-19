@@ -115,6 +115,7 @@ namespace FSHelper.Repo.SqLite
 
                 _cacheHistories  = await DataContext.CacheHistory.ToListAsync();
                 //Logger.Debug("# of Cache: " + cacheList.Count);
+                _cacheData.CleanCache();
                 return _cacheHistories;
             }
             catch (Exception exp)
@@ -151,7 +152,10 @@ namespace FSHelper.Repo.SqLite
             return
                 await
                     _cacheData.GetAsync(
-                        async () => { return await GetAllCacheHistoriesAsync(); },
+                        async () =>
+                        {
+                            return await GetAllCacheHistoriesAsync();
+                        },
                         _configuration.DbPath + GetType().FullName,
                         _configuration.CacheMemoryTimeSpan);
         }

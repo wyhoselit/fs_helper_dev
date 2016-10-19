@@ -2,43 +2,6 @@
 @{
     ViewBag.Title = "Foreshow.Repo.WebApp - Index";
 }
-    <!-- Content Header (Page header) -->
-<section class="content-header">
-    <h1>
-        Foreshow Repository WebApp
-        <small>FSConnector Information</small>
-    </h1>
-   
-</section>
-<!-- Main content -->
-<section class="content">
-    <!-- Your Page Content Here -->
-    
-    <div class="box box-default box-solid">
-        <div class="box-header with-border">
-            <h3 class="box-title">FSConnector Information</h3>
-        </div>
-        <!-- /.box-header -->
-        
-        <div class="box-body" style="display: block;">
-             
-            @if (Model != null && @Model.GetType().ToString() == "FsDashboard.Model.ViewModel.FsConnectorStateView")
-            {
-                @Html.Partial("_fsConnectorInfo", Model);
-            }
-         
 
+@Html.Partial("/FsDashboard/partials/_fsconnector");
 
-        <ui>
-            <li>
-                <a href="/sdata/fsconnector" target="_blank">/sdata/fsconnector</a>
-                (<a href="/sdata/fsconnector.csv">csv</a>)
-                (<a href="/sdata/fsconnector.json">json</a>)
-            </li>
-        </ui>
-    </div>
-    </div>
-
-
-</section>
-<!-- /.content -->

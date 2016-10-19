@@ -2,7 +2,7 @@
     'use strict';
 
     angular
-        .module('app-fsDashboard')
+        .module('app')
         .directive('appBindCompiledHtml', bindCompiledHtml);
 
     bindCompiledHtml.$inject = [];

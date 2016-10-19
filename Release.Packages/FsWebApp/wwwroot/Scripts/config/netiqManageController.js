@@ -4,7 +4,7 @@
 (function () {
     "use strict";
     angular
-        .module('app-webAppConfig')
+        .module('app')
         .controller("netiqManageController", netiqManageController);
 
     function netiqManageController($routeParams, $filter, $alert, $http, $scope, $q) {

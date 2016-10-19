@@ -5,7 +5,7 @@
     
     "use strict";
     //Getting the existing Module. Creating the Controller
-    angular.module("app-webAppConfig")
+    angular.module("app")
        .controller("scomConfigController", scomConfigController);
 
     function scomConfigController($http, $uibModal, dialogs, $scope, $modal, $alert) {

@@ -1,18 +1,18 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.Caching;
+using System.Threading;
+using System.Threading.Tasks;
+using Foreshow.Helper.Model;
 using log4net;
 
 namespace Foreshow.Helper
 {
     #region
 
-    using System;
-    using System.Runtime.Caching;
-    using System.Threading;
-    using System.Threading.Tasks;
-
-    using Newtonsoft.Json;
+    
 
     #endregion
 
@@ -32,36 +32,40 @@ namespace Foreshow.Helper
     {
         //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
         private static readonly object CacheLockObject = new object();
+        private readonly MemoryCache _cache = MemoryCache.Default;
+        private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
-        private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
-
-        private MemoryCache _cache = MemoryCache.Default;
-        
-        public List<string> CleanCache(string cacheKey = "")
+        public List<CacheInformation> CleanCache(string cacheKey = "")
         {
-            List<string> cacheKeys = _cache.Select(kvp => kvp.Key).ToList();
-            foreach (string key in cacheKeys)
+            var cacheKeys = _cache.Select(kvp => kvp.Key).ToList();
+            foreach (var key in cacheKeys)
             {
-                if(cacheKey.IsEmpty() || key == cacheKey)
+                if (cacheKey.IsEmpty() || key == cacheKey)
                     _cache.Remove(key);
             }
             return CacheStatus();
         }
-        public List<string> CacheStatus()
+
+        public List<CacheInformation> CacheStatus()
         {
-           List<string> cacheKeys = _cache.Select(kvp => kvp.Key).OrderBy(o=> o).ToList();
-            return cacheKeys;
+            return _cache.Select(kvp => kvp.Key).OrderBy(o => o)
+                .Select(c => new CacheInformation
+                {
+                    DataId = c,
+                    CacheType = "MemCache"
+                })
+                .ToList();
         }
 
-        public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
+        public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
+            bool dataChanged = false)
             where T : class, new()
         {
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
-            string cacheKey = GetCacheKey(getItemCallback, dependsOn);
-            
-            T item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
+            var cacheKey = GetCacheKey(getItemCallback, dependsOn);
+
+            var item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
 
             if (item == null)
             {
@@ -72,32 +76,28 @@ namespace Foreshow.Helper
                     if (item != null)
                     {
                         _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
-                        
+
                         //Logger.DebugFormat("GetAsync: # of {0} : {1}/{2}", 
                         //    cacheKey, 
                         //    _cache.Count(w => w.Key.Equals(cacheKey)),
                         //    _cache.Count()
                         //    );
-                        
                     }
                 }
                 finally
                 {
-                     semaphoreSlim.Release();
+                    semaphoreSlim.Release();
                 }
-                 
             }
             return item;
-
         }
-
 
         public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
             where T : class, new()
         {
-            string cacheKey = GetCacheKey(getItemCallback, dependsOn);
+            var cacheKey = GetCacheKey(getItemCallback, dependsOn);
 
-            T item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
+            var item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
             if (item == null)
             {
                 lock (CacheLockObject)
@@ -117,15 +117,9 @@ namespace Foreshow.Helper
             return item;
         }
 
-        private string GetCacheKey<T>(Func<T> itemCallback, object dependsOn) where T : class
-        {
-            var methodType = itemCallback.GetType();
-            return (methodType.FullName + dependsOn.ToJson()).HashSha1();
-        }
-
         public T GetOrSet<T>(string cacheKey, Func<T> getItemCallback, TimeSpan duration) where T : class
         {
-            T item = _cache.Get(cacheKey) as T;
+            var item = _cache.Get(cacheKey) as T;
             if (item == null)
             {
                 lock (CacheLockObject)
@@ -143,6 +137,12 @@ namespace Foreshow.Helper
                 }
             }
             return item;
+        }
+
+        private string GetCacheKey<T>(Func<T> itemCallback, object dependsOn) where T : class
+        {
+            var methodType = itemCallback.GetType();
+            return (methodType.FullName + dependsOn.ToJson()).HashSha1();
         }
     }
 }

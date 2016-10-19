@@ -1,4 +1,5 @@
-﻿@{
+﻿
+@{
     ViewBag.Title = "FsDashboard";
 }
 
@@ -60,7 +61,7 @@
     @*<link href="/lib/angular-xeditable/dist/css/xeditable.min.css" rel="stylesheet"/>*@
 }
 <!-- Content Header (Page header) -->
-<div ng-app="app-fsDashboard">
+
     <section class="content-header">
         <h1>
             Foreshow WebApp @ViewBag.Title
@@ -74,12 +75,13 @@
     </section>
     <!-- Main content -->
 
+<div ng-module="app">
     <section class="content">
-
         <!-- Your Page Content Here -->
-        <div ng-view>
 
-        </div>
+        <div ng-view></div>
+
     </section>
-    <!-- /.content -->
 </div>
+
+    <!-- /.content -->

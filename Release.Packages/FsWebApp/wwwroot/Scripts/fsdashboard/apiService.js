@@ -1,7 +1,7 @@
 ﻿(function () {
     "use strict";
     //https://docs.angularjs.org/api/ngResource/service/$resource
-    angular.module("app-fsDashboard")
+    angular.module("app")
         .factory("apiService", ["$resource", function ($resource) {            
             return $resource("/api/:module?:query&:config", {
                 //Given a template /path/:verb and 

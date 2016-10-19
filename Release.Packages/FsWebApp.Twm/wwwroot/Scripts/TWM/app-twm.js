@@ -10,6 +10,7 @@
         'ngAnimate',
 
         // Custom modules 
+        'app.fsweb',
 
         // 3rd Party Modules
          "xeditable", // https://vitalets.github.io/angular-xeditable/
@@ -29,12 +30,7 @@
                     }
                     );
     }])
-        .config([
-            "cfpLoadingBarProvider", function (cfpLoadingBarProvider) {
-                cfpLoadingBarProvider.parentSelector = "#loading-bar-container";
-                cfpLoadingBarProvider.spinnerTemplate = "<div class=\"overlay\"><i class=\"fa fa-refresh fa-spin\"></i></div>";
-            }
-        ])
+        
      .run(function (editableOptions) {
          editableOptions.theme = "bs3"; // bootstrap3 theme. Can be also 'bs2', 'default'
      }

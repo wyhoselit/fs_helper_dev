@@ -4,13 +4,13 @@
     "use strict";
 
     var app = angular
-        .module("app-fsDashboard")
+        .module("app")
         .controller("fsdbPerformanceController", fsdbPerformanceController);
 
-    fsdbPerformanceController.$inject = ["$http", "$filter", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService"];
+    fsdbPerformanceController.$inject = ["$http", "$filter", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", '$routeParams'];
 
     //function fsdbController($location,$http) {
-    function fsdbPerformanceController($http, $filter, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService) {
+    function fsdbPerformanceController($http, $filter, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
         /* jshint validthis:true */
         var vm = this;
 

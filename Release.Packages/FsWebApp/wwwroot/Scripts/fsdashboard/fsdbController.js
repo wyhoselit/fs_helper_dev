@@ -2,7 +2,7 @@
     'use strict';
 
     angular
-        .module('app-fsDashboard')
+        .module('app')
         .controller('fsdbController', fsdbController);
 
     //fsdbController.$inject = ['$location']; 

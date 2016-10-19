@@ -4,7 +4,7 @@
 (function () {
     "use strict";
     angular
-        .module('app-webAppConfig')
+        .module('app')
         .controller("scomManageController", scomManageController);
 
     function scomManageController($routeParams, $alert, $filter, $http, $scope, $q) {

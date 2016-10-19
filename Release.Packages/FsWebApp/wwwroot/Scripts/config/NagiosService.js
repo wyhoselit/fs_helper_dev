@@ -2,7 +2,7 @@
     'use strict';
 
     angular
-        .module('app-webAppConfig')
+        .module('app')
         .service('nagiosService', nagiosService);
 
     function nagiosService($http, $modal) {

@@ -2,7 +2,7 @@
     'use strict';
 
     angular
-        .module('app-webAppConfig')
+        .module('app')
         .controller('nagiosNewController', nagiosNewController);
     
     function nagiosNewController($scope, $uibModalInstance, $http) {

@@ -1,7 +1,7 @@
 ﻿(function() {
     "use strict";
 
-    angular.module("app-fsDashboard", [
+    angular.module("app", [
             // Angular modules
             "ngRoute",
             "ngResource",
@@ -10,6 +10,7 @@
             // Custom modules
             "simpleControls",
             "optMessageControls",
+            'app.fsweb',
 
             // 3rd Party Modules
             "ngTable",
@@ -44,12 +45,6 @@
                         redirectTo: "/"
                     }
                 );
-            }
-        ])
-        .config([
-            "cfpLoadingBarProvider", function(cfpLoadingBarProvider) {
-                cfpLoadingBarProvider.parentSelector = "#loading-bar-container";
-                cfpLoadingBarProvider.spinnerTemplate = "<div class=\"overlay\"><i class=\"fa fa-refresh fa-spin\"></i></div>";
             }
         ])
         .filter("split", function() {

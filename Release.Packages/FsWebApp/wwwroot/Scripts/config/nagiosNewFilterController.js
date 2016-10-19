@@ -2,7 +2,7 @@
     'use strict';
 
     angular
-        .module('app-webAppConfig')
+        .module('app')
         .controller('nagiosNewFilterController', AddNewNagiosFilterController);
     
     function AddNewNagiosFilterController($scope, $uibModalInstance, $http, newFilter) {

@@ -2,13 +2,13 @@
     "use strict";
 
     angular
-        .module("app-fsDashboard")
+        .module("app")
         .controller("fsdbHealthStateController", fsdbHealthStateController);
 
-    fsdbHealthStateController.$inject = ["$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService"];
+    fsdbHealthStateController.$inject = ["$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", '$routeParams'];
 
     //function fsdbController($location,$http) {
-    function fsdbHealthStateController($http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService) {
+    function fsdbHealthStateController($http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
         /* jshint validthis:true */
         var vm = this;
 

@@ -4,7 +4,7 @@
 (function () {
     "use strict";
     angular
-        .module('app-webAppConfig')
+        .module('app')
         .controller("nagiosManageController", nagiosManageController);
 
     function nagiosManageController($routeParams,$filter, $http, $scope, $uibModal, $q) {

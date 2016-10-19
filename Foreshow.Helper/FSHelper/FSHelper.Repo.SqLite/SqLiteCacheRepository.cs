@@ -239,9 +239,55 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
-        public OperationStatus CleanCacheHistory()
+        public List<CacheHistory> GetCacheHistories()
         {
-            var optStatus = new OperationStatus { Status = true };
+            try
+            {
+                return DataContext.CacheHistory.ToList();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetCacheHistories: Error", exp);
+                return new List<CacheHistory>();
+            }
+            
+        } 
+
+        public List<CacheInformation> GetCacheInformations()
+        {
+            try
+            {
+                return DataContext.CacheHistory
+                    .Select(c => new CacheInformation
+                    {
+                        DataId = c.DataType,
+                        CacheToDateTime = c.CacheToDateTime,
+                        CacheType = "SqLiteCache"
+                    })
+                    .ToList();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetCacheInformations Error:", exp);
+                return new List<CacheInformation>
+                {
+                    new CacheInformation
+                    {
+                        Message = exp.Message,
+                        DataId = "GetCacheInformations.Exception",
+                        CacheType = "SqLiteCache"
+                    } ,
+                    new CacheInformation()
+                    {
+                        Message = exp.InnerException?.Message,
+                        DataId = "GetCacheInformations.InnerException",
+                        CacheType = "SqLiteCache"
+                    }
+                };
+            }
+        } 
+        public List<CacheInformation> CleanCacheHistory()
+        {
             try
             {
                 DataContext.CacheHistory.RemoveRange(DataContext.CacheHistory);
@@ -249,12 +295,27 @@ namespace FSHelper.Repo.SqLite
                 var affect = DataContext.SaveChanges();
                 DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
                 Logger.Debug($"CleanCacheHistory : # of change: {affect}");
-                return optStatus;
+                return GetCacheInformations();
+
             }
             catch (Exception exp)
             {
                 Logger.Error("CleanCacheHistory Error:" , exp);
-                return OperationStatus.CreateFromException("CleanCacheHistory Error: ", exp);
+                return new List<CacheInformation>
+                {
+                    new CacheInformation
+                    {
+                        Message = exp.Message,
+                        DataId = "CleanCacheHistory.Exception",
+                        CacheType = "SqLiteCache"
+                    } ,
+                    new CacheInformation()
+                    {
+                        Message = exp.InnerException?.Message,
+                        DataId = "CleanCacheHistory.InnerException",
+                        CacheType = "SqLiteCache"
+                    }
+                };
             }
         }
         /// <summary>

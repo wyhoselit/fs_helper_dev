@@ -2,7 +2,7 @@
     'use strict';
 
     angular
-        .module('app-webAppConfig')
+        .module('app')
         .controller('scomFormController', scomFormController);
 
     scomFormController.$inject = ['$http','$scope', 'options','$alert'];

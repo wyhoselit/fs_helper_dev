@@ -2,25 +2,4 @@
 @{
     ViewBag.Title = "Dashboard Connector Status";
 }
-
-<div class="box box-default box-solid">
-    <div class="box-header with-border">
-        <h3 class="box-title">/sdata/fsConnector API List:</h3>
-    </div>
-    <!-- /.box-header -->
-    <div class="box-body" style="display: block;">
-        @if (Model != null && @Model.GetType().ToString() == "FsDashboard.Model.ViewModel.FsConnectorStateView")
-            {
-            @Html.Partial("_fsConnectorInfo", Model);
-            }
-
-
-    <ui>
-        <li>
-            <a href="/sdata/fsConnector" target="_blank">/sdata/fsConnector</a>
-            (<a href="/sdata/fsConnector.csv">csv</a>)
-            (<a href="/sdata/fsConnector.json">json</a>)
-        </li>
-    </ui>
-</div>
-</div>
+@Html.Partial("/FsDashboard/partials/_fsconnector");

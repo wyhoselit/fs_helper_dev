@@ -2,7 +2,7 @@
     'use strict';
 
     angular
-        .module('app-webAppConfig')
+        .module('app')
         .controller('sitescopeFormController', sitescopeFormController);
 
     sitescopeFormController.$inject = ['$http', '$scope', 'options', '$alert'];

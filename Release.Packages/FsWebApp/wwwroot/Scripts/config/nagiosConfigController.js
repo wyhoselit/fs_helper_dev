@@ -4,7 +4,7 @@
     
     "use strict";
     //Getting the existing Module. Creating the Controller
-    angular.module("app-webAppConfig")
+    angular.module("app")
        .controller("nagiosConfigController", nagiosConfigController);
 
     function nagiosConfigController($http, $uibModal, dialogs) {

@@ -54,6 +54,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AnalysisValue.cs" />
+    <Compile Include="CacheInformation.cs" />
     <Compile Include="DateRange.cs" />
     <Compile Include="DB\DBSetting.cs" />
     <Compile Include="DoubleRange.cs" />

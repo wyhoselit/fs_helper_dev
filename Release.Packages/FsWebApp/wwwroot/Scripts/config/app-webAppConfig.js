@@ -4,8 +4,8 @@
 
     "use strict";
     //Creating the module
-    //http://mgcrea.github.io/angular-strap/#/getting-started
-    angular.module("app-webAppConfig", [
+    ////http://mgcrea.github.io/angular-strap/#/getting-started
+    angular.module("app", [
         //Angular modules
         'ngRoute',
         "ngResource",
@@ -15,6 +15,8 @@
         // Custom modules        
         "simpleControls",
         "optMessageControls",
+        'app.fsweb',
+
 
         //3rd Party Modules
         'mgcrea.ngStrap', 
@@ -25,9 +27,7 @@
          "mgcrea.ngStrap",
         'angular-loading-bar',
         ])
-        .config(['$compileProvider', function ($compileProvider) {
-              $compileProvider.debugInfoEnabled(true); // testing issue #144
-          }])
+        
         .config(['$routeProvider', function ($routeProvider) {
 
             
@@ -88,7 +88,14 @@
                 );
         }])
         .config([
+            "$compileProvider", function ($compileProvider) {
+                $compileProvider.debugInfoEnabled(true); // testing issue #144
+            }
+        ])
+        .config([
             "cfpLoadingBarProvider", function (cfpLoadingBarProvider) {
+                cfpLoadingBarProvider.includeSpinner = true;
+                cfpLoadingBarProvider.includeBar = true;
                 cfpLoadingBarProvider.parentSelector = "#loading-bar-container";
                 cfpLoadingBarProvider.spinnerTemplate = "<div class=\"overlay\"><i class=\"fa fa-refresh fa-spin\"></i></div>";
             }

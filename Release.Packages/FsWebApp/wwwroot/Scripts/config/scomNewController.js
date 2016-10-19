@@ -2,7 +2,7 @@
     'use strict';
 
     angular
-        .module('app-webAppConfig')
+        .module('app')
         .controller('scomNewController', scomNewController);
     
     function scomNewController($scope, $uibModalInstance, $http) {
