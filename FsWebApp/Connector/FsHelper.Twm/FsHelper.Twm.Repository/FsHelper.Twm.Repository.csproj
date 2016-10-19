@@ -97,6 +97,12 @@
     <None Include="App.config" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
+      <Name>FsDashboard.Model</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

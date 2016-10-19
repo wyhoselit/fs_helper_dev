@@ -16,6 +16,9 @@ namespace FsWeb.Repository
 
     public partial class WebAppRepository
     {
+        //private bool RepoInit = false;
+        public List<FsMenu> SideMenus { get; } = new List<FsMenu>();
+
         public List<WebAppRepositoryConfig> GetAllRepositoryConfigs()
         {
             try

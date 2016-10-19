@@ -28,6 +28,17 @@ namespace FsHelper.Twm.Repository.ViewModel
             
         }
 
+        public virtual string Admins
+        {
+            get
+            {
+                if (Sn.IsEmpty()) return string.Empty;
+
+                return $"{Adm1}\n{Adm2}";
+            }
+        }
+
+
         public virtual string AdminsPhone 
         {
             get

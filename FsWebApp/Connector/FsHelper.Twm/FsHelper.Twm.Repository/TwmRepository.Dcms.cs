@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
+using FsDashboard.Model.ViewModel;
 using FsHelper.Twm.Repository.Helper;
 using FsHelper.Twm.Repository.Model;
 using FsHelper.Twm.Repository.ViewModel;
@@ -18,7 +19,7 @@ namespace FsHelper.Twm.Repository
             return GetAllContacts()
                 .FirstOrDefault(k => k.Key.Match(key)) ?? new TwmContactView();
         }
-        public List<string> CleanCache()
+        public List<CacheInformation> CleanCache()
         {
             try
             {
@@ -27,14 +28,22 @@ namespace FsHelper.Twm.Repository
             catch (Exception exp)
             {
                 Logger.Error("CleanCache Error", exp);
-                return new List<string>
+                return new List<CacheInformation>
                 {
-                    exp.Message,
-                      exp.InnerException?.Message
+                    new CacheInformation
+                    {
+                        DataId = exp.Message,
+                        CacheType = "MemCache.ExceptionMessage"
+                    } ,
+                    new CacheInformation()
+                    {
+                        DataId = exp.InnerException?.Message,
+                        CacheType = "MemCache.ExceptionInnerMessage"
+                    }
                 };
             }
         }
-        public List<string> CacheStatus()
+        public List<CacheInformation> CacheStatus()
         {
             try
             {
@@ -43,10 +52,18 @@ namespace FsHelper.Twm.Repository
             catch (Exception exp)
             {
                 Logger.Error("CacheStatus Error", exp);
-                return new List<string>
+                return new List<CacheInformation>
                 {
-                    exp.Message,
-                      exp.InnerException?.Message
+                    new CacheInformation
+                    {
+                        DataId = exp.Message,
+                        CacheType = "MemCache.ExceptionMessage"
+                    } ,
+                    new CacheInformation()
+                    {
+                        DataId = exp.InnerException?.Message,
+                        CacheType = "MemCache.ExceptionInnerMessage"
+                    }
                 };
             }
         }

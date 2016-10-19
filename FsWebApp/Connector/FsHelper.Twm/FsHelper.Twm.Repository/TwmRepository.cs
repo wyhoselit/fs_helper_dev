@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Data.SQLite;
 using System.IO;
 using System.Reflection;
@@ -11,9 +10,8 @@ using log4net;
 
 namespace FsHelper.Twm.Repository
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -55,29 +53,6 @@ namespace FsHelper.Twm.Repository
             get { return _configuration; }
         }
 
-        
-
-        public OperationStatus SaveDbChanges()
-        {
-
-            var opStatus = new OperationStatus { Status = true };
-            lock (CacheLockObject)
-            {
-                try
-                {
-                    opStatus.RecordsAffected = DataContext.SaveChanges();
-                    _dirty = false;
-                    return opStatus;
-                }
-                catch (Exception exp)
-                {
-                    return OperationStatus.CreateFromException("SaveDbChanges: Error", exp);
-                }
-                
-            }
-        }
-
-
         public static SQLiteConnection GetSqLiteConnection
         {
             get
@@ -116,5 +91,22 @@ namespace FsHelper.Twm.Repository
             }
         }
 
+        public OperationStatus SaveDbChanges()
+        {
+            var opStatus = new OperationStatus {Status = true};
+            lock (CacheLockObject)
+            {
+                try
+                {
+                    opStatus.RecordsAffected = DataContext.SaveChanges();
+                    _dirty = false;
+                    return opStatus;
+                }
+                catch (Exception exp)
+                {
+                    return OperationStatus.CreateFromException("SaveDbChanges: Error", exp);
+                }
+            }
+        }
     }
 }

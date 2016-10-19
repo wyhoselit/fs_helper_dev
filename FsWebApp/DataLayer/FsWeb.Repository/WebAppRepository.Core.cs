@@ -104,7 +104,6 @@ namespace FsWeb.Repository
             }
         }
 
-
         public WebAppRepositoryConfig Configuration => _configuration;
 
         public static SQLiteConnection GetSqLiteConnection => new SQLiteConnection

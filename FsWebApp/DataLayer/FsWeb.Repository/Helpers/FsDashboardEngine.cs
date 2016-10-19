@@ -8,19 +8,22 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using FsDashboard.Model;
+using FsDashboard.Model.ViewModel;
 using FsWeb.Repository.Helpers.FsDashboard;
 using FSHelper.Repo.SqLite;
 using log4net;
 
 namespace FsWeb.Repository.Helpers
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -93,6 +96,25 @@ namespace FsWeb.Repository.Helpers
         public virtual DashboardConfiguration Configuration
         {
             get { return _configuration; }
+        }
+
+        public List<CacheInformation> GetCacheStatus()
+        {
+            var cacheInfo = new List<CacheInformation>();
+
+            cacheInfo.AddRange(_sqLiteCache.GetCacheInformations()
+                );
+            cacheInfo.AddRange(
+                _cacheData.CacheStatus()
+                );
+            return cacheInfo.OrderBy(o => o.DataId) .ToList();
+        }
+
+        public List<CacheInformation> CleanCache()
+        {
+            _cacheData.CleanCache();
+            _sqLiteCache.CleanCacheHistory();
+            return GetCacheStatus();
         }
 
         /// <summary>

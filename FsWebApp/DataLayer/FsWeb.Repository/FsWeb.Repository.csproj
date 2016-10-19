@@ -124,6 +124,7 @@
     <Compile Include="Helpers\FsDashboard\FsDashboardGetDataExtension.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardQueryExtensions.cs" />
     <Compile Include="Helpers\FsDashboard\StatusMappingExtensions.cs" />
+    <Compile Include="Helpers\WebAppMenusExtensions.cs" />
     <Compile Include="Nagios\Helpers\NagiosEngine.cs" />
     <Compile Include="Nagios\Helpers\NagiosExtensions.cs" />
     <Compile Include="Nagios\Helpers\NagiosHealthStateExtensions.cs" />

@@ -155,10 +155,6 @@
       <Project>{018f6eef-da37-42a1-a13b-3df483ea1513}</Project>
       <Name>FsWeb.Status.Provider</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\WebApp\FsWeb.WebApp.Modules\FsWeb.WebApp.Modules.csproj">
-      <Project>{93322748-AD0B-46A7-A8AE-FC10CC073BDD}</Project>
-      <Name>FsWeb.WebApp.Modules</Name>
-    </ProjectReference>
     <ProjectReference Include="..\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>

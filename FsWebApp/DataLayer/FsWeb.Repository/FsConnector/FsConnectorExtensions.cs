@@ -1,4 +1,5 @@
-﻿using FsDashboard.Model.ViewModel;
+﻿using System;
+using FsDashboard.Model.ViewModel;
 using FsWeb.Models;
 using FsWeb.Repository.Netiq.Helpers;
 using FsWeb.Repository.Scom.Helpers;

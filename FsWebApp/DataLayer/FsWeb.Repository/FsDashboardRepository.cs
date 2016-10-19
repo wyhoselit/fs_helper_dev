@@ -7,15 +7,15 @@ using System.Threading.Tasks;
 using System.Timers;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
+using FsDashboard.Model.ViewModel;
 using FsWeb.Repository.Helpers;
 using log4net;
 using Timer = System.Timers.Timer;
 
 namespace FsWeb.Repository
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -164,6 +164,16 @@ namespace FsWeb.Repository
                     _timer.Stop();
                 }
             }
+        }
+
+        public List<CacheInformation> GetCacheStatus()
+        {
+            return _dashboardEngine.GetCacheStatus();
+        }
+
+        public List<CacheInformation> CleanCache()
+        {
+            return _dashboardEngine.CleanCache();
         }
 
         #endregion

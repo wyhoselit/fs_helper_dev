@@ -63,7 +63,6 @@
     <Compile Include="Extensions\NancyExtensions.cs" />
     <Compile Include="Extensions\NegotiateExtensions.cs" />
     <Compile Include="NancyConfigHelper.cs" />
-    <Compile Include="NancyMenuHelper.cs" />
     <Compile Include="NancyModuleHelper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="StringDictionaryBinder.cs" />

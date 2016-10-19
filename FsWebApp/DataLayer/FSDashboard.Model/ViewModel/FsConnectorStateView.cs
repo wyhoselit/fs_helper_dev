@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -33,6 +34,8 @@ namespace FsDashboard.Model.ViewModel
         public int StoppedConnectors { get; set; } = 0;
         public int TotalErrors { get; set; } = 0;
         public double TotalDatas { get; set; } = 0;
+        public DateTime CurrentDate { get; set; } = DateTime.Now;
+
         public DateRange UpdateRange { get; set; }
         public List<FsConnectorInfo> ConnectorInfos { get; set; } = new List<FsConnectorInfo>();
     }

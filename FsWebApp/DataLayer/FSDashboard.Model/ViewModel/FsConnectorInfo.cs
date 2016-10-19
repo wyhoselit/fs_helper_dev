@@ -7,6 +7,7 @@ namespace FsDashboard.Model.ViewModel
         public string ConnectorId { get; set; }
         public string Connector { get; set; }
         public int Id { get; set; }
+        public DateTime CurrentTime { get; set; } = DateTime.Now;
         public DateTime LastUpdateTime { get; set; }
         public bool Active { get; set; }
         public bool Stopped { get; set; }
