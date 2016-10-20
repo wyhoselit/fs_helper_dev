@@ -1,3 +1,4 @@
+2016-10-20T10:03:31+08:00 :: (Issue #528) :  FsWeb.Modules.TWM (Issue #442) :  FsWeb.Status.Provider [+] add twm memory cache info & clean function [!] try to remove binding status AssemblyInfo in provider  
 2016-10-19T17:46:54+08:00 :: (Issue #442) :  FsWeb.Status.Provider [!] Bug fixed provider add hanging.  
 2016-10-19T12:04:12+08:00 :: (Issue #528) :  FsWeb.Modules.TWM clean test file  
 2016-10-19T11:52:58+08:00 :: (Issue #528) :  FsWeb.Modules.TWM (Issue #527) :  FsWeb.Modules (Issue #526) :  FsWebApp RC3 [+] Add cache info and CleanCache [+] menu from script [+] use ng-module for multiple ng-app  
