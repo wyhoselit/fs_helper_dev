@@ -48,18 +48,23 @@
     <Reference Include="PresentationFramework" />
     <Reference Include="Status.Common.Diagnostics">
       <HintPath>..\Status.Libs.4-2\Status.Common.Diagnostics.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Status.DataConnector.Common">
       <HintPath>..\Status.Libs.4-2\Status.DataConnector.Common.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Status.DataConnector.Interfaces">
       <HintPath>..\Status.Libs.4-2\Status.DataConnector.Interfaces.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Status.Resources.StatusResources">
       <HintPath>..\Status.Libs.4-2\Status.Resources.StatusResources.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Status.StatusServer.Common">
       <HintPath>..\Status.Libs.4-2\Status.StatusServer.Common.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />

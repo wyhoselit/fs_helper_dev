@@ -33,8 +33,8 @@ using log4net.Config;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2016.16293.0937")]
-[assembly: AssemblyFileVersion("1.2016.16293.0937")]
+[assembly: AssemblyVersion("1.2016.16294.0158")]
+[assembly: AssemblyFileVersion("1.2016.16294.0158")]
 
 
 [assembly: Repository("FsWebApp")]

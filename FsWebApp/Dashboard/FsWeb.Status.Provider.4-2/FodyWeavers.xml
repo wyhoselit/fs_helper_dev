@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <Weavers>
-  <Costura/>
+  <Costura>
+    <ExcludeAssemblies>
+      Opc.Ua.Core
+      Status.Common.Diagnostics
+      Status.Controls.UIControls
+      Status.DataConnector.Common
+      Status.DataConnector.Interfaces
+      Status.Resources.CommonResources
+      Status.Resources.StatusResources
+    </ExcludeAssemblies>
+  </Costura>
 </Weavers>

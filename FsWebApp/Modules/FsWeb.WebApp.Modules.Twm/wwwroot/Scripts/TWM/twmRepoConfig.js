@@ -13,6 +13,10 @@
         vm.title = "TWM Repository Config";
         vm.repoConfig = {};
         var repoConfigUrl = "/twm/repoConfig";
+        vm.cacheInfo = [];
+        vm.cacheTotal = 0;
+        var cacheInfoUrl = "/twm/cachestatus";
+        var cleanCacheUrl = "/twm/cleancache";
 
         vm.alertDisplay = function(msg) {
             $alert({
@@ -37,23 +41,70 @@
                 //Failure
                 vm.alertDisplay(
                     {
-                        title: "Get Data Error: ",
+                        title: "Get " + repoConfigUrl + " Error: ",
                         message: error.data.message,
                         status: false
                     }
                 );
 
-                vm.errorMessage = "Failed to Load Data." + error;
+                console.log("Failed to Load Data." + error);
             }
             ).finally(function () {
-                $timeout(function () {
-                    vm.ReloadRepoConfig();
-                }, 60000);
+
             });
+
+            $http.get(cacheInfoUrl)
+            .then(function (response) {
+                //Success
+                angular.copy(response.data, vm.cacheInfo);
+                vm.cacheTotal = vm.cacheInfo.length;
+                
+            }, function (error) {
+                //Failure
+                vm.alertDisplay(
+                    {
+                        title: "Get " + cacheInfoUrl + " Error: ",
+                        message: error.data.message,
+                        status: false
+                    }
+                );
+
+                console.log("Failed to Load Data." + error);
+            }
+            ).finally(function () {
+
+            });
+
+            $timeout(function () {
+                vm.ReloadRepoConfig();
+            }, 60000);
 
         }
         vm.ReloadRepoConfig();
-            
+           
+        vm.cleanCache = function() {
+            $http.get(cleanCacheUrl)
+            .then(function (response) {
+                //Success
+                angular.copy(response.data, vm.cacheInfo);
+                vm.cacheTotal = vm.cacheInfo.length;
+
+            }, function (error) {
+                //Failure
+                vm.alertDisplay(
+                    {
+                        title: "Get " + cleanCacheUrl + " Error: ",
+                        message: error.data.message,
+                        status: false
+                    }
+                );
+
+                console.log("Failed to Load Data." + error);
+            }
+            ).finally(function () {
+
+            });
+        }
 
         vm.updateConfig = function() {
             //$http.post()

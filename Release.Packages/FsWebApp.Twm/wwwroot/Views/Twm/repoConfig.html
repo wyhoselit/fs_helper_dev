@@ -36,15 +36,22 @@
                                     {{ vm.repoConfig.cacheminute || 'empty' }}
                                 </a>
                             </h4>
-                            
+
 
                             <p>Cache in Minutes: </p>
+                            <h4>
+                                    {{ vm.cacheTotal  }}
+                            </h4>
+
+
+                            <p># of Cache in MEM </p>
+
                         </div>
                         <div class="icon">
                             <i class="fa fa-fw fa-bolt"></i>
                         </div>
-                        
-                        <span class="small-box-footer" ><i class="fa fa-arrow-circle-right"></i></span>
+                        <a href="" ng-click="vm.cleanCache()" class="small-box-footer">Clean MEM Cache <i class="fa fa-fw fa-recycle"></i></a>
+
                     </div>
                 </div>
                 <div ng-controller="twmDcmsController">
@@ -56,7 +63,7 @@
                                 <th>DCMS Url</th>
                                 <th># of Data</th>
                                 <th># of Retry</th>
-                                <th>Update Time</th>
+                                <th>Last Get Time</th>
                                 <th>Error Message</th>
                                 <th>Edit</th>
                             </tr>
@@ -76,7 +83,7 @@
                                 </td>
                                 <td>{{config.numberOfData}}</td>
                                 <td>{{config.numberOfRetry}}</td>
-                                <td>{{config.LastGetTime | date:'MM-dd HH:mm'}}</td>
+                                <td>{{config.lastGetTime | date:'MM-dd HH:mm'}}</td>
 
                                 <td>{{config.errorMessage}}</td>
                                 <td style="white-space: nowrap">

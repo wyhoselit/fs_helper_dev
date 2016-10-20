@@ -1,3 +1,9 @@
+2016-10-19T17:46:54+08:00 :: (Issue #442) :  FsWeb.Status.Provider [!] Bug fixed provider add hanging.  
+2016-10-19T12:04:12+08:00 :: (Issue #528) :  FsWeb.Modules.TWM clean test file  
+2016-10-19T11:52:58+08:00 :: (Issue #528) :  FsWeb.Modules.TWM (Issue #527) :  FsWeb.Modules (Issue #526) :  FsWebApp RC3 [+] Add cache info and CleanCache [+] menu from script [+] use ng-module for multiple ng-app  
+2016-10-19T11:49:13+08:00 :: (Issue #527) :  FsWeb.Modules (Issue #526) :  FsWebApp RC3 (Issue #520) :  FsWebApp-Next (Issue #431) :  FsWebApp [+] Add Modules menu add to SideMenus  
+2016-10-19T11:21:25+08:00 :: (Issue #527) :  FsWeb.Modules (Issue #431) :  FsWebApp [+] Restructure Modules and app [+] menu add from scripts [!] bugs fixed  
+2016-10-16T11:41:17+08:00 :: (Issue #526) :  FsWebApp RC3 (Issue #520) :  FsWebApp-Next (Issue #466) :  [TWM] 臺灣大哥大Connector需求 (Issue #448) :  臺灣大哥大 (Issue #528) :  FsWeb.Modules.TWM (Issue #527) :  FsWeb.Modules [+] Move Modules to Own Projects [+] TWM DCMS Modules  
 2016-10-11T16:55:04+08:00 :: (Issue #526) :  FsWebApp RC3 (Issue #525) :  [TSMC] 臺積電 (Issue #466) :  [TWM] 臺灣大哥大Connector需求 [+] Modules seperate by own project [+] add to Plugins to auto import module [+] TWM Module  
 2016-10-04T17:53:27+08:00 :: (Issue #526) :  FsWebApp RC3  
 2016-10-04T17:52:55+08:00 :: (Issue #526) :  FsWebApp RC3  
@@ -16,5 +22,3 @@
              * [+] auto migrate sqLite 
              * [+] scom weburl 
 2016-09-23T10:55:51+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 Add sqLite db auto-migration  
-2016-09-13T13:46:57+08:00 :: (Issue #519) :  FsWebApp RC 2  
-2016-09-13T13:20:18+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider improve status update check time and string compare  
