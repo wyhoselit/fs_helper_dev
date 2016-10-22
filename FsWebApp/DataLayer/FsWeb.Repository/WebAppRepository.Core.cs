@@ -17,7 +17,7 @@ namespace FsWeb.Repository
     public partial class WebAppRepository : RepositoryBase<WebAppDbContext>, IWebAppRepository
     {
         private static readonly object CacheLockObject = new object();
-        private static readonly InMemoryCache cacheMemory = new InMemoryCache();
+        //private static readonly InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         private static WebAppRepositoryConfig _configuration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         public static int RequiredDatabaseVersion = 1;
@@ -48,7 +48,8 @@ namespace FsWeb.Repository
                 //set Default;
                 configuration.WebAppRepositoryDbPath = Path.Combine(
                     GetType().Assembly.GetFolder(),
-                    "webappConfig.sqlite");
+                    "../App_Data",
+                    "webappConfig.db");
             }
             Logger.InfoFormat("WebAppRepository Current Version: {0}"
                 , Version
@@ -85,7 +86,7 @@ namespace FsWeb.Repository
                         }
                         catch (Exception exp)
                         {
-                            Logger.Error("DbMigrate: Run Migration: Error{0}", exp);
+                            Logger.Warn("DbMigrate: Run Migration: Error", exp);
                         }
                     }
                     DataContext.SchemaInfoes.Add(new SchemaInfo {Version = currentVersion});

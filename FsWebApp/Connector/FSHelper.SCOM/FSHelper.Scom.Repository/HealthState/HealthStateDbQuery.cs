@@ -136,7 +136,7 @@ namespace FSHelper.Scom.Repository
                                         DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime));
 
                         //todo: delete healthstate only. dont renew it.
-                        //_cacheData = new InMemoryCache();
+                        //_cacheData.CleanCache();
 
                         return stateDatas;
                     }

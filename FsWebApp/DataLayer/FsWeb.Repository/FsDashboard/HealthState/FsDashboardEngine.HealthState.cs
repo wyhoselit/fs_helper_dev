@@ -43,6 +43,7 @@ namespace FsWeb.Repository.Helpers
                         },
                         GetType().FullName + ".GetAllFsDbHealthStateList",
                         _configuration.CacheRepoTime);
+                //fixed System.ArgumentNullException: Value cannot be null.
                 if (cacheData.IsNull() || !cacheData.Any())
                 {
                     if (isDataChanged)
@@ -82,7 +83,7 @@ namespace FsWeb.Repository.Helpers
                         stateList = stateList.Filter(filter);
 
                     //replace
-                    if (!stateList.Any())
+                    if (stateList.IsNull() || !stateList.Any())
                     {
                         if (isDataChanged)
                         {

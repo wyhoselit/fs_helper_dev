@@ -50,7 +50,7 @@ namespace FSHelper.Nagios.Repository
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private readonly ICache _cacheData = new InMemoryCache();
+        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         /// <summary>
         ///     The _sql lite cache.
@@ -203,7 +203,7 @@ namespace FSHelper.Nagios.Repository
                     {
                         _dataChanged = true;
                         //Reset MemoryCache. 
-                        //_cacheData = new InMemoryCache();
+                        _cacheData.CleanCache();
                         Logger.DebugFormat("Nagios GetAllPerformaceViewsFromSqLite {0} Sqlite Cache Until: {1} ",
                             _nagiosConfiguration.Mysql.Server,
                             DateTime.Now.Add(_nagiosConfiguration.CacheDatabaseTime)

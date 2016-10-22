@@ -25,7 +25,7 @@
         private readonly NetiqConfiguration _configuration;
 
         private static readonly object _cacheLockObject = new object();
-        private static readonly InMemoryCache _cacheMemory = new InMemoryCache();
+        private static readonly InMemoryCache _cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         #region Init
 

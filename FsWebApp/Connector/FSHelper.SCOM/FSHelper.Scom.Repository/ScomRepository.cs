@@ -25,7 +25,7 @@ namespace FSHelper.Scom.Repository
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private readonly ICache _cacheData = new InMemoryCache();
+        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         /// <summary>
         ///     The _sql lite cache.

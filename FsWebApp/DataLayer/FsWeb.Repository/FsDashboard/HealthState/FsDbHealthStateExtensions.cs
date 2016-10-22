@@ -28,7 +28,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private static ICache _cacheData = new InMemoryCache();
+        //private static ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         /// <summary>
         ///     The to group by views.

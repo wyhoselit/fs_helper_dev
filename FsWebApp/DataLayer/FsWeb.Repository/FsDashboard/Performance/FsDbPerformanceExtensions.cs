@@ -28,7 +28,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private static ICache _cacheData = new InMemoryCache();
+        //private static ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         public static FsDbPerformanceList Except(this FsDbPerformanceList perfList, FsDbPerformanceFilter filter)
         {

@@ -25,7 +25,7 @@ namespace FsHelper.Netiq.Repository
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        private ICache _cacheData = new InMemoryCache();
+        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         private TimeSpan _cacheTimeSpan;
 

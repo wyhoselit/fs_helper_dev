@@ -80,6 +80,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Helper\TwmContactExtensions.cs" />
+    <Compile Include="ITwmRepository.cs" />
     <Compile Include="Model\TwmContact.cs" />
     <Compile Include="Model\TwmDcmsSetting.cs" />
     <Compile Include="Model\TwmContactConfiguration.cs" />

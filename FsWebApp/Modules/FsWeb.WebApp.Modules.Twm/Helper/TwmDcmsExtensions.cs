@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
@@ -12,26 +9,30 @@ namespace FsWeb.WebApp.Modules.Twm.Helper
 {
     public static class TwmDcmsExtensions
     {
-        public static IEnumerable<FsHealthStateView> ApplyDcms(this IEnumerable<FsHealthStateView> stateViews, TwmRepository twmRepo)
+        public static IEnumerable<FsHealthStateView> ApplyDcms(this IEnumerable<FsHealthStateView> stateViews,
+            ITwmRepository twmRepo)
         {
             return stateViews.Select(s =>
             {
+                s.ExternalKey = s.GetHealthStateKey();
                 s.Owner = s.GetOwner(twmRepo);
+
                 return s;
             }).ToList();
         }
 
-        public static string GetOwner(this FsHealthStateView stateView, TwmRepository twmRepo)
+        public static string GetOwner(this FsHealthStateView stateView, ITwmRepository twmRepo)
         {
-            var owner = twmRepo.GetContactView("^"+stateView.GetHealthStateKey()+"$");
-            var needPhone = stateView.AlertState == (int)AlertState.OffLine || stateView.AlertState == (int)AlertState.Critical;
+            var owner = twmRepo.GetContactView("^" + stateView.GetHealthStateKey() + "$");
+            var needPhone = stateView.AlertState == (int) AlertState.OffLine ||
+                            stateView.AlertState == (int) AlertState.Critical;
 
             if (!owner.AdminsPhone.IsEmpty())
             {
                 return needPhone ? owner.AdminsPhone : owner.Admins;
             }
 
-            owner = twmRepo.GetContactView("^" + stateView.HostAlias+"$");
+            owner = twmRepo.GetContactView("^" + stateView.HostAlias + "$");
             return needPhone ? owner.AdminsPhone : owner.Admins;
         }
 
@@ -55,7 +56,7 @@ namespace FsWeb.WebApp.Modules.Twm.Helper
                 var instance = healthStateView.DisplayName.RegReplace(".*;Process: (.*)", "$1");
                 return $"{host}:{instance}";
             }
-            if ( healthStateView.DisplayName.Match("Port_.*_.*"))
+            if (healthStateView.DisplayName.Match("Port_.*_.*"))
             {
                 //Port_Server_Instance
                 return healthStateView.DisplayName.RegReplace("Port_(.*)_(.*)", "$1:$2");
@@ -65,7 +66,11 @@ namespace FsWeb.WebApp.Modules.Twm.Helper
                 //Port_Server
                 return healthStateView.DisplayName.RegReplace("Port_(.*)", "$1");
             }
-            
+            if (!healthStateView.HostAlias.Match("://") && healthStateView.HostAlias.Match(":"))
+            {
+                //"PH88N151:9998"
+                return healthStateView.HostAlias.RegReplace("(.*):.*", "$1");
+            }
             return healthStateView.HostAlias;
         }
     }

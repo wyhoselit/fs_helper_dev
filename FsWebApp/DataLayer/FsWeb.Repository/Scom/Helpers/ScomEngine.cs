@@ -17,7 +17,7 @@ namespace FsWeb.Repository.Scom.Helpers
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly ScomConfiguration _configuration;
         private static readonly object _cacheLockObject = new object();
-        private static readonly InMemoryCache _cacheMemory = new InMemoryCache();
+        private static readonly InMemoryCache _cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         public ScomEngine()
             : this(new ScomConfiguration())

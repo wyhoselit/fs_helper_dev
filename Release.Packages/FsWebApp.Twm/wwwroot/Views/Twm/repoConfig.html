@@ -63,7 +63,7 @@
                                 <th>DCMS Url</th>
                                 <th># of Data</th>
                                 <th># of Retry</th>
-                                <th>Last Get Time</th>
+                                <th>Update Time</th>
                                 <th>Error Message</th>
                                 <th>Edit</th>
                             </tr>
@@ -81,7 +81,7 @@
                                         <a href="{{config.dcmsUrl}}" target="_dcms" ng-show="config.dcmsUrl" > {{ config.dcmsUrl || 'empty' }}</a>
 </span>
                                 </td>
-                                <td>{{config.numberOfData}}</td>
+                                 <td>{{config.numberOfData}}</td>
                                 <td>{{config.numberOfRetry}}</td>
                                 <td>{{config.lastGetTime | date:'MM-dd HH:mm'}}</td>
 

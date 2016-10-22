@@ -65,10 +65,20 @@ namespace fsWeb.WebApp.Core
         {
             //https://kev7n.com/2016/05/03/make-the-nancy-framework-support-hot-plugging/
             var newModules = Modules.ToList();
-            var pluginsModules = NancyModuleHelper.GetModulesFromPlugins().ToList();
-                        //.Except(newModules); 
+            newModules.ForEach(x =>
+                Logger.Debug($"Modules List: {x.ModuleType.FullName}")
+                );
+            var pluginsModules = NancyModuleHelper
+                .GetModulesFromPlugins()
+                .Where(w => newModules.All(m => m.ModuleType.FullName != w.ModuleType.FullName))
+                .ToList();
+            //.Except(newModules); 
+            pluginsModules.ForEach(x =>
+                Logger.Debug($"Plugins List: {x.ModuleType.FullName}")
+                );
+
             newModules.AddRange(pluginsModules);
-            
+
             RegisterModules(container, newModules);
 
             RegisterRequestContainerModules(container, pluginsModules);
@@ -190,8 +200,8 @@ namespace fsWeb.WebApp.Core
 
         protected override void ConfigureApplicationContainer(TinyIoCContainer container)
         {
-            //http://blog.nancyfx.org/if-youre-not-logging-youre-doing-it-all-wrong/
             base.ConfigureApplicationContainer(container);
+
 
             var webAppRepo = new WebAppRepository(NancyConfigHelper.GetWebAppDbPath);
             _fsdbRepo = new FsDashboardRepository(webAppRepo);
@@ -199,9 +209,16 @@ namespace fsWeb.WebApp.Core
             container.Register<IWebAppRepository>((c, p) => webAppRepo);
             container.Register((c, p) => _fsdbRepo);
 
-
+            //var twmRepo = new TwmRepository();
+            //container.Register<ITwmRepository>((c, p) => twmRepo);
             //http://www.philhack.com/wire-up-log4net-to-nancy/
             container.Register(typeof (ILog), (c, p) => LogManager.GetLogger(typeof (Bootstrapper)));
+            //http://blog.nancyfx.org/if-youre-not-logging-youre-doing-it-all-wrong/
+
+            NancyModuleHelper.GetPluginRegistrations()
+                .ToList()
+                .ForEach(x => { container.Register(x); }
+                );
         }
 
         protected override void ConfigureConventions(NancyConventions nancyConventions)

@@ -20,7 +20,7 @@ namespace FsWeb.Status.Engine
 
     public class WebAppHelper
     {
-        private static readonly ICache _cacheData = new InMemoryCache();
+        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private string _baseUrl;
         private TimeSpan _cacheTime;

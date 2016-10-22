@@ -17,7 +17,7 @@ namespace FsHelper.SiteScope.Repository
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private ICache _cacheData = new InMemoryCache();
+        //private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         private TimeSpan _cacheTimeSpan;
 

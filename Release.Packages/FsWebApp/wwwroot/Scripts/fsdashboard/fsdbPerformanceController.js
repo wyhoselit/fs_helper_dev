@@ -8,17 +8,20 @@
         .controller("fsdbPerformanceController", fsdbPerformanceController);
 
     fsdbPerformanceController.$inject = ["$http", "$filter", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", '$routeParams'];
-
+    //https://github.com/angular-ui/ui-router/wiki/URL-Routing#query-parameters
     //function fsdbController($location,$http) {
     function fsdbPerformanceController($http, $filter, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
         /* jshint validthis:true */
         var vm = this;
-
+        
         vm.title = "Foreshow Dashboard Performance Data";
 
         vm.optMessage = {};
         vm.query = "";
         vm.Filter = {};
+        //$stateParams.contactId;
+        console.log($routeParams);
+
         vm.ApiConfig = {};
         //http://vitalets.github.io/angular-xeditable/#editable-row
         //angular - xeditable
@@ -232,7 +235,7 @@
         }, 180000);
 
         function ApiData(params) {
-            console.log("call ApiData");
+            //console.log("call ApiData");
             //var busyWarning = $alert({
             //    title: 'Processing',
             //    content: '<i class="fa fa-refresh fa-spin"></i> Please Wait.....',
@@ -277,15 +280,15 @@
                     vm.tableParams.page(1);
                     console.log(err.name + ": \"" + err.message + "\" occurred when get data.");
                 }
-                console.log("call ApiData Done");
+                //console.log("call ApiData Done");
                 //busyWarning.hide();
                 return data;
             }).$promise;
         }; //ApiData;
 
         vm.updateConfig = function(params) {
-            console.log("Update Config;");
-            console.log(vm.Filter);
+            //console.log("Update Config;");
+            //console.log(vm.Filter);
 
             vm.tableParams.page(1);
 

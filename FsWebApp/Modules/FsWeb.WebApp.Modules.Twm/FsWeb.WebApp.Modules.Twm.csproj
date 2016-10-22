@@ -62,7 +62,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Core\Bootstrapper.cs" />
+    <Compile Include="Core\TwmRepoRegistrations.cs" />
     <Compile Include="Helper\TwmDcmsExtensions.cs" />
     <Compile Include="sdata\TwmDcmsModule.cs" />
     <Compile Include="TwmModule.cs" />
@@ -97,6 +97,9 @@
     <Content Include="wwwroot\Views\Twm\repoConfig.html" />
     <None Include="packages.config" />
     <Content Include="Views\Twm\index.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Views\TwmDcms\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

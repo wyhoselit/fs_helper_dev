@@ -30,9 +30,7 @@
                 duration: 5
             });
         };
-
-        vm.ReloadRepoConfig = function() {
-            $http.get(repoConfigUrl)
+        $http.get(repoConfigUrl)
             .then(function (response) {
                 //Success
                 angular.copy(response.data, vm.repoConfig);
@@ -52,6 +50,9 @@
             ).finally(function () {
 
             });
+
+        vm.ReloadCache = function() {
+            
 
             $http.get(cacheInfoUrl)
             .then(function (response) {
@@ -76,11 +77,11 @@
             });
 
             $timeout(function () {
-                vm.ReloadRepoConfig();
+                vm.ReloadCache();
             }, 60000);
 
         }
-        vm.ReloadRepoConfig();
+        vm.ReloadCache();
            
         vm.cleanCache = function() {
             $http.get(cleanCacheUrl)

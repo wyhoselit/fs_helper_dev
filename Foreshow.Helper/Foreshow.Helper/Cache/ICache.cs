@@ -13,12 +13,12 @@ namespace Foreshow.Helper
     public interface ICache
     {
         //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
-        T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
+        T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false, bool traceLog = false)
             where T : class, new();
 
         T GetOrSet<T>(string cacheKey, Func<T> getItemCallback, TimeSpan duration) where T : class;
 
-        Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
+        Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false, bool traceLog = false)
             where T : class, new();
 
         List<CacheInformation> CleanCache(string cacheKey = "");

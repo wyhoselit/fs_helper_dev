@@ -24,7 +24,7 @@ namespace FSHelper.Repo.SqLite
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private readonly ICache _cacheData = new InMemoryCache();
+        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SqLiteCacheRepository" /> class.

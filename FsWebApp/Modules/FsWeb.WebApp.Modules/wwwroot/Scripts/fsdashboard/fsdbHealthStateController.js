@@ -17,7 +17,7 @@
         vm.query = "";
         vm.Filter = {};
         vm.ApiConfig = {};
-
+        console.log($routeParams)
         vm.tableParams = new NgTableParams({
             page: 1,
             count: 10
@@ -249,7 +249,7 @@
         }, 180000);
 
         function ApiData(params) {
-            console.log("call ApiData");
+            //console.log("call ApiData");
 
             $timeout.cancel(reloadTimeout);
             //var busyWarning = $alert({
@@ -316,8 +316,8 @@
                     debugger;
                     console.log(err.name + ": \"" + err.message + "\" occurred when get data.");
                 }
-                console.log("call ApiData Done");
-                console.log(params.url());
+                //console.log("call ApiData Done");
+                //console.log(params.url());
                 //busyWarning.hide();
                 return data;
             }).$promise;;

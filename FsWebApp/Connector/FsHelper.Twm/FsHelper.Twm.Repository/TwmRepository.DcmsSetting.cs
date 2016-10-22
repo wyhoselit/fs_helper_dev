@@ -23,7 +23,8 @@ namespace FsHelper.Twm.Repository
             try
             {
                 var query = DataContext.TwmDcmsSettings;
-                _allTwmDcmsSettings = query.ToList();
+                _allTwmDcmsSettings = query
+                    .ToList();
                 return _allTwmDcmsSettings;
             }
             catch (Exception exp)
@@ -45,7 +46,7 @@ namespace FsHelper.Twm.Repository
                     DataContext.Entry(existConfig).State = EntityState.Detached;
                     DataContext.TwmDcmsSettings.Attach(setting);
                     DataContext.Entry(setting).State = EntityState.Modified;
-                    
+                    DataContext.SaveChanges();
                 }
                 else
                 {
@@ -91,6 +92,7 @@ namespace FsHelper.Twm.Repository
                     {
                         DataContext.TwmDcmsSettings.Add(dcmsSetting);
                         opStatus.RecordsAffected = DataContext.SaveChanges();
+                        CleanCache();
                     }
                 }
 
@@ -142,6 +144,7 @@ namespace FsHelper.Twm.Repository
                 {
                     DataContext.TwmDcmsSettings.Remove(existingConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
+                    CleanCache();
                 }
 
                 opStatus.Data = existingConfig;

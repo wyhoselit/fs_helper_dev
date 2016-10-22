@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.Data.Entity.Migrations;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsHelper.Twm.Repository.Model;
@@ -12,21 +10,36 @@ namespace FsHelper.Twm.Repository
 {
     public partial class TwmRepository
     {
-        private static Dictionary<string, string> _repoConfig = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        private static Dictionary<string, string> _repoConfig =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+
+        public TimeSpan GetCacheTime 
+        {
+            get
+            {
+                if (GetRepoConfig().ContainsKey("cacheminute"))
+                {
+                    return TimeSpan.FromMinutes(GetRepoConfig()["cacheminute"].TryGetDouble());
+                }
+                Logger.Warn("GetCacheTime: From default??");
+                return TimeSpan.FromMinutes(1);
+            }
+       
+        }
 
         public Dictionary<string, string> GetRepoConfig()
         {
             try
             {
-                if(_repoConfig == null || !_repoConfig.Any())
+                if (_repoConfig == null || !_repoConfig.Any())
                 {
                     var updateState = UpdateRepoConfig();
-                    if(updateState.Status && _repoConfig.IsNotNull() && _repoConfig.Any())
+                    if (updateState.Status && _repoConfig.IsNotNull() && _repoConfig.Any())
                     {
                         return _repoConfig;
                     }
                 }
-                return _repoConfig; 
+                return _repoConfig;
             }
             catch (Exception exp)
             {
@@ -34,7 +47,7 @@ namespace FsHelper.Twm.Repository
             }
 
             //still null
-            var config = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+            var config = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             Logger.Error("GetRepoConfig: config problem. set default value.");
 
             config.Add(
@@ -46,7 +59,7 @@ namespace FsHelper.Twm.Repository
 
         public OperationStatus UpdateRepoConfig()
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             try
             {
                 var config =
@@ -80,9 +93,10 @@ namespace FsHelper.Twm.Repository
         {
             return SaveRepoConfig(dbConfig.ToDictionary(p => p.Key, p => p.Value.ToString()));
         }
+
         public OperationStatus SaveRepoConfig(Dictionary<string, string> dbConfig)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             try
             {
                 var fsDbConfig =
@@ -122,9 +136,5 @@ namespace FsHelper.Twm.Repository
                 return OperationStatus.CreateFromException("SaveRepoConfig Error. ", exp);
             }
         }
-
-        public TimeSpan GetCacheTime => TimeSpan.FromMinutes(GetRepoConfig()["cacheminute"].TryGetDouble());
-            
-
     }
 }

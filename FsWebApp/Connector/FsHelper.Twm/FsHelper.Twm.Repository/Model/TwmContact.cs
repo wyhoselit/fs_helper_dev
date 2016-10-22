@@ -1,4 +1,6 @@
-﻿namespace FsHelper.Twm.Repository.Model
+﻿using System;
+
+namespace FsHelper.Twm.Repository.Model
 {
     public class TwmContact
     {
@@ -10,6 +12,9 @@
         public string Adm2_Phone { get; set; }
         public string Instance { get; set; }
         public string Db_name { get; set; }
+
+        public DateTime UpdateTime { get; set; } = DateTime.Now;
+
         public override string ToString()
         {
             return $"{Hostname}<{Instance + Db_name}>: {Adm1}({Adm1_Phone})\n {Adm2}({Adm2_Phone})";

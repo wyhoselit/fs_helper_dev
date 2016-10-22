@@ -129,7 +129,6 @@
                         Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync Data From Db {0}. # {1}",
                              _netiqConfiguration.GetConfigId(),
                             perfDataViews.Count());
-                        //_cacheData = new InMemoryCache();
                         return perfDataViews;
                     }
                 _repoOperationStatus.Add($"GetAllPerformanceDataViewsFromDbAsync no Data Return");

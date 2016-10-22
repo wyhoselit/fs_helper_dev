@@ -6,7 +6,7 @@
         .controller('twmDcmsController', twmDcmsController);
 
 
-    function twmDcmsController($scope, $http, $modal, $alert) {
+    function twmDcmsController($scope, $http, $modal, $alert, $timeout) {
         /* jshint validthis:true */
         var vm = this;
         vm.title = 'TWM DCMS Configuration';
@@ -16,8 +16,8 @@
         vm.errorState = {}
         vm.errorMessage = "";
 
-
-        $http.get(apiUrl)
+        vm.ReloadDcmsSetting = function() {
+            $http.get(apiUrl)
         .then(function (response) {
             //Success
             vm.alertDisplay({
@@ -41,6 +41,11 @@
         }
             ).finally(function () {
             });
+            $timeout(function () {
+                vm.ReloadDcmsSetting();
+            }, 60000);
+        }
+        vm.ReloadDcmsSetting();
 
         vm.alertDisplay = function (msg) {
             $alert({

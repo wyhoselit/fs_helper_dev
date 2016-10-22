@@ -135,7 +135,7 @@ namespace FSHelper.Scom.Repository
                                  );
                             //Logger.Debug("Get Data From Db. # " + performanceDataViews.Count);
                             //todo: dont renew it.
-                            //_cacheData = new InMemoryCache();
+
                             return performanceDataViews;
                         }
                         Logger.Info("GetAllPerformanceDataViewsFromDbAsync No Data return from db.".Add(_scomConfiguration.GetConfigId()));

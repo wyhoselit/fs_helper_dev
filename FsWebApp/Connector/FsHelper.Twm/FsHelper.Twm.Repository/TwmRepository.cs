@@ -15,16 +15,16 @@ namespace FsHelper.Twm.Repository
 
     #endregion
 
-    public partial class TwmRepository : RepositoryBase<TwmDbContext>
+    public partial class TwmRepository : RepositoryBase<TwmDbContext>, ITwmRepository
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static readonly object CacheLockObject = new object();
         private static TwmContactConfiguration _configuration;
-
+        public static readonly Version Version = Assembly.GetEntryAssembly().GetName().Version;
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private readonly ICache _cacheData = new InMemoryCache();
+        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         private TimeSpan _cacheTimeSpan;
 
@@ -44,8 +44,13 @@ namespace FsHelper.Twm.Repository
             {
                 throw new ArgumentNullException("Configuration is not Defined.");
             }
-            Logger.Debug($"Create TwmRepository: {config.ToJson()}");
+            Logger.InfoFormat("TwmRepository Current Version: {0}"
+                , Version
+                );
+            
             _configuration = config;
+
+            UpdateRepoConfig();
         }
 
         public TwmContactConfiguration TwmContactConfiguration
@@ -94,16 +99,20 @@ namespace FsHelper.Twm.Repository
         public OperationStatus SaveDbChanges()
         {
             var opStatus = new OperationStatus {Status = true};
+
             lock (CacheLockObject)
             {
                 try
                 {
+                    //if(DataContext.Database.Connection.conn)
+
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                     _dirty = false;
                     return opStatus;
                 }
                 catch (Exception exp)
-                {
+                { 
+                    Logger.Error("SaveDbChanges: Error", exp);
                     return OperationStatus.CreateFromException("SaveDbChanges: Error", exp);
                 }
             }

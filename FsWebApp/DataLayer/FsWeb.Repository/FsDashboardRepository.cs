@@ -46,7 +46,9 @@ namespace FsWeb.Repository
 
             _dashboardEngine = new FsDashboardEngine(_webAppRepo);
             //_fsdbConfig = _webAppRepo.GetFsDashboardConfigCache();
-
+            Logger.InfoFormat("FsDashboardRepository Current Version: {0}"
+                , Version
+                );
             _timer.Elapsed += _timer_Elapsed;
             UpdateConfig();
         }

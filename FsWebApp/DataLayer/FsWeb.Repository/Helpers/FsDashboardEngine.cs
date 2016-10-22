@@ -40,7 +40,7 @@ namespace FsWeb.Repository.Helpers
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private static readonly ICache _cacheData = new InMemoryCache();
+        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         /// <summary>
         ///     The _sq lite cache.

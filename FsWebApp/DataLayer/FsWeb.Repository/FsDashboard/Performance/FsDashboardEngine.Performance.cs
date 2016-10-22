@@ -50,7 +50,8 @@ namespace FsWeb.Repository.Helpers
                         Logger.Warn(
                             "GetAllFsDbPerformanceList No data found?".Add(_configuration.ToJsonNullIgnore()));
                     }
-                    Logger.WarnFormat("GetAllFsDbPerformanceList: Return Last data #{0}", _lastFsDbPerformanceList.Count);
+                    //System.NullReferenceException: Object reference not set to an instance of an object.
+                    Logger.WarnFormat("GetAllFsDbPerformanceList: Return Last data #{0}", _lastFsDbPerformanceList?.Count);
                     return _lastFsDbPerformanceList;
                 }
                 _lastFsDbPerformanceList = cacheData;

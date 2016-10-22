@@ -10,9 +10,8 @@ using log4net;
 
 namespace Foreshow.Helper
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -33,9 +32,18 @@ namespace Foreshow.Helper
         //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static readonly object CacheLockObject = new object();
-        private readonly MemoryCache _cache = MemoryCache.Default;
+        private readonly MemoryCache _cache;
         private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
+        public InMemoryCache()
+            :this(Guid.NewGuid().ToString())
+        {
+            
+        }
+        public InMemoryCache(string name)
+        {
+            _cache = new MemoryCache(name);
+        }
         public List<CacheInformation> CleanCache(string cacheKey = "")
         {
             var cacheKeys = _cache.Select(kvp => kvp.Key).ToList();
@@ -59,16 +67,26 @@ namespace Foreshow.Helper
         }
 
         public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
-            bool dataChanged = false)
+            bool dataChanged = false,
+            bool traceLog = false)
             where T : class, new()
         {
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
             var cacheKey = GetCacheKey(getItemCallback, dependsOn);
+            if (traceLog)
+            {
+                var debug = _cache.Get(cacheKey) as T;
+                Logger.Debug($"Mem:GetOrSet: {cacheKey},datachange: {dataChanged}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
+            }
 
             var item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
 
             if (item == null)
             {
+                if (traceLog)
+                {
+                    Logger.Debug($"GetOrSet: {cacheKey},call function");
+                }
                 await semaphoreSlim.WaitAsync();
                 try
                 {
@@ -92,28 +110,49 @@ namespace Foreshow.Helper
             return item;
         }
 
-        public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false)
+        public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false, bool traceLog = false)
             where T : class, new()
         {
             var cacheKey = GetCacheKey(getItemCallback, dependsOn);
+            if (traceLog)
+            {
+                Logger.Debug($"Mem:GetOrSet: InMemory: {_cache.Select(k => k.Key).ToJson()}");
+                var debug = _cache.Get(cacheKey) as T;
+                Logger.Debug($"Mem:GetOrSet: {cacheKey},datachange: {dataChanged}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
+            }
 
             var item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
+
             if (item == null)
             {
+                if (traceLog)
+                {
+                    Logger.Debug($"GetOrSet: {cacheKey},call function");
+                }
                 lock (CacheLockObject)
                 {
                     item = getItemCallback();
                     if (item.IsNotNull())
                     {
+                        if (traceLog)
+                        {
+                            Logger.Debug($"GetOrSet: Add: {cacheKey}, until {DateTime.Now.Add(duration)}");
+                        }
+
                         _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
                         //Logger.DebugFormat("GetOrSet datachanged: # of {0} : {1}/{2}",
                         //    cacheKey,
                         //    _cache.Count(w => w.Key.Equals(cacheKey)),
                         //    _cache.Count()
                         //    );
+                        if (traceLog)
+                        {
+                            Logger.Debug($"Mem:GetOrSet: InMemory After add: {_cache.Select(k => k.Key).ToJson()}");
+                        }
                     }
                 }
             }
+
             return item;
         }
 
