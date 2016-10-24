@@ -10,21 +10,20 @@ using Newtonsoft.Json;
 
 namespace FsWeb.Models
 {
-    #region
 
-    
+    #region
 
     #endregion
 
     [Table("WebAppRepositoryConfig")]
     public class WebAppRepositoryConfig
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private bool _autoCacheStart;
         private long _dbCacheMinute;
         private long _updateCacheSecond;
         private string _webAppCachePath;
         private string _webAppRepositoryDbPath;
-        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         public WebAppRepositoryConfig()
             : this(new DbContextScopeFactory(), new AmbientDbContextLocator())

@@ -26,6 +26,11 @@ namespace FsDashboard.Model.ViewModel
                 UpdateRange = new DateRange(
                     connectorInfos.Where(w => w.Active).Min(s => s.LastUpdateTime), 
                     connectorInfos.Where(w => w.Active).Max(m => m.LastUpdateTime));
+                AlertState = connectorInfos.Min(m => m.AlertState);
+                AlertStateColor = connectorInfos
+                                        .OrderBy(o => o.AlertState)
+                                        .First()
+                                        .AlertStateColor;
                 ConnectorInfos = connectorInfos;
             }
         }
@@ -33,6 +38,8 @@ namespace FsDashboard.Model.ViewModel
         public int ActiveConnectors { get; set; } = 0;
         public int StoppedConnectors { get; set; } = 0;
         public int TotalErrors { get; set; } = 0;
+        public AlertState AlertState { get; set; } = AlertState.Unknown;
+        public string AlertStateColor { get; set; } 
         public double TotalDatas { get; set; } = 0;
         public DateTime CurrentDate { get; set; } = DateTime.Now;
 

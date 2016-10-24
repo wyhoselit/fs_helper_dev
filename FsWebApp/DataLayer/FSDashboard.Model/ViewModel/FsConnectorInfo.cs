@@ -15,5 +15,7 @@ namespace FsDashboard.Model.ViewModel
         public double NumberOfDatas { get; set; }
         public string Message { get; set; }
         public string ExceptionMessage { get; set; }
+        public AlertState AlertState { get; set; }
+        public string AlertStateColor { get; set; }
     }
 }

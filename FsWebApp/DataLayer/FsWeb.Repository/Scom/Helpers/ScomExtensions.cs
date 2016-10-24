@@ -52,7 +52,8 @@
             return new ScomConfiguration(dbsetting)
             {
                 CacheDatabaseTime = TimeSpan.FromMinutes(config.CacheDatabaseMinute),
-                CacheFolder = config.CacheFolder
+                CacheFolder = config.CacheFolder,
+                ScomWebUrl = config.ScomWebUrl
             };
         }
 
@@ -74,7 +75,8 @@
             return new ScomConfiguration(dbsetting)
                        {
                            CacheDatabaseTime = fsConfig.CacheDatabaseTime,
-                           CacheFolder = fsConfig.CacheFolder
+                           CacheFolder = fsConfig.CacheFolder,
+                           ScomWebUrl = fsConfig.ScomWebUrl
                        };
         }
     }

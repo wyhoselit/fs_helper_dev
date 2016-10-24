@@ -57,6 +57,12 @@ namespace Foreshow.Helper
             return string.Join("", hash.Select(b => b.ToString("X2")).ToArray());
         }
 
+        public static string HashSha1Base64(this string input)
+        {
+            //https://github.com/creamdog/Nancy.LightningCache
+            var hash = (new SHA1Managed()).ComputeHash(Encoding.UTF8.GetBytes(input));
+            return Convert.ToBase64String(hash);
+        }
         /// <summary>
         /// The encrypt.
         /// </summary>

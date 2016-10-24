@@ -33,6 +33,7 @@
         private TimeSpan _cacheDatabaseTime;
 
         private string _cacheFolder = string.Empty;
+        private string _scomWebUrl;
 
         public FsScomConfiguration()
             :this(string.Empty,string.Empty)
@@ -87,6 +88,18 @@
             set
             {
                 this.SetPropertyField("ScomDatabase", ref  this._scomDatabase, value);
+            }
+        }
+
+        public string ScomWebUrl
+        {
+            get
+            {
+                return _scomWebUrl;
+            }
+            set
+            {
+                SetPropertyField("ScomWebUrl", ref _scomWebUrl, value);
             }
         }
         public string ScomUsername

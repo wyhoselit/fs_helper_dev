@@ -8,7 +8,7 @@ using log4net;
 using Nancy;
 using Nancy.ModelBinding;
 
-namespace FsWeb.WebApp.Modules
+namespace FsWeb.WebApp.Modules.Modules.sdata
 {
     public class SDataFsConnectorModule : NancyModule
     {
@@ -23,8 +23,10 @@ namespace FsWeb.WebApp.Modules
                 requestConfig.Sort = requestConfig.Sort ?? "-active,-stopped,-numberOfRetry,-lastUpdateTime";
 
                 var dataItem = new StatusDataItem();
-                var fsState = webAppRepo.GetFsConnectorStateView();
+                var fsState = webAppRepo
+                                            .GetFsConnectorStateView();
                 fsState.ConnectorInfos = fsState.ConnectorInfos
+                        
                         .AsQueryable()
                         .ApplySort(requestConfig.Sort)
                         .ToList();

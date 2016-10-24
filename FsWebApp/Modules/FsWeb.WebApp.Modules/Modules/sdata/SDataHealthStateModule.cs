@@ -131,7 +131,8 @@ namespace FsWeb.WebApp.Modules
                     .ApplyColorRange(analysisView.AnalysisValue);
 
                 analysisView.ApiRequestConfig = requestConfig;
-                analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                analysisView.AnalysisValue = analysisView.AnalysisValue
+                .ApplyFormat(requestConfig);
 
                 if (!analysisView.HealthStateView.Any())
                 {
