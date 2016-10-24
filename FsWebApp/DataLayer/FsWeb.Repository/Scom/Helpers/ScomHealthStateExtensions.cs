@@ -44,7 +44,7 @@ namespace FsWeb.Repository.Scom.Helpers
 
                     var filters = new List<ScomHealthStateDataFilter>();
                     var scomData = await scomEngine.GetAllScomHealthStateAsync(filters);
-                    config.LastUpdateTime = DateTime.Now;
+                    config.LastUpdateTime = DateTime.UtcNow;
 
                     if (scomData.IsNotNull() && scomData.Any())
                     {
@@ -80,7 +80,7 @@ namespace FsWeb.Repository.Scom.Helpers
             }
             catch (Exception exp)
             {
-                config.LastUpdateTime = DateTime.Now;
+                config.LastUpdateTime = DateTime.UtcNow;
                 config.NumberOfStatus = 0;
                 config.CanConnect = false;
                 config.NumberOfRetry++;

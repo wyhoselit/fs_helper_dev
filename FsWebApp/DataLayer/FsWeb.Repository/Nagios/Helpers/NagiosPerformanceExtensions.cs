@@ -49,7 +49,7 @@
 
                     var perfData = nagiosEngine.GetAllNagiosPerformanceData(filters);
 
-                    config.LastUpdateTime = DateTime.Now;
+                    config.LastUpdateTime = DateTime.UtcNow;
                     
                     if (perfData.IsNotNull() && perfData.Any())
                     {
@@ -91,7 +91,7 @@
             catch (Exception exp)
             {
                 Logger.Error("Nagios GetDbPerformanceListAsync Error." + config.ConfigId, exp);
-                config.LastUpdateTime = DateTime.Now;
+                config.LastUpdateTime = DateTime.UtcNow;
                 config.NumberOfPerformance = 0;
                 config.CanConnect = false;
                 config.NumberOfRetry++;

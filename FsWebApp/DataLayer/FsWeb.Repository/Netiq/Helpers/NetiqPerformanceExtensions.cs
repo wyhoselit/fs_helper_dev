@@ -36,7 +36,7 @@ namespace FsWeb.Repository.Netiq.Helpers
                     var netiqEngine = new NetiqEngine(netiqConfig);
                     var filters = new List<NetiqPerformanceDataFilter>();
                     var perfData = await netiqEngine.GetAllPerformanceAsync(filters);
-                    config.LastUpdateTime = DateTime.Now;
+                    config.LastUpdateTime = DateTime.UtcNow;
 
                     if (perfData.IsNotNull() && perfData.Any())
                     {
@@ -75,7 +75,7 @@ namespace FsWeb.Repository.Netiq.Helpers
             }
             catch (Exception exp)
             {
-                config.LastUpdateTime = DateTime.Now;
+                config.LastUpdateTime = DateTime.UtcNow;
                 config.NumberOfPerformance = 0;
                 config.CanConnect = false;
                 config.NumberOfRetry++;

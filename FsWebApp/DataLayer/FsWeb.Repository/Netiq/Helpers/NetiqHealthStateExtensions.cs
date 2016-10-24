@@ -42,7 +42,7 @@ namespace FsWeb.Repository.Netiq.Helpers
 
                     var data = await engine.GetAllHealthStateAsync(filters);
 
-                    config.LastUpdateTime = DateTime.Now;
+                    config.LastUpdateTime = DateTime.UtcNow;
 
                     if (data.IsNotNull() && data.Any())
                     {
@@ -78,7 +78,7 @@ namespace FsWeb.Repository.Netiq.Helpers
             }
             catch (Exception exp)
             {
-                config.LastUpdateTime = DateTime.Now;
+                config.LastUpdateTime = DateTime.UtcNow;
                 config.NumberOfStatus = 0;
                 config.CanConnect = false;
                 config.NumberOfRetry++;

@@ -44,7 +44,7 @@ namespace FsWeb.Repository.Scom.Helpers
                     //                });
                     var perfData = await scomEngine.GetAllScomPerformanceAsync(filters);
 
-                    config.LastUpdateTime = DateTime.Now;
+                    config.LastUpdateTime = DateTime.UtcNow;
 
                     if (perfData.IsNotNull() && perfData.Any())
                     {
@@ -81,7 +81,7 @@ namespace FsWeb.Repository.Scom.Helpers
             }
             catch (Exception exp)
             {
-                config.LastUpdateTime = DateTime.Now;
+                config.LastUpdateTime = DateTime.UtcNow;
                 config.NumberOfPerformance = 0;
                 config.CanConnect = false;
                 config.NumberOfRetry++;

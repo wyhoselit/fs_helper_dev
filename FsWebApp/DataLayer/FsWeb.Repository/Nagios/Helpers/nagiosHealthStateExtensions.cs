@@ -47,8 +47,8 @@
                     var filters = new List<NagiosServiceStateFilter>();
 
                     var nagiosData = nagiosEngine.GetAllNagiosHealthStateData(filters);
-
-                    config.LastUpdateTime = DateTime.Now;
+                    //sqLite in Utc Time.
+                    config.LastUpdateTime = DateTime.UtcNow;
                     if (nagiosData.IsNotNull() && nagiosData.Any())
                     {
                         config.NumberOfStatus = nagiosData.Count;
@@ -85,7 +85,7 @@
             }
             catch (Exception exp)
             {
-                config.LastUpdateTime = DateTime.Now;
+                config.LastUpdateTime = DateTime.UtcNow;
                 config.NumberOfStatus = 0;
                 config.CanConnect = false;
                 config.NumberOfRetry++;
