@@ -7,63 +7,69 @@ namespace FsDashboard.Model.ViewModel
 {
     public class StatusUrlFormat
     {
+        private string _thisUrl;
         public StatusUrlFormat()
         {
         }
 
         public StatusUrlFormat(string baseUrl, string query = "", string getvalue = "")
         {
-            if (!baseUrl.CheckAbsoluteUri())
+
+            _thisUrl = baseUrl;
+
+            if (query.Match("://"))
             {
-                throw new ArgumentOutOfRangeException(baseUrl + " Not in Uri Format");
-            }
-            var thisUrl = baseUrl;
-            if (query.CheckAbsoluteUri())
-            {
-                thisUrl = query;
+                //id have own base url;
+                _thisUrl = query;
             }
             else
             {
-                if (thisUrl.Contains("?") && query.StartsWith("?"))
+                if (_thisUrl.Contains("?") && query.StartsWith("?"))
                 {
                     query = "&" + query.TrimStart('?');
-                    thisUrl += query;
+                    _thisUrl += query;
                 }
                 else
                 {
-                    thisUrl = "{0}/{1}".FormatString(thisUrl.TrimEnd('/'), query.TrimStart('/'));
-                    ;
-                }
+                    _thisUrl = $"{_thisUrl.TrimEnd('/')}/{query.TrimStart('/')}";
+                 }
+                
             }
 
             if (!getvalue.IsEmpty())
             {
-                if (thisUrl.Contains("@@"))
+                if (_thisUrl.Contains(PropertySplitWith))
                 {
-                    thisUrl += "@@" + getvalue.Replace("@@", ",");
+                    _thisUrl += PropertySplitWith + getvalue.Replace(PropertySplitWith, ",");
                 }
                 else
                 {
-                    thisUrl += "@@" + getvalue.Replace("@@", "");
+                    _thisUrl += PropertySplitWith + getvalue.Replace(PropertySplitWith, "");
                 }
             }
-
-
-            BaseUrl = GetUrl(thisUrl);
-            Query = GetQuery(thisUrl);
-            GetValue = GetProperty(thisUrl);
+           
+        }
+        
+        public string Url
+        {
+            get
+            {
+                return _thisUrl;
+            }
+            set
+            {
+                _thisUrl = value;
+            }
         }
 
-        public string BaseUrl { get; set; }
-        public string Query { get; set; }
-        public string GetValue { get; set; }
+        public string PropertySplitWith { get; set; } = "@@";
 
-        public virtual bool isComplete()
+        public virtual bool IsComplete()
         {
-            if (BaseUrl.IsEmpty()) return false;
+            if (_thisUrl.IsEmpty()) return false;
             try
             {
-                return BaseUrl.CheckAbsoluteUri();
+                return _thisUrl.CheckAbsoluteUri();
             }
             catch (Exception)
             {
@@ -71,76 +77,7 @@ namespace FsDashboard.Model.ViewModel
             }
         }
 
-        public virtual string GetRequestId()
-        {
-            if (!isComplete()) return string.Empty;
-            return BaseUrl + "?" + Query;
-        }
+        
 
-        public virtual string GetUriId()
-        {
-            if (!isComplete()) return string.Empty;
-            return BaseUrl + "?" + Query + "@@" + GetValue;
-        }
-
-        public static string GetProperty(string url, string splitWith = "@@")
-        {
-            
-            if (!url.Contains(splitWith) )
-            {
-                return string.Empty;
-            }
-            var splitProperty = url.Split(splitWith);
-            if(!splitProperty.Any() || splitProperty.Count() != 2)
-            {
-                return String.Empty;
-            }
-            return splitProperty[1];
-        }
-
-        public static string GetQuery(string url, string splitWith = "@@")
-        {
-            if (!url.Contains("?"))
-            {
-                return string.Empty;
-            }
-            return url
-                .Substring(url.IndexOf("?") + 1)
-                .Split(splitWith)[0];
-        }
-
-        public string[] GetFields()
-        {
-            var fields = new List<string>();
-            if (Query.Match("fields.*="))
-            {
-                foreach (var parm in Query.Split("&"))
-                {
-                    if (parm.Match("fields.*="))
-                    {
-                        fields.AddRange(parm.Replace("fields", "")
-                            .Trim()
-                            .Replace("=", "")
-                            .Trim()
-                            .Split(","));
-                    }
-                }
-            }
-            return fields.ToArray();
-        }
-
-        public static string GetUrl(string url)
-        {
-            if (!url.CheckAbsoluteUri())
-            {
-                throw new ArgumentOutOfRangeException(url + " Not in Uri Format");
-            }
-            if (!url.Contains("?"))
-            {
-                return url;
-            }
-
-            return url.Substring(0, url.IndexOf("?"));
-        }
     }
 }

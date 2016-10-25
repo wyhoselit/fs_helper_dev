@@ -67,6 +67,13 @@ namespace FsWeb.Repository.FsDashboard.Performance
             try
             {
                 var allTask = new List<Task<FsDbPerformanceList>>();
+                //List<string> strings = new List<string> { "s1", "s2", "s3" };
+                //List<Task> Tasks = new List<Task>();
+                //http://stackoverflow.com/questions/19102966/parallel-foreach-vs-task-run-and-task-whenall
+                //await Task.Run(() => Parallel.ForEach(strings, s =>
+                //{
+                //    DoSomething(s);
+                //}));
                 //todo: cache each result in memory?
                 var perfList = new FsDbPerformanceList();
                 foreach (

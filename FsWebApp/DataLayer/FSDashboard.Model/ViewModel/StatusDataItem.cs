@@ -18,7 +18,7 @@
 
         public uint Quality { get; set; }
 
-        public DateTime TimeStamp { get; set; }
+        public DateTime TimeStamp { get; set; }= DateTime.Now;
 
         public object Value { get; set; }
 

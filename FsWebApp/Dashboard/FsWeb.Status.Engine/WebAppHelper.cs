@@ -97,7 +97,7 @@ namespace FsWeb.Status.Engine
                             statusUrl.GetRequestId(),
                             DateTime.Now.Add(_cacheTime)
                             );
-                        return statusUrl.BaseUrl.GetAsyncOperationStatus(statusUrl.Query).Result;
+                        return statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result;
                     },
                     statusUrl.GetRequestId(),
                     _cacheTime);
@@ -130,7 +130,7 @@ namespace FsWeb.Status.Engine
                             return result;
                         }
 
-                        if (statusUrl.GetValue.IsEmpty())
+                        if (statusUrl.GetProperty().IsEmpty())
                         {
                             return result;
                         }
@@ -155,7 +155,7 @@ namespace FsWeb.Status.Engine
 
                         var getValue = new OperationStatus {Status = true};
 
-                        foreach (var valueKey in statusUrl.GetValue.Split(","))
+                        foreach (var valueKey in statusUrl.GetProperty().Split(","))
                         {
                             if (resultDic.ContainsKey(valueKey))
                             {
