@@ -15,6 +15,8 @@
 
     public partial interface IWebAppRepository
     {
+        ScomConnectorConfiguration UpdateAllConfigurationInMemory(ScomConnectorConfiguration config);
+
         OperationStatus SaveScomConnectorConfig(ScomConnectorConfiguration scomConnectorView);
 
         List<ScomConnectorConfiguration> GetAllScomConnectorConfigurations();

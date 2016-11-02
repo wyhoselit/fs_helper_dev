@@ -55,6 +55,7 @@ namespace FsWeb.Repository.Scom.Helpers
                         config.Message = "";
                         config.ExceptionMessage = "";
                         perfList.AddRange(perfData);
+                        webAppRepo.UpdateAllConfigurationInMemory(config);
                         return perfList;
                     }
                     else
@@ -74,10 +75,7 @@ namespace FsWeb.Repository.Scom.Helpers
                     config.NumberOfRetry++;
                 }
                
-                //todo: Crash
-                //webAppRepo.SaveScomConnectorConfig(config);
-
-                return null;
+               
             }
             catch (Exception exp)
             {
@@ -89,6 +87,7 @@ namespace FsWeb.Repository.Scom.Helpers
                 config.ExceptionMessage = exp.Message;
                 Logger.Error("GetDbPerformanceListAsync Error." + config.ConfigId(), exp);
             }
+            webAppRepo.UpdateAllConfigurationInMemory(config);
             return null;
         }
 

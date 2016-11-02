@@ -76,6 +76,7 @@ namespace FsWeb.WebApp.Modules.Twm
                         UpdateTime = s.UpdateTime
                     }).ToList();
                 return Negotiate
+                    .WithView("index")
                     .OrPartial(contacts);
             };
 

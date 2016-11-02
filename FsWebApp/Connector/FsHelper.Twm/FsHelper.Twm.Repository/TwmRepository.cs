@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Data.SQLite;
 using System.IO;
 using System.Reflection;
@@ -104,15 +105,21 @@ namespace FsHelper.Twm.Repository
             {
                 try
                 {
-                    //if(DataContext.Database.Connection.conn)
-
-                    opStatus.RecordsAffected = DataContext.SaveChanges();
-                    _dirty = false;
+                    if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                    {
+                        opStatus.RecordsAffected = DataContext.SaveChanges();
+                        _dirty = false;
+                    }
+                    else
+                    {
+                        opStatus.Status = false;
+                        opStatus.Message = "Db Connection not open";
+                    }
                     return opStatus;
                 }
                 catch (Exception exp)
                 { 
-                    Logger.Error("SaveDbChanges: Error", exp);
+                    Logger.Error("TwmRepo.SaveDbChanges: Error", exp);
                     return OperationStatus.CreateFromException("SaveDbChanges: Error", exp);
                 }
             }

@@ -27,12 +27,14 @@ namespace FsWeb.Repository.Netiq.Helpers
             this NetiqConnectorConfiguration config,
             IWebAppRepository webAppRepo)
         {
+            
             try
             {
                 var dataList = new FsDbHealthStateList();
                 if (config.IsComplete)
                 {
-
+                    
+                    //Dont save to sqlite.
                     var netiqConfig = config.ToNetiqConfiguration();
                     
                     var engine = new NetiqEngine(netiqConfig);
@@ -52,6 +54,8 @@ namespace FsWeb.Repository.Netiq.Helpers
                         config.NumberOfRetry = 0;
                         config.Message = "";
                         config.ExceptionMessage = "";
+                        webAppRepo.UpdateAllConfigurationInMemory(config);
+
                         dataList.AddRange(data);
                         return dataList;
                     }
@@ -86,6 +90,7 @@ namespace FsWeb.Repository.Netiq.Helpers
                 config.ExceptionMessage = exp.Message;
                 Logger.Error("GetDbHealthStateListAsync Error." + config.ConfigId(), exp);
             }
+            webAppRepo.UpdateAllConfigurationInMemory(config);
             return null;
         }
 

@@ -24,10 +24,12 @@ namespace FsWeb.WebApp.Modules
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
+
         static SDataHealthStateModule()
         {
             _menuAdded = false;
         }
+
         public SDataHealthStateModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/healthstate")
         {
@@ -132,7 +134,7 @@ namespace FsWeb.WebApp.Modules
 
                 analysisView.ApiRequestConfig = requestConfig;
                 analysisView.AnalysisValue = analysisView.AnalysisValue
-                .ApplyFormat(requestConfig);
+                    .ApplyFormat(requestConfig);
 
                 if (!analysisView.HealthStateView.Any())
                 {

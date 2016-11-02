@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
@@ -7,10 +8,10 @@ using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Repository;
 using FsWeb.Repository.Helpers;
+using FsWeb.WebApp.Helpers.Extensions;
 using log4net;
 using Nancy;
 using Nancy.ModelBinding;
-using FsWeb.WebApp.Helpers.Extensions;
 
 namespace FsWeb.WebApp.Modules.Api
 {
@@ -18,11 +19,13 @@ namespace FsWeb.WebApp.Modules.Api
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
+
         static ApiHealthStateModule()
         {
             Logger.Debug("ApiHealthStateModule: menuAdd?" + _menuAdded);
             _menuAdded = false;
         }
+
         public ApiHealthStateModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/api/healthstate")
         {
@@ -32,7 +35,7 @@ namespace FsWeb.WebApp.Modules.Api
                 webAppRepo.SideMenus.AddMenu("FS Dashboard", "Healthstate", "/fsdashboard#/healthstate");
                 _menuAdded = true;
             }
-            
+
             //var dbConfig = webAppRepo.GetFsDashboardConfigCache();
 
             Get["/"] = _ =>
@@ -130,6 +133,61 @@ namespace FsWeb.WebApp.Modules.Api
                         "X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
                             .GetPaginationHeader(Request.Url, requestConfig, totalCount));
+            };
+
+            Get["/Property"] = _ =>
+            {
+                var filter = new FsDbHealthStateFilter();
+                var stateView =  new FsHealthStateView();
+                var requestConfig = new ApiRequestConfig();
+                return Response.AsJson(new
+                {
+                    filter,
+                    stateView,
+                    requestConfig
+                });
+            };
+
+            Get["/field/{getProp}/{search?}"] = _ =>
+            {
+                //Binding request.
+                var filter = this.Bind<FsDbHealthStateFilter>();
+                //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
+                var requestConfig = this.Bind<ApiRequestConfig>();
+                //Logger.Debug("requestConfig: " + requestConfig.ToJsonNullIgnore());
+
+                string getProp = _.getProp;
+                string search = _.search;
+
+                Logger.Debug("getProp: " + getProp);
+
+                //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
+                try
+                {
+                    var resultList = fsDbRepo.GetFsHealthStateViews(filter)
+                        .AsQueryable()
+                        .ApplySort(requestConfig.Sort);
+                    //c.GetType().GetProperty(getProp).GetValue(c, null)
+                    //var totalcount = resultList.Count();
+
+                    if (!resultList.Any())
+                    {
+                        var data = new List<string>();
+                        Response.AsJson(data, HttpStatusCode.Accepted);
+                    }
+                    var propList =
+                        resultList.GroupBy(c => c.GetPropertyValue(getProp))
+                            .Select(t => t.Key as string)
+                            .Where(s => s != string.Empty && s.StringFilter(search, filter.SplitBy))
+                            .Take(requestConfig.PageSize)
+                            .ToList();
+
+                    return Response.AsJson(propList);
+                }
+                catch (Exception exp)
+                {
+                    return Response.AsJson(exp, HttpStatusCode.InternalServerError);
+                }
             };
         }
     }

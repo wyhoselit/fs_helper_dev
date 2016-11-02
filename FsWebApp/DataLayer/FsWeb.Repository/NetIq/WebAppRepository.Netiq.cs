@@ -1,31 +1,73 @@
-﻿namespace FsWeb.Repository
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Data.Entity;
+using System.Linq;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using FsWeb.Models;
+
+namespace FsWeb.Repository
 {
+
     #region
-
-    using System;
-    using System.Collections.Generic;
-    using System.Data.Entity;
-    using System.Linq;
-    using System.Threading;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
-    using FsWeb.Models;
 
     #endregion
 
     public partial class WebAppRepository
     {
+        private readonly List<NetiqConnectorConfiguration> _allNetiqConnectorConfigurations =
+            new List<NetiqConnectorConfiguration>();
 
-        private List<NetiqConnectorConfiguration> _allNetiqConnectorConfigurations;
+        public NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config)
+        {
+            try
+            {
+                //if (!_allNetiqConnectorConfigurations.Any())
+                //{
+                //    //empty all from db;
+                //    var query = DbContext.NetiqConnectorConfigurations.ToList();
+                //    if (query.IsNotNull())
+                //    {
+                //        _allNetiqConnectorConfigurations.AddRange(query);
+                //    }
+                //}
+
+
+                if (_allNetiqConnectorConfigurations.Any(s => s.Id == config.Id))
+                {
+                    lock (_allNetiqConnectorConfigurations)
+                    {
+                        //modify
+                        _allNetiqConnectorConfigurations.Where(w => w.Id == config.Id).
+                            Select(s =>
+                            {
+                                s.CopyPropertiesFrom(config);
+                                return s;
+                            });
+                    }
+                }
+                else
+                {
+                    lock (_allNetiqConnectorConfigurations)
+                    {
+                        _allNetiqConnectorConfigurations.Add(config);
+                    }
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateAllConfiguration: NetIQ Error", exp);
+            }
+            return _allNetiqConnectorConfigurations
+                .SingleOrDefault(s => s.Id == config.Id) ?? new NetiqConnectorConfiguration();
+        }
 
         public OperationStatus SaveNetiqConnectorConfig(NetiqConnectorConfiguration config)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             try
             {
-
                 Logger.Debug("Netiq Config Save: ".Add(config.ToJsonNullIgnore()));
                 if (config.Id.IsNotNull() && config.Id > 0)
                 {
@@ -51,8 +93,9 @@
                         DataContext.Entry(config).State = EntityState.Modified;
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
-                    
-                    opStatus.Data = config;
+
+
+                    opStatus.Data = UpdateAllConfigurationInMemory(config);
 
                     if (opStatus.RecordsAffected > 0)
                     {
@@ -67,10 +110,10 @@
                 config.NetiqDbPassword = config.NetiqDbPassword.Encrypt();
                 lock (CacheLockObject)
                 {
-                    this.DataContext.NetiqConnectorConfigurations.Add(config);
-                    opStatus.RecordsAffected = this.DataContext.SaveChanges();
+                    DataContext.NetiqConnectorConfigurations.Add(config);
+                    opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-                opStatus.Data = config;
+                opStatus.Data = UpdateAllConfigurationInMemory(config);
                 if (opStatus.RecordsAffected > 0)
                 {
                     return opStatus;
@@ -81,7 +124,6 @@
             }
             catch (Exception ex)
             {
-                
                 Logger.Error("Save NetIQ Connector Error".Add(config.ToJsonNullIgnore()));
                 return OperationStatus.CreateFromException("Save Netiq Error.", ex);
             }
@@ -91,9 +133,23 @@
         {
             try
             {
-                //todo: property change.
-                var query = DataContext.NetiqConnectorConfigurations;
-                _allNetiqConnectorConfigurations = query.ToList();
+                if (DbContext.Database.Connection.State != ConnectionState.Open
+                    && DbContext.Database.Connection.State != ConnectionState.Connecting)
+                {
+                    DbContext.Database.Connection.Open();
+                }
+                if (DbContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                {
+                    //todo: property change.
+                    var query = DataContext.NetiqConnectorConfigurations;
+
+                    query.ToList()
+                        .ForEach(x => { UpdateAllConfigurationInMemory(x); }
+                        );
+                }
+
+               
+                //_allNetiqConnectorConfigurations = query.ToList();
                 return _allNetiqConnectorConfigurations;
             }
             catch (Exception ex)
@@ -114,8 +170,7 @@
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
                 var query = DataContext.NetiqConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
-                return query;
-                
+                return UpdateAllConfigurationInMemory(query);
             }
             catch (Exception ex)
             {
@@ -126,7 +181,7 @@
 
         public OperationStatus DeleteNetiqConfig(NetiqConnectorConfiguration config)
         {
-            var opStatus = new OperationStatus { Status = true };
+            var opStatus = new OperationStatus {Status = true};
             try
             {
                 var existingConfig = DataContext.NetiqConnectorConfigurations.FirstOrDefault(c => c.Id == config.Id);
@@ -140,6 +195,14 @@
                 {
                     DataContext.NetiqConnectorConfigurations.Remove(existingConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
+                }
+                lock (_allNetiqConnectorConfigurations)
+                {
+                    var itemRemove = _allNetiqConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id);
+                    if (itemRemove.IsNotNull())
+                    {
+                        _allNetiqConnectorConfigurations.Remove(itemRemove);
+                    }
                 }
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
@@ -158,14 +221,21 @@
 
         public OperationStatus DeleteNetiqConfig(int configId)
         {
-            var deleteConfig = this.GetNetiqConfigurationConfig(configId);
+            var deleteConfig = GetNetiqConfigurationConfig(configId);
             if (deleteConfig.IsNull())
             {
                 return OperationStatus.CreateFromException(
                     "Cannot Get config for id: " + configId,
                     new NullReferenceException("Cannot Get Config for id: " + configId));
             }
-            return this.DeleteNetiqConfig(deleteConfig);
+            return DeleteNetiqConfig(deleteConfig);
+        }
+
+        public NetiqConnectorConfiguration GetConfigurationInMemory(NetiqConnectorConfiguration config)
+        {
+            return _allNetiqConnectorConfigurations
+                .SingleOrDefault(w => w.Id == config.Id)
+                   ?? config;
         }
     }
 }

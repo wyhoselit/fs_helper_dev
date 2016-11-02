@@ -153,7 +153,6 @@
     <Compile Include="Scom\IWebAppRepository.Scom.cs" />
     <Compile Include="Scom\Helpers\ScomEngine.Performance.cs" />
     <Compile Include="Scom\WebAppRepository.Scom.cs" />
-    <Compile Include="SiteScope\Helpers\SitescopeAutoMapperConfig.cs" />
     <Compile Include="SiteScope\Helpers\SitescopeEngine.cs" />
     <Compile Include="SiteScope\Helpers\SitescopeEngine.Performance.cs" />
     <Compile Include="SiteScope\Helpers\SitescopeExtensions.cs" />

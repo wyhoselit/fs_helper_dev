@@ -16,6 +16,7 @@
             "ngTable",
             "anguFixedHeaderTable", // https://github.com/cornflourblue/angu-fixed-header-table
             "xeditable", // https://vitalets.github.io/angular-xeditable/
+            "ui.bootstrap",  //https://vitalets.github.io/angular-xeditable/#typeahead
             //'cgBusy', // https://github.com/cgross/angular-busy
             "mgcrea.ngStrap",
             "angular-loading-bar",

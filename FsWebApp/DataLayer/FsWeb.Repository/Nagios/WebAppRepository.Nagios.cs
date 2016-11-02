@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using Foreshow.Helper;
@@ -16,7 +17,51 @@ namespace FsWeb.Repository
 
     public partial class WebAppRepository
     {
-        private List<NagiosConnectorConfiguration> _allNagiosConnectorConfigurations;
+        private readonly List<NagiosConnectorConfiguration> _allNagiosConnectorConfigurations =
+            new List<NagiosConnectorConfiguration>();
+
+        public NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config)
+        {
+            try
+            {
+                //if(!_allNagiosConnectorConfigurations.Any())
+                //{
+                //    //empty
+                //    var query = DbContext.NagiosConfigurations.ToList();
+                //    if (query.IsNotNull())
+                //    {
+                //        _allNagiosConnectorConfigurations.AddRange(query);
+                //    }
+                //}
+                if (_allNagiosConnectorConfigurations.Any(s => s.Id == config.Id))
+                {
+                    lock (_allNagiosConnectorConfigurations)
+                    {
+                        //modify
+                        _allNagiosConnectorConfigurations.Where(w => w.Id == config.Id).
+                            Select(s =>
+                            {
+                                s.CopyPropertiesFrom(config);
+                                return s;
+                            });
+                    }
+                }
+                else
+                {
+                    lock (_allNagiosConnectorConfigurations)
+                    {
+                        _allNagiosConnectorConfigurations.Add(config);
+                    }
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateAllConfiguration: Nagios Error", exp);
+            }
+            return _allNagiosConnectorConfigurations
+                .SingleOrDefault(s => s.Id == config.Id)
+                   ?? new NagiosConnectorConfiguration();
+        }
 
         public OperationStatus SaveNagiosConfiguration(NagiosConnectorConfiguration saveConfig)
         {
@@ -46,17 +91,21 @@ namespace FsWeb.Repository
                     // change the original entity status to detached; otherwise, we get an error on attach
                     // as the entity is already in the dbSet
 
-                    // set original entity state to detached
-                    DataContext.Entry(existingConfig).State = EntityState.Detached;
+                    lock (CacheLockObject)
+                    {
+                        // set original entity state to detached
+                        DataContext.Entry(existingConfig).State = EntityState.Detached;
 
-                    // attach & save
-                    DataContext.NagiosConfigurations.Attach(saveConfig);
+                        // attach & save
+                        DataContext.NagiosConfigurations.Attach(saveConfig);
 
-                    // set the updated entity state to modified, so it gets updated.
-                    DataContext.Entry(saveConfig).State = EntityState.Modified;
+                        // set the updated entity state to modified, so it gets updated.
+                        DataContext.Entry(saveConfig).State = EntityState.Modified;
 
-                    opStatus.RecordsAffected = DataContext.SaveChanges();
-                    opStatus.Data = saveConfig;
+                        opStatus.RecordsAffected = DataContext.SaveChanges();
+                    }
+
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
                     if (opStatus.RecordsAffected > 0)
                     {
                         return opStatus;
@@ -66,11 +115,14 @@ namespace FsWeb.Repository
                     return opStatus;
                 }
                 saveConfig.MysqlPassword = saveConfig.MysqlPassword.Encrypt();
-                DataContext.NagiosConfigurations.Add(saveConfig);
-                opStatus.RecordsAffected = DataContext.SaveChanges();
+                lock (CacheLockObject)
+                {
+                    DataContext.NagiosConfigurations.Add(saveConfig);
+                    opStatus.RecordsAffected = DataContext.SaveChanges();
+                }
                 if (opStatus.RecordsAffected > 0)
                 {
-                    opStatus.Data = saveConfig;
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
                     return opStatus;
                 }
                 opStatus.Status = false;
@@ -81,7 +133,7 @@ namespace FsWeb.Repository
             {
                 Logger.Error("Save Nagios Config Error: ".Add(saveConfig.ToJsonNullIgnore(), exp.Message), exp);
                 //return new RepositoryActionResult<ExpenseGroup>(null, RepositoryActionStatus.Error, ex);
-                return OperationStatus.CreateFromException("Save Nagios Connector Error. ".Add(exp.Message), exp);
+                return OperationStatus.CreateFromException("Save Nagios Connector Error. ", exp);
             }
         }
 
@@ -89,13 +141,23 @@ namespace FsWeb.Repository
         {
             try
             {
-                var query = DataContext.NagiosConfigurations;
-                _allNagiosConnectorConfigurations = query.ToList();
+                if(DbContext.Database.Connection.State != ConnectionState.Open
+                     && DbContext.Database.Connection.State != ConnectionState.Connecting)
+                {
+                    DbContext.Database.Connection.Open();
+                }
+                if (DbContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                {
+                    var query = DataContext.NagiosConfigurations;
+                    query.ToList()
+                        .ForEach(x => { UpdateAllConfigurationInMemory(x); }
+                        );
+                }
                 return _allNagiosConnectorConfigurations;
             }
             catch (Exception exp)
             {
-                Logger.Error("GetAllNagiosConfigs Error: ".Add(exp.Message), exp);
+                Logger.Error("GetAllNagiosConfigs Error: ", exp);
                 return _allNagiosConnectorConfigurations;
             }
         }
@@ -112,7 +174,7 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
-                Logger.Error("GetAllRepositoryConfigWithFilters Error: ".Add(exp.Message), exp);
+                Logger.Error("GetAllRepositoryConfigWithFilters Error: ", exp);
                 return new List<NagiosConnectorConfiguration>();
             }
         }
@@ -129,11 +191,11 @@ namespace FsWeb.Repository
                 var query = DataContext.NagiosConfigurations
                     .SingleOrDefault(q => q.Id == configId);
 
-                return query;
+                return UpdateAllConfigurationInMemory(query);
             }
             catch (Exception ex)
             {
-                Logger.Error("Get Nagios Config Error : Id=".Add(configId, ex.Message), ex);
+                Logger.Error($"Get Nagios Config Error : Id={configId}, {ex.Message}", ex);
                 return null;
             }
         }
@@ -163,8 +225,20 @@ namespace FsWeb.Repository
                         "Not Found Id " + nagiosView.Id,
                         new NullReferenceException("Cannot found id" + nagiosView.Id));
                 }
-                DataContext.NagiosConfigurations.Remove(existingConfig);
-                opStatus.RecordsAffected = DataContext.SaveChanges();
+                lock (CacheLockObject)
+                {
+                    DataContext.NagiosConfigurations.Remove(existingConfig);
+                    opStatus.RecordsAffected = DataContext.SaveChanges();
+                }
+                lock (_allNagiosConnectorConfigurations)
+                {
+                    var itemRemove = _allNagiosConnectorConfigurations.SingleOrDefault(s => s.Id == existingConfig.Id);
+                    if (itemRemove.IsNotNull())
+                    {
+                        _allNagiosConnectorConfigurations.Remove(itemRemove);
+                    }
+                }
+
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
                 {
@@ -207,7 +281,11 @@ namespace FsWeb.Repository
                     return OperationStatus.CreateFromException("Cannot get Data for id:" + configId,
                         new NullReferenceException("Cannot found data in db."));
                 }
-
+                var configStatus =
+                    GetConfigurationInMemory(new NagiosConnectorConfiguration
+                    {
+                        Id = config.Id
+                    });
 
                 //var config = query;
                 var engine = new NagiosEngine(config.ToNagiosConfiguration());
@@ -217,30 +295,36 @@ namespace FsWeb.Repository
                 {
                     dbStatus = engine.DbConnectionStatus;
                     //Opera auto Fill Problem.
-                    config.CanConnect = dbStatus.Status;
+                    configStatus.CanConnect = dbStatus.Status;
 
                     if (!dbStatus.Status)
                     {
-                        config.NumberOfRetry += 1;
+                        configStatus.NumberOfRetry += 1;
                     }
                 }
                 else
                 {
-                    config.CanConnect = true;
-                    config.NumberOfRetry = 0;
+                    configStatus.CanConnect = true;
+                    configStatus.NumberOfRetry = 0;
                     var data = (dynamic) dbStatus.Data;
 
-                    config.NumberOfStatus = data.StatusCount;
-                    config.NumberOfPerformance = data.PerformanceCount;
+                    configStatus.NumberOfStatus = data.StatusCount;
+                    configStatus.NumberOfPerformance = data.PerformanceCount;
                 }
-
-                SaveNagiosConfiguration(config);
+                UpdateAllConfigurationInMemory(configStatus);
                 return dbStatus;
             }
             catch (Exception exp)
             {
                 return OperationStatus.CreateFromException("Nagios config Connection Error. ".Add(exp.Message), exp);
             }
+        }
+
+        public NagiosConnectorConfiguration GetConfigurationInMemory(NagiosConnectorConfiguration config)
+        {
+            return _allNagiosConnectorConfigurations
+                .SingleOrDefault(w => w.Id == config.Id)
+                   ?? config;
         }
     }
 }

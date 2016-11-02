@@ -5,19 +5,90 @@
         .module("app")
         .controller("fsdbHealthStateController", fsdbHealthStateController);
 
-    fsdbHealthStateController.$inject = ["$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", '$routeParams'];
+    fsdbHealthStateController.$inject = ["$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", "$routeParams"];
 
     //function fsdbController($location,$http) {
     function fsdbHealthStateController($http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
         /* jshint validthis:true */
         var vm = this;
-
         vm.title = "Foreshow Dashboard Health State Data";
         vm.optMessage = {};
         vm.query = "";
         vm.Filter = {};
+        vm.property = {};
+        
+        //console.log(vm.Filter);
         vm.ApiConfig = {};
-        console.log($routeParams)
+
+        vm.loadProperty = function() {
+            $http.get("/api/healthstate/property")
+                .then(function (response) {
+                    angular.copy(response.data, vm.property);
+                    //console.log(vm.property)
+                    vm.setFilter();
+                    vm.setApiConfig();
+                },function (err) {
+                    vm.alertDisplay({
+                        title: "Get Data Error",
+                        message: err.name + ": \"" + err.message + "\" occurred when get data.",
+                        status: false
+                    });
+                    }
+                
+                
+                )
+            
+        }
+        vm.loadProperty();
+        vm.setFilter = function () {
+            //console.log("Set Filter")
+            vm.Filter = angular.copy($routeParams);
+
+            angular.forEach(vm.property.requestConfig, function (value, key) {
+
+                //console.log(key);
+                if(vm.Filter.hasOwnProperty(key)) {
+                    delete vm.Filter[key];
+                    //console.log("delete " + key)
+                }
+
+            });
+            //vm.query = $httpParamSerializerJQLike(vm.Filter);
+            //console.log("Filter After delete: ");
+            //console.log(vm.Filter);
+            //console.log($httpParamSerializerJQLike(vm.Filter));
+        }
+        
+        vm.setApiConfig = function() {q
+            //console.log("Set ApiConfig")
+            vm.ApiConfig = angular.copy($routeParams);
+            
+            angular.forEach(vm.property.filter, function (value, key) {
+                //console.log(key)
+                //console.log(value.field);
+                if (vm.ApiConfig.hasOwnProperty(key)) {
+                    //delete vm.ApiConfig[value.field];
+                    delete vm.ApiConfig[key];
+                    //console.log("delete " + key)
+                }
+                //delete vm.ApiConfig[value.field];
+
+                ////delete myObject["keyname"];
+                //delete vm.ApiConfig.monitorName;
+                //delete vm.ApiConfig.group;
+            });
+
+            //console.log("ApiConfig After delete: ");
+            //console.log(vm.ApiConfig);
+
+        }
+
+        vm.GetSampleValue = function() {
+            
+        }
+
+
+//console.log(vm.ApiConfig)
         vm.tableParams = new NgTableParams({
             page: 1,
             count: 10
@@ -82,13 +153,14 @@
         vm.move = move;
         ////
 
+
         function renderedUrl($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
             if (angular.isUndefined(row[this.field]) || row[this.field] == null)
                 return "";
 
-            return "<a href ='" + row[this.field]  + "' target=_blank>Url</a>";
+            return "<a href ='" + row[this.field] + "' target=_blank>Url</a>";
         }
 
         function DirectValue($scope, row) {
@@ -134,11 +206,11 @@
 
 
         function formatXml(xml) {
-            var formatted = '';
+            var formatted = "";
             var reg = /(>)(<)(\/*)/g;
-            xml = xml.replace(reg, '$1\r\n$2$3');
+            xml = xml.replace(reg, "$1\r\n$2$3");
             var pad = 0;
-            jQuery.each(xml.split('\r\n'), function (index, node) {
+            jQuery.each(xml.split("\r\n"), function(index, node) {
                 var indent = 0;
                 if (node.match(/.+<\/\w[^>]*>$/)) {
                     indent = 0;
@@ -152,12 +224,12 @@
                     indent = 0;
                 }
 
-                var padding = '';
+                var padding = "";
                 for (var i = 0; i < pad; i++) {
-                    padding += '  ';
+                    padding += "  ";
                 }
 
-                formatted += padding + node + '\r\n';
+                formatted += padding + node + "\r\n";
                 pad += indent;
             });
 
@@ -168,7 +240,7 @@
             //debugger;
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             if (!row[this.field]) return "";
-            var  xml_formatted = formatXml(row[this.field]);
+            var xml_formatted = formatXml(row[this.field]);
             return "<span  data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + xml_formatted + "' bs-enabled='true'>RawData</span>";
 
             //return "<textbox class='prettyprint lang-xml'  ng-model='group'  >"

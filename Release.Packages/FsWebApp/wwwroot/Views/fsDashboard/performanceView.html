@@ -156,7 +156,13 @@
                     </div>
                     <!-- /.box-tools -->
                     <h3 class="box-title">Filters/Column</h3>
-
+                    <h4 class="pull-right">
+                        <a href=" #"
+                           editable-text="vm.Filter.search"
+                           onaftersave="vm.updateConfig()">
+                            {{ vm.Filter.search || 'Search' }}
+                        </a><i class="fa fa-search"></i>
+                    </h4>
                 </div>
                 <!-- /.box-header -->
                 <div class="box-body">

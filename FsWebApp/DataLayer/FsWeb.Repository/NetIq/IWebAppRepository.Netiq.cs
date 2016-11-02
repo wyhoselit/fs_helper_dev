@@ -12,6 +12,8 @@
 
     public partial interface IWebAppRepository
     {
+        NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config);
+
         OperationStatus SaveNetiqConnectorConfig(NetiqConnectorConfiguration config);
 
         List<NetiqConnectorConfiguration> GetAllNetiqConnectorConfigurations();

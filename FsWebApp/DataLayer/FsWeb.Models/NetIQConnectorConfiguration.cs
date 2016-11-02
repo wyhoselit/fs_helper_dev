@@ -36,6 +36,7 @@
         private bool _collectAlert;
 
         private DateTime _lastUpdateTime;
+        private double _outedateHours;
 
         [Key]
         public int Id { get; set; }
@@ -159,6 +160,18 @@
                 SetPropertyField("Active", ref _active, value);
             }
         }
+
+        //public double OutdateHours
+        //{
+        //    get
+        //    {
+        //        return _outedateHours;
+        //    }
+        //    set
+        //    {
+        //        SetPropertyField("OutdateHours", ref _outedateHours, value);
+        //    }
+        //}
 
         public bool CollectPerformance
         {

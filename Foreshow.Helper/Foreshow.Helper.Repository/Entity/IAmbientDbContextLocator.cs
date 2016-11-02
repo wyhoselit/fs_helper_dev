@@ -1,4 +1,5 @@
 ﻿using System.Data.Entity;
+using Foreshow.Helper.Repository.Model;
 
 namespace Foreshow.Helper.Repository.Entity
 {

@@ -10,9 +10,25 @@ namespace FsWeb.Repository.SiteScope.Helpers
         public static SiteScopeConfiguration ToSiteScopeConfiguration(this SitescopeConnectorConfiguration connector)
         {
             return
-                SitescopeAutoMapperConfig.Mapper.Map<SitescopeConnectorConfiguration, SiteScopeConfiguration>(connector);
+                new SiteScopeConfiguration
+                {
+                    ApiUrl = connector.Server,
+                    AgeInMinute = connector.AgeInMinute,
+                    Password = connector.Password.Decrypt(),
+                    Username = connector.Username
+                };
         }
-
+        public static SitescopeConnectorConfiguration ToSitescopeConnectorConfiguration(this SiteScopeConfiguration config)
+        {
+            return
+                new SitescopeConnectorConfiguration
+                {
+                    Server = config.ApiUrl,
+                    AgeInMinute = config.AgeInMinute,
+                    Password = config.Password.Encrypt(),
+                    Username = config.Username
+                };
+        }
         public static string ConfigId(this SitescopeConnectorConfiguration config)
         {
             var server = config.Server;
@@ -31,10 +47,9 @@ namespace FsWeb.Repository.SiteScope.Helpers
 
         public static string ConfigId(this SiteScopeConfiguration config)
         {
-            return SitescopeAutoMapperConfig.Mapper
-                .Map<SiteScopeConfiguration, SitescopeConnectorConfiguration>
-                (config)
-                .ConfigId();
+            return
+                config.ToSitescopeConnectorConfiguration().ConfigId();
+            
         }
     }
 }

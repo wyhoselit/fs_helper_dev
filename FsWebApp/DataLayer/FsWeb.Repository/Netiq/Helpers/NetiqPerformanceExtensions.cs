@@ -47,7 +47,7 @@ namespace FsWeb.Repository.Netiq.Helpers
 
                         config.Message = "";
                         config.ExceptionMessage = "";
-
+                        webAppRepo.UpdateAllConfigurationInMemory(config);
                         perfList.AddRange(perfData);
 
                         return perfList;
@@ -68,9 +68,7 @@ namespace FsWeb.Repository.Netiq.Helpers
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
-                //Todo: Crash
-                //webAppRepo.SaveNetiqConnectorConfig(config);
-                return null;
+                
 
             }
             catch (Exception exp)
@@ -84,6 +82,8 @@ namespace FsWeb.Repository.Netiq.Helpers
 
                 Logger.Error("GetDbPerformanceListAsync Error." + config.ConfigId(), exp);
             }
+            webAppRepo.UpdateAllConfigurationInMemory(config);
+
             return null;
         }
 

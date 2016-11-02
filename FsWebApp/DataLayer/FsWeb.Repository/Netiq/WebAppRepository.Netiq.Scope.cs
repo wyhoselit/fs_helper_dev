@@ -91,7 +91,13 @@ namespace FsWeb.Repository
                     var dbContext = dbContextScope.DbContexts.Get<WebAppDbContext>();
 
                     var query = dbContext.NetiqConnectorConfigurations;
-                    _allNetiqConnectorConfigurations = query.ToList();
+                    query.ToList()
+                    .ForEach(x =>
+                    {
+                        UpdateAllConfigurationInMemory(x);
+                    }
+                    );
+                    
                     return _allNetiqConnectorConfigurations;
                 }
             }

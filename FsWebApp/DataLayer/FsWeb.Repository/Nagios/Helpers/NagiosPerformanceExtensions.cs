@@ -62,6 +62,8 @@
                         config.Message = "";
                         config.ExceptionMessage = "";
                         perfList.AddRange(perfData);
+                        webAppRepo.UpdateAllConfigurationInMemory(config);
+                        
                         return perfList;
                     }
                     else
@@ -80,12 +82,6 @@
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
-                return null;
-                //var nagisConfigView =
-                //    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(config);
-
-                //Todo: crash
-                //webAppRepo.SaveNagiosConfiguration(nagisConfigView);
                 
             }
             catch (Exception exp)
@@ -99,6 +95,9 @@
                 config.ExceptionMessage = exp.Message;
 
             }
+
+            webAppRepo.UpdateAllConfigurationInMemory(config);
+
             return null;
             
         }

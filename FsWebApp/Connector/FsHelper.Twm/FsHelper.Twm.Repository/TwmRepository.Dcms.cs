@@ -16,8 +16,17 @@ namespace FsHelper.Twm.Repository
 
         public TwmContactView GetContactView(string key)
         {
-            return GetAllContacts()
+            try
+            {
+                return GetAllContacts()
                 .FirstOrDefault(k => k.Key.Match(key)) ?? new TwmContactView();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetContactView: Error", exp);
+                return new TwmContactView();
+            }
+            
         }
 
         public List<CacheInformation> CleanCache()
@@ -73,28 +82,39 @@ namespace FsHelper.Twm.Repository
 
         public List<TwmContactView> GetAllContacts()
         {
-            
+   //         IEnumerable`1 < System.__Canon >)
+   //於 System.Linq.Enumerable.ToList[[System.__Canon, mscorlib, Version = 4.0.0.0, Culture = neutral, PublicKeyToken = b77a5c561934e089]](System.Collections.Generic.IEnumerable`1 < System.__Canon >)
+   //於 FsHelper.Twm.Repository.TwmRepository.GetAllDcmsSettings()
             var twmContacts = new List<TwmContactView>();
-            //GetAllDcmsSettings().Where(w => w.Active)
-            //    .ToList()
-            //    .ForEach(s =>
-            //    {
-            //            twmContacts.AddRange(GetDcmsContacts(s));
-            //    }
-            //    );
-            //http://stackoverflow.com/questions/18227430/how-to-implement-multi-threading-and-parallel-execute-several-tasks
-            var dcmssetting = GetAllDcmsSettings().Where(w => w.Active)
-             .ToList();
-            Parallel.ForEach(dcmssetting, t =>
+            try
             {
-                var contacts = GetDcmsContacts(t);
-                lock (twmContacts)
+                //GetAllDcmsSettings().Where(w => w.Active)
+                //    .ToList()
+                //    .ForEach(s =>
+                //    {
+                //            twmContacts.AddRange(GetDcmsContacts(s));
+                //    }
+                //    );
+                //http://stackoverflow.com/questions/18227430/how-to-implement-multi-threading-and-parallel-execute-several-tasks
+                var dcmssetting = GetAllDcmsSettings().Where(w => w.Active)
+                 .ToList();
+                Parallel.ForEach(dcmssetting, t =>
                 {
-                    twmContacts.AddRange(contacts);
-                }
-            });
+                    var contacts = GetDcmsContacts(t);
+                    lock (twmContacts)
+                    {
+                        twmContacts.AddRange(contacts);
+                    }
+                });
+                return twmContacts;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllContacts: Error;", exp );
+                
+            }
             return twmContacts;
-            
+
         }
 
         public List<TwmContactView> GetDcmsContacts(TwmDcmsSetting dcmsSetting)

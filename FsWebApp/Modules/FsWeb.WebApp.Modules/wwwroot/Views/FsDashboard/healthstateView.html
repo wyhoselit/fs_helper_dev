@@ -113,6 +113,16 @@
                     </div>
                     <!-- /.box-tools -->
                     <h3 class="box-title">Filters/Column</h3>
+                    <h4 class="pull-right"> 
+
+                    <a href=" #"
+                       editable-text="vm.Filter.search"
+                       onaftersave="vm.updateConfig()">
+                        {{ vm.Filter.search || 'Search' }}
+                    </a><i class="fa fa-search"></i>
+
+                    </h4>
+
 
                 </div>
                 <!-- /.box-header -->
@@ -130,6 +140,7 @@
                         <span>
                             <a href=" #"
                                editable-text="vm.Filter.{{ col.field }}"
+                                e-uib-typeahead="text for text in vm.GetSampleValue(col.field, viewValue)"
                                onaftersave="vm.updateConfig()">
                                 {{ vm.Filter[col.field] || 'empty' }}
                             </a>

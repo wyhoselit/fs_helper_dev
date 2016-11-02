@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data;
 using System.Data.SQLite;
 using System.IO;
 using System.Linq;
@@ -97,12 +98,29 @@ namespace FsWeb.Repository
 
         public OperationStatus SaveDbChanges()
         {
-            lock (CacheLockObject)
+            try
             {
-                var opStatus = new OperationStatus {Status = true};
-                opStatus.RecordsAffected = DataContext.SaveChanges();
-                return opStatus;
+                lock (CacheLockObject)
+                {
+                    var opStatus = new OperationStatus { Status = true };
+                    if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                    {
+                        opStatus.RecordsAffected = DataContext.SaveChanges();
+                    }
+                    else
+                    {
+                        opStatus.Status = false;
+                        opStatus.Message = "Db Connection not open";
+                    }
+                    return opStatus;
+                }
             }
+            catch (Exception exp)
+            {
+                Logger.Error("WebAppRepo.SaveDbChanges: Error", exp);
+                return OperationStatus.CreateFromException("SaveDbChanges: Error", exp);
+            }
+           
         }
 
         public WebAppRepositoryConfig Configuration => _configuration;

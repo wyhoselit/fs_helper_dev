@@ -32,6 +32,7 @@ namespace FsWeb.Repository
         private bool _autoUpdateCache;
         private long _autoUpdateRateSec = 60;
         private bool _updating;
+        private DateTime _saveDbTime;
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
         public FsDashboardRepository(IWebAppRepository webAppRepo)
@@ -84,8 +85,21 @@ namespace FsWeb.Repository
                             _dashboardEngine.GetFsDbHealthStateFromUpdateAsync();
 
                         Task.WhenAll(perfTask, stateTask);
-                        var saveDb = _webAppRepo.SaveDbChanges();
-                        Logger.DebugFormat("UpdateCache SaveChange: #{0} changed", saveDb.RecordsAffected);
+
+                        // skip save every update.
+                        var checkTime = _autoUpdateRateSec * 3;
+                        if(_saveDbTime.IsNull() ||
+                            DateTime.Now.Subtract(_saveDbTime).TotalSeconds > checkTime
+                            )
+                        {
+                            var saveDb = _webAppRepo.SaveDbChanges();
+                            if (saveDb.Status)
+                            {
+                                _saveDbTime = DateTime.Now;
+                            }
+                            Logger.DebugFormat("UpdateCache SaveChange: #{0} changed", saveDb.RecordsAffected);
+                        }
+
 
                         //var allPerf = perfTask.Result;
                         //var allHealth = stateTask.Result;

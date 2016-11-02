@@ -25,11 +25,13 @@ namespace FsWeb.WebApp.Modules.Api
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
+
         static ApiPerformanceModule()
         {
             Logger.Debug("ApiHealthStateModule: menuAdd?" + _menuAdded);
             _menuAdded = false;
         }
+
         public ApiPerformanceModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/api/performance")
         {
@@ -80,16 +82,7 @@ namespace FsWeb.WebApp.Modules.Api
                 //    },
                 return Response.AsJson(responseThing);
             };
-            Get["/Property"] = _ =>
-            {
-                var filter = new FsPerformanceView();
-                var requestConfig = new ApiRequestConfig();
-                return Response.AsJson(new
-                {
-                    filter,
-                    requestConfig
-                });
-            };
+            
             Get["/"] = _ =>
             {
                 var filter = this.Bind<FsDbPerformanceFilter>();
@@ -182,6 +175,19 @@ namespace FsWeb.WebApp.Modules.Api
                 return Response.AsJson(message);
             };
 
+            Get["/Property"] = _ =>
+            {
+                var filter = new FsDbPerformanceFilter();
+                var perfView = new FsPerformanceView();
+                var requestConfig = new ApiRequestConfig();
+                return Response.AsJson(new
+                {
+                    filter,
+                    perfView,
+                    requestConfig
+                });
+            };
+
             Get["/field/{getProp}/{search?}"] = _ =>
             {
                 //Binding request.
@@ -211,8 +217,8 @@ namespace FsWeb.WebApp.Modules.Api
                     }
                     var propList =
                         perfList.GroupBy(c => c.GetPropertyValue(getProp))
-                            .Select(t => t.Key)
-                            .Where(s => search.IsEmpty() || s.ToString().Match(search, RegexOptions.IgnoreCase))
+                            .Select(t => t.Key as string)
+                            .Where(s => s != string.Empty && s.StringFilter(search,filter.SplitBy))
                             .Take(requestConfig.PageSize)
                             .ToList();
 

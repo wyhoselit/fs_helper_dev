@@ -55,6 +55,7 @@ namespace FsWeb.Repository.Scom.Helpers
                         config.Message = "";
                         config.ExceptionMessage = "";
                         dataList.AddRange(scomData);
+                        webAppRepo.UpdateAllConfigurationInMemory(config);
                         return dataList;
                     }
                     else
@@ -74,9 +75,7 @@ namespace FsWeb.Repository.Scom.Helpers
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
-                //todo: Crash
-                //webAppRepo.SaveScomConnectorConfig(config);
-                return null;
+                
             }
             catch (Exception exp)
             {
@@ -89,6 +88,7 @@ namespace FsWeb.Repository.Scom.Helpers
 
                 Logger.Error("GetDbHealthStateListAsync Error." + config.ConfigId(), exp);
             }
+            webAppRepo.UpdateAllConfigurationInMemory(config);
             return null;
         }
 

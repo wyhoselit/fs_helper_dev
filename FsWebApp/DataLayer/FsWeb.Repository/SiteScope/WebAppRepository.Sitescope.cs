@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using Foreshow.Helper;
@@ -10,7 +11,51 @@ namespace FsWeb.Repository
 {
     public partial class WebAppRepository
     {
-        private List<SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations;
+        private readonly List<SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations =
+            new List<SitescopeConnectorConfiguration>();
+
+        public SitescopeConnectorConfiguration UpdateAllConfigurationInMemory(SitescopeConnectorConfiguration config)
+        {
+            try
+            {
+                //if (!_allNetiqConnectorConfigurations.Any())
+                //{
+                //    //empty all from db;
+                //    var query = DbContext.NetiqConnectorConfigurations.ToList();
+                //    if (query.IsNotNull())
+                //    {
+                //        _allNetiqConnectorConfigurations.AddRange(query);
+                //    }
+                //}
+
+                if (_allSitescopeConnectorConfigurations.Any(s => s.Id == config.Id))
+                {
+                    lock (_allSitescopeConnectorConfigurations)
+                    {
+                        //modify
+                        _allSitescopeConnectorConfigurations.Where(w => w.Id == config.Id).
+                            Select(s =>
+                            {
+                                s.CopyPropertiesFrom(config);
+                                return s;
+                            });
+                    }
+                }
+                else
+                {
+                    lock (_allSitescopeConnectorConfigurations)
+                    {
+                        _allSitescopeConnectorConfigurations.Add(config);
+                    }
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateAllConfiguration: NetIQ Error", exp);
+            }
+            return _allSitescopeConnectorConfigurations
+                .SingleOrDefault(s => s.Id == config.Id) ?? new SitescopeConnectorConfiguration();
+        }
 
         public OperationStatus SaveSitescopeConnectorConfig(SitescopeConnectorConfiguration saveConfig)
         {
@@ -43,7 +88,7 @@ namespace FsWeb.Repository
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
 
-                    opStatus.Data = saveConfig;
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
 
                     //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                     if (opStatus.RecordsAffected > 0)
@@ -63,7 +108,7 @@ namespace FsWeb.Repository
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
 
-                opStatus.Data = saveConfig;
+                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
                 //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                 if (opStatus.RecordsAffected > 0)
                 {
@@ -84,9 +129,21 @@ namespace FsWeb.Repository
         {
             try
             {
-                //todo: property change.
-                var query = DataContext.SitescopeConnectorConfigurations;
-                _allSitescopeConnectorConfigurations = query.ToList();
+                if (DbContext.Database.Connection.State != ConnectionState.Open
+                    && DbContext.Database.Connection.State != ConnectionState.Connecting)
+                {
+                    DbContext.Database.Connection.Open();
+                }
+                if (DbContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                {
+                    //todo: property change.
+                    var query = DataContext.SitescopeConnectorConfigurations;
+
+                    query.ToList()
+                        .ForEach(x => { UpdateAllConfigurationInMemory(x); }
+                        );
+                }
+
                 return _allSitescopeConnectorConfigurations;
             }
             catch (Exception ex)
@@ -107,13 +164,7 @@ namespace FsWeb.Repository
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
                 var query = DataContext.SitescopeConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
-                return query;
-                //return ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(query);
-                //var data =
-                //    DataContext.ScomConnectorConfigurations
-                //    .ProjectTo<ScomConnectorConfiguration, ScomConnectorConfigView>()
-                //    .SingleOrDefault(i => i.Id == configId);
-                //return data;
+                return UpdateAllConfigurationInMemory(query);
             }
             catch (Exception ex)
             {
@@ -139,7 +190,14 @@ namespace FsWeb.Repository
                     DataContext.SitescopeConnectorConfigurations.Remove(existingConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-
+                lock (_allSitescopeConnectorConfigurations)
+                {
+                    var itemRemove = _allSitescopeConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id);
+                    if (itemRemove.IsNotNull())
+                    {
+                        _allSitescopeConnectorConfigurations.Remove(itemRemove);
+                    }
+                }
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
                 {
@@ -165,6 +223,13 @@ namespace FsWeb.Repository
                     new NullReferenceException("Cannot Get Config for id: " + configId));
             }
             return DeleteSitescopeConfig(deleteConfig);
+        }
+
+        public SitescopeConnectorConfiguration GetConfigurationInMemory(SitescopeConnectorConfiguration config)
+        {
+            return _allSitescopeConnectorConfigurations
+                .SingleOrDefault(w => w.Id == config.Id)
+                   ?? config;
         }
     }
 }

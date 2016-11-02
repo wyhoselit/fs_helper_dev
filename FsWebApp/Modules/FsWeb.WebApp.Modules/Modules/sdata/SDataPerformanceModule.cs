@@ -24,12 +24,14 @@ namespace FsWeb.WebApp.Modules
     public class SDataPerformanceModule : NancyModule
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        public dynamic Model = new ExpandoObject();
         private static bool _menuAdded;
+        public dynamic Model = new ExpandoObject();
+
         static SDataPerformanceModule()
         {
             _menuAdded = false;
         }
+
         public SDataPerformanceModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/performance")
         {

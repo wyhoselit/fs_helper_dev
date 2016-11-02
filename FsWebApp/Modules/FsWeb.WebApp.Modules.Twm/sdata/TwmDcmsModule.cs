@@ -50,9 +50,9 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
 
                 var dataItem = new StatusDataItem();
-
+               
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
                 requestConfig.Fields = requestConfig.Fields ?? "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
                         .Split(",");
 
@@ -143,7 +143,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
 
 
                 var analysisView = fsDbRepo
@@ -235,7 +235,8 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+
+                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
 
 
                 var analysisView = fsDbRepo
@@ -326,7 +327,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
 
 
                 var analysisView = fsDbRepo
@@ -416,7 +417,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
 
 
                 var analysisView = fsDbRepo
@@ -501,8 +502,8 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
-
+                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
+                
 
                 var analysisView = fsDbRepo
                     .GetTopNHealthStateAnalysisView(filter)

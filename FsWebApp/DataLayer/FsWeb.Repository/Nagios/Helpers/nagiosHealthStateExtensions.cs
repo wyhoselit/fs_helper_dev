@@ -58,6 +58,8 @@
                         config.Message = "";
                         config.ExceptionMessage = "";
                         dataList.AddRange(nagiosData);
+                        webAppRepo.UpdateAllConfigurationInMemory(config);
+
                         return dataList;
                     }
                     else
@@ -76,12 +78,8 @@
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                 }
-                //var nagisConfigView =
-                //    NagiosAutoMapperConfig.Mapper.Map<NagiosConnectorConfiguration, NagiosConnectorConfigView>(config);
-                ////todo: crash
-                //webAppRepo.SaveNagiosConfiguration(nagisConfigView);
-
-                return null;
+                
+               
             }
             catch (Exception exp)
             {
@@ -94,8 +92,10 @@
 
                 Logger.Error("Nagios GetDbHealthStateListAsync Error." + config.ConfigId, exp);
             }
+            webAppRepo.UpdateAllConfigurationInMemory(config);
+
             return null;
-            
+
         }
 
         /// <summary>

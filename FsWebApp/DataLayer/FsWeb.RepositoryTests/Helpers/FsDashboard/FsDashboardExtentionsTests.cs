@@ -95,6 +95,7 @@
         [TestMethod]
         public void AgeFIlterTest()
         {
+            //[ws][-]{ d | [d.]hh:mm[:ss[.ff]] }[ws]
             var checktime = DateTime.Now.AddHours(-3);
 
             Assert.AreEqual(false, checktime.AgeFilter("1:0"));

@@ -28,6 +28,8 @@ namespace FsWeb.Repository.SiteScope.Helpers
                         _configuration.Message = "";
                         _configuration.ExceptionMessage = "";
                         perfList.AddRange(perfData);
+                        _webAppRepo.UpdateAllConfigurationInMemory(_configuration);
+
                         return perfList;
                     }
                     else
@@ -47,9 +49,7 @@ namespace FsWeb.Repository.SiteScope.Helpers
                     _configuration.Message = "No Data Return.";
                     _configuration.NumberOfRetry++;
                 }
-                //todo: move to outsite. crash
-                //_webAppRepo.SaveSitescopeConnectorConfig(_configuration);
-                return null;
+                
             }
             catch (Exception exp)
             {
@@ -62,6 +62,7 @@ namespace FsWeb.Repository.SiteScope.Helpers
 
                 Logger.Error("GetDbPerformanceListAsync Error." + _configuration.ConfigId(), exp);
             }
+            _webAppRepo.UpdateAllConfigurationInMemory(_configuration);
             return null;
         }
 

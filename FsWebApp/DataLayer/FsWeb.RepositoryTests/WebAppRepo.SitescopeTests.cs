@@ -29,27 +29,27 @@ namespace FsWeb.RepositoryTests
         }
 
 
-        [TestMethod]
-        public async Task ConfigMapperTest()
-        {
+        //[TestMethod]
+        //public async Task ConfigMapperTest()
+        //{
 
-            var config = new SiteScopeConfiguration();
-            config.ApiUrl = "http://";
-            config.Username = "admin";
-            config.Password = "admin";
-            config.AgeInMinute = 16;
-            Console.WriteLine(config.ToJson());
-            var connector = SitescopeAutoMapperConfig.Mapper
-                .Map<SiteScopeConfiguration, SitescopeConnectorConfiguration>
-                (config);
-            Console.WriteLine("Connector Convert");
-             Console.WriteLine(connector.ToJson());
-            var convertconfig = SitescopeAutoMapperConfig.Mapper
-                .Map<SitescopeConnectorConfiguration,SiteScopeConfiguration >
-                (connector);
-            Console.WriteLine("Config Convert");
-            Console.WriteLine(convertconfig.ToJson());
-        }
+        //    var config = new SiteScopeConfiguration();
+        //    config.ApiUrl = "http://";
+        //    config.Username = "admin";
+        //    config.Password = "admin";
+        //    config.AgeInMinute = 16;
+        //    Console.WriteLine(config.ToJson());
+        //    var connector = SitescopeAutoMapperConfig.Mapper
+        //        .Map<SiteScopeConfiguration, SitescopeConnectorConfiguration>
+        //        (config);
+        //    Console.WriteLine("Connector Convert");
+        //     Console.WriteLine(connector.ToJson());
+        //    var convertconfig = SitescopeAutoMapperConfig.Mapper
+        //        .Map<SitescopeConnectorConfiguration,SiteScopeConfiguration >
+        //        (connector);
+        //    Console.WriteLine("Config Convert");
+        //    Console.WriteLine(convertconfig.ToJson());
+        //}
 
         [TestMethod]
         public async Task SaveAddConfigurationTest()

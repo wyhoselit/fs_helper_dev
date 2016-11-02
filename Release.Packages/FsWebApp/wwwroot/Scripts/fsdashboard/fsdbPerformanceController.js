@@ -19,10 +19,77 @@
         vm.optMessage = {};
         vm.query = "";
         vm.Filter = {};
-        //$stateParams.contactId;
-        console.log($routeParams);
-
+        vm.property = {};
         vm.ApiConfig = {};
+
+
+        vm.loadProperty = function () {
+            $http.get("/api/performance/property")
+                .then(function (response) {
+                    angular.copy(response.data, vm.property);
+                    //console.log(vm.property)
+                    vm.setFilter();
+                    vm.setApiConfig();
+                }, function (err) {
+                    vm.alertDisplay({
+                        title: "Get Data Error",
+                        message: err.name + ": \"" + err.message + "\" occurred when get data.",
+                        status: false
+                    });
+                }
+
+
+                )
+
+        }
+        vm.loadProperty();
+        vm.setFilter = function () {
+            //console.log("Set Filter")
+            vm.Filter = angular.copy($routeParams);
+
+            angular.forEach(vm.property.requestConfig, function (value, key) {
+
+                //console.log(key);
+                if (vm.Filter.hasOwnProperty(key)) {
+                    delete vm.Filter[key];
+                    //console.log("delete " + key)
+                }
+
+            });
+            //vm.query = $httpParamSerializerJQLike(vm.Filter);
+            //console.log("Filter After delete: ");
+            //console.log(vm.Filter);
+            //console.log($httpParamSerializerJQLike(vm.Filter));
+        }
+
+        vm.setApiConfig = function () {
+            
+            //console.log("Set ApiConfig")
+            vm.ApiConfig = angular.copy($routeParams);
+
+            angular.forEach(vm.property.filter, function (value, key) {
+                //console.log(key)
+                //console.log(value.field);
+                if (vm.ApiConfig.hasOwnProperty(key)) {
+                    //delete vm.ApiConfig[value.field];
+                    delete vm.ApiConfig[key];
+                    //console.log("delete " + key)
+                }
+                //delete vm.ApiConfig[value.field];
+
+                ////delete myObject["keyname"];
+                //delete vm.ApiConfig.monitorName;
+                //delete vm.ApiConfig.group;
+            });
+
+            //console.log("ApiConfig After delete: ");
+            //console.log(vm.ApiConfig);
+
+        }
+
+
+
+
         //http://vitalets.github.io/angular-xeditable/#editable-row
         //angular - xeditable
         vm.tableParams = new NgTableParams({
@@ -34,9 +101,9 @@
         vm.cols = [
             { field: "group", title: "Group", show: true, getValue: renderedSelect, splitBy: ";" },
             { field: "hostAlias", title: "Host Alias", show: true, getValue: DirectValue },
-            { field: "host", title: "Host", show: false, getValue: DirectValue },
-            { field: "server", title: "Server", show: false, getValue: DirectValue },
-            { field: "hostPath", title: "Host Path", show: false, getValue: DirectValue },
+            { field: "host", title: "Host", show: vm.Filter.hasOwnProperty("host"), getValue: DirectValue },
+            { field: "server", title: "Server", show: vm.Filter.hasOwnProperty("server"), getValue: DirectValue },
+            { field: "hostPath", title: "Host Path", show: vm.Filter.hasOwnProperty("hostPath"), getValue: DirectValue },
             { field: "objectName", title: "Object Name", show: true, getValue: DirectValue },
             { field: "displayName", title: "Display Name", show: true, getValue: DirectValue },
             { field: "alertState", title: "Alert State", show: true, getValue: renderedAlert },
@@ -52,20 +119,20 @@
             //},
             //{ field: "valueColor", title: "value Color", show: false, getValue: DirectValue },
             { field: "unit", title: "Unit", show: true, getValue: DirectValue },
-            { field: "fullName", title: "Full Name", show: false, getValue: DirectValue },
+            { field: "fullName", title: "Full Name", show: vm.Filter.hasOwnProperty("fullName"), getValue: DirectValue },
             { field: "monitorName", title: "Monitor Name", show: true, getValue: DirectValue },
-            { field: "ruleName", title: "Rule Name", show: false, getValue: DirectValue },
-            { field: "serviceName", title: "Service Name", show: false, getValue: DirectValue },
-            { field: "description", title: "Description", show: false, getValue: DirectValue },
+            { field: "ruleName", title: "Rule Name", show: vm.Filter.hasOwnProperty("ruleName"), getValue: DirectValue },
+            { field: "serviceName", title: "Service Name", show: vm.Filter.hasOwnProperty("serviceName"), getValue: DirectValue },
+            { field: "description", title: "Description", show: vm.Filter.hasOwnProperty("description"), getValue: DirectValue },
             //{ field: "modificationTimeDisplay", title: "Modification Time Display", show: false, getValue: DirectValue },
             { field: "modificationTime", title: "Modification Time", show: true, getValue: DirectValue },
             { field: "updateTime", title: "Update Time", show: true, getValue: DirectValue },
-            { field: "owner", title: "Owner", show: false, getValue: DirectValue },
-            { field: "location", title: "Location", show: false, getValue: DirectValue },
-            { field: "sourceConnector", title: "Connector ID", show: false, getValue: DirectValue },
-            { field: "inMaintenance", title: "In Maintenance", show: false, getValue: DirectValue },
-            { field: "isAvailable", title: "Is Available", show: false, getValue: DirectValue },
-            { field: "url", title: "Url", show: false, getValue: renderedUrl },
+            { field: "owner", title: "Owner", show: vm.Filter.hasOwnProperty("owner"), getValue: DirectValue },
+            { field: "location", title: "Location", show: vm.Filter.hasOwnProperty("location"), getValue: DirectValue },
+            { field: "sourceConnector", title: "Connector ID", show: vm.Filter.hasOwnProperty("sourceConnector"), getValue: DirectValue },
+            { field: "inMaintenance", title: "In Maintenance", show: vm.Filter.hasOwnProperty("inMaintenance"), getValue: DirectValue },
+            { field: "isAvailable", title: "Is Available", show: vm.Filter.hasOwnProperty("isAvailable"), getValue: DirectValue },
+            { field: "url", title: "Url", show: vm.Filter.hasOwnProperty("url"), getValue: renderedUrl },
             //"isHidden": true,
             //"visibility": "Collapsed",
             //"opacity": 0,
