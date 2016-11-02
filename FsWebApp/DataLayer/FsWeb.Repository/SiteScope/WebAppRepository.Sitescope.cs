@@ -129,12 +129,12 @@ namespace FsWeb.Repository
         {
             try
             {
-                if (DbContext.Database.Connection.State != ConnectionState.Open
-                    && DbContext.Database.Connection.State != ConnectionState.Connecting)
+                if (DataContext.Database.Connection.State != ConnectionState.Open
+                    && DataContext.Database.Connection.State != ConnectionState.Connecting)
                 {
-                    DbContext.Database.Connection.Open();
+                    DataContext.Database.Connection.Open();
                 }
-                if (DbContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
                 {
                     //todo: property change.
                     var query = DataContext.SitescopeConnectorConfigurations;
