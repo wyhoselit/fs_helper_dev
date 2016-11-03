@@ -27,7 +27,7 @@ namespace FsWeb.Repository.Scom.Helpers
         {
             return AsyncHelper.RunSync(() => GetDbHealthStateListAsync(config, webRepo));
         }
-
+        [Obsolete("Use GetAllScomHealthState")]
         public static async Task<FsDbHealthStateList> GetDbHealthStateListAsync(
             this ScomConnectorConfiguration config,
             IWebAppRepository webAppRepo)

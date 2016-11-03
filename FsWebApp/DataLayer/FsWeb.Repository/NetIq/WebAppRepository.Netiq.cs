@@ -33,25 +33,25 @@ namespace FsWeb.Repository
                 //    }
                 //}
 
-
-                if (_allNetiqConnectorConfigurations.Any(s => s.Id == config.Id))
+                lock (_allNetiqConnectorConfigurations)
                 {
-                    lock (_allNetiqConnectorConfigurations)
+                    //http://stackoverflow.com/questions/14729239/i-have-list-of-objects-how-update-only-single-item-using-linq-in-c-which-has-p
+                    var toUpdate = _allNetiqConnectorConfigurations
+                        .SingleOrDefault(s => s.Id == config.Id);
+                    if (toUpdate == null)
                     {
-                        //modify
-                        _allNetiqConnectorConfigurations.Where(w => w.Id == config.Id).
-                            Select(s =>
-                            {
-                                s.CopyPropertiesFrom(config);
-                                return s;
-                            });
-                    }
-                }
-                else
-                {
-                    lock (_allNetiqConnectorConfigurations)
-                    {
+                        //Logger.Debug($"UpdateAllConfigurationInMemory: A{config.ToJson()}");
                         _allNetiqConnectorConfigurations.Add(config);
+                    }
+                    else
+                    {
+                        //Logger.Debug($"UpdateAllConfigurationInMemory: Before update: {toUpdate.ToJson()}");
+                        //Logger.Debug($"UpdateAllConfigurationInMemory: toupdate: {config.ToJson()}");
+                        //modify
+                        toUpdate.CopyPropertiesFrom(config);
+
+                        //Logger.Debug(
+                        //    $"UpdateAllConfigurationInMemory: After update: {_allNetiqConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id).ToJson()}");
                     }
                 }
             }
@@ -59,6 +59,8 @@ namespace FsWeb.Repository
             {
                 Logger.Error("UpdateAllConfiguration: NetIQ Error", exp);
             }
+            //Logger.Debug($"UpdateAllConfigurationInMemory: Current {_allNetiqConnectorConfigurations.ToJson()}");
+
             return _allNetiqConnectorConfigurations
                 .SingleOrDefault(s => s.Id == config.Id) ?? new NetiqConnectorConfiguration();
         }

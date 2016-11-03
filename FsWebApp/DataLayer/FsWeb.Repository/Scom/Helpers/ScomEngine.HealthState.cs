@@ -21,7 +21,7 @@ namespace FsWeb.Repository.Scom.Helpers
         {
             return await GetAllScomHealthStateAsync(new List<ScomHealthStateDataFilter>());
         }
-
+        [Obsolete("Call: GetScomHealthStateFromSqLite")]
         public async Task<FsDbHealthStateList> GetAllScomHealthStateAsync(List<ScomHealthStateDataFilter> filters)
         {
             var returnData = await _cacheMemory.GetAsync(

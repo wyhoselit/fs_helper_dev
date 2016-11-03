@@ -22,24 +22,17 @@ namespace FsWeb.Repository
         {
             try
             {
-                if (_allScomConnectorConfigurations.Any(s => s.Id == config.Id))
+                lock (_allScomConnectorConfigurations)
                 {
-                    lock (_allScomConnectorConfigurations)
-                    {
-                        //modify
-                        _allScomConnectorConfigurations.Where(w => w.Id == config.Id).
-                            Select(s =>
-                            {
-                                s.CopyPropertiesFrom(config);
-                                return s;
-                            });
-                    }
-                }
-                else
-                {
-                    lock (_allScomConnectorConfigurations)
+                    var toUpdate = _allScomConnectorConfigurations
+                        .SingleOrDefault(s => s.Id == config.Id);
+                    if (toUpdate == null)
                     {
                         _allScomConnectorConfigurations.Add(config);
+                    }
+                    else
+                    {
+                        toUpdate.CopyPropertiesFrom(config);
                     }
                 }
             }

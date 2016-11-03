@@ -127,7 +127,7 @@ namespace FsWeb.Repository.Helpers
         {
             return _cacheData.GetOrSet(() => perfList.Filter(filter), filter, _configuration.CacheRepoTime);
         }
-
+        [Obsolete("UpdateFsDbPerformanceAsync")]
         public async Task<FsDbPerformanceList> GetFsDbPerformanceUpdateAsync()
         {
             await semaphoreSlimPerformance.WaitAsync();
@@ -171,7 +171,7 @@ namespace FsWeb.Repository.Helpers
             }
             return _lastFsDbPerformanceList;
         }
-
+        [Obsolete("Use GetFsDbPerformanceAsync")]
         public async Task<FsDbPerformanceList> GetFsDbPerformanceFromSqliteCacheAsync()
         {
             try

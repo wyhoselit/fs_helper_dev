@@ -18,34 +18,17 @@ namespace FsWeb.Repository
         {
             try
             {
-                //if (!_allNetiqConnectorConfigurations.Any())
-                //{
-                //    //empty all from db;
-                //    var query = DbContext.NetiqConnectorConfigurations.ToList();
-                //    if (query.IsNotNull())
-                //    {
-                //        _allNetiqConnectorConfigurations.AddRange(query);
-                //    }
-                //}
-
-                if (_allSitescopeConnectorConfigurations.Any(s => s.Id == config.Id))
+                lock (_allSitescopeConnectorConfigurations)
                 {
-                    lock (_allSitescopeConnectorConfigurations)
-                    {
-                        //modify
-                        _allSitescopeConnectorConfigurations.Where(w => w.Id == config.Id).
-                            Select(s =>
-                            {
-                                s.CopyPropertiesFrom(config);
-                                return s;
-                            });
-                    }
-                }
-                else
-                {
-                    lock (_allSitescopeConnectorConfigurations)
+                    var toUpdate = _allSitescopeConnectorConfigurations
+                        .SingleOrDefault(s => s.Id == config.Id);
+                    if (toUpdate == null)
                     {
                         _allSitescopeConnectorConfigurations.Add(config);
+                    }
+                    else
+                    {
+                        toUpdate.CopyPropertiesFrom(config);
                     }
                 }
             }

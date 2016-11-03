@@ -34,7 +34,7 @@ namespace FsWeb.WebApp
     internal class Program
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private static readonly Version Version = Assembly.GetEntryAssembly().GetName().Version;
+        private static readonly Version Version = typeof(Program).Assembly.GetName().Version;
         #region for cmd
 
         [DllImport("kernel32.dll", SetLastError = true)]

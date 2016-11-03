@@ -30,7 +30,8 @@ namespace FsWeb.Repository.Netiq.Helpers
             return new NetiqConfiguration
             {
                 NetiqDb = dbSetting,
-               CacheDatabaseTime = TimeSpan.FromMinutes(config.CacheDatabaseMinute)
+               CacheDatabaseTime = TimeSpan.FromMinutes(config.CacheDatabaseMinute),
+               OutdateHours = config.OutdateHours
             };
         }
 

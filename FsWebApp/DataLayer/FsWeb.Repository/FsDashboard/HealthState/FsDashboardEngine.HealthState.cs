@@ -14,7 +14,8 @@ namespace FsWeb.Repository.Helpers
     
 
     #endregion
-
+   
+    
     public partial class FsDashboardEngine
     {
         private readonly SemaphoreSlim semaphoreSlimHealthState = new SemaphoreSlim(1);
@@ -23,6 +24,7 @@ namespace FsWeb.Repository.Helpers
         /// <summary>
         ///     Gets the get all fs db health state list.
         /// </summary>
+        [Obsolete("Use FsDashboardRepository.GetAllFsDbHealthStateList")]
         public FsDbHealthStateList GetAllFsDbHealthStateList
         {
             get

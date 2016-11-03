@@ -15,7 +15,6 @@ using System.Reflection;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsDashboard.Model;
-using FsDashboard.Model.ViewModel;
 using FsWeb.Repository.Helpers.FsDashboard;
 using FSHelper.Repo.SqLite;
 using log4net;
@@ -30,6 +29,7 @@ namespace FsWeb.Repository.Helpers
     /// <summary>
     ///     The fs dashboard engine.
     /// </summary>
+    [Obsolete("Direct from FsDashboardRepository")]
     public partial class FsDashboardEngine
     {
         /// <summary>
@@ -107,7 +107,7 @@ namespace FsWeb.Repository.Helpers
             cacheInfo.AddRange(
                 _cacheData.CacheStatus()
                 );
-            return cacheInfo.OrderBy(o => o.DataId) .ToList();
+            return cacheInfo.OrderBy(o => o.DataId).ToList();
         }
 
         public List<CacheInformation> CleanCache()

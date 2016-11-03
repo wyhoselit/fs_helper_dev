@@ -26,6 +26,7 @@ namespace FsHelper.Netiq.Model
         private TimeSpan _cacheDbTime;
 
         private DbSetting _netiqDb = new DbSetting();
+        private double _outedateHours;
 
         public NetiqConfiguration()
             : this(new DbSetting())
@@ -76,6 +77,19 @@ namespace FsHelper.Netiq.Model
                 SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value);
             }
         }
+
+        public double OutdateHours
+        {
+            get
+            {
+                return _outedateHours;
+            }
+            set
+            {
+                SetPropertyField("OutdateHours", ref _outedateHours, value);
+            }
+        }
+
 
         public string CacheFolder
         {

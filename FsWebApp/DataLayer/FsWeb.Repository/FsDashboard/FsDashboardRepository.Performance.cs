@@ -1,0 +1,83 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsDashboard.Model.ViewModel;
+using FsWeb.Repository.FsDashboard.Performance;
+
+namespace FsWeb.Repository
+{
+
+    #region
+
+    #endregion
+
+    public partial class FsDashboardRepository
+    {
+        public FsDbPerformanceList GetAllFsDbPerformanceList
+        {
+            get { return AsyncHelper.RunSync(() => GetFsDbPerformanceAsync()); }
+        }
+
+        public TopNPerfAnalysisView GetTopNPerformanceAnalysisView()
+        {
+            var perfList = GetAllFsDbPerformanceList;
+            return perfList.ToTopNPerfAnalysisView();
+        }
+
+        public TopNPerfAnalysisView GetTopNPerformanceAnalysisView(FsDbPerformanceFilter filter)
+        {
+            var perfList = FsDbPerformanceFilter(filter);
+            return perfList.ToTopNPerfAnalysisView();
+        }
+
+        public TopNPerfAnalysisView GetTopNPerformanceAnalysisView(List<FsDbPerformanceFilter> filters)
+        {
+            var perfList = FsDbPerformanceFilter(filters);
+            return perfList.ToTopNPerfAnalysisView();
+        }
+
+        public List<FsPerformanceView> GetFsPerformanceViews()
+        {
+            return GetAllFsDbPerformanceList.ToFsPerformanceViews();
+        }
+
+        public List<FsPerformanceView> GetFsPerformanceViews(FsDbPerformanceFilter filter)
+        {
+            return FsDbPerformanceFilter(filter).ToFsPerformanceViews();
+        }
+
+        public List<FsPerformanceView> GetFsPerformanceViews(List<FsDbPerformanceFilter> filters)
+        {
+            return FsDbPerformanceFilter(filters).ToFsPerformanceViews();
+        }
+
+        public FsDbPerformanceList FsDbPerformanceFilter(FsDbPerformanceFilter filter)
+        {
+            return FsDbPerformanceFilter(new List<FsDbPerformanceFilter> {filter});
+        }
+
+        public FsDbPerformanceList FsDbPerformanceFilter(List<FsDbPerformanceFilter> filters)
+        {
+            return _cacheData.GetOrSet(
+                () =>
+                {
+                    var perfList = GetAllFsDbPerformanceList;
+
+                    foreach (var filter in filters)
+                    {
+                        perfList = perfList.Filter(filter);
+                        perfList.ApplyFormula(filter.Formula);
+                    }
+                    if (!perfList.Any())
+                    {
+                        Logger.Warn("FsDbPerformanceFilter: No data found?".Add(filters.ToJsonNullIgnore()));
+                    }
+
+                    return perfList;
+                },
+                GetType().FullName + filters.ToJsonNullIgnore(),
+                _configuration.CacheRepoTime);
+        }
+    }
+}

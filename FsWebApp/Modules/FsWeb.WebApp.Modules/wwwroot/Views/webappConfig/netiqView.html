@@ -42,7 +42,7 @@
                     <tr>
                         <th></th>
                         <th colspan="2" class="text-center">Collect</th>
-                        <th colspan="7" class="text-center"> Server Setting</th>
+                        <th colspan="8" class="text-center"> Server Setting</th>
                         <th></th>
                         <th></th>
                     </tr>
@@ -58,6 +58,8 @@
                         <th>Username</th>
 
                         <th>Cache in Minutes</th>
+
+                        <th>Data Outdate Hours</th>
                         <th># of Retry</th>
                         <th>Update Time</th>
                         <th></th>
@@ -80,6 +82,7 @@
                         <td>{{config.netiqDbIntegratedSerurity}}</td>
                         <td>{{config.netiqDbUsername}}</td>
                         <td>{{config.cacheDatabaseMinute}}</td>
+                        <td>{{config.outdateHours}}</td>
                         <td>{{config.numberOfRetry}}</td>
                         <td>{{config.lastUpdateTime | date:'MM-dd HH:mm'}}</td>
                         <td>
@@ -96,4 +99,3 @@
         </div>
     </div>
 </div>
-

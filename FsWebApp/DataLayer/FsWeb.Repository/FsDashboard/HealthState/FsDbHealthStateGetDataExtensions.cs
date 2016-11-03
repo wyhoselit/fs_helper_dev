@@ -66,6 +66,9 @@ namespace FsWeb.Repository.FsDashboard.HealthState
         {
             try
             {
+
+                //todo: move to parallel
+                //http://stackoverflow.com/questions/19102966/parallel-foreach-vs-task-run-and-task-whenall
                 var allTask = new List<Task<FsDbHealthStateList>>();
 
                 var dataList = new FsDbHealthStateList();

@@ -1,4 +1,6 @@
-﻿namespace FsWeb.Repository
+﻿using System.Threading.Tasks;
+
+namespace FsWeb.Repository
 {
     #region
 
@@ -12,6 +14,8 @@
 
     public partial interface IFsDashboardRepository
     {
+        Task<FsDbPerformanceList> GetFsDbPerformanceAsync();
+
         TopNPerfAnalysisView GetTopNPerformanceAnalysisView();
 
         TopNPerfAnalysisView GetTopNPerformanceAnalysisView(FsDbPerformanceFilter filter);

@@ -88,10 +88,15 @@
                     var job = DataContext.Jobs;
                     var timezone = DataContext.VTimezones;
 
+                var outdateHours = DateTime.UtcNow.AddHours(- _netiqConfiguration.OutdateHours).DateTimeToUnixTimestamp() ;
                     var s1 = 0x40;
                     var s2 = 0x08000000;
-
                     var dbPerfDataList = (from vdh in vDataHeader
+                                          where 
+                                          (_netiqConfiguration.OutdateHours <= 0 ||
+                                                vdh.ModificationTime <= outdateHours 
+                                           )
+
                                           join dh in dataHeader on vdh.DataID equals dh.DataID
                                           join jb in job on dh.JobID equals jb.JobID
                                           join obj in objects on dh.MCMachineObjID equals obj.ObjID
@@ -110,7 +115,10 @@
                                                       Object = obj,
                                                       VTimezone = tz
                                                   });
-                    var perfResult = await dbPerfDataList.ToListAsync();
+                //var querydebug = dbPerfDataList.ToString();
+
+                
+                var perfResult = await dbPerfDataList.ToListAsync();
 
                     var perfDataViews = perfResult.ToNetiqPerformanceDataViews();
 
@@ -132,12 +140,14 @@
                         return perfDataViews;
                     }
                 _repoOperationStatus.Add($"GetAllPerformanceDataViewsFromDbAsync no Data Return");
-                Logger.Info("Cannot Get data from db.".Add(_netiqConfiguration.ToJsonNullIgnore()));
+                Logger.Info($"Cannot Get data from db: {_netiqConfiguration.ToJsonNullIgnore()}");
+                //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: {querydebug}");
+                Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: outdate: {outdateHours}");
                 }
                 catch (Exception ex)
                 {
                 _repoOperationStatus.Add("Get NetIQ Db Error", ex);
-                    Logger.Error("Get NetIQ Db Error".Add(_netiqConfiguration.ToJsonNullIgnore()), ex);
+                    Logger.Error("Get NetIQ Db Error : _netiqConfiguration.ToJsonNullIgnore()", ex);
                 }
 
                 return null;

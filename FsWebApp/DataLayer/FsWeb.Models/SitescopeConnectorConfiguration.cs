@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Foreshow.Helper;
 
 namespace FsWeb.Models
@@ -82,22 +83,44 @@ namespace FsWeb.Models
             get { return _collectHealthState; }
             set { SetPropertyField("CollectHealthState", ref _collectHealthState, value); }
         }
-
+        //Connection Status
+        [NotMapped]
         public DateTime LastUpdateTime
         {
             get { return _lastUpdateTime; }
             set { SetPropertyField("LastUpdateTime", ref _lastUpdateTime, value); }
         }
+        
 
+        [NotMapped]
         public int NumberOfStatus { get; set; }
+
+        [NotMapped]
         public DateTime LastStatusTime { get; set; }
+        [NotMapped]
+        public DateTime CacheStatusTime { get; set; }
+
+        [NotMapped]
         public int NumberOfPerformance { get; set; }
+        [NotMapped]
         public DateTime LastPerformanceTime { get; set; }
+        [NotMapped]
+        public DateTime CachePerformanceTime { get; set; }
+
+        [NotMapped]
         public int NumberOfAlert { get; set; }
+        [NotMapped]
         public DateTime LastAlertTime { get; set; }
+        [NotMapped]
+        public DateTime CacheAlertTime { get; set; }
+
+        [NotMapped]
         public int NumberOfRetry { get; set; }
+        [NotMapped]
         public bool CanConnect { get; set; }
+        [NotMapped]
         public string Message { get; set; }
+        [NotMapped]
         public string ExceptionMessage { get; set; }
 
         #region PropertyChanged

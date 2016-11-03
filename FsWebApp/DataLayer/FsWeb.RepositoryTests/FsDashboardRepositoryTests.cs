@@ -31,13 +31,13 @@ namespace FsWeb.Repository.Tests
 
         private static IFsDashboardRepository _fsDashboardRepo;
 
-        //[TestInitialize]
+        [TestInitialize]
         public void TestInitSetup()
         {
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
             if (File.Exists(dbPath))
             {
-                File.Delete(dbPath);
+                //File.Delete(dbPath);
             }
             _webAppRepo = new WebAppRepository(dbPath);
 
@@ -59,14 +59,24 @@ namespace FsWeb.Repository.Tests
             //                          };
             //_webAppRepo.SaveNagiosConfiguration(nagiosConnector);
             var scomConnector = new ScomConnectorConfiguration
-                                    {
-                                        Active = true,
-                                        ScomDbDataSource = ".",
-                                        ScomDbDatabase = "OperationsManagerTrend",
-                                        ScomDbIntegratedSerurity = false,
-                                        ScomDbUsername = "dashboard",
-                                        ScomDbPassword = "dashboard"
-                                    };
+            {
+                Active = false,
+                ScomDbDataSource = "10.2.10.20",
+                ScomDbDatabase = "OperationsManager",
+                ScomDbIntegratedSerurity = false,
+                ScomDbUsername = "dashboard",
+                ScomDbPassword = "dashboard"
+            };
+            _webAppRepo.SaveScomConnectorConfig(scomConnector);
+            scomConnector = new ScomConnectorConfiguration
+            {
+                Active = false,
+                ScomDbDataSource = "10.2.10.20",
+                ScomDbDatabase = "OperationsManagerTp",
+                ScomDbIntegratedSerurity = false,
+                ScomDbUsername = "dashboard",
+                ScomDbPassword = "dashboard"
+            };
             _webAppRepo.SaveScomConnectorConfig(scomConnector);
 
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
@@ -116,11 +126,25 @@ namespace FsWeb.Repository.Tests
             Assert.AreEqual(true, "true".Convert<bool>(), "true".Convert<bool>().ToJson());
             Assert.AreEqual(true, "1".Convert<bool>(), "1".Convert<bool>().ToJson());
             Assert.AreEqual(true, "100".Convert<bool>(), "100".Convert<bool>().ToJson());
-           
+
             Assert.AreEqual(false, "False".Convert<bool>(), "False".Convert<bool>().ToJson());
             Assert.AreEqual(false, "false".Convert<bool>(), "false".Convert<bool>().ToJson());
             Assert.AreEqual(false, "0".Convert<bool>(), "0".Convert<bool>().ToJson());
-           
+
+        }
+
+        [TestMethod()]
+        public async Task GetAllScomHealthStateTest()
+        {
+            var scomHealthState = await _fsDashboardRepo.GetFsDbHealthStateAsync();
+
+            Assert.AreNotEqual(0, scomHealthState.Count);
+
+            Console.WriteLine($"Number of data: {scomHealthState.Count}");
+            foreach (var healthstate in scomHealthState.Take(10))
+            {
+                Console.WriteLine(healthstate.ToJson());
+            }
         }
     }
 }

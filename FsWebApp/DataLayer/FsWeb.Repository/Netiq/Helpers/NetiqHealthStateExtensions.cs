@@ -33,8 +33,6 @@ namespace FsWeb.Repository.Netiq.Helpers
                 var dataList = new FsDbHealthStateList();
                 if (config.IsComplete)
                 {
-                    
-                    //Dont save to sqlite.
                     var netiqConfig = config.ToNetiqConfiguration();
                     
                     var engine = new NetiqEngine(netiqConfig);

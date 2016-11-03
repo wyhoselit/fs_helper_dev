@@ -1,4 +1,6 @@
-﻿namespace FsWeb.Repository
+﻿using System.Threading.Tasks;
+
+namespace FsWeb.Repository
 {
     #region
 
@@ -11,6 +13,8 @@
 
     public partial interface IFsDashboardRepository
     {
+        Task<FsDbHealthStateList> GetFsDbHealthStateAsync();
+
         TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView();
 
         TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView(FsDbHealthStateFilter filter);

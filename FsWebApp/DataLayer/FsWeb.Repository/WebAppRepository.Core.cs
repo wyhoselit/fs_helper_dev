@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Data;
 using System.Data.SQLite;
 using System.IO;
@@ -21,7 +22,6 @@ namespace FsWeb.Repository
         //private static readonly InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         private static WebAppRepositoryConfig _configuration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        public static int RequiredDatabaseVersion = 1;
         private readonly IAmbientDbContextLocator _ambientDbContextLocator;
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
@@ -57,7 +57,18 @@ namespace FsWeb.Repository
                 );
             // AutoMapperConfiguration.Configuration();
             _configuration = configuration;
+            //_scomConfiguration.PropertyChanged += _scomConfiguration_PropertyChanged;
+            _configuration.PropertyChanged += _configuration_PropertyChanged;
+
+            //Default current Version
+            DataContext.SchemaInfoes.Add(
+                new SchemaInfo { Version = 2 });
             DbMigrate();
+        }
+
+        private void _configuration_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            //throw new NotImplementedException();
         }
 
         private void DbMigrate()
@@ -74,7 +85,8 @@ namespace FsWeb.Repository
                     currentVersion = schemaInfo.Max(x => x.Version);
                 }
                 var sqliteHelper = new WebAppContextHelper();
-                while (currentVersion < RequiredDatabaseVersion)
+                Logger.Debug($"Required Database Version: {WebAppContextHelper.RequiredDatabaseVersion}");
+                while (currentVersion < WebAppContextHelper.RequiredDatabaseVersion)
                 {
                     Logger.DebugFormat("DbMigrate: Run current Ver: {0}", currentVersion);
                     currentVersion++;
@@ -102,7 +114,7 @@ namespace FsWeb.Repository
             {
                 lock (CacheLockObject)
                 {
-                    var opStatus = new OperationStatus { Status = true };
+                    var opStatus = new OperationStatus {Status = true};
                     if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
                     {
                         opStatus.RecordsAffected = DataContext.SaveChanges();
@@ -120,7 +132,6 @@ namespace FsWeb.Repository
                 Logger.Error("WebAppRepo.SaveDbChanges: Error", exp);
                 return OperationStatus.CreateFromException("SaveDbChanges: Error", exp);
             }
-           
         }
 
         public WebAppRepositoryConfig Configuration => _configuration;

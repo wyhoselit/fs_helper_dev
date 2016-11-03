@@ -24,33 +24,17 @@ namespace FsWeb.Repository
         {
             try
             {
-                //if(!_allNagiosConnectorConfigurations.Any())
-                //{
-                //    //empty
-                //    var query = DbContext.NagiosConfigurations.ToList();
-                //    if (query.IsNotNull())
-                //    {
-                //        _allNagiosConnectorConfigurations.AddRange(query);
-                //    }
-                //}
-                if (_allNagiosConnectorConfigurations.Any(s => s.Id == config.Id))
+                lock (_allNagiosConnectorConfigurations)
                 {
-                    lock (_allNagiosConnectorConfigurations)
-                    {
-                        //modify
-                        _allNagiosConnectorConfigurations.Where(w => w.Id == config.Id).
-                            Select(s =>
-                            {
-                                s.CopyPropertiesFrom(config);
-                                return s;
-                            });
-                    }
-                }
-                else
-                {
-                    lock (_allNagiosConnectorConfigurations)
+                    var toUpdate = _allNagiosConnectorConfigurations
+                        .SingleOrDefault(s => s.Id == config.Id);
+                    if (toUpdate == null)
                     {
                         _allNagiosConnectorConfigurations.Add(config);
+                    }
+                    else
+                    {
+                        toUpdate.CopyPropertiesFrom(config);
                     }
                 }
             }

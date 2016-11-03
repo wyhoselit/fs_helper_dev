@@ -21,7 +21,7 @@ namespace FsHelper.Twm.Repository
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static readonly object CacheLockObject = new object();
         private static TwmContactConfiguration _configuration;
-        public static readonly Version Version = Assembly.GetEntryAssembly().GetName().Version;
+        public static readonly Version Version = typeof(TwmRepository).Assembly.GetName().Version;
         /// <summary>
         ///     The _cache data.
         /// </summary>
