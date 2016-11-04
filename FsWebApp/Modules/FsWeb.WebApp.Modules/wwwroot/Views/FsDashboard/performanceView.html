@@ -126,6 +126,7 @@
                     </ul>
                 </div>
 
+
             </div>
             <!-- /.box-body -->
         </div>
@@ -185,7 +186,178 @@
                         </a>
                     </div>
 
+
                 </div>
+                <div class="box box-default collapsed-box">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Column Mapping</h3>
+
+                        <div class="box-tools pull-right">
+                            <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                                <i class="fa fa-plus"></i>
+                            </button>
+                        </div>
+                        <!-- /.box-tools -->
+                    </div>
+                    <!-- /.box-header -->
+                    <div class="box-body" style="display: none;">
+
+                        <table class="table table-striped">
+                            
+                                <tr>
+                                    <th >FsDashboard</th>
+                                <th>Scom</th>
+                                <th>NetIq</th>
+                                <th>Nagios</th>
+                                <th>Sitescope</th>
+                            </tr>
+                            <tbody>
+                            <tr>
+                                <td>Guid</td>
+                                <td>[ManagedEntityId]</td>
+                                <td>NetIq</td>
+                                <td>Nagios</td>
+                                <td>Sitescope</td>
+                            </tr>
+                                <tr>
+                                    <td>DataId</td>
+                                    <td>Scom</td>
+                                    <td>[DataId?0]</td>
+                                    <td>Nagios</td>
+                                    <td>Sitescope</td>
+                                </tr>
+                            <tr>
+                                <td>Group</td>
+                                <td>[GroupDisplayName]</td>
+                                <td>[VIews]</td>
+                                <td>[HostGroup]</td>
+                                <td>[GroupName]</td>
+                            </tr>
+                            <tr>
+                                <td>Host/Server</td>
+                                <td>[TopLevelHostDisplayName]</td>
+                                <td>[MachineName]</td>
+                                <td>[HostDisplayName]</td>
+                                <td>[MonitorTargetName]</td>
+                            </tr>
+                            <tr>
+                                <td>HostAlias</td>
+                                <td>[TopLevelHostDisplayName]</td>
+                                <td>[MachineName]</td>
+                                <td>[HostAlias]</td>
+                                <td>[MonitorTargetName]</td>
+                            </tr>
+                            <tr>
+                                <td>HostPath</td>
+                                <td>[EntityPath]</td>
+                                <td>[MachineName];[ServerName]</td>
+                                <td>Nagios</td>
+                                <td>[MonitorName];[MonitorTargetName]</td>
+                            </tr>
+                            <tr>
+                                <td>DisplayName</td>
+                                <td>[EntityDisplayName]</td>
+                                <td>[MachineName];[ModLegend]</td>
+                                <td>[HostAlias] [ServiceDisplayName] [NagiosPerfValue.Description]</td>
+                                <td>[MonitorName];[MonitorTargeName]</td>
+                            </tr>
+                            <tr>
+                                <td>FullName</td>
+                                <td>[EntityFullName]</td>
+                                <td>[MachineName];[ServerName?];[KsLegend]</td>
+                                <td>[HostDisplayName]$[HostAddress]$[PerfValue.Description]</td>
+                                <td>[MonitorTargetName];[MonitorTargetIp];[MonitorName]</td>
+                            </tr>
+                            <tr>
+                                <td>MonitorName/RuleName/ServiceName</td>
+                                <td>[RuleDisplayName]</td>
+                                <td>[KsLegend]</td>
+                                <td>[ServiceDisplayname]</td>
+                                <td>[MonitorName];[MonitorType]</td>
+                            </tr>
+                            <tr>
+                                <td>Description</td>
+                                <td>[EntityFullName] [RuleDescription]</td>
+                                <td>[]</td>
+                                <td>[ServicePerfData] [ServiceOutput]</td>
+                                <td>Sitescope</td>
+                            </tr>
+                            <tr>
+                                <td>ModificationTime</td>
+                                <td>[LastModified]</td>
+                                <td>[ModificationTime]</td>
+                                <td>[StatusUpdateTime]</td>
+                                <td>[UpdateTime]</td>
+                            </tr>
+                            <tr>
+                                <td>UpdateTime</td>
+                                <td>[DateTime.Now]</td>
+                                <td>[DateTime.Now]</td>
+                                <td>[DateTime.Now]</td>
+                                <td>[DateTime.Now]</td>
+                            </tr>
+                            <tr>
+                                <td>InMaintenance</td>
+                                <td>[EntityInMaintenanceMode]</td>
+                                <td>[InMaintenanceMode]</td>
+                                <td>Nagios</td>
+                                <td>Sitescope</td>
+                            </tr>
+                            <tr>
+                                <td>IsAvailable</td>
+                                <td>[EntityIsAvailable]</td>
+                                <td>[JobStatus (running)]</td>
+                                <td>Nagios</td>
+                                <td>Sitescope</td>
+                            </tr>
+                                <tr>
+                                    <td>AlertState</td>
+                                    <td>[EntityHealthState]</td>
+                                    <td>NetIq</td>
+                                    <td>[ServiceCurrentState (0:Online)]</td>
+                                    <td>Sitescope</td>
+                                </tr>
+                            <tr>
+                                <td>Value</td>
+                                <td>[LastSampledValue]</td>
+                                <td>[LastValue?-1]</td>
+                                <td>[PerfValue.Amount]</td>
+                                <td>[value (Not Double: -9999)]</td>
+                            </tr>
+                            <tr>
+                                <td>RawData</td>
+                                <td>Scom</td>
+                                <td>NetIq</td>
+                                <td>[RawData]</td>
+                                <td>Sitescope</td>
+                            </tr>
+                            <tr>
+                                <td>ObjectName</td>
+                                <td>[ObjectName];[CounterName];[InstanceName]</td>
+                                <td>[ObjectName]</td>
+                                <td>[PerfValue.Description]</td>
+                                <td>[CounterName][;value (Not Double)]</td>
+                            </tr>
+                            <tr>
+                                <td>Unit</td>
+                                <td>scom</td>
+                                <td>[Unit]</td>
+                                <td>[PerfValue.Unit]</td>
+                                <td>Sitescope</td>
+                            </tr>
+                            <tr>
+                                <td>Url</td>
+                                <td>[ScomConfig.Url]</td>
+                                <td>NetIq</td>
+                                <td>Nagios</td>
+                                <td>Sitescope</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- /.box-body -->
+                </div>
+
                 <!-- /.box-body -->
             </div>
             <!-- /.box -->
@@ -204,10 +376,6 @@
 
 
     </div>
-    <!-- /.box-body -->
-    <!-- Loading (remove the following to stop the loading)-->
-    <!--<div class="overlay">
-        <i class="fa fa-refresh fa-spin"></i>
-    </div>-->
-    <!-- end loading -->
+
+
 </div>
