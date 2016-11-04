@@ -60,7 +60,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
             // Logger.Debug("GetAllFsDbHealthStateFromRepo:" + healthStateList.Count);
             return healthStateList;
         }
-
+        [Obsolete("Please use: GetFsDbHealthStateAsync();")]
         public static async Task<FsDbHealthStateList> GetAllFsDbHealthStateFromRepoAsync(
             this IWebAppRepository webAppRepo)
         {

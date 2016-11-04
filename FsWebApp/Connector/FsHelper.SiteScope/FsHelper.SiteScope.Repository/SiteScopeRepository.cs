@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Reflection;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using FsHelper.SiteScope.Model;
 using FsHelper.SiteScope.Repository.SiteScopeDataApi;
 using log4net;
@@ -21,6 +22,9 @@ namespace FsHelper.SiteScope.Repository
 
         private TimeSpan _cacheTimeSpan;
 
+        private static OperationStatus _repoOperationStatus = new OperationStatus { Status = true };
+
+        public OperationStatus RepoOperationStatus { get; }
 
         public SiteScopeRepository()
             : this(new SiteScopeConfiguration())

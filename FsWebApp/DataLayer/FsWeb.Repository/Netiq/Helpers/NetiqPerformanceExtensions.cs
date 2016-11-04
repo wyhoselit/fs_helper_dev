@@ -109,6 +109,7 @@ namespace FsWeb.Repository.Netiq.Helpers
             NetiqConfiguration config)
         {
             var isSernameSame = perfView.ServerName.Equals(perfView.MachineName);
+            //update performanceView.html
             //var isKsSame = view.ModKSName.Equals(view.RawKSName);
             return new FsDbPerformance
             {

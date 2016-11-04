@@ -14,6 +14,8 @@ namespace FsWeb.Repository
 
     public partial interface IFsDashboardRepository
     {
+        Task UpdateFsDbPerformanceAsync();
+
         Task<FsDbPerformanceList> GetFsDbPerformanceAsync();
 
         TopNPerfAnalysisView GetTopNPerformanceAnalysisView();

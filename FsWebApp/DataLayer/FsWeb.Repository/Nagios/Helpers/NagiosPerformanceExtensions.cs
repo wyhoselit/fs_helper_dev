@@ -123,6 +123,7 @@
             this NagiosServicePerformanceRawView perfRawView,
             NagiosConfiguration config)
         {
+            //update performanceView.html
             return new FsDbPerformance
                        {
                            Group = perfRawView.HostGroup,

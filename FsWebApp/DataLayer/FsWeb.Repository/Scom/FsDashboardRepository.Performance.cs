@@ -53,41 +53,17 @@ namespace FsWeb.Repository
             if (autoUpdateCache)
             {
                 Logger.Debug("GetScomPerformanceFromSqLite: GetLast");
-                var cacheData = _sqLiteCache.GetLast(() => { return UpdateScomPerformance(config); }
+                var cacheData = _sqLiteCache.GetLast(() => { return UpdateScomPerformanceSqLite(config); }
                     , config.ConfigId()
                     );
                 return cacheData ?? data;
             }
 
-            return UpdateScomPerformance(config);
+            return UpdateScomPerformanceSqLite(config);
         }
 
-        public async Task<FsDbPerformanceList> UpdateAllScomPerformanceAsync()
-        {
-            var perfList = new FsDbPerformanceList();
-            var allConnectors = _webAppRepo
-                .GetAllScomConnectorConfigurations()
-                .Where(w => w.Active
-                            && w.CollectHealthState
-                            && (
-                                w.NumberOfRetry < 30
-                                || DateTime.Now.Subtract(w.LastUpdateTime).TotalMinutes >= 5 //wait 5min and try again
-                                )
-                )
-                .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                var data = UpdateScomPerformance(c);
-                lock (perfList)
-                {
-                    perfList.AddRange(data);
-                }
-            }));
 
-            return perfList;
-        }
-
-        public FsDbPerformanceList UpdateScomPerformance(ScomConnectorConfiguration config)
+        public FsDbPerformanceList UpdateScomPerformanceSqLite(ScomConnectorConfiguration config)
         {
             return _sqLiteCache.GetOrSet(() =>
             {
@@ -115,25 +91,24 @@ namespace FsWeb.Repository
                             config.ExceptionMessage = "";
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
-                                $"UpdateScomPerformance:{config.ConfigId()} Return {scomData.Count} cacheUntil: {config.CachePerformanceTime}");
+                                $"UpdateScomPerformanceSqLite: {config.ConfigId()} Return {scomData.Count} cacheUntil: {config.CachePerformanceTime}");
                             return scomData;
                         }
                         config.NumberOfPerformance = 0;
                         config.Message = "No Data Return.";
                         config.NumberOfRetry++;
-                        Logger.Warn("UpdateScomPerformance no data:" + config.ConfigId());
-                        Logger.Warn($"UpdateScomPerformance: Repo State: {repo.RepoOperationStatus.ToJson()}");
+                        Logger.Warn("UpdateScomPerformanceSqLite: no data:" + config.ConfigId());
+                        Logger.Warn($"UpdateScomPerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
                         config.Message += repo.RepoOperationStatus.Message;
                         config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
                         Logger.Debug(
-                            $"UpdateScomPerformance From {config.ConfigId()}: # {scomData?.Count} Memory Cache Until: {config.CacheStatusTime}");
+                            $"UpdateScomPerformanceSqLite: From {config.ConfigId()}: # {scomData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
                         return scomData;
                     }
                 }
                 catch (Exception exp)
                 {
-                    Logger.Error("UpdateScomPerformance: Error", exp);
                     config.LastUpdateTime = DateTime.Now;
                     config.NumberOfStatus = 0;
                     config.CanConnect = false;
@@ -141,7 +116,7 @@ namespace FsWeb.Repository
                     config.Message += "Exception: " + exp.Message;
                     config.ExceptionMessage += exp.Message;
 
-                    Logger.Error("UpdateScomPerformance Error." + config.ConfigId(), exp);
+                    Logger.Error("UpdateScomPerformanceSqLite: Error." + config.ConfigId(), exp);
                 }
 
                 return null;
@@ -149,6 +124,27 @@ namespace FsWeb.Repository
                 , config.ConfigId()
                 , _configuration.CacheRepoTime
                 );
+        }
+
+
+        public async Task UpdateAllScomPerformanceAsync()
+        {
+             var allConnectors = _webAppRepo
+                .GetAllScomConnectorConfigurations()
+                .Where(w => w.Active
+                            && w.CollectPerformance
+                            && (
+                                w.NumberOfRetry < 30
+                                || DateTime.Now.Subtract(w.LastUpdateTime).TotalMinutes >= 5 //wait 5min and try again
+                                )
+                )
+                .ToList();
+            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
+            {
+                 UpdateScomPerformanceSqLite(c);
+                
+            }));
+            
         }
     }
 }

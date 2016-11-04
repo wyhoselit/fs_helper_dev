@@ -12,6 +12,9 @@
 
     public interface INagiosRepository
     {
+
+        OperationStatus RepoOperationStatus { get; }
+
         NagiosServicePerformanceViews GetAllPerformanceData { get; }
 
         NagiosServiceStateViews GetAllServiceData { get; }

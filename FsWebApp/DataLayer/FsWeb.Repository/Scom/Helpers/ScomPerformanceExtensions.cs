@@ -115,7 +115,7 @@ namespace FsWeb.Repository.Scom.Helpers
             if (!config.ScomWebUrl.IsEmpty())
                 mPerfUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=PerformanceView&targetId=" + scomPerfView.ManagedEntityId;
 
-
+            //update performanceView.html
             return new FsDbPerformance
             {
                 Guid = scomPerfView.ManagedEntityId,

@@ -37,6 +37,10 @@ namespace FSHelper.Nagios.Repository
     /// </summary>
     public class NagiosRepository : RepositoryBase<NagiosDbContext>, INagiosRepository
     {
+        private static readonly OperationStatus _repoOperationStatus = new OperationStatus { Status = true };
+
+        public OperationStatus RepoOperationStatus => _repoOperationStatus;
+
         /// <summary>
         ///     The _nagios configuration.
         /// </summary>

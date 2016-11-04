@@ -21,10 +21,17 @@ namespace FsWeb.Repository
                         var allHealthState = new FsDbHealthStateList();
 
                         var scomHealthState =  GetAllScomHealthStateAsync();
+                        var netiqHealthState = GetAllNetIQHealthStateAsync();
+                        var nagiosHealthState = GetAllNagiosHealthStateAsync();
 
-                       await Task.WhenAll(scomHealthState);
+                       await Task.WhenAll(scomHealthState,
+                                                    netiqHealthState,
+                                                    nagiosHealthState);
 
                         allHealthState.AddRange(scomHealthState.Result);
+                        allHealthState.AddRange(netiqHealthState.Result);
+                        allHealthState.AddRange(nagiosHealthState.Result);
+
                         _lastFsDbHealthStateList = allHealthState;
                         return allHealthState;
                     }
@@ -43,8 +50,12 @@ namespace FsWeb.Repository
         public async Task UpdateFsDbHealthStateAsync()
         {
             var scomTask =  UpdateAllScomHealthStateAsync();
+            var netiqTask = UpdateAllNetIqHealthStateAsync();
+            var nagiosTask = UpdateAllNetIQPerformanceAsync();
 
-            await Task.WhenAll(scomTask);
+            await Task.WhenAll(scomTask,
+                netiqTask,
+                nagiosTask);
 
         }
     }

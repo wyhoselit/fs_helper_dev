@@ -13,6 +13,8 @@ namespace FsWeb.Repository
 
     public partial interface IFsDashboardRepository
     {
+        Task UpdateFsDbHealthStateAsync();
+
         Task<FsDbHealthStateList> GetFsDbHealthStateAsync();
 
         TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView();

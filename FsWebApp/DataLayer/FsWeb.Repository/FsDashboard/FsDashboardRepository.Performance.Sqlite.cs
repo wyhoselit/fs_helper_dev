@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using FsDashboard.Model;
 
@@ -21,10 +18,20 @@ namespace FsWeb.Repository
                         var allPerformance = new FsDbPerformanceList();
 
                         var scomPerformance = GetAllScomPerformanceAsync();
+                        var netiqPerformance = GetAllNetIQPerformanceAsync();
+                        var nagiosPerformance = GetAllNagiosPerformanceAsync();
+                        var siteScopePerformance = GetAllSiteScopePerformanceAsync();
 
-                        await Task.WhenAll(scomPerformance);
+                        await Task.WhenAll(scomPerformance,
+							netiqPerformance,
+							nagiosPerformance,
+							siteScopePerformance);
 
                         allPerformance.AddRange(scomPerformance.Result);
+                        allPerformance.AddRange(netiqPerformance.Result);
+						allPerformance.AddRange(nagiosPerformance.Result);
+						allPerformance.AddRange(siteScopePerformance.Result);
+
                         _lastFsDbPerformanceList = allPerformance;
 
                         return allPerformance;
@@ -45,10 +52,13 @@ namespace FsWeb.Repository
         {
             //call @ UpdateCache();
             var scomTask = UpdateAllScomPerformanceAsync();
-
-           await Task.WhenAll(scomTask);
-
+            var netiqTask = UpdateAllNetIQPerformanceAsync();
+            var nagiosTask = UpdateAllNagiosPerformanceAsync();
+            var sitescopeTask = UpdateAllSitescopePerformanceAsync();
+            await Task.WhenAll(scomTask,
+											netiqTask,
+											nagiosTask,
+											sitescopeTask);
         }
-
     }
 }

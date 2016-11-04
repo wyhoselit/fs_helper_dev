@@ -38,6 +38,7 @@ namespace FsWeb.Repository.SiteScope.Helpers
                 valueObject = ";" + perfDataView.Value;
                 value = -9999;
             }
+            //update performanceView.html
             return new FsDbPerformance
             {
                 //Guid = perfDataView.ManagedEntityId,

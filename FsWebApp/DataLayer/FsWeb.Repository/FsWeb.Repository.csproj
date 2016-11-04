@@ -127,10 +127,14 @@
     <Compile Include="Helpers\FsDashboard\FsDashboardQueryExtensions.cs" />
     <Compile Include="Helpers\FsDashboard\StatusMappingExtensions.cs" />
     <Compile Include="Helpers\WebAppMenusExtensions.cs" />
+    <Compile Include="Nagios\FsDashboardRepository.HealthState.cs" />
+    <Compile Include="Nagios\FsDashboardRepository.Performance.cs" />
     <Compile Include="Nagios\Helpers\NagiosEngine.cs" />
     <Compile Include="Nagios\Helpers\NagiosExtensions.cs" />
     <Compile Include="Nagios\Helpers\NagiosHealthStateExtensions.cs" />
     <Compile Include="Nagios\Helpers\NagiosPerformanceExtensions.cs" />
+    <Compile Include="Netiq\FsDashboardRepository.HealthState.cs" />
+    <Compile Include="Netiq\FsDashboardRepository.Performance.cs" />
     <Compile Include="Netiq\Helpers\NetiqEngine.cs" />
     <Compile Include="Netiq\Helpers\NetiqEngine.HealthState.cs" />
     <Compile Include="Netiq\Helpers\NetiqEngine.Performance.cs" />
@@ -157,6 +161,7 @@
     <Compile Include="Scom\IWebAppRepository.Scom.cs" />
     <Compile Include="Scom\Helpers\ScomEngine.Performance.cs" />
     <Compile Include="Scom\WebAppRepository.Scom.cs" />
+    <Compile Include="SiteScope\FsDashboardRepository.Performance.cs" />
     <Compile Include="SiteScope\Helpers\SitescopeEngine.cs" />
     <Compile Include="SiteScope\Helpers\SitescopeEngine.Performance.cs" />
     <Compile Include="SiteScope\Helpers\SitescopeExtensions.cs" />
