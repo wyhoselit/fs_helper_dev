@@ -117,18 +117,12 @@
     <Compile Include="FsDbRepoPerformanceTests.cs" />
     <Compile Include="Helpers\FsDashboardEngineTests.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentionsTests.cs" />
-    <Compile Include="Helpers\Nagios\NagiosEngineTests.cs" />
-    <Compile Include="Helpers\Scom\ScomEngineTests.cs" />
     <Compile Include="JsonCheck\topNstateAnalysisViewRaw.cs" />
     <Compile Include="JsonCheck\TWMJsonToCsv.cs" />
     <Compile Include="JsonCheck\TWMJsonTests.cs" />
-    <Compile Include="Nagios\Helpers\NagiosEngineTests.cs" />
-    <Compile Include="Netiq\Helpers\NetiqEngineTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="NagiosConnectorTests.cs" />
     <Compile Include="ScomConnectorTests.cs" />
-    <Compile Include="Scom\Helpers\ScomEngineTests.cs" />
-    <Compile Include="SiteScope\Helpers\SitescopeEngineTests.cs" />
     <Compile Include="Status\FsDashboardRepositoryStatusTests.cs" />
     <Compile Include="Status\StatusMappingHelperTests.cs" />
     <Compile Include="Twm\TwmContactTests.cs" />
@@ -180,6 +174,14 @@
     <None Include="app.config" />
     <None Include="packages.config" />
     <Compile Include="WebAppRepo.SitescopeTests.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Helpers\Nagios\" />
+    <Folder Include="Helpers\Scom\" />
+    <Folder Include="Nagios\Helpers\" />
+    <Folder Include="Netiq\Helpers\" />
+    <Folder Include="Scom\Helpers\" />
+    <Folder Include="SiteScope\Helpers\" />
   </ItemGroup>
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">

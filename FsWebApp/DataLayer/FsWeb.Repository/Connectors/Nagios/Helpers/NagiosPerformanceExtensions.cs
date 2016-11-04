@@ -25,82 +25,82 @@
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static FsDbPerformanceList GetDbPerformanceList(
-            this NagiosConnectorConfiguration config,
-            IWebAppRepository webAppRepo)
-        {
-            return AsyncHelper.RunSync(() => GetDbPerformanceListAsync(config, webAppRepo));
-        }
+        //public static FsDbPerformanceList GetDbPerformanceList(
+        //    this NagiosConnectorConfiguration config,
+        //    IWebAppRepository webAppRepo)
+        //{
+        //    return AsyncHelper.RunSync(() => GetDbPerformanceListAsync(config, webAppRepo));
+        //}
 
-        public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
-            this NagiosConnectorConfiguration config,
-            IWebAppRepository webAppRepo)
-        {
-            try
-            {
-                var perfList = new FsDbPerformanceList();
+        //public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
+        //    this NagiosConnectorConfiguration config,
+        //    IWebAppRepository webAppRepo)
+        //{
+        //    try
+        //    {
+        //        var perfList = new FsDbPerformanceList();
 
-                if (config.IsComplete())
-                {
+        //        if (config.IsComplete())
+        //        {
                     
-                    var nagiosEngine = new NagiosEngine(config.ToNagiosConfiguration());
-                    //Todo: get filter from webappRepo.
-                    var filters = new List<NagiosServiceStateFilter>();
+        //            var nagiosEngine = new NagiosEngine(config.ToNagiosConfiguration());
+        //            //Todo: get filter from webappRepo.
+        //            var filters = new List<NagiosServiceStateFilter>();
 
-                    var perfData = nagiosEngine.GetAllNagiosPerformanceData(filters);
+        //            var perfData = nagiosEngine.GetAllNagiosPerformanceData(filters);
 
-                    config.LastUpdateTime = DateTime.UtcNow;
+        //            config.LastUpdateTime = DateTime.UtcNow;
                     
-                    if (perfData.IsNotNull() && perfData.Any())
-                    {
-                        config.NumberOfRetry = 0;
-                        config.CanConnect = true;
-                        config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
+        //            if (perfData.IsNotNull() && perfData.Any())
+        //            {
+        //                config.NumberOfRetry = 0;
+        //                config.CanConnect = true;
+        //                config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
 
-                        config.NumberOfPerformance = perfData.Count;
+        //                config.NumberOfPerformance = perfData.Count;
 
-                        config.Message = "";
-                        config.ExceptionMessage = "";
-                        perfList.AddRange(perfData);
-                        webAppRepo.UpdateAllConfigurationInMemory(config);
+        //                config.Message = "";
+        //                config.ExceptionMessage = "";
+        //                perfList.AddRange(perfData);
+        //                webAppRepo.UpdateAllConfigurationInMemory(config);
                         
-                        return perfList;
-                    }
-                    else
-                    {
+        //                return perfList;
+        //            }
+        //            else
+        //            {
 
-                        config.NumberOfPerformance = 0;
-                        config.Message = "No Data Return.";
-                        Logger.Warn("Nagios GetDbPerformanceListAsync no data:" + config.ConfigId);
-                        config.NumberOfRetry++;
-                    }
-                }
-                else
-                {
-                    Logger.Info("Nagios GetDbPerformanceListAsync Config not Complete:" + config.ConfigId);
-                    config.Message = "Config Not Complete.";
-                    config.CanConnect = false;
-                    config.NumberOfRetry++;
-                }
+        //                config.NumberOfPerformance = 0;
+        //                config.Message = "No Data Return.";
+        //                Logger.Warn("Nagios GetDbPerformanceListAsync no data:" + config.ConfigId);
+        //                config.NumberOfRetry++;
+        //            }
+        //        }
+        //        else
+        //        {
+        //            Logger.Info("Nagios GetDbPerformanceListAsync Config not Complete:" + config.ConfigId);
+        //            config.Message = "Config Not Complete.";
+        //            config.CanConnect = false;
+        //            config.NumberOfRetry++;
+        //        }
                 
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("Nagios GetDbPerformanceListAsync Error." + config.ConfigId, exp);
-                config.LastUpdateTime = DateTime.UtcNow;
-                config.NumberOfPerformance = 0;
-                config.CanConnect = false;
-                config.NumberOfRetry++;
-                config.Message = "Exception: " + exp.Message;
-                config.ExceptionMessage = exp.Message;
+        //    }
+        //    catch (Exception exp)
+        //    {
+        //        Logger.Error("Nagios GetDbPerformanceListAsync Error." + config.ConfigId, exp);
+        //        config.LastUpdateTime = DateTime.UtcNow;
+        //        config.NumberOfPerformance = 0;
+        //        config.CanConnect = false;
+        //        config.NumberOfRetry++;
+        //        config.Message = "Exception: " + exp.Message;
+        //        config.ExceptionMessage = exp.Message;
 
-            }
+        //    }
 
-            webAppRepo.UpdateAllConfigurationInMemory(config);
+        //    webAppRepo.UpdateAllConfigurationInMemory(config);
 
-            return null;
+        //    return null;
             
-        }
+        //}
 
         public static FsDbPerformanceList ToFsDbPerformanceList(
             this List<NagiosServicePerformanceRawView> nagiosPerfRaw,

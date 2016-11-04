@@ -97,12 +97,11 @@ namespace FsWeb.Repository
                     config.NumberOfRetry++;
                     Logger.Warn("UpdateSitescopePerformanceSqLite: no data:" + config.ConfigId());
                     Logger.Warn($"UpdateSitescopePerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
-                    config.Message += repo.RepoOperationStatus.Message;
+                    config.Message = repo.RepoOperationStatus.Message;
                     config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
                     Logger.Debug(
                         $"UpdateSitescopePerformanceSqLite: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
-
-                    return fsData;
+                    
                 }
                 catch (Exception exp)
                 {
@@ -110,12 +109,12 @@ namespace FsWeb.Repository
                     config.NumberOfStatus = 0;
                     config.CanConnect = false;
                     config.NumberOfRetry++;
-                    config.Message += "Exception: " + exp.Message;
-                    config.ExceptionMessage += exp.Message;
+                    config.Message = "Exception: " + exp.Message;
+                    config.ExceptionMessage = exp.InnerException?.Message;
 
                     Logger.Error("UpdateSitescopePerformanceSqLite: Error." + config.ConfigId(), exp);
                 }
-
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
                 , config.ConfigId()

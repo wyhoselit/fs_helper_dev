@@ -16,76 +16,76 @@ namespace FsWeb.Repository.Netiq.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static FsDbPerformanceList GetDbPerformanceList(
-            this NetiqConnectorConfiguration config,
-            IWebAppRepository webAppRepo)
-        {
-            return AsyncHelper.RunSync(() => GetDbPerformanceListAsync(config, webAppRepo));
-        }
+        //public static FsDbPerformanceList GetDbPerformanceList(
+        //    this NetiqConnectorConfiguration config,
+        //    IWebAppRepository webAppRepo)
+        //{
+        //    return AsyncHelper.RunSync(() => GetDbPerformanceListAsync(config, webAppRepo));
+        //}
 
-        public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
-            this NetiqConnectorConfiguration config,
-            IWebAppRepository webAppRepo)
-        {
-            try
-            {
-                var perfList = new FsDbPerformanceList();
-                if (config.IsComplete)
-                {
-                    var netiqConfig = config.ToNetiqConfiguration();
-                    var netiqEngine = new NetiqEngine(netiqConfig);
-                    var filters = new List<NetiqPerformanceDataFilter>();
-                    var perfData = await netiqEngine.GetAllPerformanceAsync(filters);
-                    config.LastUpdateTime = DateTime.UtcNow;
+        //public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
+        //    this NetiqConnectorConfiguration config,
+        //    IWebAppRepository webAppRepo)
+        //{
+        //    try
+        //    {
+        //        var perfList = new FsDbPerformanceList();
+        //        if (config.IsComplete)
+        //        {
+        //            var netiqConfig = config.ToNetiqConfiguration();
+        //            var netiqEngine = new NetiqEngine(netiqConfig);
+        //            var filters = new List<NetiqPerformanceDataFilter>();
+        //            var perfData = await netiqEngine.GetAllPerformanceAsync(filters);
+        //            config.LastUpdateTime = DateTime.UtcNow;
 
-                    if (perfData.IsNotNull() && perfData.Any())
-                    {
-                        config.NumberOfPerformance = perfData.Count;
-                        config.NumberOfRetry = 0;
-                        config.CanConnect = true;
-                        config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
+        //            if (perfData.IsNotNull() && perfData.Any())
+        //            {
+        //                config.NumberOfPerformance = perfData.Count;
+        //                config.NumberOfRetry = 0;
+        //                config.CanConnect = true;
+        //                config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
 
-                        config.Message = "";
-                        config.ExceptionMessage = "";
-                        webAppRepo.UpdateAllConfigurationInMemory(config);
-                        perfList.AddRange(perfData);
+        //                config.Message = "";
+        //                config.ExceptionMessage = "";
+        //                webAppRepo.UpdateAllConfigurationInMemory(config);
+        //                perfList.AddRange(perfData);
 
-                        return perfList;
-                    }
-                    else
-                    {
-                        config.NumberOfPerformance = 0;
+        //                return perfList;
+        //            }
+        //            else
+        //            {
+        //                config.NumberOfPerformance = 0;
 
-                        Logger.Warn("Netiq GetDbPerformanceListAsync no data:" + config.ConfigId());
-                        config.Message = "No Data Return.";
-                        config.NumberOfRetry++;
-                    }
-                }
-                else
-                {
-                    config.NumberOfPerformance = 0;
-                    config.Message = "Configuration Not Complete.";
-                    config.CanConnect = false;
-                    config.NumberOfRetry++;
-                }
+        //                Logger.Warn("Netiq GetDbPerformanceListAsync no data:" + config.ConfigId());
+        //                config.Message = "No Data Return.";
+        //                config.NumberOfRetry++;
+        //            }
+        //        }
+        //        else
+        //        {
+        //            config.NumberOfPerformance = 0;
+        //            config.Message = "Configuration Not Complete.";
+        //            config.CanConnect = false;
+        //            config.NumberOfRetry++;
+        //        }
                 
 
-            }
-            catch (Exception exp)
-            {
-                config.LastUpdateTime = DateTime.UtcNow;
-                config.NumberOfPerformance = 0;
-                config.CanConnect = false;
-                config.NumberOfRetry++;
-                config.Message = "Exception: " + exp.Message;
-                config.ExceptionMessage = exp.Message;
+        //    }
+        //    catch (Exception exp)
+        //    {
+        //        config.LastUpdateTime = DateTime.UtcNow;
+        //        config.NumberOfPerformance = 0;
+        //        config.CanConnect = false;
+        //        config.NumberOfRetry++;
+        //        config.Message = "Exception: " + exp.Message;
+        //        config.ExceptionMessage = exp.Message;
 
-                Logger.Error("GetDbPerformanceListAsync Error." + config.ConfigId(), exp);
-            }
-            webAppRepo.UpdateAllConfigurationInMemory(config);
+        //        Logger.Error("GetDbPerformanceListAsync Error." + config.ConfigId(), exp);
+        //    }
+        //    webAppRepo.UpdateAllConfigurationInMemory(config);
 
-            return null;
-        }
+        //    return null;
+        //}
 
         public static FsDbPerformanceList ToFsDbPerformanceList(
             this NetiqPerformanceDataViews netiqPerfViews,

@@ -7,6 +7,7 @@ using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsWeb.Models;
 using FsWeb.Repository.Nagios.Helpers;
+using FSHelper.Nagios.Repository;
 
 namespace FsWeb.Repository
 {
@@ -239,11 +240,11 @@ namespace FsWeb.Repository
             }
         }
 
-        public OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration nagiosConfig)
+        public OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration config)
         {
-            var engine = new NagiosEngine(nagiosConfig.ToNagiosConfiguration());
-
-            return engine.DbConnectionStatus;
+            var repo = new NagiosRepository(config.ToNagiosConfiguration());
+            return repo.DbConnectionStatus;
+            
         }
 
         public OperationStatus GetNagiosConfigConnectionState(int configId)
@@ -251,15 +252,16 @@ namespace FsWeb.Repository
             var opStatus = new OperationStatus {Status = true};
             try
             {
+
+                
                 if (configId.IsNull() || configId < 1)
                 {
                     opStatus.Status = false;
                     opStatus.Message = "Invalid Config Id: " + configId;
                     return opStatus;
                 }
-
-                var config = DataContext.NagiosConfigurations
-                    .SingleOrDefault(q => q.Id == configId);
+                var config = GetAllNagiosConfigs().SingleOrDefault(s => s.Id == configId);
+                
                 if (config.IsNull())
                 {
                     return OperationStatus.CreateFromException("Cannot get Data for id:" + configId,
@@ -271,13 +273,12 @@ namespace FsWeb.Repository
                         Id = config.Id
                     });
 
-                //var config = query;
-                var engine = new NagiosEngine(config.ToNagiosConfiguration());
-
-                var dbStatus = engine.GetDatabaseStatus;
+                var repo = new NagiosRepository(config.ToNagiosConfiguration());
+                
+                var dbStatus = repo.GetDatabaseStatus;
                 if (!dbStatus.Status)
                 {
-                    dbStatus = engine.DbConnectionStatus;
+                    dbStatus = repo.DbConnectionStatus;
                     //Opera auto Fill Problem.
                     configStatus.CanConnect = dbStatus.Status;
 
@@ -300,7 +301,7 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
-                return OperationStatus.CreateFromException("Nagios config Connection Error. ".Add(exp.Message), exp);
+                return OperationStatus.CreateFromException("GetNagiosConfigConnectionState: Error. ", exp);
             }
         }
 

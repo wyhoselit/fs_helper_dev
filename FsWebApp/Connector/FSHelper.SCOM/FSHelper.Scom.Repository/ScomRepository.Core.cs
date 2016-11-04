@@ -9,7 +9,7 @@ namespace FSHelper.Scom.Repository
 {
     public partial  class ScomRepository
     {
-        private  static OperationStatus _repoOperationStatus = new OperationStatus {Status = true};
+        private  OperationStatus _repoOperationStatus = new OperationStatus {Status = true};
 
         public OperationStatus RepoOperationStatus { get; } 
     }

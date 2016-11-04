@@ -22,7 +22,7 @@ namespace FsHelper.SiteScope.Repository
 
         private TimeSpan _cacheTimeSpan;
 
-        private static OperationStatus _repoOperationStatus = new OperationStatus { Status = true };
+        private OperationStatus _repoOperationStatus = new OperationStatus { Status = true };
 
         public OperationStatus RepoOperationStatus { get; }
 

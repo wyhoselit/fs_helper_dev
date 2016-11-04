@@ -16,81 +16,81 @@ namespace FsWeb.Repository.Netiq.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static FsDbHealthStateList GetHealthStateList(
-            this NetiqConnectorConfiguration config,
-            IWebAppRepository webRepo)
-        {
-            return AsyncHelper.RunSync(() => GetDbHealthStateListAsync(config, webRepo));
-        }
+        //public static FsDbHealthStateList GetHealthStateList(
+        //    this NetiqConnectorConfiguration config,
+        //    IWebAppRepository webRepo)
+        //{
+        //    return AsyncHelper.RunSync(() => GetDbHealthStateListAsync(config, webRepo));
+        //}
 
-        public static async Task<FsDbHealthStateList> GetDbHealthStateListAsync(
-            this NetiqConnectorConfiguration config,
-            IWebAppRepository webAppRepo)
-        {
+        //public static async Task<FsDbHealthStateList> GetDbHealthStateListAsync(
+        //    this NetiqConnectorConfiguration config,
+        //    IWebAppRepository webAppRepo)
+        //{
             
-            try
-            {
-                var dataList = new FsDbHealthStateList();
-                if (config.IsComplete)
-                {
-                    var netiqConfig = config.ToNetiqConfiguration();
+        //    try
+        //    {
+        //        var dataList = new FsDbHealthStateList();
+        //        if (config.IsComplete)
+        //        {
+        //            var netiqConfig = config.ToNetiqConfiguration();
                     
-                    var engine = new NetiqEngine(netiqConfig);
-                    var filters = new List<NetiqHealthStateDataFilter>();
+        //            var engine = new NetiqEngine(netiqConfig);
+        //            var filters = new List<NetiqHealthStateDataFilter>();
 
-                    //Todo: get filter from webappRepo.
+        //            //Todo: get filter from webappRepo.
 
-                    var data = await engine.GetAllHealthStateAsync(filters);
+        //            var data = await engine.GetAllHealthStateAsync(filters);
 
-                    config.LastUpdateTime = DateTime.UtcNow;
+        //            config.LastUpdateTime = DateTime.UtcNow;
 
-                    if (data.IsNotNull() && data.Any())
-                    {
-                        config.NumberOfStatus = data.Count;
-                        config.LastStatusTime = data.Max(m => m.ModificationTime);
-                        config.CanConnect = true;
-                        config.NumberOfRetry = 0;
-                        config.Message = "";
-                        config.ExceptionMessage = "";
-                        webAppRepo.UpdateAllConfigurationInMemory(config);
+        //            if (data.IsNotNull() && data.Any())
+        //            {
+        //                config.NumberOfStatus = data.Count;
+        //                config.LastStatusTime = data.Max(m => m.ModificationTime);
+        //                config.CanConnect = true;
+        //                config.NumberOfRetry = 0;
+        //                config.Message = "";
+        //                config.ExceptionMessage = "";
+        //                webAppRepo.UpdateAllConfigurationInMemory(config);
 
-                        dataList.AddRange(data);
-                        return dataList;
-                    }
-                    else
-                    {
-                        config.NumberOfStatus = 0;
-                        Logger.Warn("Netiq GetDbHealthStateListAsync no data:" + config.ConfigId());
-                        config.Message = "No Data Return.";
-                        config.NumberOfRetry++;
-                    }
-                }
-                else
-                {
-                    Logger.Info("Netiq GetDbHealthStateListAsync Config not Complete:" + config.ConfigId());
-                    config.NumberOfStatus = 0;
-                    config.Message = "Configuration Not Complete.";
-                    config.CanConnect = false;
-                    config.NumberOfRetry++;
-                }
+        //                dataList.AddRange(data);
+        //                return dataList;
+        //            }
+        //            else
+        //            {
+        //                config.NumberOfStatus = 0;
+        //                Logger.Warn("Netiq GetDbHealthStateListAsync no data:" + config.ConfigId());
+        //                config.Message = "No Data Return.";
+        //                config.NumberOfRetry++;
+        //            }
+        //        }
+        //        else
+        //        {
+        //            Logger.Info("Netiq GetDbHealthStateListAsync Config not Complete:" + config.ConfigId());
+        //            config.NumberOfStatus = 0;
+        //            config.Message = "Configuration Not Complete.";
+        //            config.CanConnect = false;
+        //            config.NumberOfRetry++;
+        //        }
 
-                //ToDo: Crash
-                //webAppRepo.SaveNetiqConnectorConfig(config);
+        //        //ToDo: Crash
+        //        //webAppRepo.SaveNetiqConnectorConfig(config);
 
-            }
-            catch (Exception exp)
-            {
-                config.LastUpdateTime = DateTime.UtcNow;
-                config.NumberOfStatus = 0;
-                config.CanConnect = false;
-                config.NumberOfRetry++;
-                config.Message = "Exception: " + exp.Message;
-                config.ExceptionMessage = exp.Message;
-                Logger.Error("GetDbHealthStateListAsync Error." + config.ConfigId(), exp);
-            }
-            webAppRepo.UpdateAllConfigurationInMemory(config);
-            return null;
-        }
+        //    }
+        //    catch (Exception exp)
+        //    {
+        //        config.LastUpdateTime = DateTime.UtcNow;
+        //        config.NumberOfStatus = 0;
+        //        config.CanConnect = false;
+        //        config.NumberOfRetry++;
+        //        config.Message = "Exception: " + exp.Message;
+        //        config.ExceptionMessage = exp.Message;
+        //        Logger.Error("GetDbHealthStateListAsync Error." + config.ConfigId(), exp);
+        //    }
+        //    webAppRepo.UpdateAllConfigurationInMemory(config);
+        //    return null;
+        //}
 
         public static FsDbHealthStateList ToFsDbHealthStateList(
             this NetiqHealthStateDataViews stateViews,

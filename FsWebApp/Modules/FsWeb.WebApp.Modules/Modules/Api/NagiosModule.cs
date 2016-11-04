@@ -27,7 +27,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
 
     public class NagiosModule : NancyModule
     {
-        private NagiosEngine _engine;
+        //private NagiosEngine _engine;
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;

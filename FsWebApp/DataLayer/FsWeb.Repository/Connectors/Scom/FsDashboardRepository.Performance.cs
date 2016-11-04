@@ -4,27 +4,27 @@ using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
-using FsHelper.Netiq.Model;
-using FsHelper.Netiq.Repository;
 using FsWeb.Models;
-using FsWeb.Repository.Netiq.Helpers;
+using FsWeb.Repository.Scom.Helpers;
+using FSHelper.Scom.Model;
+using FSHelper.Scom.Repository;
 
 namespace FsWeb.Repository
 {
     public partial class FsDashboardRepository
     {
-        public async Task<FsDbPerformanceList> GetAllNetIQPerformanceAsync()
+        public async Task<FsDbPerformanceList> GetAllScomPerformanceAsync()
         {
             var perfList = new FsDbPerformanceList();
             var allConnectors = _webAppRepo
-                .GetAllNetiqConnectorConfigurations()
+                .GetAllScomConnectorConfigurations()
                 .Where(w => w.Active
                             && w.CollectPerformance
                 )
                 .ToList();
             await Task.Run(() => Parallel.ForEach(allConnectors, c =>
             {
-                var data = GetNetIQPerformanceFromSqLite(c);
+                var data = GetScomPerformanceFromSqLite(c);
                 lock (perfList)
                 {
                     perfList.AddRange(data);
@@ -34,12 +34,12 @@ namespace FsWeb.Repository
             return perfList;
         }
 
-        private FsDbPerformanceList GetNetIQPerformanceFromSqLite(NetiqConnectorConfiguration config)
+        private FsDbPerformanceList GetScomPerformanceFromSqLite(ScomConnectorConfiguration config)
         {
             var data = new FsDbPerformanceList();
             if (!config.IsComplete)
             {
-                Logger.Info("GetNetIQPerformanceFromSqLite: Config not Complete:" + config.ConfigId());
+                Logger.Info("GetScomPerformanceFromSqLite: Config not Complete:" + config.ConfigId());
                 config.NumberOfStatus = 0;
                 config.CacheStatusTime = DateTime.Now;
                 config.CanConnect = false;
@@ -52,58 +52,58 @@ namespace FsWeb.Repository
                                    && fsdbConfig["AutoUpdateCache"].Convert<bool>());
             if (autoUpdateCache)
             {
-                Logger.Debug("GetNetIQPerformanceFromSqLite: GetLast");
-                var cacheData = _sqLiteCache.GetLast(() => { return UpdateNetIQPerformanceSqLite(config); }
+                Logger.Debug("GetScomPerformanceFromSqLite: GetLast");
+                var cacheData = _sqLiteCache.GetLast(() => { return UpdateScomPerformanceSqLite(config); }
                     , config.ConfigId()
                     );
                 return cacheData ?? data;
             }
 
-            return UpdateNetIQPerformanceSqLite(config);
+            return UpdateScomPerformanceSqLite(config);
         }
 
-        public FsDbPerformanceList UpdateNetIQPerformanceSqLite(NetiqConnectorConfiguration config)
+
+        public FsDbPerformanceList UpdateScomPerformanceSqLite(ScomConnectorConfiguration config)
         {
             return _sqLiteCache.GetOrSet(() =>
             {
                 try
                 {
-                    var netiqConfig = config.ToNetiqConfiguration();
-                    using (var repo = new NetiqRepository(netiqConfig))
+                    var scomConfig = config.ToScomConfiguration();
+                    using (var repo = new ScomRepository(scomConfig))
                     {
                         //get Default Filter
-                        var filters = new List<NetiqPerformanceDataFilter>();
+                        var filters = new List<ScomPerformanceDataFilter>();
 
                         var repoData = AsyncHelper.RunSync(() => repo.GetPerformanceDataViewsAsync(filters));
-                        var fsData = repoData?.ToFsDbPerformanceList(netiqConfig);
+                        var scomData = repoData?.ToFsDbPerformanceList(scomConfig);
 
-                        config.CachePerformanceTime = DateTime.Now.Add(netiqConfig.CacheDatabaseTime);
+                        config.CachePerformanceTime = DateTime.Now.Add(scomConfig.CacheDatabaseTime);
                         config.LastUpdateTime = DateTime.Now;
 
-                        if (fsData != null && fsData.Any())
+                        if (scomData.IsNotNull() && scomData.Any())
                         {
-                            config.NumberOfPerformance = fsData.Count;
-                            config.LastPerformanceTime = fsData.Max(m => m.ModificationTime);
+                            config.NumberOfPerformance = scomData.Count;
+                            config.LastPerformanceTime = scomData.Max(m => m.ModificationTime);
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
                             config.Message = "";
                             config.ExceptionMessage = "";
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
-                                $"UpdateNetIQPerformanceSqLite:{config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CachePerformanceTime}");
-                            return fsData;
+                                $"UpdateScomPerformanceSqLite: {config.ConfigId()} Return {scomData.Count} cacheUntil: {config.CachePerformanceTime}");
+                            return scomData;
                         }
                         config.NumberOfPerformance = 0;
                         config.Message = "No Data Return.";
                         config.NumberOfRetry++;
-                        Logger.Warn("UpdateNetIQPerformanceSqLite: no data:" + config.ConfigId());
-                        Logger.Warn($"UpdateNetIQPerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
-                        config.Message += repo.RepoOperationStatus.Message;
+                        Logger.Warn("UpdateScomPerformanceSqLite: no data:" + config.ConfigId());
+                        Logger.Warn($"UpdateScomPerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
+                        config.Message = repo.RepoOperationStatus.Message;
                         config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
                         Logger.Debug(
-                            $"UpdateNetIQPerformanceSqLite From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
-
-                        return fsData;
+                            $"UpdateScomPerformanceSqLite: From {config.ConfigId()}: # {scomData?.Count} Memory Cache Until: {config.CacheStatusTime}");
+                        
                     }
                 }
                 catch (Exception exp)
@@ -112,12 +112,12 @@ namespace FsWeb.Repository
                     config.NumberOfStatus = 0;
                     config.CanConnect = false;
                     config.NumberOfRetry++;
-                    config.Message += "Exception: " + exp.Message;
-                    config.ExceptionMessage += exp.Message;
+                    config.Message = "Exception: " + exp.Message;
+                    config.ExceptionMessage = exp.InnerException?.Message;
 
-                    Logger.Error("UpdateNetIQPerformanceSqLite: Error." + config.ConfigId(), exp);
+                    Logger.Error("UpdateScomPerformanceSqLite: Error." + config.ConfigId(), exp);
                 }
-
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
                 , config.ConfigId()
@@ -125,10 +125,11 @@ namespace FsWeb.Repository
                 );
         }
 
-        public async Task UpdateAllNetIQPerformanceAsync()
+
+        public async Task UpdateAllScomPerformanceAsync()
         {
-            var allConnectors = _webAppRepo
-                .GetAllNetiqConnectorConfigurations()
+             var allConnectors = _webAppRepo
+                .GetAllScomConnectorConfigurations()
                 .Where(w => w.Active
                             && w.CollectPerformance
                             && (
@@ -139,8 +140,8 @@ namespace FsWeb.Repository
                 .ToList();
             await Task.Run(() => Parallel.ForEach(allConnectors, c =>
             {
-                UpdateNetIQPerformanceSqLite(c);
-               
+                 UpdateScomPerformanceSqLite(c);
+                
             }));
             
         }
