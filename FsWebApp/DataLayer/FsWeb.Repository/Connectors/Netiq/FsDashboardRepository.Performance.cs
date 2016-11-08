@@ -45,6 +45,7 @@ namespace FsWeb.Repository
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
                 config.NumberOfRetry++;
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return data;
             }
             var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
@@ -54,7 +55,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetNetIQPerformanceFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateNetIQPerformanceSqLite(config); }
-                    , config.ConfigId()
+                    , config.ConfigId() + "UpdateNetIQPerformanceSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -66,12 +67,13 @@ namespace FsWeb.Repository
         {
             return _sqLiteCache.GetOrSet(() =>
             {
+                //Logger.Debug(
+                //    $"UpdateNetIQPerformanceSqLite: Update: {config.ConfigId() + "UpdateNetIQPerformanceSqLite"}");
                 try
                 {
                     var netiqConfig = config.ToNetiqConfiguration();
                     using (var repo = new NetiqRepository(netiqConfig))
                     {
-                        Logger.Debug($"UpdateNetIQPerformanceSqLite: {config.ConfigId()}  RepoMessage: {repo.RepoOperationStatus.Message}");
                         //get Default Filter
                         var filters = new List<NetiqPerformanceDataFilter>();
 
@@ -103,7 +105,6 @@ namespace FsWeb.Repository
                         config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
                         Logger.Debug(
                             $"UpdateNetIQPerformanceSqLite From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
-                        
                     }
                 }
                 catch (Exception exp)
@@ -120,8 +121,8 @@ namespace FsWeb.Repository
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
-                , config.ConfigId()
-                , _configuration.CacheRepoTime
+                , config.ConfigId() + "UpdateNetIQPerformanceSqLite"
+                , config.CacheRepoTime()
                 );
         }
 
@@ -137,12 +138,7 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                UpdateNetIQPerformanceSqLite(c);
-               
-            }));
-            
+            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateNetIQPerformanceSqLite(c); }));
         }
     }
 }

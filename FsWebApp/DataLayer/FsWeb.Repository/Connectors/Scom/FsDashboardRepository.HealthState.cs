@@ -45,6 +45,7 @@ namespace FsWeb.Repository
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
                 config.NumberOfRetry++;
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return data;
             }
             var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
@@ -54,7 +55,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetScomHealthStateFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateScomHealthStateSqLite(config); }
-                    , config.ConfigId()
+                    , config.ConfigId()+ "UpdateScomHealthStateSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -66,6 +67,7 @@ namespace FsWeb.Repository
         {
             return _sqLiteCache.GetOrSet(() =>
             {
+                //Logger.Debug($"UpdateScomHealthStateSqLite: Update: {config.ConfigId() + "UpdateScomHealthStateSqLite"}");
                 try
                 {
                     var scomConfig = config.ToScomConfiguration();
@@ -120,8 +122,8 @@ namespace FsWeb.Repository
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
-                , config.ConfigId()
-                , _configuration.CacheRepoTime
+                , config.ConfigId() + "UpdateScomHealthStateSqLite"
+                , config.CacheRepoTime()
                 );
         }
 

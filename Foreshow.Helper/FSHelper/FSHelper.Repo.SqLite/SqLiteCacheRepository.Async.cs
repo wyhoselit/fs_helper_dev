@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
-using System.Runtime.InteropServices.ComTypes;
 using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
@@ -20,10 +20,10 @@ namespace FSHelper.Repo.SqLite
     public partial class SqLiteCacheRepository
     {
         private readonly List<string> runningFuncAsync = new List<string>();
-        private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
-
         private readonly SemaphoreSlim saveSemaphoreSlim = new SemaphoreSlim(1);
+        private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
         private List<CacheHistory> _cacheHistories;
+
         public async Task<T> GetAsync<T>(
             Func<Task<T>> getItemCallback,
             object dependsOn,
@@ -45,7 +45,10 @@ namespace FSHelper.Repo.SqLite
                 else
                 {
                     await semaphoreSlim.WaitAsync();
-                    runningFuncAsync.Add(cacheKey);
+                    lock (runningFuncAsync)
+                    {
+                        runningFuncAsync.Add(cacheKey);
+                    }
                     try
                     {
                         item = await getItemCallback();
@@ -61,7 +64,10 @@ namespace FSHelper.Repo.SqLite
                     }
                     finally
                     {
-                        runningFuncAsync.Remove(cacheKey);
+                        lock (runningFuncAsync)
+                        {
+                            runningFuncAsync.Remove(cacheKey);
+                        }
                         semaphoreSlim.Release();
                     }
                 }
@@ -97,25 +103,33 @@ namespace FSHelper.Repo.SqLite
             {
                 if (runningFuncAsync.Exists(w => w == "GetAllCacheHistoriesAsync"))
                 {
-                    if(_cacheHistories.IsNotNull() && _cacheHistories.Any())
+                    if (_cacheHistories.IsNotNull() && _cacheHistories.Any())
                     {
                         Logger.Debug("GetAllCacheHistoriesAsync is running. return last");
                         return _cacheHistories;
                     }
                     else
                     {
-                        Logger.DebugFormat("GetAllCacheHistoriesAsync is running. But Histories is no data?{0}", _cacheHistories?.Count);
+                        Logger.DebugFormat("GetAllCacheHistoriesAsync is running. But Histories is no data?{0}",
+                            _cacheHistories?.Count);
                     }
-                    
                 }
-                runningFuncAsync.Add("GetAllCacheHistoriesAsync");
+                lock (runningFuncAsync)
+                {
+                    runningFuncAsync.Add("GetAllCacheHistoriesAsync");
+                }
                 //Logger.Debug(GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
 
                 //Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
 
-                _cacheHistories  = await DataContext.CacheHistory.ToListAsync();
-                //Logger.Debug("# of Cache: " + cacheList.Count);
-                _cacheData.CleanCache();
+                if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                {
+                    _cacheHistories = await DataContext.CacheHistory.ToListAsync();
+                    //Logger.Debug("# of Cache: " + cacheList.Count);
+                    _cacheData.CleanCache();
+                }
+
+
                 return _cacheHistories;
             }
             catch (Exception exp)
@@ -138,12 +152,15 @@ namespace FSHelper.Repo.SqLite
                 //於 System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
                 //於 System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
 
-        Logger.Error("GetAllCacheHistoriesAsync: error", exp);
+                Logger.Error("GetAllCacheHistoriesAsync: error", exp);
                 return _cacheHistories;
             }
             finally
             {
-                runningFuncAsync.Remove("GetAllCacheHistoriesAsync");
+                lock (runningFuncAsync)
+                {
+                    runningFuncAsync.Remove("GetAllCacheHistoriesAsync");
+                }
             }
         }
 
@@ -152,10 +169,7 @@ namespace FSHelper.Repo.SqLite
             return
                 await
                     _cacheData.GetAsync(
-                        async () =>
-                        {
-                            return await GetAllCacheHistoriesAsync();
-                        },
+                        async () => { return await GetAllCacheHistoriesAsync(); },
                         _configuration.DbPath + GetType().FullName,
                         _configuration.CacheMemoryTimeSpan);
         }
@@ -168,7 +182,7 @@ namespace FSHelper.Repo.SqLite
                 //update _cacheHistories;
                 _cacheHistories = await DataContext.CacheHistory.ToListAsync();
 
-                var saved =  await DataContext.SaveChangesAsync();
+                var saved = await DataContext.SaveChangesAsync();
                 Logger.DebugFormat("SaveDbCacheAsync: # {0} saved. @ {1} ", saved,
                     DataContext.Database.Connection.ConnectionString);
                 return saved;
@@ -203,14 +217,16 @@ namespace FSHelper.Repo.SqLite
 
                 await CacheHistoryDbCleanAsync(cacheKey);
 
+                _cacheHistories = DataContext.CacheHistory.ToList();
+
                 Logger.DebugFormat("SaveDbCacheHistoryKeyAsync: id: {0} Cached {1}, until: {2} @{3}",
                     cacheKey,
                     cacheObj.GetType().FullName,
                     cacheObject.CacheToDateTime,
                     DataContext.Database.Connection.ConnectionString);
 
-                
-               optStatus.RecordsAffected =  await SaveDbCacheAsync();
+
+                optStatus.RecordsAffected = await SaveDbCacheAsync();
                 return optStatus;
             }
             catch (Exception exp)
@@ -329,13 +345,13 @@ namespace FSHelper.Repo.SqLite
                 var query = new List<CacheHistory>();
                 if (_cacheHistories.IsNotNull() && _cacheHistories.Any())
                 {
-                     query = _cacheHistories;
+                    query = _cacheHistories;
                 }
                 else
                 {
                     query = await GetAllCacheHistoriesAsync();
                 }
-                
+
                 var lastCache =
                     query.Where(t => t.DataType == cacheKey).OrderByDescending(r => r.CacheToDateTime).FirstOrDefault();
                 if (lastCache == null)

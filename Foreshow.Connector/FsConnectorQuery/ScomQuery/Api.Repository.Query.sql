@@ -1,0 +1,47 @@
+--Step1
+--[DBVersion]
+SELECT TOP (1) 
+    [c].[DBVersion] AS [DBVersion]
+    FROM [dbo].[__MOMManagementGroupInfo__] AS [c]
+
+--RelationshipGenericView
+select * from RelationshipGenericView 
+            where [IsDeleted] =0 
+            and (SourceObjectFullName like N'%group' OR SourceObjectFullName like N'UINameSpace%')
+
+--[fn_RuleView]
+SELECT 
+            Id, DisplayName,Description,Name,Category,Enabled
+    FROM [fn_RuleView] ('CHT','ENU') 
+
+--State
+SELECT 
+    1 AS [C1], 
+    [Extent2].[MonitorId] AS [MonitorId], 
+    [Extent2].[MonitorName] AS [MonitorName], 
+    [Extent7].[LTValue] AS [LTValue], 
+    [Extent2].[TargetManagedEntityType] AS [TargetManagedEntityType], 
+    [Extent2].[ManagementPackId] AS [ManagementPackId], 
+    [Extent2].[MonitorEnabled] AS [MonitorEnabled], 
+    [Extent3].[FullName] AS [FullName], 
+    [Extent3].[DisplayName] AS [DisplayName], 
+    [Extent3].[Name] AS [Name], 
+    [Extent3].[Path] AS [Path], 
+    [Extent3].[BaseManagedEntityId] AS [BaseManagedEntityId], 
+    [Extent3].[TopLevelHostEntityId] AS [TopLevelHostEntityId], 
+    [Extent4].[DisplayName] AS [DisplayName1], 
+    [Extent4].[FullName] AS [FullName1], 
+     CAST( [Extent1].[HealthState] AS int) AS [C2], 
+    [Extent1].[LastModified] AS [LastModified], 
+    CASE WHEN (([Extent5].[BaseManagedEntityId] IS NOT NULL) AND ([Extent5].[IsInMaintenanceMode] = 1)) THEN cast(1 as bit) WHEN ( NOT (([Extent5].[BaseManagedEntityId] IS NOT NULL) AND ([Extent5].[IsInMaintenanceMode] = 1))) THEN cast(0 as bit) END AS [C3], 
+    CASE WHEN ([Extent5].[BaseManagedEntityId] IS NULL) THEN convert(datetime2, '0001-01-01 00:00:00.0000000', 121) ELSE [Extent5].[LastModified] END AS [C4], 
+    CASE WHEN (([Extent6].[BaseManagedEntityId] IS NOT NULL) AND ([Extent6].[IsAvailable] IS NOT NULL) AND ([Extent6].[IsAvailable] = 1)) THEN cast(1 as bit) WHEN ( NOT (([Extent6].[BaseManagedEntityId] IS NOT NULL) AND ([Extent6].[IsAvailable] IS NOT NULL) AND ([Extent6].[IsAvailable] = 1))) THEN cast(0 as bit) END AS [C5], 
+    CASE WHEN ([Extent6].[BaseManagedEntityId] IS NULL OR [Extent6].[AvailabilityLastModified] IS NULL) THEN convert(datetime2, '0001-01-01 00:00:00.0000000', 121) ELSE [Extent6].[AvailabilityLastModified] END AS [C6]
+    FROM       [dbo].[State] AS [Extent1]
+    INNER JOIN [dbo].[Monitor] AS [Extent2] ON [Extent1].[MonitorId] = [Extent2].[MonitorId]
+    INNER JOIN [dbo].[BaseManagedEntity] AS [Extent3] ON ([Extent1].[BaseManagedEntityId] = [Extent3].[BaseManagedEntityId]) AND (0 = [Extent3].[IsDeleted])
+    INNER JOIN [dbo].[BaseManagedEntity] AS [Extent4] ON ([Extent3].[TopLevelHostEntityId] = [Extent4].[BaseManagedEntityId]) AND (0 = [Extent4].[IsDeleted])
+    LEFT OUTER JOIN [dbo].[MaintenanceMode] AS [Extent5] ON [Extent3].[BaseManagedEntityId] = [Extent5].[BaseManagedEntityId]
+    LEFT OUTER JOIN [dbo].[ManagedEntityAvailabilityView] AS [Extent6] ON [Extent3].[BaseManagedEntityId] = [Extent6].[BaseManagedEntityId]
+    LEFT OUTER JOIN [dbo].[LocalizedText] AS [Extent7] ON ([Extent2].[MonitorId] = [Extent7].[LTStringId]) AND (1 = [Extent7].[LTStringType]) AND (N'ENU' = [Extent7].[LanguageCode])
+

@@ -82,7 +82,7 @@ namespace FsWeb.Models
             }
         }
         [NotMapped]
-        public bool IsComplete
+        public virtual bool IsComplete
         {
             get
             {

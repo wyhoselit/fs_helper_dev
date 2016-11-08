@@ -78,7 +78,11 @@ namespace Foreshow.Helper
             //map the properties
             foreach (var props in results)
             {
-                props.targetProperty.SetValue(copyTo, props.sourceProperty.GetValue(copyFrom, null), null);
+                var propValue = props.sourceProperty.GetValue(copyFrom, null);
+                if(propValue != null)
+                {
+                    props.targetProperty.SetValue(copyTo,propValue , null);
+                }
             }
         }
 

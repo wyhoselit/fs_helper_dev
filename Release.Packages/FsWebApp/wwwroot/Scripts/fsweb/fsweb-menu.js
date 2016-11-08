@@ -5,9 +5,9 @@
         .module('app.fsweb')
         .controller('fswebmenu', fswebmenu);
 
-    fswebmenu.$inject = ['$location', '$http', '$timeout', '$scope'];
+    fswebmenu.$inject = ['$location', '$http', '$timeout', '$scope','$alert'];
 
-    function fswebmenu($scope, $http, $timeout) {
+    function fswebmenu($scope, $http, $timeout,$alert) {
         /* jshint validthis:true */
         var vm = this;
 

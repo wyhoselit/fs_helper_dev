@@ -24,6 +24,8 @@ namespace FSHelper.Scom.Repository
 
             var dataReturn = await _cacheData.GetAsync(async () =>
             {
+                //Logger.Debug($"GetAllHealthStateDataViewsFromDbAsync: Check ConfigID: {_scomConfiguration.GetConfigId()} = {DataContext.Database.Connection.ConnectionString}");
+
                 try
                 {
                     //this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");

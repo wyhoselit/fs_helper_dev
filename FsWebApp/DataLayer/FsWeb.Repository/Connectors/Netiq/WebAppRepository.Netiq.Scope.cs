@@ -94,7 +94,7 @@ namespace FsWeb.Repository
                     query.ToList()
                     .ForEach(x =>
                     {
-                        UpdateAllConfigurationInMemory(x);
+                        UpdateAllConfigurationInMemory(x,true);
                     }
                     );
                     

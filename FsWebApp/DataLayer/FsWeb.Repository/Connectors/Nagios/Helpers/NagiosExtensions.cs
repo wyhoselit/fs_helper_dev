@@ -8,20 +8,16 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 using System;
+using System.Reflection;
+using Foreshow.Helper;
+using FsWeb.Models;
+using FSHelper.Nagios.Model;
+using log4net;
 
 namespace FsWeb.Repository.Nagios.Helpers
 {
+
     #region
-
-    using System.Reflection;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Models;
-
-    using FSHelper.Nagios.Model;
-
-    using log4net;
 
     #endregion
 
@@ -39,13 +35,18 @@ namespace FsWeb.Repository.Nagios.Helpers
                   || config.MysqlUsername.IsEmpty() || config.MysqlPassword.IsEmpty());
         }
 
+        public static TimeSpan CacheRepoTime(this NagiosConnectorConfiguration config)
+        {
+            return TimeSpan.FromMinutes(config.CacheDatabaseMinute);
+        }
+
         public static NagiosConfiguration ToNagiosConfiguration(this NagiosConnectorConfiguration config)
         {
             if (config.IsNull()) return null;
 
             return new NagiosConfiguration
             {
-                Mysql = new MysqlDbSetting()
+                Mysql = new MysqlDbSetting
                 {
                     Server = config.MysqlServer,
                     Database = config.MysqlDatabase,
@@ -57,8 +58,6 @@ namespace FsWeb.Repository.Nagios.Helpers
                 CacheFolder = config.CacheFolder
             };
         }
-
-        
 
         /// <summary>
         ///     The get config id.

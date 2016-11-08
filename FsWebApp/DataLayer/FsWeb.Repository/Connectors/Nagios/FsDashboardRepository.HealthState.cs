@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
-using FsHelper.Netiq.Model;
 using FsWeb.Models;
 using FsWeb.Repository.Nagios.Helpers;
 using FSHelper.Nagios.Model;
@@ -35,6 +33,7 @@ namespace FsWeb.Repository
 
             return healthStateList;
         }
+
         private FsDbHealthStateList GetNagiosHealthStateFromSqLite(NagiosConnectorConfiguration config)
         {
             var data = new FsDbHealthStateList();
@@ -46,6 +45,7 @@ namespace FsWeb.Repository
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
                 config.NumberOfRetry++;
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return data;
             }
             var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
@@ -55,7 +55,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetNagiosHealthStateFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateNagiosHealthStateSqLite(config); }
-                    , config.ConfigId
+                    , config.ConfigId + "UpdateNagiosHealthStateSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -67,6 +67,8 @@ namespace FsWeb.Repository
         {
             return _sqLiteCache.GetOrSet(() =>
             {
+                //Logger.Debug(
+                //   $"UpdateNagiosHealthStateSqLite: Update: {config.ConfigId + "UpdateNagiosHealthStateSqLite"}");
                 try
                 {
                     var nagiosConfig = config.ToNagiosConfiguration();
@@ -76,7 +78,7 @@ namespace FsWeb.Repository
                         var filters = new List<NagiosServiceStateFilter>();
 
                         var repoData = repo.GetAllServiceData;
-                        
+
                         var fsData = repoData?.ToFsDbHealthStateList(nagiosConfig);
 
                         config.CacheStatusTime = DateTime.Now.Add(nagiosConfig.CacheDatabaseTime);
@@ -91,6 +93,7 @@ namespace FsWeb.Repository
                             config.Message = "";
                             config.ExceptionMessage = "";
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
+
                             Logger.Debug(
                                 $"UpdateNagiosHealthStateSqLite: {config.ConfigId} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
                             return fsData;
@@ -105,7 +108,6 @@ namespace FsWeb.Repository
                             $"UpdateNagiosHealthStateSqLite: From {config.ConfigId}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
                         Logger.Warn($"UpdateNagiosHealthStateSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
-                        
                     }
                 }
                 catch (Exception exp)
@@ -122,15 +124,13 @@ namespace FsWeb.Repository
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
-                , config.ConfigId
-                , _configuration.CacheRepoTime
+                , config.ConfigId + "UpdateNagiosHealthStateSqLite"
+                , config.CacheRepoTime()
                 );
         }
 
-
         public async Task UpdateAllNagiosHealthStateAsync()
         {
-            
             var allConnectors = _webAppRepo
                 .GetAllNagiosConfigs()
                 .Where(w => w.Active
@@ -141,11 +141,7 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                 UpdateNagiosHealthStateSqLite(c);
-            }));
-            
+            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateNagiosHealthStateSqLite(c); }));
         }
     }
 }

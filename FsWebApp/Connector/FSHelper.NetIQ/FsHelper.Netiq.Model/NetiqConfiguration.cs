@@ -26,7 +26,7 @@ namespace FsHelper.Netiq.Model
         private TimeSpan _cacheDbTime;
 
         private DbSetting _netiqDb = new DbSetting();
-        private double _outedateHours;
+        private double _outedateHours =0;
 
         public NetiqConfiguration()
             : this(new DbSetting())

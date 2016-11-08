@@ -17,7 +17,12 @@ namespace FsWeb.Repository.Netiq.Helpers
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static NetiqConfiguration ToNetiqConfiguration( this NetiqConnectorConfiguration config)
+        public static TimeSpan CacheRepoTime(this NetiqConnectorConfiguration config)
+        {
+            return TimeSpan.FromMinutes(config.CacheDatabaseMinute);
+        }
+
+        public static NetiqConfiguration ToNetiqConfiguration(this NetiqConnectorConfiguration config)
         {
             var dbSetting = new DbSetting
             {
@@ -30,19 +35,19 @@ namespace FsWeb.Repository.Netiq.Helpers
             return new NetiqConfiguration
             {
                 NetiqDb = dbSetting,
-               CacheDatabaseTime = TimeSpan.FromMinutes(config.CacheDatabaseMinute),
-               OutdateHours = config.OutdateHours
+                CacheDatabaseTime = TimeSpan.FromMinutes(config.CacheDatabaseMinute),
+                OutdateHours = config.OutdateHours
             };
         }
 
         //public static NetiqConnectorConfiguration ToNetiqConnectorConfiguration(this NetiqConfiguration config)
         //{
-           
+
         //    return new NetiqConnectorConfiguration()
         //    {
         //        NetiqDbDataSource = config.NetiqDb.DataSource,
         //        NetiqDbPassword = config.NetiqDb.Password.Encrypt(),
-                
+
         //    };
         //}
 

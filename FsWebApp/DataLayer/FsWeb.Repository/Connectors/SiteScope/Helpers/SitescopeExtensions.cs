@@ -7,6 +7,11 @@ namespace FsWeb.Repository.SiteScope.Helpers
 {
     public static class SitescopeExtensions
     {
+        public static TimeSpan CacheRepoTime(this SitescopeConnectorConfiguration config)
+        {
+            return TimeSpan.FromMinutes(config.CacheDatabaseMinute);
+        }
+
         public static SiteScopeConfiguration ToSiteScopeConfiguration(this SitescopeConnectorConfiguration connector)
         {
             return
@@ -18,7 +23,9 @@ namespace FsWeb.Repository.SiteScope.Helpers
                     Username = connector.Username
                 };
         }
-        public static SitescopeConnectorConfiguration ToSitescopeConnectorConfiguration(this SiteScopeConfiguration config)
+
+        public static SitescopeConnectorConfiguration ToSitescopeConnectorConfiguration(
+            this SiteScopeConfiguration config)
         {
             return
                 new SitescopeConnectorConfiguration
@@ -29,6 +36,7 @@ namespace FsWeb.Repository.SiteScope.Helpers
                     Username = config.Username
                 };
         }
+
         public static string ConfigId(this SitescopeConnectorConfiguration config)
         {
             var server = config.Server;
@@ -49,7 +57,6 @@ namespace FsWeb.Repository.SiteScope.Helpers
         {
             return
                 config.ToSitescopeConnectorConfiguration().ConfigId();
-            
         }
     }
 }

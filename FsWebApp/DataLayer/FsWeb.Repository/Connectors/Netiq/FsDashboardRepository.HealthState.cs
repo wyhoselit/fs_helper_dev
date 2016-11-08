@@ -45,6 +45,7 @@ namespace FsWeb.Repository
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
                 config.NumberOfRetry++;
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return data;
             }
             var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
@@ -54,7 +55,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetNetIQHealthStateFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateNetIQHealthStateSqLite(config); }
-                    , config.ConfigId()
+                    , config.ConfigId()+ "UpdateNetIQHealthStateSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -66,13 +67,12 @@ namespace FsWeb.Repository
         {
             return _sqLiteCache.GetOrSet(() =>
             {
+                //Logger.Debug($"UpdateNetIQHealthStateSqLite: Update: {config.ConfigId() + "UpdateNetIQHealthStateSqLite"}");
                 try
                 {
                     var netiqConfig = config.ToNetiqConfiguration();
                     using (var repo = new NetiqRepository(netiqConfig))
                     {
-
-                        Logger.Debug($"UpdateNetIQHealthStateSqLite: {config.ConfigId()} RepoMessage: {repo.RepoOperationStatus.Message}");
 
                         //get Default Filter
                         var filters = new List<NetiqHealthStateDataFilter>();
@@ -107,7 +107,6 @@ namespace FsWeb.Repository
                             $"UpdateNetIQHealthStateSqLite: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
                         Logger.Warn($"UpdateNetIQHealthStateSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
-                        
                     }
                 }
                 catch (Exception exp)
@@ -124,8 +123,8 @@ namespace FsWeb.Repository
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
-                , config.ConfigId()
-                , _configuration.CacheRepoTime
+                , config.ConfigId() + "UpdateNetIQHealthStateSqLite"
+                , config.CacheRepoTime()
                 );
         }
 
@@ -141,11 +140,7 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                UpdateNetIQHealthStateSqLite(c);
-            }));
-            
+            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateNetIQHealthStateSqLite(c); }));
         }
     }
 }

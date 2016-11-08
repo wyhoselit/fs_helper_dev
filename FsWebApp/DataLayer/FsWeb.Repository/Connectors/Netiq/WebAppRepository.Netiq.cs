@@ -18,8 +18,8 @@ namespace FsWeb.Repository
     {
         private readonly List<NetiqConnectorConfiguration> _allNetiqConnectorConfigurations =
             new List<NetiqConnectorConfiguration>();
-
-        public NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config)
+        
+        public NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config , bool fromDb=false)
         {
             try
             {
@@ -48,18 +48,36 @@ namespace FsWeb.Repository
                         //Logger.Debug($"UpdateAllConfigurationInMemory: Before update: {toUpdate.ToJson()}");
                         //Logger.Debug($"UpdateAllConfigurationInMemory: toupdate: {config.ToJson()}");
                         //modify
-                        toUpdate.CopyPropertiesFrom(config);
+                        if (fromDb)
+                        {
+                            toUpdate.NetiqDbDataSource = config.NetiqDbDataSource;
+                            toUpdate.NetiqDbDatabase = config.NetiqDbDatabase;
+                            toUpdate.NetiqDbIntegratedSerurity = config.NetiqDbIntegratedSerurity;
+                            toUpdate.NetiqDbUsername = config.NetiqDbUsername;
+                            toUpdate.NetiqDbPassword = config.NetiqDbPassword;
+                            toUpdate.Active = config.Active;
+                            toUpdate.CacheDatabaseMinute = config.CacheDatabaseMinute;
+                            toUpdate.OutdateHours = config.OutdateHours;
+                            toUpdate.CollectHealthState = config.CollectHealthState;
+                            toUpdate.CollectPerformance = config.CollectPerformance;
+                            toUpdate.CollectAlert = config.CollectAlert;
 
-                        //Logger.Debug(
-                        //    $"UpdateAllConfigurationInMemory: After update: {_allNetiqConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id).ToJson()}");
+                        }
+                        else
+                        {
+                            toUpdate.CopyPropertiesFrom(config);
+                        }
+                        
                     }
                 }
             }
             catch (Exception exp)
             {
-                Logger.Error("UpdateAllConfiguration: NetIQ Error", exp);
+                Logger.Error("UpdateAllConfigurationInMemory: NetIQ Error", exp);
             }
-            //Logger.Debug($"UpdateAllConfigurationInMemory: Current {_allNetiqConnectorConfigurations.ToJson()}");
+
+            //Logger.Debug(
+            //                 $"UpdateAllConfigurationInMemory: After update: {_allNetiqConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id).ToJson()}");
 
             return _allNetiqConnectorConfigurations
                 .SingleOrDefault(s => s.Id == config.Id) ?? new NetiqConnectorConfiguration();
@@ -97,7 +115,7 @@ namespace FsWeb.Repository
                     }
 
 
-                    opStatus.Data = UpdateAllConfigurationInMemory(config);
+                    opStatus.Data = UpdateAllConfigurationInMemory(config,true);
 
                     if (opStatus.RecordsAffected > 0)
                     {
@@ -115,7 +133,7 @@ namespace FsWeb.Repository
                     DataContext.NetiqConnectorConfigurations.Add(config);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-                opStatus.Data = UpdateAllConfigurationInMemory(config);
+                opStatus.Data = UpdateAllConfigurationInMemory(config,true);
                 if (opStatus.RecordsAffected > 0)
                 {
                     return opStatus;
@@ -140,15 +158,15 @@ namespace FsWeb.Repository
                 {
                     DataContext.Database.Connection.Open();
                 }
-                if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
-                {
+                //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                //{
                     //todo: property change.
                     var query = DataContext.NetiqConnectorConfigurations;
 
                     query.ToList()
-                        .ForEach(x => { UpdateAllConfigurationInMemory(x); }
+                        .ForEach(x => { UpdateAllConfigurationInMemory(x, true); }
                         );
-                }
+                //}
 
 
                 //_allNetiqConnectorConfigurations = query.ToList();
@@ -172,7 +190,7 @@ namespace FsWeb.Repository
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
                 var query = DataContext.NetiqConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
-                return UpdateAllConfigurationInMemory(query);
+                return UpdateAllConfigurationInMemory(query, true);
             }
             catch (Exception ex)
             {

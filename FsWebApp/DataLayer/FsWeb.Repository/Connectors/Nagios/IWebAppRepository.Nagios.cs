@@ -13,7 +13,7 @@
 
     public partial interface IWebAppRepository
     {
-        NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config);
+        NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config, bool fromDb = false);
 
         OperationStatus SaveNagiosConfiguration(NagiosConnectorConfiguration nagiosConfig);
 

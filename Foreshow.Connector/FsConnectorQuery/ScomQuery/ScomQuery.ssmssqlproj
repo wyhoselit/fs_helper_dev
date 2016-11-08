@@ -121,6 +121,12 @@
           <AssociatedConnUserName>dbtest</AssociatedConnUserName>
           <FullPath>API.PerformanceLinqDebug.sql</FullPath>
         </FileNode>
+        <FileNode Name="Api.Repository.Query.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>Api.Repository.Query.sql</FullPath>
+        </FileNode>
         <FileNode Name="EntityGroup.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
@@ -140,9 +146,9 @@
           <FullPath>fn_RuleView.sql</FullPath>
         </FileNode>
         <FileNode Name="Groups.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.13:False:dashboard</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.13</AssociatedConnSrvName>
-          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
           <FullPath>Groups.sql</FullPath>
         </FileNode>
         <FileNode Name="HealthStateGauge.sql">

@@ -87,7 +87,7 @@ namespace FsWeb.Models
             }
         }
 
-        public bool IsComplete
+        public virtual bool IsComplete
         {
             get
             {

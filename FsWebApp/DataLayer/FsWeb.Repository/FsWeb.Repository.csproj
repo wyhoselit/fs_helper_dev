@@ -107,7 +107,7 @@
     <Compile Include="FsConnector\IWebAppRepository.FsConnector.cs" />
     <Compile Include="FsConnector\WebAppRepository.FsConnector.cs" />
     <Compile Include="FsDashboardRepository.cs" />
-    <Compile Include="FsDashboardRepository.Update.cs" />
+    <Compile Include="Connectors\FsDashboardRepository.Update.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.HealthState.Sqlite.cs" />
     <Compile Include="FsDashboard\HealthState\FsDbHealthStateExtensions.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.HealthState.cs" />

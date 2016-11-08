@@ -6,7 +6,7 @@ namespace FsWeb.Repository
 {
     public partial interface IWebAppRepository
     {
-        SitescopeConnectorConfiguration UpdateAllConfigurationInMemory(SitescopeConnectorConfiguration config);
+        SitescopeConnectorConfiguration UpdateAllConfigurationInMemory(SitescopeConnectorConfiguration config, bool fromDb = false);
         OperationStatus SaveSitescopeConnectorConfig(SitescopeConnectorConfiguration config);
         List<SitescopeConnectorConfiguration> GetAllSitescopeConnectorConfigurations();
         SitescopeConnectorConfiguration GetSitescopeConnectorConfig(int configId);

@@ -9,19 +9,18 @@
 
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
-using Foreshow.Helper.Windows;
 using FSHelper.Repo.SqLite.Model;
 
 namespace FSHelper.Repo.SqLite
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -35,6 +34,7 @@ namespace FSHelper.Repo.SqLite
         /// </summary>
         private static readonly object CacheLockObject = new object();
 
+        private static readonly object SaveLock = new object();
         private readonly List<string> currentFunc = new List<string>();
 
         /// <summary>
@@ -69,21 +69,34 @@ namespace FSHelper.Repo.SqLite
                 }
                 else
                 {
-                    lock (CacheLockObject)
+                    lock (currentFunc)
                     {
                         currentFunc.Add(cacheKey);
-                        item = getItemCallBack();
+                    }
 
-                        if (item.IsNotNull())
+                    lock (CacheLockObject)
+                    {
+                        try
                         {
-                            SaveDbCacheHistoryKey(cacheKey, item, duration);
+                            item = getItemCallBack();
+
+                            if (item.IsNotNull())
+                            {
+                                SaveDbCacheHistoryKey(cacheKey, item, duration);
+                            }
+                            else
+                            {
+                                Logger.Warn("Canot get Data. Return Last Cache.");
+                                item = GetLastCacheData<T>(cacheKey);
+                            }
                         }
-                        else
+                        finally
                         {
-                            Logger.Warn("Canot get Data. Return Last Cache.");
-                            item = GetLastCacheData<T>(cacheKey);
+                            lock (currentFunc)
+                            {
+                                currentFunc.Remove(cacheKey);
+                            }
                         }
-                        runningFuncAsync.Remove(cacheKey);
                     }
                 }
             }
@@ -114,12 +127,13 @@ namespace FSHelper.Repo.SqLite
             {
                 var cacheObject = cacheObj.ToCacheHistory(cacheObj.GetType().FullName, _configuration.CacheDbTimeSpan);
                 DataContext.CacheHistory.Add(cacheObject);
-                DataContext.SaveChanges();
                 CacheHistoryDbClean(cacheObject.GetType().Name);
 
                 Logger.Debug(
-                    "Saved Cache " + cacheObject.DataType + " in " + _configuration.DbPath + " until: "
+                    "SaveCacheHistory: Saved Cache " + cacheObject.DataType + " in " + _configuration.DbPath +
+                    " until: "
                     + cacheObject.CacheToDateTime);
+                optStatus.RecordsAffected = SaveDbCache();
                 return optStatus;
             }
             catch (Exception exp)
@@ -179,13 +193,57 @@ namespace FSHelper.Repo.SqLite
             //() =>
             //    {
             //        Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
+            try
+            {
+                lock (currentFunc)
+                {
+                    if (currentFunc.Exists(w => w == "GetAllCacheHistories"))
+                    {
+                        if (_cacheHistories != null && _cacheHistories.Any())
+                        {
+                            Logger.Debug("GetAllCacheHistories: is running. return last");
+                            return _cacheHistories;
+                        }
+                        else
+                        {
+                            Logger.DebugFormat("GetAllCacheHistories: is running. But Histories is no data?{0}",
+                                _cacheHistories?.Count);
+                        }
+                    }
+                
+                    currentFunc.Add("GetAllCacheHistories");
+                    if (!DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                    {
+                        DataContext.Database.Connection.Open();
+                    }
 
-            var cacheList = DataContext.CacheHistory.ToList();
+                    //Logger.Info($"GetAllCacheHistories: Db State {DataContext.Database.Connection.State}");
 
-            Logger.Debug("# of Cache: " + cacheList.Count);
-            Logger.Debug(
-                _configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
-            return cacheList;
+                    _cacheHistories = DataContext.CacheHistory.ToList();
+                    _cacheData.CleanCache();
+
+                }
+
+                //Logger.Debug($"GetAllCacheHistories: # of Cache: " + _cacheHistories.Count);
+                //Logger.DebugFormat("GetAllCacheHistories: {0} = {1} ",
+                //    DataContext.Database.Connection.ConnectionString,
+                //    DataContext.Database.Connection.ToJson());
+
+                return _cacheHistories;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllCacheHistories: error", exp);
+                return _cacheHistories;
+            }
+            finally
+            {
+                lock (currentFunc)
+                {
+                    currentFunc.Remove("GetAllCacheHistories");
+                }
+            }
+
             //    },
             //_configuration.DbPath + this.GetType().FullName,
             //_configuration.CacheMemoryTimeSpan);
@@ -210,7 +268,8 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                return OperationStatus.CreateFromException("Cannot CacheHistoryDbClean".Add(exp.Message), exp);
+                Logger.Error("CacheHistoryDbClean: error", exp);
+                return OperationStatus.CreateFromException("Cannot CacheHistoryDbClean: ".Add(exp.Message), exp);
             }
         }
 
@@ -229,29 +288,31 @@ namespace FSHelper.Repo.SqLite
             try
             {
                 DataContext.CacheHistory.RemoveRange(DataContext.CacheHistory.Where(c => c.Id == historyId));
-                DataContext.SaveChanges();
+
+                optStatus.RecordsAffected = SaveDbCache();
 
                 return optStatus;
             }
             catch (Exception exp)
             {
+                Logger.Error("DeleteCacheHistory: error", exp);
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
         }
 
-        public List<CacheHistory> GetCacheHistories()
-        {
-            try
-            {
-                return DataContext.CacheHistory.ToList();
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("GetCacheHistories: Error", exp);
-                return new List<CacheHistory>();
-            }
-            
-        } 
+        //public List<CacheHistory> GetCacheHistories()
+        //{
+        //    try
+        //    {
+        //        return DataContext.CacheHistory.ToList();
+        //    }
+        //    catch (Exception exp)
+        //    {
+        //        Logger.Error("GetCacheHistories: Error", exp);
+        //        return new List<CacheHistory>();
+        //    }
+
+        //} 
 
         public List<CacheInformation> GetCacheInformations()
         {
@@ -276,8 +337,8 @@ namespace FSHelper.Repo.SqLite
                         Message = exp.Message,
                         DataId = "GetCacheInformations.Exception",
                         CacheType = "SqLiteCache"
-                    } ,
-                    new CacheInformation()
+                    },
+                    new CacheInformation
                     {
                         Message = exp.InnerException?.Message,
                         DataId = "GetCacheInformations.InnerException",
@@ -285,22 +346,22 @@ namespace FSHelper.Repo.SqLite
                     }
                 };
             }
-        } 
+        }
+
         public List<CacheInformation> CleanCacheHistory()
         {
             try
             {
                 DataContext.CacheHistory.RemoveRange(DataContext.CacheHistory);
 
-                var affect = DataContext.SaveChanges();
+                var affect = SaveDbCache();
                 DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
                 Logger.Debug($"CleanCacheHistory : # of change: {affect}");
                 return GetCacheInformations();
-
             }
             catch (Exception exp)
             {
-                Logger.Error("CleanCacheHistory Error:" , exp);
+                Logger.Error("CleanCacheHistory Error:", exp);
                 return new List<CacheInformation>
                 {
                     new CacheInformation
@@ -308,8 +369,8 @@ namespace FSHelper.Repo.SqLite
                         Message = exp.Message,
                         DataId = "CleanCacheHistory.Exception",
                         CacheType = "SqLiteCache"
-                    } ,
-                    new CacheInformation()
+                    },
+                    new CacheInformation
                     {
                         Message = exp.InnerException?.Message,
                         DataId = "CleanCacheHistory.InnerException",
@@ -318,6 +379,7 @@ namespace FSHelper.Repo.SqLite
                 };
             }
         }
+
         /// <summary>
         ///     The delete cache histories.
         /// </summary>
@@ -350,21 +412,52 @@ namespace FSHelper.Repo.SqLite
                     optStatus.Message = "DeleteCacheHistories Will Delete # " + records.Count;
 
                     DataContext.CacheHistory.RemoveRange(records);
-                    var numChange =  DataContext.SaveChanges();
+                    //var numChange = DataContext.SaveChanges();
 
                     // http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
                     //todo: tolong
                     //DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
-                    Logger.Debug("DeleteCacheHistories Deleted #" + numChange);
+                    Logger.Debug("DeleteCacheHistories Deleted #" + records.Count);
                 }
 
                 return optStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error(GetType().FullName + " Delete Error.".Add(exp.Message), exp);
+                Logger.Error("DeleteCacheHistories Delete Error.", exp);
                 return OperationStatus.CreateFromException("DeleteCacheHistories error.".Add(exp.Message), exp);
             }
+        }
+
+        public int SaveDbCache()
+        {
+            try
+            {
+                lock (SaveLock)
+                {
+                    //Logger.Info($"SaveDbCache: Db State {DataContext.Database.Connection.State}");
+
+                    if (!DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                    {
+                        DataContext.Database.Connection.Open();
+                    }
+                    //Logger.Info($"SaveDbCache: Db State {DataContext.Database.Connection.State}");
+
+                    _cacheHistories = DataContext.CacheHistory.ToList();
+                        var saved = DataContext.SaveChanges();
+                        Logger.DebugFormat("SaveDbCache: # {0} saved. @ {1} ", saved,
+                            DataContext.Database.Connection.ConnectionString);
+                        return saved;
+                   
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("SaveDbCache:  Error ".Add(exp.Message, DataContext.Database.Connection.ConnectionString),
+                    exp);
+            }
+
+            return 0;
         }
 
         /// <summary>
@@ -397,15 +490,17 @@ namespace FSHelper.Repo.SqLite
                 var cacheObject = cacheObj.ToCacheHistory(cacheKey, duration);
 
                 DataContext.CacheHistory.Add(cacheObject);
-                DataContext.SaveChanges();
 
                 CacheHistoryDbClean(cacheKey);
 
-                Logger.DebugFormat(
-                    "SaveDbCacheHistoryKey: id:{0} Cached {1} until: {2}",
+
+                Logger.DebugFormat("SaveDbCacheHistoryKey: id: {0} Cached {1}, until: {2} @{3}/{4}",
                     cacheKey,
-                    cacheObject.DataType,
-                    cacheObject.CacheToDateTime);
+                    cacheObj.GetType().FullName,
+                    cacheObject.CacheToDateTime,
+                    DataContext.Database.Connection.ConnectionString,
+                    DataContext.Database.Connection.Database);
+                optStatus.RecordsAffected = SaveDbCache();
 
                 return optStatus;
             }

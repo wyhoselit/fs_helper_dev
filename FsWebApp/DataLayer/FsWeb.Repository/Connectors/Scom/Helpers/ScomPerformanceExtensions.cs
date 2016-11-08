@@ -1,11 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
-using FsWeb.Models;
 using FsWeb.Repository.Helpers.FsDashboard;
 using FSHelper.Scom.Model;
 using log4net;
@@ -15,7 +12,6 @@ namespace FsWeb.Repository.Scom.Helpers
     public static class ScomPerformanceExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
         //public static FsDbPerformanceList GetDbPerformanceList(
         //    this ScomConnectorConfiguration config,
         //    IWebAppRepository webAppRepo)
@@ -74,8 +70,8 @@ namespace FsWeb.Repository.Scom.Helpers
         //            config.CanConnect = false;
         //            config.NumberOfRetry++;
         //        }
-               
-               
+
+
         //    }
         //    catch (Exception exp)
         //    {
@@ -113,7 +109,8 @@ namespace FsWeb.Repository.Scom.Helpers
         {
             var mPerfUrl = "";
             if (!config.ScomWebUrl.IsEmpty())
-                mPerfUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=PerformanceView&targetId=" + scomPerfView.ManagedEntityId;
+                mPerfUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=PerformanceView&targetId=" +
+                           scomPerfView.ManagedEntityId;
 
             //update performanceView.html
             return new FsDbPerformance

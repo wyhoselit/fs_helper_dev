@@ -14,7 +14,8 @@ namespace FsWeb.Repository
         private readonly List<SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations =
             new List<SitescopeConnectorConfiguration>();
 
-        public SitescopeConnectorConfiguration UpdateAllConfigurationInMemory(SitescopeConnectorConfiguration config)
+        public SitescopeConnectorConfiguration UpdateAllConfigurationInMemory(SitescopeConnectorConfiguration config,
+            bool fromDb = false)
         {
             try
             {
@@ -28,13 +29,26 @@ namespace FsWeb.Repository
                     }
                     else
                     {
-                        toUpdate.CopyPropertiesFrom(config);
+                        if (fromDb)
+                        {
+                            toUpdate.Server = config.Server;
+                            toUpdate.Username = config.Username;
+                            toUpdate.Password = config.Password;
+                            toUpdate.AgeInMinute = config.AgeInMinute;
+                            toUpdate.Active = config.Active;
+                            toUpdate.CollectPerformance = config.CollectPerformance;
+                            toUpdate.CollectHealthState = config.CollectHealthState;
+                        }
+                        else
+                        {
+                            toUpdate.CopyPropertiesFrom(config);
+                        }
                     }
                 }
             }
             catch (Exception exp)
             {
-                Logger.Error("UpdateAllConfiguration: NetIQ Error", exp);
+                Logger.Error("UpdateAllConfigurationInMemory: Sitescope Error", exp);
             }
             return _allSitescopeConnectorConfigurations
                 .SingleOrDefault(s => s.Id == config.Id) ?? new SitescopeConnectorConfiguration();
@@ -71,7 +85,7 @@ namespace FsWeb.Repository
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
 
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true   );
 
                     //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                     if (opStatus.RecordsAffected > 0)
@@ -91,7 +105,7 @@ namespace FsWeb.Repository
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
 
-                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
+                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
                 //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                 if (opStatus.RecordsAffected > 0)
                 {
@@ -117,15 +131,17 @@ namespace FsWeb.Repository
                 {
                     DataContext.Database.Connection.Open();
                 }
-                if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
-                {
-                    //todo: property change.
-                    var query = DataContext.SitescopeConnectorConfigurations;
 
-                    query.ToList()
-                        .ForEach(x => { UpdateAllConfigurationInMemory(x); }
-                        );
-                }
+                //todo: property change.
+                var query = DataContext.SitescopeConnectorConfigurations;
+
+                query.ToList()
+                    .ForEach(x =>
+                    {
+                        UpdateAllConfigurationInMemory(x, true);
+                    }
+                    );
+
 
                 return _allSitescopeConnectorConfigurations;
             }
@@ -147,7 +163,7 @@ namespace FsWeb.Repository
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
                 var query = DataContext.SitescopeConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
-                return UpdateAllConfigurationInMemory(query);
+                return UpdateAllConfigurationInMemory(query,true);
             }
             catch (Exception ex)
             {

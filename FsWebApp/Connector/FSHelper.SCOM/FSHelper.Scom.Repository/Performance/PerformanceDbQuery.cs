@@ -26,6 +26,8 @@ namespace FSHelper.Scom.Repository
             var dataReturn = await _cacheData.GetAsync(
                 async () =>
                 {
+                    //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: Check ConfigID: {_scomConfiguration.GetConfigId()} = {DataContext.Database.Connection.ConnectionString}");
+
                     try
                     {
                         //Logger.Debug("GetAllPerformanceDataViewsFromDbAsync From : " + _scomConfiguration.GetConfigId());

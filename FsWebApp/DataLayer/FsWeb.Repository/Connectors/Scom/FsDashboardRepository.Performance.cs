@@ -45,6 +45,7 @@ namespace FsWeb.Repository
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
                 config.NumberOfRetry++;
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return data;
             }
             var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
@@ -54,7 +55,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetScomPerformanceFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateScomPerformanceSqLite(config); }
-                    , config.ConfigId()
+                    , config.ConfigId()+ "UpdateScomPerformanceSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -62,11 +63,11 @@ namespace FsWeb.Repository
             return UpdateScomPerformanceSqLite(config);
         }
 
-
         public FsDbPerformanceList UpdateScomPerformanceSqLite(ScomConnectorConfiguration config)
         {
             return _sqLiteCache.GetOrSet(() =>
             {
+                //Logger.Debug($"UpdateScomPerformanceSqLite: Update: {config.ConfigId() + "UpdateScomPerformanceSqLite"}");
                 try
                 {
                     var scomConfig = config.ToScomConfiguration();
@@ -103,7 +104,6 @@ namespace FsWeb.Repository
                         config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
                         Logger.Debug(
                             $"UpdateScomPerformanceSqLite: From {config.ConfigId()}: # {scomData?.Count} Memory Cache Until: {config.CacheStatusTime}");
-                        
                     }
                 }
                 catch (Exception exp)
@@ -120,15 +120,14 @@ namespace FsWeb.Repository
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
-                , config.ConfigId()
-                , _configuration.CacheRepoTime
+                , config.ConfigId() + "UpdateScomPerformanceSqLite"
+                , config.CacheRepoTime()
                 );
         }
 
-
         public async Task UpdateAllScomPerformanceAsync()
         {
-             var allConnectors = _webAppRepo
+            var allConnectors = _webAppRepo
                 .GetAllScomConnectorConfigurations()
                 .Where(w => w.Active
                             && w.CollectPerformance
@@ -138,12 +137,7 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                 UpdateScomPerformanceSqLite(c);
-                
-            }));
-            
+            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateScomPerformanceSqLite(c); }));
         }
     }
 }

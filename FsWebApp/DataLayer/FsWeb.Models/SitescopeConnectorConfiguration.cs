@@ -53,7 +53,7 @@ namespace FsWeb.Models
             set { SetPropertyField("CacheDatabaseMinute", ref _cacheDbMinute, value); }
         }
 
-        public bool IsComplete
+        public virtual bool IsComplete
         {
             get
             {

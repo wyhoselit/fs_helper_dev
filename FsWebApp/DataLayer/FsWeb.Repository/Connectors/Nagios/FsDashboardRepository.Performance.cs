@@ -45,6 +45,7 @@ namespace FsWeb.Repository
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
                 config.NumberOfRetry++;
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return data;
             }
             var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
@@ -54,7 +55,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetNagiosPerformanceFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateNagiosPerformanceSqLite(config); }
-                    , config.ConfigId
+                    , config.ConfigId + "UpdateNagiosPerformanceSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -66,6 +67,8 @@ namespace FsWeb.Repository
         {
             return _sqLiteCache.GetOrSet(() =>
             {
+                //Logger.Debug(
+                //    $"UpdateNagiosPerformanceSqLite: Update: {config.ConfigId + "UpdateNagiosPerformanceSqLite"}");
                 try
                 {
                     var nagiosConfig = config.ToNagiosConfiguration();
@@ -96,13 +99,12 @@ namespace FsWeb.Repository
                         config.NumberOfPerformance = 0;
                         config.Message = "No Data Return.";
                         config.NumberOfRetry++;
-                        Logger.Warn("UpdateNagiosPerformanceSqLite: no data:" + config.ConfigId);
-                        Logger.Warn($"UpdateNagiosPerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
+                        Logger.Warn($"UpdateNagiosPerformanceSqLite: no data: {config.ConfigId} \n" +
+                                    $" {repo.RepoOperationStatus.ToJson()}");
                         config.Message = repo.RepoOperationStatus.Message;
                         config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
                         Logger.Debug(
                             $"UpdateNagiosPerformanceSqLite: From {config.ConfigId}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
-                        
                     }
                 }
                 catch (Exception exp)
@@ -119,8 +121,8 @@ namespace FsWeb.Repository
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
-                , config.ConfigId
-                , _configuration.CacheRepoTime
+                , config.ConfigId + "UpdateNagiosPerformanceSqLite"
+                , config.CacheRepoTime()
                 );
         }
 

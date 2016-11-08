@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using FSHelper.Scom.Model;
+using FSHelper.Scom.Repository.Helper;
 
 namespace FSHelper.Scom.Repository
 {
@@ -78,11 +79,11 @@ namespace FSHelper.Scom.Repository
                             new ScomDbTopLevelHostGroupView
                             {
                                 TopLevelHostId = t.Key,
-                                Groups = t.SelectMany(s => s.GroupList).Distinct().OrderBy(s => s).JoinFormat(";", "") + ";"
+                                Groups =
+                                    t.SelectMany(s => s.GroupList).Distinct().OrderBy(s => s).JoinFormat(";", "") + ";"
                             }
                         )
                         .ToList();
-                    
                 }
                 catch (Exception exp)
                 {
@@ -95,146 +96,6 @@ namespace FSHelper.Scom.Repository
                 //_cacheTimeSpan);
             }
         }
-
-        public IEnumerable<ScomDbRelationshipGenericView> GetAllParent(List<ScomDbRelationshipGenericView> allRelation,
-            ScomDbRelationshipGenericView currentRoot)
-        {
-            var stack = new Stack<ScomDbRelationshipGenericView>();
-            stack.Push(currentRoot);
-
-            while (stack.Count > 0)
-            {
-                var current = stack.Pop();
-                yield return current;
-                var parents = allRelation.Where(w => w.TargetObjectId == current.SourceObjectId);
-                if (parents == null || !parents.Any()) continue;
-
-                foreach (var parent in parents)
-                {
-                    foreach (var thisParent in GetAllParent(allRelation, parent))
-                    {
-                        stack.Push(thisParent);
-                    }
-                }
-            }
-        }
-
-        public async Task<IEnumerable<ScomDbTopLevelHostGroupView>> GetTopLevelHostGroupsAsync()
-        {
-            //return _cacheData.GetOrSet(
-            //    () =>
-            //        {
-            try
-            {
-                var mgVersion = DataContext.MomManagementGroupInfo.Select(v => v.DBVersion).FirstOrDefault();
-                var query = "";
-                if (mgVersion.Match("^6.1.*"))
-                {
-                    //[ERROR] FSHelper.Scom.Repository.ScomRepository - GetTopLevelHostGroups
-                    //.System.Data.Entity.Core.EntityCommandExecutionException: An error occurred while executing the command definition. See the inner exception for details. ---> System.Data.SqlClient.SqlException: µL®Äªº¸ê®Æ¦æ¦WºÙ 'SourceObjectFullName'¡C
-                    query = @"SELECT      [Id] AS [Id], 
-                                [SourceMonitoringObjectFullName] AS[SourceObjectFullName], 
-                                [SourceMonitoringObjectDisplayName]
-                                        AS [SourceObjectDisplayName], 
-                                [SourceMonitoringObjectId]
-                                        AS [SourceObjectId], 
-                                [MonitoringRelationshipClassId]
-                                        AS [RelationshipId], 
-                                [TargetMonitoringObjectDisplayName]
-                                        AS [TargetObjectDisplayName], 
-                                [TargetMonitoringObjectId]
-                                        AS [TargetObjectId], 
-                                [IsDeleted]
-                                        AS [IsDeleted], 
-                                [LastModified]
-                                        AS [LastModified], 
-                                [SourceMonitoringObjectName]
-                                        AS [SourceObjectName], 
-                                [SourceMonitoringObjectPath]
-                                        AS [SourceObjectPath], 
-                                [TargetMonitoringObjectFullName]
-                                        AS [TargetObjectFullName], 
-                                [TargetMonitoringObjectName]
-                                        AS [TargetObjectName], 
-                                [TargetMonitoringObjectPath]
-                                        AS [TargetObjectPath]
-                                        FROM RelationshipGenericView 
-                                where [IsDeleted] =0 and (SourceMonitoringObjectFullName like N'%group' OR SourceMonitoringObjectFullName like N'UINameSpace%')";
-                }
-                else
-                {
-                    query = @"select * from RelationshipGenericView 
-                                        where [IsDeleted] =0 
-                                        and (SourceObjectFullName like N'%group' OR SourceObjectFullName like N'UINameSpace%')";
-                }
-                var allGroup = await DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToListAsync();
-
-
-                //var allGroup = await DataContext.RelationshipGenericViews
-                //    .Where(w => w.IsDeleted == false)
-                //    .Where(w => w.SourceObjectFullName.Contains("group")
-                //                || w.SourceObjectFullName.Contains("UINameSpace"))
-                //    .ToListAsync();
-
-                var topGroupView = allGroup.Select(currentRoot => new ScomDbTopLevelHostGroupView
-                {
-                    TopLevelHostId = currentRoot.TargetObjectId,
-                    GroupList = GetAllParent(allGroup, currentRoot).Select(s => s.SourceObjectDisplayName).ToList()
-                }).ToList();
-
-
-                return topGroupView.GroupBy(g => g.TopLevelHostId)
-                    .Select(t =>
-                        new ScomDbTopLevelHostGroupView
-                        {
-                            TopLevelHostId = t.Key,
-                            Groups = t.SelectMany(s => s.GroupList).Distinct().OrderBy(s => s).JoinFormat(";", "") +";"
-                        }
-                    ).ToList();
-                ////recursion lambda
-                // http://testasoftware.com/steve/blog/recursion-using-c-lambda-expressions
-                //Action<ScomDbRelationshipGenericView> traverseAction = null;
-                //traverseAction = (current) =>
-                //{
-                //    // do with node
-
-                //    allGroup.Where(w => w.TargetObjectId == current.SourceObjectId)
-                //    .ForEach(traverseAction);
-                //};
-
-                //return allGroup.GroupBy(g => g.TargetObjectId)
-                //    .Select(t => new ScomDbTopLevelHostGroupView()
-                //    {
-                //        TopLevelHostId = t.Key,
-                //        GroupList = allGroup.traverseAction(t.First())
-                //    });
-
-
-                //return
-                //     allGroup
-                //         .GroupBy(g => g.TargetObjectId)
-                //             .Select(
-                //                 t =>
-                //                 new ScomDbTopLevelHostGroupView
-                //                 {
-                //                     TopLevelHostId = t.Key,
-                //                     Groups =
-                //                             t.Select(s => s.SourceObjectDisplayName)
-                //                             .JoinFormat(";", "")
-                //                 })
-                //             ;
-            }
-            catch (Exception exp)
-            {
-                _repoOperationStatus.Add($"GetTopLevelHostGroupsAsync: Exception", exp);
-                Logger.Error("GetTopLevelHostGroupsAsync", exp);
-                return new List<ScomDbTopLevelHostGroupView>();
-            }
-            //    },
-            //this.GetType().FullName + GetSqlConnectionString,
-            //_cacheTimeSpan);
-        }
-
 
         [Obsolete("GetTopLevelHostGroupsAsync")]
         public IEnumerable<ScomDbRelationshipGenericView> GetRelationshipGenericViews
@@ -335,6 +196,8 @@ namespace FSHelper.Scom.Repository
                 var groupInfo = _cacheData.GetAsync(
                     () =>
                     {
+                        //Logger.Debug($"GetRelationshipGenericViewsAsync: Check ConfigID: {_scomConfiguration.GetConfigId()} = {DataContext.Database.Connection.ConnectionString}");
+
                         //http://stackoverflow.com/questions/28133801/entity-framework-6-async-operations-and-transcationscope
 
                         var mgVersion =
@@ -436,6 +299,153 @@ namespace FSHelper.Scom.Repository
                 //}
             }
         }
+
+        public IEnumerable<ScomDbRelationshipGenericView> GetAllParent(List<ScomDbRelationshipGenericView> allRelation,
+            ScomDbRelationshipGenericView currentRoot)
+        {
+            var stack = new Stack<ScomDbRelationshipGenericView>();
+            stack.Push(currentRoot);
+
+            while (stack.Count > 0)
+            {
+                var current = stack.Pop();
+                yield return current;
+                var parents = allRelation.Where(w => w.TargetObjectId == current.SourceObjectId);
+                if (parents == null || !parents.Any()) continue;
+
+                foreach (var parent in parents)
+                {
+                    foreach (var thisParent in GetAllParent(allRelation, parent))
+                    {
+                        stack.Push(thisParent);
+                    }
+                }
+            }
+        }
+
+        public async Task<IList<ScomDbTopLevelHostGroupView>> GetTopLevelHostGroupsAsync()
+        {
+
+            //Logger.Debug($"GetTopLevelHostGroupsAsync: Check ConfigID: {_scomConfiguration.GetConfigId()} = {DataContext.Database.Connection.ConnectionString}");
+            //return await _cacheData.GetAsync(
+            //    async () =>
+            //    {
+                    try
+                    {
+                        var mgVersion = DataContext.MomManagementGroupInfo.Select(v => v.DBVersion).FirstOrDefault();
+                        var query = "";
+                        if (mgVersion.Match("^6.1.*"))
+                        {
+                            //[ERROR] FSHelper.Scom.Repository.ScomRepository - GetTopLevelHostGroups
+                            //.System.Data.Entity.Core.EntityCommandExecutionException: An error occurred while executing the command definition. See the inner exception for details. ---> System.Data.SqlClient.SqlException: µL®Äªº¸ê®Æ¦æ¦WºÙ 'SourceObjectFullName'¡C
+                            query = @"SELECT      [Id] AS [Id], 
+                                [SourceMonitoringObjectFullName] AS[SourceObjectFullName], 
+                                [SourceMonitoringObjectDisplayName]
+                                        AS [SourceObjectDisplayName], 
+                                [SourceMonitoringObjectId]
+                                        AS [SourceObjectId], 
+                                [MonitoringRelationshipClassId]
+                                        AS [RelationshipId], 
+                                [TargetMonitoringObjectDisplayName]
+                                        AS [TargetObjectDisplayName], 
+                                [TargetMonitoringObjectId]
+                                        AS [TargetObjectId], 
+                                [IsDeleted]
+                                        AS [IsDeleted], 
+                                [LastModified]
+                                        AS [LastModified], 
+                                [SourceMonitoringObjectName]
+                                        AS [SourceObjectName], 
+                                [SourceMonitoringObjectPath]
+                                        AS [SourceObjectPath], 
+                                [TargetMonitoringObjectFullName]
+                                        AS [TargetObjectFullName], 
+                                [TargetMonitoringObjectName]
+                                        AS [TargetObjectName], 
+                                [TargetMonitoringObjectPath]
+                                        AS [TargetObjectPath]
+                                        FROM RelationshipGenericView 
+                                where [IsDeleted] =0 and (SourceMonitoringObjectFullName like N'%group' OR SourceMonitoringObjectFullName like N'UINameSpace%')";
+                        }
+                        else
+                        {
+                            query = @"select * from RelationshipGenericView 
+                                        where [IsDeleted] =0 
+                                        and (SourceObjectFullName like N'%group' OR SourceObjectFullName like N'UINameSpace%')";
+                        }
+                        var allGroup =
+                            await DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToListAsync();
+
+
+                        //var allGroup = await DataContext.RelationshipGenericViews
+                        //    .Where(w => w.IsDeleted == false)
+                        //    .Where(w => w.SourceObjectFullName.Contains("group")
+                        //                || w.SourceObjectFullName.Contains("UINameSpace"))
+                        //    .ToListAsync();
+
+                        var topGroupView = allGroup.Select(currentRoot => new ScomDbTopLevelHostGroupView
+                        {
+                            TopLevelHostId = currentRoot.TargetObjectId,
+                            GroupList =
+                                GetAllParent(allGroup, currentRoot).Select(s => s.SourceObjectDisplayName).ToList()
+                        }).ToList();
+
+
+                        return topGroupView.GroupBy(g => g.TopLevelHostId)
+                            .Select(t =>
+                                new ScomDbTopLevelHostGroupView
+                                {
+                                    TopLevelHostId = t.Key,
+                                    Groups =
+                                        t.SelectMany(s => s.GroupList).Distinct().OrderBy(s => s).JoinFormat(";", "") +
+                                        ";"
+                                }
+                            ).ToList();
+                        ////recursion lambda
+                        // http://testasoftware.com/steve/blog/recursion-using-c-lambda-expressions
+                        //Action<ScomDbRelationshipGenericView> traverseAction = null;
+                        //traverseAction = (current) =>
+                        //{
+                        //    // do with node
+
+                        //    allGroup.Where(w => w.TargetObjectId == current.SourceObjectId)
+                        //    .ForEach(traverseAction);
+                        //};
+
+                        //return allGroup.GroupBy(g => g.TargetObjectId)
+                        //    .Select(t => new ScomDbTopLevelHostGroupView()
+                        //    {
+                        //        TopLevelHostId = t.Key,
+                        //        GroupList = allGroup.traverseAction(t.First())
+                        //    });
+
+
+                        //return
+                        //     allGroup
+                        //         .GroupBy(g => g.TargetObjectId)
+                        //             .Select(
+                        //                 t =>
+                        //                 new ScomDbTopLevelHostGroupView
+                        //                 {
+                        //                     TopLevelHostId = t.Key,
+                        //                     Groups =
+                        //                             t.Select(s => s.SourceObjectDisplayName)
+                        //                             .JoinFormat(";", "")
+                        //                 })
+                        //             ;
+                    }
+                    catch (Exception exp)
+                    {
+                        _repoOperationStatus.Add($"GetTopLevelHostGroupsAsync: Exception", exp);
+                        Logger.Error("GetTopLevelHostGroupsAsync", exp);
+                        return new List<ScomDbTopLevelHostGroupView>();
+                    }
+                //},
+                //GetType().FullName + _scomConfiguration.GetConfigId(),
+                //_cacheTimeSpan);
+        }
+
+    
 
         public ScomDbBaseManagedEntity GetTopestHostLevelEntity(Guid topHostId)
         {

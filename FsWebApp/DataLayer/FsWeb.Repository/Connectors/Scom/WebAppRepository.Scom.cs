@@ -18,7 +18,7 @@ namespace FsWeb.Repository
     {
         private List<ScomConnectorConfiguration> _allScomConnectorConfigurations = new List<ScomConnectorConfiguration>();
 
-        public ScomConnectorConfiguration UpdateAllConfigurationInMemory(ScomConnectorConfiguration config)
+        public ScomConnectorConfiguration UpdateAllConfigurationInMemory(ScomConnectorConfiguration config, bool fromDb=false)
         {
             try
             {
@@ -32,13 +32,32 @@ namespace FsWeb.Repository
                     }
                     else
                     {
-                        toUpdate.CopyPropertiesFrom(config);
+                        if (fromDb)
+                        {
+                            toUpdate.ScomDbDataSource = config.ScomDbDataSource;
+                            toUpdate.ScomDbIntegratedSerurity = config.ScomDbIntegratedSerurity;
+                            toUpdate.ScomDbDatabase = config.ScomDbDatabase;
+                            toUpdate.ScomDbUsername = config.ScomDbUsername;
+                            toUpdate.ScomDbPassword = config.ScomDbPassword;
+                            toUpdate.ScomWebUrl = config.ScomWebUrl;
+                            toUpdate.CacheDatabaseMinute = config.CacheDatabaseMinute;
+                            toUpdate.CacheFolder = config.CacheFolder;
+                            toUpdate.Active = config.Active;
+                            toUpdate.CollectHealthState = config.CollectHealthState;
+                            toUpdate.CollectPerformance = config.CollectPerformance;
+                            toUpdate.CollectAlert = config.CollectAlert;
+                        }
+                        else
+                        {
+                            toUpdate.CopyPropertiesFrom(config);
+                        }
+                       
                     }
                 }
             }
             catch (Exception exp)
             {
-                Logger.Error("UpdateAllConfiguration: SCOM Error", exp);
+                Logger.Error("UpdateAllConfigurationInMemory: SCOM Error", exp);
             }
             return _allScomConnectorConfigurations
                 .SingleOrDefault(s => s.Id == config.Id) ?? new ScomConnectorConfiguration();
@@ -75,7 +94,7 @@ namespace FsWeb.Repository
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
 
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
 
 
                     if (opStatus.RecordsAffected > 0)
@@ -95,7 +114,7 @@ namespace FsWeb.Repository
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
 
-                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
+                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
 
                 if (opStatus.RecordsAffected > 0)
                 {
@@ -121,15 +140,15 @@ namespace FsWeb.Repository
                 {
                     DataContext.Database.Connection.Open();
                 }
-                if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
-                {
+                //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                //{
                     //todo: property change.
                     var query = DataContext.ScomConnectorConfigurations;
 
                     query.ToList()
-                        .ForEach(x => { UpdateAllConfigurationInMemory(x); }
+                        .ForEach(x => { UpdateAllConfigurationInMemory(x,true); }
                         );
-                }
+                //}
 
                 return _allScomConnectorConfigurations;
             }
@@ -151,7 +170,7 @@ namespace FsWeb.Repository
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
                 var query = DataContext.ScomConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
-                return UpdateAllConfigurationInMemory(query);
+                return UpdateAllConfigurationInMemory(query, true);
             }
             catch (Exception ex)
             {

@@ -53,7 +53,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetSiteScopePerformanceFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateSitescopePerformanceSqLite(config); }
-                    , config.ConfigId()
+                    , config.ConfigId()+ "UpdateSitescopePerformanceSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -65,6 +65,7 @@ namespace FsWeb.Repository
         {
             return _sqLiteCache.GetOrSet(() =>
             {
+                Logger.Debug($"UpdateSitescopePerformanceSqLite: Update: {config.ConfigId() + "UpdateSitescopePerformanceSqLite"}");
                 try
                 {
                     var sitescopeConfig = config.ToSiteScopeConfiguration();
@@ -117,8 +118,8 @@ namespace FsWeb.Repository
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
-                , config.ConfigId()
-                , _configuration.CacheRepoTime
+                , config.ConfigId() + "UpdateSitescopePerformanceSqLite"
+                , config.CacheRepoTime()
                 );
         }
 

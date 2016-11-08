@@ -5,9 +5,9 @@
         .module('app.fsConnector')
         .controller('fsConnector', fsConnector);
 
-    fsConnector.$inject = ['$location', '$http', '$timeout', '$scope'];
+    fsConnector.$inject = ['$location', '$http', '$timeout', '$scope','$alert'];
 
-    function fsConnector($scope, $http,$timeout) {
+    function fsConnector($scope, $http, $timeout, $alert) {
         /* jshint validthis:true */
         var vm = this;
         

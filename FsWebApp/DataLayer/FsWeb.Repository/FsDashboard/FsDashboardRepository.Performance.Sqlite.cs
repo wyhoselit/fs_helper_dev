@@ -13,6 +13,7 @@ namespace FsWeb.Repository
             return await _cacheData.GetAsync(
                 async () =>
                 {
+                    //Logger.Debug($"GetFsDbPerformanceAsync: lastdata:{_lastFsDbPerformanceList.Count}");
                     try
                     {
                         var allPerformance = new FsDbPerformanceList();

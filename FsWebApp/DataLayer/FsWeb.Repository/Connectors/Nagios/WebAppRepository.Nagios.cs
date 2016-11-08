@@ -21,7 +21,7 @@ namespace FsWeb.Repository
         private readonly List<NagiosConnectorConfiguration> _allNagiosConnectorConfigurations =
             new List<NagiosConnectorConfiguration>();
 
-        public NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config)
+        public NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config, bool fromDb = false)
         {
             try
             {
@@ -35,13 +35,27 @@ namespace FsWeb.Repository
                     }
                     else
                     {
-                        toUpdate.CopyPropertiesFrom(config);
+                        if (fromDb)
+                        {
+                            toUpdate.MysqlServer = config.MysqlServer;
+                            toUpdate.MysqlPort = config.MysqlPort;
+                            toUpdate.MysqlDatabase = config.MysqlDatabase;
+                            toUpdate.MysqlPassword = config.MysqlPassword;
+                            toUpdate.Active = config.Active;
+                            toUpdate.CacheDatabaseMinute = config.CacheDatabaseMinute;
+                            toUpdate.CollectHealthState = config.CollectHealthState;
+                            toUpdate.CollectPerformance = config.CollectPerformance;
+                        }
+                        else
+                        {
+                            toUpdate.CopyPropertiesFrom(config);
+                        }
                     }
                 }
             }
             catch (Exception exp)
             {
-                Logger.Error("UpdateAllConfiguration: Nagios Error", exp);
+                Logger.Error("UpdateAllConfigurationInMemory: Nagios Error", exp);
             }
             return _allNagiosConnectorConfigurations
                 .SingleOrDefault(s => s.Id == config.Id)
@@ -90,7 +104,7 @@ namespace FsWeb.Repository
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
 
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
                     if (opStatus.RecordsAffected > 0)
                     {
                         return opStatus;
@@ -107,7 +121,7 @@ namespace FsWeb.Repository
                 }
                 if (opStatus.RecordsAffected > 0)
                 {
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig);
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
                     return opStatus;
                 }
                 opStatus.Status = false;
@@ -131,13 +145,15 @@ namespace FsWeb.Repository
                 {
                     DataContext.Database.Connection.Open();
                 }
-                if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
-                {
+                //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                //{
                     var query = DataContext.NagiosConfigurations;
                     query.ToList()
-                        .ForEach(x => { UpdateAllConfigurationInMemory(x); }
+                        .ForEach(x => {
+                            //update only db data.
+                            UpdateAllConfigurationInMemory(x, true); }
                         );
-                }
+                //}
                 return _allNagiosConnectorConfigurations;
             }
             catch (Exception exp)
@@ -176,7 +192,7 @@ namespace FsWeb.Repository
                 var query = DataContext.NagiosConfigurations
                     .SingleOrDefault(q => q.Id == configId);
 
-                return UpdateAllConfigurationInMemory(query);
+                return UpdateAllConfigurationInMemory(query,true);
             }
             catch (Exception ex)
             {
@@ -296,7 +312,7 @@ namespace FsWeb.Repository
                     configStatus.NumberOfStatus = data.StatusCount;
                     configStatus.NumberOfPerformance = data.PerformanceCount;
                 }
-                UpdateAllConfigurationInMemory(configStatus);
+                UpdateAllConfigurationInMemory(configStatus,true);
                 return dbStatus;
             }
             catch (Exception exp)
