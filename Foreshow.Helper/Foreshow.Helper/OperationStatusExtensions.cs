@@ -12,16 +12,16 @@ namespace Foreshow.Helper
         public static OperationStatus Add(this OperationStatus optState, string message)
         {
             optState.Message = optState.Message.Add(
-                $"{DateTime.Now.ToString("mmm/dd HH:mm:ss")}: {message}");
+                $"{DateTime.Now.ToString("MMM/dd HH:mm:ss")}: {message}");
             return optState;
         }
 
         public static OperationStatus Add(this OperationStatus optState, string message, string expMessage)
         {
             optState.Message = optState.Message.Add(
-                $"{DateTime.Now.ToString("mmm/dd HH:mm:ss")}: {message}");
+                $"{DateTime.Now.ToString("MMM/dd HH:mm:ss")}: {message}");
             optState.ExceptionMessage = optState.ExceptionMessage.Add(
-                $"{DateTime.Now.ToString("mmm/dd HH:mm:ss")}: {expMessage}");
+                $"{DateTime.Now.ToString("MMM/dd HH:mm:ss")}: {expMessage}");
             return optState;
         }
 
@@ -31,10 +31,10 @@ namespace Foreshow.Helper
 
             optState.Status = false;
             optState.Message = optState.Message.Add(
-                $"{DateTime.Now.ToString("mmm/dd HH:mm:ss")}: {message}");
+                $"{DateTime.Now.ToString("MMM/dd HH:mm:ss")}: {message}");
             optState.ExceptionMessage = optState.ExceptionMessage.Add(
-                $"{DateTime.Now.ToString("mmm/dd HH:mm:ss")}: {exp.Message}");
-            optState.ExceptionInnerMessage = optState.ExceptionInnerMessage.Add($"{DateTime.Now.ToString("mmm/dd HH:mm:ss")}: {exp.InnerException}");
+                $"{DateTime.Now.ToString("MMM/dd HH:mm:ss")}: {exp.Message}");
+            optState.ExceptionInnerMessage = optState.ExceptionInnerMessage.Add($"{DateTime.Now.ToString("MMM/dd HH:mm:ss")}: {exp.InnerException}");
             return optState;
         }
 
@@ -42,11 +42,11 @@ namespace Foreshow.Helper
         {
             optState.Status = addOperation.Status;
             optState.Message = optState.Message.Add(
-                $"{DateTime.Now.ToString("mmm/dd HH:mm:ss")}: {addOperation.Message}");
+                $"{DateTime.Now.ToString("MMM/dd HH:mm:ss")}: {addOperation.Message}");
             optState.ExceptionMessage = optState.ExceptionMessage.Add(
-                $"{DateTime.Now.ToString("mmm/dd HH:mm:ss")}: {addOperation.ExceptionMessage}");
+                $"{DateTime.Now.ToString("MMM/dd HH:mm:ss")}: {addOperation.ExceptionMessage}");
             optState.ExceptionInnerMessage = optState.ExceptionInnerMessage.Add(
-                $"{DateTime.Now.ToString("mmm/dd HH:mm:ss")}: {addOperation.ExceptionInnerMessage}");
+                $"{DateTime.Now.ToString("MMM/dd HH:mm:ss")}: {addOperation.ExceptionInnerMessage}");
             return optState;
         }
 
