@@ -59,7 +59,7 @@
             //console.log($httpParamSerializerJQLike(vm.Filter));
         }
         
-        vm.setApiConfig = function() {q
+        vm.setApiConfig = function() {
             //console.log("Set ApiConfig")
             vm.ApiConfig = angular.copy($routeParams);
             
