@@ -1,3 +1,18 @@
+2016-11-09T14:16:09+08:00 :: (Issue #538) :  FsWebApp V1.1 [!] fixed OperationStatus.Message time format  
+2016-11-09T14:03:56+08:00 :: (Issue #538) :  FsWebApp V1.1 [!] OperationStatus Message add current time.  
+2016-11-09T09:13:38+08:00 :: (Issue #529) :  FsWeb.WebApp:V-1.1 [!] bug fixed.  
+2016-11-08T17:10:10+08:00 :: (Issue #537) :  GetAllFsDbHealthStateList.Repo (Issue #536) :  GetAllFsDbPerformanceList.Repo (Issue #532) :  FsWeb.Repository:V-1.1 [!] connector state ok, [!] bug fixed for updating [!] query from sql profiler  
+2016-11-04T18:13:12+08:00 :: (Issue #537) :  GetAllFsDbHealthStateList.Repo (Issue #536) :  GetAllFsDbPerformanceList.Repo [!] Bugs fix sqlite problems [!] move to connectors  
+2016-11-04T14:45:21+08:00 :: (Issue #537) :  GetAllFsDbHealthStateList.Repo (Issue #536) :  GetAllFsDbPerformanceList.Repo [!] Simplify connectors update to sqlite.  
+2016-11-04T12:04:50+08:00 :: (Issue #531) :  FsWeb.WebApp.Modules:V-1.1 [+] Mapping with connector information  
+2016-11-03T18:12:59+08:00 :: (Issue #537) :  GetAllFsDbHealthStateList.Repo (Issue #536) :  GetAllFsDbPerformanceList.Repo (Issue #535) :  NetIQ.Repo.Filterout.oldData  
+2016-11-02T17:50:37+08:00 :: (Issue #534) :  Repo.StatusInfo.InMemory [!] Fixed  No ambient DbContext of type SqLiteCacheDbContext found.  
+2016-11-02T17:24:37+08:00 :: (Issue #534) :  Repo.StatusInfo.InMemory  
+2016-10-25T20:48:52+08:00 :: (Issue #526) :  FsWebApp RC3 (Issue #442) :  FsWeb.Status.Provider [!] Improved status url for more situation [!] Add mapping for fsconnector view  
+2016-10-24T12:12:45+08:00 :: (Issue #526) :  FsWebApp RC3 [!] fixed sqLite datetime Default UTC  
+2016-10-24T10:57:55+08:00 :: (Issue #528) :  FsWeb.Modules.TWM (Issue #527) :  FsWeb.Modules (Issue #526) :  FsWebApp RC3 (Issue #466) :  [TWM] 臺灣大哥大Connector需求 [!] bugs fix [!] Remove unnecessary link/file/mapping [+] FsConnector AlertState  
+2016-10-22T19:03:33+08:00 :: (Issue #528) :  FsWeb.Modules.TWM (Issue #527) :  FsWeb.Modules (Issue #526) :  FsWebApp RC3 (Issue #466) :  [TWM] 臺灣大哥大Connector需求 [+] add plugins Repository auto register [!] inMemory bugs fixed [!] twm config refresh  
+2016-10-20T10:03:58+08:00 :: (Issue #526) :  FsWebApp RC3  
 2016-10-20T10:03:31+08:00 :: (Issue #528) :  FsWeb.Modules.TWM (Issue #442) :  FsWeb.Status.Provider [+] add twm memory cache info & clean function [!] try to remove binding status AssemblyInfo in provider  
 2016-10-19T17:46:54+08:00 :: (Issue #442) :  FsWeb.Status.Provider [!] Bug fixed provider add hanging.  
 2016-10-19T12:04:12+08:00 :: (Issue #528) :  FsWeb.Modules.TWM clean test file  
@@ -6,20 +21,3 @@
 2016-10-19T11:21:25+08:00 :: (Issue #527) :  FsWeb.Modules (Issue #431) :  FsWebApp [+] Restructure Modules and app [+] menu add from scripts [!] bugs fixed  
 2016-10-16T11:41:17+08:00 :: (Issue #526) :  FsWebApp RC3 (Issue #520) :  FsWebApp-Next (Issue #466) :  [TWM] 臺灣大哥大Connector需求 (Issue #448) :  臺灣大哥大 (Issue #528) :  FsWeb.Modules.TWM (Issue #527) :  FsWeb.Modules [+] Move Modules to Own Projects [+] TWM DCMS Modules  
 2016-10-11T16:55:04+08:00 :: (Issue #526) :  FsWebApp RC3 (Issue #525) :  [TSMC] 臺積電 (Issue #466) :  [TWM] 臺灣大哥大Connector需求 [+] Modules seperate by own project [+] add to Plugins to auto import module [+] TWM Module  
-2016-10-04T17:53:27+08:00 :: (Issue #526) :  FsWebApp RC3  
-2016-10-04T17:52:55+08:00 :: (Issue #526) :  FsWebApp RC3  
-2016-10-04T14:31:08+08:00 :: (Issue #526) :  FsWebApp RC3 [+] FSConnector State as Default page  
-2016-10-04T11:33:07+08:00 :: (Issue #526) :  FsWebApp RC3 (Issue #525) :  [TSMC] 臺積電 (Issue #520) :  FsWebApp-Next (Issue #466) :  [TWM] 臺灣大哥大Connector需求 [+] Get Fs Connector State [!] update Nuget  
-2016-09-30T14:41:32+08:00 :: (Issue #526) :  FsWebApp RC3  
-             * [!] try to fix memory usage. 
-             * [-] AutoMapper 
-             * Enumerable+<OfTypeIterator>d__92<AutoMapper.Configuration.Conventions.SourceToDestinationMapperAttribute>	137,700(count)	11,016,000(byte)	11,016,000(byte) 
-2016-09-29T10:30:41+08:00 :: (Issue #526) :  FsWebApp RC3  
-2016-09-26T18:03:22+08:00 :: (Issue #525) :  [TSMC] 臺積電 (Issue #520) :  FsWebApp-Next (Issue #386) :  SCOMConnector [+] url to monitoring view, performance view  
-2016-09-26T16:11:27+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 improve nest JSON to CSV format  
-2016-09-26T11:32:35+08:00 :: (Issue #519) :  FsWebApp RC 2 avoid duplicate key in Dictionary<string,object>  
-2016-09-26T10:17:08+08:00 :: (Issue #525) :  [TSMC] 臺積電 (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 (Issue #442) :  FsWeb.Status.Provider (Issue #390) :  FSHelper.Scom.Repository  
-             * [+] more format csv/json Need to update Dashboard Provider 
-             * [+] auto migrate sqLite 
-             * [+] scom weburl 
-2016-09-23T10:55:51+08:00 :: (Issue #520) :  FsWebApp-Next (Issue #519) :  FsWebApp RC 2 Add sqLite db auto-migration  
