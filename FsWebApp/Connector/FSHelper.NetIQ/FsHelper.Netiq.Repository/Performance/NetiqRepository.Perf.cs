@@ -179,7 +179,7 @@ namespace FsHelper.Netiq.Repository
                             pdv.Views = (v.IsNull()) ? string.Empty : v.Views;
                             return pdv;
                         }))());
-                    _repoOperationStatus.Add($"GetAllPerformanceDataViewsFromDbAsync #{perfDataViews.Count()} : outDates: {_netiqConfiguration.OutdateHours}");
+                    _repoOperationStatus.Add($"# of Performance: {perfDataViews.Count()} : outDates: {_netiqConfiguration.OutdateHours}");
                     Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync Data From Db {0}. # {1} ({2})({3})",
                         _netiqConfiguration.GetConfigId(),
                         perfDataViews.Count(),
@@ -187,7 +187,7 @@ namespace FsHelper.Netiq.Repository
                         outdateHours);
                     return perfDataViews;
                 }
-                _repoOperationStatus.Add($"GetAllPerformanceDataViewsFromDbAsync no Data Return");
+                _repoOperationStatus.Add($"{_netiqConfiguration.GetConfigId()}: no Performance data.");
 
                 Logger.Info($"GetAllPerformanceDataViewsFromDbAsync: Cannot Get data from db: {_netiqConfiguration.GetConfigId()} " +
                             $"outdateSetting: {_netiqConfiguration.OutdateHours} ({outdateHours})");
@@ -196,7 +196,7 @@ namespace FsHelper.Netiq.Repository
             }
             catch (Exception ex)
             {
-                _repoOperationStatus.Add("Get NetIQ Db Error", ex);
+                _repoOperationStatus.Add("Get Performance Error", ex);
                 Logger.Error($"Get NetIQ Db Error : {_netiqConfiguration.GetConfigId()}", ex);
             }
 

@@ -114,6 +114,8 @@ namespace FsWeb.Repository
                     config.NumberOfRetry++;
                     config.Message = "Exception: " + exp.Message;
                     config.ExceptionMessage = exp.InnerException?.Message;
+                    //System.NullReferenceException: Object reference not set to an instance of an object.
+                    //at FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass77_0.< UpdateScomPerformanceSqLite > b__0()
 
                     Logger.Error("UpdateScomPerformanceSqLite: Error." + config.ConfigId(), exp);
                 }

@@ -131,7 +131,7 @@ namespace FSHelper.Scom.Repository
                             }))()).ToList();
 
                         var stateDatas = new ScomHealthStateDataViews(stateData);
-                        _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync from Db. # {stateDatas.Count}");
+                        _repoOperationStatus.Add($"# of HealthState. # {stateDatas.Count}");
                         Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync from Db {0}. # {1} Memory cache Until: {2}",
                                         _scomConfiguration.GetConfigId(),
                                         stateDatas.Count,
@@ -142,12 +142,12 @@ namespace FSHelper.Scom.Repository
 
                         return stateDatas;
                     }
-                    _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync from Db. No Data");
+                    _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} No HealthState Data ");
                     Logger.Info("GetAllHealthStateDataViewsFromDbAsync: No Data return from db.".Add(_scomConfiguration.GetConfigId()));
                 }
                 catch (Exception exp)
                 {
-                    _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync Exception.", exp);
+                    _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} Healthstate Exception.", exp);
 
                     var debugConfig = _scomConfiguration;
                     debugConfig.ScomDb.Password = "XXXXX";
@@ -159,19 +159,18 @@ namespace FSHelper.Scom.Repository
                 , _scomConfiguration.CacheDatabaseTime
                 );
 
-            if (dataReturn != null)
-            {
-                _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync :#{dataReturn.Count}");
-
-                Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync from {0}. # {1}",
-                                        _scomConfiguration.GetConfigId() ,
-                                        dataReturn.Count);
-            }
-            else
-            {
-                _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync : Return null.");
-                Logger.WarnFormat("GetAllHealthStateDataViewsFromDbAsync from {0}. Return null" , _scomConfiguration.GetConfigId() );
-            }
+            //if (dataReturn != null)
+            //{
+                
+            //    Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync from {0}. # {1}",
+            //                            _scomConfiguration.GetConfigId() ,
+            //                            dataReturn.Count);
+            //}
+            //else
+            //{
+            //    _repoOperationStatus.Add($"GetAllHealthStateDataViewsFromDbAsync : Return null.");
+            //    Logger.WarnFormat("GetAllHealthStateDataViewsFromDbAsync from {0}. Return null" , _scomConfiguration.GetConfigId() );
+            //}
             return dataReturn;
         }
     }

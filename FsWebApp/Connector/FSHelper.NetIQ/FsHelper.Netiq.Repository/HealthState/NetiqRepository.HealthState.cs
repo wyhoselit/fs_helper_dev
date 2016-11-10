@@ -95,7 +95,7 @@ namespace FsHelper.Netiq.Repository
                         return asyncData;
                     },
                     this.GetType().FullName + filters.ToJsonNullIgnore()
-                        + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
+                        + _netiqConfiguration.GetConfigId(),
                         _cacheTimeSpan);
 
             }

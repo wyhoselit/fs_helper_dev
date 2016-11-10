@@ -29,6 +29,7 @@ namespace FsHelper.SiteScope.Repository
             }
             catch (Exception exp)
             {
+                _repoOperationStatus.Add($"GetLastData for {ageInMinute} Error", exp);
                 Logger.Error("GetLastData Error: " + _configuration.GetConfigId(), exp);
                 return null;
             }
@@ -44,6 +45,7 @@ namespace FsHelper.SiteScope.Repository
             }
             catch (Exception exp)
             {
+                _repoOperationStatus.Add("ParseXML Error", exp);
                 Logger.Error("GetLastData Error: " + _configuration.GetConfigId(), exp);
                 return null;
             }
@@ -81,6 +83,7 @@ namespace FsHelper.SiteScope.Repository
             }
             catch (Exception exp)
             {
+                _repoOperationStatus.Add("Get Performance Data Error", exp);
                 Logger.Error("GetLastData Error: " + _configuration.GetConfigId(), exp);
                 return null;
             }
@@ -107,6 +110,8 @@ namespace FsHelper.SiteScope.Repository
             }
             catch (Exception exp)
             {
+                _repoOperationStatus.Add($"{_configuration.GetConfigId()} Error: {query.ToJsonNullIgnore()}", exp);
+
                 Logger.ErrorFormat("Query: {0}", query.ToJson());
                 Logger.Error("GetPerformanceDataXml Error: " + _configuration.GetConfigId(), exp);
 

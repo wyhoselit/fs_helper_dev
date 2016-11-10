@@ -129,6 +129,7 @@ namespace FSHelper.Scom.Repository
                                     return perf;
                                 }))()).ToList();
                             var performanceDataViews = new ScomPerformanceDataViews(perfData);
+                            _repoOperationStatus.Add($"# of Performance:{performanceDataViews.Count()}");
 
                             Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync from {0}.#{1} Memory Cache Until: {2} ",
                                 _scomConfiguration.GetConfigId(),
@@ -140,10 +141,13 @@ namespace FSHelper.Scom.Repository
 
                             return performanceDataViews;
                         }
+                        _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} no Performance data.");
+
                         Logger.Info("GetAllPerformanceDataViewsFromDbAsync No Data return from db.".Add(_scomConfiguration.GetConfigId()));
                     }
                     catch (Exception exp)
                     {
+                        _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()}Performance Error", exp);
                         var debugConfig = _scomConfiguration;
                         debugConfig.ScomDb.Password = "XXXXX";
                         Logger.Error("GetAllPerformanceDataViewsFromDbAsync Scom Db Error".Add(debugConfig.ToJsonNullIgnore()), exp);

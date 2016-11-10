@@ -76,7 +76,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetiqDbCodeFirst", "Connect
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsHelper.Netiq.Repository", "Connector\FSHelper.NetIQ\FsHelper.Netiq.Repository\FsHelper.Netiq.Repository.csproj", "{6099C2CF-C05C-4CF9-A680-00920A91EFC5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsHelper.netiq.RepositoryTests", "Connector\FSHelper.NetIQ\FsHelper.netiq.RepositoryTests\FsHelper.netiq.RepositoryTests.csproj", "{76268CF8-FAE5-48EF-B333-F1E9C7A4C610}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsHelper.Netiq.RepositoryTests", "Connector\FSHelper.NetIQ\FsHelper.netiq.RepositoryTests\FsHelper.Netiq.RepositoryTests.csproj", "{76268CF8-FAE5-48EF-B333-F1E9C7A4C610}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Twm", "Twm", "{D0447C7C-88C6-4D6E-B2FD-EA57EE83F29C}"
 EndProject
@@ -129,7 +129,6 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{EEDA8287
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Modules.Twm", "Modules\FsWeb.WebApp.Modules.Twm\FsWeb.WebApp.Modules.Twm.csproj", "{B2DB926A-1053-451F-BD2A-87C3A308D169}"
 	ProjectSection(ProjectDependencies) = postProject
-		{86A01B44-16C9-4139-B95C-A57F08BF9930} = {86A01B44-16C9-4139-B95C-A57F08BF9930}
 		{93322748-AD0B-46A7-A8AE-FC10CC073BDD} = {93322748-AD0B-46A7-A8AE-FC10CC073BDD}
 	EndProjectSection
 EndProject

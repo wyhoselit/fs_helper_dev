@@ -233,6 +233,10 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
+   //             System.ArgumentException: An item with the same key has already been added.
+   //at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+   //at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+
                 Logger.Error("GetAllCacheHistories: error", exp);
                 return _cacheHistories;
             }
@@ -453,7 +457,12 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveDbCache:  Error ".Add(exp.Message, DataContext.Database.Connection.ConnectionString),
+                //The changes to the database were committed successfully, but an error occurred while updating the object context. The ObjectContext might be in an inconsistent state.Inner exception message: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique.Ensure that database - generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/ Model First configuration.Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration. ---> System.InvalidOperationException: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique. Ensure that database-generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/Model First configuration. Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration.
+   //             at System.Data.Entity.Core.Objects.ObjectStateManager.FixupKey(EntityEntry entry)
+   //at System.Data.Entity.Core.Objects.EntityEntry.AcceptChanges()
+   //at System.Data.Entity.Core.Objects.ObjectContext.AcceptAllChanges()
+
+               Logger.Error($"SaveDbCache:  Error {DataContext.Database.Connection.ConnectionString}",
                     exp);
             }
 

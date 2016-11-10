@@ -1124,7 +1124,7 @@ namespace Foreshow.Helper
                     return false;
                 }
 
-                return notFilter.Any(f => !value.Match(f));
+                return !notFilter.Any(f => value.Match(f));
             }
             if (trueFilter.Any())
             {
@@ -1132,7 +1132,7 @@ namespace Foreshow.Helper
             }
             if (notFilter.Any())
             {
-                return notFilter.Any(f => !value.Match(f));
+                return !notFilter.Any(f => value.Match(f));
             }
             return false;
         }
