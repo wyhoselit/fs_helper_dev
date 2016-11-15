@@ -167,7 +167,7 @@
                                 description = match.Groups[9].Value.Trim();
                             }
 
-                            AlertState alert = (item.Value == 0) ? AlertState.OffLine : AlertState.OnLine;
+                            AlertState alert = (item.Value == 0) ? AlertState.Critical : AlertState.OnLine;
 
                             winRtData.Add(
                                 new
@@ -215,8 +215,9 @@
             var topAnalysis = new TopNHealthStateAnalysisView();
             topAnalysis.TotalCount = winRtFormat.Count();
             topAnalysis.AlertState = winRtFormat.Min(a => (int)a.AlertState);
-            topAnalysis.AlertSummary.OnLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OnLine);
-            topAnalysis.AlertSummary.OffLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OffLine);
+            topAnalysis.AlertSummary.OnLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OnLine || s.AlertState == AlertState.Warning || s.AlertState == AlertState.Information);
+            topAnalysis.AlertSummary.OffLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OffLine || s.AlertState == AlertState.Critical);
+            topAnalysis.AlertSummary.CriticalCount = winRtFormat.Count(s => s.AlertState == AlertState.OffLine || s.AlertState == AlertState.Critical);
             topAnalysis.AlertSummary.UnKnownCount = winRtFormat.Count(s => s.AlertState == AlertState.Unknown);
             topAnalysis.AlertSummary.TotalCount = winRtFormat.Count();
 

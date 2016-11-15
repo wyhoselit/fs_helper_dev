@@ -154,7 +154,7 @@ namespace FsWeb.Repository.Netiq.Helpers
             switch (healthState)
             {
                 case NetiqState.OffLine:
-                    return AlertState.OffLine;
+                    return AlertState.Critical;
                 case NetiqState.OnLine:
                     return AlertState.OnLine;
                 case NetiqState.Unknown: //Not Monitoring

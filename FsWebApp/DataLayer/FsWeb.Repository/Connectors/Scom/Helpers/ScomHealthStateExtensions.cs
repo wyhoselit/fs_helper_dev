@@ -144,25 +144,25 @@ namespace FsWeb.Repository.Scom.Helpers
 
         public static AlertState ToAlertState(this int healthState, string monitorname = "")
         {
-            if (monitorname.Match("availability|ComputerDown"))
-            {
-                switch (healthState)
-                {
-                    case 1:
-                    case 2:
-                        return AlertState.OnLine;
-                    case 3:
-                        return AlertState.OffLine;
-                    default:
-                        return AlertState.Unknown;
-                }
-            }
+            //if (monitorname.Match("availability|ComputerDown"))
+            //{
+            //    switch (healthState)
+            //    {
+            //        case 1:
+            //        case 2:
+            //            return AlertState.OnLine;
+            //        case 3:
+            //            return AlertState.OffLine;
+            //        default:
+            //            return AlertState.Unknown;
+            //    }
+            //}
             switch (healthState)
             {
                 case 0: //Not Monitoring
                     return AlertState.Unknown;
                 case 1:
-                    return AlertState.Information;
+                    return AlertState.OnLine;
                 case 2:
                     return AlertState.Warning;
                 case 3:

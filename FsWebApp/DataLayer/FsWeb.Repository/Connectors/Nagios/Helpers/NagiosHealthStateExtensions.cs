@@ -151,7 +151,7 @@
                            AlertState =
                                (serviceState.ServiceCurrentState == 0)
                                    ? AlertState.OnLine
-                                   : AlertState.OffLine,
+                                   : AlertState.Critical,
                            HostAlias = serviceState.HostAlias,
                            MonitorName = serviceState.ServiceDisplayName,
                            Description = serviceState.ServiceOutput,

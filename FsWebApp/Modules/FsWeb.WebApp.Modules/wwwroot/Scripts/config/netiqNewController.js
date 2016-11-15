@@ -13,7 +13,10 @@
 
         vm.title = 'Add New Netiq Connector';
         //add netiq
-        vm.newNetiq = { cacheDatabaseMinute: 2 };
+        vm.newNetiq = {
+            outdateHours: 0,
+            cacheDatabaseMinute: 2
+        };
         var url = "/api/config/netiq";
         vm.addNetiq = function () {
             vm.isBusy = true;

@@ -76,7 +76,7 @@ namespace FsWeb.Repository.Configuration
                 },
                 new FsDashboardConfig {Name = "AutoUpdateRateSec".ToLower(), Value = "40", UpdateOn = DateTime.Now},
                 new FsDashboardConfig {Name = "OnLineColor".ToLower(), Value = Color.LimeGreen.HtmlColor()},
-                new FsDashboardConfig {Name = "CriticalColor".ToLower(), Value = Color.MediumVioletRed.HtmlColor()},
+                new FsDashboardConfig {Name = "CriticalColor".ToLower(), Value = Color.Crimson.HtmlColor()},
                 new FsDashboardConfig {Name = "WarningColor".ToLower(), Value = Color.DarkOrange.HtmlColor()},
                 new FsDashboardConfig {Name = "UnknownColor".ToLower(), Value = Color.Gray.HtmlColor()},
                 new FsDashboardConfig {Name = "InformationColor".ToLower(), Value = Color.DodgerBlue.HtmlColor()},

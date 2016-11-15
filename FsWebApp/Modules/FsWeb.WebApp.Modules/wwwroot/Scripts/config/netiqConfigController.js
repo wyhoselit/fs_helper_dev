@@ -55,7 +55,10 @@
             addModal.$promise.then(addModal.hide)
         };
 
-        vm.newNetiq = {};
+        vm.newNetiq = {
+            
+
+        };
         vm.addNetiq = function (newNetiq) {
             var modalInstance = $uibModal.open({
                 templateUrl: '/views/webappConfig/partials/netiqForm.html',

@@ -133,7 +133,7 @@
                            AlertState =
                                (perfRawView.ServiceCurrentState == 0)
                                    ? AlertState.OnLine
-                                   : AlertState.OffLine,
+                                   : AlertState.Critical,
                            HostAlias = perfRawView.HostAlias,
                            MonitorName = perfRawView.ServiceDisplayName,
                            Description = perfRawView.ServicePerfData + " " + perfRawView.ServiceOutput,
