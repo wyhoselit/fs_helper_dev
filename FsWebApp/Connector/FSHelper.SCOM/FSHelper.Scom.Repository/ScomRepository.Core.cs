@@ -11,6 +11,7 @@ namespace FSHelper.Scom.Repository
     {
         private  OperationStatus _repoOperationStatus = new OperationStatus {Status = true};
 
-        public OperationStatus RepoOperationStatus { get; } 
+
+        public OperationStatus RepoOperationStatus => _repoOperationStatus;
     }
 }

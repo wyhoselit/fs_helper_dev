@@ -88,15 +88,15 @@ namespace FsWeb.Repository
                             config.LastPerformanceTime = scomData.Max(m => m.ModificationTime);
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
-                            config.Message = "";
-                            config.ExceptionMessage = "";
+                            config.Message = repo.RepoOperationStatus.Message;
+                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
-                                $"UpdateScomPerformanceSqLite: {config.ConfigId()} Return {scomData.Count} cacheUntil: {config.CachePerformanceTime}");
+                                $"UpdateScomPerformanceSqLite: {config.ConfigId()} Return {scomData?.Count} cacheUntil: {config.CachePerformanceTime}");
                             return scomData;
                         }
                         config.NumberOfPerformance = 0;
-                        config.Message = "No Data Return.";
+                        config.Message = "Performance: No Data Return.";
                         config.NumberOfRetry++;
                         Logger.Warn("UpdateScomPerformanceSqLite: no data:" + config.ConfigId());
                         Logger.Warn($"UpdateScomPerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
@@ -114,8 +114,10 @@ namespace FsWeb.Repository
                     config.NumberOfRetry++;
                     config.Message = "Exception: " + exp.Message;
                     config.ExceptionMessage = exp.InnerException?.Message;
-                    //System.NullReferenceException: Object reference not set to an instance of an object.
-                    //at FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass77_0.< UpdateScomPerformanceSqLite > b__0()
+                //System.NullReferenceException: Object reference not set to an instance of an object.
+                //at FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass77_0.< UpdateScomPerformanceSqLite > b__0()
+   //             System.NullReferenceException: ¨Ã¥¼±Nª«¥ó°Ñ¦Ò³]©w¬°ª«¥óªº°õ¦æ­ÓÅé¡C
+   //©ó FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass77_0.< UpdateScomPerformanceSqLite > b__0()
 
                     Logger.Error("UpdateScomPerformanceSqLite: Error." + config.ConfigId(), exp);
                 }

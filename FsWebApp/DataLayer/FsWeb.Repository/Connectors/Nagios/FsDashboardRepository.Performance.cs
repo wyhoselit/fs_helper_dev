@@ -89,8 +89,8 @@ namespace FsWeb.Repository
                             config.LastPerformanceTime = fsData.Max(m => m.ModificationTime);
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
-                            config.Message = "";
-                            config.ExceptionMessage = "";
+                            config.Message = repo.RepoOperationStatus.Message;
+                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
                                 $"UpdateNagiosPerformanceSqLite: {config.ConfigId} Return {fsData.Count} cacheUntil: {config.CachePerformanceTime}");

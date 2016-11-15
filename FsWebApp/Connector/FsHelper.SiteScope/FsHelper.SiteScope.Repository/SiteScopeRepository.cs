@@ -24,7 +24,8 @@ namespace FsHelper.SiteScope.Repository
 
         private OperationStatus _repoOperationStatus = new OperationStatus { Status = true };
 
-        public OperationStatus RepoOperationStatus { get; }
+
+        public OperationStatus RepoOperationStatus => _repoOperationStatus;
 
         public SiteScopeRepository()
             : this(new SiteScopeConfiguration())
