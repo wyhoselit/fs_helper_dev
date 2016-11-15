@@ -32,7 +32,26 @@ namespace FSHelper.Scom.Repository
                     {
                         //Logger.Debug("GetAllPerformanceDataViewsFromDbAsync From : " + _scomConfiguration.GetConfigId());
                         //this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");    
-                        var entityState = Guid.Parse("E3AB86A1-34FA-35B5-B864-DA4DB993C0F5");
+                        //System.Health.EntityState
+                        var entityState =
+                        DataContext.Monitors.FirstOrDefault(s => s.MonitorName == "System.Health.EntityState")?.MonitorId ??
+                            Guid.Parse("E3AB86A1-34FA-35B5-B864-DA4DB993C0F5")
+                        ;
+                        
+                        /*
+                         select * from  [dbo].[Monitor] where monitorname like 'System.Health%'
+                         *  System.Health.ConfigurationState
+4FEA8A72-7ED1-7621-C3A3-103EF0E91574
+System.Health.AvailabilityState
+A6C69968-61AA-A6B9-DB6E-83A0DA6110EA
+System.Health.SecurityState
+C4192440-55EB-398E-F931-D3FD31CA33BF
+System.Health.EntityState
+E3AB86A1-34FA-35B5-B864-DA4DB993C0F5
+System.Health.PerformanceState
+7DB3EECE-FD0D-FDDD-3AF7-F8371A914874
+                         * */
+
                         var scomQuery = (from pc in DataContext.PerformanceCounters
                             join ps in DataContext.PerformanceSources on pc.PerformanceCounterId equals
                                 ps.PerformanceCounterId

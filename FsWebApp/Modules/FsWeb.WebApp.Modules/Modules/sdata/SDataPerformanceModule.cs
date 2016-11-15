@@ -47,6 +47,7 @@ namespace FsWeb.WebApp.Modules
 
             Get["/"] = _ => { return View["index"]; };
 
+            Get["tv"] =
             Get["topNView"] =
             Get["/topNPerfView"] = _ =>
             {
@@ -110,6 +111,7 @@ namespace FsWeb.WebApp.Modules
                 //;
             };
 
+            Get["tav"] =
             Get["topNAnalysisView"] =
             Get["/topNPerfAnalysisView"] = _ =>
             {
@@ -201,7 +203,8 @@ namespace FsWeb.WebApp.Modules
                 //;
             };
 
-            Get["/topNAnalysisView/{getProp}"] =
+           Get["tnv/{getProp}"] =
+           Get["/topNAnalysisView/{getProp}"] =
            Get["/topNPerfAnalysisView/{getProp}"] = _ =>
             {
                 //var model = this.Bind<DynamicDictionary>();

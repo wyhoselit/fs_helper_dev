@@ -178,10 +178,14 @@
             if (!isNaN(val) && angular.isNumber(val)) {
                 pullright = " pull-right ";
             }
-            var bgStyle = "";
+            var cStyle = "";
+            var cClass = "";
+
             if (color) {
-                bgStyle = " class='badge" + pullright + "'  style='background-color: " + color + "'";
+                cClass = "badge"
+                cStyle = "color:" + idealTextColor(color) + "; background-color: " + color;
             }
+
             var parsedDate = Date.parse(val);
 
             // You want to check again for !isNaN(parsedDate) here because Dates can be converted
@@ -195,13 +199,19 @@
                 }
             }
 
-            var limit = 30;
-            //debugger;
-            if (angular.isString(display) && display.length > limit + 3) {
-                display = $filter("limitTo")(display, limit) + "...";
-                tooltipEnable = true;
+            var widthLimit = "";
+            if (angular.isString(display) && display.length > 30) {
+                widthLimit = " width: 230px"
             }
-            return "<span " + bgStyle + " data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
+
+            cClass = " class='" + cClass + pullright + "'";
+
+
+            cStyle = " style='overflow-x: auto;display: inline-block;white-space: nowrap; " + cStyle + widthLimit + "'";
+
+
+            return "<span " + cClass + cStyle + " bs-tooltip data-placement='bottom-left' data-type='info'  data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
+
         }
 
 
