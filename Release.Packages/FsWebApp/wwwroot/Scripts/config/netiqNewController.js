@@ -13,7 +13,10 @@
 
         vm.title = 'Add New Netiq Connector';
         //add netiq
-        vm.newNetiq = { cacheDatabaseMinute: 2 };
+        vm.newNetiq = {
+            outdateHours: 0,
+            cacheDatabaseMinute: 2
+        };
         var url = "/api/config/netiq";
         vm.addNetiq = function () {
             vm.isBusy = true;
@@ -22,7 +25,7 @@
                 .then(function (response) {
                     //success
                     vm.message = response.data.message;
-                    vm.newNetiq = { cacheDatabaseMinute: 2 }
+                    vm.newNetiq = { cacheDatabaseMinute: 2, outdateHours: 0 }
                     $uibModalInstance.close(response.data.data);
                 },
                 function (error) {

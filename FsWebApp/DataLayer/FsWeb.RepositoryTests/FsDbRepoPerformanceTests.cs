@@ -215,7 +215,7 @@
             var topAnalysis = new TopNHealthStateAnalysisView();
             topAnalysis.TotalCount = winRtFormat.Count();
             topAnalysis.AlertState = winRtFormat.Min(a => (int)a.AlertState);
-            topAnalysis.AlertSummary.OnLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OnLine || s.AlertState == AlertState.Warning || s.AlertState == AlertState.Information);
+            topAnalysis.AlertSummary.OnLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OnLine || s.AlertState == AlertState.Information);
             topAnalysis.AlertSummary.OffLineCount = winRtFormat.Count(s => s.AlertState == AlertState.OffLine || s.AlertState == AlertState.Critical);
             topAnalysis.AlertSummary.CriticalCount = winRtFormat.Count(s => s.AlertState == AlertState.OffLine || s.AlertState == AlertState.Critical);
             topAnalysis.AlertSummary.UnKnownCount = winRtFormat.Count(s => s.AlertState == AlertState.Unknown);

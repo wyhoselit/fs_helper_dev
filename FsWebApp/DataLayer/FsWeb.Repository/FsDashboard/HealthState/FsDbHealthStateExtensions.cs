@@ -85,8 +85,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                 OnLineCount =
                     healthState.Count(
                         s =>
-                            s.AlertState == AlertState.OnLine || s.AlertState == AlertState.Warning ||
-                            s.AlertState == AlertState.Information),
+                            s.AlertState == AlertState.OnLine  || s.AlertState == AlertState.Information),
                 UnKnownCount =
                     healthState.Count(s => s.AlertState == AlertState.Unknown)
             };

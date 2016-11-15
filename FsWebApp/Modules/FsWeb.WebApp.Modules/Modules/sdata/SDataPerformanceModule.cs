@@ -47,6 +47,7 @@ namespace FsWeb.WebApp.Modules
 
             Get["/"] = _ => { return View["index"]; };
 
+            Get["topNView"] =
             Get["/topNPerfView"] = _ =>
             {
                 var filter = this.Bind<FsDbPerformanceFilter>();
@@ -109,6 +110,7 @@ namespace FsWeb.WebApp.Modules
                 //;
             };
 
+            Get["topNAnalysisView"] =
             Get["/topNPerfAnalysisView"] = _ =>
             {
                 //Binding Request.
@@ -199,7 +201,8 @@ namespace FsWeb.WebApp.Modules
                 //;
             };
 
-            Get["/topNPerfAnalysisView/{getProp}"] = _ =>
+            Get["/topNAnalysisView/{getProp}"] =
+           Get["/topNPerfAnalysisView/{getProp}"] = _ =>
             {
                 //var model = this.Bind<DynamicDictionary>();
                 //Logger.Debug("Bind Model. "+ model.ToJson());

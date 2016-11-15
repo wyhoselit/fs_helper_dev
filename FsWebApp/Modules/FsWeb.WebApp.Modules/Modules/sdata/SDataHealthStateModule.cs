@@ -44,6 +44,7 @@ namespace FsWeb.WebApp.Modules
             }
             Get["/"] = _ => { return View["index"]; };
 
+            Get["/topNView"] = 
             Get["/topNstateView"] = _ =>
             {
                 //var id = _.getid;
@@ -108,6 +109,7 @@ namespace FsWeb.WebApp.Modules
                 //    ;
             };
 
+            Get["/topNAnalysisView"] =
             Get["/topNstateAnalysisView"] = _ =>
             {
                 //Bind Request.
@@ -192,6 +194,7 @@ namespace FsWeb.WebApp.Modules
                 //        .GetPaginationHeader(Request.Url, requestConfig, totalCount));
             };
 
+            Get["/topNAnalysisView/{getProp}"] =
             Get["/topNstateAnalysisView/{getProp}"] = _ =>
             {
                 //var model = this.Bind<DynamicDictionary>();
