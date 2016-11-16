@@ -6,9 +6,8 @@ using FSHelper.Scom.Model.ScomDb;
 
 namespace FSHelper.Scom.Repository
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -25,9 +24,7 @@ namespace FSHelper.Scom.Repository
         }
 
         public DbSet<ScomDbManagedEntityGenericView> ManagedEntityGenericViews { get; set; }
-
         public DbSet<ScomDbRelationshipGenericView> RelationshipGenericViews { get; set; }
-
         public DbSet<ScomDbPerformanceCounterView> PerformanceCounterViews { get; set; }
         public DbSet<ScomDbPerformanceCounter> PerformanceCounters { get; set; }
         public DbSet<ScomDbPerformanceSource> PerformanceSources { get; set; }
@@ -42,6 +39,7 @@ namespace FSHelper.Scom.Repository
         public DbSet<ScomDbMomManagementGroupInfo> MomManagementGroupInfo { get; set; }
         public DbSet<ScomDbMonitor> Monitors { get; set; }
         public DbSet<ScomDbLocalizedText> LocalizedTexts { get; set; }
+        public DbSet<ScomDbAlertView> AlertViews { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
@@ -49,7 +47,7 @@ namespace FSHelper.Scom.Repository
 
             // Overrides for the convention-based mappings.
             // We're assuming that all our fluent mappings are declared in this assembly.
-            modelBuilder.Configurations.AddFromAssembly(Assembly.GetAssembly(typeof(ScomDbContext)));
+            modelBuilder.Configurations.AddFromAssembly(Assembly.GetAssembly(typeof (ScomDbContext)));
 
             Database.SetInitializer<ScomDbContext>(null);
         }

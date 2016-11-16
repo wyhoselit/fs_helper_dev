@@ -165,5 +165,15 @@ namespace FSHelper.Scom.Repository.Tests
         {
             Assert.Fail();
         }
+
+        [TestMethod()]
+        public void GetAllAlertDataViewsFromDbTest()
+        {
+            ScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
+
+            scomRepo.GetAllAlertDataViewsFromDb();
+
+
+        }
     }
 }

@@ -91,6 +91,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Alert\AlertDbQuery.cs" />
     <Compile Include="HealthState\HealthStateDbQuery.cs" />
     <Compile Include="HealthState\HealthStateExtensions.cs" />
     <Compile Include="HealthState\HealthStateRepository.cs" />

@@ -30,3 +30,7 @@ where 1=1
  --$filter
  group by Server,Path,Displayname,AlertStringName,Severity,MonitoringObjectFullName
 order by Severity DESC, ModificationTime DESC
+
+
+
+

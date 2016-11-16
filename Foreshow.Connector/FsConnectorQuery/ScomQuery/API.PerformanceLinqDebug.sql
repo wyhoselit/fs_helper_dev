@@ -1,3 +1,5 @@
+select * from state where monitorid = 'E3AB86A1-34FA-35B5-B864-DA4DB993C0F5'
+select 
 
 	 SELECT 
     [Project1].[PerformanceSourceInternalId] AS [PerformanceSourceInternalId], 
@@ -83,3 +85,8 @@
 	 ,'A688FC86-30F7-7817-32D7-D32167F36EEC','96ABBACD-3E51-1AAB-ACEF-1C0B92A32523'
 	 ) 
 
+	 select * from monitorview where id = 'E3AB86A1-34FA-35B5-B864-DA4DB993C0F5'
+
+	 select * from monitorview where Name like 'System.Health%'
+	 
+	 select * from  [dbo].[Monitor] where monitorname like 'System.Health%'
