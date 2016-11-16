@@ -1,14 +1,21 @@
 ﻿using System;
+using System.Data.Entity;
 using System.Linq;
+using System.Threading.Tasks;
+using Foreshow.Helper;
 using FSHelper.Scom.Model;
+using FSHelper.Scom.Repository.Helper;
 
 namespace FSHelper.Scom.Repository
 {
     public partial class ScomRepository
     {
-        public ScomAlertDataViews GetAllAlertDataViewsFromDb()
+        public async Task<ScomAlertDataViews> GetAllAlertDataViewsFromDbAsync()
         {
-            try
+            return await _cacheData.GetAsync(async () =>
+            {
+
+                try
             {
                 var alertQuery = DataContext.AlertViews
                     .Where (w => w.LanguageCode == null || w.LanguageCode== "ENU" || w.LanguageCode == "CHT")
@@ -18,21 +25,114 @@ namespace FSHelper.Scom.Repository
                    .OrderBy(o => o.LanguageCode).FirstOrDefault()
                )
                ;
+                //Logger.Debug($"GetAllAlertDataViewsFromDb: Query: {alertQuery}");
+                var alertResult = await alertQuery.ToListAsync();
+                
+                if (alertResult != null && alertResult.Any())
+                {
+                    var getTopGroups = await GetTopLevelHostGroupsAsync();
 
-                //join topEntity in DataContext.BaseManagedEntities on
-                //                 new { id = a.TopLevelHostEntityId.Value, isDeleted = false }
-                //equals
-                //                new { id = topEntity.BaseManagedEntityId, isDeleted = topEntity.IsDeleted }
-                Logger.Debug($"GetAllAlertDataViewsFromDb: Query: {alertQuery}");
+                    var alertViews = (from a in alertResult
+                                      join topEntity in DataContext.BaseManagedEntities on
+                                                       new { id = a.TopLevelHostEntityId.Value, isDeleted = false }
+                                      equals
+                                                      new { id = topEntity.BaseManagedEntityId, isDeleted = topEntity.IsDeleted }
+                                      join g in getTopGroups on a.TopLevelHostEntityId
+                                      equals g.TopLevelHostId into gtmp
+                                      from g in gtmp.DefaultIfEmpty()
+                                      select new ScomAlertDataView
+                                      {
+                                          Id = a.Id,
+                                          Name = a.Name,
+                                          MonitoringObjectId = a.MonitoringObjectId,
+                                          MonitoringClassId = a.MonitoringClassId,
+                                          MonitoringObjectDisplayName = a.MonitoringObjectDisplayName,
+                                          MonitoringObjectName = a.MonitoringObjectName,
+                                          MonitoringObjectPath = a.MonitoringObjectPath,
+                                          MonitoringObjectFullName = a.MonitoringObjectFullName,
+                                          IsMonitorAlert = a.IsMonitorAlert,
+                                          ProblemId = a.ProblemId,
+                                          MonitoringRuleId = a.MonitoringRuleId,
+                                          ResolutionState = a.ResolutionState,
+                                          Priority = a.Priority,
+                                          Severity = a.Severity,
+                                          Category = a.Category,
+                                          Owner = a.Owner,
+                                          ResolvedBy = a.ResolvedBy,
+                                          TimeRaised = a.TimeRaised.HasValue? DateTime.SpecifyKind(
+                                       a.TimeRaised.Value, DateTimeKind.Utc)
+                                        .ToLocalTime(): a.TimeRaised,
+                                          TimeAdded = DateTime.SpecifyKind(
+                                       a.TimeAdded, DateTimeKind.Utc)
+                                        .ToLocalTime() ,
+                                          LastModified = DateTime.SpecifyKind(
+                                       a.LastModified, DateTimeKind.Utc)
+                                        .ToLocalTime(),
+                                          LastModifiedBy = a.LastModifiedBy,
+                                          TimeResolved = a.TimeResolved.HasValue ? DateTime.SpecifyKind(
+                                       a.TimeResolved.Value, DateTimeKind.Utc)
+                                        .ToLocalTime() : a.TimeResolved,
+                                          TimeResolutionStateLastModified = DateTime.SpecifyKind(
+                                       a.TimeResolutionStateLastModified, DateTimeKind.Utc)
+                                        .ToLocalTime(),
+                                          CustomField = $"C1:{a.CustomField1};" +
+                                                        $"C2:{a.CustomField2};" +
+                                                        $"C3:{a.CustomField3};" +
+                                                        $"C4:{a.CustomField4};" +
+                                                        $"C5:{a.CustomField5};" +
+                                                        $"C6:{a.CustomField6};" +
+                                                        $"C7:{a.CustomField7};" +
+                                                        $"C8:{a.CustomField8};" +
+                                                        $"C9:{a.CustomField9};" +
+                                                        $"C10:{a.CustomField10};",
+                                          TicketId = a.TicketId,
+                                          Context = a.Context,
+                                          ConnectorId = a.ConnectorId,
+                                          LastModifiedByNonConnector =  DateTime.SpecifyKind(a.LastModifiedByNonConnector, DateTimeKind.Utc).ToLocalTime(),
+                                          MonitoringObjectInMaintenanceMode = a.MonitoringObjectInMaintenanceMode,
+                                          MaintenanceModeLastModified = a.MaintenanceModeLastModified.HasValue?
+                                          DateTime.SpecifyKind(a.MaintenanceModeLastModified.Value,DateTimeKind.Utc).ToLocalTime(): a.MaintenanceModeLastModified,
+                                          MonitoringObjectHealthState = a.MonitoringObjectHealthState,
+                                          StateLastModified = a.StateLastModified.HasValue? DateTime.SpecifyKind(a.StateLastModified.Value, DateTimeKind.Utc).ToLocalTime(): a.StateLastModified,
+                                          ConnectorStatus = a.ConnectorStatus,
+                                          TopLevelHostEntityId = a.TopLevelHostEntityId,
+                                          RepeatCount = a.RepeatCount,
+                                          AlertStringId = a.AlertStringId,
+                                          AlertStringName = a.AlertStringName,
+                                          LanguageCode = a.LanguageCode,
+                                          AlertStringDescription = a.AlertStringDescription,
+                                          AlertParams = a.AlertParams,
+                                          SiteName = a.SiteName,
+                                          TopLevelHostFullName = topEntity.FullName,
+                                          TopLevelHostDisplayName = topEntity.DisplayName,
+                                          GroupDisplayNames = (g==null)? string.Empty: g.Groups
+                                      }
 
-                var total = alertQuery.Count();
+                                  );
+                    var alertDatas = new ScomAlertDataViews(alertViews);
+                    _repoOperationStatus.Add($"# of HealthState. # {alertDatas.Count}");
+                    Logger.DebugFormat("GetAllAlertDataViewsFromDbAsync: from Db {0}. # {1} Memory cache Until: {2}",
+                                    _scomConfiguration.GetConfigId(),
+                                    alertDatas.Count,
+                                    DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime));
+                    Logger.Debug($"GetAllAlertDataViewsFromDbAsync: total");
+
+                    return alertDatas;
+                }
+                
+
             }
             catch (Exception exp)
             {
-                Logger.Error("GetAllAlertDataViewsFromDb: Error", exp);
+                _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} Healthstate Exception.", exp);
+
+                Logger.Error($"GetAllAlertDataViewsFromDbAsync: Error: {_scomConfiguration.GetConfigId()}", exp);
             }
-           
-            return new ScomAlertDataViews();
+            return null;
+            },
+                "GetAllHealthStateDataViews" + _scomConfiguration.GetConfigId()
+                , _scomConfiguration.CacheDatabaseTime
+                );
         }
     }
 }

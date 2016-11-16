@@ -149,9 +149,9 @@ namespace FSHelper.Scom.Repository
                 {
                     _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} Healthstate Exception.", exp);
 
-                    var debugConfig = _scomConfiguration;
-                    debugConfig.ScomDb.Password = "XXXXX";
-                    Logger.Error("GetAllHealthStateDataViewsFromDbAsync Scom Db Error".Add(debugConfig.ToJsonNullIgnore()), exp);
+                    //var debugConfig = _scomConfiguration;
+                    //debugConfig.ScomDb.Password = "XXXXX";
+                    Logger.Error($"GetAllHealthStateDataViewsFromDbAsync Scom Db Error: {_scomConfiguration.GetConfigId()}", exp);
                 }
                 return null;
             },

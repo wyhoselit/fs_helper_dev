@@ -167,13 +167,13 @@ namespace FSHelper.Scom.Repository.Tests
         }
 
         [TestMethod()]
-        public void GetAllAlertDataViewsFromDbTest()
+        public async Task GetAllAlertDataViewsFromDbTest()
         {
             ScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
 
-            scomRepo.GetAllAlertDataViewsFromDb();
+            var a = await scomRepo.GetAllAlertDataViewsFromDbAsync();
 
-
+            Console.WriteLine($"{a.Count}");
         }
     }
 }

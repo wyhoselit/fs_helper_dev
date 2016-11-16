@@ -28,16 +28,17 @@ namespace FSHelper.Scom.Model
         public string LastModifiedBy { get; set; }
         public DateTime? TimeResolved { get; set; }
         public DateTime TimeResolutionStateLastModified { get; set; }
-        public string CustomField1 { get; set; }
-        public string CustomField2 { get; set; }
-        public string CustomField3 { get; set; }
-        public string CustomField4 { get; set; }
-        public string CustomField5 { get; set; }
-        public string CustomField6 { get; set; }
-        public string CustomField7 { get; set; }
-        public string CustomField8 { get; set; }
-        public string CustomField9 { get; set; }
-        public string CustomField10 { get; set; }
+        public string CustomField { get; set; }
+        //public string CustomField1 { get; set; }
+        //public string CustomField2 { get; set; }
+        //public string CustomField3 { get; set; }
+        //public string CustomField4 { get; set; }
+        //public string CustomField5 { get; set; }
+        //public string CustomField6 { get; set; }
+        //public string CustomField7 { get; set; }
+        //public string CustomField8 { get; set; }
+        //public string CustomField9 { get; set; }
+        //public string CustomField10 { get; set; }
         public string TicketId { get; set; }
         public string Context { get; set; }
         public Guid? ConnectorId { get; set; }
