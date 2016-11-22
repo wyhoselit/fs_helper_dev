@@ -104,15 +104,16 @@
         vm.cols = [
             { field: "group", title: "Group", show: true, getValue: renderedSelect, splitBy: ";" },
             { field: "hostAlias", title: "Host Alias", show: true, getValue: DirectValue },
-            { field: "host", title: "Host", show: false, getValue: DirectValue },
-            { field: "server", title: "Server", show: false, getValue: DirectValue },
+            { field: "host", title: "Host", show: vm.Filter.hasOwnProperty("host"), getValue: DirectValue },
+            { field: "server", title: "Server", show: vm.Filter.hasOwnProperty("server"), getValue: DirectValue },
             { field: "hostPath", title: "Host Path", show: true, getValue: DirectValue },
             { field: "displayName", title: "Display Name", show: true, getValue: DirectValue },
-            { field: "alertState", title: "Alert State", show: true, getValue: renderedAlert },
+            { field: "healthState", title: "Health State", show: true, getValue: renderedHealth },
+            { field: "alertState", title: "Alert State", show: vm.Filter.hasOwnProperty("alertState"), getValue: renderedAlert },
             {
                 field: "value",
                 title: "Value",
-                show: false,
+                show: vm.Filter.hasOwnProperty("value"),
                 getValue: DirectValue
             },
             //{
@@ -120,21 +121,21 @@
             //    getValue: renderedValue
             //},
             //{ field: "valueColor", title: "value Color", show: false, getValue: DirectValue },
-            { field: "fullName", title: "Full Name", show: false, getValue: DirectValue },
+            { field: "fullName", title: "Full Name", show: vm.Filter.hasOwnProperty("fullname"), getValue: DirectValue },
             { field: "monitorName", title: "Monitor Name", show: true, getValue: DirectValue },
-            { field: "ruleName", title: "Rule Name", show: false, getValue: DirectValue },
-            { field: "serviceName", title: "Service Name", show: false, getValue: DirectValue },
-            { field: "description", title: "Description", show: false, getValue: DirectValue },
-            { field: "rawData", title: "Raw Data", show: false, getValue: renderTextBox },
+            { field: "ruleName", title: "Rule Name", show: vm.Filter.hasOwnProperty("ruleName"), getValue: DirectValue },
+            { field: "serviceName", title: "Service Name", show: vm.Filter.hasOwnProperty("serviceName"), getValue: DirectValue },
+            { field: "description", title: "Description", show: vm.Filter.hasOwnProperty("description"), getValue: DirectValue },
+            { field: "rawData", title: "Raw Data", show: vm.Filter.hasOwnProperty("rawData"), getValue: renderTextBox },
             //{ field: "modificationTimeDisplay", title: "Modification Time Display", show: true, getValue: DirectValue },
             { field: "modificationTime", title: "Modification Time", show: true, getValue: DirectValue },
             { field: "updateTime", title: "Update Time", show: true, getValue: DirectValue },
-            { field: "owner", title: "Owner", show: false, getValue: DirectValue },
-            { field: "location", title: "Location", show: false, getValue: DirectValue },
-            { field: "sourceConnector", title: "Connector ID", show: false, getValue: DirectValue },
-            { field: "inMaintenance", title: "In Maintenance", show: false, getValue: DirectValue },
-            { field: "isAvailable", title: "Is Available", show: false, getValue: DirectValue },
-            { field: "url", title: "Url", show: false, getValue: renderedUrl },
+            { field: "owner", title: "Owner", show: vm.Filter.hasOwnProperty("owner"), getValue: DirectValue },
+            { field: "location", title: "Location", show: vm.Filter.hasOwnProperty("location"), getValue: DirectValue },
+            { field: "sourceConnector", title: "Connector ID", show: vm.Filter.hasOwnProperty("sourceConnector"), getValue: DirectValue },
+            { field: "inMaintenance", title: "In Maintenance", show: vm.Filter.hasOwnProperty("inMaintenance"), getValue: DirectValue },
+            { field: "isAvailable", title: "Is Available", show: vm.Filter.hasOwnProperty("isAvailable"), getValue: DirectValue },
+            { field: "url", title: "Url", show: vm.Filter.hasOwnProperty("url"), getValue: renderedUrl },
 //"isHidden": true,
 //"visibility": "Collapsed",
 //"opacity": 0,
@@ -294,6 +295,12 @@
                 + row.alertStateDesc + "  </span>";
         }
 
+        function renderedHealth($scope, row) {
+            //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+            //debugger;
+            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.healthState + "' style='background-color: " + row.healthStateColor + "'>"
+                + row.healthStateDesc + "  </span>";
+        }
         function interpolatedValue($scope, row) {
             return this.interpolateExpr({
                 item: row

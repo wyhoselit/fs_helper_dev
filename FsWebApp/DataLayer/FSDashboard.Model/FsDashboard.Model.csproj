@@ -77,6 +77,8 @@
     <Compile Include="DashboardConfiguration.cs" />
     <Compile Include="DashboardData.cs" />
     <Compile Include="FsDashboardConfig.cs" />
+    <Compile Include="FsDbAlert.cs" />
+    <Compile Include="FsDbAlertList.cs" />
     <Compile Include="FsDbGroup.cs" />
     <Compile Include="FsDbHealthState.cs" />
     <Compile Include="FsDbPerformanceFilter.cs" />

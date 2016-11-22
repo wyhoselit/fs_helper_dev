@@ -1,10 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace FsDashboard.Model
 {
     #region
 
-    using System.Collections.Generic;
+    
 
     #endregion
 
@@ -15,14 +16,14 @@ namespace FsDashboard.Model
         {
         }
 
-        public FsDbHealthStateList(IEnumerable<FsDbHealthState> dbHealths)
+        public FsDbHealthStateList(IEnumerable<FsDbHealthState> data)
         {
-            this.AddRange(dbHealths);
+            AddRange(data);
         }
 
-        public FsDbHealthStateList(params FsDbHealthState[] dbHealths)
+        public FsDbHealthStateList(params FsDbHealthState[] data)
         {
-            this.AddRange(dbHealths);
+            AddRange(data);
         }
     }
 }

@@ -57,7 +57,7 @@ namespace FsWeb.WebApp.Modules
 
                 //Default Value;
                 var dataItem = new StatusDataItem();
-                requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
                 var stateView = fsDbRepo
                     .GetFsHealthStateViews(filter)
@@ -123,7 +123,7 @@ namespace FsWeb.WebApp.Modules
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
 
                 var analysisView = fsDbRepo

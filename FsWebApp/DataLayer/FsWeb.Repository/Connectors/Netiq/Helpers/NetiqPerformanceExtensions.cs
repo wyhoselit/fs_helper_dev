@@ -118,7 +118,6 @@ namespace FsWeb.Repository.Netiq.Helpers
                 InMaintenance = perfView.InMaintenanceMode,
                 Group = perfView.Views,
                 DisplayName = perfView.MachineName + ";" + perfView.ModLegend,
-                //AlertState = perfView.EntityHealthState.ToAlertState(),
                 HostAlias = perfView.MachineName,
                 FullName = perfView.MachineName
                            + (!isSernameSame

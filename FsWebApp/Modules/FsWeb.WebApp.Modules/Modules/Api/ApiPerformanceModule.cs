@@ -92,7 +92,7 @@ namespace FsWeb.WebApp.Modules.Api
 
                 //Logger.Debug("Request Config: " + requestConfig.ToJsonNullIgnore());
 
-                requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
                 var perfView = fsDbRepo.GetFsPerformanceViews(filter)
                     .ApplyReplace(requestConfig)

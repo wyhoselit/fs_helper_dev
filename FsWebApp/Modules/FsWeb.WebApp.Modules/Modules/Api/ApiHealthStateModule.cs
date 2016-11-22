@@ -44,7 +44,7 @@ namespace FsWeb.WebApp.Modules.Api
                 //Logger.Debug(filter.ToJsonNullIgnore());
                 var requestConfig = this.Bind<ApiRequestConfig>();
 
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
                 var sViews = fsDbRepo.GetFsHealthStateViews(filter)
                     .ApplyReplace(requestConfig)

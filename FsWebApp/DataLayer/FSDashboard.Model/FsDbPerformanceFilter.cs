@@ -12,6 +12,7 @@ using System.Data.SqlTypes;
 using System.Linq;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
+using Newtonsoft.Json;
 
 namespace FsDashboard.Model
 {
@@ -55,7 +56,10 @@ namespace FsDashboard.Model
         /// <summary>
         ///     Gets or sets the alert state filter.
         /// </summary>
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public string AlertStateFilter { get; set; }
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public string HealthStateFilter { get; set; }
 
         public string Search
         {

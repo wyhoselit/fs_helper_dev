@@ -143,7 +143,14 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the health state.
         /// </summary>
-        public virtual double? HealthState => AlertState;
+        public double? HealthState { get; set; } = -1;
+
+        public string HealthStateDesc { get; set; } = string.Empty;
+
+        /// <summary>
+        ///     Gets or sets the alert state color.
+        /// </summary>
+        public string HealthStateColor { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the value.

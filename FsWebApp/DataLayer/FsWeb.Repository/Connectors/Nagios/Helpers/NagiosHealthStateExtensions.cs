@@ -148,11 +148,15 @@
                        {
                            Group = serviceState.HostGroup,
                            DisplayName = serviceState.HostAlias + " " + serviceState.ServiceDisplayName,
-                           AlertState =
+                           HealthState = 
                                (serviceState.ServiceCurrentState == 0)
                                    ? AlertState.OnLine
                                    : AlertState.Critical,
-                           HostAlias = serviceState.HostAlias,
+                            AlertState = 
+                               (serviceState.ServiceCurrentState == 0)
+                                   ? AlertState.OnLine
+                                   : AlertState.Critical,
+                            HostAlias = serviceState.HostAlias,
                            MonitorName = serviceState.ServiceDisplayName,
                            Description = serviceState.ServiceOutput,
                            Host = serviceState.HostDisplayName,

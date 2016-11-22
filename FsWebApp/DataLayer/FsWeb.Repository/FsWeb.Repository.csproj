@@ -103,6 +103,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
+    <Compile Include="Connectors\Scom\FsDashboardRepository.Alert.cs" />
+    <Compile Include="Connectors\Scom\Helpers\ScomAlertExtensions.cs" />
     <Compile Include="FsConnector\FsConnectorExtensions.cs" />
     <Compile Include="FsConnector\IWebAppRepository.FsConnector.cs" />
     <Compile Include="FsConnector\WebAppRepository.FsConnector.cs" />

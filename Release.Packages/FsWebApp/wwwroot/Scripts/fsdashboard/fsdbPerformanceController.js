@@ -106,7 +106,8 @@
             { field: "hostPath", title: "Host Path", show: vm.Filter.hasOwnProperty("hostPath"), getValue: DirectValue },
             { field: "objectName", title: "Object Name", show: true, getValue: DirectValue },
             { field: "displayName", title: "Display Name", show: true, getValue: DirectValue },
-            { field: "alertState", title: "Alert State", show: true, getValue: renderedAlert },
+            { field: "healthState", title: "Health State", show: true, getValue: renderedHealth },
+            { field: "alertState", title: "Alert State", show: vm.Filter.hasOwnProperty("alertState"), getValue: renderedAlert },
             {
                 field: "value",
                 title: "Value",
@@ -275,7 +276,12 @@
             return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='color: " + idealTextColor(row.alertStateColor) + "; background-color: " + row.alertStateColor + "'>"
                 + row.alertStateDesc + "</span>";
         }
-
+        function renderedHealth($scope, row) {
+            //console.log("RenderValue " + row.valueDisplay + row.valueColor);
+            //debugger;
+            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.healthState + "' style='color: " + idealTextColor(row.healthStateColor) + "; background-color: " + row.alertStateColor + "'>"
+                + row.healthStateDesc + "</span>";
+        }
         function interpolatedValue($scope, row) {
             return this.interpolateExpr({
                 item: row

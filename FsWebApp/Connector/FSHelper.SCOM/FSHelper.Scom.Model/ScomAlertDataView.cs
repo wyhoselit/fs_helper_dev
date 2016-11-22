@@ -18,7 +18,7 @@ namespace FSHelper.Scom.Model
         public Guid MonitoringRuleId { get; set; }
         public byte ResolutionState { get; set; }
         public byte Priority { get; set; }
-        public byte Severity { get; set; }
+        public int Severity { get; set; }
         public string Category { get; set; }
         public string Owner { get; set; }
         public string ResolvedBy { get; set; }
@@ -45,7 +45,11 @@ namespace FSHelper.Scom.Model
         public DateTime LastModifiedByNonConnector { get; set; }
         public bool? MonitoringObjectInMaintenanceMode { get; set; }
         public DateTime? MaintenanceModeLastModified { get; set; }
-        public byte? MonitoringObjectHealthState { get; set; }
+
+        public bool EntityIsAvailable { get; set; }
+        public DateTime EntityAvailabilityLastModified { get; set; }
+
+        public int MonitoringObjectHealthState { get; set; }
         public DateTime? StateLastModified { get; set; }
         public int ConnectorStatus { get; set; }
         public Guid? TopLevelHostEntityId { get; set; }
@@ -56,20 +60,19 @@ namespace FSHelper.Scom.Model
         public string AlertStringDescription { get; set; }
         public string AlertParams { get; set; }
         public string SiteName { get; set; }
-
         public string TopLevelHostFullName { get; set; }
-
         //public string TopLevelHostPath { get; set; }
 
         public string TopLevelHostDisplayName { get; set; }
-
         //public bool TopLevelHostIsDeleted { get; set; }
 
         public string GroupFullNames { get; set; }
-
         public string GroupDisplayNames { get; set; }
-
+        public string RuleName { get; set; }
+        public string RuleCategory { get; set; }
+        public int RuleEnabled { get; set; }
+        public string RuleDisplayName { get; set; }
+        public string RuleDescription { get; set; }
         public string GroupIds { get; set; }
-
     }
 }

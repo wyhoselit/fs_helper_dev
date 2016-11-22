@@ -32,80 +32,94 @@ namespace FSHelper.Scom.Repository
                 {
                     var getTopGroups = await GetTopLevelHostGroupsAsync();
 
-                    var alertViews = (from a in alertResult
-                                      join topEntity in DataContext.BaseManagedEntities on
-                                                       new { id = a.TopLevelHostEntityId.Value, isDeleted = false }
-                                      equals
-                                                      new { id = topEntity.BaseManagedEntityId, isDeleted = topEntity.IsDeleted }
-                                      join g in getTopGroups on a.TopLevelHostEntityId
-                                      equals g.TopLevelHostId into gtmp
-                                      from g in gtmp.DefaultIfEmpty()
-                                      select new ScomAlertDataView
-                                      {
-                                          Id = a.Id,
-                                          Name = a.Name,
-                                          MonitoringObjectId = a.MonitoringObjectId,
-                                          MonitoringClassId = a.MonitoringClassId,
-                                          MonitoringObjectDisplayName = a.MonitoringObjectDisplayName,
-                                          MonitoringObjectName = a.MonitoringObjectName,
-                                          MonitoringObjectPath = a.MonitoringObjectPath,
-                                          MonitoringObjectFullName = a.MonitoringObjectFullName,
-                                          IsMonitorAlert = a.IsMonitorAlert,
-                                          ProblemId = a.ProblemId,
-                                          MonitoringRuleId = a.MonitoringRuleId,
-                                          ResolutionState = a.ResolutionState,
-                                          Priority = a.Priority,
-                                          Severity = a.Severity,
-                                          Category = a.Category,
-                                          Owner = a.Owner,
-                                          ResolvedBy = a.ResolvedBy,
-                                          TimeRaised = a.TimeRaised.HasValue? DateTime.SpecifyKind(
-                                       a.TimeRaised.Value, DateTimeKind.Utc)
-                                        .ToLocalTime(): a.TimeRaised,
-                                          TimeAdded = DateTime.SpecifyKind(
-                                       a.TimeAdded, DateTimeKind.Utc)
-                                        .ToLocalTime() ,
-                                          LastModified = DateTime.SpecifyKind(
-                                       a.LastModified, DateTimeKind.Utc)
-                                        .ToLocalTime(),
-                                          LastModifiedBy = a.LastModifiedBy,
-                                          TimeResolved = a.TimeResolved.HasValue ? DateTime.SpecifyKind(
-                                       a.TimeResolved.Value, DateTimeKind.Utc)
-                                        .ToLocalTime() : a.TimeResolved,
-                                          TimeResolutionStateLastModified = DateTime.SpecifyKind(
-                                       a.TimeResolutionStateLastModified, DateTimeKind.Utc)
-                                        .ToLocalTime(),
-                                          CustomField = $"C1:{a.CustomField1};" +
-                                                        $"C2:{a.CustomField2};" +
-                                                        $"C3:{a.CustomField3};" +
-                                                        $"C4:{a.CustomField4};" +
-                                                        $"C5:{a.CustomField5};" +
-                                                        $"C6:{a.CustomField6};" +
-                                                        $"C7:{a.CustomField7};" +
-                                                        $"C8:{a.CustomField8};" +
-                                                        $"C9:{a.CustomField9};" +
-                                                        $"C10:{a.CustomField10};",
-                                          TicketId = a.TicketId,
-                                          Context = a.Context,
-                                          ConnectorId = a.ConnectorId,
-                                          LastModifiedByNonConnector =  DateTime.SpecifyKind(a.LastModifiedByNonConnector, DateTimeKind.Utc).ToLocalTime(),
-                                          MonitoringObjectInMaintenanceMode = a.MonitoringObjectInMaintenanceMode,
-                                          MaintenanceModeLastModified = a.MaintenanceModeLastModified.HasValue?
-                                          DateTime.SpecifyKind(a.MaintenanceModeLastModified.Value,DateTimeKind.Utc).ToLocalTime(): a.MaintenanceModeLastModified,
-                                          MonitoringObjectHealthState = a.MonitoringObjectHealthState,
-                                          StateLastModified = a.StateLastModified.HasValue? DateTime.SpecifyKind(a.StateLastModified.Value, DateTimeKind.Utc).ToLocalTime(): a.StateLastModified,
-                                          ConnectorStatus = a.ConnectorStatus,
-                                          TopLevelHostEntityId = a.TopLevelHostEntityId,
-                                          RepeatCount = a.RepeatCount,
-                                          AlertStringId = a.AlertStringId,
-                                          AlertStringName = a.AlertStringName,
-                                          LanguageCode = a.LanguageCode,
-                                          AlertStringDescription = a.AlertStringDescription,
-                                          AlertParams = a.AlertParams,
-                                          SiteName = a.SiteName,
-                                          TopLevelHostFullName = topEntity.FullName,
-                                          TopLevelHostDisplayName = topEntity.DisplayName,
-                                          GroupDisplayNames = (g==null)? string.Empty: g.Groups
+                        var alertViews = (from a in alertResult
+                                          join r in GetRuleViews on a.MonitoringRuleId equals r.Id into tr
+                                          from r in tr.DefaultIfEmpty()
+                              join av in DataContext.AvailabilityViews on 
+                                    a.MonitoringObjectId equals
+                                    av.BaseManagedEntityId into tmpA
+                                          from av in tmpA.DefaultIfEmpty()
+                            join topEntity in DataContext.BaseManagedEntities on
+                                                           new { id = a.TopLevelHostEntityId.Value, isDeleted = false }
+                                          equals
+                                                          new { id = topEntity.BaseManagedEntityId, isDeleted = topEntity.IsDeleted }
+                                          join g in getTopGroups on a.TopLevelHostEntityId
+                                          equals g.TopLevelHostId into gtmp
+                                          from g in gtmp.DefaultIfEmpty()
+                                          select new ScomAlertDataView
+                                          {
+                                              Id = a.Id,
+                                              Name = a.Name,
+                                              MonitoringObjectId = a.MonitoringObjectId,
+                                              MonitoringClassId = a.MonitoringClassId,
+                                              MonitoringObjectDisplayName = a.MonitoringObjectDisplayName,
+                                              MonitoringObjectName = a.MonitoringObjectName,
+                                              MonitoringObjectPath = a.MonitoringObjectPath,
+                                              MonitoringObjectFullName = a.MonitoringObjectFullName,
+                                              IsMonitorAlert = a.IsMonitorAlert,
+                                              ProblemId = a.ProblemId,
+                                              MonitoringRuleId = a.MonitoringRuleId,
+                                              ResolutionState = a.ResolutionState,
+                                              Priority = a.Priority,
+                                              Severity = a.Severity,
+                                              Category = a.Category,
+                                              Owner = a.Owner,
+                                              ResolvedBy = a.ResolvedBy,
+                                              TimeRaised = a.TimeRaised.HasValue ? DateTime.SpecifyKind(
+                                           a.TimeRaised.Value, DateTimeKind.Utc)
+                                            .ToLocalTime() : a.TimeRaised,
+                                              TimeAdded = DateTime.SpecifyKind(
+                                           a.TimeAdded, DateTimeKind.Utc)
+                                            .ToLocalTime(),
+                                              LastModified = DateTime.SpecifyKind(
+                                           a.LastModified, DateTimeKind.Utc)
+                                            .ToLocalTime(),
+                                              LastModifiedBy = a.LastModifiedBy,
+                                              TimeResolved = a.TimeResolved.HasValue ? DateTime.SpecifyKind(
+                                           a.TimeResolved.Value, DateTimeKind.Utc)
+                                            .ToLocalTime() : a.TimeResolved,
+                                              TimeResolutionStateLastModified = DateTime.SpecifyKind(
+                                           a.TimeResolutionStateLastModified, DateTimeKind.Utc)
+                                            .ToLocalTime(),
+                                              CustomField = $"C1:{a.CustomField1};" +
+                                                            $"C2:{a.CustomField2};" +
+                                                            $"C3:{a.CustomField3};" +
+                                                            $"C4:{a.CustomField4};" +
+                                                            $"C5:{a.CustomField5};" +
+                                                            $"C6:{a.CustomField6};" +
+                                                            $"C7:{a.CustomField7};" +
+                                                            $"C8:{a.CustomField8};" +
+                                                            $"C9:{a.CustomField9};" +
+                                                            $"C10:{a.CustomField10};",
+                                              TicketId = a.TicketId,
+                                              Context = a.Context,
+                                              ConnectorId = a.ConnectorId,
+                                              LastModifiedByNonConnector = DateTime.SpecifyKind(a.LastModifiedByNonConnector, DateTimeKind.Utc).ToLocalTime(),
+                                              MonitoringObjectInMaintenanceMode = a.MonitoringObjectInMaintenanceMode,
+                                              MaintenanceModeLastModified = a.MaintenanceModeLastModified.HasValue ?
+                                              DateTime.SpecifyKind(a.MaintenanceModeLastModified.Value, DateTimeKind.Utc).ToLocalTime() : a.MaintenanceModeLastModified,
+                                              EntityIsAvailable = av!=null && av.IsAvailable.Value,
+                                              EntityAvailabilityLastModified = ( av?.AvailabilityLastModified == null ? new DateTime() :   DateTime.SpecifyKind(av.AvailabilityLastModified.Value, DateTimeKind.Utc).ToLocalTime() 
+                                              ),
+                                              MonitoringObjectHealthState = a.MonitoringObjectHealthState ?? -1,
+                                              StateLastModified = a.StateLastModified.HasValue ? DateTime.SpecifyKind(a.StateLastModified.Value, DateTimeKind.Utc).ToLocalTime() : a.StateLastModified,
+                                              ConnectorStatus = a.ConnectorStatus,
+                                              TopLevelHostEntityId = a.TopLevelHostEntityId,
+                                              RepeatCount = a.RepeatCount,
+                                              AlertStringId = a.AlertStringId,
+                                              AlertStringName = a.AlertStringName,
+                                              LanguageCode = a.LanguageCode,
+                                              AlertStringDescription = a.AlertStringDescription,
+                                              AlertParams = a.AlertParams,
+                                              SiteName = a.SiteName,
+                                              TopLevelHostFullName = topEntity.FullName,
+                                              TopLevelHostDisplayName = topEntity.DisplayName,
+                                              GroupDisplayNames = (g == null) ? string.Empty : g.Groups,
+                                              RuleDisplayName = r.DisplayName,
+                                              RuleDescription = r.Description,
+                                              RuleName = r.Name,
+                                              RuleCategory = r.Category,
+                                              RuleEnabled = r.Enabled
                                       }
 
                                   );

@@ -3,6 +3,7 @@ using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
 using FsDashboard.Model;
+using FsWeb.Repository.Connectors.Scom.Helpers;
 using FsWeb.Repository.Helpers.FsDashboard;
 using FSHelper.Scom.Model;
 using log4net;
@@ -120,7 +121,8 @@ namespace FsWeb.Repository.Scom.Helpers
                 InMaintenance = scomPerfView.EntityInMaintenanceMode,
                 Group = scomPerfView.GroupDisplayNames,
                 DisplayName = scomPerfView.EntityDisplayName,
-                AlertState = scomPerfView.EntityHealthState.ToAlertState(),
+                HealthState = scomPerfView.EntityHealthState.ToHealthState(),
+                AlertState = scomPerfView.EntityHealthState.ToHealthState(),
                 HostAlias = scomPerfView.TopLevelHostDisplayName.RegReplace(@"\..*", ""),
                 FullName = scomPerfView.EntityFullName,
                 MonitorName = scomPerfView.RuleDisplayName,

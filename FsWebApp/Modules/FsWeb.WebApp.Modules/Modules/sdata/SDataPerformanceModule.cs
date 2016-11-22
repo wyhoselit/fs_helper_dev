@@ -59,7 +59,7 @@ namespace FsWeb.WebApp.Modules
 
                 //Default Value;
                 var dataItem = new StatusDataItem();
-                requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
                 var perfView = fsDbRepo
                     .GetFsPerformanceViews(filter)
@@ -125,7 +125,7 @@ namespace FsWeb.WebApp.Modules
 
                 //Default Value;
                 var dataItem = new StatusDataItem();
-                requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
                 var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
 

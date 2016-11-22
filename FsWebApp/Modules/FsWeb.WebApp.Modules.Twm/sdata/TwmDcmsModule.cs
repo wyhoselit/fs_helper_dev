@@ -37,7 +37,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
             //host.csv
             Get["/host"] = _ =>
             {
-                //monitorName=Computer.Not.Reachable pingmachine&fields=hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner&pagesize=30
+                //monitorName=Computer.Not.Reachable pingmachine&fields=hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner&pagesize=30
 
                 //Bind Request.
                 var filter = this.Bind<FsDbHealthStateFilter>();
@@ -52,8 +52,8 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var dataItem = new StatusDataItem();
                
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
-                requestConfig.Fields = requestConfig.Fields ?? "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
+                requestConfig.Fields = requestConfig.Fields ?? "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
                         .Split(",");
 
                 var analysisView = fsDbRepo
@@ -122,7 +122,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
             //port.csv
             Get["/port"] = _ =>
             {
-                //fullName=tcpportcheck.*: porthealth&monitorName=Availability porthealth&fields=hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,displayname&pagesize=30&replace=:\d*$,.*Check .*:(\d*) Health||Port $1
+                //fullName=tcpportcheck.*: porthealth&monitorName=Availability porthealth&fields=hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname&pagesize=30&replace=:\d*$,.*Check .*:(\d*) Health||Port $1
                 //Bind Request.
                 var filter = this.Bind<FsDbHealthStateFilter>();
                 //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
@@ -133,7 +133,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
+                    "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
                         .Split(",");
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
                 replaceList.AddRange(@":\d*$,.*Check .*:(\d*) Health!!Port $1".Split(","));
@@ -143,7 +143,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
 
                 var analysisView = fsDbRepo
@@ -216,7 +216,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
             //process.csv
             Get["/process"] = _ =>
             {
-                //fullName=ProcessMonitoring processdown&monitorName=Availability processdown&fields=hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,displayname&replace=.*Process:.&pagesize=30
+                //fullName=ProcessMonitoring processdown&monitorName=Availability processdown&fields=hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname&replace=.*Process:.&pagesize=30
                 //Bind Request.
                 var filter = this.Bind<FsDbHealthStateFilter>();
                 //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
@@ -226,7 +226,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
+                    "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
                         .Split(",");
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
                 replaceList.AddRange(".*Process:.".Split(","));
@@ -236,7 +236,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 //Default Value;
 
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
 
                 var analysisView = fsDbRepo
@@ -307,7 +307,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
             //urlcheck.csv
             Get["/urlcheck"] = _ =>
             {
-                //fullName=urlcheck&fields=displayname,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner&replace=.*;urlcheck:.&pagesize=30
+                //fullName=urlcheck&fields=displayname,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner&replace=.*;urlcheck:.&pagesize=30
                 //Bind Request.
                 var filter = this.Bind<FsDbHealthStateFilter>();
                 //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
@@ -317,7 +317,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "displayname,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
+                    "displayname,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
                         .Split(",");
 
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
@@ -327,7 +327,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
 
                 var analysisView = fsDbRepo
@@ -397,7 +397,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
             //service.csv
             Get["/service"] = _ =>
             {
-                //fullName=ServiceState*&monitorName=Availability&pagesize=30&replace=ServiceStateProbePage.*;&fields=hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,fullname
+                //fullName=ServiceState*&monitorName=Availability&pagesize=30&replace=ServiceStateProbePage.*;&fields=hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,fullname
                 //Bind Request.
                 var filter = this.Bind<FsDbHealthStateFilter>();
                 //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
@@ -407,7 +407,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,fullname,sourceConnector,externalKey"
+                    "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,fullname,sourceConnector,externalKey"
                         .Split(",");
 
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
@@ -417,7 +417,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
 
                 var analysisView = fsDbRepo
@@ -486,7 +486,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
             //database.csv
             Get["/database"] = _ =>
             {
-                //fullName=Microsoft.SQL.*Database:.*&monitorName=Availability&fields=hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,displayname&pagesize=30
+                //fullName=Microsoft.SQL.*Database:.*&monitorName=Availability&fields=hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname&pagesize=30
                 //Bind Request.
                 var filter = this.Bind<FsDbHealthStateFilter>();
                 //Logger.Debug("filter: " + filter.ToJsonNullIgnore());
@@ -496,13 +496,13 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "hostalias,inmaintenancecolor,alertstate,alertstatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
+                    "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
                         .Split(",");
 
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
-                requestConfig.Sort = requestConfig.Sort ?? "alertState,-inMaintenance,-modificationTime";
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
                 
 
                 var analysisView = fsDbRepo

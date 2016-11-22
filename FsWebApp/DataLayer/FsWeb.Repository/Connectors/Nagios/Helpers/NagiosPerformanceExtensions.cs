@@ -130,11 +130,15 @@
                            DisplayName =
                                perfRawView.HostAlias + " " + perfRawView.ServiceDisplayName + " "
                                + perfRawView.NagiosPerfValue.Description,
-                           AlertState =
+                           HealthState = 
                                (perfRawView.ServiceCurrentState == 0)
                                    ? AlertState.OnLine
                                    : AlertState.Critical,
-                           HostAlias = perfRawView.HostAlias,
+                            AlertState = 
+                                           (perfRawView.ServiceCurrentState == 0)
+                                               ? AlertState.OnLine
+                                               : AlertState.Critical,
+                            HostAlias = perfRawView.HostAlias,
                            MonitorName = perfRawView.ServiceDisplayName,
                            Description = perfRawView.ServicePerfData + " " + perfRawView.ServiceOutput,
                            Host = perfRawView.HostDisplayName,

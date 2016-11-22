@@ -8,6 +8,7 @@ using Foreshow.Helper.Model;
 using Foreshow.Helper.Statistics;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
+using FsWeb.Repository.FsDashboard.HealthState;
 using log4net;
 using UnitConversionLib;
 
@@ -76,6 +77,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                                 || s.Url.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Unit.StringFilter(filter.Search, filter.SplitBy)
                                 || s.AlertState.ToString().StringFilter(filter.Search, filter.SplitBy)
+                                || s.HealthState.ToString().StringFilter(filter.Search, filter.SplitBy)
                                 || s.SourceConnector.StringFilter(filter.Search, filter.SplitBy)).ToList();
                 }
 
@@ -94,6 +96,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                             && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
                             && s.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
                             && ( !s.AlertState.HasValue || s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter,filter.SplitBy))
+                            && (!s.HealthState.HasValue || s.HealthState.Value.ToString().StringFilter(filter.HealthStateFilter, filter.SplitBy))
                             && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
                             && s.Url.StringFilter(filter.Url, filter.SplitBy)
                             && s.Unit.StringFilter(filter.Unit, filter.SplitBy)
@@ -173,7 +176,17 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     {
                     }
                 }
-
+                var healthStateColor = config[AlertState.Unknown + "Color"];
+                if (perfData.HealthState.HasValue)
+                {
+                    try
+                    {
+                        healthStateColor = config[perfData.HealthState.Value + "Color"];
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
                 return new FsPerformanceView
                 {
                     Group = perfData.Group,
@@ -184,6 +197,14 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     AlertStateDesc = perfData.AlertState?.ToString() ?? string.Empty,
                     AlertStateColor = perfData.AlertState.HasValue
                         ? alertStateColor
+                        : string.Empty,
+                    HealthState = 
+                        perfData.HealthState.HasValue
+                            ? (int)perfData.HealthState.Value
+                            : -1,
+                    HealthStateDesc = perfData.HealthState?.ToString() ?? string.Empty,
+                    HealthStateColor = perfData.HealthState.HasValue
+                        ? healthStateColor
                         : string.Empty,
                     Description = perfData.Description,
                     DisplayName = perfData.DisplayName,
@@ -251,7 +272,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
             analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
             var alertState =
                 dbPerformance.Where(a => a.AlertState.HasValue)
-                    .OrderBy(o => o.AlertState != null ? (int) o.AlertState.Value : 0)
+                    .OrderBy(o => o.AlertState != null ? (int) o.AlertState.Value : (int)AlertState.Unknown)
                     .DefaultIfEmpty(new FsDbPerformance {AlertState = AlertState.Unknown})
                     .First()
                     .AlertState;
@@ -267,7 +288,29 @@ namespace FsWeb.Repository.FsDashboard.Performance
                 analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
             }
 
+            var state =
+                dbPerformance.Where(a => a.HealthState.HasValue)
+                    .OrderBy(o => o.HealthState != null ? (int)o.HealthState.Value : (int)AlertState.Unknown)
+                    .DefaultIfEmpty(new FsDbPerformance { HealthState = AlertState.Unknown })
+                    .First()
+                    .HealthState;
+
+            analysisView.HealthState = (double)state.Value;
+            try
+            {
+                analysisView.HealthStateColor = config[state + "Color"];
+            }
+            catch (Exception)
+            {
+                Logger.WarnFormat("ToTopNPerfAnalysisView: HealthState {0} Color Not Found:", state);
+                analysisView.HealthStateColor = config[AlertState.Unknown + "Color"];
+            }
+
+
             analysisView.AnalysisValue = dbPerformance.Select(s => s.Value).GetAnalysisData();
+
+            analysisView.HealthStateSummary = dbPerformance.Select(s => s.HealthState).GetHealthStateSummary();
+            analysisView.AlertSummary = dbPerformance.Select(s => s.AlertState).GetHealthStateSummary();
 
             analysisView.TotalCount = dbPerformance.Count;
             analysisView.AnalysisValue.TimeRange =

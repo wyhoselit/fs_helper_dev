@@ -14,6 +14,8 @@ namespace FsDashboard.Model.ViewModel
         public string GroupByName { get; set; } = string.Empty;
         public int? AlertState { get; set; } = 0;
         public string AlertStateColor { get; set; } = string.Empty;
+        public int? HealthState { get; set; } = 0;
+        public string HealthStateColor { get; set; } = string.Empty;
         public DateTime ModificationTime { get; set; } = DateTime.Now;
         public int TotalCount { get; set; } = 0;
         public int MaintenanceCount { get; set; } = 0;

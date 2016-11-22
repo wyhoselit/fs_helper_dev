@@ -1,0 +1,132 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FsWeb.Models;
+using FsWeb.Repository.Connectors.Scom.Helpers;
+using FsWeb.Repository.Scom.Helpers;
+using FSHelper.Scom.Model;
+using FSHelper.Scom.Repository;
+
+namespace FsWeb.Repository
+{
+    public partial class FsDashboardRepository
+    {
+        public async Task<FsDbAlertList> GetAllScomAlertAsync()
+        {
+            var dataList = new FsDbAlertList();
+            var allConnectors = _webAppRepo
+                .GetAllScomConnectorConfigurations()
+                .Where(w => w.Active
+                            && w.CollectAlert
+                )
+                .ToList();
+            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
+            {
+                var data = GetScomAlertFromSqLite(c);
+                lock (dataList)
+                {
+                    dataList.AddRange(data);
+                }
+            }));
+
+            return dataList;
+        }
+
+        private FsDbAlertList GetScomAlertFromSqLite(ScomConnectorConfiguration config)
+        {
+            var data = new FsDbAlertList();
+            if (!config.IsComplete)
+            {
+                Logger.Info("GetScomAlertFromSqLite: Config not Complete:" + config.ConfigId());
+                config.NumberOfStatus = 0;
+                config.CacheStatusTime = DateTime.Now;
+                config.CanConnect = false;
+                config.Message = "Config not Complete.";
+                config.NumberOfRetry++;
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
+                return data;
+            }
+            var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
+            var autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
+                                   && fsdbConfig["AutoUpdateCache"].Convert<bool>());
+            if (autoUpdateCache)
+            {
+                Logger.Debug("GetScomAlertFromSqLite: GetLast");
+                var cacheData = _sqLiteCache.GetLast(() => { return UpdateScomAlertSqLite(config); }
+                    , config.ConfigId() + " GetScomAlertFromSqLite"
+                    );
+                return cacheData ?? data;
+            }
+
+            return UpdateScomAlertSqLite(config);
+        }
+
+        private FsDbAlertList UpdateScomAlertSqLite(ScomConnectorConfiguration config)
+        {
+            return _sqLiteCache.GetOrSet(() =>
+            {
+                //Logger.Debug($"UpdateScomHealthStateSqLite: Update: {config.ConfigId() + "UpdateScomHealthStateSqLite"}");
+                try
+                {
+                    var scomConfig = config.ToScomConfiguration();
+                    using (var repo = new ScomRepository(scomConfig))
+                    {
+                        //get Default Filter
+                        //var filters = new List<ScomAlertDataFilter>();
+
+                        var repoData = AsyncHelper.RunSync(() => repo.GetAllAlertDataViewsFromDbAsync());
+
+                        var fsData = repoData?.ToFsDbAlertList(scomConfig);
+
+                        config.CacheStatusTime = DateTime.Now.Add(scomConfig.CacheDatabaseTime);
+                        config.LastUpdateTime = DateTime.Now;
+
+                        if (fsData != null && fsData.Any())
+                        {
+                            config.NumberOfAlert = fsData.Count;
+                            config.LastStatusTime = fsData.Max(m => m.ModificationTime);
+                            config.NumberOfRetry = 0;
+                            config.CanConnect = true;
+                            config.Message = repo.RepoOperationStatus.Message;
+                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
+                            _webAppRepo.UpdateAllConfigurationInMemory(config);
+                            Logger.Debug(
+                                $"UpdateScomAlertSqLite: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
+                            return fsData;
+                        }
+                        config.NumberOfAlert = 0;
+                        config.Message = "Alert: No Data Return.";
+                        config.NumberOfRetry++;
+                        Logger.Warn("UpdateScomAlertSqLite: no data:" + config.ConfigId());
+                        config.Message = repo.RepoOperationStatus.Message;
+                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
+                        Logger.Debug(
+                            $"UpdateScomAlertSqLite: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
+
+                        Logger.Warn($"UpdateScomAlertSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
+
+                    }
+                }
+                catch (Exception exp)
+                {
+                    config.LastUpdateTime = DateTime.Now;
+                    config.NumberOfAlert = 0;
+                    config.CanConnect = false;
+                    config.NumberOfRetry++;
+                    config.Message = "Exception: " + exp.Message;
+                    config.ExceptionMessage = exp.InnerException?.Message;
+                    
+                    Logger.Error("UpdateScomAlertSqLite: Error." + config.ConfigId(), exp);
+                }
+                _webAppRepo.UpdateAllConfigurationInMemory(config);
+                return null;
+            }
+                 , config.ConfigId() + "UpdateScomAlertSqLite"
+                 , config.CacheRepoTime()
+                 );
+        }
+    }
+}

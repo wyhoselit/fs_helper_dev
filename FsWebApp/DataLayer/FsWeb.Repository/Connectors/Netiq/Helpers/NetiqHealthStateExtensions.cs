@@ -122,7 +122,8 @@ namespace FsWeb.Repository.Netiq.Helpers
                 InMaintenance = view.InMaintenanceMode,
                 Group = view.Views,
                 DisplayName = view.MachineName + ";" + view.ModLegend,
-                AlertState = view.HealthState?.ToAlertState() ?? AlertState.Unknown,
+                HealthState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
+                AlertState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
                 HostAlias = view.MachineName,
                 FullName = view.MachineName
                     + (  !isSernameSame 
@@ -149,7 +150,7 @@ namespace FsWeb.Repository.Netiq.Helpers
             };
         }
 
-        public static AlertState ToAlertState(this NetiqState healthState)
+        public static AlertState ToHealthState(this NetiqState healthState)
         {
             switch (healthState)
             {

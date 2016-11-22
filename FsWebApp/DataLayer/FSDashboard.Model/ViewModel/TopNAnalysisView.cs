@@ -7,17 +7,16 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+
 namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
-    using FsDashboard.Model.ViewModel;
+    
 
     #endregion
 
@@ -27,9 +26,15 @@ namespace FsDashboard.Model.ViewModel
     public class TopNAnalysisView
     {
         /// <summary>
+        ///     The health state summary.
+        /// </summary>
+        public HealthStateSummary AlertSummary = new HealthStateSummary();
+
+        public HealthStateSummary HealthStateSummary = new HealthStateSummary();
+
+        /// <summary>
         ///     Initializes a new instance of the <see cref="TopNAnalysisView" /> class.
         /// </summary>
-       
         /// <summary>
         ///     Gets or sets the title.
         /// </summary>
@@ -45,6 +50,9 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public string AlertStateColor { get; set; } = string.Empty;
 
+        public double? HealthState { get; set; } = -1;
+        public string HealthStateColor { get; set; } = string.Empty;
+
         /// <summary>
         ///     Gets or sets the maintenance count.
         /// </summary>
@@ -58,16 +66,12 @@ namespace FsDashboard.Model.ViewModel
         public int TotalCount { get; set; } = 0;
 
         /// <summary>
-        ///     The health state summary.
-        /// </summary>
-        public HealthStateSummary AlertSummary = new HealthStateSummary();
-
-        /// <summary>
         ///     Gets or sets the analysis value.
         /// </summary>
         public AnalysisValue AnalysisValue { get; set; } = new AnalysisValue();
 
-    public AnalysisValueColor AnalysisValueColor { get; set; } = new AnalysisValueColor();
+        public AnalysisValueColor AnalysisValueColor { get; set; } = new AnalysisValueColor();
+
         /// <summary>
         ///     Gets or sets the health state view.
         /// </summary>
@@ -78,17 +82,15 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public List<FsPerformanceView> PerformanceView { get; set; } = new List<FsPerformanceView>();
 
+        public List<object> TopNArray { get; set; } = new List<object>();
 
-        public List<object> TopNArray { get; set; }  = new List<object>();
         /// <summary>
         ///     Gets or sets the alert analysis view.
         /// </summary>
         public List<AlertAnalysisView> AlertAnalysisView { get; set; } = new List<AlertAnalysisView>();
 
         public DateTime LastModificationTime { get; set; }
-
         public DateTime LastUpdateTime { get; set; } = DateTime.Now;
-
         public ApiRequestConfig ApiRequestConfig { get; set; } = new ApiRequestConfig();
 
         /// <summary>

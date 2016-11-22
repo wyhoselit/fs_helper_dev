@@ -77,7 +77,7 @@ namespace FsWeb.WebAppTests
             var response = _browser.Get("/sdata/healthstate/topNstateAnalysisView", with =>
             {
                 with.HttpRequest();
-                with.Query("sort", "group,alertState");
+                with.Query("sort", "group,healthState");
                 with.Query("pagesize", "100");
             });
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);

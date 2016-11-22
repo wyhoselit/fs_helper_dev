@@ -1,16 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
-using FsWeb.Models;
 using FsWeb.Repository.Helpers.FsDashboard;
 using FSHelper.Scom.Model;
 using log4net;
 
-namespace FsWeb.Repository.Scom.Helpers
+namespace FsWeb.Repository.Connectors.Scom.Helpers
 {
 
     #region
@@ -20,7 +17,6 @@ namespace FsWeb.Repository.Scom.Helpers
     public static class ScomHealthStateExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
         //public static FsDbHealthStateList GetDbHealthStateList(
         //    this ScomConnectorConfiguration config,
         //    IWebAppRepository webRepo)
@@ -38,7 +34,7 @@ namespace FsWeb.Repository.Scom.Helpers
         //        if (config.IsComplete)
         //        {
         //            var scomConfig = config.ToScomConfiguration();
-                    
+
         //            var scomEngine = new ScomEngine(scomConfig);
         //            //Todo: get filter from webappRepo.
 
@@ -64,7 +60,7 @@ namespace FsWeb.Repository.Scom.Helpers
         //                config.Message = "No Data Return.";
         //                config.NumberOfRetry++;
         //                Logger.Warn("Scom GetDbHealthStateListAsync no data:" + config.ConfigId());
-                        
+
         //            }
         //        }
         //        else
@@ -75,7 +71,7 @@ namespace FsWeb.Repository.Scom.Helpers
         //            config.CanConnect = false;
         //            config.NumberOfRetry++;
         //        }
-                
+
         //    }
         //    catch (Exception exp)
         //    {
@@ -114,8 +110,9 @@ namespace FsWeb.Repository.Scom.Helpers
                 ? scomView.EntityDisplayName
                 : scomView.TopLevelHostDisplayName;
             var mViewUrl = "";
-            if(!config.ScomWebUrl.IsEmpty())
-                mViewUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=HealthExplorer&targetId=" + scomView.ManagedEntityId;
+            if (!config.ScomWebUrl.IsEmpty())
+                mViewUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=HealthExplorer&targetId=" +
+                           scomView.ManagedEntityId;
 
             return new FsDbHealthState
             {
@@ -124,25 +121,27 @@ namespace FsWeb.Repository.Scom.Helpers
                 InMaintenance = scomView.EntityInMaintenanceMode,
                 Group = scomView.GroupDisplayNames,
                 DisplayName = scomView.EntityDisplayName,
-                AlertState = scomView.EntityHealthState.ToAlertState(scomView.MonitorName),
+                HealthState = scomView.EntityHealthState.ToHealthState(scomView.MonitorName),
+                AlertState = scomView.EntityHealthState.ToHealthState(scomView.MonitorName),
                 FullName = scomView.EntityFullName,
                 MonitorName = scomView.MonitorDisplayName,
                 Description = scomView.MonitorName + ";" + scomView.MonitorDisplayName,
                 //RawData = scomView.EntityStateContext.XmlToJson(),
                 Host = topHost,
-                HostAlias = 
-                (topHost.Match(@":\/\/"))? topHost: 
-                topHost.RegReplace(@"\..*", ""),
+                HostAlias =
+                    (topHost.Match(@":\/\/"))
+                        ? topHost
+                        : topHost.RegReplace(@"\..*", ""),
                 HostPath = scomView.EntityPath,
                 Value = scomView.EntityHealthState,
                 ModificationTime = scomView.LastModified,
                 UpdateTime = DateTime.Now,
                 SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId(),
-                Url =  mViewUrl 
+                Url = mViewUrl
             };
         }
 
-        public static AlertState ToAlertState(this int healthState, string monitorname = "")
+        public static AlertState ToHealthState(this int healthState, string monitorname = "")
         {
             //if (monitorname.Match("availability|ComputerDown"))
             //{

@@ -59,7 +59,10 @@ namespace FsDashboard.Model
         ///     Gets or sets the alert state filter.
         /// </summary>
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string AlertStateFilter { get; set; }
+        public string AlertFilter { get; set; }
+
+        [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+        public string HealthStateFilter { get; set; }
 
 
         public string Search

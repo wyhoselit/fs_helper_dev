@@ -315,7 +315,7 @@
                     try
                     {
                         healthStateView =
-                            stateView.FsGroupByViews.OrderBy(o => (int)o.AlertState)
+                            stateView.FsGroupByViews.OrderBy(o => (int)o.HealthState)
                                 .ThenByDescending(t => t.ModificationTime)
                                 .ElementAt(id)
                                 .HealthStateView.ElementAt(subId) ?? new FsHealthStateView();
@@ -334,7 +334,7 @@
 
                 if (property.Match("HealthStateView") || property.Match("StateSummary"))
                 {
-                    statusItem.Value = stateView.AlertStateSummary.GetPropertyValue(attribute);
+                    statusItem.Value = stateView.HealthStateSummary.GetPropertyValue(attribute);
                     return statusItem;
                 }
 

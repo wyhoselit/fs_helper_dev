@@ -13,7 +13,8 @@ namespace FsDashboard.Model
     [Serializable]
     public class DashboardData
     {
-        private AlertState? _alertHealthState;
+        private AlertState? _alertState;
+        private AlertState? _healthState;
         private string _description;
         private string _displayName;
         private string _fullName;
@@ -118,15 +119,14 @@ namespace FsDashboard.Model
 
         public AlertState? AlertState
         {
-            get { return _alertHealthState; }
-            set { _alertHealthState = value; }
+            get { return _alertState; }
+            set { _alertState = value; }
         }
         
-        [IgnoreDataMember]
         public virtual AlertState? HealthState
         {
-            get { return _alertHealthState; }
-            set { _alertHealthState = value; }
+            get { return _healthState; }
+            set { _healthState = value; }
         }
 
         public double Value { get; set; }

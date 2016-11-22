@@ -64,6 +64,18 @@
 
         public string GroupIds { get; set; }
 
+
+        public string RuleName { get; set; }
+
+        public string RuleCategory { get; set; }
+
+        public int RuleEnabled { get; set; }
+
+        public string RuleDisplayName { get; set; }
+
+        public string RuleDescription { get; set; }
+
+
         public override string ToString()
         {
             return this.ToJsonNullIgnore();

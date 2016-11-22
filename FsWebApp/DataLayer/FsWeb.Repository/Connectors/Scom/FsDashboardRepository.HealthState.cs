@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsWeb.Models;
+using FsWeb.Repository.Connectors.Scom.Helpers;
 using FsWeb.Repository.Scom.Helpers;
 using FSHelper.Scom.Model;
 using FSHelper.Scom.Repository;
