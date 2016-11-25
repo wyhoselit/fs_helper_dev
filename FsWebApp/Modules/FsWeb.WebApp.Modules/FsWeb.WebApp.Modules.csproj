@@ -102,6 +102,7 @@
     <Compile Include="Modules\Api\ApiPerformanceModule.cs" />
     <Compile Include="Modules\Api\ScomModule.cs" />
     <Compile Include="Modules\Api\SitescopeModule.cs" />
+    <Compile Include="Modules\sdata\SDataAlertModule.cs" />
     <Compile Include="Modules\sdata\SDataFsConnectorModule.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModule.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModule.cs" />
@@ -183,6 +184,9 @@
     <None Include="Views\Configuration\index.cshtml" />
     <None Include="Views\FsDashboard\index.cshtml" />
     <None Include="Views\FsDashboard\partials\_fsConnector.cshtml" />
+    <Content Include="Views\SDataAlert\index.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <None Include="wwwroot\FsConnector\Mappings\fsConnector.Mapping.csv" />
   </ItemGroup>
   <ItemGroup>
@@ -224,7 +228,6 @@ xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
 
 md "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-echo move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
 move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
 move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
 
