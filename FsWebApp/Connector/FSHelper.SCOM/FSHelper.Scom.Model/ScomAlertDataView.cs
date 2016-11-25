@@ -28,6 +28,7 @@ namespace FSHelper.Scom.Model
         public string LastModifiedBy { get; set; }
         public DateTime? TimeResolved { get; set; }
         public DateTime TimeResolutionStateLastModified { get; set; }
+        public DateTime ModificationTime { get; set; }
         public string CustomField { get; set; }
         //public string CustomField1 { get; set; }
         //public string CustomField2 { get; set; }

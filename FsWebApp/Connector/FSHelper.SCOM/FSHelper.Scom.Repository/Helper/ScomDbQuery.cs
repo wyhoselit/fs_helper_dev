@@ -292,7 +292,7 @@ namespace FSHelper.Scom.Repository
                 //        new TransactionOptions { IsolationLevel = IsolationLevel.ReadUncommitted }))
                 //{
                 var data = DataContext.Database.SqlQuery<ScomDbFnRuleView>(@"SELECT 
-                                           Id, DisplayName,Description,Name,Category,Enabled
+                                           Id, DisplayName,Description,Name,Category,Enabled,LastModified
                                     FROM [fn_RuleView] ('CHT','ENU') ").ToList();
                 //txn.Complete();
                 return data;
