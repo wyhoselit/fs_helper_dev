@@ -54,7 +54,9 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
                         filters.Add(filter);
                     }
 
-                    var perfView = fsDbRepo.GetFsPerformanceViews(filters).AsQueryable();
+                    var perfView = fsDbRepo
+                    .GetFsPerformanceViews(filters)
+                    .AsQueryable();
                     if (!perfView.Any())
                     {
                         dataItem.Value = new TopNAnalysisView();
@@ -73,21 +75,6 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
                     //    .ApplySort(requestConfig.Sort);
 
                     var totalCount = topNAnalysis.TotalCount;
-
-                    //if (requestConfig.Fields.IsNotNull())
-                    //{
-                    //    topNAnalysis.TopNArray =
-                    //        topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                    //            .Take(requestConfig.PageSize)
-                    //            .DataShapedObject(requestConfig.Fields);
-                    //}
-                    //else
-                    //{
-                    //    topNAnalysis.TopNArray =
-                    //        topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                    //            .Take(requestConfig.PageSize)
-                    //            .DataShapedObject();
-                    //}
 
                     dataItem.TimeStamp = topNAnalysis.LastUpdateTime;
 

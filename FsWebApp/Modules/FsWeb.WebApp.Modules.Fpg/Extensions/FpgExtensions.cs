@@ -91,10 +91,7 @@ namespace FsWeb.WebApp.Modules.Fpg.Extensions
                     var firstOrDefault = fpg.DiskTime
                         .FirstOrDefault(w => w.DisplayName == disk.DisplayName);
                     ((IDictionary<string, object>) objectToReturn).Add("G-DiskTime",
-                        firstOrDefault != null
-                            ? firstOrDefault
-                                .Value.ToString("0.00")
-                            : string.Empty
+                        firstOrDefault?.Value.ToString("0.00") ?? string.Empty
                         );
 
                     listToReturn.Add(objectToReturn);
