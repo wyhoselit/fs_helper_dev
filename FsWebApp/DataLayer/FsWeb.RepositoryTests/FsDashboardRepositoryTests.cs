@@ -70,12 +70,13 @@ namespace FsWeb.Repository.Tests
             _webAppRepo.SaveScomConnectorConfig(scomConnector);
             scomConnector = new ScomConnectorConfiguration
             {
-                Active = false,
+                Active = true,
                 ScomDbDataSource = "10.2.10.20",
                 ScomDbDatabase = "OperationsManagerTp",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
-                ScomDbPassword = "dashboard"
+                ScomDbPassword = "dashboard",
+                CollectAlert = true
             };
             _webAppRepo.SaveScomConnectorConfig(scomConnector);
 
@@ -145,6 +146,14 @@ namespace FsWeb.Repository.Tests
             {
                 Console.WriteLine(healthstate.ToJson());
             }
+        }
+
+        [TestMethod()]
+        public async Task GetAllScomAlertAsyncTest()
+        {
+            var scomAlert = await _fsDashboardRepo.GetFsDbAlertAsync();
+            Assert.AreNotEqual(0 , scomAlert.Count);
+            Console.WriteLine($"Number of data: {scomAlert.Count}");
         }
     }
 }

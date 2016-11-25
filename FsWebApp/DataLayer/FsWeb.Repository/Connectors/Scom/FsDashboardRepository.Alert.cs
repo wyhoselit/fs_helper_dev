@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
@@ -7,7 +6,6 @@ using FsDashboard.Model;
 using FsWeb.Models;
 using FsWeb.Repository.Connectors.Scom.Helpers;
 using FsWeb.Repository.Scom.Helpers;
-using FSHelper.Scom.Model;
 using FSHelper.Scom.Repository;
 
 namespace FsWeb.Repository
@@ -28,7 +26,8 @@ namespace FsWeb.Repository
                 var data = GetScomAlertFromSqLite(c);
                 lock (dataList)
                 {
-                    dataList.AddRange(data);
+                    if (data != null)
+                        dataList.AddRange(data);
                 }
             }));
 
@@ -56,7 +55,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetScomAlertFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateScomAlertSqLite(config); }
-                    , config.ConfigId() + " GetScomAlertFromSqLite"
+                    , config.ConfigId() + "+GetScomAlertFromSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -107,7 +106,6 @@ namespace FsWeb.Repository
                             $"UpdateScomAlertSqLite: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
                         Logger.Warn($"UpdateScomAlertSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
-
                     }
                 }
                 catch (Exception exp)
@@ -118,15 +116,30 @@ namespace FsWeb.Repository
                     config.NumberOfRetry++;
                     config.Message = "Exception: " + exp.Message;
                     config.ExceptionMessage = exp.InnerException?.Message;
-                    
+
                     Logger.Error("UpdateScomAlertSqLite: Error." + config.ConfigId(), exp);
                 }
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return null;
             }
-                 , config.ConfigId() + "UpdateScomAlertSqLite"
-                 , config.CacheRepoTime()
-                 );
+                , config.ConfigId() + "+GetScomAlertFromSqLite"
+                , config.CacheRepoTime()
+                );
+        }
+
+        public async Task UpdateAllScomAlertAsync()
+        {
+            var allConnectors = _webAppRepo
+                .GetAllScomConnectorConfigurations()
+                .Where(w => w.Active
+                            && w.CollectAlert
+                            && (
+                                w.NumberOfRetry < 30
+                                || DateTime.Now.Subtract(w.LastUpdateTime).TotalMinutes >= 5 //wait 5min and try again
+                                )
+                )
+                .ToList();
+            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateScomAlertSqLite(c); }));
         }
     }
 }

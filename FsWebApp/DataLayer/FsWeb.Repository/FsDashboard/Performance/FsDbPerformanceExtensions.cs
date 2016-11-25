@@ -193,15 +193,15 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     AlertState =
                         perfData.AlertState.HasValue
                             ? (int) perfData.AlertState.Value
-                            : -1,
-                    AlertStateDesc = perfData.AlertState?.ToString() ?? string.Empty,
+                            : (int)AlertState.Unknown,
+                    AlertStateDesc = perfData.AlertState?.ToString() ?? AlertState.Unknown.ToString(),
                     AlertStateColor = perfData.AlertState.HasValue
                         ? alertStateColor
                         : string.Empty,
                     HealthState = 
                         perfData.HealthState.HasValue
                             ? (int)perfData.HealthState.Value
-                            : -1,
+                            : (int)AlertState.Unknown,
                     HealthStateDesc = perfData.HealthState?.ToString() ?? string.Empty,
                     HealthStateColor = perfData.HealthState.HasValue
                         ? healthStateColor
@@ -241,7 +241,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
             }
             catch (Exception exp)
             {
-                Logger.Error("ToFsPerformanceView Error".Add("", perfData.ToJsonNullIgnore(), exp.Message), exp);
+                Logger.Error($"ToFsPerformanceView Error: {perfData.ToJsonNullIgnore()}", exp);
             }
             return new FsPerformanceView();
         }

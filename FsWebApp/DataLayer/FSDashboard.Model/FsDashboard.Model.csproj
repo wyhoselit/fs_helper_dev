@@ -78,6 +78,7 @@
     <Compile Include="DashboardData.cs" />
     <Compile Include="FsDashboardConfig.cs" />
     <Compile Include="FsDbAlert.cs" />
+    <Compile Include="FsDbAlertFilter.cs" />
     <Compile Include="FsDbAlertList.cs" />
     <Compile Include="FsDbGroup.cs" />
     <Compile Include="FsDbHealthState.cs" />
@@ -89,6 +90,7 @@
     <Compile Include="FsDbTag.cs" />
     <Compile Include="FsScomConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ResolutionState.cs" />
     <Compile Include="status\DataMappingConfiguration.cs" />
     <Compile Include="status\ExportType.cs" />
     <Compile Include="status\ExportDataItem.cs" />
@@ -97,6 +99,7 @@
     <Compile Include="ViewModel\AnalysisValueColor.cs" />
     <Compile Include="ViewModel\ApiRequestConfig.cs" />
     <Compile Include="ViewModel\ColorRange.cs" />
+    <Compile Include="ViewModel\FsAlertView.cs" />
     <Compile Include="ViewModel\FsConnectorInfo.cs" />
     <Compile Include="ViewModel\FsConnectorStateView.cs" />
     <Compile Include="ViewModel\FsDashboardQuery.cs" />

@@ -11,11 +11,11 @@ namespace FsDashboard.Model
     {
         public string AlertStringName { get; set; }
         public string AlertStringDescription { get; set; }
-        public string Owner { get; set; }
-        public byte ResolutionState { get; set; }
+        //public string Owner { get; set; }
+        public ResolutionState ResolutionState { get; set; }
         public byte Priority { get; set; }
-        public byte Severity { get; set; }
-        public AlertState SeverityState { get; set; }
+        public AlertState Severity { get; set; }
+        public int RepeatCount { get; set; }
         public string ResolvedBy { get; set; }
         public DateTime? TimeRaised { get; set; }
         public DateTime TimeAdded { get; set; }
@@ -23,5 +23,6 @@ namespace FsDashboard.Model
         public string LastModifiedBy { get; set; }
         public DateTime? TimeResolved { get; set; }
         public DateTime TimeResolutionStateLastModified { get; set; }
+        
     }
 }

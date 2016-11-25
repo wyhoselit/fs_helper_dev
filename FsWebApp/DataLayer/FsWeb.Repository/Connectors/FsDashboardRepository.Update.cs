@@ -61,7 +61,9 @@ namespace FsWeb.Repository
                         //_dashboardEngine.GetFsDbHealthStateFromUpdateAsync();
                         var stateTask = UpdateFsDbHealthStateAsync();
 
-                        Task.WhenAll(perfTask, stateTask);
+                        var alertTask = UpdateFsDbAlertAsync();
+
+                        Task.WhenAll(perfTask, stateTask, alertTask);
 
                         // skip save every update.
                         var checkTime = _autoUpdateRateSec*3;
