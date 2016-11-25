@@ -141,6 +141,9 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Modules.TwmTests", "Modules\Tests\FsWeb.WebApp.Modules.TwmTests\FsWeb.WebApp.Modules.TwmTests.csproj", "{EDFC37F0-ADCC-4923-A6A4-2AA84D4E7FC8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Modules.Fpg", "Modules\FsWeb.WebApp.Modules.Fpg\FsWeb.WebApp.Modules.Fpg.csproj", "{3C1C6A4A-C713-4A69-911E-F0412F949AD8}"
+	ProjectSection(ProjectDependencies) = postProject
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD} = {93322748-AD0B-46A7-A8AE-FC10CC073BDD}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Modules", "Modules\FsWeb.WebApp.Modules\FsWeb.WebApp.Modules.csproj", "{93322748-AD0B-46A7-A8AE-FC10CC073BDD}"
 	ProjectSection(ProjectDependencies) = postProject
