@@ -97,6 +97,7 @@ namespace FsWeb.Repository.FsDashboard.Alert
                     Severity = (int) alertData.Severity,
                     SeverityDesc = alertData.Severity.ToString(),
                     RepeatCount = alertData.RepeatCount,
+                    Owner = alertData.Owner,
                     ResolvedBy = alertData.ResolvedBy,
                     TimeRaised = alertData.TimeRaised,
                     TimeAdded = alertData.TimeAdded,
