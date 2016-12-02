@@ -33,7 +33,7 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <AssemblyOriginatorKeyFile>FSDeveloperSigned.pfx</AssemblyOriginatorKeyFile>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="PresentationCore" />

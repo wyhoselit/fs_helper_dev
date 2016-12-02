@@ -59,7 +59,7 @@
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
   <PropertyGroup>
-    <AssemblyOriginatorKeyFile>FSDeveloperSigned.pfx</AssemblyOriginatorKeyFile>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
     <None Include="App.config">
@@ -69,6 +69,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="FSDeveloperSigned.pfx" />
+    <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
@@ -222,11 +223,13 @@
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(OutDir)" "$(SolutionDir)\..\Release.Packages\FsLibs.Fet" 
+    <PostBuildEvent>xcopy /d /Q /R /E /Y /I  "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsLibs.Fet" 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\de"
-del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.vshost.exe.*"</PostBuildEvent>
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Fet\*.vshost.exe.*"
+
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsLibs.Fet\*"  "$(SolutionDir)..\..\Foreshow.Helper.FET\FSLibs"</PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
