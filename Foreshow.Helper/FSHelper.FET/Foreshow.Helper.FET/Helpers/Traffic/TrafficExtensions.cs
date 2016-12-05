@@ -106,6 +106,7 @@ namespace Foreshow.Helper.FET.Helpers
                            GenericAdminStatus = trafficNode.GenericAdminStatus,
                            SpecificOperStatus = trafficNode.SpecificOperStatus,
                            SpecificJuniperReRole = trafficNode.SpecificJuniperReRole,
+                           SpecificCiscoRedunMbrMode = trafficNode.SpecificCiscoRedunMbrMode,
                            ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed, 
                            ResourceAPIfStatus = trafficNode.ResourceAPIfStatus, 
                            Group = trafficNode.Group, 
@@ -200,6 +201,7 @@ namespace Foreshow.Helper.FET.Helpers
                            GenericAdminStatus = trafficNode.GenericAdminStatus,
                            SpecificOperStatus = trafficNode.SpecificOperStatus,
                            SpecificJuniperReRole = trafficNode.SpecificJuniperReRole,
+                           SpecificCiscoRedunMbrMode = trafficNode.SpecificCiscoRedunMbrMode,
                            ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed, 
                            ResourceAPIfStatus = trafficNode.ResourceAPIfStatus, 
                            ResourceAPIfType = trafficNode.ResourceAPIfType, 
@@ -244,6 +246,7 @@ namespace Foreshow.Helper.FET.Helpers
                            GenericAdminStatus = trafficNode.GenericAdminStatus,
                            SpecificOperStatus = trafficNode.SpecificOperStatus,
                            SpecificJuniperReRole = trafficNode.SpecificJuniperReRole,
+                           SpecificCiscoRedunMbrMode = trafficNode.SpecificCiscoRedunMbrMode,
                            ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed, 
                            ResourceAPIfStatus = trafficNode.ResourceAPIfStatus, 
                            ResourceAPIfType = trafficNode.ResourceAPIfType, 
@@ -348,6 +351,7 @@ namespace Foreshow.Helper.FET.Helpers
                                         GenericAdminStatus = trafficNode.GenericAdminStatus,
                                         SpecificOperStatus = trafficNode.SpecificOperStatus,
                                         SpecificJuniperReRole = trafficNode.SpecificJuniperReRole,
+                                        SpecificCiscoRedunMbrMode = trafficNode.SpecificCiscoRedunMbrMode,
                                         ResourceDisplaySpeed = trafficNode.ResourceDisplaySpeed, 
                                         ResourceAPIfStatus = trafficNode.ResourceAPIfStatus, 
                                         ResourceAPIfType = trafficNode.ResourceAPIfType, 
@@ -662,7 +666,7 @@ namespace Foreshow.Helper.FET.Helpers
                         || n.JuniperUtilAvgCpu.IsNull() || n.JuniperUtilAvgCpu < 0 
                         || n.JuniperUtilAvgMem.IsNull() || n.JuniperUtilAvgMem <0
                         || n.GenericUptime.IsEmpty() || n.GenericAdminStatus.IsEmpty()
-                        || n.SpecificOperStatus.IsEmpty() || n.SpecificJuniperReRole.IsEmpty()
+                        || n.SpecificOperStatus.IsEmpty() || n.SpecificJuniperReRole.IsEmpty() || n.SpecificCiscoRedunMbrMode.IsEmpty()
                         || n.ResourceDisplaySpeed.IsEmpty() || n.ResourceAPIfStatus.IsEmpty()
                         || n.ResourceAPIfType.IsEmpty() || n.ResourceSysName.IsEmpty() || n.ResourceAPIfName.IsEmpty()
                         || n.ResourceName.IsEmpty() || n.ResourceLabel.IsEmpty()
@@ -764,6 +768,9 @@ namespace Foreshow.Helper.FET.Helpers
                         && (filter.SpecificJuniperReRole.IsEmpty()
                             || (n.SpecificJuniperReRole ?? string.Empty).ToLower()
                                    .Contains((filter.SpecificJuniperReRole ?? string.Empty).ToLower()))
+                        && (filter.SpecificCiscoRedunMbrMode.IsEmpty()
+                            || (n.SpecificCiscoRedunMbrMode ?? string.Empty).ToLower()
+                                   .Contains((filter.SpecificCiscoRedunMbrMode ?? string.Empty).ToLower()))
                         && (filter.NodeType.IsEmpty()
                             || (n.NodeType ?? string.Empty).ToLower()
                                    .Contains((filter.NodeType ?? string.Empty).ToLower()))
@@ -843,6 +850,7 @@ namespace Foreshow.Helper.FET.Helpers
                            GenericUptime = rawFormat.GenericUptime,
                            GenericAdminStatus = rawFormat.GenericAdminStatus,
                            SpecificJuniperReRole = rawFormat.SpecificJuniperReRole,
+                           SpecificCiscoRedunMbrMode = rawFormat.SpecificCiscoRedunMbrMode,
                            SpecificOperStatus = rawFormat.SpecificOperStatus,
                            NodeType = rawFormat.NodeType,
                            RetrievalDateTime = DateTime.Now
@@ -948,6 +956,7 @@ namespace Foreshow.Helper.FET.Helpers
                                         GenericAdminStatus = n.Last().GenericAdminStatus,
                                         SpecificOperStatus = n.Last().SpecificOperStatus,
                                         SpecificJuniperReRole = n.Last().SpecificJuniperReRole,
+                                        SpecificCiscoRedunMbrMode = n.Last().SpecificCiscoRedunMbrMode,
                                         Time = n.Last().Time, 
                                         ResourceDisplaySpeed = n.Last().ResourceDisplaySpeed, 
                                         ResourceAPIfStatus = n.Last().ResourceAPIfStatus, 
@@ -1129,7 +1138,8 @@ namespace Foreshow.Helper.FET.Helpers
                                   GenericUptime = rawFormat.GenericUptime,
                                   GenericAdminStatus = rawFormat.GenericAdminStatus,
                                   SpecificOperStatus = rawFormat.SpecificOperStatus,
-                                  SpecificJuniperReRole = rawFormat.SpecificJuniperReRole
+                                  SpecificJuniperReRole = rawFormat.SpecificJuniperReRole,
+                                  SpecificCiscoRedunMbrMode = rawFormat.SpecificCiscoRedunMbrMode
                                };
             return nodeData;
         }

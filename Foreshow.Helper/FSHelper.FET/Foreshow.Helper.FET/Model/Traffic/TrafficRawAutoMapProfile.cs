@@ -70,7 +70,10 @@ namespace Foreshow.Helper.FET.Model
                 .ForMember(
                     dest => dest.SpecificJuniperReRole,
                     m => m.MapFrom(v => v.SpecificJuniperReRole))
-
+                .ForMember(
+                    dest => dest.SpecificCiscoRedunMbrMode,
+                    m => m.MapFrom(v => v.SpecificCiscoRedunMbrMode)
+                )
                     ;
         }
     }

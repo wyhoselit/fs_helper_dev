@@ -120,6 +120,11 @@ namespace Foreshow.Helper.FET.Helpers
             // """avg(AP~Generic~Universal~FET~Specific~Juniper_RE_Role)"""
             i++;
             this.Map(m => m.SpecificJuniperReRole).Index(i);
+
+            //avg(AP~Generic~Universal~FET~Specific~Cisco_RedunMbrMode)
+            i++;
+            this.Map(m => m.SpecificCiscoRedunMbrMode).Index(i);
+
             // resource[DisplaySpeed]
             i++;
             this.Map(m => m.ResourceDisplaySpeed).Index(i);

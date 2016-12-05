@@ -115,11 +115,15 @@ namespace Foreshow.Helper.FET.Model
         /// </summary>
         public string SpecificOperStatus { get; set; }
 
+
         /// <summary>
         /// Gets or sets the specific juniper re role.
         /// """avg(AP~Generic~Universal~FET~Specific~Juniper_RE_Role)""",
         /// </summary>
         public string SpecificJuniperReRole { get; set; }
+        
+
+        public string SpecificCiscoRedunMbrMode { get; set; }
 
         /// <summary>
         ///     Gets or sets the retrieval date time.
@@ -168,6 +172,7 @@ namespace Foreshow.Helper.FET.Model
                     "\t Generic~adminStatus:  " + this.GenericAdminStatus, 
                     "\t Specific~operStatus: " + this.SpecificOperStatus, 
                     "\t Specific~Juniper_RE_Role: " + this.SpecificJuniperReRole, 
+                    "\t Specific~Cisco_Redun_Mbr_Mode: " + SpecificCiscoRedunMbrMode,
                     " ===  ===  ===  ===  ===  ===  ===  === ");
                 return info;
             }

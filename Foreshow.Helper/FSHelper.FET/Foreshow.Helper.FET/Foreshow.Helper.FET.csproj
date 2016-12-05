@@ -71,6 +71,9 @@
     <None Include="FSDeveloperSigned.pfx" />
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
+    <None Include="SampleLog\TrafficLog\FinalResult.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FetSocketTrapRepository.cs" />
@@ -189,9 +192,7 @@
       <Install>true</Install>
     </BootstrapperPackage>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="SampleLog\Traffic\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <ProjectReference Include="..\..\Foreshow.Helper.Model\Foreshow.Helper.Model.csproj">
       <Project>{2b380b53-4b87-47f6-b071-9ec18875102f}</Project>

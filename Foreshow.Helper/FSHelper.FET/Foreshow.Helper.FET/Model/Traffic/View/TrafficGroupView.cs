@@ -101,7 +101,7 @@ namespace Foreshow.Helper.FET.Model
         public string GenericAdminStatus { get; set; }
         public string SpecificOperStatus { get; set; }
         public string SpecificJuniperReRole { get; set; }
-
+        public string SpecificCiscoRedunMbrMode { get; set; }
         /// <summary>
         /// Gets or sets the summary analysis.
         /// </summary>
@@ -149,7 +149,8 @@ namespace Foreshow.Helper.FET.Model
                 "Generic~Uptime: " +this.GenericUptime,
                 "Generic~adminStatus:  "+this.GenericAdminStatus,
                 "Specific~operStatus: " +this.SpecificOperStatus,
-                "Specific~Juniper_RE_Role: " +this.SpecificJuniperReRole
+                "Specific~Juniper_RE_Role: " +this.SpecificJuniperReRole,
+                "Specific~Cisco_Redun_Mbr_Mode: " + this.SpecificCiscoRedunMbrMode
             );
             return info;
         }

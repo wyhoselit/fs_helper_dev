@@ -185,6 +185,7 @@ namespace Foreshow.Helper.FET.Model
                    && string.Equals(GenericAdminStatus, other.GenericAdminStatus, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(SpecificOperStatus, other.SpecificOperStatus, StringComparison.OrdinalIgnoreCase)
                    && string.Equals(SpecificJuniperReRole,other.SpecificJuniperReRole,StringComparison.OrdinalIgnoreCase)
+                   && string.Equals(SpecificCiscoRedunMbrMode, other.SpecificCiscoRedunMbrMode, StringComparison.OrdinalIgnoreCase)
                    && Equals(ResourceDisplaySpeed, other.ResourceDisplaySpeed) && Equals(TimeRange, other.TimeRange)
                    && Equals(CpuLoadingRange, other.CpuLoadingRange) && Equals(MemoryLoadingRange, other.MemoryLoadingRange)
                    && Equals(InterfaceInboundPPSRange, other.InterfaceInboundPPSRange)
@@ -248,6 +249,7 @@ namespace Foreshow.Helper.FET.Model
                 hashCode = (hashCode * 397) ^ (GenericAdminStatus != null ? GenericAdminStatus.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (SpecificOperStatus != null ? SpecificOperStatus.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (SpecificJuniperReRole != null ? SpecificJuniperReRole.GetHashCode() : 0);
+                hashCode = (hashCode * 397) ^ (SpecificCiscoRedunMbrMode != null ? SpecificCiscoRedunMbrMode.GetHashCode() : 0);
                 hashCode = (hashCode * 397) ^ (RetrievalDateTimeRange != null ? RetrievalDateTimeRange.GetHashCode() : 0);
                 return hashCode;
             }
@@ -285,7 +287,7 @@ namespace Foreshow.Helper.FET.Model
                        && UniversalThroughputInboundBPSRange.IsNull() && UniversalThroughputOutboundBPSRange.IsNull()
                        && JuniperUtilAvgCpuRange.IsNull() && JuniperUtilAvgMemRange.IsNull() && JuniperFlowsAvgCurrentRange.IsNull()
                        && GenericUptime.IsEmpty() && GenericAdminStatus.IsEmpty()
-                       && SpecificOperStatus.IsEmpty() && SpecificJuniperReRole.IsEmpty()
+                       && SpecificOperStatus.IsEmpty() && SpecificJuniperReRole.IsEmpty() && SpecificCiscoRedunMbrMode.IsEmpty()
                        && RetrievalDateTimeRange.IsNull() && (GroupIds.IsNull() || !GroupIds.Any())
                        && (NetworkNodeIds.IsNull() || !NetworkNodeIds.Any()));
         }

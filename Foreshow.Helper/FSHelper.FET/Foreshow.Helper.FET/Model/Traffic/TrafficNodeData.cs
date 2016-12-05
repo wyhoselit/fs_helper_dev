@@ -101,5 +101,6 @@ namespace Foreshow.Helper.FET.Model
         public string GenericAdminStatus { get; set; }
         public string SpecificOperStatus { get; set; }
         public string SpecificJuniperReRole { get; set; }
+        public string SpecificCiscoRedunMbrMode { get; set; }
     }
 }

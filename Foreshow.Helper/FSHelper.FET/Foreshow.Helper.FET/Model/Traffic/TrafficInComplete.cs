@@ -6,11 +6,14 @@
 //   The traffic in complete.
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
+
+using System;
+
 namespace Foreshow.Helper.FET.Model
 {
     #region
 
-    using System;
+    
 
     #endregion
 
@@ -99,24 +102,26 @@ namespace Foreshow.Helper.FET.Model
         public string JuniperFlowsAvgCurrent { get; set; }
 
         /// <summary>
-        /// Gets or sets the generic uptime.
+        ///     Gets or sets the generic uptime.
         /// </summary>
         public string GenericUptime { get; set; }
 
         /// <summary>
-        /// Gets or sets the generic admin status.
+        ///     Gets or sets the generic admin status.
         /// </summary>
         public string GenericAdminStatus { get; set; }
 
         /// <summary>
-        /// Gets or sets the specific oper status.
+        ///     Gets or sets the specific oper status.
         /// </summary>
         public string SpecificOperStatus { get; set; }
 
         /// <summary>
-        /// Gets or sets the specific juniper re role.
+        ///     Gets or sets the specific juniper re role.
         /// </summary>
         public string SpecificJuniperReRole { get; set; }
+
+        public string SpecificCiscoRedunMbrMode { get; set; }
 
         /// <summary>
         ///     Gets or sets the resource display speed.
@@ -154,7 +159,7 @@ namespace Foreshow.Helper.FET.Model
         public string ResourceLabel { get; set; }
 
         /// <summary>
-        /// Gets or sets the node type.
+        ///     Gets or sets the node type.
         /// </summary>
         public string NodeType { get; set; }
     }
