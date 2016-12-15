@@ -46,6 +46,17 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                         .Trim();
                 return machineName;
             }
+
+            //porthealth
+            if (legend.Match(@".*:\d+ Health"))
+            {
+                //SQL01:1433 Health
+                machineName = legend
+                       .RegReplace("(.*:.*) Health", "$1")
+                       .Trim();
+                return machineName;
+            }
+
             if (legend.Match("for URL"))
             {
                 //Availability for URL 薪資所得稅管理資訊系統
@@ -59,9 +70,6 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 return machineName;
             }
            
-
-            //Todo: 
-            //porthealth
 
             return machineName;
         }

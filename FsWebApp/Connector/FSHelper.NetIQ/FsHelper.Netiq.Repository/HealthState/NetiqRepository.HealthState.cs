@@ -72,7 +72,13 @@ namespace FsHelper.Netiq.Repository
                         );
             //Todo: 
             //porthealth
-
+            //SQL01:1433 Health
+            stateDataViews.AddRange(
+                   perfData.Filter(
+                       new NetiqPerformanceDataFilter()
+                       { ModLegend = @".*:\d+\sHealth" })
+                       .ToNetiqHealthStateDataViews()
+                       );
 
             return stateDataViews;
         }
