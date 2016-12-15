@@ -31,11 +31,13 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Foreshow.Helper">
-      <HintPath>..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
+    <Reference Include="Foreshow.Helper, Version=1.2016.16281.943, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
-    <Reference Include="Foreshow.Helper.Model">
-      <HintPath>..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    <Reference Include="Foreshow.Helper.Model, Version=1.2016.16281.938, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
     <Reference Include="log4net, Version=1.2.15.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\packages\log4net.2.0.5\lib\net45-full\log4net.dll</HintPath>
@@ -62,6 +64,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+    <Content Include="Views\Fpg\index.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">

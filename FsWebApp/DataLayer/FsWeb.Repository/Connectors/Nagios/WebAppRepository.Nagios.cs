@@ -21,7 +21,7 @@ namespace FsWeb.Repository
         private readonly List<NagiosConnectorConfiguration> _allNagiosConnectorConfigurations =
             new List<NagiosConnectorConfiguration>();
 
-        public NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config, bool fromDb = false)
+        public NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config, bool fromDb = false, bool resetError = false)
         {
             try
             {
@@ -45,6 +45,15 @@ namespace FsWeb.Repository
                             toUpdate.CacheDatabaseMinute = config.CacheDatabaseMinute;
                             toUpdate.CollectHealthState = config.CollectHealthState;
                             toUpdate.CollectPerformance = config.CollectPerformance;
+                            if(resetError)
+                            {
+                                toUpdate.LastUpdateTime = config.LastUpdateTime;
+                                Logger.Debug("UpdateAllConfigurationInMemory: Nagios - Reset Error.");
+                                toUpdate.NumberOfRetry = 0;
+                                toUpdate.Message = string.Empty;
+                                toUpdate.ExceptionMessage = string.Empty;
+                            }
+                            
                         }
                         else
                         {
@@ -81,7 +90,7 @@ namespace FsWeb.Repository
                             OperationStatus.CreateFromException("Not Found Existing Config for id: ".Add(saveConfig.Id),
                                 new NullReferenceException("No Existing Config."));
                     }
-
+                    
                     if (existingConfig.MysqlPassword != saveConfig.MysqlPassword)
                     {
                         //password changed.
@@ -103,8 +112,7 @@ namespace FsWeb.Repository
 
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
-
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,fromDb: true,resetError: true);
                     if (opStatus.RecordsAffected > 0)
                     {
                         return opStatus;
@@ -121,7 +129,11 @@ namespace FsWeb.Repository
                 }
                 if (opStatus.RecordsAffected > 0)
                 {
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
+                    //reset error
+                    saveConfig.NumberOfRetry = 0;
+                    saveConfig.Message = "";
+                    saveConfig.ExceptionMessage = "";
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
                     return opStatus;
                 }
                 opStatus.Status = false;

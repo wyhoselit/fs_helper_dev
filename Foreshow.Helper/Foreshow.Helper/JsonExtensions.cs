@@ -416,6 +416,11 @@ namespace Foreshow.Helper
         {
             try
             {
+                if(valString.StartsWith("["))
+                {
+                    valString = "{ \"data\" : " + valString + "}";
+                }
+
                 return JObject.Parse(valString);
             }
             catch (Exception exp)

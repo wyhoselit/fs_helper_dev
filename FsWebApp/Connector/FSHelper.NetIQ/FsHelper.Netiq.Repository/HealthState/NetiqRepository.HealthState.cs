@@ -53,6 +53,15 @@ namespace FsHelper.Netiq.Repository
                         );
 
             //Availability.for.URL
+            stateDataViews.AddRange(
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter
+                    {
+                        ModLegend = "Availability.for.URL"
+                    }
+                    ).ToNetiqHealthStateDataViews()
+                );
+
             //processdown
             //FS Port Check VM88N210:9998 Health
             stateDataViews.AddRange(
@@ -61,7 +70,6 @@ namespace FsHelper.Netiq.Repository
                         { ModLegend = "Port.*Health urlcheck:" })
                         .ToNetiqHealthStateDataViews()
                         );
-            //Availability.for.URL 
             //Todo: 
             //porthealth
 

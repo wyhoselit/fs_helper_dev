@@ -81,13 +81,21 @@ namespace Foreshow.Helper
         /// </returns>
         public static string Add(this string str, params object[] args)
         {
+            if(str == null)
+            {
+                str = string.Empty;
+            }
+
             var sb = new StringBuilder(str);
 
             // if(!str.IsEmpty())
             // sb.AppendLine(str);
             foreach (var add in args)
             {
-                sb.AppendLine(add.ToString());
+                if (!add.ToString().Trim().IsEmpty())
+                {
+                    sb.AppendLine(add.ToString());
+                }
             }
 
             return sb.ToString();

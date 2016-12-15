@@ -131,7 +131,11 @@ GROUP BY CONVERT(VARCHAR(20), TimeAdded, 102), ResolutionState WITH ROLLUP
 ORDER BY DATE DESC
 
  
+  SELECT Severity FROM [fn_AlertView] ('CHT','ENU')  Group by Severity
+
 
 --(Note:  There will be more alerts in the "Alert" table in the form of rows, than exist in the console.  This is because there are non-console alerts where TimeRaised is NULL - these have to do with driving state change records, and are not included in the above queries by design)
 
- 
+ SELECT * FROM [fn_AlertView] ('CHT','ENU')  as [AlertView]
+
+	where [AlertView].ResolutionState<254 and not [AlertView].ResolutionState is null

@@ -39,7 +39,7 @@
                 <table class="table table-responsive table-striped">
                     <tr>
                         <th></th>
-                        <th colspan="2" class="text-center">Collect</th>
+                        <th colspan="3" class="text-center">Collect</th>
                         <th colspan="7" class="text-center"> Server Setting</th>
                         <th></th>
                         <th></th>
@@ -49,6 +49,7 @@
                         <th>Active</th>
                         <th>Performance</th>
                         <th>Health State</th>
+                        <th>Alert</th>
 
                         <th>Datasource</th>
                         <th>Database</th>
@@ -71,6 +72,9 @@
                         </td>
                         <td>
                             <input type="checkbox" ng-model="config.collectHealthState" ng-disabled="true">{{config.numberOfStatus}}
+                        </td>
+                        <td>
+                            <input type="checkbox" ng-model="config.collectAlert" ng-disabled="true">{{config.numberOfAlert}}
                         </td>
 
                         <td>{{config.scomDbDataSource}}</td>

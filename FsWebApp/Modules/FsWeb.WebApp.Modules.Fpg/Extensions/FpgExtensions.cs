@@ -65,6 +65,36 @@ namespace FsWeb.WebApp.Modules.Fpg.Extensions
 
             var listToReturn = new List<object>();
 
+            switch (config.Sort)
+            {
+                case "cpu":
+                    fpgFormat =    fpgFormat.OrderBy(o => o.CpuUsage);
+                    break;
+                case "-cpu":
+                    fpgFormat = fpgFormat
+                        .OrderByDescending(o => o.CpuUsage);
+                    break;
+                case "mem":
+                    fpgFormat = fpgFormat.OrderBy(o => o.MemoryUsage);
+                    break;
+                case "-mem":
+                    fpgFormat = fpgFormat.OrderByDescending(o => o.MemoryUsage);
+                    break;
+                case "diskusage":
+                    fpgFormat = fpgFormat.OrderBy(o => o.DiskUsage.Sum(s => s.Value));
+                    break;
+                case "-diskusage":
+                    fpgFormat = fpgFormat.OrderByDescending(o => o.DiskUsage.Sum(s => s.Value));
+                    break;
+                case "disktime":
+                    fpgFormat = fpgFormat.OrderBy(o => o.DiskTime.Sum(s => s.Value));
+                    break;
+                case "-disktime":
+                    fpgFormat = fpgFormat.OrderByDescending(o => o.DiskTime.Sum(s => s.Value));
+                    break;
+
+            }
+            
             foreach (var fpg in fpgFormat)
             {
                 var i = 0;

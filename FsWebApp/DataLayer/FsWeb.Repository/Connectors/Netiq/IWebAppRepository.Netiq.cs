@@ -12,7 +12,7 @@
 
     public partial interface IWebAppRepository
     {
-        NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config, bool fromDb = false);
+        NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config, bool fromDb = false, bool resetError = false);
 
         OperationStatus SaveNetiqConnectorConfig(NetiqConnectorConfiguration config);
 

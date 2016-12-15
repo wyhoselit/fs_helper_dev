@@ -9,17 +9,180 @@ namespace FsWeb.Repository.Configuration
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static int RequiredDatabaseVersion = 2;
+        public static int RequiredDatabaseVersion = 3;
 
         public WebAppContextHelper()
         {
             Migrations = new Dictionary<int, IList<string>>();
             MigrationVersionScom20160923();
             MigrationVersionNetiq20161103();
+            MigrationVersion20161209();
             RequiredDatabaseVersion = Migrations.Max(k => k.Key);
         }
         public Dictionary<int, IList<string>> Migrations { get; set; }
         
+        private void MigrationVersion20161209()
+        {
+            IList<string> steps = new List<string>();
+            steps.Add(@"ALTER TABLE NetiqConnectorConfigurations RENAME TO _NetiqConnectorConfigurations_old;");
+            steps.Add(@"CREATE TABLE `NetiqConnectorConfigurations` (
+	                `Id`	INTEGER,
+	                `NetiqDbDataSource`	nvarchar,
+	                `NetiqDbIntegratedSerurity`	bit NOT NULL,
+	                `NetiqDbDatabase`	nvarchar,
+	                `NetiqDbUsername`	nvarchar,
+	                `NetiqDbPassword`	nvarchar,
+	                `CacheDatabaseMinute`	integer NOT NULL,
+	                `CacheFolder`	nvarchar,
+	                `Active`	bit NOT NULL,
+	                `OutdateHours`	float NOT NULL,
+	                `CollectPerformance`	bit NOT NULL,
+	                `CollectHealthState`	bit NOT NULL,
+	                `CollectAlert`	bit NOT NULL,
+	                PRIMARY KEY(`Id`)
+                );");
+            steps.Add(@"
+            Insert into NetiqConnectorConfigurations
+                  (Id
+                    ,NetiqDbDataSource,NetiqDbIntegratedSerurity
+                    ,NetiqDbDatabase,NetiqDbUsername,NetiqDbPassword
+                    ,CacheDatabaseMinute,CacheFolder
+                    ,Active,OutdateHours
+                    , CollectPerformance ,CollectHealthState ,CollectAlert)
+                select 
+                    Id
+                    ,NetiqDbDataSource,NetiqDbIntegratedSerurity
+                    ,NetiqDbDatabase,NetiqDbUsername,NetiqDbPassword
+                    ,CacheDatabaseMinute,CacheFolder
+                    ,Active,OutdateHours
+                    , CollectPerformance ,CollectHealthState ,CollectAlert
+                From _NetiqConnectorConfigurations_old;
+            ");
+            steps.Add(@"DROP TABLE _NetiqConnectorConfigurations_old;");
+
+            steps.Add(@"ALTER TABLE NagiosConfiguration RENAME TO _NagiosConfiguration_old;");
+            steps.Add(@"
+CREATE TABLE `NagiosConfigurations` (
+	`Id`	INTEGER,
+	`MysqlServer`	nvarchar,
+	`MysqlDatabase`	nvarchar,
+	`MysqlPort`	int NOT NULL,
+	`MysqlUsername`	nvarchar,
+	`MysqlPassword`	nvarchar,
+	`CacheDatabaseMinute`	integer NOT NULL,
+	`CacheFolder`	nvarchar,
+	`Active`	bit NOT NULL,
+	`CollectPerformance`	bit NOT NULL,
+	`CollectHealthState`	bit NOT NULL,
+    `Discriminator`	nvarchar(128) NOT NULL,
+	PRIMARY KEY(`Id`)
+);
+");
+            steps.Add(@"
+            Insert into NagiosConfigurations
+                  (Id
+                    ,MysqlServer,MysqlPort
+                    ,MysqlDatabase,MysqlUsername,MysqlPassword
+                    ,CacheDatabaseMinute,CacheFolder
+                    ,Active
+                    , CollectPerformance ,CollectHealthState, Discriminator )
+                select 
+                    Id
+                    ,MysqlServer,MysqlPort
+                    ,MysqlDatabase,MysqlUsername,MysqlPassword
+                    ,CacheDatabaseMinute,CacheFolder
+                    ,Active
+                    , CollectPerformance ,CollectHealthState ,Discriminator
+                From _NagiosConfiguration_old;
+            ");
+            steps.Add(@"DROP TABLE _NagiosConfiguration_old;");
+
+            steps.Add(@"ALTER TABLE ScomConnectorConfigurations RENAME TO _ScomConnectorConfigurations_old;");
+
+            steps.Add(@"
+CREATE TABLE `ScomConnectorConfigurations` (
+	`Id`	INTEGER,
+	`ScomDbDataSource`	nvarchar,
+	`ScomDbIntegratedSerurity`	bit NOT NULL,
+	`ScomDbDatabase`	nvarchar,
+	`ScomDbUsername`	nvarchar,
+	`ScomDbPassword`	nvarchar,
+	`ScomWebUrl`	nvarchar,
+	`CacheDatabaseMinute`	integer NOT NULL,
+	`CacheFolder`	nvarchar,
+	`Active`	bit NOT NULL,
+	`CollectPerformance`	bit NOT NULL,
+	`CollectHealthState`	bit NOT NULL,
+	`CollectAlert`	bit NOT NULL,
+    `Discriminator`	nvarchar(128) NOT NULL,
+	PRIMARY KEY(`Id`)
+);
+");
+            steps.Add(@"
+            Insert into ScomConnectorConfigurations
+                  (Id
+                    ,ScomDbDataSource,ScomDbIntegratedSerurity
+                    ,ScomDbDatabase,ScomDbUsername,ScomDbPassword
+                    ,ScomWebUrl
+                    ,CacheDatabaseMinute,CacheFolder
+                    ,Active
+                    , CollectPerformance ,CollectHealthState ,CollectAlert
+                    ,Discriminator)
+                select 
+                   Id
+                    ,ScomDbDataSource,ScomDbIntegratedSerurity
+                    ,ScomDbDatabase,ScomDbUsername,ScomDbPassword
+                    ,ScomWebUrl
+                    ,CacheDatabaseMinute,CacheFolder
+                    ,Active
+                    , CollectPerformance ,CollectHealthState ,CollectAlert
+                    ,Discriminator
+                From _ScomConnectorConfigurations_old;
+            ");
+            steps.Add(@"DROP TABLE _ScomConnectorConfigurations_old;");
+
+
+
+            steps.Add(@"ALTER TABLE SitescopeConnectorConfigurations RENAME TO _SitescopeConnectorConfigurations_old;");
+            steps.Add(@"
+CREATE TABLE `SitescopeConnectorConfigurations` (
+	`Id`	INTEGER,
+	`Server`	nvarchar,
+	`Username`	nvarchar,
+	`Password`	nvarchar,
+	`AgeInMinute`	float NOT NULL,
+	`CacheDatabaseMinute`	integer NOT NULL,
+	`Active`	bit NOT NULL,
+	`CollectPerformance`	bit NOT NULL,
+	`CollectHealthState`	bit NOT NULL,
+    `Discriminator`	nvarchar(128) NOT NULL,
+	PRIMARY KEY(`Id`)
+);
+");
+            steps.Add(@"
+            Insert into SitescopeConnectorConfigurations
+                  (Id
+                    ,Server
+                    ,Username,Password
+                    ,AgeInMinute
+                    ,CacheDatabaseMinute
+                    ,Active
+                    , CollectPerformance ,CollectHealthState,Discriminator )
+                select 
+                    Id
+                    ,Server
+                    ,Username,Password
+                    ,AgeInMinute
+                    ,CacheDatabaseMinute
+                    ,Active
+                    , CollectPerformance ,CollectHealthState ,Discriminator
+                From _SitescopeConnectorConfigurations_old;
+            ");
+            steps.Add(@"DROP TABLE _SitescopeConnectorConfigurations_old;");
+
+            Migrations.Add(3, steps);
+        }
+
         private void MigrationVersionNetiq20161103()
         {
             //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/

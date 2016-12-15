@@ -84,22 +84,22 @@ namespace Foreshow.Helper.Model
         /// <summary>
         ///     Gets or sets the exception message.
         /// </summary>
-        public string ExceptionMessage { get; set; }
+        public string ExceptionMessage { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the exception stack trace.
         /// </summary>
-        public string ExceptionStackTrace { get; set; }
+        public string ExceptionStackTrace { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the exception inner message.
         /// </summary>
-        public string ExceptionInnerMessage { get; set; }
+        public string ExceptionInnerMessage { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the exception inner stack trace.
         /// </summary>
-        public string ExceptionInnerStackTrace { get; set; }
+        public string ExceptionInnerStackTrace { get; set; } = string.Empty;
 
         /// <summary>
         ///     The debug print.

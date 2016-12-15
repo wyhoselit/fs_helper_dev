@@ -14,7 +14,7 @@
 
     #endregion
 
-    [Table("NagiosConfiguration")]
+    [Table("NagiosConfigurations")]
     public class NagiosConnectorConfiguration : IConnectorStatus
     {
         private string _server;

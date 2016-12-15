@@ -129,7 +129,7 @@
                                 {{ (c.active ) ? "Active": "InActive"}}
                             </td>
                             <td>
-                                <span ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge">{{c.stopped}}</span>
+                                <span ng-class="(c.stopped && c.active) ? 'bg-red' : 'bg-green'"  class="badge">{{c.stopped}}</span>
                             </td>
                             <td>
                                 <span  ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge pull-right"> {{c.numberOfRetry}}</span>
@@ -140,10 +140,20 @@
                                 </span>
                             </td>
                             <td>
-                                <span ng-class="(c.stopped && c.active) ? 'bg-red' : 'bg-green'" class="badge " ng-show="c.message"> {{c.message}}</span>
+                                <span ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge " ng-show="c.message"> {{c.message}}</span>
                             </td>
                             <td>
-                                <span ng-if  ng-class="(c.stopped && c.active) ? 'bg-red' : 'bg-green'" class="badge"  ng-show="c.exceptionMessage"> {{c.exceptionMessage}}</span>
+                                          <pre ng-show="c.exceptionMessage" ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'"  style ="height: auto;
+                                                    max-height: 200px;
+                                                    max-width: 350px;
+                                                    overflow: auto;
+                                                    background-color: ;
+                                                    word-break: normal !important;
+                                                    word-wrap: normal !important;
+                                                    white-space: pre !important;">
+                                             {{c.exceptionMessage}}
+                                    </pre>
+                                      
                             </td>
                         </tr>
 

@@ -15,7 +15,7 @@ namespace FsWeb.Repository
             new List<SitescopeConnectorConfiguration>();
 
         public SitescopeConnectorConfiguration UpdateAllConfigurationInMemory(SitescopeConnectorConfiguration config,
-            bool fromDb = false)
+            bool fromDb = false, bool resetError = false)
         {
             try
             {
@@ -38,6 +38,14 @@ namespace FsWeb.Repository
                             toUpdate.Active = config.Active;
                             toUpdate.CollectPerformance = config.CollectPerformance;
                             toUpdate.CollectHealthState = config.CollectHealthState;
+                            if (resetError)
+                            {
+                                toUpdate.LastUpdateTime = config.LastUpdateTime;
+                                Logger.Debug("UpdateAllConfigurationInMemory: Sitescope - Reset Error.");
+                                toUpdate.NumberOfRetry = 0;
+                                toUpdate.Message = string.Empty;
+                                toUpdate.ExceptionMessage = string.Empty;
+                            }
                         }
                         else
                         {
@@ -84,8 +92,11 @@ namespace FsWeb.Repository
                         DataContext.Entry(saveConfig).State = EntityState.Modified;
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
-
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true   );
+                    //reset error
+                    saveConfig.NumberOfRetry = 0;
+                    saveConfig.Message = "";
+                    saveConfig.ExceptionMessage = "";
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
 
                     //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                     if (opStatus.RecordsAffected > 0)
@@ -104,8 +115,8 @@ namespace FsWeb.Repository
                     DataContext.SitescopeConnectorConfigurations.Add(saveConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-
-                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
+                
+                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
                 //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                 if (opStatus.RecordsAffected > 0)
                 {

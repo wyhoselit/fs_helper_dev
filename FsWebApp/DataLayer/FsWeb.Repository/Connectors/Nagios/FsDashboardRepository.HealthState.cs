@@ -91,7 +91,7 @@ namespace FsWeb.Repository
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
                             config.Message = repo.RepoOperationStatus.Message;
-                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
+                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
 
                             Logger.Debug(
@@ -103,7 +103,7 @@ namespace FsWeb.Repository
                         config.NumberOfRetry++;
                         Logger.Warn("UpdateNagiosHealthStateSqLite: no data:" + config.ConfigId);
                         config.Message = repo.RepoOperationStatus.Message;
-                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
+                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                         Logger.Debug(
                             $"UpdateNagiosHealthStateSqLite: From {config.ConfigId}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 

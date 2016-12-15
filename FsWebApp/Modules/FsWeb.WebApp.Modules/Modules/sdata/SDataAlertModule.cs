@@ -58,14 +58,16 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
                     {
                         totalCount = alertView.Count();
                         dataItem.TimeStamp = alertView.Max(m => m.UpdateTime);
-                        dataItem.Value = alertView
+                        dataItem.Value =new {
+                            TopNArray = alertView
                         .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                         .Take(requestConfig.PageSize)
-                        .DataShapedObject(requestConfig.Fields);
+                        .DataShapedObject(requestConfig.Fields)
+                        };
                     }
                     else
                     {
-                        dataItem.Value = new List<FsAlertView>();
+                        dataItem.Value =new {TopNArray = new List<FsAlertView>()};
                     }
                     return Negotiate
                         .WithView("index")
@@ -95,14 +97,15 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
                     {
                         totalCount = alertView.Count();
                         dataItem.TimeStamp = alertView.Max(m => m.UpdateTime);
-                        dataItem.Value = alertView
+                        dataItem.Value = new {
+                            TopNArray = alertView
                         .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                         .Take(requestConfig.PageSize)
-                        .DataShapedObject(requestConfig.Fields);
+                        .DataShapedObject(requestConfig.Fields)};
                     }
                     else
                     {
-                        dataItem.Value = new List<FsAlertView>();
+                        dataItem.Value = new {TopNArray = new List<FsAlertView>()};
                     }
                     return Negotiate
                         .WithView("index")

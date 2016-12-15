@@ -1,16 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsHelper.Netiq.Model;
-using FsWeb.Models;
 using FsWeb.Repository.Helpers.FsDashboard;
 using log4net;
 
-namespace FsWeb.Repository.Netiq.Helpers
+namespace FsWeb.Repository.Connectors.Netiq.Helpers
 {
     public static class NetiqHealthStateExtensions
     {
@@ -113,35 +110,36 @@ namespace FsWeb.Repository.Netiq.Helpers
             //var topHost = (view.TopLevelHostDisplayName.Match("Microsoft.SystemCenter"))
             //                  ? view.EntityDisplayName
             //                  : view.TopLevelHostDisplayName;
+
+            var machineName = view.MachineName.GetHost(view.ModLegend);
             var isSernameSame = view.ServerName.Equals(view.MachineName);
             //var isKsSame = view.ModKSName.Equals(view.RawKSName);
+            var isMachineSame = view.MachineName.Equals(machineName);
             return new FsDbHealthState
             {
                 IntId = view.DataID ?? 0,
                 IsAvailable = view.JobStatusView.Match("running"),
                 InMaintenance = view.InMaintenanceMode,
                 Group = view.Views,
-                DisplayName = view.MachineName + ";" + view.ModLegend,
+                DisplayName = machineName + (!isMachineSame ? $";{view.MachineName}" : "") + ";" + view.ModLegend,
                 HealthState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
                 AlertState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
-                HostAlias = view.MachineName,
+                HostAlias = machineName,
                 FullName = view.MachineName
-                    + (  !isSernameSame 
-                            ?  ";" + view.ServerName
-                            : "")
-                    //+ view.ModKSName
-                    //+ (!isKsSame
-                    //        ? ";" + view.RawKSName
-                    //        : "")
-                    +  ";" + view.KSLegend
+                            + (!isMachineSame ? $";{machineName}" : "")
+                            + (!isSernameSame
+                               ? $";{view.ServerName}"
+                               : "")
+                           //+ view.ModKSName
+                           //+ (!isKsSame
+                           //        ? ";" + view.RawKSName
+                           //        : "")
+                           + ";" + view.KSLegend
                             ,
                 MonitorName = view.KSLegend,
                 Description = "",
-                Host = view.MachineName,
-                HostPath = view.MachineName
-                        + (!isSernameSame
-                            ? ";" + view.ServerName
-                            : "") 
+                Host = machineName + (!isMachineSame ? $";{view.MachineName}" : ""),
+                HostPath = machineName +  (!isMachineSame ? $";{view.MachineName}" : "") + (!isSernameSame ? $";{view.ServerName}": "")
                             ,
                 Value = view.LastVal ?? -1,
                 ModificationTime = view.ModificationTime,

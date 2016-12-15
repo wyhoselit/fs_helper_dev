@@ -3,7 +3,7 @@ using Foreshow.Helper;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Models;
-using FsWeb.Repository.Netiq.Helpers;
+using FsWeb.Repository.Connectors.Netiq.Helpers;
 using FsWeb.Repository.Scom.Helpers;
 
 namespace FsWeb.Repository.FsConnector

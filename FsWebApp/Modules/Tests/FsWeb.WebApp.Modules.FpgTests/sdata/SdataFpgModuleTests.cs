@@ -71,6 +71,36 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata.Tests
             ;
         }
 
+
+        [TestMethod()]
+        public void SdataFpgModuleSortTest()
+        {
+            var response = _browser.Get("/sdata/fpg/scomperf", with =>
+            {
+                with.HttpRequest();
+                with.Query("sort", "-cpu");
+            });
+            
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode, response.ToJson());
+            //
+            Console.WriteLine(response.Body.AsString());
+
+            var dataItem = response.Body
+                                            .AsString()
+                                            .FromJson<StatusDataItem>();
+
+            var data = dataItem.Value.ToString();
+            var dataDic = data.FromJson<TopNAnalysisView>();
+
+            Console.WriteLine(dataDic.ToJson());
+            var array = dataDic.TopNArray.To2DArrayString();
+
+            Console.WriteLine(array.ToJsonNullIgnore());
+            ;
+        }
+
+
+
         [TestMethod]
         public void FpgModuleTest()
         {

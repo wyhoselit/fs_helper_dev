@@ -7,7 +7,7 @@ using FsDashboard.Model;
 using FsHelper.Netiq.Model;
 using FsHelper.Netiq.Repository;
 using FsWeb.Models;
-using FsWeb.Repository.Netiq.Helpers;
+using FsWeb.Repository.Connectors.Netiq.Helpers;
 
 namespace FsWeb.Repository
 {
@@ -90,7 +90,7 @@ namespace FsWeb.Repository
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
                             config.Message = repo.RepoOperationStatus.Message;
-                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
+                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
                                 $"UpdateNetIQPerformanceSqLite:{config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CachePerformanceTime}");
@@ -102,7 +102,7 @@ namespace FsWeb.Repository
                         Logger.Warn("UpdateNetIQPerformanceSqLite: no data:" + config.ConfigId());
                         Logger.Warn($"UpdateNetIQPerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
                         config.Message = repo.RepoOperationStatus.Message;
-                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage;
+                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                         Logger.Debug(
                             $"UpdateNetIQPerformanceSqLite From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
                     }

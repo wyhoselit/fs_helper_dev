@@ -6,6 +6,7 @@ using Foreshow.Helper;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Repository;
+using FsWeb.Repository.Helpers;
 using FsWeb.WebApp.Helpers.Extensions;
 using FsWeb.WebApp.Modules.Fpg.Extensions;
 using log4net;
@@ -24,10 +25,22 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
     {
         private static InMemoryCache cacheMemory = new InMemoryCache();
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
+        private static bool _menuAdded;
+        //private ITwmRepository _twmRepo;
+        static SdataFpgModule()
+        {
+            _menuAdded = false;
+        }
         public SdataFpgModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/fpg")
         {
+            if (!_menuAdded)
+            {
+                //Logger.Debug("TwmModule: Add SideMenus");
+                webAppRepo.SideMenus.AddMenu("FPG", "ScomPerf", "/sdata/fpg/scomperf");
+                _menuAdded = true;
+            }
+
             this.Get["/scomperf"] = _ =>
                 {
                     //% Processor Time|_Total
@@ -38,7 +51,7 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
                     ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
 
                     var dataItem = new StatusDataItem();
-                    requestConfig.Sort = requestConfig.Sort ?? "alertstate,-modificationTime";
+                    requestConfig.Sort = requestConfig.Sort ?? "server";
 
                     var filters = new List<FsDbPerformanceFilter>
                                       {
@@ -80,11 +93,16 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
 
                     dataItem.Value = topNAnalysis;
 
-                    return this.Response.AsJson(dataItem)
-                        .WithHeader(
-                            "X-Pagination",
+                    return Negotiate
+                        .WithView("index")
+                        .WithModel(dataItem.Value)
+                        .OrPartial(dataItem)
+                        .WithHeader("X-Pagination",
                             this.BindTo(new Dictionary<string, string>())
-                                .GetPaginationHeader(this.Request.Url, requestConfig, totalCount));
+                                .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                        );
+
+                    
                 };
 
             this.Get["/winrt"] = _ =>
@@ -145,11 +163,15 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
 
                     dataItem.Value = topNAnalysis;
 
-                    return this.Response.AsJson(dataItem)
-                        .WithHeader(
-                            "X-Pagination",
+                    return Negotiate
+                        .WithView("index")
+                        .WithModel(dataItem.Value)
+                        .OrPartial(dataItem)
+                        .WithHeader("X-Pagination",
                             this.BindTo(new Dictionary<string, string>())
-                                .GetPaginationHeader(this.Request.Url, requestConfig, totalCount));
+                                .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                        );
+                    
                 };
         }
     }

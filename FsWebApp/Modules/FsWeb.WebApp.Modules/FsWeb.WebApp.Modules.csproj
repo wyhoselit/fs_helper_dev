@@ -230,6 +230,7 @@ xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWe
 md "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
 move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
 move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
 
 md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
 

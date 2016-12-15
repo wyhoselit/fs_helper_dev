@@ -1,16 +1,13 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsHelper.Netiq.Model;
-using FsWeb.Models;
 using FsWeb.Repository.Helpers.FsDashboard;
 using log4net;
 
-namespace FsWeb.Repository.Netiq.Helpers
+namespace FsWeb.Repository.Connectors.Netiq.Helpers
 {
     public static class NetiqPerformanceExtensions
     {
@@ -103,35 +100,42 @@ namespace FsWeb.Repository.Netiq.Helpers
             }
             return fsPerfView;
         }
+        
 
         public static FsDbPerformance ToFsDbPerformance(
             this NetiqPerformanceDataView perfView,
             NetiqConfiguration config)
         {
-            var isSernameSame = perfView.ServerName.Equals(perfView.MachineName);
+            var machineName = perfView.MachineName.GetHost(perfView.ModLegend);
+            var isSernameSame = perfView.ServerName.Equals(machineName);
             //update performanceView.html
             //var isKsSame = view.ModKSName.Equals(view.RawKSName);
+            var isMachineSame = perfView.MachineName.Equals(machineName);
+
             return new FsDbPerformance
             {
                 IntId = perfView.DataID ?? 0,
                 IsAvailable = perfView.JobStatusView.Match("running"),
                 InMaintenance = perfView.InMaintenanceMode,
                 Group = perfView.Views,
-                DisplayName = perfView.MachineName + ";" + perfView.ModLegend,
-                HostAlias = perfView.MachineName,
+                DisplayName = machineName + (!isMachineSame ? $";{perfView.MachineName}" : "") + ";" + perfView.ModLegend,
+                HostAlias = machineName,
                 FullName = perfView.MachineName
-                           + (!isSernameSame
-                               ? ";" + perfView.ServerName
+                            + (!isMachineSame ? $";{machineName}" : "")
+                            + (!isSernameSame
+                               ? $";{perfView.ServerName}" 
                                : "")
                     //+ view.ModKSName
                     //+ (!isKsSame
                     //        ? ";" + view.RawKSName
                     //        : "")
-                           + ";" + perfView.KSLegend,
+                           + ";" + perfView.KSLegend
+                           +";" + perfView.Units,
                 MonitorName = perfView.KSLegend,
                 Description = "",
-                Host = perfView.MachineName,
-                HostPath = perfView.MachineName + ";" + perfView.ServerName,
+                Host = machineName + (!isMachineSame ? $";{perfView.MachineName}" : ""),
+                HostPath = machineName + (!isMachineSame ? $";{perfView.MachineName}" : "") + (!isSernameSame ? $";{perfView.ServerName}" : "")
+                            ,
                 Unit = perfView.Units,
                 Value = perfView.LastVal ?? -1,
                 ObjectName = perfView.ObjectName,

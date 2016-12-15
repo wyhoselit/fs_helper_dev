@@ -19,7 +19,7 @@ namespace FsWeb.Repository
         private readonly List<NetiqConnectorConfiguration> _allNetiqConnectorConfigurations =
             new List<NetiqConnectorConfiguration>();
         
-        public NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config , bool fromDb=false)
+        public NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config , bool fromDb=false, bool resetError = false)
         {
             try
             {
@@ -32,9 +32,10 @@ namespace FsWeb.Repository
                 //        _allNetiqConnectorConfigurations.AddRange(query);
                 //    }
                 //}
-
                 lock (_allNetiqConnectorConfigurations)
                 {
+                    //Logger.Debug($"UpdateAllConfigurationInMemory: Netiq fromDb : {fromDb}");
+
                     //http://stackoverflow.com/questions/14729239/i-have-list-of-objects-how-update-only-single-item-using-linq-in-c-which-has-p
                     var toUpdate = _allNetiqConnectorConfigurations
                         .SingleOrDefault(s => s.Id == config.Id);
@@ -48,7 +49,7 @@ namespace FsWeb.Repository
                         //Logger.Debug($"UpdateAllConfigurationInMemory: Before update: {toUpdate.ToJson()}");
                         //Logger.Debug($"UpdateAllConfigurationInMemory: toupdate: {config.ToJson()}");
                         //modify
-                        if (fromDb)
+                        if (fromDb )
                         {
                             toUpdate.NetiqDbDataSource = config.NetiqDbDataSource;
                             toUpdate.NetiqDbDatabase = config.NetiqDbDatabase;
@@ -61,7 +62,14 @@ namespace FsWeb.Repository
                             toUpdate.CollectHealthState = config.CollectHealthState;
                             toUpdate.CollectPerformance = config.CollectPerformance;
                             toUpdate.CollectAlert = config.CollectAlert;
-
+                            if (resetError)
+                            {
+                                toUpdate.LastUpdateTime = config.LastUpdateTime;
+                                Logger.Debug("UpdateAllConfigurationInMemory: NetIQ - Reset Error.");
+                                toUpdate.NumberOfRetry = 0;
+                                toUpdate.Message = string.Empty;
+                                toUpdate.ExceptionMessage = string.Empty;
+                            }
                         }
                         else
                         {
@@ -83,39 +91,37 @@ namespace FsWeb.Repository
                 .SingleOrDefault(s => s.Id == config.Id) ?? new NetiqConnectorConfiguration();
         }
 
-        public OperationStatus SaveNetiqConnectorConfig(NetiqConnectorConfiguration config)
+        public OperationStatus SaveNetiqConnectorConfig(NetiqConnectorConfiguration saveConfig)
         {
             var opStatus = new OperationStatus {Status = true};
             try
             {
-                Logger.Debug("Netiq Config Save: ".Add(config.ToJsonNullIgnore()));
-                if (config.Id.IsNotNull() && config.Id > 0)
+                Logger.Debug("Netiq Config Save: ".Add(saveConfig.ToJsonNullIgnore()));
+                if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                 {
-                    opStatus.Message = "Edit Netiq Connector for id: " + config.Id;
+                    opStatus.Message = "Edit Netiq Connector for id: " + saveConfig.Id;
                     var existingConfig =
-                        DataContext.NetiqConnectorConfigurations.FirstOrDefault(i => i.Id == config.Id);
-
+                        DataContext.NetiqConnectorConfigurations.FirstOrDefault(i => i.Id == saveConfig.Id);
                     if (existingConfig.IsNull())
                     {
                         return OperationStatus.CreateFromException(
-                            "Not Found Existing Config id: ".Add(config.Id),
+                            "Not Found Existing Config id: ".Add(saveConfig.Id),
                             new NullReferenceException("No Existing Config"));
                     }
-                    if (existingConfig.NetiqDbPassword != config.NetiqDbPassword)
+                    if (existingConfig.NetiqDbPassword != saveConfig.NetiqDbPassword)
                     {
                         //password changed and not encrypted.
-                        config.NetiqDbPassword = config.NetiqDbPassword.Encrypt();
+                        saveConfig.NetiqDbPassword = saveConfig.NetiqDbPassword.Encrypt();
                     }
                     lock (CacheLockObject)
                     {
                         DataContext.Entry(existingConfig).State = EntityState.Detached;
-                        DataContext.NetiqConnectorConfigurations.Attach(config);
-                        DataContext.Entry(config).State = EntityState.Modified;
+                        DataContext.NetiqConnectorConfigurations.Attach(saveConfig);
+                        DataContext.Entry(saveConfig).State = EntityState.Modified;
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
-
-
-                    opStatus.Data = UpdateAllConfigurationInMemory(config,true);
+                    
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
 
                     if (opStatus.RecordsAffected > 0)
                     {
@@ -127,13 +133,14 @@ namespace FsWeb.Repository
                     return opStatus;
                 }
                 //is new password need encrypt.
-                config.NetiqDbPassword = config.NetiqDbPassword.Encrypt();
+                saveConfig.NetiqDbPassword = saveConfig.NetiqDbPassword.Encrypt();
                 lock (CacheLockObject)
                 {
-                    DataContext.NetiqConnectorConfigurations.Add(config);
+                    DataContext.NetiqConnectorConfigurations.Add(saveConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-                opStatus.Data = UpdateAllConfigurationInMemory(config,true);
+                
+                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
                 if (opStatus.RecordsAffected > 0)
                 {
                     return opStatus;
@@ -144,7 +151,7 @@ namespace FsWeb.Repository
             }
             catch (Exception ex)
             {
-                Logger.Error("Save NetIQ Connector Error".Add(config.ToJsonNullIgnore()));
+                Logger.Error("Save NetIQ Connector Error".Add(saveConfig.ToJsonNullIgnore()));
                 return OperationStatus.CreateFromException("Save Netiq Error.", ex);
             }
         }

@@ -105,6 +105,10 @@ namespace FsWeb.Repository
                     DataContext.SchemaInfoes.Add(new SchemaInfo {Version = currentVersion});
                     DataContext.SaveChanges();
                 }
+
+                //var tables = DataContext.Database.SqlQuery<string>("SELECT name FROM sqlite_master WHERE type = 'table'");
+                //Logger.Debug($"All Tables: {tables.ToJson()}");
+
             }
         }
 

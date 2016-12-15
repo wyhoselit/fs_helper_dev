@@ -18,7 +18,7 @@ namespace FsWeb.Repository
     {
         private List<ScomConnectorConfiguration> _allScomConnectorConfigurations = new List<ScomConnectorConfiguration>();
 
-        public ScomConnectorConfiguration UpdateAllConfigurationInMemory(ScomConnectorConfiguration config, bool fromDb=false)
+        public ScomConnectorConfiguration UpdateAllConfigurationInMemory(ScomConnectorConfiguration config, bool fromDb=false, bool resetError = false)
         {
             try
             {
@@ -46,6 +46,16 @@ namespace FsWeb.Repository
                             toUpdate.CollectHealthState = config.CollectHealthState;
                             toUpdate.CollectPerformance = config.CollectPerformance;
                             toUpdate.CollectAlert = config.CollectAlert;
+                            
+                            if (resetError)
+                            {
+                                toUpdate.LastUpdateTime = config.LastUpdateTime;
+                                Logger.Debug("UpdateAllConfigurationInMemory: Scom - Reset Error.");
+                                toUpdate.NumberOfRetry = 0;
+                                toUpdate.Message = string.Empty;
+                                toUpdate.ExceptionMessage = string.Empty;
+                            }
+                            
                         }
                         else
                         {
@@ -69,6 +79,7 @@ namespace FsWeb.Repository
             try
             {
                 Logger.Debug("Scom Config Save: ".Add(saveConfig.ToJsonNullIgnore()));
+
                 if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                 {
                     opStatus.Message = "Edit Scom Connector for id: " + saveConfig.Id;
@@ -93,8 +104,8 @@ namespace FsWeb.Repository
                         DataContext.Entry(saveConfig).State = EntityState.Modified;
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
-
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
+                    
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
 
 
                     if (opStatus.RecordsAffected > 0)
@@ -113,8 +124,8 @@ namespace FsWeb.Repository
                     DataContext.ScomConnectorConfigurations.Add(saveConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-
-                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,true);
+                
+                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
 
                 if (opStatus.RecordsAffected > 0)
                 {
