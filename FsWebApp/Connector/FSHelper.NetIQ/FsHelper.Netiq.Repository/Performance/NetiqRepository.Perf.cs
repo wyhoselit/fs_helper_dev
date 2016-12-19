@@ -27,7 +27,10 @@ namespace FsHelper.Netiq.Repository
                     {
                         try
                         {
-                            var views = from vs in DataContext.VViewServer
+//1047    3594    33  33  Switch: Switch[172.18.1.210]    798 MNG05 MNG05
+//1047    3735    NULL    3734    AP  1   NULL[TPIntra]
+//1047    3736    NULL    3734    Database    1   NULL[TPIntra]
+                            var views = from vs in DataContext.VViewServer where vs.MachineObjID != null
                                 join v in DataContext.View on vs.ViewID equals v.ViewID
                                 select new {vViewServer = vs, View = v};
 

@@ -1,3 +1,9 @@
+
+	select modlegend,ModKSName from [vDataHeader] group by modlegend,ModKSName order by modlegend
+
+
+
+
 SELECT 
     [Filter1].[DataID1] AS [DataID], 
     [Filter1].[DataID2] AS [DataID1], 
@@ -139,3 +145,5 @@ SELECT
         WHERE (0 = [Extent2].[Status]) AND ([Extent2].[LastVal] IS NOT NULL) AND ([Extent2].[LastVal] >= cast(0 as float(53))) ) AS [Filter1]
     INNER JOIN [dbo].[vtimezone] AS [Extent5] ON [Filter1].[MCMachineObjID] = [Extent5].[objid]
     WHERE  NOT (((([Filter1].[Status3]) &  0x08000000) = 0x40) AND ((CASE WHEN (([Filter1].[Status3]) & 0x40 IS NULL) THEN cast(1 as bit) ELSE cast(0 as bit) END) = 0) AND (0 = (([Filter1].[Status3]) & 0x40)) AND (([Filter1].[Status3]) & 0x40 IS NOT NULL))
+
+	order by modlegend

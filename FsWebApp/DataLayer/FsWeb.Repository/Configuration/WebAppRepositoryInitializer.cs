@@ -34,6 +34,14 @@ namespace FsWeb.Repository.Configuration
 
             SetWebAppDefaultSetting(context, dbFileName);
             SetFsDashboardDefaultSetting(context, dbFileName);
+
+            //Default Start Version
+            context.SchemaInfoes.AddOrUpdate(
+                new SchemaInfo()
+                {
+                    Version = WebAppContextHelper.RequiredDatabaseVersion
+                }
+                );
             //context.Set<WebAppRepositoryConfig>().Add(new WebAppRepositoryConfig());
             context.WebAppRepositoryConfig.AddOrUpdate(
                 so => so.WebAppRepositoryDbPath,
@@ -68,10 +76,12 @@ namespace FsWeb.Repository.Configuration
                     Value = typeof (FsDashboardRepository).Assembly.GetVersion().ToString(),
                     UpdateOn = DateTime.Now
                 },
+
+                // Todo: Manual Update have bugs?
                 new FsDashboardConfig
                 {
                     Name = "AutoUpdateCache".ToLower(),
-                    Value = false.ToString(),
+                    Value = true.ToString(),
                     UpdateOn = DateTime.Now
                 },
                 new FsDashboardConfig {Name = "AutoUpdateRateSec".ToLower(), Value = "40", UpdateOn = DateTime.Now},

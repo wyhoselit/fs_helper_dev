@@ -10,6 +10,9 @@ namespace FsWeb.Repository.Configuration
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         public static int RequiredDatabaseVersion = 3;
+        //public static int DefaultDatabaseVersion = 3;
+        //context.SchemaInfoes.AddOrUpdate update default version @ WebAppContextHelper.Seed
+
 
         public WebAppContextHelper()
         {
