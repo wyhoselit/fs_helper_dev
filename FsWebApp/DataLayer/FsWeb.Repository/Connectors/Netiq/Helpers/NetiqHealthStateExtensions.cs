@@ -122,7 +122,9 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 IsAvailable = view.JobStatusView.Match("running"),
                 InMaintenance = view.InMaintenanceMode,
                 Group = view.Views,
-                DisplayName = machineName + (!isMachineSame ? $";{view.MachineName}" : "") + ";" + view.ModLegend,
+                DisplayName = machineName 
+                            + (!isMachineSame ? $";{view.MachineName}" : "") 
+                            + ";" + view.ModLegend,
                 HealthState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
                 AlertState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
                 HostAlias = machineName,
@@ -136,6 +138,8 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                            //        ? ";" + view.RawKSName
                            //        : "")
                            + ";" + view.KSLegend
+                           //+ ";" + view.ModLegend
+
                             ,
                 MonitorName = view.KSLegend,
                 Description = "",

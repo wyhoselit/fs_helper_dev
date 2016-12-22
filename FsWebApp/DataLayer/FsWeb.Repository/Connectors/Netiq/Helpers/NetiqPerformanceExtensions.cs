@@ -94,14 +94,14 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
 
             //update Ping for host
             foreach (var h in healthViews
-                                            .Where(w => w.FullName.Match("PingMachine"))
-                                            .GroupBy(g => g.Host)
+                                            .Where(w => w.DisplayName.Match("PingMachine"))
+                                            .GroupBy(g => g.HostAlias)
                                             .Select(g => g
                                                     .OrderByDescending(o => o.ModificationTime)
                                                     .First())
                                             )
             {
-                perfData.Where(w => w.Host == h.Host)
+                perfData.Where(w => w.Host == h.HostAlias)
                     .Select(
                         p =>
                         {
@@ -113,7 +113,6 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
 
             //update Same Path
             foreach (var h in healthViews
-                .Where(w => !w.FullName.Match("PingMachine"))
                 .GroupBy(g => g.HostPath)
                 .Select(s =>
                                 s
@@ -122,6 +121,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 )
             {
                 //Logger.Debug($"ApplyHealthState: {h.key}: {h.health}");
+
                 perfData.Where(w => w.HostPath == h.HostPath)
                     .Select(
                         p =>
@@ -232,7 +232,9 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                     //        ? ";" + view.RawKSName
                     //        : "")
                            + ";" + view.KSLegend
-                           + ";" + view.Units,
+                           + ";" + view.Units
+                           //+ ";" + view.ModLegend
+                           ,
                 MonitorName = view.KSLegend,
                 Description = "",
                 Host = machineName + (!isMachineSame ? $";{view.MachineName}" : ""),
