@@ -78,7 +78,11 @@ namespace FsWeb.Repository
                         var filters = new List<NetiqPerformanceDataFilter>();
 
                         var repoData = AsyncHelper.RunSync(() => repo.GetPerformanceDataViewsAsync(filters));
-                        var fsData = repoData?.ToFsDbPerformanceList(netiqConfig);
+                        var repoHealthData = AsyncHelper.RunSync(() => repo.GetHealthStateDataViewsAsync(new List<NetiqHealthStateDataFilter>()));
+
+                        var fsData = repoData?.ToFsDbPerformanceList(repoHealthData, netiqConfig);
+                        
+
 
                         config.CachePerformanceTime = DateTime.Now.Add(netiqConfig.CacheDatabaseTime);
                         config.LastUpdateTime = DateTime.Now;

@@ -8,6 +8,7 @@ using Foreshow.Helper.Statistics;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Repository;
+using FsWeb.Repository.FsDashboard.HealthState;
 using FsWeb.Repository.Helpers;
 using FsWeb.WebApp.Helpers.Extensions;
 using log4net;
@@ -136,6 +137,8 @@ namespace FsWeb.WebApp.Modules
                     .ApplyColorRange(analysisView.AnalysisValue);
                 analysisView.ApiRequestConfig = requestConfig;
                 analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                
+
                 analysisView = analysisView.ApplyAnalysisColor(requestConfig);
 
                 if (!analysisView.PerformanceView.Any())

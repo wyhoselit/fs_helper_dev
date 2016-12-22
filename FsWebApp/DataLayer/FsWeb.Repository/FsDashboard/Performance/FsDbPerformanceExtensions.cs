@@ -270,23 +270,24 @@ namespace FsWeb.Repository.FsDashboard.Performance
             analysisView.LastUpdateTime = dbPerformance.Max(t => t.UpdateTime);
             analysisView.LastModificationTime = dbPerformance.Max(t => t.ModificationTime);
             analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
-            var alertState =
-                dbPerformance.Where(a => a.AlertState.HasValue)
-                    .OrderBy(o => o.AlertState != null ? (int) o.AlertState.Value : (int)AlertState.Unknown)
-                    .DefaultIfEmpty(new FsDbPerformance {AlertState = AlertState.Unknown})
-                    .First()
-                    .AlertState;
+            //use by value alert.
+            //var alertState =
+            //    dbPerformance.Where(a => a.AlertState.HasValue)
+            //        .OrderBy(o => o.AlertState != null ? (int) o.AlertState.Value : (int)AlertState.Unknown)
+            //        .DefaultIfEmpty(new FsDbPerformance {AlertState = AlertState.Unknown})
+            //        .First()
+            //        .AlertState;
 
-            analysisView.AlertState = (double) alertState.Value;
-            try
-            {
-                analysisView.AlertStateColor = config[alertState + "Color"];
-            }
-            catch (Exception)
-            {
-                Logger.WarnFormat("ToTopNPerfAnalysisView: Alert {0} Color Not Found:", alertState);
-                analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
-            }
+            //analysisView.AlertState = (double) alertState.Value;
+            //try
+            //{
+            //    analysisView.AlertStateColor = config[alertState + "Color"];
+            //}
+            //catch (Exception)
+            //{
+            //    Logger.WarnFormat("ToTopNPerfAnalysisView: Alert {0} Color Not Found:", alertState);
+            //    analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
+            //}
 
             var state =
                 dbPerformance.Where(a => a.HealthState.HasValue)
@@ -310,7 +311,8 @@ namespace FsWeb.Repository.FsDashboard.Performance
             analysisView.AnalysisValue = dbPerformance.Select(s => s.Value).GetAnalysisData();
 
             analysisView.HealthStateSummary = dbPerformance.Select(s => s.HealthState).GetHealthStateSummary();
-            analysisView.AlertSummary = dbPerformance.Select(s => s.AlertState).GetHealthStateSummary();
+            // todo: use by value.
+            //analysisView.AlertSummary = dbPerformance.Select(s => s.AlertState).GetHealthStateSummary();
 
             analysisView.TotalCount = dbPerformance.Count;
             analysisView.AnalysisValue.TimeRange =

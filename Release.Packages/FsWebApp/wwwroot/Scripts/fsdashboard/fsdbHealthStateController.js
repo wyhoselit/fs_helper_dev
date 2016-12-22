@@ -155,6 +155,15 @@
         ////
 
 
+        function idealTextColor(bgColor) {
+
+            var nThreshold = 80; // 105;
+            var components = getRGBComponents(bgColor);
+            var bgDelta = (components.R * 0.299) + (components.G * 0.587) + (components.B * 0.114);
+
+            return ((255 - bgDelta) < nThreshold) ? "#000000" : "#ffffff";
+        }
+
         function renderedUrl($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
@@ -291,6 +300,9 @@
         function renderedAlert($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
+            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='color: " + idealTextColor(row.alertStateColor) + "; background-color: " + row.alertStateColor + "'>"
+                + row.alertStateDesc + "</span>";
+
             return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='background-color: " + row.alertStateColor + "'>"
                 + row.alertStateDesc + "  </span>";
         }
@@ -298,6 +310,9 @@
         function renderedHealth($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
+            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.healthState + "' style='color: " + idealTextColor(row.healthStateColor) + "; background-color: " + row.healthStateColor + "'>"
+                + row.healthStateDesc + "</span>";
+
             return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.healthState + "' style='background-color: " + row.healthStateColor + "'>"
                 + row.healthStateDesc + "  </span>";
         }

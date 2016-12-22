@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsHelper.Netiq.Model;
+using FsWeb.Repository.FsDashboard.Performance;
 using FsWeb.Repository.Helpers.FsDashboard;
 using log4net;
 
@@ -12,7 +14,6 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
     public static class NetiqPerformanceExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
         //public static FsDbPerformanceList GetDbPerformanceList(
         //    this NetiqConnectorConfiguration config,
         //    IWebAppRepository webAppRepo)
@@ -65,7 +66,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
         //            config.CanConnect = false;
         //            config.NumberOfRetry++;
         //        }
-                
+
 
         //    }
         //    catch (Exception exp)
@@ -84,8 +85,101 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
         //    return null;
         //}
 
+        public static void ApplyHealthState(this IEnumerable<FsDbPerformance> perf,
+            FsDbHealthStateList healthViews)
+        {
+            var perfData = perf.ToList();
+
+            if (healthViews == null) return;
+
+            //update Ping for host
+            foreach (var h in healthViews
+                                            .Where(w => w.FullName.Match("PingMachine"))
+                                            .GroupBy(g => g.Host)
+                                            .Select(g => g
+                                                    .OrderByDescending(o => o.ModificationTime)
+                                                    .First())
+                                            )
+            {
+                perfData.Where(w => w.Host == h.Host)
+                    .Select(
+                        p =>
+                        {
+                            p.HealthState = h.HealthState;
+                            return p;
+                        }
+                    ).ToList().ToFsDbPerformanceList();
+            }
+
+            //update Same Path
+            foreach (var h in healthViews
+                .Where(w => !w.FullName.Match("PingMachine"))
+                .GroupBy(g => g.HostPath)
+                .Select(s =>
+                                s
+                                .OrderByDescending(o => o.ModificationTime)
+                                .First())
+                )
+            {
+                //Logger.Debug($"ApplyHealthState: {h.key}: {h.health}");
+                perfData.Where(w => w.HostPath == h.HostPath)
+                    .Select(
+                        p =>
+                        {
+                            p.HealthState = h.HealthState;
+                            return p;
+                        }
+                    ).ToList().ToFsDbPerformanceList();
+            }
+            //Logger.Debug($"ApplyHealthState: # of {healthViews.Count}");
+
+
+            //return new FsDbPerformanceList(
+            //    from pdv in perfData
+            //    let hv =
+            //                   healthViews.Where(
+            //                       h => h.HostPath == pdv.HostPath)
+            //                       .OrderByDescending(o => o.ModificationTime)
+            //                       .FirstOrDefault()
+            //    select ((Func<FsDbPerformance>)
+            //        (
+            //            () =>
+            //            {
+
+            //                //Todo: debugs remove.
+            //                //Logger.Debug($"ApplyHealthState: pdv:{pdv.HostPath} , hv: {hv.HostPath}= {hv.HealthState}");
+            //                pdv.HealthState = (hv == null) ? AlertState.Unknown : hv.HealthState;
+            //                return pdv;
+            //            }
+            //            )
+            //        )()
+            //    );
+        }
+
+        //public static IEnumerable<FsDbPerformance> ApplyHealth(this IEnumerable<FsDbPerformance> perf,  
+        //    FsDbHealthStateList healthViews)
+        //{
+        //    //http://stackoverflow.com/questions/12986776/change-some-value-inside-the-listt
+        //    if (healthViews == null) return 
+        //    foreach (var h in healthViews
+        //        .GroupBy(g => g.HostPath)
+        //        .Select(s => new { key = s.Key, health = s.ToList() }))
+        //    {
+        //        var health = h.health.OrderByDescending(o => o.ModificationTime).FirstOrDefault()?.HealthState;
+
+        //        //Logger.Debug($"ApplyHealthState: {h.key}: {health}");
+        //        foreach (var fsperf in perf)
+        //        {
+        //            fsperf.HealthState = health;
+        //            yield return fsperf;
+        //        }
+                
+        //    }
+        //}
+
         public static FsDbPerformanceList ToFsDbPerformanceList(
             this NetiqPerformanceDataViews netiqPerfViews,
+            NetiqHealthStateDataViews healthViews,
             NetiqConfiguration config)
         {
             if (netiqPerfViews.IsNull())
@@ -96,50 +190,61 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             var fsPerfView = new FsDbPerformanceList();
             if (netiqPerfViews.Any())
             {
-                fsPerfView.AddRange(netiqPerfViews.Select(s => s.ToFsDbPerformance(config)));
+                var perfViews = netiqPerfViews.Select(s => s.ToFsDbPerformance(healthViews, config))
+                    .ToList();
+                perfViews
+                        .ApplyHealthState(healthViews.ToFsDbHealthStateList(config));
+
+                fsPerfView.AddRange(perfViews);
             }
             return fsPerfView;
         }
-        
 
         public static FsDbPerformance ToFsDbPerformance(
-            this NetiqPerformanceDataView perfView,
+            this NetiqPerformanceDataView view,
+            NetiqHealthStateDataViews healthViews,
             NetiqConfiguration config)
         {
-            var machineName = perfView.MachineName.GetHost(perfView.ModLegend);
-            var isSernameSame = perfView.ServerName.Equals(machineName);
+            var machineName = view.MachineName.GetHost(view.ModLegend);
             //update performanceView.html
             //var isKsSame = view.ModKSName.Equals(view.RawKSName);
-            var isMachineSame = perfView.MachineName.Equals(machineName);
+            var isMachineSame = view.MachineName.Equals(machineName);
+
+            var isSernameSame = view.ServerName.Equals(machineName) || view.ServerName.Equals(view.MachineName);
 
             return new FsDbPerformance
             {
-                IntId = perfView.DataID ?? 0,
-                IsAvailable = perfView.JobStatusView.Match("running"),
-                InMaintenance = perfView.InMaintenanceMode,
-                Group = perfView.Views,
-                DisplayName = machineName + (!isMachineSame ? $";{perfView.MachineName}" : "") + ";" + perfView.ModLegend,
+                IntId = view.DataID ?? 0,
+                IsAvailable = view.JobStatusView.Match("running"),
+                InMaintenance = view.InMaintenanceMode,
+                Group = view.Views,
+                DisplayName = machineName 
+                            + (!isMachineSame ? $";{view.MachineName}" : "") 
+                            + ";" + view.ModLegend,
                 HostAlias = machineName,
-                FullName = perfView.MachineName
-                            + (!isMachineSame ? $";{machineName}" : "")
-                            + (!isSernameSame
-                               ? $";{perfView.ServerName}" 
+                FullName = view.MachineName
+                           + (!isMachineSame ? $";{machineName}" : "")
+                           + (!isSernameSame
+                               ? $";{view.ServerName}"
                                : "")
                     //+ view.ModKSName
                     //+ (!isKsSame
                     //        ? ";" + view.RawKSName
                     //        : "")
-                           + ";" + perfView.KSLegend
-                           +";" + perfView.Units,
-                MonitorName = perfView.KSLegend,
+                           + ";" + view.KSLegend
+                           + ";" + view.Units,
+                MonitorName = view.KSLegend,
                 Description = "",
-                Host = machineName + (!isMachineSame ? $";{perfView.MachineName}" : ""),
-                HostPath = machineName + (!isMachineSame ? $";{perfView.MachineName}" : "") + (!isSernameSame ? $";{perfView.ServerName}" : "")
-                            ,
-                Unit = perfView.Units,
-                Value = perfView.LastVal ?? -1,
-                ObjectName = perfView.ObjectName,
-                ModificationTime = perfView.ModificationTime,
+                Host = machineName + (!isMachineSame ? $";{view.MachineName}" : ""),
+                HostPath =
+                    machineName 
+                    + (!isMachineSame ? $";{view.MachineName}" : "") 
+                    + (!isSernameSame ? $";{view.ServerName}" : "")
+                ,
+                Unit = view.Units,
+                Value = view.LastVal ?? -1,
+                ObjectName = view.ObjectName,
+                ModificationTime = view.ModificationTime,
                 UpdateTime = DateTime.Now,
                 SourceConnector = "NetIQRepo." + config.NetiqDb.GetConfigId()
             };

@@ -279,7 +279,7 @@
         function renderedHealth($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
-            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.healthState + "' style='color: " + idealTextColor(row.healthStateColor) + "; background-color: " + row.alertStateColor + "'>"
+            return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.healthState + "' style='color: " + idealTextColor(row.healthStateColor) + "; background-color: " + row.healthStateColor + "'>"
                 + row.healthStateDesc + "</span>";
         }
         function interpolatedValue($scope, row) {

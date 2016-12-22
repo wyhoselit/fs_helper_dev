@@ -112,9 +112,10 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             //                  : view.TopLevelHostDisplayName;
 
             var machineName = view.MachineName.GetHost(view.ModLegend);
-            var isSernameSame = view.ServerName.Equals(view.MachineName);
-            //var isKsSame = view.ModKSName.Equals(view.RawKSName);
+
             var isMachineSame = view.MachineName.Equals(machineName);
+            var isSernameSame = view.ServerName.Equals(machineName) || view.ServerName.Equals(view.MachineName);
+            //var isKsSame = view.ModKSName.Equals(view.RawKSName);
             return new FsDbHealthState
             {
                 IntId = view.DataID ?? 0,
@@ -139,7 +140,9 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 MonitorName = view.KSLegend,
                 Description = "",
                 Host = machineName + (!isMachineSame ? $";{view.MachineName}" : ""),
-                HostPath = machineName +  (!isMachineSame ? $";{view.MachineName}" : "") + (!isSernameSame ? $";{view.ServerName}": "")
+                HostPath = machineName 
+                +  (!isMachineSame ? $";{view.MachineName}" : "") 
+                + (!isSernameSame ? $";{view.ServerName}": "")
                             ,
                 Value = view.LastVal ?? -1,
                 ModificationTime = view.ModificationTime,
