@@ -95,9 +95,17 @@ namespace FsWeb.WebApp.Modules.Api
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
                 var perfView = fsDbRepo.GetFsPerformanceViews(filter)
-                    .ApplyReplace(requestConfig)
+                    .ApplyReplace(requestConfig);
+                var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
+
+                requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
+                requestConfig = requestConfig.ApplyColorRange(analysisValue);
+
+               perfView = perfView
+                    .ApplyAlertState(requestConfig)
                     .AsQueryable()
-                    .ApplySort(requestConfig.Sort);
+                    .ApplySort(requestConfig.Sort)
+                    .ToList();
 
                 if (!perfView.Any())
                 {
@@ -112,10 +120,7 @@ namespace FsWeb.WebApp.Modules.Api
                             .OrPartial(empty)
                             .WithStatusCode(HttpStatusCode.Accepted);
                 }
-                var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
-
-                requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
-                requestConfig = requestConfig.ApplyColorRange(analysisValue);
+                
 
                 // ensure the page size isn't larger than the maximum.
                 //if (pageSize > maxPageSize)
@@ -137,7 +142,8 @@ namespace FsWeb.WebApp.Modules.Api
 
 
                 var returnView =
-                    perfView.Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                    perfView
+                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                         .Take(requestConfig.PageSize)
                         .ToList()
                         .ApplyColor(requestConfig);
@@ -204,19 +210,29 @@ namespace FsWeb.WebApp.Modules.Api
                 //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
                 try
                 {
-                    var perfList = fsDbRepo.GetFsPerformanceViews(filter)
+                    var perfView = fsDbRepo.GetFsPerformanceViews(filter);
+                    var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
+                    requestConfig = requestConfig
+                        .ApplyColorSchema(webAppRepo)
+                        .ApplyColorRange(analysisValue);
+                    perfView = perfView
+                        .ApplyAlertState(requestConfig)
                         .AsQueryable()
-                        .ApplySort(requestConfig.Sort);
+                        .ApplySort(requestConfig.Sort)
+                        .ToList();
                     //c.GetType().GetProperty(getProp).GetValue(c, null)
-                    var totalcount = perfList.Count();
+                    var totalcount = perfView.Count();
 
-                    if (!perfList.Any())
+                    if (!perfView.Any())
                     {
                         var data = new List<string>();
                         Response.AsJson(data, HttpStatusCode.Accepted);
                     }
+                    
+
                     var propList =
-                        perfList.GroupBy(c => c.GetPropertyValue(getProp))
+                        perfView
+                        .GroupBy(c => c.GetPropertyValue(getProp))
                             .Select(t => t.Key as string)
                             .Where(s => s != string.Empty && s.StringFilter(search,filter.SplitBy))
                             .Take(requestConfig.PageSize)

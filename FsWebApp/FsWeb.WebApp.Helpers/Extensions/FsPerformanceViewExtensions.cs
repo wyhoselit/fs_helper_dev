@@ -1,12 +1,53 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Foreshow.Helper;
+using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
+using log4net;
 
 namespace FsWeb.WebApp.Helpers.Extensions
 {
     public static class FsPerformanceViewExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static HealthStateSummary GetAlertStateSummary(this IEnumerable<double?> alertState)
+        {
+            alertState = alertState.ToList();
+            if (alertState.IsNull() || !alertState.Any()) return new HealthStateSummary();
+
+            try
+            {
+                var summary = new HealthStateSummary
+                {
+                    TotalCount = alertState.Count(),
+                    CriticalCount =
+                        alertState.Count(s => s == (double) AlertState.Critical),
+                    WarningCount =
+                        alertState.Count(s => s == (double) AlertState.Warning),
+                    InformationCount =
+                        alertState.Count(s => s == (double) AlertState.Information),
+                    OffLineCount =
+                        alertState.Count(s => s == (double) AlertState.OffLine || s == (double) AlertState.Critical),
+                    OnLineCount =
+                        alertState.Count(
+                            s =>
+                                s == (double) AlertState.OnLine || s == (double) AlertState.Information ||
+                                s == (double) AlertState.Warning),
+                    UnKnownCount =
+                        alertState.Count(s => s == null || s == (double) AlertState.Unknown)
+                };
+                return summary;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetHealthStateSummary: Error", exp);
+                return new HealthStateSummary();
+            }
+        }
+
         public static TopNPerfAnalysisView ApplyAnalysisColor(this TopNPerfAnalysisView perfAnalysisView,
             ApiRequestConfig config)
         {

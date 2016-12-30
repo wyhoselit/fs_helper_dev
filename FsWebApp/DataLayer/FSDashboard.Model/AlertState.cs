@@ -57,4 +57,5 @@ namespace FsDashboard.Model
 
         // foreach (AlertState iColor in Enum.GetValues(typeof(AlertState))
     }
+
 }

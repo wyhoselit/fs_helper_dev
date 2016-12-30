@@ -129,11 +129,11 @@ namespace FsDashboard.Model.ViewModel
         ///     Gets or sets a value indicating whether is available.
         /// </summary>
         public bool? IsAvailable { get; set; } = false;
-
+        
         /// <summary>
         ///     Gets or sets the alert state.
         /// </summary>
-        public double? AlertState { get; set; } = -1;
+        public double? AlertState { get; set; } = 100;
 
         public string AlertStateDesc { get; set; } = string.Empty;
 
@@ -145,7 +145,7 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the health state.
         /// </summary>
-        public double? HealthState { get; set; } = -1;
+        public double? HealthState { get; set; } = 100;
 
         public string HealthStateDesc { get; set; } = string.Empty;
 

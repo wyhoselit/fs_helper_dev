@@ -43,14 +43,14 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets or sets the alert state.
         /// </summary>
-        public double? AlertState { get; set; } = -1;
+        public double? AlertState { get; set; } = 100;
 
         /// <summary>
         ///     Gets or sets the alert state color.
         /// </summary>
         public string AlertStateColor { get; set; } = string.Empty;
 
-        public double? HealthState { get; set; } = -1;
+        public double? HealthState { get; set; } = 100;
         public string HealthStateColor { get; set; } = string.Empty;
 
         /// <summary>

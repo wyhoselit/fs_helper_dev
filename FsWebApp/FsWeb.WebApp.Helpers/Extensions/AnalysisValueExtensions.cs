@@ -1,5 +1,8 @@
-﻿using Foreshow.Helper;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Foreshow.Helper;
 using Foreshow.Helper.Model;
+using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 
 namespace FsWeb.WebApp.Helpers.Extensions
@@ -19,6 +22,40 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 }
             }
             return analysisValue;
+        }
+
+        public static List<FsPerformanceView> ApplyAlertState(this List<FsPerformanceView> perfList, ApiRequestConfig config)
+        {
+            perfList
+                    .Where(w => config.InfoRange.Range().Includes(w.Value))
+                    .Select(s =>
+                    {
+                        s.AlertState = (double) AlertState.Information;
+                        s.AlertStateColor = config.InfoColor;
+                        s.AlertStateDesc = AlertState.Information.ToString();
+                        return s;
+                    }).ToList();
+            perfList
+                    .Where(w => config.WarnRange.Range().Includes(w.Value))
+                    .Select(s =>
+                    {
+                        s.AlertState = (double)AlertState.Warning;
+                        s.AlertStateColor = config.WarnColor;
+                        s.AlertStateDesc = AlertState.Warning.ToString();
+                        return s;
+                    }).ToList();
+
+            perfList
+                    .Where(w => config.CriticalRange.Range().Includes(w.Value) || w.Value >= config.CriticalRange.Min)
+                    .Select(s =>
+                    {
+                        s.AlertState = (double)AlertState.Critical;
+                        s.AlertStateColor = config.CriticalColor;
+                        s.AlertStateDesc = AlertState.Critical.ToString();
+                        return s;
+                    }).ToList();
+            
+            return perfList;
         }
 
         public static string GetValueColor(this double value, ApiRequestConfig config)

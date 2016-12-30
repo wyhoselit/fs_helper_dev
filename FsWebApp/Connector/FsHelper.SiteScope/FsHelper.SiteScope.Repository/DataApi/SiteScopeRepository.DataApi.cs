@@ -22,7 +22,7 @@ namespace FsHelper.SiteScope.Repository
                 ageInMinute = (ageInMinute.Equals(0)) ? _configuration.AgeInMinute : ageInMinute;
                 var query = new SiteScopeGetDataQuery(ageInMinute);
 
-                Logger.Debug("Query:" + query.ToJson());
+                Logger.Debug("GetLastData: Query:" + query.ToJson());
 
                 var perfMonitors = GetPerformanceData(query);
                 return GetLastData(perfMonitors);

@@ -1,4 +1,6 @@
 ﻿using System;
+using FsDashboard.Model;
+using FsDashboard.Model.ViewModel;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nancy;
 using Nancy.Helpers;
@@ -18,6 +20,18 @@ namespace FsWeb.WebAppTests
     [TestClass]
     public class FunctionTests
     {
+
+        [TestMethod]
+        public void TestConvertAlertState()
+        {
+            var fsperf = new FsPerformanceView();
+            //fsperf.AlertState = (double)AlertState.Critical;
+
+            var alertState = (AlertState?)fsperf.AlertState;
+
+            Console.WriteLine($"{alertState}");
+        }
+
 
         [TestMethod]
         public async Task TestNumberFormat()

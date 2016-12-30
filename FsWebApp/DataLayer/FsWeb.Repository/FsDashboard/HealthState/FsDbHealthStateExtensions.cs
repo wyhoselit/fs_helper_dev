@@ -71,7 +71,8 @@ namespace FsWeb.Repository.FsDashboard.HealthState
         public static HealthStateSummary GetHealthStateSummary(this IEnumerable<AlertState?> healthState)
         {
             healthState = healthState.ToList();
-            if(healthState.IsNull() || !healthState.Any()) return new HealthStateSummary(); 
+            if (healthState.IsNull() || !healthState.Any()) return new HealthStateSummary();
+
             try
             {
                 var summary = new HealthStateSummary

@@ -218,7 +218,6 @@ namespace FSHelper.Repo.SqLite
                     }
 
                     //Logger.Info($"GetAllCacheHistories: Db State {DataContext.Database.Connection.State}");
-
                     _cacheHistories = DataContext.CacheHistory.ToList();
                     _cacheData.CleanCache();
 
@@ -233,10 +232,19 @@ namespace FSHelper.Repo.SqLite
             }
             catch (Exception exp)
             {
-   //             System.ArgumentException: An item with the same key has already been added.
-   //at System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
-   //at System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
-
+                //http://stackoverflow.com/questions/6033638/an-object-with-the-same-key-already-exists-in-the-objectstatemanager-the-object
+                     //  Todo:           System.ArgumentException: An item with the same key has already been added.
+                     //             於 System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+                     //於 System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+                     //於 System.Data.Entity.Core.Objects.ObjectStateManager.AddEntityEntryToDictionary(EntityEntry entry, EntityState state)
+                     //於 System.Data.Entity.Core.Objects.ObjectStateManager.AddEntry(IEntityWrapper wrappedObject, EntityKey passedKey, EntitySet entitySet, String argumentName, Boolean isAdded)
+                     //於 System.Data.Entity.Core.Common.Internal.Materialization.Shaper.HandleEntityAppendOnly[TEntity](Func`2 constructEntityDelegate, EntityKey entityKey, EntitySet entitySet)
+                     //於 lambda_method(Closure, Shaper)
+                     //於 System.Data.Entity.Core.Common.Internal.Materialization.Coordinator`1.ReadNextElement(Shaper shaper)
+                     //於 System.Data.Entity.Core.Common.Internal.Materialization.Shaper`1.SimpleEnumerator.MoveNext()
+                     //於 System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+                     //於 System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+                     //於 FSHelper.Repo.SqLite.SqLiteCacheRepository.GetAllCacheHistories()
                 Logger.Error("GetAllCacheHistories: error", exp);
                 return _cacheHistories;
             }

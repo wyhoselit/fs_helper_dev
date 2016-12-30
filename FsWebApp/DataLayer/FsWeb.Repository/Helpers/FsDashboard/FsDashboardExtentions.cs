@@ -8,6 +8,7 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 using System.IO;
+using FsDashboard.Model;
 
 namespace FsWeb.Repository.Helpers.FsDashboard
 {
@@ -35,11 +36,13 @@ namespace FsWeb.Repository.Helpers.FsDashboard
 
     #endregion
 
+    
     /// <summary>
     ///     The fs dashboard extentions.
     /// </summary>
     public static class FsDashboardExtentions
     {
+        
         public static string GetConfigId(this DbSetting config)
         {
             return "{0}.{1}.{2}".FormatString(
