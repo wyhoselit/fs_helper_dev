@@ -164,6 +164,19 @@
             return ((255 - bgDelta) < nThreshold) ? "#000000" : "#ffffff";
         }
 
+        function getRGBComponents(color) {
+
+            var r = color.substring(1, 3);
+            var g = color.substring(3, 5);
+            var b = color.substring(5, 7);
+
+            return {
+                R: parseInt(r, 16),
+                G: parseInt(g, 16),
+                B: parseInt(b, 16)
+            };
+        }
+
         function renderedUrl($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;

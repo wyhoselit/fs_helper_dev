@@ -53,6 +53,8 @@ namespace FsDashboard.Model.ViewModel
         public double? LowValue { get; set; }
         public double? MiddleValue { get; set; }
         public double? HighValue { get; set; }
+        public double? MaxValue { get; set; }
+        public double? MinValue { get; set; }
         public double? SampleCount { get; set; }
         //                  <input type="text" name="Tags" value="Tag1,Tag2,Tag3"/>
         //<input type="text" name="Ints" value="1,2,3,4,4,5,6,3,2,21,1"/>

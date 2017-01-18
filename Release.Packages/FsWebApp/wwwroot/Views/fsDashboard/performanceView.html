@@ -26,6 +26,7 @@
                             </span>
                         </li>
                         <li>
+
                             <span class="">
                                 LowValue:
                                 <a href=" #"
@@ -66,6 +67,28 @@
                                    editable-color="vm.ApiConfig.criticalColor"
                                    onaftersave="vm.updateConfig()">
                                     {{ vm.ApiConfig.criticalColor || 'empty' }}
+                                </a>
+                            </span>
+                        </li>
+                        <li>
+
+                            <span class="">
+                                MinValue:
+                                <a href=" #"
+                                   editable-number="vm.ApiConfig.minValue"
+                                   e-step="any"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.minValue || 'empty' }}
+                                </a>
+                            </span>
+
+                            <span class="">
+                                MaxValue:
+                                <a href=" #"
+                                   editable-number="vm.ApiConfig.maxValue"
+                                   e-step="any"
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.ApiConfig.maxValue || 'empty' }}
                                 </a>
                             </span>
                         </li>

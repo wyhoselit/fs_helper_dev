@@ -22,8 +22,10 @@ namespace FsWeb.Repository
                 GetAllNetiqConnectorConfigurations().Select(s => s.ToFsConnectorInfo()).ToList()
                 );
 
-            
-            return new FsConnectorStateView(fsConnectorInfos);
+            var stateView = new FsConnectorStateView(fsConnectorInfos) {FsWebVersion = Version.ToString()};
+
+
+            return stateView;
         }
     }
 }

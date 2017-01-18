@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -55,7 +56,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
 
         public static ApiRequestConfig ApplyColorRange(this ApiRequestConfig config, AnalysisValue analysisValue)
         {
-            if (config.LowValue.IsNotNull() && config.MiddleValue.IsNotNull() && config.HighValue.IsNotNull())
+            if (config.LowValue.HasValue && config.MiddleValue.HasValue && config.HighValue.HasValue)
             {
                 //if(config.LowValue > config.HighValue)
                 //{
@@ -67,11 +68,12 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 //else
                 //{
                 //normal
-                //config.CriticalRange.Max = config.HighValue;
+                config.CriticalRange.Max = config.MaxValue;
                 config.CriticalRange.Min = config.HighValue;
                 config.WarnRange.Max = config.HighValue;
-                config.WarnRange.Min = config.LowValue;
-                config.InfoRange.Max = config.LowValue;
+                config.WarnRange.Min = config.MiddleValue;
+                config.InfoRange.Max = config.MiddleValue;
+                config.InfoRange.Min = config.MinValue;
                 //}
             }
             if (!config.CriticalRange.IsComplete())
@@ -87,7 +89,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
             }
             if (!config.CriticalRange.Max.HasValue)
             {
-                config.CriticalRange.Max = analysisValue.Max;
+               config.CriticalRange.Max = (config.CriticalRange.Min < analysisValue.Max)? analysisValue.Max : config.CriticalRange.Min;
             }
             if (!config.WarnRange.IsComplete())
             {

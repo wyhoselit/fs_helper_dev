@@ -176,7 +176,21 @@ foreach (var item in filesToCleanup)
   <PropertyGroup>
     <PostBuildEvent>xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2\Fsdashboard\DataProviderAssemblies\"
 
-xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider-4.2"</PostBuildEvent>
+xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\log4net.dll" "$(SolutionDir)\..\Release.Packages\FsWebProvider-4.2\Fsdashboard"
+
+xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\FSHelper.Log.config" "$(SolutionDir)\..\Release.Packages\FsWebProvider-4.2\Fsdashboard"
+
+
+xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)..\Release.Packages\FsWebProvider-current\Fsdashboard\DataProviderAssemblies\"
+
+xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\log4net.dll" "$(SolutionDir)\..\Release.Packages\FsWebProvider-current\Fsdashboard"
+
+xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\FSHelper.Log.config" "$(SolutionDir)\..\Release.Packages\FsWebProvider-current\Fsdashboard"
+
+
+xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider-4.2"
+
+xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider-current"</PostBuildEvent>
   </PropertyGroup>
   <Import Project="..\..\packages\Fody.1.29.4\build\portable-net+sl+win+wpa+wp\Fody.targets" Condition="Exists('..\..\packages\Fody.1.29.4\build\portable-net+sl+win+wpa+wp\Fody.targets')" />
   <Import Project="..\..\packages\Fody.1.29.4\build\dotnet\Fody.targets" Condition="Exists('..\..\packages\Fody.1.29.4\build\dotnet\Fody.targets')" />

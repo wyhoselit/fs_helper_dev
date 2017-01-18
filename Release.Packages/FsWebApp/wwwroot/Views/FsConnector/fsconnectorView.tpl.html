@@ -2,7 +2,7 @@
 <section class="content-header">
     <h1>
         Foreshow Repository WebApp
-        <small>FSConnector Information</small>
+        <small>FSConnector Information: V: {{vm.fsConnector.fsWebVersion}}</small>
     </h1>
 
 </section>
@@ -11,7 +11,7 @@
     <!-- Your Page Content Here -->
     <div class="box box-default box-solid">
         <div class="box-header with-border">
-            <h3 class="box-title">FSConnector Information</h3>
+            <h3 class="box-title"><abbr title="{{vm.fsConnector.fsWebVersion}}">FSConnector Information</abbr></h3>
         </div>
         <!-- /.box-header -->
 
@@ -59,18 +59,22 @@
 
                     <div class="small-box bg-green">
                         <div class="inner">
-                            <h3>
+                            <h4>
                                 {{vm.fsConnector.totalDatas | number}}
 
-                            </h3>
-                            <h3>&nbsp;</h3>
+                            </h4>
                             <p>Total number of Data</p>
+
+                            <h4>
+                                {{ vm.cacheTotal }}
+                            </h4>
+                            <p># of Cache in SqLite </p>
+
                         </div>
                         <div class="icon">
                             <i class="fa  fa-area-chart" "></i>
                         </div>
-
-                        <span class="small-box-footer"> </span>
+                        <a href="" ng-click="vm.cleanCache()" class="small-box-footer">Clean SqLite Cache <i class="fa fa-fw fa-recycle"></i></a>
                     </div>
                 </div>
                 <!-- /.col -->
@@ -86,13 +90,16 @@
                         <div class="icon">
                             <i class="fa fa-calendar"></i>
                         </div>
-
                         <span class="small-box-footer"> </span>
+
                     </div>
 
                 </div>
                 <!-- /.col -->
+
+
             </div>
+
             <!-- /.col -->
         </div>
 
@@ -119,41 +126,40 @@
                         </tr>
 
                         <tr ng-repeat="c in vm.fsConnector.connectorInfos">
-                            <td>
-                                <a href="/Admin/Configuration#/{{c.connector}}manage/{{c.id}}"  target="_config">{{c.connectorId}}</a>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <a href="/Admin/Configuration#/{{c.connector}}manage/{{c.id}}" target="_config">{{c.connectorId}}</a>
                             </td>
-                            <td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
                                 {{c.lastUpdateTime | date:'yyyy/MM/dd HH:mm:ss' }}
                             </td>
-                            <td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
                                 {{ (c.active ) ? "Active": "InActive"}}
                             </td>
-                            <td>
-                                <span ng-class="(c.stopped && c.active) ? 'bg-red' : 'bg-green'"  class="badge">{{c.stopped}}</span>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <span ng-class="(c.stopped && c.active) ? 'bg-red' : 'bg-green'" class="badge">{{c.stopped}}</span>
                             </td>
-                            <td>
-                                <span  ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge pull-right"> {{c.numberOfRetry}}</span>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <span ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge pull-right"> {{c.numberOfRetry}}</span>
                             </td>
-                            <td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
                                 <span ng-class="(c.numberOfDatas <=0 && c.active) ? 'bg-red' : 'bg-green'" class="badge pull-right">
                                     {{c.numberOfDatas | number}}
                                 </span>
                             </td>
-                            <td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
                                 <span ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge " ng-show="c.message"> {{c.message}}</span>
                             </td>
-                            <td>
-                                          <pre ng-show="c.exceptionMessage" ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'"  style ="height: auto;
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <code ng-show="c.exceptionMessage" ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" style="height: auto;
                                                     max-height: 200px;
                                                     max-width: 350px;
                                                     overflow: auto;
-                                                    background-color: ;
                                                     word-break: normal !important;
                                                     word-wrap: normal !important;
                                                     white-space: pre !important;">
                                              {{c.exceptionMessage}}
-                                    </pre>
-                                      
+                                    </code>
+
                             </td>
                         </tr>
 
@@ -164,7 +170,7 @@
         </div>
         <ui>
             <li>
-                <span>/sdata/fsconnector</span>
+                <dt>/sdata/fsconnector</dt>
                 (<a href="/sdata/fsconnector.csv">csv</a>)
                 (<a href="/sdata/fsconnector.json">json</a>)
                 (<a href="/fsconnector/Mappings/fsconnector.mapping.csv">Mapping</a>)

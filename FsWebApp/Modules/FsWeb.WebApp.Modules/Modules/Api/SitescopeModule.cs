@@ -32,12 +32,12 @@ namespace FsWeb.WebApp.Modules.Modules.Api
         public SitescopeModule(IWebAppRepository webAppRepo)
             : base("/api/config/sitescope")
         {
-            if (!_menuAdded)
-            {
-                //Logger.Debug("TwmModule: Add SideMenus");
-                webAppRepo.SideMenus.AddMenu("Connector", "Sitescope Connector", "/Admin/Configuration#/sitescope");
-                _menuAdded = true;
-            }
+            //if (!_menuAdded)
+            //{
+            //    //Logger.Debug("TwmModule: Add SideMenus");
+            //    webAppRepo.SideMenus.AddMenu("Connector", "Sitescope Connector", "/Admin/Configuration#/sitescope");
+            //    _menuAdded = true;
+            //}
             Get["/"] = _ => { return Response.AsJson(webAppRepo.GetAllSitescopeConnectorConfigurations()); };
 
             Post["/", true] = async (x, ctx) =>

@@ -1,14 +1,19 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
+using log4net;
 
 namespace FsWeb.WebApp.Helpers.Extensions
 {
     public static class AnalysisValueExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         public static AnalysisValue ApplyFormat(this AnalysisValue analysisValue, ApiRequestConfig config)
         {
             foreach (var propertyInfo in analysisValue.GetAllPropertInfo())
@@ -26,35 +31,59 @@ namespace FsWeb.WebApp.Helpers.Extensions
 
         public static List<FsPerformanceView> ApplyAlertState(this List<FsPerformanceView> perfList, ApiRequestConfig config)
         {
-            perfList
-                    .Where(w => config.InfoRange.Range().Includes(w.Value))
-                    .Select(s =>
-                    {
-                        s.AlertState = (double) AlertState.Information;
-                        s.AlertStateColor = config.InfoColor;
-                        s.AlertStateDesc = AlertState.Information.ToString();
-                        return s;
-                    }).ToList();
-            perfList
-                    .Where(w => config.WarnRange.Range().Includes(w.Value))
-                    .Select(s =>
-                    {
-                        s.AlertState = (double)AlertState.Warning;
-                        s.AlertStateColor = config.WarnColor;
-                        s.AlertStateDesc = AlertState.Warning.ToString();
-                        return s;
-                    }).ToList();
+            Logger.Debug($"ApplyAlertState: config: {config.ToJson()}");
+            if (config.MiddleValue.HasValue)
+            {
 
-            perfList
-                    .Where(w => config.CriticalRange.Range().Includes(w.Value) || w.Value >= config.CriticalRange.Min)
-                    .Select(s =>
-                    {
-                        s.AlertState = (double)AlertState.Critical;
-                        s.AlertStateColor = config.CriticalColor;
-                        s.AlertStateDesc = AlertState.Critical.ToString();
-                        return s;
-                    }).ToList();
-            
+                var infoRange = new DoubleRange(config.MinValue, config.MiddleValue);
+                Logger.Debug($"ApplyAlertState: Info: {infoRange.Start} - {infoRange.End}");
+
+                perfList
+                        .Where(w => infoRange.Includes(w.Value))
+                        .Select(s =>
+                        {
+                            s.AlertState = (double)AlertState.Information;
+                            s.AlertStateColor = config.InfoColor;
+                            s.AlertStateDesc = AlertState.Information.ToString();
+                            return s;
+                        }).ToList();
+            }
+             
+            if(config.HighValue.HasValue || config.MiddleValue.HasValue)
+            {
+                var warnRange = new DoubleRange(config.MiddleValue, config.HighValue);
+
+                Logger.Debug($"ApplyAlertState: Warn: {warnRange.Start} - {warnRange.End}");
+                perfList
+                        .Where(w => warnRange.Includes(w.Value))
+                        .Select(s =>
+                        {
+                            s.AlertState = (double)AlertState.Warning;
+                            s.AlertStateColor = config.WarnColor;
+                            s.AlertStateDesc = AlertState.Warning.ToString();
+                            return s;
+                        }).ToList();
+            }
+
+            if (config.HighValue.HasValue)
+            {
+
+                Logger.Debug($"ApplyAlertState: High: {config.HighValue}");
+
+                perfList
+                      .Where(w => w.Value > config.HighValue)
+                      .Select(s =>
+                      {
+                          s.AlertState = (double)AlertState.Critical;
+                          s.AlertStateColor = config.CriticalColor;
+                          s.AlertStateDesc = AlertState.Critical.ToString();
+                          return s;
+                      }).ToList();
+
+
+            }
+
+
             return perfList;
         }
 
@@ -72,11 +101,19 @@ namespace FsWeb.WebApp.Helpers.Extensions
             }
             if (config.CriticalRange.Range().Includes(value))
             {
-                return value.GetBlendedColor(config.CriticalRange.Max.Value, config.WarnRange.HtmlColor,
-                    config.CriticalRange.HtmlColor);
+                if (config.CriticalRange.Max.HasValue)
+                {
+                    return value.GetBlendedColor(config.CriticalRange.Max.Value, config.WarnRange.HtmlColor,
+                        config.CriticalRange.HtmlColor);
+                }
+                //if (config.CriticalRange.Min.HasValue)
+                //{
+                //    return value.GetBlendedColor(config.CriticalRange.Min.Value, config.WarnRange.HtmlColor,
+                //        config.CriticalRange.HtmlColor);
+                //}
             }
 
-            if (value > config.CriticalRange.Max.Value)
+            if (config.CriticalRange.Max.HasValue && value > config.CriticalRange.Max.Value)
             {
                 return config.CriticalRange.HtmlColor;
             }

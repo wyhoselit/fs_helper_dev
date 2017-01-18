@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Foreshow.Helper.Model;
 
 namespace FsDashboard.Model.ViewModel
@@ -39,7 +40,7 @@ namespace FsDashboard.Model.ViewModel
                 ConnectorInfos = connectorInfos;
             }
         }
-
+        public string FsWebVersion { get; set; } 
         public int TotalConnectors { get; set; }
         public int ActiveConnectors { get; set; }
         public int OnlineConnectors { get; set; }

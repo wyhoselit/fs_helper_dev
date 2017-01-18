@@ -45,7 +45,7 @@ IF ERRORLEVEL 1 (
 :DataModelStop
 
 ECHO Now stop Status Dataconnector
-sc stop StatusDataConnector
+net stop StatusDataConnector
 
 :ConnectorLOOP
 	tasklist /fo list | find /i "Status.DataConnector.Server.exe" >nul 2>&1
@@ -61,7 +61,7 @@ sc stop StatusDataConnector
 :ServerStop
 
 ECHO Now stop Status Enterprise Server
-sc stop StatusEnterpriseServer
+net stop StatusEnterpriseServer
 
 :ServerLOOP
 	tasklist /fo list | find /i "StatusEnterpriseServer.exe" >nul 2>&1
