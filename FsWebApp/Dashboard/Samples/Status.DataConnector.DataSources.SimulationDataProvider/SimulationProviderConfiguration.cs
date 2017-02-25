@@ -36,7 +36,8 @@ namespace Status.DataConnector.DataSources.SimulationDataProvider
         {
             get
             {
-                return "5bad9911-4188-4e01-8473-c04c639e1ecd"; // unique
+                //[Guid("")]
+                return "140EA841-303D-4BDE-8900-4110EAE39BC6"; // unique
             }
         }
         
@@ -45,7 +46,7 @@ namespace Status.DataConnector.DataSources.SimulationDataProvider
             get { return StatusStrings.DATA_SIMULATION_PROVIDER; }
         }
 
-        public string CategoryName { get; }
+        public string CategoryName { get; } = "StatusBug";
 
         private bool _isDirty = false;
 

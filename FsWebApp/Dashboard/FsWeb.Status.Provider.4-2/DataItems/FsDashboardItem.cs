@@ -36,6 +36,37 @@ namespace FsWeb.Status.Provider.DataItems
             Id = id;
             Quality = 0;
         }
+        /// <summary>
+        /// The last time the value was changed
+        /// </summary>
+        DateTime _lastWriteTime = DateTime.MinValue;
+
+        /// <summary>
+        /// The desired update rate for this item
+        /// </summary>
+        internal int UpdateRate { get; set; }
+
+        internal bool TimeElapsed
+        {
+            get
+            {
+                DateTime now = DateTime.Now;
+                TimeSpan updateTimeSpan = TimeSpan.FromMilliseconds(UpdateRate); // new TimeSpan(0, 0, 0, 0, UpdateRate);
+                TimeSpan deltaT = now - _lastWriteTime;
+
+                if (deltaT > updateTimeSpan)
+                {
+                    _lastWriteTime = now;
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+        }
+
 
         //async Task<bool>
         public bool UpdateData()

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -8,8 +8,8 @@
     <OutputType>library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Status.DataConnector.DataSources.SimulationDataProvider</RootNamespace>
-    <AssemblyName>Status.DataConnector.DataSources.SimulationDataProvider</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <AssemblyName>Status.DataConnector.DataSources.SimulationDataProvider.Sample</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
@@ -27,10 +27,11 @@
     <DebugSymbols>true</DebugSymbols>
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
-    <OutputPath>..\..\..\Build\bin\DataConnector\DataProviderAssemblies\</OutputPath>
+    <OutputPath>bin\Debug\</OutputPath>
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -39,6 +40,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Opc.Ua.Core, Version=1.1.333.0, Culture=neutral, PublicKeyToken=78aea80f6827b5ab, processorArchitecture=MSIL">
@@ -53,12 +55,15 @@
     </Reference>
     <Reference Include="Status.Controls.UIControls">
       <HintPath>..\..\Status.Libs.4-2\Status.Controls.UIControls.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Status.DataConnector.Common">
       <HintPath>..\..\Status.Libs.4-2\Status.DataConnector.Common.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Status.DataConnector.Interfaces">
       <HintPath>..\..\Status.Libs.4-2\Status.DataConnector.Interfaces.dll</HintPath>
+      <Private>False</Private>
     </Reference>
     <Reference Include="Status.Resources.CommonResources, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -68,9 +73,6 @@
     <Reference Include="Status.Resources.StatusResources">
       <HintPath>..\..\Status.Libs.4-2\Status.Resources.StatusResources.dll</HintPath>
       <Private>False</Private>
-    </Reference>
-    <Reference Include="Status.StatusServer.Common">
-      <HintPath>..\..\Status.Libs.4-2\Status.StatusServer.Common.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Activities" />

@@ -1,0 +1,204 @@
+﻿<UserControl x:Class="Status.DataConnector.DataSources.SimulationDataProvider.ConfigurationControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:res="clr-namespace:Status.Resources.StatusResources;assembly=Status.Resources.StatusResources"
+             xmlns:cres="clr-namespace:Status.Resources.CommonResources;assembly=Status.Resources.CommonResources"
+             xmlns:uicontrol="clr-namespace:Status.Controls.UIControls;assembly=Status.Controls.UIControls"
+             mc:Ignorable="d"
+             x:Name="me"
+             d:DesignWidth="355" Loaded="UserControl_Loaded">
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--Connection Name-->
+        <GroupBox Header="{x:Static res:StatusStrings.DATA_PROVIDER_NAME}" HorizontalAlignment="Stretch"
+                          Grid.Row="0"                                                    
+                          Margin="5"
+                          >
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*" />
+
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="1"
+                               Grid.Column="0"
+                               Margin="5"
+                               Content="{x:Static res:StatusStrings.DISPLAY_NAME}" />
+
+                <TextBox Grid.Row="1" Grid.Column="1"                                     
+                                     Margin="0,5,-1,5"
+                                     Name="txtDataProviderName" Text="{Binding DisplayName, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Stretch"/>
+
+            </Grid>
+        </GroupBox>
+
+        <!--Status Server-->
+        <GroupBox Header="{x:Static res:StatusStrings.DEFAULT_UPDATE_RATE}" HorizontalAlignment="Stretch"
+                                              Grid.Row="1"
+                                              Grid.Column="0"                                              
+                                              Margin="5"
+                                              >
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition />
+                    <RowDefinition />
+                    <RowDefinition />
+                </Grid.RowDefinitions>
+
+                <Label Grid.Row="1"   Grid.Column="0"
+                                               Margin="5"
+                                               Content="{x:Static res:StatusStrings.RATE_MS}" />
+
+                <TextBox Grid.Row="1" Text="{Binding UpdateRate, UpdateSourceTrigger=PropertyChanged, ValidatesOnExceptions=True}"
+                                     Grid.Column="1" HorizontalAlignment="Stretch" 
+                                     Margin="0,5,-1,5"
+                                     Name="txtUpdateRate"  />
+
+            </Grid>
+
+        </GroupBox>
+
+        <GroupBox Header="Configurable Data Items" Grid.Row="2" Margin="5" MinHeight="350">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width=".4*" />
+                    <ColumnDefinition Width=".6*" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Folder Treeview -->
+                <uicontrol:HierarchicalList x:Name="lstDataItems"
+                                            ScrollViewer.CanContentScroll="True"
+                                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                            Grid.RowSpan="3"
+                                            Margin="5"
+                                            SelectedItemChanged="lstDataItems_SelectedItemChanged" 
+                                            MouseRightButtonUp="lstDataItems_MouseRightButtonUp">
+                    
+                </uicontrol:HierarchicalList>
+
+
+
+                <!-- Configure Users Folder -->
+                <Grid Grid.Column="1" Margin="5">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition />
+                    </Grid.ColumnDefinitions>
+                    <Grid.Resources>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="HorizontalAlignment" Value="Left" />
+                        </Style>
+                    </Grid.Resources>
+
+                    <!-- Folder Name -->
+                    <TextBlock VerticalAlignment="Center" Text="Folder Name" />
+                    <TextBox x:Name="txbFolderName" Grid.Column="1" VerticalAlignment="Center" Margin="5" />
+
+                    <!-- Data Item Selection -->
+                    <TextBlock VerticalAlignment="Center" Grid.Row="1" Margin="5" Text="Data Item" />
+                    <ComboBox x:Name="cboDataItems"
+                              Grid.Row="1"
+                              Grid.Column="1"
+                              VerticalAlignment="Center"
+                              HorizontalAlignment="Left"
+                              Width="{Binding ElementName=txbFolderName, Path=ActualWidth}"
+                              Margin="5"
+                              DisplayMemberPath="DisplayName"
+                              ItemsSource="{Binding ElementName=me, Path=ConfigurableDataItems}"
+                              SelectionChanged="ComboBox_SelectionChanged" />
+
+                    <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="Display Name" />
+                    <TextBox x:Name="txbDisplayName" 
+                             Grid.Row="2"
+                             Grid.Column="1"
+                             VerticalAlignment="Center"
+                             Margin="5"
+                             LostFocus="txbDisplayName_LostFocus" />
+
+                    <!-- Update Data Items -->
+                    <Button x:Name="btnAdd"
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Margin="5"
+                            MinWidth="75"
+                            HorizontalAlignment="Right"
+                            Content="Add"
+                            Click="btnAdd_Click" />
+
+                </Grid>
+
+                <Grid Grid.Row="1" Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <GroupBox x:Name="gbxConfigProperty"
+                              Header="Configure Property" 
+                              Margin="5"
+                              MinHeight="150"
+                              Visibility="Collapsed">
+                        <Grid>
+                            <Grid.Resources>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Margin" Value="8" />
+                                </Style>
+                            </Grid.Resources>
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width=".3*" />
+                                <ColumnDefinition Width=".7*" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Dynamic DataItem Configuration Containers -->
+                            <StackPanel x:Name="stkLabels" Grid.ColumnSpan="2" />
+                            <StackPanel x:Name="stkTextBoxes" Grid.Column="1" Grid.ColumnSpan="2" />
+
+                        </Grid>
+                    </GroupBox>
+                </Grid>
+                <Button x:Name="btnSaveDataItems"
+                                Grid.Row="2"
+                                Grid.Column="1"
+                                Margin="0,5,5,5"
+                                HorizontalAlignment="Right"
+                                Content="Update Data Items" 
+                                Padding="5"
+                                Click="btnSaveDataItems_Click" Grid.ColumnSpan="2"/>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</UserControl>

@@ -103,6 +103,7 @@
     <Compile Include="Modules\Api\ScomModule.cs" />
     <Compile Include="Modules\Api\SitescopeModule.cs" />
     <Compile Include="Modules\sdata\SDataAlertModule.cs" />
+    <Compile Include="Modules\sdata\SDataDebugModule.cs" />
     <Compile Include="Modules\sdata\SDataFsConnectorModule.cs" />
     <Compile Include="Modules\sdata\SDataPerformanceModule.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModule.cs" />
@@ -187,6 +188,9 @@
     <Content Include="Views\SDataAlert\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <None Include="Views\SDataDebug\index.sshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="wwwroot\FsConnector\Mappings\fsConnector.Mapping.csv" />
   </ItemGroup>
   <ItemGroup>

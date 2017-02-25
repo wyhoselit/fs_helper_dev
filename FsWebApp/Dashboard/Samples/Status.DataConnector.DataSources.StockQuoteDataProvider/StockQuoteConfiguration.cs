@@ -45,8 +45,6 @@ namespace Status.DataConnector.DataSources.StockQuoteProvider
             get { return StatusStrings.STOCK_QUOTE_PROVIDER; }
         }
 
-        public string CategoryName { get; }
-
         private bool _isDirty = false;
 
         public bool IsDirty

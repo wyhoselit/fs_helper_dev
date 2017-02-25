@@ -51,6 +51,10 @@ namespace FsWeb.Status.Provider
         private uint _webApiCacheSec = 19;
         private string _webApiUrl;
 
+        private bool _updating;
+        private DateTime _saveDbTime;
+        private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
+
         FolderItemDescription _rootFolder = null;
 
         // worker thread
@@ -75,7 +79,6 @@ namespace FsWeb.Status.Provider
                 webAppHelper.ForceUpdate = _forceUpdate;
 
                 Logger.Debug($"FsWebProvider Init: {webAppHelper.ToJson()}");
-
             }
             catch (Exception exp)
             {
@@ -156,46 +159,75 @@ namespace FsWeb.Status.Provider
 
         private void _timer_Elapsed(object sender, ElapsedEventArgs e)
         {
-            var changedItems = new List<IDataItem>();
-            lock (_lockObject)
+            try
             {
-                try
+                if (!_updating)
                 {
-                    foreach (var dataItemSubscription in _dataItemSubscriptions)
+                    _updating = true;
+                    var changedItems = new List<IDataItem>();
+                    lock (_lockObject)
                     {
-                        if (Convert.ToInt32(dataItemSubscription.DesiredMonitoringMode) == 0)
+                        try
                         {
-                            // disabled
-                            continue;
-                        }
-                        // async?
+                            //todo: Use Parallel 
+                            foreach (var dataItemSubscription in _dataItemSubscriptions)
+                            {
+                                if (Convert.ToInt32(dataItemSubscription.DesiredMonitoringMode) == 0)
+                                {
+                                    // disabled
+                                    continue;
+                                }
+                                // async?
+                                //todo: if updating skip it.
+                                if (((FsDashboardItem)dataItemSubscription.DataItem).TimeElapsed)
+                                {
 
-                        if (((FsDashboardItem) dataItemSubscription.DataItem).UpdateData())
-                        {
-                            //todo: need onvalue change property
-                            changedItems.Add(dataItemSubscription.DataItem);
-                        }
-                        //changedItems.Add(dataItemSubscription.DataItem);
-                    }
+                                    if (((FsDashboardItem)dataItemSubscription.DataItem).UpdateData())
+                                    {
+                                        //todo: need onvalue change property
+                                        dataItemSubscription.DataItem.TimeStamp = DateTime.Now;
+                                        changedItems.Add(dataItemSubscription.DataItem);
+                                    }
 
-                    if (_isSuspended == false && _dataItemSubscriptions.Any())
-                    {
-                        if (changedItems.Any())
+                                }
+
+                                //changedItems.Add(dataItemSubscription.DataItem);
+                            }
+
+                            if (_isSuspended == false && _dataItemSubscriptions.Any())
+                            {
+                                if (changedItems.Any())
+                                {
+                                    //Logger.Debug("# of DataChangeItems: " + changedItems.Count);
+                                    // fire the items changed event.
+                                    //Update to db.
+                                    //OnDataItemsChanged(changedItems);
+                                    //all dataitem to update.
+                                    OnDataItemsChanged(changedItems.ToList());
+                                }
+                            }
+                        }
+                        catch (Exception exp)
                         {
-                            //Logger.Debug("# of DataChangeItems: " + changedItems.Count);
-                            // fire the items changed event.
-                            //Update to db.
-                            //OnDataItemsChanged(changedItems);
-                            //all dataitem to update.
-                            OnDataItemsChanged(changedItems.ToList());
+                            Logger.Error("Error Subscription.".Add(exp.Message), exp);
                         }
                     }
                 }
-                catch (Exception exp)
+                else
                 {
-                    Logger.Error("Error Subscription.".Add(exp.Message), exp);
+                    Logger.Debug($"_timer_Elapsed: Provider: {DisplayName} is Updateing");
                 }
             }
+            catch (Exception exp)
+            {
+                _updating = false;
+                Logger.Error($"_timer_Elapsed Error:", exp);
+            }
+            finally
+            {
+                _updating = false;
+            }
+           
         }
 
         public override SResult Connect()
@@ -214,9 +246,7 @@ namespace FsWeb.Status.Provider
 
         public override SResult Disconnect()
         {
-            lock (_lockObject)
-            {
-                try
+            try
                 {
                     //Logger.Debug("Disconnect");
                     LogEvent("Disconnecting");
@@ -260,7 +290,7 @@ namespace FsWeb.Status.Provider
                         exp);
                     return SResult.FromException(Severity.Error, "FSDashboardProvider", "Disconnect", exp);
                 }
-            }
+            
         }
 
         public override SResult Suspend()
@@ -321,8 +351,9 @@ namespace FsWeb.Status.Provider
                 dataItemSubscription.SResult = SResult.Good;
 
                 IDataItem item = new FsDashboardItem(ref webAppHelper, browsePath);
-
+                ((FsDashboardItem)item).UpdateRate = dataItemSubscription.DesiredUpdateRate;
                 dataItemSubscription.DataItem = item;
+                
 
                 // todo: get Subscriptions and update all not by item.
                 _dataItemSubscriptions.Add(dataItemSubscription);

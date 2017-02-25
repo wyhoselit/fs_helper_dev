@@ -17,7 +17,7 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 {
     public class TwmDcmsModule : NancyModule
     {
-        //private static InMemoryCache _cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         
         
@@ -55,6 +55,15 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
                 requestConfig.Fields = requestConfig.Fields ?? "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
                         .Split(",");
+                //var analysisView = _cacheData.GetOrSet(
+                //() =>
+                //{
+                //    return fsDbRepo
+                //     .GetTopNHealthStateAnalysisView(filter)
+                //     ;
+                //},
+                //"twm." + filter.ToJsonNullIgnore(),
+                //_configuration.CacheRepoTime);
 
                 var analysisView = fsDbRepo
                     .GetTopNHealthStateAnalysisView(filter)

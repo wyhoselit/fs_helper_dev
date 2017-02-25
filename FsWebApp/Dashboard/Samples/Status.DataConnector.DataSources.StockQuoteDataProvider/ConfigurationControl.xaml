@@ -6,7 +6,7 @@
              xmlns:res="clr-namespace:Status.Resources.StatusResources;assembly=Status.Resources.StatusResources"
              mc:Ignorable="d"
              d:DesignHeight="333" d:DesignWidth="355">
-    <Grid Background="#FFE2E2E2">
+    <Grid>
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*" />            
