@@ -42,7 +42,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task GetAllConfigurationTest()
+        public void GetAllConfigurationTest()
         {
             var response = _browser.Get(_baseUrl);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -53,7 +53,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task AddScomConfigurationTest()
+        public void AddScomConfigurationTest()
         {
             var config = new SitescopeConnectorConfiguration
             {
@@ -78,7 +78,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task GetConfigurationByIdTest()
+        public void GetConfigurationByIdTest()
         {
 
             var response = _browser.Get(_baseUrl);
@@ -108,7 +108,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task DeleteConfigurationTest()
+        public void DeleteConfigurationTest()
         {
             var response = _browser.Get(_baseUrl);
             var data = response.Body.DeserializeJson<List<SitescopeConnectorConfiguration>>();

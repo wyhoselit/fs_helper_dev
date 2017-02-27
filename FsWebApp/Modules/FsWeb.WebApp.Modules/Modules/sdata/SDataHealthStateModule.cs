@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -44,8 +45,8 @@ namespace FsWeb.WebApp.Modules
             }
             Get["/"] = _ => { return View["index"]; };
 
-            Get["/topNView"] = 
-            Get["/topNstateView"] = _ =>
+            Get["/topNView", true] = 
+            Get["/topNstateView", true] = async (_, ct) =>
             {
                 //var id = _.getid;
                 var filter = this.Bind<FsDbHealthStateFilter>();
@@ -59,8 +60,8 @@ namespace FsWeb.WebApp.Modules
                 var dataItem = new StatusDataItem();
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
-                var stateView = fsDbRepo
-                    .GetFsHealthStateViews(filter)
+                var stateView = (await fsDbRepo
+                    .GetFsHealthStateViewsAsync(filter,ct))
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
                     .ApplySort(requestConfig.Sort);
@@ -109,8 +110,8 @@ namespace FsWeb.WebApp.Modules
                 //    ;
             };
 
-            Get["/topNAnalysisView"] =
-            Get["/topNstateAnalysisView"] = _ =>
+            Get["/topNAnalysisView",true] =
+            Get["/topNstateAnalysisView", true] = async ( _,ct) =>
             {
                 //Bind Request.
                 var filter = this.Bind<FsDbHealthStateFilter>();
@@ -126,8 +127,8 @@ namespace FsWeb.WebApp.Modules
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
 
-                var analysisView = fsDbRepo
-                    .GetTopNHealthStateAnalysisView(filter)
+                var analysisView = await fsDbRepo
+                    .GetTopNHealthStateAnalysisViewAsync(filter,ct)
                     ;
                 var totalCount = analysisView.HealthStateView.Count();
                 requestConfig = requestConfig

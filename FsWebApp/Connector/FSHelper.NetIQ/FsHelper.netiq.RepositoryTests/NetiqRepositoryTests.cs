@@ -74,7 +74,7 @@ namespace FsHelper.Netiq.Repository.Tests
 
 
         [TestMethod()]
-        public async Task GetHealthStateDataViewTest()
+        public void GetHealthStateDataViewTest()
         {
             var allHealthState = _netiqRepo.GetHealthStateDataView();
             Assert.AreNotEqual(0, allHealthState.Count, _netiqRepo.RepoOperationStatus.ToJson());
@@ -89,7 +89,7 @@ namespace FsHelper.Netiq.Repository.Tests
         }
 
         [TestMethod]
-        public async Task CheckHealthStateFilterTest()
+        public void CheckHealthStateFilterTest()
         {
             var allPerf = _netiqRepo.GetPerformanceDataViews();
 
@@ -135,7 +135,7 @@ namespace FsHelper.Netiq.Repository.Tests
         }
 
         [TestMethod]
-        public async Task GetAllPerformanceDataViewsTest()
+        public void GetAllPerformanceDataViewsTest()
         {
             var allPerf = _netiqRepo.GetAllPerformanceDataViewsFromDb;
             Assert.AreNotEqual(0, allPerf.Count);
@@ -153,7 +153,7 @@ namespace FsHelper.Netiq.Repository.Tests
         }
 
         [TestMethod]
-        public async Task GetPerformanceDataViewsTest()
+        public void GetPerformanceDataViewsTest()
         {
             var getPerf = _netiqRepo.GetPerformanceDataViews();
             Assert.AreNotEqual(0, getPerf.Count);
@@ -164,7 +164,7 @@ namespace FsHelper.Netiq.Repository.Tests
         }
 
         [TestMethod]
-        public async Task GetPerformanceDataViewsFilterTest()
+        public void GetPerformanceDataViewsFilterTest()
         {
             var getPerf = _netiqRepo.GetPerformanceDataViews();
             Assert.AreNotEqual(0, getPerf.Count);
@@ -190,7 +190,7 @@ namespace FsHelper.Netiq.Repository.Tests
         }
 
         [TestMethod]
-        public async Task CheckBitwiseTest()
+        public void CheckBitwiseTest()
         {
             var checklist = new List<int>
                                 {

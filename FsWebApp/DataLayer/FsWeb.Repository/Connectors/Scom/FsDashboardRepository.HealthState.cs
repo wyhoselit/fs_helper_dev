@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
@@ -16,23 +17,37 @@ namespace FsWeb.Repository
     {
         public async Task<FsDbHealthStateList> GetAllScomHealthStateAsync()
         {
+            return await GetAllScomHealthStateAsync(new CancellationToken());
+        }
+        public async Task<FsDbHealthStateList> GetAllScomHealthStateAsync(CancellationToken ct)
+        {
             var healthStateList = new FsDbHealthStateList();
-            var allConnectors = _webAppRepo
-                .GetAllScomConnectorConfigurations()
-                .Where(w => w.Active
-                            && w.CollectHealthState
-                )
-                .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                var data = GetScomHealthStateFromSqLite(c);
-                lock (healthStateList)
-                {
-                    healthStateList.AddRange(data);
-                }
-            }));
 
-            return healthStateList;
+            try
+            {
+                 var allConnectors = _webAppRepo
+                    .GetAllScomConnectorConfigurations()
+                    .Where(w => w.Active
+                                && w.CollectHealthState
+                    )
+                    .ToList();
+                await Task.Run(() => Parallel.ForEach(allConnectors, c =>
+                {
+                    var data = GetScomHealthStateFromSqLite(c);
+                    lock (healthStateList)
+                    {
+                        healthStateList.AddRange(data);
+                    }
+                }), ct);
+                ct.ThrowIfCancellationRequested();
+                return healthStateList;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllScomHealthStateAsync: error", exp);
+                return healthStateList;
+            }
+            
         }
 
         public FsDbHealthStateList GetScomHealthStateFromSqLite(ScomConnectorConfiguration config)

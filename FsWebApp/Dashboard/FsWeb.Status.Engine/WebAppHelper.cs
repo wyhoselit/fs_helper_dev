@@ -18,7 +18,7 @@ namespace FsWeb.Status.Engine
 
     #endregion
 
-    public class WebAppHelper
+    public partial class WebAppHelper
     {
         private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
@@ -129,13 +129,8 @@ namespace FsWeb.Status.Engine
                                 result.ToJsonNullIgnore());
                             return result;
                         }
-
-                        if (statusUrl.GetProperty().IsEmpty())
-                        {
-                            return result;
-                        }
-
                         var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
+
 
                         //get RequestValue
                         if (dataItem.IsNull() || dataItem.Value.IsNull() || dataItem.Value.ToString().IsEmpty())
@@ -148,12 +143,31 @@ namespace FsWeb.Status.Engine
                             return result;
                         }
 
+                        var getValue = new OperationStatus { Status = true };
+
+                        if (statusUrl.GetProperty().IsEmpty())
+                        {
+                            //need to convert to array??
+                            //if (thisVal.StartsWith("["))
+                            //{
+                            //    resultArray = thisVal.FromJson<List<object>>()
+                            //        .To2DArray(statusUrl.GetFields());
+                            //}
+                            //if (thisVal.StartsWith("{"))
+                            //{
+                            //    result1DArray = thisVal.To1DArray();
+                            //}
+
+                            getValue.Data = dataItem;
+                            return getValue;
+                        }
+
+
                         var resultDic = dataItem.Value.ParseObjectProperties();
                         var allValue = new List<string>();
                         object[,] resultArray = null;
                         object[] result1DArray = null;
 
-                        var getValue = new OperationStatus {Status = true};
 
                         foreach (var valueKey in statusUrl.GetProperty().Split(","))
                         {

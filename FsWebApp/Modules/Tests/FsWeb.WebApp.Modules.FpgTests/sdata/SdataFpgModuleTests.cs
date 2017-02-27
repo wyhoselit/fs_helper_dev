@@ -125,7 +125,7 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata.Tests
         }
 
         [TestMethod]
-        public async Task DataTableTest()
+        public void DataTableTest()
         {
             //http://stackoverflow.com/questions/25633527/transpose-a-listt-using-c-sharp
             var testList = new List<ErrorDTO>

@@ -35,7 +35,7 @@
         }
 
         [TestMethod]
-        public async Task SaveAddScomConfigurationTest()
+        public void SaveAddScomConfigurationTest()
         {
             var scomConnectorView = new ScomConnectorConfigView();
             scomConnectorView.ScomDbDataSource = ".";
@@ -50,7 +50,7 @@
         }
 
         [TestMethod]
-        public async Task GetAllScomConfigurationTest()
+        public void GetAllScomConfigurationTest()
         {
             var scomConnector = _webAppRepo.GetAllScomConnectorConfigurations();
             Assert.AreNotEqual(0, scomConnector.Count, scomConnector.ToJsonNullIgnore());
@@ -58,7 +58,7 @@
         }
 
         [TestMethod]
-        public async Task SaveUpdateTaskScomConfigurationTest()
+        public void SaveUpdateTaskScomConfigurationTest()
         {
             var scomConnector = _webAppRepo.GetAllScomConnectorConfigurations().FirstOrDefault();
             Console.WriteLine(scomConnector.ToJsonNullIgnore());
@@ -74,7 +74,7 @@
         }
 
         [TestMethod]
-        public async Task GetScomConnectorConfigTest()
+        public void GetScomConnectorConfigTest()
         {
             var configId = 1;
 
@@ -85,7 +85,7 @@
         }
 
         [TestMethod]
-        public async Task DeleteScomConnectorTest()
+        public void DeleteScomConnectorTest()
         {
             var scomConnectorView = new ScomConnectorConfigView
                                         {

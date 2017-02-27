@@ -1,4 +1,5 @@
-﻿using FsWeb.Repository;
+﻿using System.Threading;
+using FsWeb.Repository;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FsWeb.Repository.Tests
@@ -84,7 +85,7 @@ namespace FsWeb.Repository.Tests
         }
 
         [TestMethod]
-        public async Task GetFsDashboardStateTest()
+        public void GetFsDashboardStateTest()
         {
             var stateAnalysisViews = _fsDashboardRepo.GetTopNHealthStateAnalysisView();
 
@@ -93,7 +94,7 @@ namespace FsWeb.Repository.Tests
         }
 
         [TestMethod]
-        public async Task GetFsDbHealthStateListTest()
+        public void GetFsDbHealthStateListTest()
         {
             FsDbHealthStateList stateList = _fsDashboardRepo.GetFsDbHealthStateList(new List<FsDbHealthStateFilter>());
 
@@ -106,7 +107,7 @@ namespace FsWeb.Repository.Tests
         }
 
         [TestMethod]
-        public async Task GetFsHealthStateViewTest()
+        public void GetFsHealthStateViewTest()
         {
             var filters = new List<FsDbHealthStateFilter>();
 
@@ -137,7 +138,7 @@ namespace FsWeb.Repository.Tests
         [TestMethod()]
         public async Task GetAllScomHealthStateTest()
         {
-            var scomHealthState = await _fsDashboardRepo.GetFsDbHealthStateAsync();
+            var scomHealthState = await _fsDashboardRepo.GetFsDbHealthStateAsync(new CancellationToken());
 
             Assert.AreNotEqual(0, scomHealthState.Count);
 

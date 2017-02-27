@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Threading;
 using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper
@@ -20,6 +21,9 @@ namespace Foreshow.Helper
 
         Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false, bool traceLog = false)
             where T : class, new();
+
+        //Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, CancellationToken ct, bool dataChanged = false, bool traceLog = false)
+        //    where T : class, new();
 
         List<CacheInformation> CleanCache(string cacheKey = "");
 

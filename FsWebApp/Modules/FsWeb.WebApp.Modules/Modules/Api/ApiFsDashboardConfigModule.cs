@@ -51,7 +51,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
             };
 
 
-            Post["/", true] = async (x, ctx) =>
+            Post["/"] = x =>
             {
                 //201(created) 400 bad request 500 interal error
 

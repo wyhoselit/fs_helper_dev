@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Timers;
 using Foreshow.Helper;
 using FsWeb.Status.Engine;
@@ -62,7 +63,13 @@ namespace FsWeb.Status.Provider
         ///     The m_ worker thread.
         /// </summary>
         private Thread m_WorkerThread;
+        //https://msdn.microsoft.com/en-us/library/dd537607(v=vs.110).aspx
+        //http://stackoverflow.com/questions/15067865/how-to-use-the-cancellationtoken-property
+        //private CancellationToken cancelToken = new CancellationToken();
+        // Create the token source.
+        CancellationTokenSource cts = new CancellationTokenSource();
 
+        //https://binary-studio.com/2015/10/23/task-cancellation-in-c-and-things-you-should-know-about-it/
         private WebAppHelper webAppHelper;
 
         /// <summary>
@@ -84,6 +91,7 @@ namespace FsWeb.Status.Provider
             {
                 Logger.Debug("Init Error", exp);
             }
+            
 
             PropertyChanged += FsWebProvider_PropertyChanged;
             _timer.Elapsed += _timer_Elapsed;
@@ -169,30 +177,40 @@ namespace FsWeb.Status.Provider
                     {
                         try
                         {
-                            //todo: Use Parallel 
-                            foreach (var dataItemSubscription in _dataItemSubscriptions)
+                            //await Task.Run(() => Parallel.ForEach(allConnectors, c =>
+                            //{
+                            //    var data = GetNetIQPerformanceFromSqLite(c);
+                            //    lock (perfList)
+                            //    {
+                            //        perfList.AddRange(data);
+                            //    }
+                            //}));
+
+                            //var tasks = _dataItemSubscriptions.Select(async s =>
+                            //{
+                            //    if (await UpdateDataAsync(s, cts.Token))
+                            //    {
+                            //        //todo: need onvalue change property
+                            //        s.DataItem.TimeStamp = DateTime.Now;
+                            //        changedItems.Add(s.DataItem);
+                            //    }
+                            //});
+                            //Task.WhenAll(tasks);
+
+                            Parallel.ForEach(_dataItemSubscriptions, s =>
                             {
-                                if (Convert.ToInt32(dataItemSubscription.DesiredMonitoringMode) == 0)
+                                //Logger.Debug($"_timer_Elapsed: threadId={Thread.CurrentThread.ManagedThreadId} "); ;
+                                if (UpdateData(s))
                                 {
-                                    // disabled
-                                    continue;
-                                }
-                                // async?
-                                //todo: if updating skip it.
-                                if (((FsDashboardItem)dataItemSubscription.DataItem).TimeElapsed)
-                                {
-
-                                    if (((FsDashboardItem)dataItemSubscription.DataItem).UpdateData())
+                                    //todo: need onvalue change property
+                                    s.DataItem.TimeStamp = DateTime.Now;
+                                    lock (changedItems)
                                     {
-                                        //todo: need onvalue change property
-                                        dataItemSubscription.DataItem.TimeStamp = DateTime.Now;
-                                        changedItems.Add(dataItemSubscription.DataItem);
+                                        changedItems.Add(s.DataItem);
                                     }
-
                                 }
 
-                                //changedItems.Add(dataItemSubscription.DataItem);
-                            }
+                            });
 
                             if (_isSuspended == false && _dataItemSubscriptions.Any())
                             {
@@ -215,7 +233,7 @@ namespace FsWeb.Status.Provider
                 }
                 else
                 {
-                    Logger.Debug($"_timer_Elapsed: Provider: {DisplayName} is Updateing");
+                    Logger.Debug($"_timer_Elapsed: Provider: {DisplayName} is Updating");
                 }
             }
             catch (Exception exp)
@@ -229,6 +247,40 @@ namespace FsWeb.Status.Provider
             }
            
         }
+
+        private bool UpdateData(DataItemSubscription s)
+        {
+            if (Convert.ToInt32(s.DesiredMonitoringMode) == 0)
+            {
+                // disabled
+                return false;
+            }
+            // async?
+            //todo: if updating skip it.
+            if (((FsDashboardItem)s.DataItem).TimeElapsed)
+            {
+                //Logger.Debug($"UpdateData: {s.DataItem.Id}");
+                return ((FsDashboardItem)s.DataItem).UpdateData();
+            }
+            return false;
+        }
+
+        //private async Task<bool> UpdateDataAsync(DataItemSubscription s, CancellationToken ct)
+        //{
+        //    if (Convert.ToInt32(s.DesiredMonitoringMode) == 0)
+        //    {
+        //        // disabled
+        //        return false;
+        //    }
+        //    // async?
+        //    //todo: if updating skip it.
+        //    if (((FsDashboardItem)s.DataItem).TimeElapsed)
+        //    {
+        //        //Logger.Debug($"UpdateData: {s.DataItem.Id}");
+        //        return await ((FsDashboardItem)s.DataItem).UpdateDataAsync(ct);
+        //    }
+        //    return false;
+        //}
 
         public override SResult Connect()
         {
@@ -251,6 +303,7 @@ namespace FsWeb.Status.Provider
                     //Logger.Debug("Disconnect");
                     LogEvent("Disconnecting");
                     IsConnected = false;
+                    //cts.Cancel();
                     _timer.Stop();
                     try
                     {
@@ -266,11 +319,11 @@ namespace FsWeb.Status.Provider
                     try
                     {
                         var items = _dataItemSubscriptions.ToArray<DataItemSubscription>();
-
-                        foreach (var item in items)
+                        Parallel.ForEach(items, item =>
                         {
                             _dataItemSubscriptions.Remove(item);
-                        }
+                        });
+                        
                     }
                     catch (Exception exp)
                     {
@@ -362,24 +415,25 @@ namespace FsWeb.Status.Provider
                 //((FsDashboardItem) item).UpdateData();
             }
 
-            if (itemSubscriptions.Any())
-            {
-                //Logger.Debug("first Time update " + itemSubscriptions.Count);
-                // fire the items changed event.
-                //Update to db.
-                //Logger.Debug(itemSubscriptions.ToJson());
-                //OnDataItemsChanged(itemSubscriptions.Select(s => s.DataItem).ToList());
-            }
+            //if (itemSubscriptions.Any())
+            //{
+            //    //Logger.Debug("first Time update " + itemSubscriptions.Count);
+            //    // fire the items changed event.
+            //    //Update to db.
+            //    //Logger.Debug(itemSubscriptions.ToJson());
+            //    //OnDataItemsChanged(itemSubscriptions.Select(s => s.DataItem).ToList());
+            //}
 
             return SResult.Good;
         }
 
         public override SResult UnSubscribe(List<DataItemSubscription> itemSubscriptions)
         {
-            foreach (var dataItemSubscription in itemSubscriptions)
+            Parallel.ForEach(itemSubscriptions, dataItem =>
             {
-                _dataItemSubscriptions.Remove(dataItemSubscription);
-            }
+                _dataItemSubscriptions.Remove(dataItem);
+            });
+            
 
             return SResult.Good;
         }

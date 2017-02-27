@@ -21,7 +21,7 @@ namespace FsWeb.Repository.Tests
         }
 
         [TestMethod]
-        public async Task GetFsDashboardConfigTest()
+        public void GetFsDashboardConfigTest()
         {
             var config = _webAppRepo.GetFsDashboardConfigCache();
             foreach (var keylist in config)

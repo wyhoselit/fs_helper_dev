@@ -55,7 +55,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task GetPropertyTest()
+        public void GetPropertyTest()
         {
             var response = _browser.Get(
                 _baseUrl+"/Property",
@@ -69,7 +69,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
 
 
         [TestMethod]
-        public async Task GetPerformanceListTest()
+        public void GetPerformanceListTest()
         {
             var response = _browser.Get(_baseUrl , with =>
             {
@@ -93,7 +93,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task GetPerformanceListFilterTest()
+        public void GetPerformanceListFilterTest()
         {
             var response = _browser.Get(_baseUrl, with =>
             {
@@ -121,7 +121,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
 
 
         [TestMethod]
-        public async Task GetPerformanceListFilterNotFoundTest()
+        public void GetPerformanceListFilterNotFoundTest()
         {
             var response = _browser.Get(_baseUrl, with =>
             {
@@ -147,7 +147,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
 
 
         [TestMethod]
-        public async Task GetPerformanceListSearchFilterTest()
+        public void GetPerformanceListSearchFilterTest()
         {
             var response = _browser.Get(_baseUrl, with =>
             {
@@ -172,7 +172,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task GetPerformanceListSearchNotFilterTest()
+        public void GetPerformanceListSearchNotFilterTest()
         {
             var response = _browser.Get(_baseUrl, with =>
             {
@@ -197,7 +197,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task GetPerformanceListReplaceTest()
+        public void GetPerformanceListReplaceTest()
         {
             var response = _browser.Get(_baseUrl, with =>
             {
@@ -225,7 +225,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
 
 
         [TestMethod]
-        public async Task GetPropListTest()
+        public void GetPropListTest()
         {
             var response = _browser.Get( _baseUrl + "/field/ObjectName", with =>
             {
@@ -246,7 +246,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task GetPropListSearchTest()
+        public void GetPropListSearchTest()
         {
             var response = _browser.Get(_baseUrl + "/field/ObjectName/Network", with =>
             {
@@ -266,7 +266,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task GetPropGroupListTest()
+        public void GetPropGroupListTest()
         {
             var response = _browser.Get(_baseUrl + "/field/group", with =>
             {
@@ -286,7 +286,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
         }
 
         [TestMethod]
-        public async Task GetPropGroupListSearchTest()
+        public void GetPropGroupListSearchTest()
         {
             var response = _browser.Get(_baseUrl + "/field/group/sql", with =>
             {
@@ -305,7 +305,7 @@ namespace FsWeb.WebApp.Modules.Api.Tests
             Console.WriteLine(dataItem.ToJsonNullIgnore());
         }
         [TestMethod]
-        public async Task GetUrlTest()
+        public void GetUrlTest()
         {
             var response = _browser.Get(_baseUrl+ "/urlTest" , with =>
             {

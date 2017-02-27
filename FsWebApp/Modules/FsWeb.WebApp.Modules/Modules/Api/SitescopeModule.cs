@@ -22,11 +22,11 @@ namespace FsWeb.WebApp.Modules.Modules.Api
 
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private static bool _menuAdded;
+        //private static bool _menuAdded;
 
         static SitescopeModule()
         {
-            _menuAdded = false;
+            //_menuAdded = false;
         }
 
         public SitescopeModule(IWebAppRepository webAppRepo)
@@ -40,7 +40,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
             //}
             Get["/"] = _ => { return Response.AsJson(webAppRepo.GetAllSitescopeConnectorConfigurations()); };
 
-            Post["/", true] = async (x, ctx) =>
+            Post["/"] = x =>
             {
                 try
                 {

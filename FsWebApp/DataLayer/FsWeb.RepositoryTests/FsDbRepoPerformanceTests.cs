@@ -99,7 +99,7 @@
         } //TestInit
 
         [TestMethod]
-        public async Task GetFsDashboardPerfTest()
+        public void GetFsDashboardPerfTest()
         {
             var perfAnalysisView = _fsDashboardRepo.GetFsPerformanceViews();
 
@@ -130,7 +130,7 @@
         }
 
         [TestMethod]
-        public async Task GetFsDashboardWinrtPerfTest()
+        public void GetFsDashboardWinrtPerfTest()
         {
             var filter = new FsDbPerformanceFilter { MonitorName = "WINRT.*Availability" };
 
@@ -227,7 +227,7 @@
         }
 
         [TestMethod]
-        public async Task GetFsDashboardPerfFiltersTest()
+        public void GetFsDashboardPerfFiltersTest()
         {
             var filters = new List<FsDbPerformanceFilter>
                               {
@@ -249,7 +249,7 @@
         }
 
         [TestMethod]
-        public async Task GetFsDashboardPerfFiltersQuoteTest()
+        public void GetFsDashboardPerfFiltersQuoteTest()
         {
             var filters = new List<FsDbPerformanceFilter>
                               {
@@ -271,7 +271,7 @@
         }
 
         [TestMethod]
-        public async Task GetFsDashboardPerfFsDashboardFiltersTest()
+        public void GetFsDashboardPerfFsDashboardFiltersTest()
         {
             var filters = new List<FsDbPerformanceFilter>
                               {
@@ -299,7 +299,7 @@
         }
 
         [TestMethod]
-        public async Task GetFsDashboardPerfNotFiltersTest()
+        public void GetFsDashboardPerfNotFiltersTest()
         {
             var filters = new List<FsDbPerformanceFilter>
                               {
@@ -327,7 +327,7 @@
         }
 
         [TestMethod]
-        public async Task ApplyFormulaTest()
+        public void ApplyFormulaTest()
         {
             var filters = new List<FsDbPerformanceFilter>
                               {

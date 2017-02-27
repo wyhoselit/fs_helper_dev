@@ -39,7 +39,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
             }
             Get["/"] = _ => { return Response.AsJson(webAppRepo.GetAllScomConnectorConfigurations()); };
 
-            Post["/", true] = async (x, ctx) =>
+            Post["/"] = x =>
             {
                 try
                 {

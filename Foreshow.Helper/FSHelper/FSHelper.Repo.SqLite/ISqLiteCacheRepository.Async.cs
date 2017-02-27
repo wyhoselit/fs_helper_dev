@@ -1,4 +1,6 @@
-﻿namespace FSHelper.Repo.SqLite
+﻿using System.Threading;
+
+namespace FSHelper.Repo.SqLite
 {
     #region
 
@@ -25,5 +27,21 @@
         Task<List<CacheHistory>> GetAllCacheHistoriesAsync();
 
         Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache();
+
+        Task<List<CacheHistory>> GetAllCacheHistoriesAsync(CancellationToken ct);
+
+        Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache(CancellationToken ct);
+
+        Task<T> GetAsync<T>(
+            Func<Task<T>> getItemCallback,
+            object dependsOn,
+            TimeSpan duration,
+            CancellationToken ct,
+            bool dataChanged = false) where T : class, new();
+
+        Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback,
+            object dependsOn,
+            TimeSpan duration,
+            CancellationToken ct) where T : class, new();
     }
 }

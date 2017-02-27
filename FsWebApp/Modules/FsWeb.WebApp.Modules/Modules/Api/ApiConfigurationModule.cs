@@ -48,7 +48,7 @@ namespace FsWeb.WebApp.Modules.Api
                     ;
             };
 
-            Put["/", true] = async (x, ctx) =>
+            Put["/"] =x =>
             {
                 Logger.Debug("Call put  Json");
                 try

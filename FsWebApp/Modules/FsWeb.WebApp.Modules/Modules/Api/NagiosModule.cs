@@ -49,7 +49,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
 
             Get["/"] = _ => { return Response.AsJson(webAppRepo.GetAllNagiosConfigs()); };
 
-            Post["/", true] = async (x, ctx) =>
+            Post["/"] = x =>
                 {
                     try
                     {
@@ -132,7 +132,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                     var statusCode = deleteStatus.Status ? HttpStatusCode.OK : HttpStatusCode.InternalServerError;
                     return Response.AsJson(deleteStatus, statusCode);
                 };
-            Delete["/", true] = async (x, ctx) =>
+            Delete["/"] = x =>
             {
                     try
                     {

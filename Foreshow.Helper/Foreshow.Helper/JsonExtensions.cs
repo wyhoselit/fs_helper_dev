@@ -263,7 +263,8 @@ namespace Foreshow.Helper
             }
             catch (Exception ex)
             {
-                throw;
+                Logger.Error($"ParseJsonArray: Error", ex);
+                return null;
             }
 
             return jsonKeyValues;

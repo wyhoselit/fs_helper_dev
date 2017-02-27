@@ -19,18 +19,20 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
 
         public SDataDebugModule() : base("/sdata/debug")
         {
-            Get["delay"] =
-            Get["delay/{dsec:int}"]  = _ =>
-            {
-                var dsec = _.dsec;
+            //http://blog.jonathanchannon.com/2013/08/24/async-route-handling-with-nancy/
+            //async(parameter, cancallationtoken)
+            Get["delay", true] =
+            Get["delay/{dsec:int}", true] = async (x, ct) =>
+            {   
+                var dsec = x.dsec;
 
                 if(dsec == null)
                 {
                     dsec = 10;
                 }
                 var message = $"Debug Delay: {dsec} sec ({DateTime.Now.ToString("HH:mm:ss")} - ";
-                Thread.Sleep((int)TimeSpan.FromSeconds(dsec).TotalMilliseconds);
-                //Task.Delay(TimeSpan.FromSeconds(delaysec));
+                //Thread.Sleep((int)TimeSpan.FromSeconds(dsec).TotalMilliseconds);
+                await Task.Delay(TimeSpan.FromSeconds(dsec));
                 message += DateTime.Now.ToString("HH:mm:ss") + ")";
                 var dataItem = new StatusDataItem();
                 dataItem.Value =

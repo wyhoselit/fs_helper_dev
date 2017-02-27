@@ -11,7 +11,7 @@ namespace FsWeb.Repository
         private readonly SemaphoreSlim semaphoreSlimHealthState = new SemaphoreSlim(1);
         private FsDbHealthStateList _lastFsDbHealthStateList = new FsDbHealthStateList();
 
-        public async Task<FsDbHealthStateList> GetFsDbHealthStateAsync()
+        public async Task<FsDbHealthStateList> GetFsDbHealthStateAsync(CancellationToken ct)
         {
             return await _cacheData.GetAsync(
                 async () =>
@@ -20,14 +20,14 @@ namespace FsWeb.Repository
                     {
                         var allHealthState = new FsDbHealthStateList();
 
-                        var scomHealthState =  GetAllScomHealthStateAsync();
+                        var scomHealthState =  GetAllScomHealthStateAsync(ct);
                         var netiqHealthState = GetAllNetIQHealthStateAsync();
                         var nagiosHealthState = GetAllNagiosHealthStateAsync();
 
                        await Task.WhenAll(scomHealthState,
                                                     netiqHealthState,
                                                     nagiosHealthState);
-
+                        ct.ThrowIfCancellationRequested();
                         allHealthState.AddRange(scomHealthState.Result);
                         allHealthState.AddRange(netiqHealthState.Result);
                         allHealthState.AddRange(nagiosHealthState.Result);
@@ -44,18 +44,33 @@ namespace FsWeb.Repository
                 },
                 "AllFsDbHealthStateList",
                 TimeSpan.FromSeconds(10)
+                //,ct
                 ) ?? _lastFsDbHealthStateList;
         }
 
         public async Task UpdateFsDbHealthStateAsync()
         {
-            var scomTask =  UpdateAllScomHealthStateAsync();
-            var netiqTask = UpdateAllNetIqHealthStateAsync();
-            var nagiosTask = UpdateAllNetIQPerformanceAsync();
+            await UpdateFsDbHealthStateAsync(new CancellationToken());
+        }
+        public async Task UpdateFsDbHealthStateAsync(CancellationToken ct)
+        {
+            try
+            {
+                var scomTask = UpdateAllScomHealthStateAsync();
+                var netiqTask = UpdateAllNetIqHealthStateAsync();
+                var nagiosTask = UpdateAllNetIQPerformanceAsync();
 
-            await Task.WhenAll(scomTask,
-                netiqTask,
-                nagiosTask);
+                await Task.WhenAll(scomTask,
+                    netiqTask,
+                    nagiosTask);
+                ct.ThrowIfCancellationRequested();
+            }
+            catch (Exception ex) 
+            {
+                Logger.Error("UpdateFsDbHealthStateAsync: Error", ex);
+            }
+           
+
 
         }
     }

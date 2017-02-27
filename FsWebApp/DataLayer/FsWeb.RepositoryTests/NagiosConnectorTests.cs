@@ -30,7 +30,7 @@ namespace FsWeb.RepositoryTests
         }
 
         [TestMethod()]
-        public async Task SaveNagiosConfigurationTest()
+        public void SaveNagiosConfigurationTest()
         {
             //var nagiosConnector = new NagiosConnectorConfiguration();
             //nagiosConnector.MysqlDatabase = "nagios";
@@ -63,7 +63,7 @@ namespace FsWeb.RepositoryTests
         }
 
         [TestMethod()]
-        public async Task UpdateNagiosConfigurationTest()
+        public void UpdateNagiosConfigurationTest()
         {
             var data = _webAppRepo.GetAllNagiosConfigs().FirstOrDefault();
             Console.WriteLine(data.ToJsonNullIgnore());
@@ -81,7 +81,7 @@ namespace FsWeb.RepositoryTests
         }
 
         [TestMethod()]
-        public async Task DeleteNagiosConfigurationTest()
+        public void DeleteNagiosConfigurationTest()
         {
             var lastConfig = _webAppRepo.GetAllNagiosConfigs().Last();
             
@@ -93,7 +93,7 @@ namespace FsWeb.RepositoryTests
         }
 
         [TestMethod()]
-        public async Task  GetAllNagiosConfigsTest()
+        public void  GetAllNagiosConfigsTest()
         {
             var nagiosConfigs = _webAppRepo.GetAllNagiosConfigs();
 
@@ -104,7 +104,7 @@ namespace FsWeb.RepositoryTests
         }
 
         [TestMethod()]
-        public async Task GetNagiosConfigTest()
+        public void GetNagiosConfigTest()
         {
             var nagiosConfig = _webAppRepo.GetNagiosConfig(1);
             Assert.AreNotEqual(null, nagiosConfig);
@@ -112,7 +112,7 @@ namespace FsWeb.RepositoryTests
         }
 
         [TestMethod()]
-        public async Task GetNagiosConfigConnectionTest()
+        public void GetNagiosConfigConnectionTest()
         {
             var nagiosConfig = _webAppRepo.GetNagiosConfigConnectionState(1);
             Assert.AreNotEqual(false, nagiosConfig.Status, nagiosConfig.ToJson());

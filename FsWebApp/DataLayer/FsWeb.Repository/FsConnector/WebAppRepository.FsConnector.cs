@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Foreshow.Helper;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Repository.FsConnector;
 
@@ -24,7 +25,7 @@ namespace FsWeb.Repository
 
             var stateView = new FsConnectorStateView(fsConnectorInfos) {FsWebVersion = Version.ToString()};
 
-
+            //Logger.Debug($"GetFsConnectorStateView: {stateView.ToJson()}");
             return stateView;
         }
     }

@@ -43,7 +43,7 @@
         }
 
         [TestMethod]
-        public async Task Test_Get_Configuration()
+        public void Test_Get_Configuration()
         {
             var response = _browser.Get("/api/config");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -53,7 +53,7 @@
         }
 
         [TestMethod]
-        public async Task SaveWebAppRepositoryConfigTest()
+        public void SaveWebAppRepositoryConfigTest()
         {
             var response = _browser.Get("/api/config");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -77,7 +77,7 @@
         }
 
         [TestMethod]
-        public async Task SaveWebAppRepositoryConfigErrorTest()
+        public void SaveWebAppRepositoryConfigErrorTest()
         {
             var saved = _browser.Put("/api/config", with => { with.JsonBody<object>(new { DbCacheMinute = "aa" }); });
 

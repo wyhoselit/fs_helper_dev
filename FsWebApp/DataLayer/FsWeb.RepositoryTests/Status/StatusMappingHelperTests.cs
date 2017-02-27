@@ -37,7 +37,7 @@ namespace FsWeb.Repository.Status.Tests
         public void TopNHealthStateAnalysisViewMappingTest()
         {
             var assetPath = "Objects/User View/NagiosData";
-            var saveFolder = @"E:\Projects\FSDashboard\TStarTelDashboard\Mapping";
+            //var saveFolder = @"E:\Projects\FSDashboard\TStarTelDashboard\Mapping";
             var helper = new StatusMappingHelper();
             var mapping = helper.TopNHealthStateAnalysisViewMapping(
                 assetPath + "/TopNAnalysis/XWSService/",
@@ -153,7 +153,7 @@ namespace FsWeb.Repository.Status.Tests
         }
 
         [TestMethod]
-        public async Task TopNPerformanceProperty()
+        public void TopNPerformanceProperty()
         {
             var perfAnalysis = new TopNPerfAnalysisView();
             perfAnalysis.HealthStateView.Add(new FsHealthStateView());
@@ -176,7 +176,7 @@ namespace FsWeb.Repository.Status.Tests
         }
 
         [TestMethod]
-        public async Task TopExportList()
+        public void TopExportList()
         {
             var helper = new StatusMappingHelper();
             var replacePath = new Dictionary<string, string>();

@@ -30,7 +30,7 @@ namespace FsWeb.RepositoryTests
 
 
         //[TestMethod]
-        //public async Task ConfigMapperTest()
+        //public void ConfigMapperTest()
         //{
 
         //    var config = new SiteScopeConfiguration();
@@ -52,7 +52,7 @@ namespace FsWeb.RepositoryTests
         //}
 
         [TestMethod]
-        public async Task SaveAddConfigurationTest()
+        public void SaveAddConfigurationTest()
         {
 
             var config = new SitescopeConnectorConfigView();
@@ -70,12 +70,12 @@ namespace FsWeb.RepositoryTests
 
 
         [TestMethod]
-        public async Task GetAllConfigurationTest()
+        public void GetAllConfigurationTest()
         {
             var configs = _webAppRepo.GetAllSitescopeConnectorConfigurations();
 			if(configs.Count < 1)
 			{
-               await  SaveAddConfigurationTest();
+                SaveAddConfigurationTest();
                 configs = _webAppRepo.GetAllSitescopeConnectorConfigurations();
             }
             Assert.AreNotEqual(0, configs.Count, configs.ToJsonNullIgnore());
@@ -83,12 +83,12 @@ namespace FsWeb.RepositoryTests
         }
 
         [TestMethod]
-        public async Task SaveUpdateTaskConfigurationTest()
+        public void SaveUpdateTaskConfigurationTest()
         {
             var configs = _webAppRepo.GetAllSitescopeConnectorConfigurations();
 			if(configs.Count < 1)
 			{
-                await SaveAddConfigurationTest();
+                SaveAddConfigurationTest();
                 configs = _webAppRepo.GetAllSitescopeConnectorConfigurations();
 			}
 			Assert.AreNotEqual(0, configs.Count, configs.ToJsonNullIgnore());
@@ -107,12 +107,12 @@ namespace FsWeb.RepositoryTests
         }
 
         [TestMethod]
-        public async Task GetConnectorConfigTest()
+        public void GetConnectorConfigTest()
         {
             var configs = _webAppRepo.GetAllSitescopeConnectorConfigurations();
             if (configs.Count < 1)
             {
-                await SaveAddConfigurationTest();
+                SaveAddConfigurationTest();
                 configs = _webAppRepo.GetAllSitescopeConnectorConfigurations();
             }
 
@@ -125,7 +125,7 @@ namespace FsWeb.RepositoryTests
         }
 
         [TestMethod]
-        public async Task DeleteConnectorTest()
+        public void DeleteConnectorTest()
         {
             var config = new SitescopeConnectorConfigView();
             config.Server = "http://testfordelete";

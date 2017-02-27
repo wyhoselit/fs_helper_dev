@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using Foreshow.Helper;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Repository;
@@ -29,16 +30,27 @@ namespace FsWeb.WebApp.Modules
 
         private dynamic GetFsConnectorState(IWebAppRepository webAppRepo)
         {
-            var requestConfig = this.Bind<ApiRequestConfig>();
-            requestConfig.Sort = requestConfig.Sort ?? "-active,-stopped,-numberOfRetry,-lastUpdateTime";
+            try
+            {
+                var requestConfig = this.Bind<ApiRequestConfig>();
+                requestConfig.Sort = requestConfig.Sort ?? "-active,-stopped,-numberOfRetry,-lastUpdateTime";
 
-            var fsState = webAppRepo.GetFsConnectorStateView();
-            fsState.ConnectorInfos = fsState.ConnectorInfos.AsQueryable().ApplySort(requestConfig.Sort).ToList();
+                var fsState = webAppRepo.GetFsConnectorStateView();
 
-            return Negotiate
-                .WithView("index")
-                .WithModel(fsState)
-                .OrPartial(fsState);
+                fsState.ConnectorInfos = fsState.ConnectorInfos?.AsQueryable().ApplySort(requestConfig.Sort).ToList();
+
+                return Negotiate
+                    .WithView("index")
+                    .WithModel(fsState)
+                    .OrPartial(fsState);
+            }
+            catch (Exception exp)
+            {
+                var err = (Response)$"Error: {exp.Message}\n";
+                err.StatusCode = HttpStatusCode.InternalServerError;
+                return err;
+            }
+            
         }
     }
 }

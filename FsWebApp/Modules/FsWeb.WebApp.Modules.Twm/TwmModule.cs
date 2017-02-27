@@ -88,7 +88,7 @@ namespace FsWeb.WebApp.Modules.Twm
                 return Response.AsJson(config, stateCode);
             };
 
-            Post["/repoConfig", true] = async (x, ctx) =>
+            Post["/repoConfig"] = x=>
             {
                 //201(created) 400 bad request 500 interal error
 
@@ -146,7 +146,7 @@ namespace FsWeb.WebApp.Modules.Twm
             
             };
 
-            Post["/dcmssave", true] = async (x, ctx) =>
+            Post["/dcmssave"] = x =>
             {
                 try
                 {

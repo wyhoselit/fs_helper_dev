@@ -52,7 +52,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNstateAnalysisViewTest()
+        public void GettopNstateAnalysisViewTest()
         {
             var response = _browser.Get("/sdata/healthstate/topNstateAnalysisView");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -72,7 +72,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNstateAnalysisViewSortByTest()
+        public void GettopNstateAnalysisViewSortByTest()
         {
             var response = _browser.Get("/sdata/healthstate/topNstateAnalysisView", with =>
             {

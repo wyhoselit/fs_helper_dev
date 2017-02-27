@@ -49,26 +49,32 @@
   <ItemGroup>
     <Reference Include="Opc.Ua.Core, Version=1.1.333.0, Culture=neutral, PublicKeyToken=78aea80f6827b5ab, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Build\3rdParty\Lib\Opc.Ua.Core.dll</HintPath>
+      <HintPath>..\..\Status.Libs.4-2\Opc.Ua.Core.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Status.Common.Diagnostics, Version=1.0.0.0, Culture=neutral, PublicKeyToken=4bdd00f82a42bd5c, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Build\bin\Common\Diagnostics\Status.Common.Diagnostics.dll</HintPath>
+      <HintPath>..\..\Status.Libs.4-2\Status.Common.Diagnostics.dll</HintPath>
       <Private>False</Private>
+    </Reference>
+    <Reference Include="Status.DataConnector.Common">
+      <HintPath>..\..\Status.Libs.4-2\Status.DataConnector.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.DataConnector.Interfaces">
+      <HintPath>..\..\Status.Libs.4-2\Status.DataConnector.Interfaces.dll</HintPath>
     </Reference>
     <Reference Include="Status.Resources.CommonResources, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Build\Bin\Resources\CommonResources\Status.Resources.CommonResources.dll</HintPath>
+      <HintPath>..\..\Status.Libs.4-2\Status.Resources.CommonResources.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Status.Resources.StatusResources, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Build\Bin\Resources\StatusResources\Status.Resources.StatusResources.dll</HintPath>
+      <HintPath>..\..\Status.Libs.4-2\Status.Resources.StatusResources.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Status.StatusServer.Common">
-      <HintPath>..\..\..\Build\Bin\StatusServer\Common\Status.StatusServer.Common.dll</HintPath>
+      <HintPath>..\..\Status.Libs.4-2\Status.StatusServer.Common.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.Composition" />
@@ -127,18 +133,6 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <AppDesigner Include="Properties\" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\Status.DataConnector.Common\Status.DataConnector.Common.csproj">
-      <Project>{6239394f-4ca3-457c-8aa1-73a2b8c88d18}</Project>
-      <Name>Status.DataConnector.Common</Name>
-      <Private>False</Private>
-    </ProjectReference>
-    <ProjectReference Include="..\..\Status.DataConnector.Interfaces\Status.DataConnector.Interfaces.csproj">
-      <Project>{13d06f91-5487-4948-b590-029f7997b217}</Project>
-      <Name>Status.DataConnector.Interfaces</Name>
-      <Private>False</Private>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

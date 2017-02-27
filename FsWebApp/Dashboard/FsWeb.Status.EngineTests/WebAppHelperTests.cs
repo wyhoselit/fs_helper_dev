@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model.ViewModel;
@@ -24,13 +25,13 @@ namespace FsWeb.Status.Engine.Tests
 
         }
         [TestMethod()]
-        public async Task WebAppHelperConnectionTest()
+        public void WebAppHelperConnectionTest()
         {
             Assert.AreEqual(true, _webHelper.CanConnect, _webHelper.BaseUrl + "Cannot connect");
         }
 
         [TestMethod]
-        public async Task GetTopNstateAnalysisViewTest()
+        public void GetTopNstateAnalysisViewTest()
         {
             var healthStateview = "/sdata/healthstate/topNstateAnalysisView/healthStateView_2.displayName";
             //healthStateview +=
@@ -47,7 +48,7 @@ namespace FsWeb.Status.Engine.Tests
 
         }
         [TestMethod]
-        public async Task GetTopNPerfAnalysisViewTest()
+        public void GetTopNPerfAnalysisViewTest()
         {
             var perfAnalysisView = "/sdata/performance/topNPerfAnalysisView/PerformanceView_0.DisplayName";
             //healthStateview +=
@@ -66,22 +67,22 @@ namespace FsWeb.Status.Engine.Tests
         }
 
         [TestMethod]
-        public async Task GetTopNPerfAnalysisViewSingleSummaryTest()
+        public void GetTopNPerfAnalysisViewSingleSummaryTest()
         {
             var perfValueAvg = "/sdata/performance/topNPerfAnalysisView/analysisValue.avg";
-                //healthStateview +=
-                //    "?title=eStore ?梢?隞蝟餌絞&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
+            //healthStateview +=
+            //    "?title=eStore ?梢?隞蝟餌絞&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
 
-                var opStaus = _webHelper.GetData(perfValueAvg);
-                Assert.AreEqual(true, opStaus.Status);
-                Console.WriteLine(opStaus.Data.ToJson());
-                var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
+            var opStaus = _webHelper.GetData(perfValueAvg);
+            Assert.AreEqual(true, opStaus.Status);
+            Console.WriteLine(opStaus.Data.ToJson());
+            var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
 
-                Console.WriteLine(dataitem.DisplayName);
-                Console.WriteLine(dataitem.Value);
-                Console.WriteLine(dataitem.TimeStamp);
+            Console.WriteLine(dataitem.DisplayName);
+            Console.WriteLine(dataitem.Value);
+            Console.WriteLine(dataitem.TimeStamp);
 
-         }
+        }
 
         [TestMethod()]
         public void GetTopNPerfAnalysisViewGetDataTest()
@@ -229,7 +230,7 @@ namespace FsWeb.Status.Engine.Tests
         }
 
         [TestMethod]
-        public async Task JsonToCsvHelperTest()
+        public void JsonToCsvHelperTest()
         {
             var perfAnalysisView = "/sdata/performance/topNPerfAnalysisView";
             perfAnalysisView = "/sdata/performance/topNPerfView";
@@ -243,10 +244,10 @@ namespace FsWeb.Status.Engine.Tests
             var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
 
             var token = JToken.Parse(dataitem.Value.ToJson());
-            if(token is JArray)
+            if (token is JArray)
             {
                 Console.WriteLine("is Array.");
-                
+
             }
             else
             {
@@ -285,8 +286,25 @@ namespace FsWeb.Status.Engine.Tests
 
                 Console.WriteLine(csv);
             }
-            
+
         }
 
+        [TestMethod()]
+        public async Task GetDataAsyncTest()
+        {
+            var perfAnalysisView = "/fsconnector.json";
+            //healthStateview +=
+            //    "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
+            //perfAnalysisView += @"?title=Freespace To Usage&objectName=""Free+Space+\(%\)""&formula=100-v&replace=.*\|(.*)||$1&replace=(.*?)\..*||$1";
+
+            var opStaus = await _webHelper.GetDataAsync(perfAnalysisView, new CancellationToken());
+            Assert.AreEqual(true, opStaus.Status);
+            Console.WriteLine(opStaus.Data.ToJson());
+            var dataitem = opStaus.Data.ToString().FromJson<StatusDataItem>();
+
+            Console.WriteLine(dataitem.DisplayName);
+            Console.WriteLine(dataitem.Value);
+            Console.WriteLine(dataitem.TimeStamp);
+        }
     }
 }

@@ -47,7 +47,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GetAllNagiosConfigurationTest()
+        public void GetAllNagiosConfigurationTest()
         {
             
             var response = _browser.Get("/api/config/nagios");
@@ -58,7 +58,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task CheckNagiosConfigurationTest()
+        public void CheckNagiosConfigurationTest()
         {
             var nagiosConfig = new NagiosConnectorConfiguration
             {
@@ -82,7 +82,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task UpdateNagiosConfigurationTest()
+        public void UpdateNagiosConfigurationTest()
         {
             var allConfig = _browser.Get("/api/config/nagios")
                                                .Body
@@ -105,7 +105,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task AddNagiosConfigurationTest()
+        public void AddNagiosConfigurationTest()
         {
             var nagiosConfig = new NagiosConnectorConfiguration
                                    {
@@ -130,7 +130,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GetSingleNagiosConfigTest()
+        public void GetSingleNagiosConfigTest()
         {
             var allConfig = _browser.Get("/api/config/nagios")
                                                .Body

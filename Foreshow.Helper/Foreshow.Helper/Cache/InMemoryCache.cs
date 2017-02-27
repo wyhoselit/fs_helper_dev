@@ -33,7 +33,7 @@ namespace Foreshow.Helper
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static readonly object CacheLockObject = new object();
         private readonly MemoryCache _cache;
-        private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
+        private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(50);
 
         public InMemoryCache()
             :this(Guid.NewGuid().ToString())
@@ -71,12 +71,21 @@ namespace Foreshow.Helper
             bool traceLog = false)
             where T : class, new()
         {
+        //    return await GetAsync(getItemCallback, dependsOn, duration, new CancellationToken(), dataChanged, traceLog);
+        //}
+
+        //public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
+        //    CancellationToken ct,
+        //    bool dataChanged = false,
+        //    bool traceLog = false)
+        //    where T : class, new()
+        //{
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
             var cacheKey = GetCacheKey(getItemCallback, dependsOn);
             if (traceLog)
             {
                 var debug = _cache.Get(cacheKey) as T;
-                Logger.Debug($"Mem:GetOrSet: {cacheKey},datachange: {dataChanged}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
+                Logger.Debug($"Mem:GetAsync: {cacheKey},datachange: {dataChanged}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
             }
 
             var item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
@@ -85,14 +94,22 @@ namespace Foreshow.Helper
             {
                 if (traceLog)
                 {
-                    Logger.Debug($"GetOrSet: {cacheKey},call function");
+                    Logger.Debug($"GetAsync: {cacheKey},call function waitAsync");
                 }
                 await semaphoreSlim.WaitAsync();
                 try
                 {
+                    if (traceLog)
+                    {
+                        Logger.Debug($"GetAsync: {cacheKey},await callback");
+                    }
                     item = await getItemCallback();
                     if (item != null)
                     {
+                        if (traceLog)
+                        {
+                            Logger.Debug($"GetAsync: {cacheKey},cache until {DateTime.Now.Add(duration).ToString("HH:mm:ss")}");
+                        }
                         _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
 
                         //Logger.DebugFormat("GetAsync: # of {0} : {1}/{2}", 
@@ -101,6 +118,14 @@ namespace Foreshow.Helper
                         //    _cache.Count()
                         //    );
                     }
+                    else
+                    {
+                        if (traceLog)
+                        {
+                            Logger.Debug($"GetAsync: {cacheKey}, return null.");
+                        }
+                    }
+                   
                 }
                 finally
                 {

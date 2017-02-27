@@ -26,17 +26,21 @@ namespace FsDashboard.Model.ViewModel
                 StoppedConnectors = connectorInfos.Count(w => w.Stopped);
                 TotalErrors = connectorInfos.Where(w => w.Active).Sum(w => w.NumberOfRetry);
                 TotalDatas = connectorInfos.Where(w => w.Active).Sum(w => w.NumberOfDatas);
-                UpdateRange = new DateRange(
+                if(connectorInfos.Exists(e => e.Active))
+                {
+                    UpdateRange = new DateRange(
                     connectorInfos.Where(w => w.Active).Min(s => s.LastUpdateTime),
                     connectorInfos.Where(w => w.Active).Max(m => m.LastUpdateTime));
-                AlertState = connectorInfos
-                    .Where(w => w.Active)
-                    .Min(m => m.AlertState);
-                AlertStateColor = connectorInfos
-                    .Where(w => w.Active)
-                    .OrderBy(o => o.AlertState)
-                    .First()
-                    .AlertStateColor;
+                    AlertState = connectorInfos
+                        .Where(w => w.Active)
+                        .Min(m => m.AlertState);
+                    AlertStateColor = connectorInfos
+                        .Where(w => w.Active)
+                        .OrderBy(o => o.AlertState)
+                        .First()
+                        .AlertStateColor;
+                }
+                
                 ConnectorInfos = connectorInfos;
             }
         }

@@ -49,7 +49,7 @@
 
 
         [TestMethod]
-        public async Task AddConfigurationTest()
+        public void AddConfigurationTest()
         {
             var config = new NetiqConnectorConfiguration
             {
@@ -76,7 +76,7 @@
 
 
         [TestMethod]
-        public async Task GetAllConfigurationTest()
+        public void GetAllConfigurationTest()
         {
             var response = _browser.Get(_baseUrl);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -87,7 +87,7 @@
         }
 
         [TestMethod]
-        public async Task GetConfigurationByIdTest()
+        public void GetConfigurationByIdTest()
         {
             var response = _browser.Get(_baseUrl);
             var data = response.Body.DeserializeJson<List<NetiqConnectorConfiguration>>();
@@ -115,10 +115,11 @@
         }
 
         [TestMethod]
-        public async Task DeleteConfigurationTest()
+        public void DeleteConfigurationTest()
         {
+            AddConfigurationTest();
             //add test
-            await Task.FromResult(this.AddConfigurationTest()).Result;
+            //await Task.FromResult<>().Result;
 
             var response = _browser.Get(_baseUrl);
             var data = response.Body.DeserializeJson<List<NetiqConnectorConfiguration>>();

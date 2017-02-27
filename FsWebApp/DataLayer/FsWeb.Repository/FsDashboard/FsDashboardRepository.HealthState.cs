@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
@@ -7,9 +8,8 @@ using FsWeb.Repository.FsDashboard.HealthState;
 
 namespace FsWeb.Repository
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -17,7 +17,7 @@ namespace FsWeb.Repository
     {
         public FsDbHealthStateList GetAllFsDbHealthStateList
         {
-            get { return AsyncHelper.RunSync(() => GetFsDbHealthStateAsync()); }
+            get { return AsyncHelper.RunSync(() => GetFsDbHealthStateAsync(new CancellationToken())); }
         }
 
         public TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView()

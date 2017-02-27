@@ -77,7 +77,7 @@ namespace FSHelper.Scom.Repository.Tests
         }
 
         [TestMethod]
-        public async Task GetPerformanceFor2007Test()
+        public void GetPerformanceFor2007Test()
         {
             var dbSetting = new DbSetting
             {
@@ -110,7 +110,7 @@ namespace FSHelper.Scom.Repository.Tests
         }
 
         [TestMethod]
-        public async Task GetAllPerformanceDataViewsFromDbAsyncTest()
+        public void GetAllPerformanceDataViewsFromDbAsyncTest()
         {
             ScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
 

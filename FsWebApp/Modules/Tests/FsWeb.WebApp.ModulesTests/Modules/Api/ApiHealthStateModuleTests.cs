@@ -61,7 +61,7 @@
 
 
             [TestMethod]
-            public async Task GetHealthStateListTest()
+            public void GetHealthStateListTest()
             {
                 var response = _browser.Get(_baseUrl, with =>
                 {
@@ -85,7 +85,7 @@
             }
 
             [TestMethod]
-            public async Task GetPropListTest()
+            public void GetPropListTest()
             {
                 var response = _browser.Get(
                     _baseUrl + "/field/Host",
@@ -104,7 +104,7 @@
             }
 
             [TestMethod]
-            public async Task GetPropListSearchTest()
+            public void GetPropListSearchTest()
             {
                 var response = _browser.Get(
                     _baseUrl + "/field/ObjectName/Network",

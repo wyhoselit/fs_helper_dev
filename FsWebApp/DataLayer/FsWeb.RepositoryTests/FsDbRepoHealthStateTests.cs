@@ -69,7 +69,7 @@
         }
 
         [TestMethod]
-        public async Task GetFsDashboardStateTest()
+        public void GetFsDashboardStateTest()
         {
             var stateAnalysisViews = _fsDashboardRepo.GetFsHealthStateViews();
 
@@ -78,7 +78,7 @@
         }
 
         [TestMethod]
-        public async Task GetFsDbHealthStateListTest()
+        public void GetFsDbHealthStateListTest()
         {
             FsDbHealthStateList stateList = _fsDashboardRepo.GetFsDbHealthStateList(new List<FsDbHealthStateFilter>());
 
@@ -91,7 +91,7 @@
         }
 
         [TestMethod]
-        public async Task GetFsHealthStateViewTest()
+        public void GetFsHealthStateViewTest()
         {
             var filters = new List<FsDbHealthStateFilter>();
 

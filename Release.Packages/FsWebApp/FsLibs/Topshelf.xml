@@ -600,6 +600,11 @@
               Displays the Topshelf command line reference
             </summary>
         </member>
+        <member name="P:Topshelf.Hosts.InstallHost.InstallServiceSettingsImpl.CanHandlePowerEvent">
+            <summary>
+            True if the service handles power change events
+            </summary>
+        </member>
         <member name="T:Topshelf.Logging.LogWriter">
             <summary>
             Implementers handle logging and filtering based on logging levels.
@@ -866,6 +871,57 @@
             <param name="format">Format string for the message to log</param>
             <param name="args">Format arguments for the message to log</param>
         </member>
+        <member name="F:Topshelf.PowerEventCode.QuerySuspend">
+            <summary>
+            The system has requested permission to suspend the computer. An application that grants permission should carry out preparations for the suspension before returning.
+            <remarks>Not supported by <see cref="T:Topshelf.Hosts.ConsoleRunHost"/></remarks>
+            </summary>
+        </member>
+        <member name="F:Topshelf.PowerEventCode.QuerySuspendFailed">
+            <summary>
+            The system was denied permission to suspend the computer. This status is broadcast if any application or driver denied a previous <see cref="F:Topshelf.PowerEventCode.QuerySuspend"/> status.
+            <remarks>Not supported by <see cref="T:Topshelf.Hosts.ConsoleRunHost"/></remarks>
+            </summary>
+        </member>
+        <member name="F:Topshelf.PowerEventCode.Suspend">
+            <summary>
+            The computer is about to enter a suspended state. This event is typically broadcast when all applications and installable drivers have returned true to a previous QuerySuspend state.
+            </summary>
+        </member>
+        <member name="F:Topshelf.PowerEventCode.ResumeCritical">
+            <summary>
+            The system has resumed operation after a critical suspension caused by a failing battery.
+            <remarks>Not supported by <see cref="T:Topshelf.Hosts.ConsoleRunHost"/></remarks>
+            </summary>
+        </member>
+        <member name="F:Topshelf.PowerEventCode.ResumeSuspend">
+            <summary>
+            The system has resumed operation after being suspended.
+            <remarks>Not supported by <see cref="T:Topshelf.Hosts.ConsoleRunHost"/></remarks>
+            </summary>
+        </member>
+        <member name="F:Topshelf.PowerEventCode.BatteryLow">
+            <summary>
+            Battery power is low.
+            <remarks>Not supported by <see cref="T:Topshelf.Hosts.ConsoleRunHost"/></remarks>
+            </summary>
+        </member>
+        <member name="F:Topshelf.PowerEventCode.PowerStatusChange">
+            <summary>
+            A change in the power status of the computer is detected, such as a switch from battery power to A/C. The system also broadcasts this event when remaining battery power slips below the threshold specified by the user or if the battery power changes by a specified percentage.
+            </summary>
+        </member>
+        <member name="F:Topshelf.PowerEventCode.OemEvent">
+            <summary>
+            An Advanced Power Management (APM) BIOS signaled an APM OEM event.
+            <remarks>Not supported by <see cref="T:Topshelf.Hosts.ConsoleRunHost"/></remarks>
+            </summary>
+        </member>
+        <member name="F:Topshelf.PowerEventCode.ResumeAutomatic">
+            <summary>
+            The computer has woken up automatically to handle an event.
+            </summary>
+        </member>
         <member name="T:Topshelf.Runtime.HostEnvironment">
             <summary>
             Abstracts the environment in which the host in running (different OS versions, platforms,
@@ -995,6 +1051,11 @@
             True if the service handles session change events
             </summary>
         </member>
+        <member name="P:Topshelf.Runtime.HostSettings.CanHandlePowerEvent">
+            <summary>
+            True if the service handles power change events
+            </summary>
+        </member>
         <member name="P:Topshelf.Runtime.HostSettings.StartTimeOut">
             <summary>
             The amount of time to wait for the service to start before timing out. Default is 10 seconds.
@@ -1053,6 +1114,13 @@
         <member name="M:Topshelf.Runtime.ServiceHandle.SessionChanged(Topshelf.HostControl,Topshelf.SessionChangedArguments)">
             <summary>
             Handle the session change event
+            </summary>
+            <param name="hostControl"></param>
+            <param name="arguments"></param>
+        </member>
+        <member name="M:Topshelf.Runtime.ServiceHandle.PowerEvent(Topshelf.HostControl,Topshelf.PowerEventArguments)">
+            <summary>
+            Handle the power change event
             </summary>
             <param name="hostControl"></param>
             <param name="arguments"></param>
@@ -1119,6 +1187,11 @@
         <member name="T:Topshelf.ServiceCustomCommand">
             <summary>
             Implemented by services that support custom command events
+            </summary>
+        </member>
+        <member name="T:Topshelf.ServicePowerEvent">
+            <summary>
+            Implemented by services that support power change events
             </summary>
         </member>
         <member name="T:Topshelf.ServiceSessionChange">

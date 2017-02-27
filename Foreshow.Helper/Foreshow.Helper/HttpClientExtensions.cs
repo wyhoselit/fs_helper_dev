@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Reflection;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper.Model;
 using log4net;
@@ -16,20 +17,40 @@ namespace Foreshow.Helper
         public const string MimeJson = "application/json";
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static Task<HttpResponseMessage> PatchAsync(this HttpClient client, string requestUri,
+        public static async Task<HttpResponseMessage> PatchAsync(this HttpClient client, string requestUri,
             HttpContent content)
         {
-            var request = new HttpRequestMessage
-            {
-                Method = new HttpMethod("PATCH"),
-                RequestUri = new Uri(client.BaseAddress + requestUri),
-                Content = content
-            };
-
-            return client.SendAsync(request);
+            return await PatchAsync(client, requestUri, content, new CancellationToken());
         }
+        public static async Task<HttpResponseMessage> PatchAsync(this HttpClient client, string requestUri,
+            HttpContent content, CancellationToken ct)
+        {
+            try
+            {
+                var request = new HttpRequestMessage
+                {
+                    Method = new HttpMethod("PATCH"),
+                    RequestUri = new Uri(client.BaseAddress + requestUri),
+                    Content = content
+                };
 
+                var result = await client.SendAsync(request, ct);
+                ct.ThrowIfCancellationRequested();
+                return result;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("PatchAsync Error", exp);
+                return null;
+            }
+            
+        }
         public static async Task<string> PostAsync(this string url, string postData = "",
+            string format = "application/json")
+        {
+            return await PostAsync(url, new CancellationToken(), postData, format);
+        }
+        public static async Task<string> PostAsync(this string url, CancellationToken ct, string postData = "",
             string format = "application/json")
         {
             //http://stackoverflow.com/questions/10679214/how-do-you-set-the-content-type-header-for-an-httpclient-request
@@ -48,8 +69,9 @@ namespace Foreshow.Helper
                         format); //CONTENT-TYPE header
 
 
-                    using (var r = await client.SendAsync(request))
+                    using (var r = await client.SendAsync(request,ct))
                     {
+                        ct.ThrowIfCancellationRequested();
                         if (r.IsSuccessStatusCode || r.StatusCode == HttpStatusCode.Accepted)
                         {
                             var result = await r.Content.ReadAsStringAsync();
@@ -57,6 +79,7 @@ namespace Foreshow.Helper
                         }
                         return "";
                     }
+                    
                 }
                 catch (Exception exp)
                 {
@@ -65,8 +88,11 @@ namespace Foreshow.Helper
                 }
             }
         }
-
         public static async Task<string> GetAsync(this string url, string query = "", string format = "application/json")
+        {
+            return await GetAsync(url,new CancellationToken(), query, format);
+        }
+        public static async Task<string> GetAsync(this string url, CancellationToken ct, string query = "", string format = "application/json")
         {
             using (var client = new HttpClient())
             {
@@ -77,8 +103,9 @@ namespace Foreshow.Helper
                     .Add(new MediaTypeWithQualityHeaderValue(format));
                 try
                 {
-                    using (var r = await client.GetAsync(query))
+                    using (var r = await client.GetAsync(query,ct))
                     {
+                        ct.ThrowIfCancellationRequested();
                         if (r.IsSuccessStatusCode || r.StatusCode == HttpStatusCode.Accepted)
                         {
                             var result = await r.Content.ReadAsStringAsync();
@@ -94,8 +121,12 @@ namespace Foreshow.Helper
                 }
             }
         }
-
         public static async Task<OperationStatus> GetAsyncOperationStatus(this string url, string query = "",
+            string format = "application/json")
+        {
+            return await GetAsyncOperationStatus(url, new CancellationToken(), query, format);
+        }
+        public static async Task<OperationStatus> GetAsyncOperationStatus(this string url, CancellationToken ct, string query = "",
             string format = "application/json")
         {
             var opStatus = new OperationStatus {Status = true};
@@ -110,11 +141,11 @@ namespace Foreshow.Helper
                     //http://stackoverflow.com/questions/10679214/how-do-you-set-the-content-type-header-for-an-httpclient-request
                     client.DefaultRequestHeaders.Accept
                         .Add(new MediaTypeWithQualityHeaderValue(format));
-                    using (var r = await client.GetAsync(query))
+                    using (var r = await client.GetAsync(query,ct))
                     {
                         opStatus.Data = await r.Content.ReadAsStringAsync();
                         opStatus.OperationID = r.StatusCode;
-
+                        ct.ThrowIfCancellationRequested();
                         if (r.IsSuccessStatusCode || r.StatusCode == HttpStatusCode.Accepted)
                         {
                             return opStatus;

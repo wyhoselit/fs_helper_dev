@@ -34,7 +34,7 @@ namespace FsWeb.WebAppTests
 
 
         [TestMethod]
-        public async Task TestNumberFormat()
+        public void TestNumberFormat()
         {
             var format = "0.0";
             double value = 100.3733333333334;
@@ -46,7 +46,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task TestEncode()
+        public void TestEncode()
         {
             var val = "%E8%B3%87%E6%96%99%E5%BA%AB%E5%A4%A7%E5%B0%8F%E9%9B%86";
             Console.WriteLine(HttpUtility.UrlDecode(val));
@@ -59,7 +59,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task TestMatch()
+        public void TestMatch()
         {
             var pattern = @"^(.*)\[(\d+)\]|(.*)_(\d+)";
 
@@ -79,7 +79,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task ImportPfxTest()
+        public void ImportPfxTest()
         {
             string certPath = @"E:\Projects\FSHelper.Dev\FsWebApp\FsWebApp.p12";
             string certPass = "foreshow";
@@ -96,7 +96,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task AssemblyTests()
+        public void AssemblyTests()
         {
 
 
@@ -113,7 +113,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task TestString()
+        public void TestString()
         {
 
         }

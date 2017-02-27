@@ -50,7 +50,7 @@
         }
 
         [TestMethod]
-        public async Task GetAllScomConfigurationTest()
+        public void GetAllScomConfigurationTest()
         {
             var response = _browser.Get(_baseUrl);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -61,7 +61,7 @@
         }
 
         [TestMethod]
-        public async Task AddScomConfigurationTest()
+        public void AddScomConfigurationTest()
         {
             var scomConfig = new ScomConnectorConfigView
                                  {
@@ -87,7 +87,7 @@
         }
 
         [TestMethod]
-        public async Task GetConfigurationByIdTest()
+        public void GetConfigurationByIdTest()
         {
 
             var response = _browser.Get(_baseUrl);
@@ -117,7 +117,7 @@
         }
 
         [TestMethod]
-        public async Task DeleteScomConfigurationTest()
+        public void DeleteScomConfigurationTest()
         {
             var response = _browser.Get(_baseUrl);
             var data = response.Body.DeserializeJson<List<ScomConnectorConfiguration>>();

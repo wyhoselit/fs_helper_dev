@@ -49,17 +49,17 @@ namespace FsWeb.Repository.Helpers.Tests
         [TestMethod()]
         public void GetFsDbPerformanceUpdateAsyncTest()
         {
-            var fsdbEngine = new FsDashboardEngine();
+            //var fsdbEngine = new FsDashboardEngine();
 
-            Console.WriteLine("this.GetType().FullName: " + this.GetType().FullName);
+            //Console.WriteLine("this.GetType().FullName: " + this.GetType().FullName);
 
-            TestType();
+            //TestType();
 
-            //var f = fsdbEngine.GetFsDbPerformanceUpdateAsync();
+            ////var f = fsdbEngine.GetFsDbPerformanceUpdateAsync();
 
-            //Console.WriteLine( fsdbEngine.GetFsDbPerformanceUpdateAsync().GetType().FullName);
+            ////Console.WriteLine( fsdbEngine.GetFsDbPerformanceUpdateAsync().GetType().FullName);
 
-            Console.WriteLine("TestType: " +TestType().GetType().FullName);
+            //Console.WriteLine("TestType: " +TestType().GetType().FullName);
 
           
 

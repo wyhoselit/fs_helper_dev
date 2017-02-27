@@ -52,7 +52,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfViewTest()
+        public void GettopNPerfViewTest()
         {
             var response = _browser.Get("/sdata/performance/topNPerfView");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -69,7 +69,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewTest()
+        public void GettopNPerfAnalysisViewTest()
         {
             var response = _browser.Get("/sdata/performance/topNPerfAnalysisView");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -92,7 +92,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewTestRequestBindTest()
+        public void GettopNPerfAnalysisViewTestRequestBindTest()
         {
             var response = _browser.Get("/sdata/performance/topNPerfAnalysisView", with =>
             {
@@ -118,7 +118,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewFilterTestRequestBindTest()
+        public void GettopNPerfAnalysisViewFilterTestRequestBindTest()
         {
             var response = _browser.Get("/sdata/performance/topNPerfAnalysisView", with =>
             {
@@ -145,7 +145,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewFilterNullTestRequestBindTest()
+        public void GettopNPerfAnalysisViewFilterNullTestRequestBindTest()
         {
             var response = _browser.Get("/sdata/performance/topNPerfAnalysisView", with =>
             {
@@ -172,7 +172,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewGetPropTestRequestBindTest()
+        public void GettopNPerfAnalysisViewGetPropTestRequestBindTest()
         {
             var response = _browser.Get("/sdata/performance/topNPerfAnalysisView/Title", with =>
             {
@@ -195,7 +195,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewGetPropTop0TestRequestBindTest()
+        public void GettopNPerfAnalysisViewGetPropTop0TestRequestBindTest()
         {
             var response = _browser.Get("/sdata/performance/topNPerfAnalysisView/performanceView_0.ObjectName", with =>
             {
@@ -217,7 +217,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewGetPropTopTestRequestBindTest()
+        public void GettopNPerfAnalysisViewGetPropTopTestRequestBindTest()
         {
             var response = _browser.Get("/sdata/performance/topNPerfAnalysisView/performanceView.ObjectName", with =>
             {
@@ -239,7 +239,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewGetPropTopMultivalueTestRequestBindTest()
+        public void GettopNPerfAnalysisViewGetPropTopMultivalueTestRequestBindTest()
         {
             var response =
                 _browser.Get(
@@ -264,7 +264,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewGetPropTopMultiMixValueTestRequestBindTest()
+        public void GettopNPerfAnalysisViewGetPropTopMultiMixValueTestRequestBindTest()
         {
             var response =
                 _browser.Get(
@@ -289,7 +289,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewGetPropTopMultiMixTypeTestRequestBindTest()
+        public void GettopNPerfAnalysisViewGetPropTopMultiMixTypeTestRequestBindTest()
         {
             var response = _browser.Get(
                 "/sdata/performance/topNPerfAnalysisView/"
@@ -315,7 +315,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewProblemTest()
+        public void GettopNPerfAnalysisViewProblemTest()
         {
             var response = _browser.Get(
                 "/sdata/performance/topNPerfAnalysisView/"
@@ -346,7 +346,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task DoubleFormatTest()
+        public void  DoubleFormatTest()
         {
             object propValue = 3.234324;
             //double propValue = 3.2324324;
@@ -359,7 +359,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewValueFormatTest()
+        public void GettopNPerfAnalysisViewValueFormatTest()
         {
             var response = _browser.Get(
                 "/sdata/performance/topNPerfAnalysisView"
@@ -393,7 +393,7 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public async Task GettopNPerfAnalysisViewValueFormat2Test()
+        public void GettopNPerfAnalysisViewValueFormat2Test()
         {
             var response = _browser.Get(
                 "/sdata/performance/topNPerfAnalysisView"

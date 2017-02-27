@@ -33,7 +33,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
                 return Response.AsJson(
                     webAppRepo.GetAllNetiqConnectorConfigurations());
             };
-            Post["/", true] = async (x, ctx) =>
+            Post["/"] =x =>
             {
                 try
                 {
