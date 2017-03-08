@@ -48,9 +48,10 @@ namespace FsWeb.Status.Engine
                             return null;
                         }
                     },
-                    "GetServerDataAsync"+ statusUrl.GetRequestId(),
+                    "GetServerData"+ statusUrl.GetRequestId(),
                     _cacheTime
-                    ,traceLog: true
+                    ,ct
+                    //,traceLog: true
                     );
         }
 
@@ -166,9 +167,10 @@ namespace FsWeb.Status.Engine
                         return new OperationStatus { Status = false, Data = null };
                     }
                 },
-                "GetDataAsync" + statusUrl.GetUriId(),
-                _cacheTime , traceLog: true
-                //,ct
+                "status.data:" + statusUrl.GetUriId(),
+                _cacheTime ,
+                ct
+                //,traceLog:true
                 );
             ct.ThrowIfCancellationRequested();
             if (data.IsNull())

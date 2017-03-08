@@ -275,7 +275,7 @@ namespace FSHelper.Scom.Repository
                         var result = new List<ScomDbRelationshipGenericView>();
                         return Task.FromResult(result);
                     },
-                    GetType().FullName + GetSqlConnectionString,
+                    "ScomDbRelationshipGenericView"+ GetSqlConnectionString,
                     _cacheTimeSpan);
 
                 return AsyncHelper.RunSync(() => groupInfo);
@@ -293,7 +293,7 @@ namespace FSHelper.Scom.Repository
                 //{
                 var data = DataContext.Database.SqlQuery<ScomDbFnRuleView>(@"SELECT 
                                            Id, DisplayName,Description,Name,Category,Enabled,LastModified
-                                    FROM [fn_RuleView] ('CHT','ENU') ").ToList();
+                                    FROM [fn_RuleView] ('CHT','ENU') ").ToList() ?? new List<ScomDbFnRuleView>();
                 //txn.Complete();
                 return data;
                 //}

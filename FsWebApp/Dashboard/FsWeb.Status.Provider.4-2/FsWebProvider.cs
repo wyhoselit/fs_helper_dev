@@ -53,8 +53,8 @@ namespace FsWeb.Status.Provider
         private string _webApiUrl;
 
         private bool _updating;
-        private DateTime _saveDbTime;
-        private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
+        //private DateTime _saveDbTime;
+        //private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
         FolderItemDescription _rootFolder = null;
 
@@ -169,8 +169,10 @@ namespace FsWeb.Status.Provider
         {
             try
             {
+                
                 if (!_updating)
                 {
+                    LogEvent("_timer_Elapsed: Call Update");
                     _updating = true;
                     var changedItems = new List<IDataItem>();
                     lock (_lockObject)
@@ -196,14 +198,14 @@ namespace FsWeb.Status.Provider
                             //    }
                             //});
                             //Task.WhenAll(tasks);
-
+                            LogEvent("_timer_Elapsed: Update Started");
                             Parallel.ForEach(_dataItemSubscriptions, s =>
                             {
                                 //Logger.Debug($"_timer_Elapsed: threadId={Thread.CurrentThread.ManagedThreadId} "); ;
                                 if (UpdateData(s))
                                 {
                                     //todo: need onvalue change property
-                                    s.DataItem.TimeStamp = DateTime.Now;
+                                    //s.DataItem.TimeStamp = DateTime.Now; //not update may be delay
                                     lock (changedItems)
                                     {
                                         changedItems.Add(s.DataItem);
@@ -216,7 +218,8 @@ namespace FsWeb.Status.Provider
                             {
                                 if (changedItems.Any())
                                 {
-                                    //Logger.Debug("# of DataChangeItems: " + changedItems.Count);
+                                    Logger.Debug($"_timer_Elapsed: # of DataChangeItems: {changedItems.Count}" + changedItems.Count);
+                                    LogEvent($"_timer_Elapsed: # of DataChangeItems: {changedItems.Count}" + changedItems.Count);
                                     // fire the items changed event.
                                     //Update to db.
                                     //OnDataItemsChanged(changedItems);
@@ -227,25 +230,28 @@ namespace FsWeb.Status.Provider
                         }
                         catch (Exception exp)
                         {
-                            Logger.Error("Error Subscription.".Add(exp.Message), exp);
+                            LogEvent($"_timer_Elapsed: {exp.Message}");
+                            Logger.Error("_timer_Elapsed: Error Subscription.", exp);
                         }
                     }
                 }
                 else
                 {
-                    Logger.Debug($"_timer_Elapsed: Provider: {DisplayName} is Updating");
+                    LogEvent($"_timer_Elapsed: {DisplayName} is updaing .. passed.");
+                    Logger.Debug($"_timer_Elapsed: Provider: {DisplayName} is Updating.. , passed");
                 }
             }
             catch (Exception exp)
             {
                 _updating = false;
+                LogEvent($"_timer_Elapsed: {exp.Message}");
                 Logger.Error($"_timer_Elapsed Error:", exp);
             }
             finally
             {
                 _updating = false;
             }
-           
+            //LogEvent($"_timer_Elapsed: Completed.");
         }
 
         private bool UpdateData(DataItemSubscription s)
@@ -256,8 +262,8 @@ namespace FsWeb.Status.Provider
                 return false;
             }
             // async?
-            //todo: if updating skip it.
-            if (((FsDashboardItem)s.DataItem).TimeElapsed)
+            //isUpdaing or diresire time not 
+            if (((FsDashboardItem)s.DataItem).TimeElapsed && !((FsDashboardItem)s.DataItem).IsUpdating)
             {
                 //Logger.Debug($"UpdateData: {s.DataItem.Id}");
                 return ((FsDashboardItem)s.DataItem).UpdateData();
@@ -277,7 +283,7 @@ namespace FsWeb.Status.Provider
         //    if (((FsDashboardItem)s.DataItem).TimeElapsed)
         //    {
         //        //Logger.Debug($"UpdateData: {s.DataItem.Id}");
-        //        return await ((FsDashboardItem)s.DataItem).UpdateDataAsync(ct);
+        //        return await ((FsDashboardItem)s.DataItem).UpdateDataAsync();
         //    }
         //    return false;
         //}
@@ -285,9 +291,10 @@ namespace FsWeb.Status.Provider
         public override SResult Connect()
         {
             //Logger.Debug("Connecting.".Add("config"));
-            LogEvent("Connecting");
+            LogEvent("Connect: Connecting");
             if (IsConnected == false)
             {
+                LogEvent($"Connect: TimerStart: {_updateRate * 1000}s");
                 _timer.Interval = _updateRate*1000;
                 _timer.Start();
             }
@@ -300,7 +307,7 @@ namespace FsWeb.Status.Provider
         {
             try
                 {
-                    //Logger.Debug("Disconnect");
+                    Logger.Debug("Disconnect: Call");
                     LogEvent("Disconnecting");
                     IsConnected = false;
                     //cts.Cancel();
@@ -348,15 +355,15 @@ namespace FsWeb.Status.Provider
 
         public override SResult Suspend()
         {
-            LogEvent("Suspend");
+            LogEvent("Suspend: Call");
             _isSuspended = true;
             return SResult.Good;
         }
 
         public override SResult Resume()
         {
-            //Logger.Debug("Resume");
-            LogEvent("Resume");
+            
+            LogEvent("Resume: Call");
             _isSuspended = false;
             return SResult.Good;
         }
@@ -394,13 +401,15 @@ namespace FsWeb.Status.Provider
 
         public override SResult Subscribe(List<DataItemSubscription> itemSubscriptions)
         {
-            //Logger.Debug("Subscribe");
+
+            LogEvent("Subscribe: Call");
+            Logger.Debug($"Subscribe: Call try to add {itemSubscriptions.Count} ");
 
             foreach (var dataItemSubscription in itemSubscriptions)
             {
                 var browsePath = dataItemSubscription.BrowsePath;
 
-                // Logger.Debug("Subscribe: " + browsePath);
+                Logger.Debug("Subscribe: " + browsePath);
                 dataItemSubscription.SResult = SResult.Good;
 
                 IDataItem item = new FsDashboardItem(ref webAppHelper, browsePath);
@@ -429,6 +438,8 @@ namespace FsWeb.Status.Provider
 
         public override SResult UnSubscribe(List<DataItemSubscription> itemSubscriptions)
         {
+            LogEvent("UnSubscribe: Call");
+            Logger.Debug("UnSubscribe: Call");
             Parallel.ForEach(itemSubscriptions, dataItem =>
             {
                 _dataItemSubscriptions.Remove(dataItem);

@@ -19,6 +19,8 @@ namespace FsWeb.WebApp.Modules.Api
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
+        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
 
         static ApiHealthStateModule()
         {
@@ -46,10 +48,20 @@ namespace FsWeb.WebApp.Modules.Api
 
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
-                var sViews = fsDbRepo.GetFsHealthStateViews(filter)
+
+                var sViews = _cacheData.GetOrSet(
+                    () =>
+                    {
+                        return fsDbRepo.GetFsHealthStateViews(filter)
                     .ApplyReplace(requestConfig)
                     .AsQueryable()
-                    .ApplySort(requestConfig.Sort);
+                    .ApplySort(requestConfig.Sort)
+                    .ToList();
+                    },
+                    "apihealthstate" + filter.ToJson() +requestConfig.ToJson(),
+                    _cacheTime
+                    );
+                   
                 if (!sViews.Any())
                 {
                     var empty = new List<FsHealthStateView>

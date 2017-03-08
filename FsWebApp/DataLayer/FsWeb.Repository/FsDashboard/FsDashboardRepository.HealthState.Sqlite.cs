@@ -43,7 +43,8 @@ namespace FsWeb.Repository
                     return null;
                 },
                 "AllFsDbHealthStateList",
-                TimeSpan.FromSeconds(10)
+                _configuration.CacheRepoTime
+                //TimeSpan.FromSeconds(10)
                 //,ct
                 ) ?? _lastFsDbHealthStateList;
         }

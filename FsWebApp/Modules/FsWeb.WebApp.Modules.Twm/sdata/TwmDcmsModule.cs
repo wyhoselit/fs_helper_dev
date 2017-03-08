@@ -17,22 +17,15 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 {
     public class TwmDcmsModule : NancyModule
     {
-        private static InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        
-        
-        public TwmDcmsModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo, ITwmRepository  _twmRepo)
+        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
+
+        public TwmDcmsModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo, ITwmRepository _twmRepo)
             : base("/sdata/twm")
         {
-           
-            Get["/CleanCache"] = _ =>
-            {
-                return Response.AsJson(_twmRepo.CleanCache());
-            };
-            Get["/CacheStatus"] = _ =>
-            {
-                return Response.AsJson(_twmRepo.CacheStatus());
-            };
+            Get["/CleanCache"] = _ => { return Response.AsJson(_twmRepo.CleanCache()); };
+            Get["/CacheStatus"] = _ => { return Response.AsJson(_twmRepo.CacheStatus()); };
 
             //host.csv
             Get["/host"] = _ =>
@@ -50,81 +43,86 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
 
                 var dataItem = new StatusDataItem();
-               
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
-                requestConfig.Fields = requestConfig.Fields ?? "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
-                        .Split(",");
-                //var analysisView = _cacheData.GetOrSet(
-                //() =>
-                //{
-                //    return fsDbRepo
-                //     .GetTopNHealthStateAnalysisView(filter)
-                //     ;
-                //},
-                //"twm." + filter.ToJsonNullIgnore(),
-                //_configuration.CacheRepoTime);
+                requestConfig.Fields = requestConfig.Fields ??
+                                       "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
+                                           .Split(",");
+                var returnData = _cacheData.GetOrSet(
+                    () =>
+                    {
+                        var analysisView = fsDbRepo
+                            .GetTopNHealthStateAnalysisView(filter)
+                            ;
 
-                var analysisView = fsDbRepo
-                    .GetTopNHealthStateAnalysisView(filter)
-                    ;
-                var totalCount = analysisView.HealthStateView.Count();
-                requestConfig = requestConfig
-                    .ApplyColorSchema(webAppRepo)
-                    .ApplyColorRange(analysisView.AnalysisValue);
+                        analysisView.AlertSummary.OffLineCount = analysisView.AlertSummary.CriticalCount;
+                        analysisView.AlertSummary.OnLineCount += analysisView.AlertSummary.WarningCount;
+                        analysisView.HealthStateSummary.OffLineCount = analysisView.HealthStateSummary.CriticalCount;
+                        analysisView.HealthStateSummary.OnLineCount += analysisView.HealthStateSummary.WarningCount;
 
-                analysisView.ApiRequestConfig = requestConfig;
-                analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                        requestConfig = requestConfig
+                            .ApplyColorSchema(webAppRepo)
+                            .ApplyColorRange(analysisView.AnalysisValue);
 
-                if (!analysisView.HealthStateView.Any())
+                        analysisView.ApiRequestConfig = requestConfig;
+                        analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+
+                        if (!analysisView.HealthStateView.Any())
+                        {
+                            return analysisView;
+                        }
+                        analysisView.HealthStateView = analysisView.HealthStateView
+                            .ApplyDcms(_twmRepo)
+                            .ApplyReplace(requestConfig)
+                            .AsQueryable()
+                            .ApplySort(requestConfig.Sort)
+                            .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .ToList()
+                            ;
+                        if (requestConfig.Fields.IsNotNull())
+                        {
+                            analysisView.TopNArray = analysisView
+                                .HealthStateView
+                                .DataShapedObject(requestConfig.Fields)
+                                ;
+                        }
+                        else
+                        {
+                            analysisView.TopNArray = analysisView
+                                .HealthStateView
+                                .DataShapedObject();
+                        }
+                        if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
+                        {
+                            //default 
+                            analysisView.HealthStateView = new List<FsHealthStateView>();
+                        }
+                        return analysisView;
+                    }
+                    , "twm.host:" + filter.ToJson() + requestConfig.ToJson()
+                    , _cacheTime
+                    );
+
+                if (!returnData.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
-                    dataItem.Value = analysisView;
+                    dataItem.Value = returnData;
 
-                    Logger.WarnFormat("/sdata/twm/host: no data.\nFitler{0}", filter.ToJson());
                     return Response.AsJson(dataItem,
                         HttpStatusCode.Accepted);
                 }
 
-
-                analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
-                    .ApplyReplace(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort)
-                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
-                    .Take(requestConfig.PageSize)
-                    .ToList()
-                    ;
-                if (requestConfig.Fields.IsNotNull())
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject(requestConfig.Fields)
-                        ;
-                }
-                else
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject();
-                }
-                if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
-                {
-                    //default 
-                    analysisView.HealthStateView = new List<FsHealthStateView>();
-                }
-                dataItem.TimeStamp = analysisView.LastUpdateTime;
-                dataItem.Value = analysisView;
-                //dataItem.ItemType = analysisView.GetType();
+                dataItem.TimeStamp = returnData.LastUpdateTime;
+                dataItem.Value = returnData;
                 return Negotiate
                     .WithView("index")
-                    .WithModel(analysisView.TopNArray)
+                    .WithModel(returnData.TopNArray)
                     .OrPartial(dataItem)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
-                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                            .GetPaginationHeader(Request.Url, requestConfig, returnData.TotalCount)
                     );
             };
 
@@ -142,8 +140,8 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
-                        .Split(",");
+                                       "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
+                                           .Split(",");
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
                 replaceList.AddRange(@":\d*$,.*Check .*:(\d*) Health!!Port $1".Split(","));
                 requestConfig.Replace = replaceList.ToArray();
@@ -153,68 +151,83 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
+                var resultData = _cacheData.GetOrSet(
+                    () =>
+                    {
+                        var analysisView = fsDbRepo
+                            .GetTopNHealthStateAnalysisView(filter)
+                            ;
+                        analysisView.AlertSummary.OffLineCount = analysisView.AlertSummary.CriticalCount;
+                        analysisView.AlertSummary.OnLineCount += analysisView.AlertSummary.WarningCount;
+                        analysisView.HealthStateSummary.OffLineCount = analysisView.HealthStateSummary.CriticalCount;
+                        analysisView.HealthStateSummary.OnLineCount += analysisView.HealthStateSummary.WarningCount;
+
+                        requestConfig = requestConfig
+                            .ApplyColorSchema(webAppRepo)
+                            .ApplyColorRange(analysisView.AnalysisValue);
+
+                        analysisView.ApiRequestConfig = requestConfig;
+                        analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                        if (!analysisView.HealthStateView.Any())
+                        {
+                            return analysisView;
+                        }
 
 
-                var analysisView = fsDbRepo
-                    .GetTopNHealthStateAnalysisView(filter)
-                    ;
-                var totalCount = analysisView.HealthStateView.Count();
-                requestConfig = requestConfig
-                    .ApplyColorSchema(webAppRepo)
-                    .ApplyColorRange(analysisView.AnalysisValue);
+                        analysisView.HealthStateView = analysisView.HealthStateView
+                            .ApplyDcms(_twmRepo)
+                            .ApplyReplace(requestConfig)
+                            .AsQueryable()
+                            .ApplySort(requestConfig.Sort)
+                            .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .ToList()
+                            ;
+                        if (requestConfig.Fields.IsNotNull())
+                        {
+                            analysisView.TopNArray = analysisView
+                                .HealthStateView
+                                .DataShapedObject(requestConfig.Fields)
+                                ;
+                        }
+                        else
+                        {
+                            analysisView.TopNArray = analysisView
+                                .HealthStateView
+                                .DataShapedObject();
+                        }
+                        if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
+                        {
+                            //default 
+                            analysisView.HealthStateView = new List<FsHealthStateView>();
+                        }
+                        return analysisView;
+                    }
+                    , "twm.port" + filter.ToJson() + requestConfig.ToJson()
+                    , _cacheTime
+                    );
 
-                analysisView.ApiRequestConfig = requestConfig;
-                analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
-
-                if (!analysisView.HealthStateView.Any())
+                if (!resultData.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
-                    dataItem.Value = analysisView;
+                    dataItem.Value = resultData;
 
                     Logger.WarnFormat("/sdata/twm/port: no data.\nFitler{0}", filter.ToJson());
                     return Response.AsJson(dataItem,
                         HttpStatusCode.Accepted);
                 }
 
-
-                analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
-                    .ApplyReplace(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort)
-                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
-                    .Take(requestConfig.PageSize)
-                    .ToList()
-                    ;
-                if (requestConfig.Fields.IsNotNull())
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject(requestConfig.Fields)
-                        ;
-                }
-                else
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject();
-                }
-                if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
-                {
-                    //default 
-                    analysisView.HealthStateView = new List<FsHealthStateView>();
-                }
-                dataItem.TimeStamp = analysisView.LastUpdateTime;
-                dataItem.Value = analysisView;
+                dataItem.TimeStamp = resultData.LastUpdateTime;
+                dataItem.Value = resultData;
                 //dataItem.ItemType = analysisView.GetType();
                 return Negotiate
                     .WithView("index")
-                    .WithModel(analysisView.TopNArray)
+                    .WithModel(resultData.TopNArray)
                     .OrPartial(dataItem)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
-                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                            .GetPaginationHeader(Request.Url, requestConfig, resultData.TotalCount)
                     );
             };
 
@@ -235,8 +248,8 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
-                        .Split(",");
+                                       "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
+                                           .Split(",");
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
                 replaceList.AddRange(".*Process:.".Split(","));
                 requestConfig.Replace = replaceList.ToArray();
@@ -247,67 +260,83 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
+                var resultData = _cacheData.GetOrSet(() =>
+                {
+                    var analysisView = fsDbRepo
+                        .GetTopNHealthStateAnalysisView(filter)
+                        ;
+                    analysisView.AlertSummary.OffLineCount = analysisView.AlertSummary.CriticalCount;
+                    analysisView.AlertSummary.OnLineCount += analysisView.AlertSummary.WarningCount;
+                    analysisView.HealthStateSummary.OffLineCount = analysisView.HealthStateSummary.CriticalCount;
+                    analysisView.HealthStateSummary.OnLineCount += analysisView.HealthStateSummary.WarningCount;
 
-                var analysisView = fsDbRepo
-                    .GetTopNHealthStateAnalysisView(filter)
-                    ;
-                var totalCount = analysisView.HealthStateView.Count();
-                requestConfig = requestConfig
-                    .ApplyColorSchema(webAppRepo)
-                    .ApplyColorRange(analysisView.AnalysisValue);
 
-                analysisView.ApiRequestConfig = requestConfig;
-                analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                    requestConfig = requestConfig
+                        .ApplyColorSchema(webAppRepo)
+                        .ApplyColorRange(analysisView.AnalysisValue);
 
-                if (!analysisView.HealthStateView.Any())
+                    analysisView.ApiRequestConfig = requestConfig;
+                    analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                    if (!analysisView.HealthStateView.Any())
+                    {
+                        return analysisView;
+                    }
+
+
+                    analysisView.HealthStateView = analysisView.HealthStateView
+                        .ApplyDcms(_twmRepo)
+                        .ApplyReplace(requestConfig)
+                        .AsQueryable()
+                        .ApplySort(requestConfig.Sort)
+                        .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                        .Take(requestConfig.PageSize)
+                        .ToList()
+                        ;
+                    if (requestConfig.Fields.IsNotNull())
+                    {
+                        analysisView.TopNArray = analysisView
+                            .HealthStateView
+                            .DataShapedObject(requestConfig.Fields)
+                            ;
+                    }
+                    else
+                    {
+                        analysisView.TopNArray = analysisView
+                            .HealthStateView
+                            .DataShapedObject();
+                    }
+                    if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
+                    {
+                        //default 
+                        analysisView.HealthStateView = new List<FsHealthStateView>();
+                    }
+                    return analysisView;
+                }
+                    , "twm.process." + filter.ToJson() + requestConfig.ToJson()
+                    , _cacheTime
+                    );
+
+                if (!resultData.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
-                    dataItem.Value = analysisView;
+                    dataItem.Value = resultData;
 
                     Logger.WarnFormat("/sdata/twm/process: no data.\nFitler{0}", filter.ToJson());
                     return Response.AsJson(dataItem,
                         HttpStatusCode.Accepted);
                 }
 
-
-                analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
-                    .ApplyReplace(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort)
-                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
-                    .Take(requestConfig.PageSize)
-                    .ToList()
-                    ;
-                if (requestConfig.Fields.IsNotNull())
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject(requestConfig.Fields)
-                        ;
-                }
-                else
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject();
-                }
-                if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
-                {
-                    //default 
-                    analysisView.HealthStateView = new List<FsHealthStateView>();
-                }
-                dataItem.TimeStamp = analysisView.LastUpdateTime;
-                dataItem.Value = analysisView;
+                dataItem.TimeStamp = resultData.LastUpdateTime;
+                dataItem.Value = resultData;
                 //dataItem.ItemType = analysisView.GetType();
                 return Negotiate
                     .WithView("index")
-                    .WithModel(analysisView.TopNArray)
+                    .WithModel(resultData.TopNArray)
                     .OrPartial(dataItem)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
-                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                            .GetPaginationHeader(Request.Url, requestConfig, resultData.TotalCount)
                     );
             };
 
@@ -326,8 +355,8 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "displayname,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
-                        .Split(",");
+                                       "displayname,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
+                                           .Split(",");
 
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
                 replaceList.AddRange(".*;urlcheck:.".Split(","));
@@ -338,71 +367,85 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
+                var resultData = _cacheData.GetOrSet(() =>
+                {
+                    var analysisView = fsDbRepo
+                        .GetTopNHealthStateAnalysisView(filter)
+                        ;
+                    analysisView.AlertSummary.OffLineCount = analysisView.AlertSummary.CriticalCount;
+                    analysisView.AlertSummary.OnLineCount += analysisView.AlertSummary.WarningCount;
+                    analysisView.HealthStateSummary.OffLineCount = analysisView.HealthStateSummary.CriticalCount;
+                    analysisView.HealthStateSummary.OnLineCount += analysisView.HealthStateSummary.WarningCount;
 
-                var analysisView = fsDbRepo
-                    .GetTopNHealthStateAnalysisView(filter)
-                    ;
-                var totalCount = analysisView.HealthStateView.Count();
-                requestConfig = requestConfig
-                    .ApplyColorSchema(webAppRepo)
-                    .ApplyColorRange(analysisView.AnalysisValue);
+                    requestConfig = requestConfig
+                        .ApplyColorSchema(webAppRepo)
+                        .ApplyColorRange(analysisView.AnalysisValue);
+                    analysisView.ApiRequestConfig = requestConfig;
+                    analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                    if (!analysisView.HealthStateView.Any())
+                    {
+                        return analysisView;
+                    }
 
-                analysisView.ApiRequestConfig = requestConfig;
-                analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
 
-                if (!analysisView.HealthStateView.Any())
+                    analysisView.HealthStateView = analysisView.HealthStateView
+                        .ApplyDcms(_twmRepo)
+                        .ApplyReplace(requestConfig)
+                        .AsQueryable()
+                        .ApplySort(requestConfig.Sort)
+                        .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                        .Take(requestConfig.PageSize)
+                        .ToList()
+                        ;
+                    if (requestConfig.Fields.IsNotNull())
+                    {
+                        analysisView.TopNArray = analysisView
+                            .HealthStateView
+                            .DataShapedObject(requestConfig.Fields)
+                            ;
+                    }
+                    else
+                    {
+                        analysisView.TopNArray = analysisView
+                            .HealthStateView
+                            .DataShapedObject();
+                    }
+                    if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
+                    {
+                        //default 
+                        analysisView.HealthStateView = new List<FsHealthStateView>();
+                    }
+                    return analysisView;
+                },
+                    "twm.urlcheck" + filter.ToJson() + requestConfig.ToJson(),
+                    _cacheTime
+                    );
+
+
+                if (!resultData.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
-                    dataItem.Value = analysisView;
+                    dataItem.Value = resultData;
 
                     Logger.WarnFormat("/sdata/twm/urlcheck: no data.\nFitler{0}", filter.ToJson());
                     return Response.AsJson(dataItem,
                         HttpStatusCode.Accepted);
                 }
 
-
-                analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
-                    .ApplyReplace(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort)
-                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
-                    .Take(requestConfig.PageSize)
-                    .ToList()
-                    ;
-                if (requestConfig.Fields.IsNotNull())
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject(requestConfig.Fields)
-                        ;
-                }
-                else
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject();
-                }
-                if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
-                {
-                    //default 
-                    analysisView.HealthStateView = new List<FsHealthStateView>();
-                }
-                dataItem.TimeStamp = analysisView.LastUpdateTime;
-                dataItem.Value = analysisView;
+                dataItem.TimeStamp = resultData.LastUpdateTime;
+                dataItem.Value = resultData;
                 //dataItem.ItemType = analysisView.GetType();
                 return Negotiate
                     .WithView("index")
-                    .WithModel(analysisView.TopNArray)
+                    .WithModel(resultData.TopNArray)
                     .OrPartial(dataItem)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
-                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                            .GetPaginationHeader(Request.Url, requestConfig, resultData.TotalCount)
                     );
             };
 
-            //database.csv
             //service.csv
             Get["/service"] = _ =>
             {
@@ -416,8 +459,8 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,fullname,sourceConnector,externalKey"
-                        .Split(",");
+                                       "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,fullname,sourceConnector,externalKey"
+                                           .Split(",");
 
                 var replaceList = requestConfig.Replace?.ToList() ?? new List<string>();
                 replaceList.AddRange("ServiceStateProbePage.*;".Split(","));
@@ -428,22 +471,68 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
+                var resultData = _cacheData.GetOrSet(
+                    () =>
+                    {
+                        var analysisView = fsDbRepo
+                            .GetTopNHealthStateAnalysisView(filter)
+                            ;
+                        analysisView.AlertSummary.OffLineCount = analysisView.AlertSummary.CriticalCount;
+                        analysisView.AlertSummary.OnLineCount += analysisView.AlertSummary.WarningCount;
+                        analysisView.HealthStateSummary.OffLineCount = analysisView.HealthStateSummary.CriticalCount;
+                        analysisView.HealthStateSummary.OnLineCount += analysisView.HealthStateSummary.WarningCount;
 
-                var analysisView = fsDbRepo
-                    .GetTopNHealthStateAnalysisView(filter)
-                    ;
-                var totalCount = analysisView.HealthStateView.Count();
-                requestConfig = requestConfig
-                    .ApplyColorSchema(webAppRepo)
-                    .ApplyColorRange(analysisView.AnalysisValue);
+                        requestConfig = requestConfig
+                            .ApplyColorSchema(webAppRepo)
+                            .ApplyColorRange(analysisView.AnalysisValue);
 
-                analysisView.ApiRequestConfig = requestConfig;
-                analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
 
-                if (!analysisView.HealthStateView.Any())
+                        analysisView.ApiRequestConfig = requestConfig;
+                        analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+
+                        if (!analysisView.HealthStateView.Any())
+                        {
+                            return analysisView;
+                        }
+
+                        analysisView.HealthStateView = analysisView.HealthStateView
+                            .ApplyDcms(_twmRepo)
+                            .ApplyReplace(requestConfig)
+                            .AsQueryable()
+                            .ApplySort(requestConfig.Sort)
+                            .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .ToList()
+                            ;
+                        if (requestConfig.Fields.IsNotNull())
+                        {
+                            analysisView.TopNArray = analysisView
+                                .HealthStateView
+                                .DataShapedObject(requestConfig.Fields)
+                                ;
+                        }
+                        else
+                        {
+                            analysisView.TopNArray = analysisView
+                                .HealthStateView
+                                .DataShapedObject();
+                        }
+                        if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
+                        {
+                            //default 
+                            analysisView.HealthStateView = new List<FsHealthStateView>();
+                        }
+                        return analysisView;
+                    },
+                    "twm.service" + filter.ToJson() + requestConfig.ToJson()
+                    , _cacheTime
+                    );
+
+
+                if (!resultData.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
-                    dataItem.Value = analysisView;
+                    dataItem.Value = resultData;
 
                     Logger.WarnFormat("/sdata/twm/service: no data.\nFitler{0}", filter.ToJson());
                     return Response.AsJson(dataItem,
@@ -451,44 +540,17 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 }
 
 
-                analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
-                    .ApplyReplace(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort)
-                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
-                    .Take(requestConfig.PageSize)
-                    .ToList()
-                    ;
-                if (requestConfig.Fields.IsNotNull())
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject(requestConfig.Fields)
-                        ;
-                }
-                else
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject();
-                }
-                if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
-                {
-                    //default 
-                    analysisView.HealthStateView = new List<FsHealthStateView>();
-                }
-                dataItem.TimeStamp = analysisView.LastUpdateTime;
-                dataItem.Value = analysisView;
+                dataItem.TimeStamp = resultData.LastUpdateTime;
+                dataItem.Value = resultData;
                 //dataItem.ItemType = analysisView.GetType();
                 return Negotiate
                     .WithView("index")
-                    .WithModel(analysisView.TopNArray)
+                    .WithModel(resultData.TopNArray)
                     .OrPartial(dataItem)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
-                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                            .GetPaginationHeader(Request.Url, requestConfig, resultData.TotalCount)
                     );
             };
 
@@ -505,30 +567,74 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 //Logger.Debug("Request Config: "+ requestConfig.ToJsonNullIgnore());
                 requestConfig.Fields = requestConfig.Fields ??
-                    "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
-                        .Split(",");
+                                       "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,displayname,sourceConnector,externalKey"
+                                           .Split(",");
 
                 var dataItem = new StatusDataItem();
 
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
-                
 
-                var analysisView = fsDbRepo
-                    .GetTopNHealthStateAnalysisView(filter)
-                    ;
-                var totalCount = analysisView.HealthStateView.Count();
-                requestConfig = requestConfig
-                    .ApplyColorSchema(webAppRepo)
-                    .ApplyColorRange(analysisView.AnalysisValue);
+                var resultData = _cacheData.GetOrSet(
+                    () =>
+                    {
+                        var analysisView = fsDbRepo
+                            .GetTopNHealthStateAnalysisView(filter)
+                            ;
+                        analysisView.AlertSummary.OffLineCount = analysisView.AlertSummary.CriticalCount;
+                        analysisView.AlertSummary.OnLineCount += analysisView.AlertSummary.WarningCount;
+                        analysisView.HealthStateSummary.OffLineCount = analysisView.HealthStateSummary.CriticalCount;
+                        analysisView.HealthStateSummary.OnLineCount += analysisView.HealthStateSummary.WarningCount;
 
-                analysisView.ApiRequestConfig = requestConfig;
-                analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                        requestConfig = requestConfig
+                            .ApplyColorSchema(webAppRepo)
+                            .ApplyColorRange(analysisView.AnalysisValue);
 
-                if (!analysisView.HealthStateView.Any())
+                        analysisView.ApiRequestConfig = requestConfig;
+                        analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                        if (!analysisView.HealthStateView.Any())
+                        {
+                            return analysisView;
+                        }
+
+                        analysisView.HealthStateView = analysisView.HealthStateView
+                            .ApplyDcms(_twmRepo)
+                            .ApplyReplace(requestConfig)
+                            .AsQueryable()
+                            .ApplySort(requestConfig.Sort)
+                            .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .ToList()
+                            ;
+                        if (requestConfig.Fields.IsNotNull())
+                        {
+                            analysisView.TopNArray = analysisView
+                                .HealthStateView
+                                .DataShapedObject(requestConfig.Fields)
+                                ;
+                        }
+                        else
+                        {
+                            analysisView.TopNArray = analysisView
+                                .HealthStateView
+                                .DataShapedObject();
+                        }
+                        if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
+                        {
+                            //default 
+                            analysisView.HealthStateView = new List<FsHealthStateView>();
+                        }
+                        return analysisView;
+                    },
+                    "twm.database" + filter.ToJson() + requestConfig.ToJson(),
+                    _cacheTime
+                    );
+
+
+                if (!resultData.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
-                    dataItem.Value = analysisView;
+                    dataItem.Value = resultData;
 
                     Logger.WarnFormat("/sdata/twm/database: no data.\nFitler{0}", filter.ToJson());
                     return Response.AsJson(dataItem,
@@ -536,44 +642,17 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 }
 
 
-                analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyDcms(_twmRepo)
-                    .ApplyReplace(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort)
-                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
-                    .Take(requestConfig.PageSize)
-                    .ToList()
-                    ;
-                if (requestConfig.Fields.IsNotNull())
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject(requestConfig.Fields)
-                        ;
-                }
-                else
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject();
-                }
-                if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
-                {
-                    //default 
-                    analysisView.HealthStateView = new List<FsHealthStateView>();
-                }
-                dataItem.TimeStamp = analysisView.LastUpdateTime;
-                dataItem.Value = analysisView;
+                dataItem.TimeStamp = resultData.LastUpdateTime;
+                dataItem.Value = resultData;
                 //dataItem.ItemType = analysisView.GetType();
                 return Negotiate
                     .WithView("index")
-                    .WithModel(analysisView.TopNArray)
+                    .WithModel(resultData.TopNArray)
                     .OrPartial(dataItem)
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
-                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                            .GetPaginationHeader(Request.Url, requestConfig, resultData.TotalCount)
                     );
             };
         }

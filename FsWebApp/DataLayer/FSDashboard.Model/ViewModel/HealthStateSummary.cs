@@ -74,6 +74,8 @@ namespace FsDashboard.Model.ViewModel
             }
         }
 
+        public virtual double NotCriticalPercent => 100 - CriticalPercent;
+
         /// <summary>
         ///     Gets the warning percent.
         /// </summary>
@@ -134,6 +136,7 @@ namespace FsDashboard.Model.ViewModel
             }
         }
 
+        public virtual double NotOffLinePercent => 100 - OffLinePercent;
         /// <summary>
         ///     Gets the un known percent.
         /// </summary>

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Dynamic;
 using System.Linq;
 using System.Reflection;
@@ -18,6 +19,8 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
+        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
         public dynamic Model = new ExpandoObject();
 
         static SDataAlertModule()
@@ -40,7 +43,7 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
             Get["/"] = _ => { return View["index"]; };
 
             Get["tva"] =
-            Get["topNActiveView"] = _ =>
+                Get["topNActiveView"] = _ =>
                 {
                     var requestConfig = this.Bind<ApiRequestConfig>();
                     // Default Value;
@@ -48,26 +51,36 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
                     requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime,-repeatCount";
 
 
-                    var alertView = fsDbRepo
-                        .GetFsAlertViews()
-                        .Where(w => w.ResolutionState < (int) ResolutionState.Closed)
-                        .AsQueryable()
-                        .ApplySort(requestConfig.Sort);
+                    var alertView = _cacheData.GetOrSet(
+                        () =>
+                        {
+                            return fsDbRepo
+                                .GetFsAlertViews()
+                                .Where(w => w.ResolutionState < (int) ResolutionState.Closed)
+                                .AsQueryable()
+                                .ApplySort(requestConfig.Sort)
+                                .ToList();
+                        },
+                        "sdata.Alert" + requestConfig.ToJson(),
+                        _cacheTime
+                        );
+
                     var totalCount = 0;
                     if (alertView != null && alertView.Any())
                     {
                         totalCount = alertView.Count();
                         dataItem.TimeStamp = alertView.Max(m => m.UpdateTime);
-                        dataItem.Value =new {
+                        dataItem.Value = new
+                        {
                             TopNArray = alertView
-                        .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                        .Take(requestConfig.PageSize)
-                        .DataShapedObject(requestConfig.Fields)
+                                .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                                .Take(requestConfig.PageSize)
+                                .DataShapedObject(requestConfig.Fields)
                         };
                     }
                     else
                     {
-                        dataItem.Value =new {TopNArray = new List<FsAlertView>()};
+                        dataItem.Value = new {TopNArray = new List<FsAlertView>()};
                     }
                     return Negotiate
                         .WithView("index")
@@ -80,7 +93,7 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
                 };
 
             Get["tv"] =
-            Get["topNView"] = _ =>
+                Get["topNView"] = _ =>
                 {
                     var requestConfig = this.Bind<ApiRequestConfig>();
                     // Default Value;
@@ -88,20 +101,29 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
                     requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime,-repeatCount";
 
 
-                    var alertView = fsDbRepo
-                        .GetFsAlertViews()
-                        .AsQueryable()
-                        .ApplySort(requestConfig.Sort);
+                    var alertView = _cacheData.GetOrSet(
+                        () =>
+                        {
+                            return fsDbRepo
+                                .GetFsAlertViews()
+                                .AsQueryable()
+                                .ApplySort(requestConfig.Sort).ToList();
+                        },
+                        "sdata.Alert." + requestConfig.ToJson(),
+                        _cacheTime
+                        );
                     var totalCount = 0;
                     if (alertView != null && alertView.Any())
                     {
                         totalCount = alertView.Count();
                         dataItem.TimeStamp = alertView.Max(m => m.UpdateTime);
-                        dataItem.Value = new {
+                        dataItem.Value = new
+                        {
                             TopNArray = alertView
-                        .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                        .Take(requestConfig.PageSize)
-                        .DataShapedObject(requestConfig.Fields)};
+                                .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                                .Take(requestConfig.PageSize)
+                                .DataShapedObject(requestConfig.Fields)
+                        };
                     }
                     else
                     {

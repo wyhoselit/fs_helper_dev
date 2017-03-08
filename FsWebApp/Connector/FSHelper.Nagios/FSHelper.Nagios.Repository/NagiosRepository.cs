@@ -149,7 +149,7 @@ namespace FSHelper.Nagios.Repository
                         //    );
                         return alldata.ToPerformanceViews().ToPerformanceRawViews();
                     },
-                    filters.ToJsonNullIgnore() + GetSqlConnectionString,
+                    "GetPerformanceRawViews" + filters.ToJsonNullIgnore() + GetSqlConnectionString,
                     _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -194,7 +194,7 @@ namespace FSHelper.Nagios.Repository
                     //        );
                     return allData.ToPerformanceViews();
                 },
-                filters.ToJsonNullIgnore() + GetSqlConnectionString,
+                "GetPerformanceViews" + filters.ToJsonNullIgnore() + GetSqlConnectionString,
                 _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -242,7 +242,7 @@ namespace FSHelper.Nagios.Repository
                         // );
                         // return task.Result.ToPerformanceViews();
                     },
-                    GetType().FullName + GetSqlConnectionString,
+                    "GetAllPerformanceData"+ GetSqlConnectionString,
                     _nagiosConfiguration.CacheDatabaseTime,
                     _dataChanged);
             }
@@ -290,7 +290,7 @@ namespace FSHelper.Nagios.Repository
 
                     return allData;
                 },
-                GetType().FullName + filters.ToJsonNullIgnore() + GetSqlConnectionString,
+                "GetServiceStateViews" + filters.ToJsonNullIgnore() + GetSqlConnectionString,
                 _nagiosConfiguration.CacheDatabaseTime);
         }
 
@@ -316,7 +316,7 @@ namespace FSHelper.Nagios.Repository
                         // );
                         // return task.Result;
                     },
-                    GetType().FullName + GetSqlConnectionString,
+                    "GetAllServiceData"+ GetSqlConnectionString,
                     _nagiosConfiguration.CacheDatabaseTime);
             }
         }
@@ -488,7 +488,7 @@ namespace FSHelper.Nagios.Repository
                                     exp);
                         }
                     },
-                    GetType().FullName,
+                    "GetNagiosServiceData" + GetSqlConnectionString,
                     TimeSpan.FromSeconds(2));
         }
 

@@ -76,7 +76,7 @@ namespace FsWeb.Repository
 
                     return perfList;
                 },
-                GetType().FullName + filters.ToJsonNullIgnore(),
+                "FsDbPerformanceFilter" + filters.ToJsonNullIgnore(),
                 _configuration.CacheRepoTime);
         }
     }

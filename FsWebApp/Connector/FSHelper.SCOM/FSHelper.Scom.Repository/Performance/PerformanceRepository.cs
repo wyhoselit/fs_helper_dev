@@ -29,7 +29,7 @@ namespace FSHelper.Scom.Repository
                                 );
                     return GetAllPerformanceDataViewsFromDb();
                 },
-                this.GetType().FullName + GetSqlConnectionString,
+                "GetAllPerformanceDataViews" + GetSqlConnectionString,
                 _cacheTimeSpan);
         }
 
@@ -70,7 +70,7 @@ namespace FSHelper.Scom.Repository
                         //        );
                         return perfDataDb;
                     },
-                this.GetType().FullName + filters.ToJsonNullIgnore() + GetSqlConnectionString,
+                "GetPerformanceDataViews" + filters.ToJsonNullIgnore() + GetSqlConnectionString,
                 _cacheTimeSpan);
         }
 

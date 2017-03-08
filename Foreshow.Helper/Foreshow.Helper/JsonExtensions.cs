@@ -261,11 +261,21 @@ namespace Foreshow.Helper
 
                 paramName = currentParamName;
             }
-            catch (Exception ex)
+            //catch (JsonReaderException jex)
+            //{
+            //    Logger.Error($"ParseJsonArray: ({item.ToJson()}) JsonReaderException: ", jex);
+            //    return null;
+            //}
+            //catch (Exception ex)
+            //{
+            //    Logger.Error($"ParseJsonArray: ({item.ToJson()}) Error", ex);
+            //    return null;
+            //}
+            catch (Exception )
             {
-                Logger.Error($"ParseJsonArray: Error", ex);
-                return null;
+               
             }
+
 
             return jsonKeyValues;
         }
@@ -376,7 +386,7 @@ namespace Foreshow.Helper
                         }
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //throw;
                 }

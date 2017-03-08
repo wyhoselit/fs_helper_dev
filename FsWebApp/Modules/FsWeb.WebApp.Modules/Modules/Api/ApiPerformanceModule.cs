@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Text.RegularExpressions;
 using Foreshow.Helper;
 using Foreshow.Helper.Statistics;
 using FsDashboard.Model;
@@ -25,6 +24,8 @@ namespace FsWeb.WebApp.Modules.Api
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
+        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
 
         static ApiPerformanceModule()
         {
@@ -82,7 +83,7 @@ namespace FsWeb.WebApp.Modules.Api
                 //    },
                 return Response.AsJson(responseThing);
             };
-            
+
             Get["/"] = _ =>
             {
                 var filter = this.Bind<FsDbPerformanceFilter>();
@@ -94,20 +95,27 @@ namespace FsWeb.WebApp.Modules.Api
 
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
-                var perfView = fsDbRepo.GetFsPerformanceViews(filter)
-                    .ApplyReplace(requestConfig);
-                var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
 
-                requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
-                requestConfig = requestConfig.ApplyColorRange(analysisValue);
+                var perfViews = _cacheData.GetOrSet(
+                    () =>
+                    {
+                        var perfView = fsDbRepo.GetFsPerformanceViews(filter)
+                            .ApplyReplace(requestConfig);
+                        var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
 
-               perfView = perfView
-                    .ApplyAlertState(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort)
-                    .ToList();
+                        requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
+                        requestConfig = requestConfig.ApplyColorRange(analysisValue);
+                        return perfView
+                            .ApplyAlertState(requestConfig)
+                            .AsQueryable()
+                            .ApplySort(requestConfig.Sort)
+                            .ToList();
+                    },
+                    "apiPerf" + filter.ToJson() + requestConfig.ToJson(),
+                    _cacheTime
+                    );
 
-                if (!perfView.Any())
+                if (!perfViews.Any())
                 {
                     var empty = new List<FsPerformanceView>
                     {
@@ -120,7 +128,7 @@ namespace FsWeb.WebApp.Modules.Api
                             .OrPartial(empty)
                             .WithStatusCode(HttpStatusCode.Accepted);
                 }
-                
+
 
                 // ensure the page size isn't larger than the maximum.
                 //if (pageSize > maxPageSize)
@@ -129,7 +137,7 @@ namespace FsWeb.WebApp.Modules.Api
                 //}
 
                 // calculate data for metadata
-                var totalCount = perfView.Count();
+                var totalCount = perfViews.Count();
 
                 //if (requestConfig.ColorRangeScheme.IsNull() || !requestConfig.ColorRangeScheme.Any())
                 //{
@@ -142,8 +150,8 @@ namespace FsWeb.WebApp.Modules.Api
 
 
                 var returnView =
-                    perfView
-                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                    perfViews
+                        .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                         .Take(requestConfig.PageSize)
                         .ToList()
                         .ApplyColor(requestConfig);
@@ -228,13 +236,13 @@ namespace FsWeb.WebApp.Modules.Api
                         var data = new List<string>();
                         Response.AsJson(data, HttpStatusCode.Accepted);
                     }
-                    
+
 
                     var propList =
                         perfView
-                        .GroupBy(c => c.GetPropertyValue(getProp))
+                            .GroupBy(c => c.GetPropertyValue(getProp))
                             .Select(t => t.Key as string)
-                            .Where(s => s != string.Empty && s.StringFilter(search,filter.SplitBy))
+                            .Where(s => s != string.Empty && s.StringFilter(search, filter.SplitBy))
                             .Take(requestConfig.PageSize)
                             .ToList();
 

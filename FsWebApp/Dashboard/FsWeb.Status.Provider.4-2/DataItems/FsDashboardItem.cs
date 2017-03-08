@@ -3,6 +3,7 @@ using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Status.Engine;
 using log4net;
@@ -23,6 +24,7 @@ namespace FsWeb.Status.Provider.DataItems
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private readonly WebAppHelper _webAppHelper;
+        private bool _isUpdating = false;
 
         public FsDashboardItem(ref WebAppHelper webAppHelper, string displayName, string id)
             : base(displayName, id)
@@ -48,6 +50,13 @@ namespace FsWeb.Status.Provider.DataItems
         /// </summary>
         internal int UpdateRate { get; set; }
 
+        internal bool IsUpdating
+        {
+            get
+            {
+                return _isUpdating;
+            }
+        }
         internal bool TimeElapsed
         {
             get
@@ -56,7 +65,7 @@ namespace FsWeb.Status.Provider.DataItems
                 TimeSpan updateTimeSpan = TimeSpan.FromMilliseconds(UpdateRate); // new TimeSpan(0, 0, 0, 0, UpdateRate);
                 TimeSpan deltaT = now - _lastWriteTime;
 
-                if (deltaT > updateTimeSpan)
+                if (deltaT > updateTimeSpan )
                 {
                     _lastWriteTime = now;
                     return true;
@@ -74,22 +83,25 @@ namespace FsWeb.Status.Provider.DataItems
         public bool UpdateData()
         {
             // todo: update from scriptions.
+            if (_isUpdating)
+            {
+                Logger.Debug($"UpdateData: {Id} is alreadly updating. passed.");
+                return false;
+            }
             try
             {
                 //if (!_webAppHelper.CanConnect)
                 //{
                 //    return false;
                 //}
-
+                _isUpdating = true;
                 var isModified = false;
-
+                var callUpdateTime = DateTime.Now;
                 var opData = _webAppHelper.GetData(Id);
 
                 if (opData == null || !opData.Status)
                 {
-                    Logger.WarnFormat("UpdateData: cannot get {0}: return {1}",
-                        Id,
-                        opData.ToJsonNullIgnore());
+                    Logger.Warn($"UpdateData: cannot get [{Id}] : return {opData.ToJsonNullIgnore()}");
                     return isModified;
                 }
                 //Logger.Debug("check this:" + this.ToJson());
@@ -100,21 +112,21 @@ namespace FsWeb.Status.Provider.DataItems
                     dataItem = opData.Data as StatusDataItem;
                     if (dataItem.IsNull())
                     {
-                        Logger.WarnFormat("UpdateData: No dataItem :{0}", opData.ToJsonNullIgnore());
+                        Logger.Warn($"UpdateData: [{Id}] - No dataItem :{opData.ToJsonNullIgnore()}");
                         return isModified;
                     }
                 }
                 catch (Exception exp)
                 {
-                    Logger.Error("UpdateData: Get Data Error".Add(opData.ToJsonNullIgnore()), exp);
+                    Logger.Error($"UpdateData: [{Id}] - Get Data Error: {opData.ToJsonNullIgnore()}", exp);
                 }
 
                 if (_webAppHelper.ForceUpdate)
                 {
                     Value = dataItem?.Value;
-                    TimeStamp = DateTime.Now;
-                    Logger.DebugFormat("UpdateData: Value Always Update: {0}({1})", Id,
-                        Value.ToJsonNullIgnore().TruncStringWithLast(100, 30));
+                    TimeStamp = callUpdateTime;
+                    Logger.Debug($"UpdateData: Value Always Update for [{Id}]: ({Value.ToJsonNullIgnore().TruncStringWithLast(100, 30)})"
+                        );
 
                     return true;
                 }
@@ -130,11 +142,7 @@ namespace FsWeb.Status.Provider.DataItems
 
                 if (isModified)
                 {
-                    //Logger.Debug($"Alway Update: {_webAppHelper.ForceUpdate}");
-                    Logger.DebugFormat("Value Update for {0}:{1}({2})",
-                        Id,
-                        dataItem?.TimeStamp.ToString("dd HH:mm"),
-                        dataItemJson.TruncStringWithLast(100, 30));
+                    Logger.Debug($"UpdateData: Value Update for [{Id}]:{dataItem?.TimeStamp.ToString("dd-HH:mm")}({dataItemJson.TruncStringWithLast(100, 30)})");
                 }
 
 
@@ -145,19 +153,17 @@ namespace FsWeb.Status.Provider.DataItems
             }
             catch (Exception exp)
             {
-                Logger.Error($"FsWebProvider : {_webAppHelper.ToJson()}");
-
-                // this.Value = typeObject;
-                Logger.Error(
-                    $"UpdateData: Error(Id: {Id})  ",
-                    exp);
+                Logger.Error($"UpdateData: [{Id}] Error FsWebProvider : {_webAppHelper.ToJson()}", exp);
             }
-
+            finally
+            {
+                _isUpdating = false;
+            }
             return false;
         }
 
         //async Task<bool>
-        public async Task<bool> UpdateDataAsync(CancellationToken ct)
+        public async Task<bool> UpdateDataAsync()
         {
 
             try
@@ -168,64 +174,69 @@ namespace FsWeb.Status.Provider.DataItems
                 //}
 
                 var isModified = false;
+                var opData = new OperationStatus() {Status =  false};
+                //LoaderExceptions error???
+                //opData = await _webAppHelper.GetDataAsync(Id,new CancellationToken());
+                //opData = await _webAppHelper.GetDataAsync(Id, ct);
+               // opData = await Task.Run(() =>
+               //{
+               //    return _webAppHelper.GetData(Id);
+               //});
+                if (opData == null || !opData.Status)
+                {
+                    Logger.WarnFormat("UpdateDataAsync: cannot get {0}: return {1}",
+                        Id,
+                        opData.ToJsonNullIgnore());
+                    return isModified;
+                }
+                //Logger.Debug("check this:" + this.ToJson());
+                //:{"displayName":"sdata","value":"327 D+","id":"/sdata/performance/topNPerfAnalysisView/PerformanceView_8.ModificationTimeDisplay?title=CPU Usage&serviceName=CpuLoaded&unit=%&replace=:PROCESSOR.*","quality":0,"timeStamp":"2015-04-14T07:38:51Z","hasInitialValue":false,"guaranteedDelivery":false,"itemType":null,"hasInitialSubscriptionChange":false,"status":0,"mappingId":101}
+                var dataItem = new StatusDataItem();
+                try
+                {
+                    dataItem = opData.Data as StatusDataItem;
+                    if (dataItem.IsNull())
+                    {
+                        Logger.WarnFormat("UpdateDataAsync: No dataItem :{0}", opData.ToJsonNullIgnore());
+                        return isModified;
+                    }
+                }
+                catch (Exception exp)
+                {
+                    Logger.Error("UpdateDataAsync: Get Data Error".Add(opData.ToJsonNullIgnore()), exp);
+                }
 
-                var opData = await _webAppHelper.GetDataAsync(Id, ct);
+                if (_webAppHelper.ForceUpdate)
+                {
+                    Value = dataItem?.Value;
+                    TimeStamp = DateTime.Now;
+                    Logger.DebugFormat("UpdateDataAsync: Value Always Update: {0}({1})", Id,
+                        Value.ToJsonNullIgnore().TruncStringWithLast(100, 30));
 
-                //    if (opData == null || !opData.Status)
-                //    {
-                //        Logger.WarnFormat("UpdateDataAsync: cannot get {0}: return {1}",
-                //            Id,
-                //            opData.ToJsonNullIgnore());
-                //        return isModified;
-                //    }
-                //    //Logger.Debug("check this:" + this.ToJson());
-                //    //:{"displayName":"sdata","value":"327 D+","id":"/sdata/performance/topNPerfAnalysisView/PerformanceView_8.ModificationTimeDisplay?title=CPU Usage&serviceName=CpuLoaded&unit=%&replace=:PROCESSOR.*","quality":0,"timeStamp":"2015-04-14T07:38:51Z","hasInitialValue":false,"guaranteedDelivery":false,"itemType":null,"hasInitialSubscriptionChange":false,"status":0,"mappingId":101}
-                //    var dataItem = new StatusDataItem();
-                //    try
-                //    {
-                //        dataItem = opData.Data as StatusDataItem;
-                //        if (dataItem.IsNull())
-                //        {
-                //            Logger.WarnFormat("UpdateDataAsync: No dataItem :{0}", opData.ToJsonNullIgnore());
-                //            return isModified;
-                //        }
-                //    }
-                //    catch (Exception exp)
-                //    {
-                //        Logger.Error("UpdateDataAsync: Get Data Error".Add(opData.ToJsonNullIgnore()), exp);
-                //    }
+                    return true;
+                }
 
-                //    if (_webAppHelper.ForceUpdate)
-                //    {
-                //        Value = dataItem?.Value;
-                //        TimeStamp = DateTime.Now;
-                //        Logger.DebugFormat("UpdateDataAsync: Value Always Update: {0}({1})", Id,
-                //            Value.ToJsonNullIgnore().TruncStringWithLast(100, 30));
+                var dataItemJson = dataItem?.Value.ToJsonNullIgnore();
+                //var currentJson = Value.ToJsonNullIgnore();
+                //currentJson.HashSha1() != dataItemJson.HashSha1()
+                if (TimeStamp != dataItem?.TimeStamp || !Value.ToJsonNullIgnore().FastCompare(dataItemJson, true))
+                {
+                    //Logger.Debug(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
+                    isModified = true;
+                }
 
-                //        return true;
-                //    }
-
-                //    var dataItemJson = dataItem?.Value.ToJsonNullIgnore();
-                //    //var currentJson = Value.ToJsonNullIgnore();
-                //    //currentJson.HashSha1() != dataItemJson.HashSha1()
-                //    if (TimeStamp != dataItem?.TimeStamp || !Value.ToJsonNullIgnore().FastCompare(dataItemJson, true))
-                //    {
-                //        //Logger.Debug(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
-                //        isModified = true;
-                //    }
-
-                //    if (isModified)
-                //    {
-                //        //Logger.Debug($"Alway Update: {_webAppHelper.ForceUpdate}");
-                //        Logger.DebugFormat("UpdateDataAsync: Value Update for {0}:{1}({2})",
-                //            Id,
-                //            dataItem?.TimeStamp.ToString("dd HH:mm"),
-                //            dataItemJson.TruncStringWithLast(100, 30));
-                //    }
+                if (isModified)
+                {
+                    //Logger.Debug($"Alway Update: {_webAppHelper.ForceUpdate}");
+                    Logger.DebugFormat("UpdateDataAsync: Value Update for {0}:{1}({2})",
+                        Id,
+                        dataItem?.TimeStamp.ToString("dd HH:mm"),
+                        dataItemJson.TruncStringWithLast(100, 30));
+                }
 
 
-                //    Value = dataItem?.Value;
-                //    TimeStamp = dataItem?.TimeStamp ?? DateTime.Now;
+                Value = dataItem?.Value;
+                TimeStamp = dataItem?.TimeStamp ?? DateTime.Now;
 
                 return isModified;
             }

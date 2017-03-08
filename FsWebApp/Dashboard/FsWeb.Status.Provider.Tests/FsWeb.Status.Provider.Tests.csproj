@@ -69,17 +69,17 @@
     <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>
-      <SpecificVersion>true</SpecificVersion>
+      <SpecificVersion>False</SpecificVersion>
     </ProjectReference>
     <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
       <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
       <Name>FsWeb.Models</Name>
-      <SpecificVersion>true</SpecificVersion>
+      <SpecificVersion>False</SpecificVersion>
     </ProjectReference>
     <ProjectReference Include="..\FsWeb.Status.Provider\FsWeb.Status.Provider.csproj">
       <Project>{018F6EEF-DA37-42A1-A13B-3DF483EA1513}</Project>
       <Name>FsWeb.Status.Provider</Name>
-      <SpecificVersion>true</SpecificVersion>
+      <SpecificVersion>False</SpecificVersion>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

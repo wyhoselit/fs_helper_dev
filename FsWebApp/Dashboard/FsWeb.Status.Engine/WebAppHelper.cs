@@ -36,19 +36,7 @@ namespace FsWeb.Status.Engine
             _baseUrl = baseUrl;
             _cacheTime = TimeSpan.FromSeconds(cacheInSec);
         }
-
-        //public OperationStatus GetData(FsDashboardItem item)
-        //{
-        //    return _cacheData.GetOrSet(
-        //        () =>
-        //            {
-        //                var query = item.Id.GetQuery();
-        //                var url = "{0}/{1}".FormatString(_baseUrl.TrimEnd('/'), item.Id.GetUrl().TrimStart('/'));
-        //                return url.GetAsyncOperationStatus(query).Result;
-        //            },
-        //        _baseUrl + item.Id,
-        //        this.CacheTime);
-        //}
+        
         [JsonIgnore]
         public bool CanConnect
         {
@@ -99,7 +87,7 @@ namespace FsWeb.Status.Engine
                             );
                         return statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result;
                     },
-                    statusUrl.GetRequestId(),
+                    "GetServerData:" + statusUrl.GetRequestId(),
                     _cacheTime);
         }
 
@@ -118,7 +106,8 @@ namespace FsWeb.Status.Engine
                     try
                     {
                         var result = GetServerData(id);
-
+                        //var result = statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result;
+                        //Logger.Error($"GetData: result: {result.ToJson()}");
                         //no value.
                         if (result == null || !result.Status || result.Data.IsNull())
                             // || result.Data.ToString().IsEmpty())
@@ -171,9 +160,11 @@ namespace FsWeb.Status.Engine
 
                         foreach (var valueKey in statusUrl.GetProperty().Split(","))
                         {
+                            //Logger.Error($"GetData: statusUrl.GetProperty(): <{valueKey}>");
                             if (resultDic.ContainsKey(valueKey))
                             {
                                 //getValue.Status = true;
+                                
                                 var thisVal = resultDic[valueKey];
                                 if (thisVal.StartsWith("["))
                                 {
@@ -185,6 +176,8 @@ namespace FsWeb.Status.Engine
                                     result1DArray = thisVal.To1DArray();
                                 }
                                 allValue.Add(thisVal);
+                                
+                                
                             }
                             else
                             {
@@ -215,7 +208,7 @@ namespace FsWeb.Status.Engine
                         return new OperationStatus {Status = false, Data = null};
                     }
                 },
-                statusUrl.GetUriId(),
+                "status.data:" + id,
                 _cacheTime);
 
             if (data.IsNull())

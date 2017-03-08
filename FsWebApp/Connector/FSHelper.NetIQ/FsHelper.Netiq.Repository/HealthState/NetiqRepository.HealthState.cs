@@ -108,7 +108,7 @@ namespace FsHelper.Netiq.Repository
 
                         return asyncData;
                     },
-                    this.GetType().FullName + filters.ToJsonNullIgnore()
+                    "GetHealthStateDataViews" + filters.ToJsonNullIgnore()
                         + _netiqConfiguration.GetConfigId(),
                         _cacheTimeSpan);
 

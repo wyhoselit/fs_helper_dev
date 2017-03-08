@@ -146,10 +146,10 @@ namespace FsWeb.Status.Engine.Tests
         [TestMethod()]
         public void GetTopNPerfAnalysisViewTopNArrayGetFieldsDataTest()
         {
-            var perfAnalysisView = "/sdata/performance/topNPerfAnalysisView";
+            var perfAnalysisView = "/sdata/performance/topNAnalysisView";
             //healthStateview +=
             //    "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
-            perfAnalysisView += "?unit=%&page=2&pagesize=10&fields=hostAlias,modificationTime,modificationTimeDisplay,objectName@@TopNArray";
+            perfAnalysisView += "?fields=hostAlias,modificationTime,modificationTimeDisplay,objectName@@TopNArray";
 
             var opStaus = _webHelper.GetData(perfAnalysisView);
             Assert.AreEqual(true, opStaus.Status);

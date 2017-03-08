@@ -38,11 +38,13 @@ namespace FSHelper.Scom.Repository
                                 a.MonitoringObjectId equals
                                 av.BaseManagedEntityId into tmpA
                             from av in tmpA.DefaultIfEmpty(new ScomDbManagedEntityAvailabilityView())
+                            let topHostEntityId = a.TopLevelHostEntityId
+                            where topHostEntityId != null
                             join topEntity in DataContext.BaseManagedEntities on
-                                new {id = a.TopLevelHostEntityId.Value, isDeleted = false}
+                                new {id = topHostEntityId.Value, isDeleted = false}
                                 equals
                                 new {id = topEntity.BaseManagedEntityId, isDeleted = topEntity.IsDeleted}
-                            join g in getTopGroups on a.TopLevelHostEntityId
+                            join g in getTopGroups on topHostEntityId
                                 equals g.TopLevelHostId into gtmp
                             from g in gtmp.DefaultIfEmpty(new ScomDbTopLevelHostGroupView())
                             select new ScomAlertDataView
@@ -118,7 +120,7 @@ namespace FSHelper.Scom.Repository
                                             .ToLocalTime()
                                         : a.StateLastModified,
                                 ConnectorStatus = a.ConnectorStatus,
-                                TopLevelHostEntityId = a.TopLevelHostEntityId,
+                                TopLevelHostEntityId = topHostEntityId,
                                 RepeatCount = a.RepeatCount,
                                 AlertStringId = a.AlertStringId,
                                 AlertStringName = a.AlertStringName,
@@ -177,7 +179,7 @@ namespace FSHelper.Scom.Repository
                 }
                 return null;
             },
-                "GetAllHealthStateDataViews" + _scomConfiguration.GetConfigId()
+                "GetAllAlertDataViews" + _scomConfiguration.GetConfigId()
                 , _scomConfiguration.CacheDatabaseTime
                 );
         }

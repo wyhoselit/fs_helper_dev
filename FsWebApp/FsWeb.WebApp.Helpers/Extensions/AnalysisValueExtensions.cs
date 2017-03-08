@@ -31,12 +31,12 @@ namespace FsWeb.WebApp.Helpers.Extensions
 
         public static List<FsPerformanceView> ApplyAlertState(this List<FsPerformanceView> perfList, ApiRequestConfig config)
         {
-            Logger.Debug($"ApplyAlertState: config: {config.ToJson()}");
+            //Logger.Debug($"ApplyAlertState: config: {config.ToJson()}");
             if (config.MiddleValue.HasValue)
             {
 
                 var infoRange = new DoubleRange(config.MinValue, config.MiddleValue);
-                Logger.Debug($"ApplyAlertState: Info: {infoRange.Start} - {infoRange.End}");
+                //Logger.Debug($"ApplyAlertState: Info: {infoRange.Start} - {infoRange.End}");
 
                 perfList
                         .Where(w => infoRange.Includes(w.Value))
@@ -53,7 +53,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
             {
                 var warnRange = new DoubleRange(config.MiddleValue, config.HighValue);
 
-                Logger.Debug($"ApplyAlertState: Warn: {warnRange.Start} - {warnRange.End}");
+                //Logger.Debug($"ApplyAlertState: Warn: {warnRange.Start} - {warnRange.End}");
                 perfList
                         .Where(w => warnRange.Includes(w.Value))
                         .Select(s =>
@@ -68,7 +68,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
             if (config.HighValue.HasValue)
             {
 
-                Logger.Debug($"ApplyAlertState: High: {config.HighValue}");
+                //Logger.Debug($"ApplyAlertState: High: {config.HighValue}");
 
                 perfList
                       .Where(w => w.Value > config.HighValue)

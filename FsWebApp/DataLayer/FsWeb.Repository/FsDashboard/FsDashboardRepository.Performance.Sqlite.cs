@@ -45,7 +45,8 @@ namespace FsWeb.Repository
                     return null;
                 },
                 "AllFsDbPerformanceList",
-                TimeSpan.FromSeconds(10)
+                _configuration.CacheRepoTime
+                //TimeSpan.FromSeconds(10)
                 ) ?? _lastFsDbPerformanceList;
         }
 

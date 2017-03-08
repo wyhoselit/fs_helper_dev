@@ -71,15 +71,15 @@ namespace Foreshow.Helper
             bool traceLog = false)
             where T : class, new()
         {
-        //    return await GetAsync(getItemCallback, dependsOn, duration, new CancellationToken(), dataChanged, traceLog);
-        //}
+            return await GetAsync(getItemCallback, dependsOn, duration, new CancellationToken(), dataChanged, traceLog);
+        }
 
-        //public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
-        //    CancellationToken ct,
-        //    bool dataChanged = false,
-        //    bool traceLog = false)
-        //    where T : class, new()
-        //{
+        public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
+            CancellationToken ct,
+            bool dataChanged = false,
+            bool traceLog = false)
+            where T : class, new()
+        {
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
             var cacheKey = GetCacheKey(getItemCallback, dependsOn);
             if (traceLog)

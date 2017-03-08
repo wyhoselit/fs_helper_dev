@@ -124,7 +124,7 @@
     <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>
-      <SpecificVersion>true</SpecificVersion>
+      <SpecificVersion>False</SpecificVersion>
     </ProjectReference>
     <ProjectReference Include="..\FsWeb.Status.Engine\FsWeb.Status.Engine.csproj">
       <Project>{9c079094-15a3-4308-8a74-5bf7d54f8d00}</Project>

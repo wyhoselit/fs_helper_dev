@@ -42,6 +42,7 @@
     </Reference>
     <Reference Include="log4net, Version=2.0.7.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.7\lib\net45-full\log4net.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
       <Private>True</Private>
     </Reference>
     <Reference Include="MySql.Data.Entity.EF6, Version=6.9.9.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
@@ -50,6 +51,7 @@
     </Reference>
     <Reference Include="Nancy, Version=1.4.2.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\..\packages\Nancy.1.4.3\lib\net40\Nancy.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
@@ -95,7 +97,6 @@
     <Content Include="wwwroot\Scripts\TWM\twmDcmsController.js" />
     <Content Include="wwwroot\Scripts\TWM\twmRepoConfig.js" />
     <Content Include="wwwroot\Views\Twm\repoConfig.html" />
-    <None Include="app.config" />
     <None Include="packages.config" />
     <Content Include="Views\Twm\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

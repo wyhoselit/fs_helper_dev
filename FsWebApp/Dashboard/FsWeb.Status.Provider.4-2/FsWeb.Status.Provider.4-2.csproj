@@ -46,6 +46,7 @@
     </Reference>
     <Reference Include="log4net, Version=2.0.7.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
       <HintPath>..\..\packages\log4net.2.0.7\lib\net45-full\log4net.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
       <Private>True</Private>
     </Reference>
     <Reference Include="Opc.Ua.Core">
@@ -117,7 +118,7 @@
     <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>
-      <SpecificVersion>true</SpecificVersion>
+      <SpecificVersion>False</SpecificVersion>
     </ProjectReference>
     <ProjectReference Include="..\FsWeb.Status.Engine\FsWeb.Status.Engine.csproj">
       <Project>{9c079094-15a3-4308-8a74-5bf7d54f8d00}</Project>

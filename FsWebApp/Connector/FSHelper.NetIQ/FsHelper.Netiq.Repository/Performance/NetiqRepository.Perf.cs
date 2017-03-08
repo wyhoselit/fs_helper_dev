@@ -94,7 +94,7 @@ namespace FsHelper.Netiq.Repository
             {
                 return _cacheData.GetOrSet(
                     () => { return AsyncHelper.RunSync(GetAllPerformanceDataViewsFromCacheAsync); },
-                    GetType().FullName +
+                    "GetAllPerformanceDataViews" +
                     _netiqConfiguration.GetConfigId(),
                     _cacheTimeSpan);
             }
@@ -122,7 +122,7 @@ namespace FsHelper.Netiq.Repository
 
                 return GetAllPerformanceDataViewsFromDbAsync();
             }
-                , "GetAllPerformanceDataViewsFromCacheAsync" +
+                , "GetAllPerformanceDataViews" +
                   _netiqConfiguration.GetConfigId(),
                 _cacheTimeSpan);
         }
