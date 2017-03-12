@@ -4,6 +4,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using FsHelper.Netiq.Model;
 using FsHelper.Netiq.Model.NetiqDb;
 using FsHelper.Netiq.Repository.Helpers;
@@ -30,7 +31,8 @@ namespace FsHelper.Netiq.Repository
 //1047    3594    33  33  Switch: Switch[172.18.1.210]    798 MNG05 MNG05
 //1047    3735    NULL    3734    AP  1   NULL[TPIntra]
 //1047    3736    NULL    3734    Database    1   NULL[TPIntra]
-                            var views = from vs in DataContext.VViewServer where vs.MachineObjID != null
+                            var views = from vs in DataContext.VViewServer
+                                where vs.MachineObjID != null
                                 join v in DataContext.View on vs.ViewID equals v.ViewID
                                 select new {vViewServer = vs, View = v};
 
@@ -129,81 +131,107 @@ namespace FsHelper.Netiq.Repository
 
         private async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromDbAsync()
         {
-            //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: Check ConfigID: {_netiqConfiguration.GetConfigId()} = {DataContext.Database.Connection.ConnectionString}");
-            try
-            {
-                var objects = DataContext.Objects;
-                var vDataHeader = DataContext.VDataHeaders;
-                var dataHeader = DataContext.DataHeaders;
-                var job = DataContext.Jobs;
-                var timezone = DataContext.VTimezones;
-
-                var outdateHours = DateTime.UtcNow.AddHours(-_netiqConfiguration.OutdateHours).DateTimeToUnixTimestamp();
-                var s1 = 0x40;
-                var s2 = 0x08000000;
-                var dbPerfDataList = (from vdh in vDataHeader
-                    join dh in dataHeader on vdh.DataID equals dh.DataID
-                    join jb in job on dh.JobID equals jb.JobID
-                    join obj in objects on dh.MCMachineObjID equals obj.ObjID
-                    join tz in timezone on dh.MCMachineObjID equals tz.objid
-                    where
-                        //(jb.Status & 0x10) > 0  //Get Only Running Jobs
-                        (_netiqConfiguration.OutdateHours <= 0 ||
-                         dh.ModificationTime  >= outdateHours
-                            )
-                        &&
-                        dh.Status == 0 && !((obj.Status & s1) == s1 && (obj.Status & s2) == 0)
-                       
-                    //&& (dh.LastVal != null && dh.LastVal >= 0)
-                    select
-                        new NetiqDbPerformanceView
-                        {
-                            DataHeader = dh,
-                            Job = jb,
-                            VDataHeader = vdh,
-                            Object = obj,
-                            VTimezone = tz
-                        });
-                //var querydebug = dbPerfDataList.ToString();
-
-
-                var perfResult = await dbPerfDataList.ToListAsync();
-
-                var perfDataViews = perfResult.ToNetiqPerformanceDataViews();
-
-                if (perfDataViews.Any())
+            var dataReturn = await _cacheData.GetAsync(
+                async () =>
                 {
-                    var serverView = GetServerObjectViews.ToList();
-                    perfDataViews = new NetiqPerformanceDataViews(
-                        from pdv in perfDataViews
-                        from v in serverView.Where(v => v.ServerObjID == pdv.MachineObjID).DefaultIfEmpty()
-                        select ((Func<NetiqPerformanceDataView>) (() =>
+                    //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: Check ConfigID: {_netiqConfiguration.GetConfigId()} = {DataContext.Database.Connection.ConnectionString}");
+                    try
+                    {
+                        var queryTimer = DateRange.StartFrom(DateTime.Now);
+
+                        var objects = DataContext.Objects;
+                        var vDataHeader = DataContext.VDataHeaders;
+                        var dataHeader = DataContext.DataHeaders;
+                        var job = DataContext.Jobs;
+                        var timezone = DataContext.VTimezones;
+
+                        var outDateUnixTime =
+                            DateTime.UtcNow.AddHours(-_netiqConfiguration.OutdateHours).DateTimeToUnixTimestamp();
+                        var s1 = 0x40;
+                        var s2 = 0x08000000;
+                        var dbPerfDataList = (from vdh in vDataHeader
+                            join dh in dataHeader on vdh.DataID equals dh.DataID
+                            join jb in job on dh.JobID equals jb.JobID
+                            join obj in objects on dh.MCMachineObjID equals obj.ObjID
+                            join tz in timezone on dh.MCMachineObjID equals tz.objid
+                            where
+                                //(jb.Status & 0x10) > 0  //Get Only Running Jobs
+                                (_netiqConfiguration.OutdateHours <= 0 ||
+                                 dh.ModificationTime >= outDateUnixTime
+                                    )
+                                &&
+                                dh.Status == 0 && !((obj.Status & s1) == s1 && (obj.Status & s2) == 0)
+
+                            //&& (dh.LastVal != null && dh.LastVal >= 0)
+                            select
+                                new NetiqDbPerformanceView
+                                {
+                                    DataHeader = dh,
+                                    Job = jb,
+                                    VDataHeader = vdh,
+                                    Object = obj,
+                                    VTimezone = tz
+                                });
+                        //var querydebug = dbPerfDataList.ToString();
+
+
+                        var perfResult = await dbPerfDataList.ToListAsync();
+
+
+                        var perfDataViews = perfResult.ToNetiqPerformanceDataViews();
+
+                        if (perfDataViews.Any())
                         {
-                            pdv.Views = (v.IsNull()) ? string.Empty : v.Views;
-                            return pdv;
-                        }))());
-                    _repoOperationStatus.Add($"# of Performance: {perfDataViews.Count()} : outDates: {_netiqConfiguration.OutdateHours}");
-                    Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync Data From Db {0}. # {1} ({2})({3})",
-                        _netiqConfiguration.GetConfigId(),
-                        perfDataViews.Count(),
-                        _netiqConfiguration.OutdateHours,
-                        outdateHours);
-                    return perfDataViews;
-                }
-                _repoOperationStatus.Add($"{_netiqConfiguration.GetConfigId()}: no Performance data.");
+                            var serverView = GetServerObjectViews.ToList();
+                            perfDataViews = new NetiqPerformanceDataViews(
+                                from pdv in perfDataViews
+                                from v in serverView.Where(v => v.ServerObjID == pdv.MachineObjID).DefaultIfEmpty()
+                                select ((Func<NetiqPerformanceDataView>) (() =>
+                                {
+                                    pdv.Views = (v.IsNull()) ? string.Empty : v.Views;
+                                    return pdv;
+                                }))());
 
-                Logger.Info($"GetAllPerformanceDataViewsFromDbAsync: Cannot Get data from db: {_netiqConfiguration.GetConfigId()} " +
-                            $"outdateSetting: {_netiqConfiguration.OutdateHours} ({outdateHours})");
-                //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: {querydebug}");
-                Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: ");
-            }
-            catch (Exception ex)
-            {
-                _repoOperationStatus.Add("Get Performance Error", ex);
-                Logger.Error($"Get NetIQ Db Error : {_netiqConfiguration.GetConfigId()}", ex);
-            }
+                            queryTimer.End = DateTime.Now;
 
-            return null;
+                            _repoOperationStatus.Add(
+                                $"# of Performance: {perfDataViews.Count()} [QueryTime:  {queryTimer}] : outDates UnixTime: {_netiqConfiguration.OutdateHours.ToDisplayNumber()}");
+                            Logger.InfoFormat(
+                                "GetAllPerformanceDataViewsFromDbAsync Data From Db {0}. # {1} (outdate: {2} UnixTime:{3}) [QueryTime: {4}]",
+                                _netiqConfiguration.GetConfigId(),
+                                perfDataViews.Count(),
+                                _netiqConfiguration.OutdateHours,
+                                outDateUnixTime,
+                                queryTimer);
+                            return perfDataViews;
+                        }
+                        queryTimer.End = DateTime.Now;
+
+                        _repoOperationStatus.Add(
+                            $"{_netiqConfiguration.GetConfigId()}: no Performance data.  [QueryTime:  {queryTimer}]");
+
+                        Logger.Info(
+                            $"GetAllPerformanceDataViewsFromDbAsync: Cannot Get data from db: {_netiqConfiguration.GetConfigId()} " +
+                            $" [QueryTime:  {queryTimer}] "
+                            + $"outdateSetting: {_netiqConfiguration.OutdateHours} (Unixtime:{outDateUnixTime})");
+                        //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: {querydebug}");
+                        //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: ");
+                    }
+                    catch (Exception ex)
+                    {
+                        _repoOperationStatus.Add("Get Performance Error", ex);
+                        Logger.Error(
+                            $"GetAllPerformanceDataViewsFromDbAsync: Get NetIQ Db Error : {_netiqConfiguration.GetConfigId()}",
+                            ex);
+                    }
+
+                    return null;
+                },
+                "GetAllPerformanceDataViews" + _netiqConfiguration.GetConfigId(),
+                _netiqConfiguration.CacheDatabaseTime
+                );
+
+            return dataReturn;
         }
     }
 }

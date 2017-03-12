@@ -202,7 +202,10 @@ namespace Foreshow.Helper.Model
         /// </returns>
         public override string ToString()
         {
-            return string.Format("Start: {0} End: {1} : Range: {2}", Start, End, End - Start);
+
+            return $"{Start?.ToString("yyyy/MM/dd HH:mm:ss")} ~" +
+                   $" {End?.ToString("yyyy/MM/dd HH:mm:ss")}" +
+                   $": [{End - Start}]"; //, Start, End, End - Start);
         }
 
         /// <summary>

@@ -3,6 +3,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using FSHelper.Scom.Model;
 using FSHelper.Scom.Repository.Helper;
 
@@ -29,7 +30,8 @@ namespace FSHelper.Scom.Repository
                 try
                 {
                     //this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");
-
+                    var queryTimer = DateRange.StartFrom(DateTime.Now);
+                    
                     var scomQuery = (from s in DataContext.States
                         join m in DataContext.Monitors on s.MonitorId equals m.MonitorId
                         join entity in DataContext.BaseManagedEntities on
@@ -129,21 +131,25 @@ namespace FSHelper.Scom.Repository
 
                                 return state;
                             }))()).ToList();
+                        queryTimer.End = DateTime.Now;
 
                         var stateDatas = new ScomHealthStateDataViews(stateData);
-                        _repoOperationStatus.Add($"# of HealthState. # {stateDatas.Count}");
-                        Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync from Db {0}. # {1} Memory cache Until: {2}",
+                        _repoOperationStatus.Add($"# of HealthState. # {stateDatas.Count} [QueryTime:  {queryTimer}]");
+                        Logger.InfoFormat("GetAllHealthStateDataViewsFromDbAsync from Db {0}. # {1} Memory cache Until: {2} [QueryTime:  {3}]",
                                         _scomConfiguration.GetConfigId(),
                                         stateDatas.Count,
-                                        DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime));
+                                        DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime),
+                               queryTimer         
+                                        );
 
                         //todo: delete healthstate only. dont renew it.
                         //_cacheData.CleanCache();
 
                         return stateDatas;
                     }
-                    _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} No HealthState Data ");
-                    Logger.Info("GetAllHealthStateDataViewsFromDbAsync: No Data return from db.".Add(_scomConfiguration.GetConfigId()));
+                    queryTimer.End = DateTime.Now;
+                    _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} No HealthState Data [QueryTime: {queryTimer}]");
+                    Logger.Info($"GetAllHealthStateDataViewsFromDbAsync: _scomConfiguration.GetConfigId() - No Data return from db. [QueryTime:   {queryTimer}] ");
                 }
                 catch (Exception exp)
                 {

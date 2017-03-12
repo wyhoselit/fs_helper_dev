@@ -3,6 +3,7 @@ using System.Data.Entity;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using FSHelper.Scom.Model;
 using FSHelper.Scom.Repository.Helper;
 
@@ -17,12 +18,11 @@ namespace FSHelper.Scom.Repository
     {
         public ScomPerformanceDataViews GetAllPerformanceDataViewsFromDb()
         {
-            return  AsyncHelper.RunSync(GetAllPerformanceDataViewsFromDbAsync );
+            return AsyncHelper.RunSync(GetAllPerformanceDataViewsFromDbAsync);
         }
 
         public async Task<ScomPerformanceDataViews> GetAllPerformanceDataViewsFromDbAsync()
         {
-            
             var dataReturn = await _cacheData.GetAsync(
                 async () =>
                 {
@@ -30,14 +30,18 @@ namespace FSHelper.Scom.Repository
 
                     try
                     {
+                        //Todo Add Timer 
+                        var queryTimer = DateRange.StartFrom(DateTime.Now);
+
                         //Logger.Debug("GetAllPerformanceDataViewsFromDbAsync From : " + _scomConfiguration.GetConfigId());
                         //this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");    
                         //System.Health.EntityState
                         var entityState =
-                        DataContext.Monitors.FirstOrDefault(s => s.MonitorName == "System.Health.EntityState")?.MonitorId ??
+                            DataContext.Monitors.FirstOrDefault(s => s.MonitorName == "System.Health.EntityState")?
+                                .MonitorId ??
                             Guid.Parse("E3AB86A1-34FA-35B5-B864-DA4DB993C0F5")
-                        ;
-                        
+                            ;
+
                         /*
                          select * from  [dbo].[Monitor] where monitorname like 'System.Health%'
                          *  System.Health.ConfigurationState
@@ -107,7 +111,9 @@ System.Health.PerformanceState
                                         m == null ? new DateTime() : m.LastModified,
                                     EntityIsAvailable = a != null && a.IsAvailable.Value,
                                     EntityAvailabilityLastModified =
-                                        (a == null || !a.AvailabilityLastModified.HasValue) ? new DateTime() : a.AvailabilityLastModified.Value,
+                                        (a == null || !a.AvailabilityLastModified.HasValue)
+                                            ? new DateTime()
+                                            : a.AvailabilityLastModified.Value,
                                     LastSampledValue = lastVal.SampleValue,
                                     LastModified = lastVal.TimeSampled
                                 });
@@ -147,40 +153,49 @@ System.Health.PerformanceState
                                         DateTime.SpecifyKind(perf.LastModified, DateTimeKind.Utc).ToLocalTime();
                                     return perf;
                                 }))()).ToList();
-                            var performanceDataViews = new ScomPerformanceDataViews(perfData);
-                            _repoOperationStatus.Add($"# of Performance:{performanceDataViews.Count()}");
+                            queryTimer.End = DateTime.Now;
 
-                            Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync from {0}.#{1} Memory Cache Until: {2} ",
-                                _scomConfiguration.GetConfigId(),
-                                 performanceDataViews?.Count,
-                                 DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime)
-                                 );
+                            var performanceDataViews = new ScomPerformanceDataViews(perfData);
+                            _repoOperationStatus.Add(
+                                $"# of Performance:{performanceDataViews.Count()} [QueryTime:  {queryTimer}]");
+
+                            Logger.Info(
+                                $"GetAllPerformanceDataViewsFromDbAsync: from {_scomConfiguration.GetConfigId()}." +
+                                $"#{performanceDataViews?.Count} " +
+                                $" Memory Cache Until: {DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime)}" +
+                                $" [QueryTime: {queryTimer}]"
+                                );
                             //Logger.Debug("Get Data From Db. # " + performanceDataViews.Count);
                             //todo: dont renew it.
 
                             return performanceDataViews;
                         }
-                        _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} no Performance data.");
+                        queryTimer.End = DateTime.Now;
+                        _repoOperationStatus.Add(
+                            $"{_scomConfiguration.GetConfigId()} no Performance data.  [QueryTime:  {queryTimer}]");
 
-                        Logger.Info("GetAllPerformanceDataViewsFromDbAsync No Data return from db.".Add(_scomConfiguration.GetConfigId()));
+                        Logger.Info(
+                            $"GetAllPerformanceDataViewsFromDbAsync:  {_scomConfiguration.GetConfigId()} - No Data return from db.   [QueryTime:  {queryTimer}] ");
                     }
                     catch (Exception exp)
                     {
                         _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()}Performance Error", exp);
-                        var debugConfig = _scomConfiguration;
-                        debugConfig.ScomDb.Password = "XXXXX";
-                        Logger.Error("GetAllPerformanceDataViewsFromDbAsync Scom Db Error".Add(debugConfig.ToJsonNullIgnore()), exp);
+                        //var debugConfig = _scomConfiguration;
+                        //debugConfig.ScomDb.Password = "XXXXX";
+                        Logger.Error(
+                            $"GetAllPerformanceDataViewsFromDbAsync Scom Db Error : {_scomConfiguration.GetConfigId()} ",
+                            exp);
                     }
                     return null;
                 },
                 "GetAllPerformanceDataViews" + _scomConfiguration.GetConfigId(),
                 _scomConfiguration.CacheDatabaseTime
                 );
-            
-                Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync from {0}. # {1} " ,
-                    _scomConfiguration.GetConfigId() ,
-                    dataReturn?.Count);
-            
+
+            Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync from {0}. # {1} ",
+                _scomConfiguration.GetConfigId(),
+                dataReturn?.Count);
+
             return dataReturn;
         }
     }

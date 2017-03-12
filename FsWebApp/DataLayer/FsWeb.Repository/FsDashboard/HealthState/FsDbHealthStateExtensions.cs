@@ -271,11 +271,12 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                         filterState.Where(
                             s =>
                                 s.Group.StringFilter(filter.Search, filter.SplitBy)
+                                || s.DisplayName.StringFilter(filter.Search, filter.SplitBy)
                                 || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
                                 || s.FullName.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Host.StringFilter(filter.Search, filter.SplitBy)
                                 || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
-                                || s.RuleName.StringFilter(filter.Search, filter.SplitBy)
+                                || s.MonitorName.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Description.StringFilter(filter.Search, filter.SplitBy)
                                 || s.RawData.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Url.StringFilter(filter.Search, filter.SplitBy)

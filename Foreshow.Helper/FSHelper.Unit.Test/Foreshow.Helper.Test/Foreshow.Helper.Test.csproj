@@ -61,6 +61,7 @@
   <ItemGroup>
     <Compile Include="Cache\InMemoryCacheTests.cs" />
     <Compile Include="CommonHelperTests.cs" />
+    <Compile Include="DateRangeTests.cs" />
     <Compile Include="DB\SqlHelperTests.cs" />
     <Compile Include="DoubleRangeTests.cs" />
     <Compile Include="HttpClientExtensionsTests.cs" />
