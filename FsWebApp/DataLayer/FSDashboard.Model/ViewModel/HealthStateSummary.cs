@@ -67,7 +67,9 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (CriticalCount > 0 && TotalCount > 0)
                 {
-                    return CriticalCount.Percent(TotalCount);
+                    return CriticalCount
+                        .Percent(TotalCount)
+                        .Round();
                 }
 
                 return 0;
@@ -85,7 +87,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (WarningCount > 0 && TotalCount > 0)
                 {
-                    return WarningCount.Percent(TotalCount);
+                    return WarningCount.Percent(TotalCount).Round();
                 }
                 return 0;
             }
@@ -100,7 +102,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (InformationCount > 0 && TotalCount > 0)
                 {
-                    return InformationCount.Percent(TotalCount);
+                    return InformationCount.Percent(TotalCount).Round();
                 }
                 return 0;
             }
@@ -115,7 +117,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (OnLineCount > 0 && TotalCount > 0)
                 {
-                    return OnLineCount.Percent(TotalCount);
+                    return OnLineCount.Percent(TotalCount).Round();
                 }
                 return 0;
             }
@@ -130,7 +132,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (OffLineCount > 0 && TotalCount > 0)
                 {
-                    return OffLineCount.Percent(TotalCount);
+                    return OffLineCount.Percent(TotalCount).Round();
                 }
                 return 0;
             }
@@ -146,7 +148,7 @@ namespace FsDashboard.Model.ViewModel
             {
                 if (UnKnownCount > 0 && TotalCount > 0)
                 {
-                    return UnKnownCount.Percent(TotalCount);
+                    return UnKnownCount.Percent(TotalCount).Round();
                 }
                 return 0;
             }

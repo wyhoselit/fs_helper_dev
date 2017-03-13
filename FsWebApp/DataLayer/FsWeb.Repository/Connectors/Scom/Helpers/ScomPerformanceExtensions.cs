@@ -110,7 +110,7 @@ namespace FsWeb.Repository.Scom.Helpers
         {
             var mPerfUrl = "";
             if (!config.ScomWebUrl.IsEmpty())
-                mPerfUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=PerformanceView&targetId=" +
+                mPerfUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=PerformanceView&PmoID=" +
                            scomPerfView.ManagedEntityId;
 
             //update performanceView.html

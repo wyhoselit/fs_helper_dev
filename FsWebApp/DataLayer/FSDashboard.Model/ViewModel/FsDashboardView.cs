@@ -101,7 +101,7 @@ namespace FsDashboard.Model.ViewModel
         public string Description { get; set; } = string.Empty;
 
         public DateTime UpdateTime { get; set; } = DateTime.Now;
-        public string UpdateTimeDisplay => UpdateTime.ToRelativeShortString();
+        public string UpdateTimeDisplay => UpdateTime.ToString("yyyy/MM/dd HH:mm:ss");
         public string UpdateTimeAge => UpdateTime.ToRelativeShortString();
         /// <summary>
         ///     Gets or sets the modification time.
@@ -111,7 +111,7 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the modification time display.
         /// </summary>
-        public string ModificationTimeDisplay => ModificationTime.ToRelativeShortString();
+        public string ModificationTimeDisplay => ModificationTime.ToString("yyyy/MM/dd HH:mm:ss");
 
         public string ModificationTimeAge => ModificationTime.ToRelativeShortString();
 

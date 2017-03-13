@@ -33,7 +33,7 @@ namespace FsHelper.Netiq.Repository
         public async Task<NetiqHealthStateDataViews> GetAllHealthSateDataViewsFromCacheAsync()
         {
             var stateDataViews = new NetiqHealthStateDataViews();
-            var perfData = await GetAllPerformanceDataViewsFromCacheAsync();
+            var perfData = await GetAllPerformanceDataViewsFromDbAsync();
             if (perfData.IsNull()) return stateDataViews;
 
             //up-down

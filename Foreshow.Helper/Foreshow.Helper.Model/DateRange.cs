@@ -202,10 +202,18 @@ namespace Foreshow.Helper.Model
         /// </returns>
         public override string ToString()
         {
+            var range = End - Start;
 
+            if( range.HasValue && range.Value.TotalDays >= 1)
+            {
+
+                return $"{Start?.ToString("yyyy/MM/dd HH:mm:ss")} ~" +
+                       $" {End?.ToString("MM/dd HH:mm:ss")}" +
+                       $"[{range}]"; //, Start, End, End - Start);
+            }
             return $"{Start?.ToString("yyyy/MM/dd HH:mm:ss")} ~" +
-                   $" {End?.ToString("yyyy/MM/dd HH:mm:ss")}" +
-                   $": [{End - Start}]"; //, Start, End, End - Start);
+                       $" {End?.ToString("HH:mm:ss")}" +
+                       (range.HasValue ? $"[{range}]" : "");
         }
 
         /// <summary>

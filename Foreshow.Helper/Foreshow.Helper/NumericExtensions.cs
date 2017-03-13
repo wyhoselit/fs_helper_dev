@@ -7,22 +7,22 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Reflection;
+using log4net;
+
 namespace Foreshow.Helper
 {
     #region
 
-    using System;
-    using System.Drawing;
-    using System.Reflection;
-
-    using log4net;
+    
 
     #endregion
 
     /// <summary>
     ///     Integer Extensions
     /// </summary>
-    public static class IntExtensions
+    public static class NumericExtensions
     {
         /// <summary>
         ///     The logger.
@@ -44,50 +44,54 @@ namespace Foreshow.Helper
         // Method where you know the type and the type code of the object
         public static bool IsNumeric(Type type, TypeCode typeCode)
         {
-            return (typeCode == TypeCode.Decimal || (type.IsPrimitive && typeCode != TypeCode.Object && typeCode != TypeCode.Boolean && typeCode != TypeCode.Char));
+            return (typeCode == TypeCode.Decimal ||
+                    (type.IsPrimitive && typeCode != TypeCode.Object && typeCode != TypeCode.Boolean &&
+                     typeCode != TypeCode.Char));
         }
 
-
-
         /// <summary>
-        /// Nexts the double.
+        ///     Nexts the double.
         /// </summary>
         /// <param name="random">
-        /// The random.
+        ///     The random.
         /// </param>
         /// <param name="minValue">
-        /// The minimum value.
+        ///     The minimum value.
         /// </param>
         /// <param name="maxValue">
-        /// The maximum value.
+        ///     The maximum value.
         /// </param>
         /// <returns>
-        /// The <see cref="double"/>.
+        ///     The <see cref="double" />.
         /// </returns>
         public static double NextDouble(this Random random, double minValue, double maxValue)
         {
-            return random.NextDouble() * Math.Abs(maxValue - minValue) + minValue;
+            return random.NextDouble()*Math.Abs(maxValue - minValue) + minValue;
         }
 
-
+        public static double Round(this double value, int digit = 2,
+            MidpointRounding mode = MidpointRounding.AwayFromZero)
+        {
+            return Math.Round(value, digit, mode);
+        }
 
         /// <summary>
-        /// Percents the specified input.
+        ///     Percents the specified input.
         /// </summary>
         /// <param name="input">
-        /// The input.
+        ///     The input.
         /// </param>
         /// <param name="total">
-        /// The total.
+        ///     The total.
         /// </param>
         /// <returns>
-        /// The <see cref="double"/>.
+        ///     The <see cref="double" />.
         /// </returns>
-        public static double Percent(this int input, int total,double percentBase=100)
+        public static double Percent(this int input, int total, double percentBase = 100)
         {
             try
             {
-                return (double)input / total * percentBase;
+                return (double) input/total*percentBase;
             }
             catch (DivideByZeroException)
             {
@@ -105,7 +109,7 @@ namespace Foreshow.Helper
         {
             try
             {
-                return input / total * percentBase;
+                return input/total*percentBase;
             }
             catch (DivideByZeroException)
             {
@@ -121,19 +125,19 @@ namespace Foreshow.Helper
 
         public static double ToDouble(this int val)
         {
-            if(val.IsNull()) return Double.NaN;
+            if (val.IsNull()) return double.NaN;
 
             return val;
         }
 
         /// <summary>
-        /// Tries the get double.
+        ///     Tries the get double.
         /// </summary>
         /// <param name="val">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="double"/>.
+        ///     The <see cref="double" />.
         /// </returns>
         public static double TryGetDouble(this string val)
         {
@@ -144,13 +148,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the int16.
+        ///     To the int16.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="long"/>.
+        ///     The <see cref="long" />.
         /// </returns>
         public static long ToInt16(this string value)
         {
@@ -162,13 +166,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the int32.
+        ///     To the int32.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="long"/>.
+        ///     The <see cref="long" />.
         /// </returns>
         public static long ToInt32(this string value)
         {
@@ -179,13 +183,13 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// To the int64.
+        ///     To the int64.
         /// </summary>
         /// <param name="value">
-        /// The value.
+        ///     The value.
         /// </param>
         /// <returns>
-        /// The <see cref="long"/>.
+        ///     The <see cref="long" />.
         /// </returns>
         public static long ToInt64(this string value)
         {

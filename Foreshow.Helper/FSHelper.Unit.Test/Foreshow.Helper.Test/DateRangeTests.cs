@@ -18,6 +18,10 @@ namespace Foreshow.Helper.Model.Tests
             dateRange.End = DateTime.Now;
 
             Console.WriteLine($"dateRange: {dateRange}");
+
+            Console.WriteLine("ToRelativeShortString" + dateRange.Start?.ToRelativeShortString());
+
+            Console.WriteLine("ToRelativeDateString" + dateRange.Start?.ToRelativeDateString());
         }
         [TestMethod()]
         public void ToStringStartNullValueTest()

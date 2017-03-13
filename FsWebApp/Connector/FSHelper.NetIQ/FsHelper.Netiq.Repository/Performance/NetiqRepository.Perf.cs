@@ -76,7 +76,7 @@ namespace FsHelper.Netiq.Repository
             return _cacheData.GetOrSet(
                 () =>
                 {
-                    var perfDataDb = AsyncHelper.RunSync(GetAllPerformanceDataViewsFromCacheAsync);
+                    var perfDataDb = AsyncHelper.RunSync(GetAllPerformanceDataViewsFromDbAsync);
                     //  GetAllPerformanceDataViewsFromDb;
                     //Logger.DebugFormat("Netiq GetPerformanceDataViews {0} Memory Cache Until: {1} ",
                     //            this.GetType().FullName + filters.ToJsonNullIgnore()
@@ -95,7 +95,7 @@ namespace FsHelper.Netiq.Repository
             get
             {
                 return _cacheData.GetOrSet(
-                    () => { return AsyncHelper.RunSync(GetAllPerformanceDataViewsFromCacheAsync); },
+                    () => { return AsyncHelper.RunSync(GetAllPerformanceDataViewsFromDbAsync); },
                     "GetAllPerformanceDataViews" +
                     _netiqConfiguration.GetConfigId(),
                     _cacheTimeSpan);
@@ -105,7 +105,7 @@ namespace FsHelper.Netiq.Repository
         public async Task<NetiqPerformanceDataViews> GetPerformanceDataViewsAsync(
             List<NetiqPerformanceDataFilter> filters)
         {
-            var perfDataDb = await GetAllPerformanceDataViewsFromCacheAsync();
+            var perfDataDb = await GetAllPerformanceDataViewsFromDbAsync();
             foreach (var filter in filters)
             {
                 perfDataDb = perfDataDb.Filter(filter);
@@ -113,21 +113,22 @@ namespace FsHelper.Netiq.Repository
             return perfDataDb;
         }
 
-        public async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromCacheAsync()
-        {
-            return await _cacheData.GetAsync(() =>
-            {
-                Logger.DebugFormat("GetAllPerformanceDataViewsFromCacheAsync {0} Memory Cache Until: {1} ",
-                    _netiqConfiguration.GetConfigId(),
-                    DateTime.Now.Add(_cacheTimeSpan)
-                    );
+        //[Obsolete("Direct Call GetAllPerformanceDataViewsFromDbAsync")]
+        //public async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromCacheAsync()
+        //{
+        //    return await _cacheData.GetAsync(() =>
+        //    {
+        //        Logger.DebugFormat("GetAllPerformanceDataViewsFromCacheAsync {0} Memory Cache Until: {1} ",
+        //            _netiqConfiguration.GetConfigId(),
+        //            DateTime.Now.Add(_cacheTimeSpan)
+        //            );
 
-                return GetAllPerformanceDataViewsFromDbAsync();
-            }
-                , "GetAllPerformanceDataViews" +
-                  _netiqConfiguration.GetConfigId(),
-                _cacheTimeSpan);
-        }
+        //        return GetAllPerformanceDataViewsFromDbAsync();
+        //    }
+        //        , "GetAllPerformanceDataViews" +
+        //          _netiqConfiguration.GetConfigId(),
+        //        _cacheTimeSpan);
+        //}
 
         private async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromDbAsync()
         {
