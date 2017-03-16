@@ -12,9 +12,8 @@ using Foreshow.Helper;
 
 namespace FsDashboard.Model.ViewModel
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -101,8 +100,9 @@ namespace FsDashboard.Model.ViewModel
         public string Description { get; set; } = string.Empty;
 
         public DateTime UpdateTime { get; set; } = DateTime.Now;
-        public string UpdateTimeDisplay => UpdateTime.ToString("yyyy/MM/dd HH:mm:ss");
+        public string UpdateTimeDisplay => $"{UpdateTime.ToString("HH:mm")} ({UpdateTime.ToRelativeShortString()})";
         public string UpdateTimeAge => UpdateTime.ToRelativeShortString();
+
         /// <summary>
         ///     Gets or sets the modification time.
         /// </summary>
@@ -111,10 +111,10 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the modification time display.
         /// </summary>
-        public string ModificationTimeDisplay => ModificationTime.ToString("yyyy/MM/dd HH:mm:ss");
+        public string ModificationTimeDisplay
+            => $"{ModificationTime.ToString("HH:mm")} ({ModificationTime.ToRelativeShortString()})";
 
         public string ModificationTimeAge => ModificationTime.ToRelativeShortString();
-
         public double AgeInSecond => DateTime.Now.Subtract(ModificationTime).TotalSeconds;
 
         /// <summary>
@@ -129,7 +129,7 @@ namespace FsDashboard.Model.ViewModel
         ///     Gets or sets a value indicating whether is available.
         /// </summary>
         public bool? IsAvailable { get; set; } = false;
-        
+
         /// <summary>
         ///     Gets or sets the alert state.
         /// </summary>
@@ -162,7 +162,7 @@ namespace FsDashboard.Model.ViewModel
         /// <summary>
         ///     Gets the value display.
         /// </summary>
-        public string ValueDisplay { get; set; } = String.Empty;
+        public string ValueDisplay { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the raw data.
@@ -175,6 +175,7 @@ namespace FsDashboard.Model.ViewModel
         public string Url { get; set; } = string.Empty;
 
         public string ExternalKey { get; set; } = string.Empty;
+
         /// <summary>
         ///     Gets or sets the source connector.
         /// </summary>

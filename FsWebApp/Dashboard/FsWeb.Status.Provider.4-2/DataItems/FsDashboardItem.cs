@@ -147,7 +147,7 @@ namespace FsWeb.Status.Provider.DataItems
 
 
                 Value = dataItem?.Value;
-                TimeStamp = dataItem?.TimeStamp ?? DateTime.Now;
+                TimeStamp = dataItem?.TimeStamp ?? callUpdateTime;
 
                 return isModified;
             }

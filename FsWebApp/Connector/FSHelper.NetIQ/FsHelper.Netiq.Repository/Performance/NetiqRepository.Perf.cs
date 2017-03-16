@@ -196,7 +196,7 @@ namespace FsHelper.Netiq.Repository
                             queryTimer.End = DateTime.Now;
 
                             _repoOperationStatus.Add(
-                                $"# of Performance: {perfDataViews.Count()} [QueryTime:  {queryTimer}] : outDates UnixTime: {_netiqConfiguration.OutdateHours.ToDisplayNumber()}");
+                                $"# of Performance: {perfDataViews.Count()} [QueryTime:  {queryTimer}] : outDates UnixTime: {_netiqConfiguration.OutdateHours}");
                             Logger.InfoFormat(
                                 "GetAllPerformanceDataViewsFromDbAsync Data From Db {0}. # {1} (outdate: {2} UnixTime:{3}) [QueryTime: {4}]",
                                 _netiqConfiguration.GetConfigId(),

@@ -14,9 +14,8 @@ using Foreshow.Helper.Model;
 
 namespace FsDashboard.Model.ViewModel
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -90,7 +89,15 @@ namespace FsDashboard.Model.ViewModel
         public List<AlertAnalysisView> AlertAnalysisView { get; set; } = new List<AlertAnalysisView>();
 
         public DateTime LastModificationTime { get; set; }
+
+        public string LastModificationTimeDisplay
+            => $"{LastModificationTime.ToString("HH:mm")} ({LastModificationTime.ToRelativeShortString()})";
+
         public DateTime LastUpdateTime { get; set; } = DateTime.Now;
+
+        public string LastUpdateTimeDisplay
+            => $"{LastUpdateTime.ToString("HH:mm")} ({LastUpdateTime.ToRelativeShortString()})";
+
         public ApiRequestConfig ApiRequestConfig { get; set; } = new ApiRequestConfig();
 
         /// <summary>
