@@ -21,15 +21,17 @@ namespace FsWeb.Repository
                             && w.CollectAlert
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                var data = GetScomAlertFromSqLite(c);
-                lock (dataList)
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                c =>
                 {
-                    if (data != null)
-                        dataList.AddRange(data);
-                }
-            }));
+                    var data = GetScomAlertFromSqLite(c);
+                    lock (dataList)
+                    {
+                        if (data != null)
+                            dataList.AddRange(data);
+                    }
+                }));
 
             return dataList;
         }
@@ -90,7 +92,9 @@ namespace FsWeb.Repository
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
                             config.Message = repo.RepoOperationStatus.Message;
-                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                            config.ExceptionMessage =
+                                repo.RepoOperationStatus.ExceptionMessage.Add(
+                                    repo.RepoOperationStatus.ExceptionInnerMessage);
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
                                 $"UpdateScomAlertSqLite: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
@@ -101,7 +105,8 @@ namespace FsWeb.Repository
                         config.NumberOfRetry++;
                         Logger.Warn("UpdateScomAlertSqLite: no data:" + config.ConfigId());
                         config.Message = repo.RepoOperationStatus.Message;
-                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                        config.ExceptionMessage =
+                            repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                         Logger.Debug(
                             $"UpdateScomAlertSqLite: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
@@ -139,7 +144,9 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateScomAlertSqLite(c); }));
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                c => { UpdateScomAlertSqLite(c); }));
         }
     }
 }

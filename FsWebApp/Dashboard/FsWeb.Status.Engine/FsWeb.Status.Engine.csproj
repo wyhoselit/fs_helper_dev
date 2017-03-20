@@ -79,6 +79,7 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CacheExtensions\WebAppHelper.Cache.cs" />
     <Compile Include="DataItemDescriptions\FolderItemDescription.cs" />
     <Compile Include="DataItemDescriptions\PropertyDescription.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

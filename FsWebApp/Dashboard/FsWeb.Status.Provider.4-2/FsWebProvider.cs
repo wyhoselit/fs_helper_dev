@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -10,6 +11,7 @@ using System.Windows;
 using System.Windows.Threading;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
+using FsDashboard.Model.ViewModel;
 using FsWeb.Status.Engine;
 using FsWeb.Status.Engine.DataItemDescriptions;
 using FsWeb.Status.Provider.DataItems;
@@ -33,19 +35,35 @@ namespace FsWeb.Status.Provider
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         //private bool _updating;
 
+        public static readonly Version Version = typeof (FsWebProvider).Assembly.GetName().Version;
+        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+
+        private static readonly ConcurrentDictionary<string, OperationStatus> _fsWebCacheData =
+            new ConcurrentDictionary<string, OperationStatus>(StringComparer.Ordinal);
+
         private readonly List<string> _currentFunc = new List<string>();
-        private readonly List<DataItemSubscription> _dataItemSubscriptions = new List<DataItemSubscription>();
+
+        private readonly ConcurrentQueue<DataItemSubscription> _dataItemSubscriptions =
+            new ConcurrentQueue<DataItemSubscription>();
+
+
+        //private static readonly ConcurrentDictionary<string, DataItem> m_cacheMap = new ConcurrentDictionary<string, DataItem>(StringComparer.Ordinal);
+        private readonly ConcurrentDictionary<string, StatusUrlFormat> _fsWebUpdateList =
+            new ConcurrentDictionary<string, StatusUrlFormat>(StringComparer.Ordinal);
 
         /// <summary>
         ///     The _lock object.
         /// </summary>
         private readonly object _lockObject = new object();
 
+        private readonly int _maxParallel = Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount*0.75)*1.0));
+
         /// <summary>
         ///     The _timer.
         /// </summary>
         private readonly Timer _timer = new Timer();
 
+        private readonly Timer _updateCacheTimer = new Timer();
         private bool _forceUpdate;
 
         /// <summary>
@@ -80,23 +98,29 @@ namespace FsWeb.Status.Provider
         //private FolderItemDescription _rootFolder;
         public FsWebProvider()
         {
+            Logger.Info("FsWeb Provider Version: " + Version);
             //read config.
             try
             {
                 _webApiUrl = WebAppHelper.GetWebUrlFromRegistry();
-                webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec);
-                webAppHelper.ForceUpdate = _forceUpdate;
+                webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec, _cacheData)
+                {
+                    ForceUpdate = _forceUpdate,
+                    FsWebCacheData = _fsWebCacheData
+                };
 
-                Logger.Debug($"FsWebProvider Init: {webAppHelper.ToJson()}");
+                Logger.Info($"FsWebProvider Init: {webAppHelper.ToJson()}");
             }
             catch (Exception exp)
             {
-                Logger.Debug("Init Error", exp);
+                Logger.Info("Init Error", exp);
             }
 
+            Logger.Debug($"FsWebProvider:  maxParallel: {_maxParallel}");
 
             PropertyChanged += FsWebProvider_PropertyChanged;
             _timer.Elapsed += _timer_Elapsed;
+            _updateCacheTimer.Elapsed += _timer_UpdateCache;
         }
 
         public uint WebApiCacheSec
@@ -166,27 +190,90 @@ namespace FsWeb.Status.Provider
             //OnPropertyChanged(e.PropertyName);
         }
 
+        private void _timer_UpdateCache(object sender, ElapsedEventArgs e)
+        {
+            if (_isSuspended)
+            {
+                Logger.Debug($"_timer_UpdateCache: Suspended. no need to Update.");
+                return;
+            }
+            webAppHelper.UpdateCache(_fsWebUpdateList);
+
+            //Logger.Info($"_timer_UpdateCache: Completed {updateTimer} @ cache List: {_fsWebCacheData.Keys.ToJson()} ");
+        }
+
         private void _timer_Elapsed(object sender, ElapsedEventArgs e)
         {
             if (!_currentFunc.Exists(w => w == Id))
             {
+
+                var updateTimer = DateRange.StartFrom(DateTime.Now);
+
                 try
                 {
+                    if (_isSuspended)
+                    {
+                        Logger.Debug($"_timer_Elapsed: Suspended. no need to Update.");
+                        return;
+                    }
                     //if(Verbose)
-                    LogEvent($"_timer_Elapsed: {Id} : Call Update");
-                    Logger.Debug($"_timer_Elapsed: {Id} : Call Update");
+                    //LogEvent($"_timer_Elapsed: {Id} : Call Update");
+                    //Logger.Debug($"_timer_Elapsed: {Id} : Call Update");
                     lock (_currentFunc)
                     {
                         _currentFunc.Add(Id);
                     }
 
+                    var changedItems = new List<IDataItem>();
                     //_updating = true;
                     lock (_lockObject)
                     {
-                        var changedItems = new List<IDataItem>();
+                        //var changedQueueItems = new ConcurrentQueue<IDataItem>();
                         try
                         {
-                            var updateTimer = DateRange.StartFrom(DateTime.Now);
+
+                            foreach (var itemSubsription in _dataItemSubscriptions)
+                            {
+                                if (Convert.ToInt32(itemSubsription.DesiredMonitoringMode) == 0) // disabled
+                                {
+                                    continue;
+                                }
+
+                                if (((FsDashboardItem) itemSubsription.DataItem).UpdateData())
+                                {
+                                    //todo: need onvalue change property
+                                    //s.DataItem.TimeStamp = DateTime.Now; //not update may be delay
+                                    
+                                   changedItems.Add(itemSubsription.DataItem);
+                                    
+                                }
+                            }
+
+                            updateTimer.End = DateTime.Now;
+                            var msg =
+                                $"_timer_Elapsed: {Id} - # of DataChangeItems: {changedItems.Count}/T:{_dataItemSubscriptions.Count}  span: {updateTimer}";
+
+                            //{
+                            if (_isSuspended == false
+                                && _dataItemSubscriptions.Any()
+                                && changedItems.Any())
+                            {
+                                // fire the items changed event.
+                                //Update to db.
+                                //OnDataItemsChanged(changedItems);
+                                //all dataitem to update.
+                                OnDataItemsChanged(changedItems);
+                                updateTimer.End = DateTime.Now;
+
+                                Logger.Info($"{msg} StatusChanged: {updateTimer}");
+                                LogEvent($"{msg} StatusChanged: {updateTimer}");
+                            }
+                            else
+                            {
+                                if(changedItems.Any())
+                                Logger.Warn($"{msg} StatusChanged: {updateTimer} Not Update");
+                            }
+                            //}
                             //await Task.Run(() => Parallel.ForEach(allConnectors, c =>
                             //{
                             //    var data = GetNetIQPerformanceFromSqLite(c);
@@ -208,36 +295,73 @@ namespace FsWeb.Status.Provider
                             //Task.WhenAll(tasks);
                             //if (Verbose)
                             //LogEvent($"_timer_Elapsed: {Id} : Update Started");
-                            Parallel.ForEach(_dataItemSubscriptions, s =>
-                            {
-                                //Logger.Debug($"_timer_Elapsed: threadId={Thread.CurrentThread.ManagedThreadId} "); ;
-                                if (UpdateData(s))
-                                {
-                                    //todo: need onvalue change property
-                                    //s.DataItem.TimeStamp = DateTime.Now; //not update may be delay
-                                    lock (changedItems)
-                                    {
-                                        changedItems.Add(s.DataItem);
-                                    }
-                                }
-                            });
+                            //http://stackoverflow.com/questions/9290498/how-can-i-limit-parallel-foreach
 
-                            updateTimer.End = DateTime.Now;
-                            if (_isSuspended == false && _dataItemSubscriptions.Any())
-                            {
-                                if (changedItems.Any())
-                                {
-                                    Logger.Info(
-                                        $"_timer_Elapsed: {Id} - # of DataChangeItems: {changedItems.Count} span: {updateTimer}");
-                                    LogEvent(
-                                        $"_timer_Elapsed: {Id} - # of DataChangeItems: {changedItems.Count} span:{updateTimer}");
-                                    // fire the items changed event.
-                                    //Update to db.
-                                    //OnDataItemsChanged(changedItems);
-                                    //all dataitem to update.
-                                    OnDataItemsChanged(changedItems.ToList());
-                                }
-                            }
+                            //using (var semaphore = new SemaphoreSlim(maxParallel))
+                            //{
+                            //    var tasks = _dataItemSubscriptions.Select(async (s) =>
+                            //    {
+                            //        await semaphore.WaitAsync();
+                            //        try
+                            //        {
+                            //            var data = await httpClient.GetStringAsync(url);
+                            //            concurrentQueue.Enqueue(data);
+                            //        }
+                            //        finally
+                            //        {
+                            //            semaphore.Release();
+                            //        }
+                            //    });
+
+                            //     Task.WhenAll(tasks.ToArray());
+                            //}
+                            //var updateTask = Task.Run(() => Parallel.ForEach(_dataItemSubscriptions,
+                            //    new ParallelOptions {MaxDegreeOfParallelism = _maxParallel},
+                            //    s =>
+                            //    {
+                            //        //Logger.Debug(
+                            //            //$"_timer_Elapsed: {s.DataItem.Id} is updating? {((FsDashboardItem) s.DataItem).IsUpdating}");
+                            //        //Logger.Debug($"_timer_Elapsed: threadId={Thread.CurrentThread.ManagedThreadId} "); ;
+                            //        if (UpdateData(s))
+                            //        {
+                            //            //todo: need onvalue change property
+                            //            //s.DataItem.TimeStamp = DateTime.Now; //not update may be delay
+                            //            changedQueueItems.Enqueue(s.DataItem);
+                            //        }
+                            //    }));
+                            //Task.WhenAll(updateTask);
+                            //Parallel.ForEach(_dataItemSubscriptions,
+                            //    new ParallelOptions {MaxDegreeOfParallelism = _maxParallel},
+                            //    s =>
+                            //    {
+                            //        Logger.Debug(
+                            //            $"_timer_Elapsed: {s.DataItem.Id} is updating? {((FsDashboardItem) s.DataItem).IsUpdating}");
+                            //        //Logger.Debug($"_timer_Elapsed: threadId={Thread.CurrentThread.ManagedThreadId} "); ;
+                            //        if (UpdateData(s))
+                            //        {
+                            //            //todo: need onvalue change property
+                            //            //s.DataItem.TimeStamp = DateTime.Now; //not update may be delay
+                            //            changedQueueItems.Enqueue(s.DataItem);
+                            //        }
+                            //    });
+                            //var changedItems = changedQueueItems.ToList();
+
+                            //updateTimer.End = DateTime.Now;
+                            ////if (_isSuspended == false && _dataItemSubscriptions.Any())
+                            ////{
+                            //if (changedItems.Any())
+                            //{
+                            //    Logger.Info(
+                            //        $"_timer_Elapsed: {Id} - # of DataChangeItems: {changedItems.Count}/T:{_dataItemSubscriptions.Count}  span: {updateTimer}");
+                            //    LogEvent(
+                            //        $"_timer_Elapsed: {Id} - # of DataChangeItems: {changedItems.Count}/T:{_dataItemSubscriptions.Count}  span:{updateTimer}");
+                            //    // fire the items changed event.
+                            //    //Update to db.
+                            //    //OnDataItemsChanged(changedItems);
+                            //    //all dataitem to update.
+                            //    OnDataItemsChanged(changedItems.ToList());
+                            //}
+                            ////}
                         }
                         catch (Exception exp)
                         {
@@ -253,14 +377,16 @@ namespace FsWeb.Status.Provider
                 }
                 finally
                 {
-                    //_updating = false;
+                    ////_updating = false;
                     lock (_currentFunc)
                     {
                         _currentFunc.Remove(Id);
                     }
-                    Logger.Debug($"_timer_Elapsed: {Id}  Completed: _currentFunc: {_currentFunc.Count}");
+                    updateTimer.End = DateTime.Now; 
+
+                    Logger.Debug($"_timer_Elapsed: {Id}  Completed: @ {updateTimer}");
                     //if (Verbose)
-                    LogEvent($"_timer_Elapsed: {Id} Completed.");
+                    //LogEvent($"_timer_Elapsed: {Id} Completed.");
                 }
             }
             else
@@ -279,18 +405,42 @@ namespace FsWeb.Status.Provider
                 Logger.Debug($"UpdateData: {s.DataItem.Id} is not monitoring mode, passed");
                 return false;
             }
-            // async?
+            // -async?-
             //isUpdaing or diresire time not 
-            if (((FsDashboardItem) s.DataItem).TimeElapsed && !((FsDashboardItem) s.DataItem).IsUpdating)
+            if (((FsDashboardItem) s.DataItem).TimeElapsed
+                && !((FsDashboardItem) s.DataItem).IsUpdating
+                && _isSuspended == false)
             {
-                //Logger.Debug($"UpdateData: {s.DataItem.Id}");
-                return ((FsDashboardItem) s.DataItem).UpdateData();
+                var updateTimer = DateRange.StartFrom(DateTime.Now);
+                if (((FsDashboardItem) s.DataItem).UpdateData())
+                {
+                    updateTimer.End = DateTime.Now;
+                    Logger.Debug($"UpdateData: Update: {s.DataItem.Id} - getSpan {updateTimer}");
+                    //var msg = $"UpdateData: Update: {s.DataItem.Id} - getSpan {updateTimer}";
+
+                    ////update per subscription
+                    //if (_isSuspended == false && _dataItemSubscriptions.Any(a => a.DataItem.Id == s.DataItem.Id))
+                    //{
+                    //    OnDataItemsChanged(new List<IDataItem>
+                    //    {
+                    //        s.DataItem
+                    //    });
+
+                    //    updateTimer.End = DateTime.Now;
+
+                    //    Logger.Debug($"{msg}; StatusSpan: {updateTimer}");
+                    //    return true;
+                    //}
+                    return true;
+                }
+
+                return false;
             }
             if (((FsDashboardItem) s.DataItem).IsUpdating &&
-                !((FsDashboardItem)s.DataItem).TimeElapsed )
+                !((FsDashboardItem) s.DataItem).TimeElapsed)
             {
                 Logger.Debug(
-                    $"UpdateData: {s.DataItem.Id} delay : isTime?:{((FsDashboardItem) s.DataItem).TimeElapsed}, isUpdating?:{((FsDashboardItem) s.DataItem).IsUpdating} passed");
+                    $"UpdateData: {s.DataItem.Id} delay : isTime?:{((FsDashboardItem) s.DataItem).TimeElapsed}, isUpdating?:{((FsDashboardItem) s.DataItem).IsUpdating} isSuspended?:{_isSuspended},  passed");
             }
             return false;
         }
@@ -318,7 +468,11 @@ namespace FsWeb.Status.Provider
             LogEvent("Connect: Connecting");
             if (IsConnected == false)
             {
-                LogEvent($"Connect: TimerStart: {_updateRate*1000}s");
+                LogEvent($"Connect: TimerStart: {_updateRate}s");
+                Logger.Info($"Connect:{Id} TimerStart: {_updateRate}s");
+                _updateCacheTimer.Interval = UpdateRate * 900;
+                _updateCacheTimer.Start();
+
                 _timer.Interval = _updateRate*1000;
                 _timer.Start();
             }
@@ -331,7 +485,7 @@ namespace FsWeb.Status.Provider
         {
             try
             {
-                Logger.Debug("Disconnect: Call");
+                Logger.Debug($"Disconnect:{Id} Call");
                 LogEvent("Disconnecting");
                 IsConnected = false;
                 //cts.Cancel();
@@ -349,8 +503,10 @@ namespace FsWeb.Status.Provider
                 }
                 try
                 {
-                    var items = _dataItemSubscriptions.ToArray<DataItemSubscription>();
-                    Parallel.ForEach(items, item => { _dataItemSubscriptions.Remove(item); });
+                    _dataItemSubscriptions.Clear();
+                    _fsWebUpdateList.Clear();
+                    //var items = _dataItemSubscriptions.ToArray<DataItemSubscription>();
+                    //Parallel.ForEach(items, item => { _dataItemSubscriptions.Remove(item); });
                 }
                 catch (Exception exp)
                 {
@@ -375,6 +531,7 @@ namespace FsWeb.Status.Provider
         public override SResult Suspend()
         {
             LogEvent("Suspend: Call");
+            Logger.Debug($"Suspend:{Id} Call");
             _isSuspended = true;
             return SResult.Good;
         }
@@ -420,12 +577,13 @@ namespace FsWeb.Status.Provider
         public override SResult Subscribe(List<DataItemSubscription> itemSubscriptions)
         {
             LogEvent("Subscribe: Call");
-            Logger.Info($"Subscribe: Call # of subscription: {itemSubscriptions.Count} ");
+            Logger.Info($"Subscribe: {Id} Call # of subscription: {itemSubscriptions.Count} ");
 
             foreach (var dataItemSubscription in itemSubscriptions)
             {
                 var browsePath = dataItemSubscription.BrowsePath;
-
+                var statusUrl = new StatusUrlFormat(_webApiUrl, browsePath.Trim());
+                _fsWebUpdateList[statusUrl.GetRequestId()] = statusUrl;
                 //Logger.Debug("Subscribe: " + browsePath);
                 dataItemSubscription.SResult = SResult.Good;
 
@@ -435,11 +593,13 @@ namespace FsWeb.Status.Provider
 
 
                 // todo: get Subscriptions and update all not by item.
-                _dataItemSubscriptions.Add(dataItemSubscription);
+                _dataItemSubscriptions.Enqueue(dataItemSubscription);
 
                 // Update First Data
                 //((FsDashboardItem) item).UpdateData();
             }
+            Logger.Info($"Subscribe: _fsWebUpdateList: {_fsWebUpdateList.Count}");
+            Logger.Debug($"Subscribe: _fsWebUpdateList: {_fsWebUpdateList.Keys.ToJson()}");
 
             //if (itemSubscriptions.Any())
             //{
@@ -456,8 +616,9 @@ namespace FsWeb.Status.Provider
         public override SResult UnSubscribe(List<DataItemSubscription> itemSubscriptions)
         {
             LogEvent("UnSubscribe: Call");
-            Logger.Debug("UnSubscribe: Call");
-            Parallel.ForEach(itemSubscriptions, dataItem => { _dataItemSubscriptions.Remove(dataItem); });
+            Logger.Debug($"UnSubscribe:{Id} Call");
+            _dataItemSubscriptions.Clear();
+            //Parallel.ForEach(itemSubscriptions, dataItem => { _dataItemSubscriptions.Remove(dataItem); });
 
 
             return SResult.Good;

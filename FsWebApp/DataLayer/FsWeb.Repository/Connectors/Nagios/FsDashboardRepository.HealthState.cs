@@ -22,14 +22,16 @@ namespace FsWeb.Repository
                             && w.CollectHealthState
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                var data = GetNagiosHealthStateFromSqLite(c);
-                lock (healthStateList)
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                c =>
                 {
-                    healthStateList.AddRange(data);
-                }
-            }));
+                    var data = GetNagiosHealthStateFromSqLite(c);
+                    lock (healthStateList)
+                    {
+                        healthStateList.AddRange(data);
+                    }
+                }));
 
             return healthStateList;
         }
@@ -91,7 +93,9 @@ namespace FsWeb.Repository
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
                             config.Message = repo.RepoOperationStatus.Message;
-                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                            config.ExceptionMessage =
+                                repo.RepoOperationStatus.ExceptionMessage.Add(
+                                    repo.RepoOperationStatus.ExceptionInnerMessage);
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
 
                             Logger.Debug(
@@ -103,7 +107,8 @@ namespace FsWeb.Repository
                         config.NumberOfRetry++;
                         Logger.Warn("UpdateNagiosHealthStateSqLite: no data:" + config.ConfigId);
                         config.Message = repo.RepoOperationStatus.Message;
-                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                        config.ExceptionMessage =
+                            repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                         Logger.Debug(
                             $"UpdateNagiosHealthStateSqLite: From {config.ConfigId}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
@@ -141,7 +146,9 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateNagiosHealthStateSqLite(c); }));
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel}
+                , c => { UpdateNagiosHealthStateSqLite(c); }));
         }
     }
 }

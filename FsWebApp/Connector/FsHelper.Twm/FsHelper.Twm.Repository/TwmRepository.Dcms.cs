@@ -98,7 +98,9 @@ namespace FsHelper.Twm.Repository
                 //http://stackoverflow.com/questions/18227430/how-to-implement-multi-threading-and-parallel-execute-several-tasks
                 var dcmssetting = GetAllDcmsSettings().Where(w => w.Active)
                  .ToList();
-                Parallel.ForEach(dcmssetting, t =>
+                Parallel.ForEach(dcmssetting,
+                new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
+                t =>
                 {
                     var contacts = GetDcmsContacts(t);
                     lock (twmContacts)

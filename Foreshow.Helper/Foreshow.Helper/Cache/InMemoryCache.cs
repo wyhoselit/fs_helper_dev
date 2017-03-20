@@ -36,14 +36,15 @@ namespace Foreshow.Helper
         private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(50);
 
         public InMemoryCache()
-            :this(Guid.NewGuid().ToString())
+            : this(Guid.NewGuid().ToString())
         {
-            
         }
+
         public InMemoryCache(string name)
         {
             _cache = new MemoryCache(name);
         }
+
         public List<CacheInformation> CleanCache(string cacheKey = "")
         {
             var cacheKeys = _cache.Select(kvp => kvp.Key).ToList();
@@ -85,57 +86,58 @@ namespace Foreshow.Helper
             if (traceLog)
             {
                 var debug = _cache.Get(cacheKey) as T;
-                Logger.Debug($"Mem:GetAsync: {cacheKey},datachange: {dataChanged}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
+                Logger.Debug(
+                    $"Mem:GetAsync: {cacheKey},datachange: {dataChanged}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
             }
 
             var item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
 
             if (item == null)
             {
-                if (traceLog)
-                {
-                    Logger.Debug($"GetAsync: {cacheKey},call function waitAsync");
-                }
-                await semaphoreSlim.WaitAsync();
-                try
-                {
-                    if (traceLog)
-                    {
-                        Logger.Debug($"GetAsync: {cacheKey},await callback");
-                    }
-                    item = await getItemCallback();
-                    if (item != null)
-                    {
-                        if (traceLog)
-                        {
-                            Logger.Debug($"GetAsync: {cacheKey},cache until {DateTime.Now.Add(duration).ToString("HH:mm:ss")}");
-                        }
-                        _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
-
-                        //Logger.DebugFormat("GetAsync: # of {0} : {1}/{2}", 
-                        //    cacheKey, 
-                        //    _cache.Count(w => w.Key.Equals(cacheKey)),
-                        //    _cache.Count()
-                        //    );
-                    }
-                    else
-                    {
-                        if (traceLog)
-                        {
-                            Logger.Debug($"GetAsync: {cacheKey}, return null.");
-                        }
-                    }
-                   
-                }
-                finally
-                {
-                    semaphoreSlim.Release();
-                }
+                item = await SetAsync(getItemCallback, dependsOn, duration, ct, dataChanged, traceLog);
             }
             return item;
         }
 
-        public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false, bool traceLog = false)
+        public T GetCacheDataAsync<T>(Func<Task<T>> getItemCallback, object dependsOn,
+            bool traceLog = false)
+            where T : class, new()
+        {
+            var cacheKey = GetCacheKey(getItemCallback, dependsOn);
+            if (traceLog)
+            {
+                Logger.Debug($"Mem:GetCacheDataAsync: InMemory: {_cache.Select(k => k.Key).ToJson()}");
+                var debug = _cache.Get(cacheKey) as T;
+                Logger.Debug(
+                    $"Mem:GetCacheDataAsync:{getItemCallback.GetType().FullName + dependsOn.ToJson()}  {cacheKey}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
+            }
+
+            var item = _cache.Get(cacheKey) as T;
+
+            return item;
+        }
+
+        public T GetCacheData<T>(Func<T> getItemCallback, object dependsOn,
+            bool traceLog = false)
+            where T : class, new()
+        {
+            var cacheKey = GetCacheKey(getItemCallback, dependsOn);
+
+            var item = _cache.Get(cacheKey) as T;
+            if (traceLog)
+            {
+                Logger.Debug($"Mem:GetCacheData: InMemory: {_cache.Select(k => k.Key).ToJson()}");
+                
+                Logger.Debug(
+                    $"Mem:GetCacheData: {cacheKey}: {item?.ToJson()}");
+            }
+
+
+            return item;
+        }
+
+        public T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false,
+            bool traceLog = false)
             where T : class, new()
         {
             var cacheKey = GetCacheKey(getItemCallback, dependsOn);
@@ -143,39 +145,15 @@ namespace Foreshow.Helper
             {
                 Logger.Debug($"Mem:GetOrSet: InMemory: {_cache.Select(k => k.Key).ToJson()}");
                 var debug = _cache.Get(cacheKey) as T;
-                Logger.Debug($"Mem:GetOrSet: {cacheKey},datachange: {dataChanged}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
+                Logger.Debug(
+                    $"Mem:GetOrSet: {cacheKey},datachange: {dataChanged}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
             }
 
             var item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
 
             if (item == null)
             {
-                if (traceLog)
-                {
-                    Logger.Debug($"GetOrSet: {cacheKey},call function");
-                }
-                lock (CacheLockObject)
-                {
-                    item = getItemCallback();
-                    if (item.IsNotNull())
-                    {
-                        if (traceLog)
-                        {
-                            Logger.Debug($"GetOrSet: Add: {cacheKey}, until {DateTime.Now.Add(duration)}");
-                        }
-
-                        _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
-                        //Logger.DebugFormat("GetOrSet datachanged: # of {0} : {1}/{2}",
-                        //    cacheKey,
-                        //    _cache.Count(w => w.Key.Equals(cacheKey)),
-                        //    _cache.Count()
-                        //    );
-                        if (traceLog)
-                        {
-                            Logger.Debug($"Mem:GetOrSet: InMemory After add: {_cache.Select(k => k.Key).ToJson()}");
-                        }
-                    }
-                }
+                item = Set(getItemCallback, dependsOn, duration, dataChanged, traceLog);
             }
 
             return item;
@@ -203,10 +181,105 @@ namespace Foreshow.Helper
             return item;
         }
 
-        private string GetCacheKey<T>(Func<T> itemCallback, object dependsOn) where T : class
+        public async Task<T> SetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
+            CancellationToken ct,
+            bool dataChanged = false,
+            bool traceLog = false)
+            where T : class, new()
         {
-            var methodType = itemCallback.GetType();
-            return (methodType.FullName + dependsOn.ToJson()).HashSha1();
+            var cacheKey = GetCacheKey(getItemCallback, dependsOn);
+            if (traceLog)
+            {
+                Logger.Debug($"Mem:SetAsync: InMemory: {_cache.Select(k => k.Key).ToJson()}");
+                Logger.Debug($"SetAsync: {cacheKey},call function waitAsync");
+            }
+            await semaphoreSlim.WaitAsync();
+            try
+            {
+                if (traceLog)
+                {
+                    Logger.Debug($"SetAsync: {cacheKey},await callback");
+                }
+                var item = await getItemCallback();
+                if (item != null)
+                {
+                    if (traceLog)
+                    {
+                        Logger.Debug(
+                            $"SetAsync: {cacheKey},cache until {DateTime.Now.Add(duration).ToString("HH:mm:ss")}");
+                    }
+                    //update cache?
+                    //http://stackoverflow.com/questions/8868486/whats-the-difference-between-memorycache-add-and-memorycache-set
+                    _cache.Remove(cacheKey);
+                    _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
+                    return item;
+                    //Logger.DebugFormat("GetAsync: # of {0} : {1}/{2}", 
+                    //    cacheKey, 
+                    //    _cache.Count(w => w.Key.Equals(cacheKey)),
+                    //    _cache.Count()
+                    //    );
+                }
+                else
+                {
+                    if (traceLog)
+                    {
+                        Logger.Debug($"SetAsync: {cacheKey}, return null.");
+                    }
+                    return null;
+                }
+            }
+            finally
+            {
+                semaphoreSlim.Release();
+            }
+        }
+
+        public T Set<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false,
+            bool traceLog = false)
+            where T : class, new()
+        {
+            var cacheKey = GetCacheKey(getItemCallback, dependsOn);
+            if (traceLog)
+            {
+                Logger.Debug($"Mem:Set: InMemory: {_cache.Select(k => k.Key).ToJson()}");
+                Logger.Debug($"Set: {cacheKey},call function");
+            }
+            lock (CacheLockObject)
+            {
+                var item = getItemCallback();
+                if (item.IsNotNull())
+                {
+                    if (traceLog)
+                    {
+                        Logger.Debug($"GetOrSet: Add: {cacheKey}, until {DateTime.Now.Add(duration)}");
+                    }
+                    //Update Current cache.
+                    //http://stackoverflow.com/questions/8868486/whats-the-difference-between-memorycache-add-and-memorycache-set
+                    _cache.Remove(cacheKey);
+                    _cache.Add(cacheKey, item, DateTime.Now.Add(duration));
+                    //Logger.DebugFormat("GetOrSet datachanged: # of {0} : {1}/{2}",
+                    //    cacheKey,
+                    //    _cache.Count(w => w.Key.Equals(cacheKey)),
+                    //    _cache.Count()
+                    //    );
+                    if (traceLog)
+                    {
+                        Logger.Debug($"Mem:GetOrSet: InMemory After add: {_cache.Select(k => k.Key).ToJson()}");
+                    }
+                }
+            }
+            return null;
+        }
+
+        public string GetCacheKey<T>(Func<T> itemCallback, object dependsOn) where T : class
+        {
+            if (dependsOn.ToJson().IsEmpty())
+            {
+                //+ dependsOn.ToJson()
+                var methodType = itemCallback.GetType();
+                return (methodType.FullName).HashSha1();
+            }
+            return dependsOn.ToJson().HashSha1();
         }
     }
 }

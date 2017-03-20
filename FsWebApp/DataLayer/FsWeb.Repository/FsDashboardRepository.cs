@@ -33,6 +33,8 @@ namespace FsWeb.Repository
         private readonly Timer _timer = new Timer();
         //private static Dictionary<string, string> _fsdbConfig;
 
+        private static readonly int _maxParallel = Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount * 0.75) * 1.0));
+
         private bool _autoUpdateCache;
         private long _autoUpdateRateSec = 60;
         private bool _updating;
@@ -74,7 +76,7 @@ namespace FsWeb.Repository
         public static Dictionary<string, string> FsDbConfig => _webAppRepo.GetFsDashboardConfigCache();
         public static ExpandoObject FsDbConfigObject => _webAppRepo.GetFsDashboardConfigObject();
 
-        
+        public static int MaxParallel => Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount * 0.75) * 1.0));
 
         public List<CacheInformation> GetCacheStatus()
         {

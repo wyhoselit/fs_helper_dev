@@ -67,8 +67,8 @@ namespace FsWeb.WebApp
 
             var webAppConfig = WebAppConfig.GetConfigFromRegistry();
 
-            Logger.Debug(webAppConfig.ToString());
-            Logger.Debug("Version: " + Version);
+            Logger.Info(webAppConfig.ToString());
+            Logger.Info("Version: " + Version);
             var mode = args.Any() ? "console" : "gui"; //default to gui
             //Get a pointer to the forground window.  The idea here is that
             //IF the user is starting our application from an existing console

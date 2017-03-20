@@ -19,26 +19,29 @@ namespace FsWeb.Repository
         {
             return await GetAllScomHealthStateAsync(new CancellationToken());
         }
+
         public async Task<FsDbHealthStateList> GetAllScomHealthStateAsync(CancellationToken ct)
         {
             var healthStateList = new FsDbHealthStateList();
 
             try
             {
-                 var allConnectors = _webAppRepo
+                var allConnectors = _webAppRepo
                     .GetAllScomConnectorConfigurations()
                     .Where(w => w.Active
                                 && w.CollectHealthState
                     )
                     .ToList();
-                await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-                {
-                    var data = GetScomHealthStateFromSqLite(c);
-                    lock (healthStateList)
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+                    new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                    c =>
                     {
-                        healthStateList.AddRange(data);
-                    }
-                }), ct);
+                        var data = GetScomHealthStateFromSqLite(c);
+                        lock (healthStateList)
+                        {
+                            healthStateList.AddRange(data);
+                        }
+                    }), ct);
                 ct.ThrowIfCancellationRequested();
                 return healthStateList;
             }
@@ -47,7 +50,6 @@ namespace FsWeb.Repository
                 Logger.Error("GetAllScomHealthStateAsync: error", exp);
                 return healthStateList;
             }
-            
         }
 
         public FsDbHealthStateList GetScomHealthStateFromSqLite(ScomConnectorConfiguration config)
@@ -71,7 +73,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetScomHealthStateFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateScomHealthStateSqLite(config); }
-                    , config.ConfigId()+ "UpdateScomHealthStateSqLite"
+                    , config.ConfigId() + "UpdateScomHealthStateSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -98,14 +100,16 @@ namespace FsWeb.Repository
                         config.CacheStatusTime = DateTime.Now.Add(scomConfig.CacheDatabaseTime);
                         config.LastUpdateTime = DateTime.Now;
 
-                        if (fsData !=null && fsData.Any())
+                        if (fsData != null && fsData.Any())
                         {
                             config.NumberOfStatus = fsData.Count;
                             config.LastStatusTime = fsData.Max(m => m.ModificationTime);
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
                             config.Message = repo.RepoOperationStatus.Message;
-                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                            config.ExceptionMessage =
+                                repo.RepoOperationStatus.ExceptionMessage.Add(
+                                    repo.RepoOperationStatus.ExceptionInnerMessage);
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
                                 $"UpdateScomHealthStateSqLite: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
@@ -116,12 +120,12 @@ namespace FsWeb.Repository
                         config.NumberOfRetry++;
                         Logger.Warn("UpdateScomHealthStateSqLite: no data:" + config.ConfigId());
                         config.Message = repo.RepoOperationStatus.Message;
-                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                        config.ExceptionMessage =
+                            repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                         Logger.Debug(
                             $"UpdateScomHealthStateSqLite: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
                         Logger.Warn($"UpdateScomHealthStateSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
-                        
                     }
                 }
                 catch (Exception exp)
@@ -132,8 +136,8 @@ namespace FsWeb.Repository
                     config.NumberOfRetry++;
                     config.Message = "Exception: " + exp.Message;
                     config.ExceptionMessage = exp.InnerException?.Message;
-   //             System.NullReferenceException: ¨Ã¥¼±Nª«¥ó°Ñ¦Ò³]©w¬°ª«¥óªº°õ¦æ­ÓÅé¡C
-   //©ó FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass73_0.< UpdateScomHealthStateSqLite > b__0()
+                    //             System.NullReferenceException: ¨Ã¥¼±Nª«¥ó°Ñ¦Ò³]©w¬°ª«¥óªº°õ¦æ­ÓÅé¡C
+                    //©ó FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass73_0.< UpdateScomHealthStateSqLite > b__0()
 
                     Logger.Error("UpdateScomHealthStateSqLite: Error." + config.ConfigId(), exp);
                 }
@@ -157,12 +161,9 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                UpdateScomHealthStateSqLite(c);
-                
-            }));
-            
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions { MaxDegreeOfParallelism = MaxParallel }, 
+                c => { UpdateScomHealthStateSqLite(c); }));
         }
     }
 }

@@ -38,7 +38,9 @@ namespace FsWeb.Status.Engine
                                 statusUrl.GetRequestId(),
                                 DateTime.Now.Add(_cacheTime)
                                 );
-                            var result = await statusUrl.GetUrl().GetAsyncOperationStatus(ct, statusUrl.GetQuery());
+                            var result =
+                                await
+                                    statusUrl.GetUrl().GetAsyncOperationStatus(ct, statusUrl.GetQuery(), timeoutSec: 60);
                             ct.ThrowIfCancellationRequested();
                             return result;
                         }
@@ -48,9 +50,9 @@ namespace FsWeb.Status.Engine
                             return null;
                         }
                     },
-                    "GetServerData"+ statusUrl.GetRequestId(),
+                    "GetServerData" + statusUrl.GetRequestId(),
                     _cacheTime
-                    ,ct
+                    , ct
                     //,traceLog: true
                     );
         }
@@ -73,7 +75,7 @@ namespace FsWeb.Status.Engine
                         ct.ThrowIfCancellationRequested();
                         //no value.
                         if (result == null || !result.Status || result.Data.IsNull())
-                        // || result.Data.ToString().IsEmpty())
+                            // || result.Data.ToString().IsEmpty())
                         {
                             if (result.IsNotNull()) result.Status = false;
                             Logger.WarnFormat("GetData: id {0} result: no data return {1}",
@@ -95,7 +97,7 @@ namespace FsWeb.Status.Engine
                             return result;
                         }
 
-                        var getValue = new OperationStatus { Status = true };
+                        var getValue = new OperationStatus {Status = true};
 
                         if (statusUrl.GetProperty().IsEmpty())
                         {
@@ -149,7 +151,7 @@ namespace FsWeb.Status.Engine
                                     result.Data);
                             }
                         }
-                        var returnData = new StatusDataItem { TimeStamp = dataItem.TimeStamp };
+                        var returnData = new StatusDataItem {TimeStamp = dataItem.TimeStamp};
                         returnData.Value = allValue.JoinFormat(" ", "");
                         if (resultArray.IsNotNull()) returnData.Value = resultArray;
                         if (result1DArray.IsNotNull()) returnData.Value = result1DArray;
@@ -164,11 +166,11 @@ namespace FsWeb.Status.Engine
                         Logger.ErrorFormat("Request: Url:{0}(id: {1})", statusUrl.ToJson(), id);
                         Logger.Error("GetData Error.", exp);
 
-                        return new OperationStatus { Status = false, Data = null };
+                        return new OperationStatus {Status = false, Data = null};
                     }
                 },
                 "status.data:" + statusUrl.GetUriId(),
-                _cacheTime ,
+                _cacheTime,
                 ct
                 //,traceLog:true
                 );

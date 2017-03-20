@@ -1,6 +1,6 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Reflection;
-using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -24,7 +24,11 @@ namespace FsWeb.Status.Provider.DataItems
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private readonly WebAppHelper _webAppHelper;
-        private bool _isUpdating = false;
+
+        /// <summary>
+        ///     The last time the value was changed
+        /// </summary>
+        private DateTime _lastWriteTime = DateTime.MinValue;
 
         public FsDashboardItem(ref WebAppHelper webAppHelper, string displayName, string id)
             : base(displayName, id)
@@ -40,64 +44,57 @@ namespace FsWeb.Status.Provider.DataItems
             Id = id;
             Quality = 0;
         }
+        
         /// <summary>
-        /// The last time the value was changed
-        /// </summary>
-        DateTime _lastWriteTime = DateTime.MinValue;
-
-        /// <summary>
-        /// The desired update rate for this item
+        ///     The desired update rate for this item
         /// </summary>
         internal int UpdateRate { get; set; }
 
-        internal bool IsUpdating
-        {
-            get
-            {
-                return _isUpdating;
-            }
-        }
+        internal bool IsUpdating { get; private set; }
+
         internal bool TimeElapsed
         {
             get
             {
-                DateTime now = DateTime.Now;
-                TimeSpan updateTimeSpan = TimeSpan.FromMilliseconds(UpdateRate); // new TimeSpan(0, 0, 0, 0, UpdateRate);
-                TimeSpan deltaT = now - _lastWriteTime;
+                var now = DateTime.Now;
+                var updateTimeSpan = TimeSpan.FromMilliseconds(UpdateRate); // new TimeSpan(0, 0, 0, 0, UpdateRate);
+                var deltaT = now - _lastWriteTime;
 
-                if (deltaT > updateTimeSpan )
+                if (deltaT > updateTimeSpan)
                 {
                     _lastWriteTime = now;
                     return true;
                 }
-                else
-                {
-                    return false;
-                }
-
+                return false;
             }
         }
-
 
         //async Task<bool>
         public bool UpdateData()
         {
             // todo: update from scriptions.
-            if (_isUpdating)
+            if (IsUpdating)
             {
                 Logger.Debug($"UpdateData: {Id} is alreadly updating. passed.");
                 return false;
             }
             try
             {
+                IsUpdating = true;
                 //if (!_webAppHelper.CanConnect)
                 //{
                 //    return false;
                 //}
-                _isUpdating = true;
                 var isModified = false;
+
                 var callUpdateTime = DateTime.Now;
+
+                //Logger.Debug($"UpdateData: {Id} call _webAppHelper.GetData: Start");
+                var updateTimer = DateRange.StartFrom(callUpdateTime);
                 var opData = _webAppHelper.GetData(Id);
+                updateTimer.End = DateTime.Now;
+
+                Logger.Debug($"UpdateData: {Id} call _webAppHelper.GetData: Return @ {updateTimer}");
 
                 if (opData == null || !opData.Status)
                 {
@@ -125,7 +122,8 @@ namespace FsWeb.Status.Provider.DataItems
                 {
                     Value = dataItem?.Value;
                     TimeStamp = callUpdateTime;
-                    Logger.Debug($"UpdateData: Value Always Update for [{Id}]: ({Value.ToJsonNullIgnore().TruncStringWithLast(100, 30)})"
+                    Logger.Debug(
+                        $"UpdateData: Value Always Update for [{Id}]: ({Value.ToJsonNullIgnore().TruncStringWithLast(50, 10)})"
                         );
 
                     return true;
@@ -134,7 +132,7 @@ namespace FsWeb.Status.Provider.DataItems
                 var dataItemJson = dataItem?.Value.ToJsonNullIgnore();
                 //var currentJson = Value.ToJsonNullIgnore();
                 //currentJson.HashSha1() != dataItemJson.HashSha1()
-                if (TimeStamp != dataItem?.TimeStamp || !Value.ToJsonNullIgnore().FastCompare(dataItemJson, true) )
+                if (TimeStamp != dataItem?.TimeStamp || !Value.ToJsonNullIgnore().FastCompare(dataItemJson, true))
                 {
                     //Logger.Debug(currentJson.HashSha1() + " vs " + dataItemJson.HashSha1());
                     isModified = true;
@@ -142,7 +140,8 @@ namespace FsWeb.Status.Provider.DataItems
 
                 if (isModified)
                 {
-                    Logger.Debug($"UpdateData: Value Update for [{Id}]:{dataItem?.TimeStamp.ToString("dd-HH:mm")}({dataItemJson.TruncStringWithLast(100, 30)})");
+                    Logger.Debug(
+                        $"UpdateData: Value Update for [{Id}]:{dataItem?.TimeStamp.ToString("dd-HH:mm")}({dataItemJson.TruncStringWithLast(50, 10)})");
                 }
 
 
@@ -157,7 +156,8 @@ namespace FsWeb.Status.Provider.DataItems
             }
             finally
             {
-                _isUpdating = false;
+                IsUpdating = false;
+                //Logger.Debug($"UpdateData: [{Id}]: reset update:{IsUpdating}");
             }
             return false;
         }
@@ -165,7 +165,6 @@ namespace FsWeb.Status.Provider.DataItems
         //async Task<bool>
         public async Task<bool> UpdateDataAsync()
         {
-
             try
             {
                 //if (!_webAppHelper.CanConnect)
@@ -174,14 +173,14 @@ namespace FsWeb.Status.Provider.DataItems
                 //}
 
                 var isModified = false;
-                var opData = new OperationStatus() {Status =  false};
+                var opData = new OperationStatus {Status = false};
                 //LoaderExceptions error???
                 //opData = await _webAppHelper.GetDataAsync(Id,new CancellationToken());
                 //opData = await _webAppHelper.GetDataAsync(Id, ct);
-               // opData = await Task.Run(() =>
-               //{
-               //    return _webAppHelper.GetData(Id);
-               //});
+                // opData = await Task.Run(() =>
+                //{
+                //    return _webAppHelper.GetData(Id);
+                //});
                 if (opData == null || !opData.Status)
                 {
                     Logger.WarnFormat("UpdateDataAsync: cannot get {0}: return {1}",
@@ -252,6 +251,5 @@ namespace FsWeb.Status.Provider.DataItems
 
             return false;
         }
-
     }
 }

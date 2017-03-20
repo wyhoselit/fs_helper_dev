@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -20,23 +21,32 @@ namespace FsWeb.Status.Engine
 
     public partial class WebAppHelper
     {
-        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static ICache _cacheData;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private string _baseUrl;
         private TimeSpan _cacheTime;
 
+        private readonly int _maxParallel = Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount * 0.75) * 1.0));
+
         public WebAppHelper(string baseUrl)
+            : this(baseUrl, 60)
         {
-            _baseUrl = baseUrl;
-            _cacheTime = TimeSpan.FromSeconds(60);
         }
 
         public WebAppHelper(string baseUrl, int cacheInSec)
+            : this(baseUrl, cacheInSec, new InMemoryCache(MethodBase.GetCurrentMethod().Name))
+        {
+        }
+
+        public WebAppHelper(string baseUrl, int cacheInSec, ICache memCache)
         {
             _baseUrl = baseUrl;
             _cacheTime = TimeSpan.FromSeconds(cacheInSec);
+            _cacheData = memCache;
         }
-        
+
+        public ConcurrentDictionary<string, OperationStatus> FsWebCacheData { get; set; }
+
         [JsonIgnore]
         public bool CanConnect
         {
@@ -77,21 +87,169 @@ namespace FsWeb.Status.Engine
         {
             var statusUrl = new StatusUrlFormat(_baseUrl, id.Trim());
 
-            return
-                _cacheData.GetOrSet(
-                    () =>
-                    {
-                        Logger.DebugFormat("GetServerData {0} Memory Cache Until: {1} ",
-                            statusUrl.GetRequestId(),
-                            DateTime.Now.Add(_cacheTime)
-                            );
-                        return statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result;
-                    },
-                    "GetServerData:" + statusUrl.GetRequestId(),
-                    _cacheTime);
+            //return
+            //    _cacheData.GetOrSet(
+            //        () =>
+            //        {
+            Logger.DebugFormat("GetServerData {0} Memory Cache Until: {1} ",
+                statusUrl.GetRequestId(),
+                DateTime.Now.Add(_cacheTime)
+                );
+            return statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result;
+            //},
+            //            "GetServerData:" + statusUrl.GetRequestId(),
+            //            _cacheTime);
         }
 
         public OperationStatus GetData(string id)
+        {
+            if (id.IsEmpty())
+            {
+                Logger.Warn("GetData: id is not define. ");
+                return new OperationStatus {Status = false, Data = null};
+            }
+            var statusUrl = new StatusUrlFormat(_baseUrl, id.Trim());
+
+            try
+            {
+                var updateTimer = DateRange.StartFrom(DateTime.Now);
+
+                var result = new OperationStatus {Status = false};
+                FsWebCacheData.TryGetValue(statusUrl.GetRequestId(), out result);
+
+                //var result = _cacheData.GetCacheData(
+                //   () => statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result,
+                //   statusUrl.GetRequestId(),
+                //   traceLog: true
+                //   );
+                //var result = _cacheData.GetCacheDataAsync(
+                //    () => { return Task.Run(() => new OperationStatus() ); },
+                //    statusUrl.GetRequestId(),
+                //    traceLog:true
+                //    );
+                //AsyncHelper.RunSync(() => statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()));
+                updateTimer.End = DateTime.Now;
+                if (result == null)
+                {
+                    result = new OperationStatus {Status = false, Message = "FsWebCacheData return null."};
+                }
+                if (result.Status)
+                {
+                    Logger.Debug(
+                        $"GetData: {statusUrl.GetRequestId()} Complete (result? {result.Status}) @ {updateTimer}");
+                }
+                else
+                {
+                    Logger.Info(
+                        $"GetData: {statusUrl.GetRequestId()} Complete Status false.( {result.Message}) @ {updateTimer}");
+                }
+
+                //var result = statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result;
+                //Logger.Error($"GetData: result: {result.ToJson()}");
+                //no value.
+                if (result == null || !result.Status || result.Data.IsNull())
+                    // || result.Data.ToString().IsEmpty())
+                {
+                    if (result.IsNotNull()) result.Status = false;
+                    Logger.WarnFormat("GetData: id {0} result: no data return {1}",
+                        id,
+                        result.ToJsonNullIgnore());
+                    return OperationStatus.CreateFromException($"No Data Return: {result.ToJsonNullIgnore()}",
+                        new NullReferenceException());
+                }
+                var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
+
+
+                //get RequestValue
+                if (dataItem.IsNull() || dataItem.Value.IsNull() || dataItem.Value.ToString().IsEmpty())
+                {
+                    Logger.WarnFormat("GetData: id:{0} result.Data: {1}\n dataItem.Value:{2}",
+                        id,
+                        result.Data,
+                        dataItem.ToJson());
+                    result.Status = false;
+                    return result;
+                }
+
+                var getValue = new OperationStatus {Status = true};
+
+                if (statusUrl.GetProperty().IsEmpty())
+                {
+                    //need to convert to array??
+                    //if (thisVal.StartsWith("["))
+                    //{
+                    //    resultArray = thisVal.FromJson<List<object>>()
+                    //        .To2DArray(statusUrl.GetFields());
+                    //}
+                    //if (thisVal.StartsWith("{"))
+                    //{
+                    //    result1DArray = thisVal.To1DArray();
+                    //}
+
+                    getValue.Data = dataItem;
+                    return getValue;
+                }
+
+
+                var resultDic = dataItem.Value.ParseObjectProperties();
+                var allValue = new List<string>();
+                object[,] resultArray = null;
+                object[] result1DArray = null;
+
+
+                foreach (var valueKey in statusUrl.GetProperty().Split(","))
+                {
+                    //Logger.Error($"GetData: statusUrl.GetProperty(): <{valueKey}>");
+                    if (resultDic.ContainsKey(valueKey))
+                    {
+                        //getValue.Status = true;
+
+                        var thisVal = resultDic[valueKey];
+                        if (thisVal.StartsWith("["))
+                        {
+                            resultArray = thisVal.FromJson<List<object>>()
+                                .To2DArray(statusUrl.GetFields());
+                        }
+                        if (thisVal.StartsWith("{"))
+                        {
+                            result1DArray = thisVal.To1DArray();
+                        }
+                        allValue.Add(thisVal);
+                    }
+                    else
+                    {
+                        getValue.Status = false;
+                        Logger.WarnFormat("GetData: result.Data: {0}", result.Data);
+
+                        Logger.WarnFormat("GetData: {0}: key:{1} not Found\n{2}",
+                            statusUrl.GetRequestId(),
+                            valueKey,
+                            result.Data);
+                    }
+                }
+                var returnData = new StatusDataItem {TimeStamp = dataItem.TimeStamp};
+                returnData.Value = allValue.JoinFormat(" ", "");
+                if (resultArray.IsNotNull()) returnData.Value = resultArray;
+                if (result1DArray.IsNotNull()) returnData.Value = result1DArray;
+
+
+                getValue.Data = returnData;
+                updateTimer.End = DateTime.Now;
+                Logger.Debug($"GetData: {id} Completed - {updateTimer}");
+                return getValue;
+            }
+            catch (Exception exp)
+            {
+                Logger.ErrorFormat("Request: Url:{0}(id: {1})", statusUrl.ToJson(), id);
+                Logger.Error("GetData Error.", exp);
+                return OperationStatus.CreateFromException("GetData Error.", exp);
+                ;
+                //return new OperationStatus {Status = false, Data = null};
+            }
+
+        }
+
+        public OperationStatus GetDataMemoryCache(string id)
         {
             if (id.IsEmpty())
             {
@@ -132,7 +290,7 @@ namespace FsWeb.Status.Engine
                             return result;
                         }
 
-                        var getValue = new OperationStatus { Status = true };
+                        var getValue = new OperationStatus {Status = true};
 
                         if (statusUrl.GetProperty().IsEmpty())
                         {
@@ -164,7 +322,7 @@ namespace FsWeb.Status.Engine
                             if (resultDic.ContainsKey(valueKey))
                             {
                                 //getValue.Status = true;
-                                
+
                                 var thisVal = resultDic[valueKey];
                                 if (thisVal.StartsWith("["))
                                 {
@@ -176,8 +334,6 @@ namespace FsWeb.Status.Engine
                                     result1DArray = thisVal.To1DArray();
                                 }
                                 allValue.Add(thisVal);
-                                
-                                
                             }
                             else
                             {

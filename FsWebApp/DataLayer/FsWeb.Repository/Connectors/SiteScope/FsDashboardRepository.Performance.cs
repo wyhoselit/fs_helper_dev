@@ -21,7 +21,9 @@ namespace FsWeb.Repository
                             && w.CollectPerformance
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions { MaxDegreeOfParallelism = MaxParallel }, 
+                c =>
             {
                 var data = GetSiteScopePerformanceFromSqLite(c);
                 lock (perfList)
@@ -135,7 +137,9 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateSitescopePerformanceSqLite(c); }));
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions { MaxDegreeOfParallelism = MaxParallel }, 
+                c => { UpdateSitescopePerformanceSqLite(c); }));
         }
     }
 }

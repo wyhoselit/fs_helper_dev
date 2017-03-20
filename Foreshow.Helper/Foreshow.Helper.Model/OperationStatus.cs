@@ -129,15 +129,15 @@ namespace Foreshow.Helper.Model
         /// </returns>
         public static OperationStatus CreateFromException(string message, Exception ex)
         {
-            try
-            {
-                //var callStack = new StackFrame(1, true);
-                //message += " Method: " + callStack.GetMethod() + " File: " + callStack.GetFileName() + " Line: "
-                //           + callStack.GetFileLineNumber();
-                Logger.Error("OperationStatus CreateFromException: " + message, ex);
-            }
-            catch (Exception)
-            {}
+            //try
+            //{
+            //    //var callStack = new StackFrame(1, true);
+            //    //message += " Method: " + callStack.GetMethod() + " File: " + callStack.GetFileName() + " Line: "
+            //    //           + callStack.GetFileLineNumber();
+            //    //Logger.Error("OperationStatus CreateFromException: " + message, ex);
+            //}
+            //catch (Exception)
+            //{}
             
             var opStatus = new OperationStatus { Status = false, Message = message, OperationID = null };
             

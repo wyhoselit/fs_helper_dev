@@ -22,14 +22,16 @@ namespace FsWeb.Repository
                             && w.CollectPerformance
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                var data = GetNetIQPerformanceFromSqLite(c);
-                lock (perfList)
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                c =>
                 {
-                    perfList.AddRange(data);
-                }
-            }));
+                    var data = GetNetIQPerformanceFromSqLite(c);
+                    lock (perfList)
+                    {
+                        perfList.AddRange(data);
+                    }
+                }));
 
             return perfList;
         }
@@ -78,10 +80,11 @@ namespace FsWeb.Repository
                         var filters = new List<NetiqPerformanceDataFilter>();
 
                         var repoData = AsyncHelper.RunSync(() => repo.GetPerformanceDataViewsAsync(filters));
-                        var repoHealthData = AsyncHelper.RunSync(() => repo.GetHealthStateDataViewsAsync(new List<NetiqHealthStateDataFilter>()));
+                        var repoHealthData =
+                            AsyncHelper.RunSync(
+                                () => repo.GetHealthStateDataViewsAsync(new List<NetiqHealthStateDataFilter>()));
 
                         var fsData = repoData?.ToFsDbPerformanceList(repoHealthData, netiqConfig);
-                        
 
 
                         config.CachePerformanceTime = DateTime.Now.Add(netiqConfig.CacheDatabaseTime);
@@ -94,7 +97,9 @@ namespace FsWeb.Repository
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
                             config.Message = repo.RepoOperationStatus.Message;
-                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                            config.ExceptionMessage =
+                                repo.RepoOperationStatus.ExceptionMessage.Add(
+                                    repo.RepoOperationStatus.ExceptionInnerMessage);
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
                                 $"UpdateNetIQPerformanceSqLite:{config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CachePerformanceTime}");
@@ -106,7 +111,8 @@ namespace FsWeb.Repository
                         Logger.Warn("UpdateNetIQPerformanceSqLite: no data:" + config.ConfigId());
                         Logger.Warn($"UpdateNetIQPerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
                         config.Message = repo.RepoOperationStatus.Message;
-                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                        config.ExceptionMessage =
+                            repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                         Logger.Debug(
                             $"UpdateNetIQPerformanceSqLite From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
                     }
@@ -142,7 +148,9 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateNetIQPerformanceSqLite(c); }));
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                c => { UpdateNetIQPerformanceSqLite(c); }));
         }
     }
 }

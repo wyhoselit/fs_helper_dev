@@ -14,19 +14,44 @@ namespace Foreshow.Helper
     public interface ICache
     {
         //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
-        T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false, bool traceLog = false)
+        List<CacheInformation> CleanCache(string cacheKey = "");
+        List<CacheInformation> CacheStatus();
+
+        Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
+            bool dataChanged = false,
+            bool traceLog = false)
+            where T : class, new();
+
+        Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
+            CancellationToken ct,
+            bool dataChanged = false,
+            bool traceLog = false)
+            where T : class, new();
+
+        T GetCacheDataAsync<T>(Func<Task<T>> getItemCallback, object dependsOn,
+            bool traceLog = false)
+            where T : class, new();
+
+        T GetCacheData<T>(Func<T> getItemCallback, object dependsOn,
+            bool traceLog = false)
+            where T : class, new();
+
+        T GetOrSet<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false,
+            bool traceLog = false)
             where T : class, new();
 
         T GetOrSet<T>(string cacheKey, Func<T> getItemCallback, TimeSpan duration) where T : class;
 
-        Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false, bool traceLog = false)
+        Task<T> SetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
+            CancellationToken ct,
+            bool dataChanged = false,
+            bool traceLog = false)
             where T : class, new();
 
-        Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration, CancellationToken ct, bool dataChanged = false, bool traceLog = false)
+        T Set<T>(Func<T> getItemCallback, object dependsOn, TimeSpan duration, bool dataChanged = false,
+            bool traceLog = false)
             where T : class, new();
 
-        List<CacheInformation> CleanCache(string cacheKey = "");
-
-        List<CacheInformation> CacheStatus();
+        string GetCacheKey<T>(Func<T> itemCallback, object dependsOn) where T : class;
     }
 }

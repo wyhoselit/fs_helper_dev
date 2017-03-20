@@ -58,6 +58,7 @@ namespace FsHelper.Twm.Repository
         {
             get { return _configuration; }
         }
+        public static int MaxParallel => Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount * 0.75) * 1.0));
 
         public static SQLiteConnection GetSqLiteConnection
         {

@@ -22,14 +22,16 @@ namespace FsWeb.Repository
                             && w.CollectPerformance
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c =>
-            {
-                var data = GetScomPerformanceFromSqLite(c);
-                lock (perfList)
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                c =>
                 {
-                    perfList.AddRange(data);
-                }
-            }));
+                    var data = GetScomPerformanceFromSqLite(c);
+                    lock (perfList)
+                    {
+                        perfList.AddRange(data);
+                    }
+                }));
 
             return perfList;
         }
@@ -55,7 +57,7 @@ namespace FsWeb.Repository
             {
                 Logger.Debug("GetScomPerformanceFromSqLite: GetLast");
                 var cacheData = _sqLiteCache.GetLast(() => { return UpdateScomPerformanceSqLite(config); }
-                    , config.ConfigId()+ "UpdateScomPerformanceSqLite"
+                    , config.ConfigId() + "UpdateScomPerformanceSqLite"
                     );
                 return cacheData ?? data;
             }
@@ -89,7 +91,9 @@ namespace FsWeb.Repository
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
                             config.Message = repo.RepoOperationStatus.Message;
-                            config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                            config.ExceptionMessage =
+                                repo.RepoOperationStatus.ExceptionMessage.Add(
+                                    repo.RepoOperationStatus.ExceptionInnerMessage);
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
                                 $"UpdateScomPerformanceSqLite: {config.ConfigId()} Return {scomData?.Count} cacheUntil: {config.CachePerformanceTime}");
@@ -101,7 +105,8 @@ namespace FsWeb.Repository
                         Logger.Warn("UpdateScomPerformanceSqLite: no data:" + config.ConfigId());
                         Logger.Warn($"UpdateScomPerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
                         config.Message = repo.RepoOperationStatus.Message;
-                        config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                        config.ExceptionMessage =
+                            repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                         Logger.Debug(
                             $"UpdateScomPerformanceSqLite: From {config.ConfigId()}: # {scomData?.Count} Memory Cache Until: {config.CacheStatusTime}");
                     }
@@ -114,10 +119,10 @@ namespace FsWeb.Repository
                     config.NumberOfRetry++;
                     config.Message = "Exception: " + exp.Message;
                     config.ExceptionMessage = exp.InnerException?.Message;
-                //System.NullReferenceException: Object reference not set to an instance of an object.
-                //at FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass77_0.< UpdateScomPerformanceSqLite > b__0()
-   //             System.NullReferenceException: ¨Ã¥¼±Nª«¥ó°Ñ¦Ò³]©w¬°ª«¥óªº°õ¦æ­ÓÅé¡C
-   //©ó FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass77_0.< UpdateScomPerformanceSqLite > b__0()
+                    //System.NullReferenceException: Object reference not set to an instance of an object.
+                    //at FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass77_0.< UpdateScomPerformanceSqLite > b__0()
+                    //             System.NullReferenceException: ¨Ã¥¼±Nª«¥ó°Ñ¦Ò³]©w¬°ª«¥óªº°õ¦æ­ÓÅé¡C
+                    //©ó FsWeb.Repository.FsDashboardRepository.<> c__DisplayClass77_0.< UpdateScomPerformanceSqLite > b__0()
 
                     Logger.Error("UpdateScomPerformanceSqLite: Error." + config.ConfigId(), exp);
                 }
@@ -141,7 +146,9 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors, c => { UpdateScomPerformanceSqLite(c); }));
+            await Task.Run(() => Parallel.ForEach(allConnectors,
+                new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
+                c => { UpdateScomPerformanceSqLite(c); }));
         }
     }
 }

@@ -34,7 +34,7 @@ namespace Foreshow.Helper
                     Content = content
                 };
 
-                var result = await client.SendAsync(request, ct);
+                var result = await client.SendAsync(request);
                 ct.ThrowIfCancellationRequested();
                 return result;
             }
@@ -46,12 +46,14 @@ namespace Foreshow.Helper
             
         }
         public static async Task<string> PostAsync(this string url, string postData = "",
-            string format = "application/json")
+            string format = "application/json",
+            double timeoutSec = 30)
         {
-            return await PostAsync(url, new CancellationToken(), postData, format);
+            return await PostAsync(url, new CancellationToken(), postData, format,timeoutSec);
         }
         public static async Task<string> PostAsync(this string url, CancellationToken ct, string postData = "",
-            string format = "application/json")
+            string format = "application/json",
+            double timeoutSec = 30)
         {
             //http://stackoverflow.com/questions/10679214/how-do-you-set-the-content-type-header-for-an-httpclient-request
             using (var client = new HttpClient())
@@ -59,7 +61,7 @@ namespace Foreshow.Helper
                 try
                 {
                     client.BaseAddress = new Uri(url);
-                    client.Timeout = TimeSpan.FromMinutes(1);
+                    client.Timeout = TimeSpan.FromSeconds(timeoutSec);
                     client.DefaultRequestHeaders.Accept
                         .Add(new MediaTypeWithQualityHeaderValue(format));
 
@@ -88,16 +90,18 @@ namespace Foreshow.Helper
                 }
             }
         }
-        public static async Task<string> GetAsync(this string url, string query = "", string format = "application/json")
+        public static async Task<string> GetAsync(this string url, string query = "", string format = "application/json",
+            double timeoutSec = 30)
         {
-            return await GetAsync(url,new CancellationToken(), query, format);
+            return await GetAsync(url,new CancellationToken(), query, format,timeoutSec);
         }
-        public static async Task<string> GetAsync(this string url, CancellationToken ct, string query = "", string format = "application/json")
+        public static async Task<string> GetAsync(this string url, CancellationToken ct, string query = "", string format = "application/json",
+            double timeoutSec = 30)
         {
             using (var client = new HttpClient())
             {
                 client.BaseAddress = new Uri(url);
-                client.Timeout = TimeSpan.FromMinutes(1);
+                client.Timeout = TimeSpan.FromSeconds(timeoutSec);
                 query = Uri.EscapeUriString("?" + query.TrimStart('?'));
                 client.DefaultRequestHeaders.Accept
                     .Add(new MediaTypeWithQualityHeaderValue(format));
@@ -121,31 +125,37 @@ namespace Foreshow.Helper
                 }
             }
         }
+        
+
         public static async Task<OperationStatus> GetAsyncOperationStatus(this string url, string query = "",
-            string format = "application/json")
+            string format = "application/json",
+            double timeoutSec = 30)
         {
-            return await GetAsyncOperationStatus(url, new CancellationToken(), query, format);
+            return await GetAsyncOperationStatus(url, new CancellationToken(), query, format,timeoutSec);
         }
         public static async Task<OperationStatus> GetAsyncOperationStatus(this string url, CancellationToken ct, string query = "",
-            string format = "application/json")
+            string format = "application/json",
+            double timeoutSec = 30)
         {
             var opStatus = new OperationStatus {Status = true};
-
+            //http://stackoverflow.com/questions/29110265/httpclient-send-a-batch-of-requests
+            // no Task.Run here!
             using (var client = new HttpClient())
             {
                 try
                 {
                     client.BaseAddress = new Uri(url);
-                    client.Timeout = TimeSpan.FromMinutes(1);
+                    client.Timeout = TimeSpan.FromSeconds(timeoutSec);
                     query = Uri.EscapeUriString("?" + query.TrimStart('?'));
                     //http://stackoverflow.com/questions/10679214/how-do-you-set-the-content-type-header-for-an-httpclient-request
+
                     client.DefaultRequestHeaders.Accept
                         .Add(new MediaTypeWithQualityHeaderValue(format));
                     using (var r = await client.GetAsync(query,ct))
                     {
                         opStatus.Data = await r.Content.ReadAsStringAsync();
                         opStatus.OperationID = r.StatusCode;
-                        ct.ThrowIfCancellationRequested();
+                        //ct.ThrowIfCancellationRequested();
                         if (r.IsSuccessStatusCode || r.StatusCode == HttpStatusCode.Accepted)
                         {
                             return opStatus;

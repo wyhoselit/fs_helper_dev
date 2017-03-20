@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using Foreshow.Helper.Model;
 
 namespace Foreshow.Helper.Tests
 {
@@ -30,6 +31,21 @@ namespace Foreshow.Helper.Tests
             //          new CancellationToken()
             //          );
             //Console.WriteLine($"Return : {test}");
+        }
+
+        [TestMethod()]
+        public void GetCacheKeyTest()
+        {
+            Func<Task<OperationStatus>> taskOperaiton = () => { return null; };
+            Console.WriteLine(taskOperaiton.GetType().FullName);
+
+            Console.WriteLine(taskOperaiton.GetType().Name);
+
+            Console.WriteLine(taskOperaiton.GetType().Namespace);
+
+            Console.WriteLine(taskOperaiton.GetType().AssemblyQualifiedName);
+            Console.WriteLine("return type: " + taskOperaiton.Method.ReturnType);
+
         }
     }
 }
