@@ -53,5 +53,22 @@ namespace Foreshow.Helper
             where T : class, new();
 
         string GetCacheKey<T>(Func<T> itemCallback, object dependsOn) where T : class;
+
+        T GetOrSetRuntimeData<T>(Func<T> getItemCallback,
+            object dependsOn,
+            bool traceLog = false)
+            where T : class, new();
+
+        T GetOrUpdateRuntimeData<T>(Func<T> getItemCallback,
+            object dependsOn,
+            bool traceLog = false)
+            where T : class, new();
+
+        T GetRuntimeData<T>(
+            object dependsOn,
+            bool traceLog = false)
+            where T : class, new();
+
+        string GetCacheKey(object dependsOn);
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -32,6 +33,10 @@ namespace Foreshow.Helper
         //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static readonly object CacheLockObject = new object();
+
+        private static readonly ConcurrentDictionary<string, Lazy<object>> _runtimeData =
+            new ConcurrentDictionary<string, Lazy<object>>(StringComparer.Ordinal);
+
         private readonly MemoryCache _cache;
         private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(50);
 
@@ -53,18 +58,30 @@ namespace Foreshow.Helper
                 if (cacheKey.IsEmpty() || key == cacheKey)
                     _cache.Remove(key);
             }
+            _runtimeData.Clear();
             return CacheStatus();
         }
 
         public List<CacheInformation> CacheStatus()
         {
-            return _cache.Select(kvp => kvp.Key).OrderBy(o => o)
-                .Select(c => new CacheInformation
-                {
-                    DataId = c,
-                    CacheType = "MemCache"
-                })
-                .ToList();
+            var cacheInfo =
+                _cache.Select(kvp => kvp.Key).OrderBy(o => o)
+                    .Select(c => new CacheInformation
+                    {
+                        DataId = c,
+                        CacheType = "MemCache"
+                    })
+                    .ToList();
+            cacheInfo.AddRange(
+                _runtimeData.Select(k => k.Key).OrderBy(o => o)
+                    .Select(c => new CacheInformation
+                    {
+                        DataId = c,
+                        CacheType = "MemData"
+                    })
+                );
+
+            return cacheInfo;
         }
 
         public async Task<T> GetAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
@@ -127,7 +144,7 @@ namespace Foreshow.Helper
             if (traceLog)
             {
                 Logger.Debug($"Mem:GetCacheData: InMemory: {_cache.Select(k => k.Key).ToJson()}");
-                
+
                 Logger.Debug(
                     $"Mem:GetCacheData: {cacheKey}: {item?.ToJson()}");
             }
@@ -244,6 +261,7 @@ namespace Foreshow.Helper
                 Logger.Debug($"Mem:Set: InMemory: {_cache.Select(k => k.Key).ToJson()}");
                 Logger.Debug($"Set: {cacheKey},call function");
             }
+            //http://stackoverflow.com/questions/21269170/locking-pattern-for-proper-use-of-net-memorycache
             lock (CacheLockObject)
             {
                 var item = getItemCallback();
@@ -273,12 +291,84 @@ namespace Foreshow.Helper
 
         public string GetCacheKey<T>(Func<T> itemCallback, object dependsOn) where T : class
         {
+            //return (itemCallback.GetType().FullName + dependsOn.ToJson()).HashSha1();
+
             if (dependsOn.ToJson().IsEmpty())
             {
                 //+ dependsOn.ToJson()
                 var methodType = itemCallback.GetType();
                 return (methodType.FullName).HashSha1();
             }
+            return GetCacheKey(dependsOn);
+        }
+
+        public T GetOrSetRuntimeData<T>(Func<T> getItemCallback,
+            object dependsOn,
+            bool traceLog = false)
+            where T : class, new()
+        {
+            //https://github.com/alastairtree/LazyCache
+            //http://reedcopsey.com/2011/01/16/concurrentdictionarytkeytvalue-used-with-lazyt/
+            //http://codereview.stackexchange.com/questions/2025/extension-methods-to-make-concurrentdictionary-getoradd-and-addorupdate-thread-s
+            try
+            {
+                var cacheKey = GetCacheKey(dependsOn);
+
+                var lazy = _runtimeData.GetOrAdd(cacheKey, new Lazy<object>(getItemCallback));
+                return lazy.Value as T;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"GetOrSetRuntimeData: Error -{dependsOn.ToJson()} ", exp);
+            }
+            return null;
+        }
+
+        public T GetOrUpdateRuntimeData<T>(Func<T> getItemCallback,
+            object dependsOn,
+            bool traceLog = false)
+            where T : class, new()
+        {
+            try
+            {
+
+                var cacheKey = GetCacheKey(dependsOn);
+
+                var lazy = _runtimeData.AddOrUpdate(
+                    cacheKey,
+                    new Lazy<object>(getItemCallback),
+                    (k, oldValue) => new Lazy<object>(getItemCallback));
+                return lazy.Value as T;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"GetOrSetRuntimeData: Error -{dependsOn.ToJson()} ", exp);
+            }
+            return null;
+        }
+
+        public T GetRuntimeData<T>(
+            object dependsOn,
+            bool traceLog = false)
+            where T : class, new()
+        {
+            try
+            {
+                var cacheKey = GetCacheKey(dependsOn);
+
+                Lazy<object> result;
+                _runtimeData.TryGetValue(cacheKey, out result);
+                return result.Value as T;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"GetRuntimeData: Error -{dependsOn.ToJson()} ", exp);
+            }
+            return null;
+        }
+
+        public string GetCacheKey(object dependsOn)
+        {
             return dependsOn.ToJson().HashSha1();
         }
     }
