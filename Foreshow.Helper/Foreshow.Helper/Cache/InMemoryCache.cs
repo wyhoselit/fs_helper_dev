@@ -310,6 +310,7 @@ namespace Foreshow.Helper
             //https://github.com/alastairtree/LazyCache
             //http://reedcopsey.com/2011/01/16/concurrentdictionarytkeytvalue-used-with-lazyt/
             //http://codereview.stackexchange.com/questions/2025/extension-methods-to-make-concurrentdictionary-getoradd-and-addorupdate-thread-s
+            //http://dotnetpattern.com/csharp-concurrentdictionary
             try
             {
                 var cacheKey = GetCacheKey(dependsOn);

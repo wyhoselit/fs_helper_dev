@@ -47,5 +47,46 @@ namespace Foreshow.Helper.Tests
             Console.WriteLine("return type: " + taskOperaiton.Method.ReturnType);
 
         }
+
+        [TestMethod()]
+        public void GetOrUpdateRuntimeDataTest()
+        {
+            var optStatus = _cacheData.GetOrUpdateRuntimeData(() =>
+            {
+                return new OperationStatus()
+                {
+                    Message = $"GetOrUpdate: {DateTime.Now}"
+                };
+            }, "operation");
+
+            Console.WriteLine($"Add GetOrUpdate: {optStatus.ToJson(JsonFormatting.Indented)}");
+
+            var optGet = _cacheData.GetRuntimeData<OperationStatus>("operation");
+            Console.WriteLine($"Get: {optGet.ToJson(JsonFormatting.Indented)}");
+
+            optStatus = _cacheData.GetOrSetRuntimeData(() =>
+            {
+                return new OperationStatus()
+                {
+                    Message = $"GetOrSetRuntimeData: {DateTime.Now}"
+                };
+            }, "operation");
+            Console.WriteLine($"Add GetOrSetRuntimeData: {optStatus.ToJson(JsonFormatting.Indented)}");
+
+            optGet = _cacheData.GetRuntimeData<OperationStatus>("operation");
+            Console.WriteLine($"Add new: {optGet.ToJson(JsonFormatting.Indented)}");
+
+            optStatus = _cacheData.GetOrUpdateRuntimeData(() =>
+            {
+                return new OperationStatus()
+                {
+                    Message = $"GetOrUpdate2: {DateTime.Now}"
+                };
+            }, "operation");
+            Console.WriteLine($"Add GetOrUpdate2: {optStatus.ToJson(JsonFormatting.Indented)}");
+
+            optGet = _cacheData.GetRuntimeData<OperationStatus>("operation");
+            Console.WriteLine($"Add new: {optGet.ToJson(JsonFormatting.Indented)}");
+        }
     }
 }
