@@ -38,8 +38,8 @@ namespace FsWeb.Status.Provider
         public static readonly Version Version = typeof (FsWebProvider).Assembly.GetName().Version;
         private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
-        private static readonly ConcurrentDictionary<string, OperationStatus> _fsWebCacheData =
-            new ConcurrentDictionary<string, OperationStatus>(StringComparer.Ordinal);
+        //private static readonly ConcurrentDictionary<string, OperationStatus> _fsWebCacheData =
+        //    new ConcurrentDictionary<string, OperationStatus>(StringComparer.Ordinal);
 
         private readonly List<string> _currentFunc = new List<string>();
 
@@ -105,8 +105,8 @@ namespace FsWeb.Status.Provider
                 _webApiUrl = WebAppHelper.GetWebUrlFromRegistry();
                 webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec, _cacheData)
                 {
-                    ForceUpdate = _forceUpdate,
-                    FsWebCacheData = _fsWebCacheData
+                    ForceUpdate = _forceUpdate
+                    //,FsWebCacheData = _fsWebCacheData
                 };
 
                 Logger.Info($"FsWebProvider Init: {webAppHelper.ToJson()}");

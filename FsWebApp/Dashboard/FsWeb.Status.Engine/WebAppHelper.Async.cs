@@ -41,7 +41,7 @@ namespace FsWeb.Status.Engine
                             var result =
                                 await
                                     statusUrl.GetUrl().GetAsyncOperationStatus(ct, statusUrl.GetQuery(), timeoutSec: 60);
-                            ct.ThrowIfCancellationRequested();
+                            //ct.ThrowIfCancellationRequested();
                             return result;
                         }
                         catch (Exception ex)
@@ -72,7 +72,7 @@ namespace FsWeb.Status.Engine
                     try
                     {
                         var result = await GetServerDataAsync(id, ct);
-                        ct.ThrowIfCancellationRequested();
+                        //ct.ThrowIfCancellationRequested();
                         //no value.
                         if (result == null || !result.Status || result.Data.IsNull())
                             // || result.Data.ToString().IsEmpty())
@@ -174,7 +174,7 @@ namespace FsWeb.Status.Engine
                 ct
                 //,traceLog:true
                 );
-            ct.ThrowIfCancellationRequested();
+            //ct.ThrowIfCancellationRequested();
             if (data.IsNull())
             {
                 return OperationStatus.CreateFromException("No Data Return.", new NullReferenceException());

@@ -42,7 +42,10 @@ namespace FsWeb.Status.Engine
                                 await s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery(), timeoutSec: 90);
                             if (returnValue.Status)
                             {
-                                FsWebCacheData.AddOrUpdate(s.Key, returnValue, (key,oldValue) => returnValue);
+                                _cacheData.GetOrUpdateRuntimeData(
+                                    () => returnValue, s.Key);
+
+                                //FsWebCacheData.AddOrUpdate(s.Key, returnValue, (key,oldValue) => returnValue);
                                 //Logger.Debug($"UpdateCache: {s.Key}: Return - {returnValue.Data}");
                             }
                             else
@@ -81,7 +84,7 @@ namespace FsWeb.Status.Engine
                 Task.WhenAll(tasks.ToArray());
             }
             updateTimer.End = DateTime.Now;
-            Logger.Debug($"UpdateCache: Completed {updateTimer} @ cache Count: {FsWebCacheData.Count} ");
+            Logger.Debug($"UpdateCache: Completed {updateTimer} @ cache Count: {_cacheData.CacheStatus().Count} ");
         }
 
     }

@@ -23,10 +23,9 @@ namespace FsWeb.Status.Engine
     {
         private static ICache _cacheData;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private readonly int _maxParallel = Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount*0.75)*1.0));
         private string _baseUrl;
         private TimeSpan _cacheTime;
-
-        private readonly int _maxParallel = Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount * 0.75) * 1.0));
 
         public WebAppHelper(string baseUrl)
             : this(baseUrl, 60)
@@ -45,7 +44,8 @@ namespace FsWeb.Status.Engine
             _cacheData = memCache;
         }
 
-        public ConcurrentDictionary<string, OperationStatus> FsWebCacheData { get; set; }
+        //[JsonIgnore]
+        //public ConcurrentDictionary<string, OperationStatus> FsWebCacheData { get; set; }
 
         [JsonIgnore]
         public bool CanConnect
@@ -114,9 +114,8 @@ namespace FsWeb.Status.Engine
             {
                 var updateTimer = DateRange.StartFrom(DateTime.Now);
 
-                var result = new OperationStatus {Status = false};
-                FsWebCacheData.TryGetValue(statusUrl.GetRequestId(), out result);
-
+                var result = _cacheData
+                                    .GetRuntimeData<OperationStatus>(statusUrl.GetRequestId());
                 //var result = _cacheData.GetCacheData(
                 //   () => statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result,
                 //   statusUrl.GetRequestId(),
@@ -131,7 +130,7 @@ namespace FsWeb.Status.Engine
                 updateTimer.End = DateTime.Now;
                 if (result == null)
                 {
-                    result = new OperationStatus {Status = false, Message = "FsWebCacheData return null."};
+                    result = new OperationStatus {Status = false, Message = "Memory Runtime Data return null."};
                 }
                 if (result.Status)
                 {
@@ -246,7 +245,6 @@ namespace FsWeb.Status.Engine
                 ;
                 //return new OperationStatus {Status = false, Data = null};
             }
-
         }
 
         public OperationStatus GetDataMemoryCache(string id)
