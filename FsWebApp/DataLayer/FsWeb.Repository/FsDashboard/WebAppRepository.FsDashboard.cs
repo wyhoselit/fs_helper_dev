@@ -20,22 +20,55 @@ namespace FsWeb.Repository
 
     public partial class WebAppRepository
     {
-        private static Dictionary<string, string> _fsDashboardConfig = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        //private static Dictionary<string, string> _fsDashboardConfig = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        //cacheMemory.GetRuntimeData<Dictionary<string, string>> ("FsDashboardConfig");
+
+        public Dictionary<string, string> GetFsDashboardConfigFromSqLite()
+        {
+            var opStatus = new OperationStatus { Status = true };
+            try
+            {
+
+                var config =
+                    new Dictionary<string, string>(
+                        DataContext.FsDashboardConfigs
+                            .ToList()
+                            .ToDictionary(k => k.Name, k => k.Value),
+                        StringComparer.OrdinalIgnoreCase);
+                if (config.IsNotNull() && config.Any())
+                {
+                    //update version.
+                    config["version"] = WebAppRepository.Version.ToString();
+
+                    cacheMemory.GetOrUpdateRuntimeData(() => config, "FsDashboardConfig");
+
+                    opStatus.Message = "FsDashboardConfig Update;";
+                    return config;
+                }
+
+                opStatus.Message = "return null?";
+                opStatus.Status = false;
+                Logger.Warn("GetFsDashboardConfigFromSqLite: No Data.");
+                return null;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetFsDashboardConfigFromSqLite: Error", exp);
+                return null;
+            }
+        }
 
         public Dictionary<string, string> GetFsDashboardConfig()
         {
             try
             {
-                if (_fsDashboardConfig == null || !_fsDashboardConfig.Any())
+               var fsDashboardConfig = cacheMemory.GetOrSetRuntimeData(GetFsDashboardConfigFromSqLite, "FsDashboardConfig");
+                //cacheMemory.GetRuntimeData <Dictionary<string, string> > ("FsDashboardConfig");
+
+                if(fsDashboardConfig.IsNotNull() && fsDashboardConfig.Any())
                 {
-                    var updateState = UpdateFsDashboardConfig();
-                    if (updateState.Status && _fsDashboardConfig.IsNotNull() && _fsDashboardConfig.Any())
-                    {
-                        return _fsDashboardConfig;
-                    }
+                    return fsDashboardConfig; 
                 }
-                return _fsDashboardConfig;
-                
             }
             catch (Exception exp)
             {
@@ -45,10 +78,11 @@ namespace FsWeb.Repository
             var config = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
             Logger.Error("GetFsDashboardConfig: config problem. set default value.");
-            Logger.ErrorFormat("GetFsDashboardConfig: _fsdashboardConfig: {0}", _fsDashboardConfig?.ToJson());
+            //Logger.ErrorFormat("GetFsDashboardConfig: _fsdashboardConfig: {0}", fsDashboardConfig?.ToJson());
 
             config.Add("cachepath", Path.Combine(Path.GetDirectoryName(Assembly.GetEntryAssembly().Location), ".Cache"));
             config.Add("cachefilename", "FsDashboard");
+            config["version"] = WebAppRepository.Version.ToString();
             config.Add("repocacheminute", "1");
             config.Add("autoupdatecache", false.ToString());
             config.Add("onlinecolor", Color.LimeGreen.HtmlColor());
@@ -60,15 +94,15 @@ namespace FsWeb.Repository
             config.Add("notavailablecolor", Color.DarkSlateGray.HtmlColor());
             return config;
         }
-
+        [Obsolete("GetFsDashboardConfig()")]
         public Dictionary<string, string> GetFsDashboardConfigCache()
         {
-            return _fsDashboardConfig;
+            return GetFsDashboardConfig();
         }
-
+        [Obsolete("GetFsDashboardConfigObject()")]
         public ExpandoObject GetFsDashboardConfigObjectCache()
         {
-            return _fsDashboardConfig.ToExpando();
+            return GetFsDashboardConfig().ToExpando();
         }
 
         public ExpandoObject GetFsDashboardConfigObject()
@@ -124,11 +158,14 @@ namespace FsWeb.Repository
             }
         }
 
+       
+
         public OperationStatus UpdateFsDashboardConfig()
         {
             var opStatus = new OperationStatus {Status = true};
             try
             {
+
                 var config =
                     new Dictionary<string, string>(
                         DataContext.FsDashboardConfigs
@@ -140,10 +177,12 @@ namespace FsWeb.Repository
                     //update version.
                     config["version"] = WebAppRepository.Version.ToString();
 
-                    _fsDashboardConfig = config;
+                    cacheMemory.GetOrUpdateRuntimeData(() => config, "FsDashboardConfig");
+                    
                     opStatus.Message = "FsDashboardConfig Update;";
                     return opStatus;
                 }
+
                 opStatus.Message = "return null?";
                 opStatus.Status = false;
                 Logger.Warn("UpdateFsDashboardConfig: No Data.");

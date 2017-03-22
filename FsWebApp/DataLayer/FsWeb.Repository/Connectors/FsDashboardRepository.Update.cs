@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Reflection;
 using System.Threading.Tasks;
 using System.Timers;
 using Foreshow.Helper;
@@ -9,120 +8,219 @@ namespace FsWeb.Repository
 {
     public partial class FsDashboardRepository
     {
-        private void UpdateConfig()
-        {
-            lock (CacheLockObject)
-            {
-                var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
-                _autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
-                                    && fsdbConfig["AutoUpdateCache"].Convert<bool>());
-                if (fsdbConfig.ContainsKey("AutoUpdateRateSec"))
-                {
-                    long updateRate;
-                    fsdbConfig["AutoUpdateRateSec"].TryParseOrDefault(out updateRate);
-                    if (updateRate > 1)
-                    {
-                        if (_autoUpdateRateSec != updateRate)
-                        {
-                            _autoUpdateRateSec = updateRate;
-                            //reset timer;
-                        }
-                    }
-                }
-            }
-        }
+        private bool _updatingAlert;
+        private bool _updatingHealthState;
+        private bool _updatingPerformance;
+        //private static readonly object CacheLockPerformance = new object();
+        //private static readonly object CacheLockHealthState = new object();
+        //private static readonly object CacheLockAlert = new object();
+        //private void UpdateConfig()
+        //{
+        //    lock (CacheLockObject)
+        //    {
+        //        var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
+        //        _autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
+        //                            && fsdbConfig["AutoUpdateCache"].Convert<bool>());
+        //        if (fsdbConfig.ContainsKey("AutoUpdateRateSec"))
+        //        {
+        //            long updateRate;
+        //            fsdbConfig["AutoUpdateRateSec"].TryParseOrDefault(out updateRate);
+        //            if (updateRate > 1)
+        //            {
+        //                if (_autoUpdateRateSec != updateRate)
+        //                {
+        //                    _autoUpdateRateSec = updateRate;
+        //                    //reset timer;
+        //                }
+        //            }
+        //        }
+        //    }
+        //}
 
         #region updateCache
 
-        private void _timer_Elapsed(object sender, ElapsedEventArgs e)
+        private void _timer_PerformanceElapsed(object sender, ElapsedEventArgs e)
         {
-            UpdateCache();
+                UpdatePerformanceCache();
         }
 
-        public OperationStatus UpdateCache()
+        private void _timer_HealthStateElapsed(object sender, ElapsedEventArgs e)
+        {
+                UpdateHealthStateCache();
+        }
+
+        private void _timer_AlertElapsed(object sender, ElapsedEventArgs e)
+        {
+                UpdateAlertCache();
+        }
+
+
+        public OperationStatus UpdatePerformanceCache()
         {
             var optStatus = new OperationStatus {Status = true};
-            try
+            if (!_updatingHealthState)
             {
-                if (!_updating)
+                try
                 {
-                    lock (CacheLockObject)
+                    var updateTimer = DateRange.StartFrom(DateTime.Now);
+                    //check update time > 
+
+                    //lock (CacheLockObject)
+                    //{
+                    _updatingPerformance = true;
+
+                    var perfTask = UpdateFsDbPerformanceAsync();
+
+                    Task.WhenAll(perfTask);
+                    updateTimer.End = DateTime.Now; 
+                    Logger.Debug($"UpdatePerformanceCache: Span {updateTimer}");
+                    // skip save every update.
+                    var checkTime = _configuration.AutoUpdateRate.TotalSeconds*3;
+                    if (_saveDbTime.IsNull() ||
+                        DateTime.Now.Subtract(_saveDbTime).TotalSeconds > checkTime
+                        )
                     {
-                        _updating = true;
-
-                        //var cacheSec = _dashboardEngine.Configuration.CacheRepoTime.TotalSeconds;
-                        //if (cacheSec > 30) cacheSec -= 30;
-                        //Logger.Debug("UpdateCache: with cache sec:" + cacheSec);
-                        //var perfTask =
-                        //_dashboardEngine.GetFsDbPerformanceUpdateAsync();
-                        var perfTask = UpdateFsDbPerformanceAsync();
-
-                        //var stateTask =
-                        //_dashboardEngine.GetFsDbHealthStateFromUpdateAsync();
-                        var stateTask = UpdateFsDbHealthStateAsync();
-
-                        var alertTask = UpdateFsDbAlertAsync();
-
-                        Task.WhenAll(perfTask, stateTask, alertTask);
-
-                        // skip save every update.
-                        var checkTime = _autoUpdateRateSec*3;
-                        if (_saveDbTime.IsNull() ||
-                            DateTime.Now.Subtract(_saveDbTime).TotalSeconds > checkTime
-                            )
+                        var saveDb = _webAppRepo.SaveDbChanges();
+                        if (saveDb.Status)
                         {
-                            var saveDb = _webAppRepo.SaveDbChanges();
-                            if (saveDb.Status)
-                            {
-                                _saveDbTime = DateTime.Now;
-                            }
-                            Logger.DebugFormat("UpdateCache SaveChange: #{0} changed", saveDb.RecordsAffected);
+                            _saveDbTime = DateTime.Now;
                         }
-
-
-                        //var allPerf = perfTask.Result;
-                        //var allHealth = stateTask.Result;
-                        //optStatus.Message = "Update Cache Done with Data Information ".Add(
-                        //    "Number of Perf: " + allPerf.Count,
-                        //    "Number of HealthState: " + allHealth.Count);
-                        //Logger.Debug(optStatus.Message);
-
-                        _updating = false;
-                        return optStatus;
+                        Logger.DebugFormat("UpdatePerformanceCache: SaveChange: #{0} changed", saveDb.RecordsAffected);
                     }
-                }
-                return optStatus;
-            }
-            catch (Exception exp)
-            {
-                //todo: known bugs
-                //System.Data.Entity.Core.EntityException: The underlying provider failed on Open. --->System.InvalidOperationException: Connection was closed, statement was terminated
 
-                _updating = false;
-                Logger.Error(MethodBase.GetCurrentMethod().Name + " Problem.", exp);
-                return OperationStatus.CreateFromException("UpdateCache Problem.", exp);
+                    //}
+                    return optStatus;
+                }
+                catch (Exception exp)
+                {
+                    //todo: known bugs
+                    //System.Data.Entity.Core.EntityException: The underlying provider failed on Open. --->System.InvalidOperationException: Connection was closed, statement was terminated
+                    Logger.Error("UpdatePerformanceCache Problem.", exp);
+                    return OperationStatus.CreateFromException("UpdatePerformanceCache Problem.", exp);
+                }
+                finally
+                {
+                    _updatingPerformance = false;
+                }
             }
-            finally
+            return optStatus;
+        }
+
+        public OperationStatus UpdateHealthStateCache()
+        {
+            var optStatus = new OperationStatus {Status = true};
+            if (!_updatingHealthState)
             {
-                _updating = false;
+                try
+                {
+                    var updateTimer = DateRange.StartFrom(DateTime.Now);
+                    _updatingHealthState = true;
+
+                    var stateTask = UpdateFsDbHealthStateAsync();
+
+                    Task.WhenAll(stateTask);
+
+                    updateTimer.End = DateTime.Now;
+                    Logger.Debug($"UpdateHealthStateCache: Span {updateTimer}");
+
+                    // skip save every update.
+                    var checkTime = _configuration.AutoUpdateRate.TotalSeconds*3;
+                    if (_saveDbTime.IsNull() ||
+                        DateTime.Now.Subtract(_saveDbTime).TotalSeconds > checkTime
+                        )
+                    {
+                        var saveDb = _webAppRepo.SaveDbChanges();
+                        if (saveDb.Status)
+                        {
+                            _saveDbTime = DateTime.Now;
+                        }
+                        Logger.DebugFormat("UpdateHealthStateCache SaveChange: #{0} changed", saveDb.RecordsAffected);
+                    }
+
+
+                    return optStatus;
+                }
+                catch (Exception exp)
+                {
+                    //todo: known bugs
+                    //System.Data.Entity.Core.EntityException: The underlying provider failed on Open. --->System.InvalidOperationException: Connection was closed, statement was terminated
+
+                    Logger.Error("UpdateHealthStateCache Problem.", exp);
+                    return OperationStatus.CreateFromException("UpdateCache Problem.", exp);
+                }
+                finally
+                {
+                    _updatingHealthState = false;
+                }
             }
+            return optStatus;
+        }
+
+        public OperationStatus UpdateAlertCache()
+        {
+            var optStatus = new OperationStatus {Status = true};
+            if (!_updatingAlert)
+            {
+                try
+                {
+                    var updateTimer = DateRange.StartFrom(DateTime.Now);
+                    _updatingAlert = true;
+
+                    var alertTask = UpdateFsDbAlertAsync();
+
+                    Task.WhenAll(alertTask);
+
+                    updateTimer.End = DateTime.Now;
+                    Logger.Debug($"UpdateAlertCache: Span {updateTimer}");
+                    // skip save every update.
+                    var checkTime = _configuration.AutoUpdateRate.TotalSeconds*3;
+                    if (_saveDbTime.IsNull() ||
+                        DateTime.Now.Subtract(_saveDbTime).TotalSeconds > checkTime
+                        )
+                    {
+                        var saveDb = _webAppRepo.SaveDbChanges();
+                        if (saveDb.Status)
+                        {
+                            _saveDbTime = DateTime.Now;
+                        }
+                        Logger.DebugFormat("UpdateAlertCache SaveChange: #{0} changed", saveDb.RecordsAffected);
+                    }
+
+
+                    return optStatus;
+                }
+                catch (Exception exp)
+                {
+                    //todo: known bugs
+                    //System.Data.Entity.Core.EntityException: The underlying provider failed on Open. --->System.InvalidOperationException: Connection was closed, statement was terminated
+
+                    Logger.Error("UpdateAlertCache Problem.", exp);
+                    return OperationStatus.CreateFromException("UpdateAlertCache Problem.", exp);
+                }
+                finally
+                {
+                    _updatingAlert = false;
+                }
+            }
+            return optStatus;
         }
 
         public void StartUpdateCache()
         {
             lock (CacheLockObject)
             {
-                UpdateConfig();
+                //UpdateConfig();
 
-                if (_timer.Enabled)
-                {
-                    StopUpdateCache();
-                }
+                StopUpdateCache();
 
-                if (_autoUpdateCache)
+                if (_configuration.AutoUpdateCache)
                 {
-                    _timer.Interval = TimeSpan.FromSeconds(_autoUpdateRateSec).TotalMilliseconds;
-                    _timer.Start();
+                    _timerPerformance.Interval = _configuration.AutoUpdateRate.TotalMilliseconds;
+                    _timerPerformance.Start();
+                    _timerHealthState.Interval = _configuration.AutoUpdateRate.TotalMilliseconds;
+                    _timerHealthState.Start();
+                    _timerAlert.Interval = _configuration.AutoUpdateRate.TotalMilliseconds;
+                    _timerAlert.Start();
                 }
             }
         }
@@ -131,10 +229,9 @@ namespace FsWeb.Repository
         {
             lock (CacheLockObject)
             {
-                if (_timer.Enabled)
-                {
-                    _timer.Stop();
-                }
+                if (_timerPerformance.Enabled) _timerPerformance.Stop();
+                if (_timerHealthState.Enabled) _timerHealthState.Stop();
+                if (_timerAlert.Enabled) _timerAlert.Stop();
             }
         }
 

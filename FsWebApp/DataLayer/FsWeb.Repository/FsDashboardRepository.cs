@@ -30,14 +30,16 @@ namespace FsWeb.Repository
         private static IWebAppRepository _webAppRepo;
         public static readonly Version Version = typeof(FsDashboardRepository).Assembly.GetName().Version;
         private readonly FsDashboardEngine _dashboardEngine;
-        private readonly Timer _timer = new Timer();
+        private readonly Timer _timerPerformance = new Timer();
+        private readonly Timer _timerHealthState = new Timer();
+        private readonly Timer _timerAlert = new Timer();
         //private static Dictionary<string, string> _fsdbConfig;
 
         private static readonly int _maxParallel = Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount * 0.75) * 1.0));
 
-        private bool _autoUpdateCache;
-        private long _autoUpdateRateSec = 60;
-        private bool _updating;
+        //private bool _autoUpdateCache;
+        //private long _autoUpdateRateSec = 60;
+        //private bool _updating;
         private DateTime _saveDbTime;
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
         private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
@@ -49,7 +51,7 @@ namespace FsWeb.Repository
         /// <summary>
         ///     The _configuration.
         /// </summary>
-        private readonly DashboardConfiguration _configuration;
+        private readonly DashboardConfiguration _configuration = new DashboardConfiguration();
 
         public FsDashboardRepository(IWebAppRepository webAppRepo)
         {
@@ -60,7 +62,7 @@ namespace FsWeb.Repository
             }
             _webAppRepo = webAppRepo;
 
-            _configuration = _webAppRepo.ToDashboardConfiguration();
+            _configuration =_configuration.ToDashboardConfiguration(_webAppRepo);
             _sqLiteCache = new SqLiteCacheRepository(_configuration.SQLiteCachePath);
             _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheRepoTime;
 
@@ -69,11 +71,27 @@ namespace FsWeb.Repository
             Logger.InfoFormat("FsDashboardRepository Current Version: {0}"
                 , Version
                 );
-            _timer.Elapsed += _timer_Elapsed;
-            UpdateConfig();
+            _timerPerformance.Elapsed += _timer_PerformanceElapsed;
+            _timerHealthState.Elapsed += _timer_HealthStateElapsed;
+            _timerAlert.Elapsed += _timer_AlertElapsed;
+            //_webAppRepo.Configuration.PropertyChanged += WebRepoConfiguration_PropertyChanged;
+            _configuration.PropertyChanged += FsDashboardConfig_PropertyChanged;
         }
 
-        public static Dictionary<string, string> FsDbConfig => _webAppRepo.GetFsDashboardConfigCache();
+        private void FsDashboardConfig_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName.Match("AutoUpdate"))
+            {
+                StartUpdateCache();
+            }
+        }
+
+        private void WebRepoConfiguration_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            // WerbRepoConfigChanged.
+        }
+
+        public static Dictionary<string, string> FsDbConfig => _webAppRepo.GetFsDashboardConfig();
         public static ExpandoObject FsDbConfigObject => _webAppRepo.GetFsDashboardConfigObject();
 
         public static int MaxParallel => Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount * 0.75) * 1.0));
@@ -105,7 +123,7 @@ namespace FsWeb.Repository
         /// </summary>
         public virtual DashboardConfiguration Configuration
         {
-            get { return _configuration; }
+            get { return _configuration.ToDashboardConfiguration(_webAppRepo); }
         }
 
 

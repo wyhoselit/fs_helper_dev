@@ -7,42 +7,33 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
 using System.IO;
+using System.Linq;
+using System.Reflection;
+using Foreshow.Helper;
+using Foreshow.Helper.Repository.Model;
 using FsDashboard.Model;
+using log4net;
 
 namespace FsWeb.Repository.Helpers.FsDashboard
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Drawing;
-    using System.Linq;
-    using System.Reflection;
-
-    using ExpressionEvaluator;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-    using Foreshow.Helper.Repository.Model;
-    using Foreshow.Helper.Statistics;
-
-    using global::FsDashboard.Model;
-    using global::FsDashboard.Model.ViewModel;
-
-    using log4net;
-
-    using UnitConversionLib;
+    
 
     #endregion
 
-    
     /// <summary>
     ///     The fs dashboard extentions.
     /// </summary>
     public static class FsDashboardExtentions
     {
-        
+        /// <summary>
+        ///     The logger.
+        /// </summary>
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         public static string GetConfigId(this DbSetting config)
         {
             return "{0}.{1}.{2}".FormatString(
@@ -52,59 +43,40 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         }
 
         /// <summary>
-        ///     The logger.
-        /// </summary>
-        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        /// <summary>
         ///     The _cache data.
         /// </summary>
         //private static ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
-
-        public static DashboardConfiguration ToDashboardConfiguration(this IWebAppRepository webAppRepo)
+        public static DashboardConfiguration ToDashboardConfiguration(this DashboardConfiguration config,
+            IWebAppRepository webAppRepo)
         {
-            var config = webAppRepo.GetFsDashboardConfig();
-            if (config.Any())
+            var dbConfig = webAppRepo.GetFsDashboardConfig();
+            if (dbConfig.Any())
             {
-                return new DashboardConfiguration
+                config.CacheRepoTime = dbConfig.ContainsKey("RepoCacheMinute")
+                    ? TimeSpan.FromMinutes(dbConfig["RepoCacheMinute"].ToInteger())
+                    : TimeSpan.FromMinutes(60);
+                config.CacheFolder = dbConfig.ContainsKey("CachePath")
+                    ? dbConfig["CachePath"]
+                    : Path.Combine(Directory.GetCurrentDirectory(), ".Cache");
+                config.CacheFileName = dbConfig.ContainsKey("CacheFileName")
+                    ? dbConfig["CacheFileName"]
+                    : "FsDashboard";
+                config.AutoUpdateCache = (dbConfig.ContainsKey("AutoUpdateCache")
+                                          && dbConfig["AutoUpdateCache"].Convert<bool>());
+
+                if (dbConfig.ContainsKey("AutoUpdateRateSec"))
                 {
-                    CacheRepoTime = config.ContainsKey("RepoCacheMinute") ?
-                                   TimeSpan.FromMinutes(config["RepoCacheMinute"].ToInteger())
-                                   : TimeSpan.FromMinutes(60),
-                    CacheFolder = config.ContainsKey("CachePath") ?  
-                                            config["CachePath"] 
-                                        : Path.Combine(Directory.GetCurrentDirectory(), ".Cache"),
-                    CacheFileName = config.ContainsKey("CacheFileName") 
-                                                ?  config["CacheFileName"] : "FsDashboard",
-                    AutoUpdateCache = (config.ContainsKey("AutoUpdateCache")
-                                                                        && config["AutoUpdateCache"].Convert<bool>())
-                };
+                    long updateRate;
+                    dbConfig["AutoUpdateRateSec"].TryParseOrDefault(out updateRate);
+                    if (updateRate > 1)
+                    {
+                        config.AutoUpdateRate = TimeSpan.FromSeconds(updateRate);
+                    }
+                }
             }
-            return new DashboardConfiguration();
-
-            //return _cacheData.GetOrSet(
-            //    () =>
-            //        {
-            //            var config = webAppRepo.GetFsDashboardConfig();
-            //            if (config.Any())
-            //            {
-            //                return new DashboardConfiguration
-            //                           {
-            //                               CacheRepoTime =
-            //                                   TimeSpan.FromMinutes(
-            //                                       config["RepoCacheMinute"].ToInteger()),
-            //                               CacheFolder = config["CachePath"],
-            //                               CacheFileName = config["CacheFileName"],
-            //                               AutoUpdateCache = (config.ContainsKey("AutoUpdateCache")
-            //                                                                        && config["AutoUpdateCache"].Convert<bool>())
-            //                };
-            //            }
-            //            return new DashboardConfiguration();
-            //        },
-            //    "FsDashboardConfig",
-            //    TimeSpan.FromSeconds(1));
+            return config;
+            
         }
-
 
         /// <summary>
         ///     The get alert state color.
@@ -141,6 +113,5 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 //return config.AlertStateColor.Unknown.HtmlColor();
             }
         }
-        
     }
 }

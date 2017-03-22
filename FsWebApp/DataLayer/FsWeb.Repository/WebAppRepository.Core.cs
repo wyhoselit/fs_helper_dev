@@ -19,7 +19,7 @@ namespace FsWeb.Repository
     public partial class WebAppRepository : RepositoryBase<WebAppDbContext>, IWebAppRepository
     {
         private static readonly object CacheLockObject = new object();
-        //private static readonly InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         private static WebAppRepositoryConfig _configuration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly IAmbientDbContextLocator _ambientDbContextLocator;

@@ -12,10 +12,12 @@ namespace FsWeb.Repository
 
     public partial interface IFsDashboardRepository
     {
-        OperationStatus UpdateCache();
         void StartUpdateCache();
         void StopUpdateCache();
         List<CacheInformation> GetCacheStatus();
         List<CacheInformation> CleanCache();
+        OperationStatus UpdatePerformanceCache();
+        OperationStatus UpdateHealthStateCache();
+        OperationStatus UpdateAlertCache();
     }
 }
