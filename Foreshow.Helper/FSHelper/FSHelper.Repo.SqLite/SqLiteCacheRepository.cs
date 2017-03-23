@@ -180,6 +180,19 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
+        public List<CacheHistory> UpdateAllCacheHistories()
+        {
+            try
+            {
+                return _cacheData.GetOrUpdateRuntimeData(() => DataContext.CacheHistory.ToList(), "GetAllCacheHistories");
+
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"UpdateAllCacheHistories: Error", exp);
+            }
+           return new List<CacheHistory>();
+        }
         /// <summary>
         ///     The get all cache histories.
         /// </summary>
@@ -195,58 +208,60 @@ namespace FSHelper.Repo.SqLite
             //        Logger.Debug(this.GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
             try
             {
-                lock (currentFunc)
-                {
-                    if (currentFunc.Exists(w => w == "GetAllCacheHistories"))
-                    {
-                        if (_cacheHistories != null && _cacheHistories.Any())
-                        {
-                            Logger.Debug("GetAllCacheHistories: is running. return last");
-                            return _cacheHistories;
-                        }
-                        else
-                        {
-                            Logger.DebugFormat("GetAllCacheHistories: is running. But Histories is no data?{0}",
-                                _cacheHistories?.Count);
-                        }
-                    }
-                
-                    currentFunc.Add("GetAllCacheHistories");
-                    if (!DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
-                    {
-                        DataContext.Database.Connection.Open();
-                    }
+                //Logger.Info($"GetAllCacheHistories: Db State {DataContext.Database.Connection.State}");
+                return  _cacheData.GetOrSetRuntimeData(() => DataContext.CacheHistory.ToList(), "GetAllCacheHistories");
 
-                    //Logger.Info($"GetAllCacheHistories: Db State {DataContext.Database.Connection.State}");
-                    _cacheHistories = DataContext.CacheHistory.ToList();
-                    _cacheData.CleanCache();
+                //lock (currentFunc)
+                //{
+                //    if (currentFunc.Exists(w => w == "GetAllCacheHistories"))
+                //    {
+                //        if (_cacheHistories != null && _cacheHistories.Any())
+                //        {
+                //            Logger.Debug("GetAllCacheHistories: is running. return last");
+                //            return _cacheHistories;
+                //        }
+                //        else
+                //        {
+                //            Logger.DebugFormat("GetAllCacheHistories: is running. But Histories is no data?{0}",
+                //                _cacheHistories?.Count);
+                //        }
+                //    }
 
-                }
+                //    currentFunc.Add("GetAllCacheHistories");
+                //    if (!DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                //    {
+                //        DataContext.Database.Connection.Open();
+                //    }
 
-                //Logger.Debug($"GetAllCacheHistories: # of Cache: " + _cacheHistories.Count);
-                //Logger.DebugFormat("GetAllCacheHistories: {0} = {1} ",
-                //    DataContext.Database.Connection.ConnectionString,
-                //    DataContext.Database.Connection.ToJson());
+                //    //Logger.Info($"GetAllCacheHistories: Db State {DataContext.Database.Connection.State}");
+                //    _cacheHistories = _cacheData.GetOrSetRuntimeData(()=> DataContext.CacheHistory.ToList(), "GetAllCacheHistories") ;
+                //    _cacheData.CleanCache();
+                //}
 
-                return _cacheHistories;
+                ////Logger.Debug($"GetAllCacheHistories: # of Cache: " + _cacheHistories.Count);
+                ////Logger.DebugFormat("GetAllCacheHistories: {0} = {1} ",
+                ////    DataContext.Database.Connection.ConnectionString,
+                ////    DataContext.Database.Connection.ToJson());
+
+                //return _cacheHistories;
             }
             catch (Exception exp)
             {
                 //http://stackoverflow.com/questions/6033638/an-object-with-the-same-key-already-exists-in-the-objectstatemanager-the-object
-                     //  Todo:           System.ArgumentException: An item with the same key has already been added.
-                     //             於 System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
-                     //於 System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
-                     //於 System.Data.Entity.Core.Objects.ObjectStateManager.AddEntityEntryToDictionary(EntityEntry entry, EntityState state)
-                     //於 System.Data.Entity.Core.Objects.ObjectStateManager.AddEntry(IEntityWrapper wrappedObject, EntityKey passedKey, EntitySet entitySet, String argumentName, Boolean isAdded)
-                     //於 System.Data.Entity.Core.Common.Internal.Materialization.Shaper.HandleEntityAppendOnly[TEntity](Func`2 constructEntityDelegate, EntityKey entityKey, EntitySet entitySet)
-                     //於 lambda_method(Closure, Shaper)
-                     //於 System.Data.Entity.Core.Common.Internal.Materialization.Coordinator`1.ReadNextElement(Shaper shaper)
-                     //於 System.Data.Entity.Core.Common.Internal.Materialization.Shaper`1.SimpleEnumerator.MoveNext()
-                     //於 System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
-                     //於 System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
-                     //於 FSHelper.Repo.SqLite.SqLiteCacheRepository.GetAllCacheHistories()
+                //  Todo:           System.ArgumentException: An item with the same key has already been added.
+                //             於 System.ThrowHelper.ThrowArgumentException(ExceptionResource resource)
+                //於 System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
+                //於 System.Data.Entity.Core.Objects.ObjectStateManager.AddEntityEntryToDictionary(EntityEntry entry, EntityState state)
+                //於 System.Data.Entity.Core.Objects.ObjectStateManager.AddEntry(IEntityWrapper wrappedObject, EntityKey passedKey, EntitySet entitySet, String argumentName, Boolean isAdded)
+                //於 System.Data.Entity.Core.Common.Internal.Materialization.Shaper.HandleEntityAppendOnly[TEntity](Func`2 constructEntityDelegate, EntityKey entityKey, EntitySet entitySet)
+                //於 lambda_method(Closure, Shaper)
+                //於 System.Data.Entity.Core.Common.Internal.Materialization.Coordinator`1.ReadNextElement(Shaper shaper)
+                //於 System.Data.Entity.Core.Common.Internal.Materialization.Shaper`1.SimpleEnumerator.MoveNext()
+                //於 System.Collections.Generic.List`1..ctor(IEnumerable`1 collection)
+                //於 System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+                //於 FSHelper.Repo.SqLite.SqLiteCacheRepository.GetAllCacheHistories()
                 Logger.Error("GetAllCacheHistories: error", exp);
-                return _cacheHistories;
+                return new List<CacheHistory>();
             }
             finally
             {
@@ -454,23 +469,22 @@ namespace FSHelper.Repo.SqLite
                         DataContext.Database.Connection.Open();
                     }
                     //Logger.Info($"SaveDbCache: Db State {DataContext.Database.Connection.State}");
-
-                    _cacheHistories = DataContext.CacheHistory.ToList();
-                        var saved = DataContext.SaveChanges();
-                        Logger.DebugFormat("SaveDbCache: # {0} saved. @ {1} ", saved,
-                            DataContext.Database.Connection.ConnectionString);
-                        return saved;
                    
+                    var saved = DataContext.SaveChanges();
+                    UpdateAllCacheHistories();
+                    Logger.DebugFormat("SaveDbCache: # {0} saved. @ {1} ", saved,
+                        DataContext.Database.Connection.ConnectionString);
+                    return saved;
                 }
             }
             catch (Exception exp)
             {
                 //The changes to the database were committed successfully, but an error occurred while updating the object context. The ObjectContext might be in an inconsistent state.Inner exception message: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique.Ensure that database - generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/ Model First configuration.Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration. ---> System.InvalidOperationException: Saving or accepting changes failed because more than one entity of type 'FSHelper.Repo.SqLite.Model.CacheHistory' have the same primary key value. Ensure that explicitly set primary key values are unique. Ensure that database-generated primary keys are configured correctly in the database and in the Entity Framework model. Use the Entity Designer for Database First/Model First configuration. Use the 'HasDatabaseGeneratedOption" fluent API or 'DatabaseGeneratedAttribute' for Code First configuration.
-   //             at System.Data.Entity.Core.Objects.ObjectStateManager.FixupKey(EntityEntry entry)
-   //at System.Data.Entity.Core.Objects.EntityEntry.AcceptChanges()
-   //at System.Data.Entity.Core.Objects.ObjectContext.AcceptAllChanges()
+                //             at System.Data.Entity.Core.Objects.ObjectStateManager.FixupKey(EntityEntry entry)
+                //at System.Data.Entity.Core.Objects.EntityEntry.AcceptChanges()
+                //at System.Data.Entity.Core.Objects.ObjectContext.AcceptAllChanges()
 
-               Logger.Error($"SaveDbCache:  Error {DataContext.Database.Connection.ConnectionString}",
+                Logger.Error($"SaveDbCache:  Error {DataContext.Database.Connection.ConnectionString}",
                     exp);
             }
 
@@ -581,9 +595,18 @@ namespace FSHelper.Repo.SqLite
         /// <returns>
         ///     The <see cref="string" />.
         /// </returns>
-        private string GetCacheKey<T>(Func<T> getItemCallBack, object dependsOn) where T : class
+        public string GetCacheKey<T>(Func<T> getItemCallBack, object dependsOn) where T : class
         {
-            return (getItemCallBack.GetType().FullName + dependsOn.ToJsonNullIgnore()).HashSha1();
+            if (dependsOn.ToJson().IsEmpty())
+            {
+                return (getItemCallBack.GetType().FullName).HashSha1();
+            }
+            return GetCacheKey(dependsOn);
+        }
+
+        public string GetCacheKey(object dependsOn)
+        {
+            return (dependsOn.ToJsonNullIgnore()).HashSha1();
         }
     }
 }

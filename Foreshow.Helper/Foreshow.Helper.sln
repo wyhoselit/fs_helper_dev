@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
-VisualStudioVersion = 14.0.25123.0
+VisualStudioVersion = 14.0.25420.1
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper", "Foreshow.Helper\Foreshow.Helper.csproj", "{61A9AC6C-6464-4435-A98F-983E5D4D53DD}"
 EndProject
@@ -32,7 +32,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Resources", "Resources", "{
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "csvHelper", "csvHelper", "{D9145952-9407-4133-BF7D-A16A39242982}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper.Test", "FSHelper.Unit.Test\Foreshow.Helper.Test\Foreshow.Helper.Test.csproj", "{4E58CD19-7632-4D87-884F-07F430368971}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.HelperTests", "FSHelper.Unit.Test\Foreshow.Helper.Test\Foreshow.HelperTests.csproj", "{4E58CD19-7632-4D87-884F-07F430368971}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommunicationTests", "FSHelper.Unit.Test\CommunicationTests\CommunicationTests.csproj", "{6F07C747-2844-4B42-8354-4CF8BC896AFF}"
 EndProject

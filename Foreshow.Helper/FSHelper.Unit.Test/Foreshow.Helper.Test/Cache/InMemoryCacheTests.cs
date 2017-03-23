@@ -1,13 +1,9 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Foreshow.Helper;
-using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System;
 using System.Reflection;
-using System.Text;
-using System.Threading;
 using System.Threading.Tasks;
+using Foreshow.Helper;
 using Foreshow.Helper.Model;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Foreshow.Helper.Tests
 {
@@ -17,7 +13,7 @@ namespace Foreshow.Helper.Tests
         static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         [TestMethod()]
-        public async Task GetAsyncTest()
+        public void GetAsyncTest()
         {
             //var test = await
             //      _cacheData.GetAsync(
@@ -87,6 +83,11 @@ namespace Foreshow.Helper.Tests
 
             optGet = _cacheData.GetRuntimeData<OperationStatus>("operation");
             Console.WriteLine($"Add new: {optGet.ToJson(JsonFormatting.Indented)}");
+        }
+        [TestMethod()]
+        public void GetRuntimeDataTest()
+        {
+            Assert.Fail();
         }
     }
 }

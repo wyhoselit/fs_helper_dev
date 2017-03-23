@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Data.Entity;
 using System.Linq;
 using System.Linq.Expressions;
@@ -20,9 +19,9 @@ namespace FSHelper.Repo.SqLite
     public partial class SqLiteCacheRepository
     {
         private readonly List<string> runningFuncAsync = new List<string>();
-        private readonly SemaphoreSlim saveSemaphoreSlim = new SemaphoreSlim(1);
-        private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
-        private List<CacheHistory> _cacheHistories;
+        private readonly SemaphoreSlim saveSemaphoreSlim = new SemaphoreSlim(5);
+        private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(5);
+        //private List<CacheHistory> _cacheHistories;
 
 
         public async Task<T> GetAsync<T>(
@@ -33,6 +32,7 @@ namespace FSHelper.Repo.SqLite
         {
             return await GetAsync(getItemCallback, dependsOn, duration, new CancellationToken(), dataChanged);
         }
+
         public async Task<T> GetAsync<T>(
             Func<Task<T>> getItemCallback,
             object dependsOn,
@@ -42,7 +42,7 @@ namespace FSHelper.Repo.SqLite
         {
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
             var cacheKey = GetCacheKey(getItemCallback, dependsOn);
-            var item = (dataChanged) ? null : await GetDbCacheDataAsync<T>(cacheKey,ct) as T;
+            var item = (dataChanged) ? null : await GetDbCacheDataAsync<T>(cacheKey, ct) as T;
             ct.ThrowIfCancellationRequested();
             if (item == null)
             {
@@ -84,26 +84,29 @@ namespace FSHelper.Repo.SqLite
             }
             return item;
         }
+
         public async Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration)
             where T : class, new()
         {
             return await GetLastAsync(getItemCallback, dependsOn, duration, new CancellationToken());
         }
-        public async Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,CancellationToken ct)
+
+        public async Task<T> GetLastAsync<T>(Func<Task<T>> getItemCallback, object dependsOn, TimeSpan duration,
+            CancellationToken ct)
             where T : class, new()
         {
             //http://stackoverflow.com/questions/31831860/async-threadsafe-get-from-memorycache
             var cacheKey = GetCacheKey(getItemCallback, dependsOn);
             try
             {
-                var lastData = await GetLastCacheDataAsync<T>(cacheKey,ct);
+                var lastData = await GetLastCacheDataAsync<T>(cacheKey, ct);
                 ct.ThrowIfCancellationRequested();
                 if (lastData != null)
                 {
                     return lastData;
                 }
 
-                return await GetAsync(getItemCallback, dependsOn, duration,ct);
+                return await GetAsync(getItemCallback, dependsOn, duration, ct);
             }
             catch (Exception exp)
             {
@@ -116,41 +119,12 @@ namespace FSHelper.Repo.SqLite
         {
             return await GetAllCacheHistoriesAsync(new CancellationToken());
         }
+
         public async Task<List<CacheHistory>> GetAllCacheHistoriesAsync(CancellationToken ct)
         {
             try
             {
-                lock (runningFuncAsync)
-                {
-                    if (runningFuncAsync.Exists(w => w == "GetAllCacheHistoriesAsync"))
-                    {
-                        if (_cacheHistories.IsNotNull() && _cacheHistories.Any())
-                        {
-                            Logger.Debug("GetAllCacheHistoriesAsync is running. return last");
-                            return _cacheHistories;
-                        }
-                        else
-                        {
-                            Logger.DebugFormat("GetAllCacheHistoriesAsync is running. But Histories is no data?{0}",
-                                _cacheHistories?.Count);
-                        }
-                    }
-                
-                    runningFuncAsync.Add("GetAllCacheHistoriesAsync");
-                }
-                //Logger.Debug(GetType().FullName + " SQLite Config".Add(_configuration.ToJsonNullIgnore()));
-
-                //Logger.Debug(_configuration.DbPath + " = " + _configuration.DbPath.GetFileSize().ToDisplayNumber("b"));
-
-                if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
-                {
-                    _cacheHistories = await DataContext.CacheHistory.ToListAsync(ct);
-                    //Logger.Debug("# of Cache: " + cacheList.Count);
-                    _cacheData.CleanCache();
-                }
-                ct.ThrowIfCancellationRequested();
-
-                return _cacheHistories;
+                return await Task.Run(() => GetAllCacheHistories(), ct);
             }
             catch (Exception exp)
             {
@@ -173,7 +147,7 @@ namespace FSHelper.Repo.SqLite
                 //於 System.Collections.Generic.Dictionary`2.Insert(TKey key, TValue value, Boolean add)
 
                 Logger.Error("GetAllCacheHistoriesAsync: error", exp);
-                return _cacheHistories;
+                return new List<CacheHistory>();
             }
             finally
             {
@@ -183,30 +157,35 @@ namespace FSHelper.Repo.SqLite
                 }
             }
         }
+
         public async Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache()
         {
             return await GetAllCacheHistoriesAsyncCache(new CancellationToken());
         }
+
         public async Task<List<CacheHistory>> GetAllCacheHistoriesAsyncCache(CancellationToken ct)
         {
-            return
-                await
-                    _cacheData.GetAsync(
-                        async () => { return await GetAllCacheHistoriesAsync(ct); },
-                        _configuration.DbPath + GetType().FullName,
-                        _configuration.CacheMemoryTimeSpan);
+            return await GetAllCacheHistoriesAsync(ct);
+            //await
+            //    _cacheData.GetAsync(
+            //        async () => { return await GetAllCacheHistoriesAsync(ct); },
+            //        _configuration.DbPath + GetType().FullName,
+            //        _configuration.CacheMemoryTimeSpan);
         }
+
         public async Task<int> SaveDbCacheAsync()
         {
             return await SaveDbCacheAsync(new CancellationToken());
         }
+
         public async Task<int> SaveDbCacheAsync(CancellationToken ct)
         {
             try
             {
                 await saveSemaphoreSlim.WaitAsync(ct);
                 //update _cacheHistories;
-                _cacheHistories = await DataContext.CacheHistory.ToListAsync(ct);
+                UpdateAllCacheHistories();
+                //_cacheHistories = await DataContext.CacheHistory.ToListAsync(ct);
                 ct.ThrowIfCancellationRequested();
                 var saved = await DataContext.SaveChangesAsync(ct);
                 Logger.DebugFormat("SaveDbCacheAsync: # {0} saved. @ {1} ", saved,
@@ -230,7 +209,9 @@ namespace FSHelper.Repo.SqLite
         {
             return await SaveDbCacheHistoryKeyAsync(cacheKey, cacheObj, duration, new CancellationToken());
         }
-        private async Task<OperationStatus> SaveDbCacheHistoryKeyAsync<T>(string cacheKey, T cacheObj, TimeSpan duration, CancellationToken ct)
+
+        private async Task<OperationStatus> SaveDbCacheHistoryKeyAsync<T>(string cacheKey, T cacheObj, TimeSpan duration,
+            CancellationToken ct)
             where T : class, new()
         {
             var optStatus = new OperationStatus {Status = true};
@@ -246,9 +227,9 @@ namespace FSHelper.Repo.SqLite
 
                 DataContext.CacheHistory.Add(cacheObject);
 
-                await CacheHistoryDbCleanAsync(cacheKey,ct);
+                await CacheHistoryDbCleanAsync(cacheKey, ct);
 
-                _cacheHistories = await DataContext.CacheHistory.ToListAsync(ct);
+                //UpdateAllCacheHistories();
                 ct.ThrowIfCancellationRequested();
                 Logger.DebugFormat("SaveDbCacheHistoryKeyAsync: id: {0} Cached {1}, until: {2} @{3}",
                     cacheKey,
@@ -278,10 +259,12 @@ namespace FSHelper.Repo.SqLite
                 return OperationStatus.CreateFromException("Cannot save cache History".Add(exp.Message), exp);
             }
         }
+
         public async Task<OperationStatus> CacheHistoryDbCleanAsync(string dataType)
         {
             return await CacheHistoryDbCleanAsync(dataType, new CancellationToken());
         }
+
         public async Task<OperationStatus> CacheHistoryDbCleanAsync(string dataType, CancellationToken ct)
         {
             try
@@ -293,6 +276,8 @@ namespace FSHelper.Repo.SqLite
                         r.DataType == dataType
                         && r.CacheToUnixTime < unixTime, ct);
                 ct.ThrowIfCancellationRequested();
+
+                //UpdateAllCacheHistories();
                 return result;
             }
             catch (Exception exp)
@@ -301,11 +286,14 @@ namespace FSHelper.Repo.SqLite
                 return OperationStatus.CreateFromException("Cannot CacheHistoryDbCleanAsync ".Add(exp.Message), exp);
             }
         }
+
         public async Task<OperationStatus> DeleteCacheHistoriesAsync(Expression<Func<CacheHistory, bool>> predicate)
         {
             return await DeleteCacheHistoriesAsync(predicate, new CancellationToken());
         }
-        public async Task<OperationStatus> DeleteCacheHistoriesAsync(Expression<Func<CacheHistory, bool>> predicate, CancellationToken ct)
+
+        public async Task<OperationStatus> DeleteCacheHistoriesAsync(Expression<Func<CacheHistory, bool>> predicate,
+            CancellationToken ct)
         {
             var optStatus = new OperationStatus {Status = true};
             try
@@ -330,7 +318,7 @@ namespace FSHelper.Repo.SqLite
                     DataContext.CacheHistory.RemoveRange(records);
                     //save @ SaveDbCacheHistoryKeyAsync
                     //await DataContext.SaveChangesAsync();
-
+                    //UpdateAllCacheHistories();
                     // http://stackoverflow.com/questions/31127676/vacuum-sqlite-database-with-entityframework-6-1
                     //todo: tolong
                     //DataContext.Database.ExecuteSqlCommand(TransactionalBehavior.DoNotEnsureTransaction, "VACUUM;");
@@ -376,26 +364,23 @@ namespace FSHelper.Repo.SqLite
                 return null;
             }
         }
+
         public async Task<T> GetLastCacheDataAsync<T>(string cacheKey) where T : class, new()
         {
             return await GetLastCacheDataAsync<T>(cacheKey, new CancellationToken());
         }
+
         public async Task<T> GetLastCacheDataAsync<T>(string cacheKey, CancellationToken ct) where T : class, new()
         {
             try
             {
-                var query = new List<CacheHistory>();
-                if (_cacheHistories.IsNotNull() && _cacheHistories.Any())
-                {
-                    query = _cacheHistories;
-                }
-                else
-                {
-                    query = await GetAllCacheHistoriesAsync(ct);
-                }
+                var query = await GetAllCacheHistoriesAsync(ct);
+
                 ct.ThrowIfCancellationRequested();
                 var lastCache =
-                    query.Where(t => t.DataType == cacheKey).OrderByDescending(r => r.CacheToDateTime).FirstOrDefault();
+                    query.Where(t => t.DataType == cacheKey)
+                    .OrderByDescending(r => r.CacheToDateTime)
+                    .FirstOrDefault();
                 if (lastCache == null)
                 {
                     Logger.WarnFormat("GetLastCacheDataAsync: id {0} is null", cacheKey);

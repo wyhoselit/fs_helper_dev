@@ -39,5 +39,24 @@ namespace Foreshow.Helper.Model.Tests
 
             Console.WriteLine($"dateRange: {dateRange}");
         }
+
+        [TestMethod()]
+        public void CheckDateRange()
+        {
+            var dateRange = DateRange.StartFrom(DateTime.Now.AddMinutes(-5));
+            dateRange.End = DateTime.Now;
+            //dateRange.End = DateTime.Now;
+
+            Console.WriteLine($"dateRange: {dateRange}");
+            DateTime thisDateTime= DateTime.MinValue; ;
+
+            Console.WriteLine($"date total sec: {dateRange.RangeTimeSpan.TotalSeconds}");
+            Console.WriteLine($"date total sec: {(DateRange.Range(DateTime.Now, DateTime.Now.AddMinutes(-5))).RangeTimeSpan.TotalSeconds}");
+            Console.WriteLine($"date total sec: {(DateRange.Range(thisDateTime, DateTime.Now)).RangeTimeSpan.TotalSeconds}");
+
+            Console.WriteLine($"date total sec: {(DateRange.EndTo(DateTime.Now)).RangeTimeSpan.TotalSeconds}");
+            Console.WriteLine($"date total sec: {(DateRange.StartFrom(DateTime.Now)).RangeTimeSpan.TotalSeconds}");
+
+        }
     }
 }

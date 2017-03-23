@@ -120,6 +120,8 @@ namespace Foreshow.Helper.Model
                    && (!End.HasValue || !range.End.HasValue || range.End <= End);
         }
 
+        public TimeSpan RangeTimeSpan => (End - Start) ?? TimeSpan.MaxValue;
+        
         /// <summary>
         /// The get intersection.
         /// </summary>
@@ -166,6 +168,8 @@ namespace Foreshow.Helper.Model
             return false;
         }
 
+
+        //public TimeSpan Range = End - Start;
         /// <summary>
         /// The equals.
         /// </summary>

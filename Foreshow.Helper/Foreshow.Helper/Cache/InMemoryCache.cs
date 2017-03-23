@@ -166,12 +166,8 @@ namespace Foreshow.Helper
                     $"Mem:GetOrSet: {cacheKey},datachange: {dataChanged}, depend:{dependsOn.ToJson()} {debug?.ToJson()}");
             }
 
-            var item = (dataChanged) ? null : _cache.Get(cacheKey) as T;
-
-            if (item == null)
-            {
-                item = Set(getItemCallback, dependsOn, duration, dataChanged, traceLog);
-            }
+            var item = ((dataChanged) ? null : _cache.Get(cacheKey) as T) ??
+                       Set(getItemCallback, dependsOn, duration, dataChanged, traceLog);
 
             return item;
         }
@@ -280,10 +276,13 @@ namespace Foreshow.Helper
                     //    _cache.Count(w => w.Key.Equals(cacheKey)),
                     //    _cache.Count()
                     //    );
+                   
                     if (traceLog)
                     {
                         Logger.Debug($"Mem:GetOrSet: InMemory After add: {_cache.Select(k => k.Key).ToJson()}");
                     }
+                    return item;
+
                 }
             }
             return null;
@@ -311,11 +310,13 @@ namespace Foreshow.Helper
             //http://reedcopsey.com/2011/01/16/concurrentdictionarytkeytvalue-used-with-lazyt/
             //http://codereview.stackexchange.com/questions/2025/extension-methods-to-make-concurrentdictionary-getoradd-and-addorupdate-thread-s
             //http://dotnetpattern.com/csharp-concurrentdictionary
+            //http://stackoverflow.com/questions/34529533/system-lazyt-with-different-thread-safety-mode
             try
             {
                 var cacheKey = GetCacheKey(dependsOn);
 
-                var lazy = _runtimeData.GetOrAdd(cacheKey, new Lazy<object>(getItemCallback));
+                var lazy = _runtimeData.GetOrAdd(cacheKey, 
+                        new Lazy<object>(getItemCallback,LazyThreadSafetyMode.PublicationOnly));
                 return lazy.Value as T;
             }
             catch (Exception exp)
@@ -332,13 +333,12 @@ namespace Foreshow.Helper
         {
             try
             {
-
                 var cacheKey = GetCacheKey(dependsOn);
 
                 var lazy = _runtimeData.AddOrUpdate(
                     cacheKey,
-                    new Lazy<object>(getItemCallback),
-                    (k, oldValue) => new Lazy<object>(getItemCallback));
+                    new Lazy<object>(getItemCallback, LazyThreadSafetyMode.PublicationOnly),
+                    (k, oldValue) => new Lazy<object>(getItemCallback, LazyThreadSafetyMode.PublicationOnly));
                 return lazy.Value as T;
             }
             catch (Exception exp)
@@ -359,10 +359,16 @@ namespace Foreshow.Helper
 
                 Lazy<object> result;
                 _runtimeData.TryGetValue(cacheKey, out result);
-                return result.Value as T;
+                if (traceLog)
+                {
+                    Logger.Debug($"GetRuntimeData: {dependsOn.ToJson()}: {result?.Value.ToJson().Count()} ");
+                }
+                return result?.Value as T;
             }
             catch (Exception exp)
             {
+                Logger.Info(
+                    $"GetRuntimeData: Error - getkey: {GetCacheKey(dependsOn)} From  {_runtimeData.Keys.ToJson()}");
                 Logger.Error($"GetRuntimeData: Error -{dependsOn.ToJson()} ", exp);
             }
             return null;
