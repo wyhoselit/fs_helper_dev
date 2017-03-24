@@ -1,4 +1,7 @@
-﻿namespace FsHelper.Netiq.Repository
+﻿using System.Data.Common;
+using System.Data.SqlClient;
+
+namespace FsHelper.Netiq.Repository
 {
     #region
 
@@ -14,7 +17,7 @@
     public class NetiqDbContext : DbContext
     {
         public NetiqDbContext()
-            : base(NetiqRepository.GetSqlDbConnection, true)
+            : base(new SqlConnection(), true)
         {
             this.Configuration.LazyLoadingEnabled = false;
             //http://stackoverflow.com/questions/12788972/set-database-timeout-in-entity-framework

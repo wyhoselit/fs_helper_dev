@@ -1,4 +1,9 @@
-﻿namespace FsHelper.Netiq.Repository
+﻿using System.Data.Common;
+using System.Threading.Tasks;
+using Foreshow.Helper.Model;
+using FsHelper.Netiq.Model.NetiqDb;
+
+namespace FsHelper.Netiq.Repository
 {
     #region
 
@@ -10,12 +15,13 @@
 
     public partial interface INetiqRepository
     {
+        IList<NetiqDbServerObjViews> GetServerObjectViews { get; }
+        NetiqPerformanceDataViews GetAllPerformanceDataViewsFromDb { get; }
         NetiqPerformanceDataViews GetPerformanceDataViews();
-
         NetiqPerformanceDataViews GetPerformanceDataViews(NetiqPerformanceDataFilter filter);
-
         NetiqPerformanceDataViews GetPerformanceDataViews(List<NetiqPerformanceDataFilter> filters);
 
-        NetiqPerformanceDataViews GetAllPerformanceDataViewsFromDb { get; }
+        Task<NetiqPerformanceDataViews> GetPerformanceDataViewsAsync(
+            List<NetiqPerformanceDataFilter> filters);
     }
 }

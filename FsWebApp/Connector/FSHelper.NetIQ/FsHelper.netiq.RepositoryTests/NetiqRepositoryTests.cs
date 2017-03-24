@@ -1,4 +1,6 @@
-﻿using FsHelper.Netiq.Repository;
+﻿using System.Threading;
+using Foreshow.Helper.Repository;
+using FsHelper.Netiq.Repository;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FsHelper.Netiq.Repository.Tests
@@ -62,25 +64,105 @@ namespace FsHelper.Netiq.Repository.Tests
                 };
                 dbsetting = new DbSetting
                 {
-                    DataSource = "10.2.10.13",
-                    Database = "qdb",
+                    DataSource = "10.2.10.20",
+                    Database = "qdbtp",
                     IntegratedSecuity = false,
-                    UserName = "dashboard2",
+                    UserName = "dashboard",
                     Password = "dashboard"
                 };
                 return new NetiqConfiguration(dbsetting);
             }
         }
+        [TestMethod]
+        public async Task MutliThreadUsageTest()
+        {
+            var configList = new List<NetiqConfiguration>();
+            configList.Add(
+               new NetiqConfiguration(new DbSetting
+               {
+                   DataSource = "10.2.10.20",
+                   Database = "qdbtp",
+                   IntegratedSecuity = false,
+                   UserName = "dashboard",
+                   Password = "dashboard"
+               })
+                );
+            configList.Add(
+               new NetiqConfiguration(new DbSetting
+               {
+                   DataSource = "10.2.10.20",
+                   Database = "qdb",
+                   IntegratedSecuity = false,
+                   UserName = "dashboard",
+                   Password = "dashboard"
+               })
+                );
+            configList.Add(
+               new NetiqConfiguration(new DbSetting
+               {
+                   DataSource = "10.2.10.20",
+                   Database = "QDBMoeaBoe",
+                   IntegratedSecuity = false,
+                   UserName = "dashboard",
+                   Password = "dashboard"
+               })
+                );
+            await Task.Run(() => Parallel.ForEach(configList,
+                //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
+                c =>
+                {
+                    Console.WriteLine(DateTime.Now+ ":"+ c.GetConfigId());
+                    CheckMultiThread(c);
+                    //CheckLazyThread(c);
+                }));
 
+        }
+
+        private static readonly object ThreadLock = new object();
+        public void CheckLazyThread(NetiqConfiguration config)
+        {
+            var repo = new NetiqRepository();
+            lock (ThreadLock)
+            {
+
+                var repoInst = new Lazy<NetiqRepository>(() => new NetiqRepository(config), LazyThreadSafetyMode.ExecutionAndPublication);
+                 repo = repoInst.Value;
+            }
+            using(repo)
+            {
+                Thread.Sleep((int)TimeSpan.FromSeconds(5).TotalMilliseconds);
+                repo.DataContext.ChangeDatabase(config.NetiqDb);
+                Console.WriteLine(DateTime.Now + $": Lazy configid: {config.GetConfigId()}" + " / repo id : " + repo.NetiqConfiguration.GetConfigId());
+
+            }
+            
+        }
+
+        public void CheckMultiThread(NetiqConfiguration config)
+        {
+
+            using (var repo = new NetiqRepository(config))
+            {
+                Console.WriteLine($"{repo.NetiqConfiguration.GetConfigId()}HealthState:" + repo.GetHealthStateDataViews().Count);
+                //Thread.Sleep((int)TimeSpan.FromSeconds(5).TotalMilliseconds);
+                //repo.DataContext.ChangeDatabase(config.NetiqDb);
+                Console.WriteLine(DateTime.Now + $": configid: {config.GetConfigId()}" 
+                    +" / repo id : " + repo.NetiqConfiguration.GetConfigId()
+                    + " / database : " + repo.DataContext.Database.Connection.ConnectionString
+                    );
+            }
+        }
 
         [TestMethod()]
         public void GetHealthStateDataViewTest()
         {
-            var allHealthState = _netiqRepo.GetHealthStateDataView();
+            var repoData = _netiqRepo.GetPerformanceDataViews();
+            var allHealthState = _netiqRepo.GetHealthStateDataViews();
+
             Assert.AreNotEqual(0, allHealthState.Count, _netiqRepo.RepoOperationStatus.ToJson());
             Console.WriteLine("All Health State Count:" + allHealthState.Count);
 
-            foreach (var netiqHealthStateDataView in allHealthState)
+            foreach (var netiqHealthStateDataView in allHealthState.Take(10))
             {
 
                 Console.WriteLine("{0}:{1} {2}", netiqHealthStateDataView.MachineName,

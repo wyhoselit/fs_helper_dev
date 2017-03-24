@@ -1,4 +1,5 @@
 ﻿using System;
+using FsHelper.Netiq.Repository.Helpers;
 
 namespace FsHelper.Netiq.Repository
 {
@@ -28,6 +29,16 @@ namespace FsHelper.Netiq.Repository
             }
 
             return stateDataViews;
+        }
+
+        public Task<NetiqHealthStateDataViews> GetHealthStateDataViewsAsync(NetiqHealthStateDataFilter filter)
+        {
+            return GetHealthStateDataViewsAsync(new List<NetiqHealthStateDataFilter>() { filter });
+        }
+
+        public Task<NetiqHealthStateDataViews> GetHealthStateDataViewsAsync()
+        {
+            return GetHealthStateDataViewsAsync(new List<NetiqHealthStateDataFilter>());
         }
 
         public async Task<NetiqHealthStateDataViews> GetAllHealthSateDataViewsFromCacheAsync()
@@ -88,6 +99,11 @@ namespace FsHelper.Netiq.Repository
             return GetHealthStateDataViews(new NetiqHealthStateDataFilter());
         }
 
+        public NetiqHealthStateDataViews GetHealthStateDataViews()
+        {
+            return GetHealthStateDataViews(new List<NetiqHealthStateDataFilter>());
+        }
+
         public NetiqHealthStateDataViews GetHealthStateDataViews(NetiqHealthStateDataFilter filter)
         {
             return GetHealthStateDataViews(new List<NetiqHealthStateDataFilter>(){filter});
@@ -95,22 +111,19 @@ namespace FsHelper.Netiq.Repository
 
         public NetiqHealthStateDataViews GetHealthStateDataViews(List<NetiqHealthStateDataFilter> filters)
             {
-                return _cacheData.GetOrSet(
-                    () =>
+                return _cacheData.GetAsync(
+                   async () =>
                     {
-                        var asyncData = AsyncHelper.RunSync<NetiqHealthStateDataViews>(
-                            () => this.GetHealthStateDataViewsAsync(filters));
+                        return await  GetHealthStateDataViewsAsync(filters);
                         //Logger.DebugFormat("Netiq GetHealthStateDataViews {0} Memory Cache Until: {1} ",
                         //            this.GetType().FullName + filters.ToJsonNullIgnore()
                         //                + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
                         //        DateTime.Now.Add(_cacheTimeSpan)
                         //        );
-
-                        return asyncData;
                     },
                     "GetHealthStateDataViews" + filters.ToJsonNullIgnore()
                         + _netiqConfiguration.GetConfigId(),
-                        _cacheTimeSpan);
+                        _cacheTimeSpan).Result;
 
             }
     }

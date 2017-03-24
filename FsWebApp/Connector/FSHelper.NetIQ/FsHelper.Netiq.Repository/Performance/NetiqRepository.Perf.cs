@@ -50,7 +50,7 @@ namespace FsHelper.Netiq.Repository
                         catch (Exception exp)
                         {
                             _repoOperationStatus.Add($"GetServerObjectViews DB Error", exp);
-                            Logger.Error("GetServerObjectViews Db Error".Add(_netiqConfiguration.ToJsonNullIgnore()),
+                            Logger.Error($"GetServerObjectViews Db Error: {_netiqConfiguration.ToJsonNullIgnore()}",
                                 exp);
                             return new List<NetiqDbServerObjViews>();
                         }
@@ -73,10 +73,10 @@ namespace FsHelper.Netiq.Repository
 
         public NetiqPerformanceDataViews GetPerformanceDataViews(List<NetiqPerformanceDataFilter> filters)
         {
-            return _cacheData.GetOrSet(
-                () =>
+            return _cacheData.GetAsync(
+               async () =>
                 {
-                    var perfDataDb = AsyncHelper.RunSync(GetAllPerformanceDataViewsFromDbAsync);
+                    var perfDataDb = await GetAllPerformanceDataViewsFromDbAsync();
                     //  GetAllPerformanceDataViewsFromDb;
                     //Logger.DebugFormat("Netiq GetPerformanceDataViews {0} Memory Cache Until: {1} ",
                     //            this.GetType().FullName + filters.ToJsonNullIgnore()
@@ -87,18 +87,18 @@ namespace FsHelper.Netiq.Repository
                 },
                 "GetPerformanceDataViews" + filters.ToJsonNullIgnore()
                 + _netiqConfiguration.GetConfigId(),
-                _cacheTimeSpan);
+                _cacheTimeSpan).Result;
         }
 
         public NetiqPerformanceDataViews GetAllPerformanceDataViewsFromDb
         {
             get
             {
-                return _cacheData.GetOrSet(
-                    () => { return AsyncHelper.RunSync(GetAllPerformanceDataViewsFromDbAsync); },
+                return _cacheData.GetAsync(
+                   async () => { return await GetAllPerformanceDataViewsFromDbAsync(); },
                     "GetAllPerformanceDataViews" +
                     _netiqConfiguration.GetConfigId(),
-                    _cacheTimeSpan);
+                    _cacheTimeSpan).Result;
             }
         }
 
@@ -132,9 +132,9 @@ namespace FsHelper.Netiq.Repository
 
         private async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromDbAsync()
         {
-            var dataReturn = await _cacheData.GetAsync(
-                async () =>
-                {
+            //var dataReturn = await _cacheData.GetAsync(
+            //    async () =>
+            //    {
                     //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: Check ConfigID: {_netiqConfiguration.GetConfigId()} = {DataContext.Database.Connection.ConnectionString}");
                     try
                     {
@@ -183,7 +183,14 @@ namespace FsHelper.Netiq.Repository
 
                         if (perfDataViews.Any())
                         {
-                            var serverView = GetServerObjectViews.ToList();
+//                           NetiqRepository.Perf.cs:186) [ERROR]
+//        FsHelper.Netiq.Repository.NetiqRepository - GetAllPerformanceDataViewsFromDbAsync: Get NetIQ Db Error : 10.2.10.20-QdbTp-dashboard
+//System.ArgumentNullException: Value cannot be null.
+//Parameter name: source
+//at System.Linq.Enumerable.ToList[TSource](IEnumerable`1 source)
+//   at FsHelper.Netiq.Repository.NetiqRepository.<<GetAllPerformanceDataViewsFromDbAsync>b__26_0>d.MoveNext() in E:\Projects\FSHelper.Dev\FsWebApp\Connector\FSHelper.NetIQ\FsHelper.Netiq.Repository\Performance\NetiqRepository.Perf.cs:line 186
+
+                            var serverView = GetServerObjectViews?.ToList() ?? new List<NetiqDbServerObjViews>(); ;
                             perfDataViews = new NetiqPerformanceDataViews(
                                 from pdv in perfDataViews
                                 from v in serverView.Where(v => v.ServerObjID == pdv.MachineObjID).DefaultIfEmpty()
@@ -227,12 +234,12 @@ namespace FsHelper.Netiq.Repository
                     }
 
                     return null;
-                },
-                "GetAllPerformanceDataViews" + _netiqConfiguration.GetConfigId(),
-                _netiqConfiguration.CacheDatabaseTime
-                );
+            //    },
+            //    "GetAllPerformanceDataViews" + _netiqConfiguration.GetConfigId(),
+            //    _netiqConfiguration.CacheDatabaseTime
+            //    );
 
-            return dataReturn;
+            //return dataReturn;
         }
     }
 }
