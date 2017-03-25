@@ -42,6 +42,11 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                 config.IntegratedSecuity ? "Integrated" : config.UserName);
         }
 
+        public static DashboardConfiguration ToDashboardConfiguration(this IWebAppRepository webAppRepo)
+        {
+            var config = new DashboardConfiguration();
+            return config.ToDashboardConfiguration(webAppRepo);
+        }
         /// <summary>
         ///     The _cache data.
         /// </summary>

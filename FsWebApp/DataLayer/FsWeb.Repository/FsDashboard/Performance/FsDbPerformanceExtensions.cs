@@ -142,7 +142,17 @@ namespace FsWeb.Repository.FsDashboard.Performance
         /// </returns>
         public static List<FsPerformanceView> ToFsPerformanceViews(this FsDbPerformanceList perfList)
         {
-            return perfList.Select(s => s.ToFsPerformanceView()).ToList();
+            try
+            {
+                if (perfList == null) return new List<FsPerformanceView>();
+
+                return perfList.Select(s => s.ToFsPerformanceView()).ToList();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ToFsPerformanceViews Error", exp);
+                return new List<FsPerformanceView>();
+            }
         }
 
         /// <summary>

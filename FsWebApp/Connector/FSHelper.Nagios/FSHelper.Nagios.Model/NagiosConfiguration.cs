@@ -1,51 +1,52 @@
-﻿namespace FSHelper.Nagios.Model
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Reflection;
+using Foreshow.Helper;
+using log4net;
+
+namespace FSHelper.Nagios.Model
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.ComponentModel.DataAnnotations;
-    using System.IO;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Repository.Model;
-
-    using log4net;
+    
 
     #endregion
 
     public class NagiosConfiguration
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        private string _cacheFolder = String.Empty;
-
-        private string _cacheFileName = String.Empty;
-
         private TimeSpan _cacheDbTime;
+        private string _cacheFileName = string.Empty;
+        private string _cacheFolder = string.Empty;
+        private MysqlDbSetting _mysqlDb = new MysqlDbSetting();
 
-        public MysqlDbSetting Mysql { get; set; }
-
-        public NagiosConfiguration():
-            this(string.Empty,0, string.Empty,string.Empty,String.Empty)
+        public NagiosConfiguration() :
+            this(string.Empty, 0, string.Empty, string.Empty, string.Empty)
         {
-            
         }
+
         public NagiosConfiguration(string mysqlServer, int port, string mysqlDatabase, string username, string password)
         {
-            this.Mysql = new MysqlDbSetting
-                            {
-                                Server = mysqlServer,
-                                Database = mysqlDatabase,
-                                UserName = username,
-                                Password = password,
-                                Port = port
-                            };
+            _mysqlDb = new MysqlDbSetting
+            {
+                Server = mysqlServer,
+                Database = mysqlDatabase,
+                UserName = username,
+                Password = password,
+                Port = port
+            };
             _cacheDbTime = TimeSpan.FromMinutes(3);
             _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
             _cacheFileName = "Nagios";
+            _mysqlDb.PropertyChanged += MysqlDb_Changed;
+        }
+
+        public MysqlDbSetting Mysql
+        {
+            get { return _mysqlDb; }
+            set { SetPropertyField("Mysql", ref _mysqlDb, value); }
         }
 
         public TimeSpan CacheDatabaseTime
@@ -55,10 +56,7 @@
                 return _cacheDbTime;
                 ;
             }
-            set
-            {
-                SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value);
-            }
+            set { SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value); }
         }
 
         public string CacheFolder
@@ -91,22 +89,13 @@
                 return Path.Combine(Path.GetTempPath(), ".Cache");
                 ;
             }
-            set
-            {
-                SetPropertyField("CacheFolder", ref _cacheFolder, value);
-            }
+            set { SetPropertyField("CacheFolder", ref _cacheFolder, value); }
         }
 
         public string CacheFileName
         {
-            get
-            {
-                return _cacheFileName;
-            }
-            set
-            {
-                SetPropertyField("CacheFileName", ref _cacheFileName, value);
-            }
+            get { return _cacheFileName; }
+            set { SetPropertyField("CacheFileName", ref _cacheFileName, value); }
         }
 
         public virtual string NagiosCachePath
@@ -117,16 +106,30 @@
                     CacheFolder,
                     "{0}-{1}-{2}-{3}.db".FormatString(
                         _cacheFileName,
-                        this.Mysql.Server,
-                        this.Mysql.Port,
-                        this.Mysql.Database));
+                        Mysql.Server,
+                        Mysql.Port,
+                        Mysql.Database));
             }
+        }
+
+        private void MysqlDb_Changed(object sender, PropertyChangedEventArgs e)
+        {
+            OnPropertyChanged(new PropertyChangedEventArgs("MysqlDb"));
+        }
+
+        public virtual string GetConfigId()
+        {
+            return "{0}-{1}-{2}-{3}".FormatString(
+                Mysql.Server,
+                Mysql.Port,
+                Mysql.Database,
+                Mysql.UserName);
         }
 
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
             //http://stackoverflow.com/questions/2246777/raise-an-event-whenever-a-propertys-value-changed
-            PropertyChangedEventHandler handler = PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);

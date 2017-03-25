@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
@@ -17,6 +18,12 @@ namespace FsWeb.Repository
         public List<FsAlertView> GetFsAlertViews()
         {
             var alertList = GetAllFsDbAlertList;
+            if (!alertList.Any())
+            {
+                Logger.Error($"FsDbHealthStateFilter: GetAllFsDbAlertList no data?");
+                return new List<FsAlertView>();
+
+            }
             return alertList.ToFsAlertViews();
         }
 

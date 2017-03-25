@@ -45,6 +45,8 @@ namespace FsWeb.WebApp.Modules
             }
             Get["/"] = _ => { return View["index"]; };
 
+            Get["/tv", true] =
+           Get["/tnv", true] =
             Get["/topNView", true] = 
             Get["/topNstateView", true] = async (_, ct) =>
             {
@@ -60,14 +62,9 @@ namespace FsWeb.WebApp.Modules
                 var dataItem = new StatusDataItem();
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
-                var stateView = (await fsDbRepo
-                    .GetFsHealthStateViewsAsync(filter,ct))
-                    .ApplyReplace(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort);
-
-                var totalCount = stateView.Count();
-                if (!stateView.Any())
+                var stateView = await fsDbRepo
+                    .GetFsHealthStateViewsAsync(filter, ct);
+                if (stateView == null || !stateView.Any())
                 {
                     Logger.WarnFormat("/sdata/healthstate/topNstateView: no data.\nFitler{0}", filter.ToJson());
 
@@ -75,6 +72,13 @@ namespace FsWeb.WebApp.Modules
 
                     return Response.AsJson(dataItem, HttpStatusCode.Accepted);
                 }
+                stateView = stateView
+                    .ApplyReplace(requestConfig)
+                    .AsQueryable()
+                    .ApplySort(requestConfig.Sort).ToList();
+
+                var totalCount = stateView.Count();
+               
 
                 dataItem.TimeStamp = stateView.Max(o => o.ModificationTime);
 
@@ -110,6 +114,8 @@ namespace FsWeb.WebApp.Modules
                 //    ;
             };
 
+           Get["/tav", true] =
+           Get["/tnav", true] =
             Get["/topNAnalysisView",true] =
             Get["/topNstateAnalysisView", true] = async ( _,ct) =>
             {
@@ -130,16 +136,8 @@ namespace FsWeb.WebApp.Modules
                 var analysisView = await fsDbRepo
                     .GetTopNHealthStateAnalysisViewAsync(filter,ct)
                     ;
-                var totalCount = analysisView.HealthStateView.Count();
-                requestConfig = requestConfig
-                    .ApplyColorSchema(webAppRepo)
-                    .ApplyColorRange(analysisView.AnalysisValue);
 
-                analysisView.ApiRequestConfig = requestConfig;
-                analysisView.AnalysisValue = analysisView.AnalysisValue
-                    .ApplyFormat(requestConfig);
-
-                if (!analysisView.HealthStateView.Any())
+                if (analysisView==null || !analysisView.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
                     dataItem.Value = analysisView;
@@ -149,6 +147,17 @@ namespace FsWeb.WebApp.Modules
                         HttpStatusCode.Accepted);
                 }
 
+
+                var totalCount = analysisView.HealthStateView.Count();
+                requestConfig = requestConfig
+                    .ApplyColorSchema(webAppRepo)
+                    .ApplyColorRange(analysisView.AnalysisValue);
+
+                analysisView.ApiRequestConfig = requestConfig;
+                analysisView.AnalysisValue = analysisView.AnalysisValue
+                    .ApplyFormat(requestConfig);
+
+               
 
                 analysisView.HealthStateView = analysisView.HealthStateView
                     .ApplyReplace(requestConfig)
@@ -221,6 +230,17 @@ namespace FsWeb.WebApp.Modules
                 var analysisView = fsDbRepo
                     .GetTopNHealthStateAnalysisView(filter)
                     ;
+
+                if (analysisView == null || !analysisView.HealthStateView.Any())
+                {
+                    dataItem.TimeStamp = DateTime.Now;
+                    dataItem.Value = analysisView;
+
+                    Logger.Warn($"/sdata/healthstate/topNstateAnalysisView/{getProp}: no data.\nFitler{filter.ToJson()}" );
+                    return Response.AsJson(dataItem,
+                        HttpStatusCode.Accepted);
+                }
+
 
                 if (getProp.Match(@"HealthStateView\."))
                 {

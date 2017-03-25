@@ -5,7 +5,6 @@ using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
-using System.Threading.Tasks;
 using System.Timers;
 using System.Windows;
 using System.Windows.Threading;
@@ -37,7 +36,6 @@ namespace FsWeb.Status.Provider
 
         public static readonly Version Version = typeof (FsWebProvider).Assembly.GetName().Version;
         private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
-
         //private static readonly ConcurrentDictionary<string, OperationStatus> _fsWebCacheData =
         //    new ConcurrentDictionary<string, OperationStatus>(StringComparer.Ordinal);
 
@@ -45,7 +43,6 @@ namespace FsWeb.Status.Provider
 
         private readonly ConcurrentQueue<DataItemSubscription> _dataItemSubscriptions =
             new ConcurrentQueue<DataItemSubscription>();
-
 
         //private static readonly ConcurrentDictionary<string, DataItem> m_cacheMap = new ConcurrentDictionary<string, DataItem>(StringComparer.Ordinal);
         private readonly ConcurrentDictionary<string, StatusUrlFormat> _fsWebUpdateList =
@@ -206,7 +203,6 @@ namespace FsWeb.Status.Provider
         {
             if (!_currentFunc.Exists(w => w == Id))
             {
-
                 var updateTimer = DateRange.StartFrom(DateTime.Now);
 
                 try
@@ -231,7 +227,6 @@ namespace FsWeb.Status.Provider
                         //var changedQueueItems = new ConcurrentQueue<IDataItem>();
                         try
                         {
-
                             foreach (var itemSubsription in _dataItemSubscriptions)
                             {
                                 if (Convert.ToInt32(itemSubsription.DesiredMonitoringMode) == 0) // disabled
@@ -243,9 +238,8 @@ namespace FsWeb.Status.Provider
                                 {
                                     //todo: need onvalue change property
                                     //s.DataItem.TimeStamp = DateTime.Now; //not update may be delay
-                                    
-                                   changedItems.Add(itemSubsription.DataItem);
-                                    
+
+                                    changedItems.Add(itemSubsription.DataItem);
                                 }
                             }
 
@@ -270,8 +264,8 @@ namespace FsWeb.Status.Provider
                             }
                             else
                             {
-                                if(changedItems.Any())
-                                Logger.Warn($"{msg} StatusChanged: {updateTimer} Not Update");
+                                if (changedItems.Any())
+                                    Logger.Warn($"{msg} StatusChanged: {updateTimer} Not Update");
                             }
                             //}
                             //await Task.Run(() => Parallel.ForEach(allConnectors, c =>
@@ -382,7 +376,7 @@ namespace FsWeb.Status.Provider
                     {
                         _currentFunc.Remove(Id);
                     }
-                    updateTimer.End = DateTime.Now; 
+                    updateTimer.End = DateTime.Now;
 
                     Logger.Debug($"_timer_Elapsed: {Id}  Completed: @ {updateTimer}");
                     //if (Verbose)
@@ -470,7 +464,7 @@ namespace FsWeb.Status.Provider
             {
                 LogEvent($"Connect: TimerStart: {_updateRate}s");
                 Logger.Info($"Connect:{Id} TimerStart: {_updateRate}s");
-                _updateCacheTimer.Interval = UpdateRate * 900;
+                _updateCacheTimer.Interval = UpdateRate*900;
                 _updateCacheTimer.Start();
 
                 _timer.Interval = _updateRate*1000;

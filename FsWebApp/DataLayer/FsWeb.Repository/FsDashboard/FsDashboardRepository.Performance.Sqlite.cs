@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Threading.Tasks;
 using FsDashboard.Model;
 
@@ -19,23 +20,27 @@ namespace FsWeb.Repository
                         var allPerformance = new FsDbPerformanceList();
 
                         var scomPerformance = GetAllScomPerformanceAsync();
-                        var netiqPerformance = GetAllNetIQPerformanceAsync();
+                        var netiqPerformance = GetAllNetiqPerformanceAsync();
                         var nagiosPerformance = GetAllNagiosPerformanceAsync();
                         var siteScopePerformance = GetAllSiteScopePerformanceAsync();
 
                         await Task.WhenAll(scomPerformance,
-							netiqPerformance,
-							nagiosPerformance,
-							siteScopePerformance);
+                            netiqPerformance,
+                            nagiosPerformance,
+                            siteScopePerformance);
 
                         allPerformance.AddRange(scomPerformance.Result);
                         allPerformance.AddRange(netiqPerformance.Result);
-						allPerformance.AddRange(nagiosPerformance.Result);
-						allPerformance.AddRange(siteScopePerformance.Result);
+                        allPerformance.AddRange(nagiosPerformance.Result);
+                        allPerformance.AddRange(siteScopePerformance.Result);
+                        if (allPerformance.Any())
+                        {
+                            Logger.Info($"GetFsDbPerformanceAsync: # of Data: {allPerformance.Count}");
+                            _lastFsDbPerformanceList = allPerformance;
 
-                        _lastFsDbPerformanceList = allPerformance;
-
-                        return allPerformance;
+                            return allPerformance;
+                        }
+                        Logger.Warn($"GetFsDbPerformanceAsync: cannot get data?");
                     }
                     catch (Exception exp)
                     {
@@ -45,7 +50,7 @@ namespace FsWeb.Repository
                     return null;
                 },
                 "AllFsDbPerformanceList",
-                _configuration.CacheRepoTime
+                _configuration.CacheWebTime
                 //TimeSpan.FromSeconds(10)
                 ) ?? _lastFsDbPerformanceList;
         }
@@ -54,13 +59,13 @@ namespace FsWeb.Repository
         {
             //call @ UpdateCache();
             var scomTask = UpdateAllScomPerformanceAsync();
-            var netiqTask = UpdateAllNetIQPerformanceAsync();
+            var netiqTask = UpdateAllNetiqPerformanceAsync();
             var nagiosTask = UpdateAllNagiosPerformanceAsync();
             var sitescopeTask = UpdateAllSitescopePerformanceAsync();
             await Task.WhenAll(scomTask,
-											netiqTask,
-											nagiosTask,
-											sitescopeTask);
+                netiqTask,
+                nagiosTask,
+                sitescopeTask);
         }
     }
 }

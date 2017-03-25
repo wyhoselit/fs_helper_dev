@@ -62,13 +62,19 @@ namespace FsWeb.WebApp.Modules
                         requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
                         var perfView = fsDbRepo
-                            .GetFsPerformanceViews(filter)
-                            .ApplyReplace(requestConfig);
+                            .GetFsPerformanceViews(filter);
+                        if (perfView == null || !perfView.Any())
+                        {
+                            dataItem.Value = new List<FsPerformanceView>();
+                            Logger.WarnFormat("/sdata/performance/topNPerfView: no data.\nFitler{0}", filter.ToJson());
+                            return Response.AsJson(dataItem, HttpStatusCode.Accepted);
+                        }
 
                         var analysisValue = perfView
-                                    .Select(v => v.Value)
-                                    .ToList()
-                                    .GetAnalysisData();
+                            .ApplyReplace(requestConfig)
+                            .Select(v => v.Value)
+                            .ToList()
+                            .GetAnalysisData();
                         requestConfig = requestConfig
                             .ApplyColorSchema(webAppRepo)
                             .ApplyColorRange(analysisValue);
@@ -80,12 +86,6 @@ namespace FsWeb.WebApp.Modules
                             .ToList();
 
                         var totalCount = perfView.Count();
-                        if (!perfView.Any())
-                        {
-                            dataItem.Value = new List<FsPerformanceView>();
-                            Logger.WarnFormat("/sdata/performance/topNPerfView: no data.\nFitler{0}", filter.ToJson());
-                            return Response.AsJson(dataItem, HttpStatusCode.Accepted);
-                        }
 
                         dataItem.TimeStamp = perfView.Max(o => o.ModificationTime);
 
@@ -136,17 +136,7 @@ namespace FsWeb.WebApp.Modules
 
                         var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
 
-                        analysisView.Title = requestConfig.Title;
-                        requestConfig = requestConfig
-                            .ApplyColorSchema(webAppRepo)
-                            .ApplyColorRange(analysisView.AnalysisValue);
-                        analysisView.ApiRequestConfig = requestConfig;
-                        analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
-
-
-                        analysisView = analysisView.ApplyAnalysisColor(requestConfig);
-
-                        if (!analysisView.PerformanceView.Any())
+                        if (analysisView == null || !analysisView.PerformanceView.Any())
                         {
                             Logger.WarnFormat("/sdata/performance/topNPerfAnalysisView: no data.\nFitler{0}",
                                 filter.ToJson());
@@ -156,6 +146,16 @@ namespace FsWeb.WebApp.Modules
                             dataItem.Value = analysisView;
                             return Response.AsJson(dataItem, HttpStatusCode.Accepted);
                         }
+
+                        analysisView.Title = requestConfig.Title;
+                        requestConfig = requestConfig
+                            .ApplyColorSchema(webAppRepo)
+                            .ApplyColorRange(analysisView.AnalysisValue);
+                        analysisView.ApiRequestConfig = requestConfig;
+                        analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+
+
+                        analysisView = analysisView.ApplyAnalysisColor(requestConfig);
 
 
                         var totalCount = analysisView.PerformanceView.Count();
@@ -283,6 +283,17 @@ namespace FsWeb.WebApp.Modules
                         }
 
                         var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
+
+                        if (analysisView == null || !analysisView.PerformanceView.Any())
+                        {
+                            Logger.Warn(
+                                $"/sdata/performance/topNPerfAnalysisView/{getProp}: no data.\nFitler{filter.ToJson()}");
+
+                            dataItem.TimeStamp = DateTime.Now;
+
+                            dataItem.Value = analysisView;
+                            return Response.AsJson(dataItem, HttpStatusCode.Accepted);
+                        }
 
 
                         if (getProp.Match(@"PerformanceView\."))

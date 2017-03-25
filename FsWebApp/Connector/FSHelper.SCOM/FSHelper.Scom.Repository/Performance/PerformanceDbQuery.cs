@@ -23,26 +23,26 @@ namespace FSHelper.Scom.Repository
 
         public async Task<ScomPerformanceDataViews> GetAllPerformanceDataViewsFromDbAsync()
         {
-            var dataReturn = await _cacheData.GetAsync(
-                async () =>
-                {
-                    //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: Check ConfigID: {_scomConfiguration.GetConfigId()} = {DataContext.Database.Connection.ConnectionString}");
+            //var dataReturn = await _cacheData.GetAsync(
+            //    async () =>
+            //    {
+            //        //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: Check ConfigID: {_scomConfiguration.GetConfigId()} = {DataContext.Database.Connection.ConnectionString}");
 
-                    try
-                    {
-                        //Todo Add Timer 
-                        var queryTimer = DateRange.StartFrom(DateTime.Now);
+            try
+            {
+                //Todo Add Timer 
+                var queryTimer = DateRange.StartFrom(DateTime.Now);
 
-                        //Logger.Debug("GetAllPerformanceDataViewsFromDbAsync From : " + _scomConfiguration.GetConfigId());
-                        //this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");    
-                        //System.Health.EntityState
-                        var entityState =
-                            DataContext.Monitors.FirstOrDefault(s => s.MonitorName == "System.Health.EntityState")?
-                                .MonitorId ??
-                            Guid.Parse("E3AB86A1-34FA-35B5-B864-DA4DB993C0F5")
-                            ;
+                //Logger.Debug("GetAllPerformanceDataViewsFromDbAsync From : " + _scomConfiguration.GetConfigId());
+                //this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");    
+                //System.Health.EntityState
+                var entityState =
+                    DataContext.Monitors.FirstOrDefault(s => s.MonitorName == "System.Health.EntityState")?
+                        .MonitorId ??
+                    Guid.Parse("E3AB86A1-34FA-35B5-B864-DA4DB993C0F5")
+                    ;
 
-                        /*
+                /*
                          select * from  [dbo].[Monitor] where monitorname like 'System.Health%'
                          *  System.Health.ConfigurationState
 4FEA8A72-7ED1-7621-C3A3-103EF0E91574
@@ -56,147 +56,147 @@ System.Health.PerformanceState
 7DB3EECE-FD0D-FDDD-3AF7-F8371A914874
                          * */
 
-                        var scomQuery = (from pc in DataContext.PerformanceCounters
-                            join ps in DataContext.PerformanceSources on pc.PerformanceCounterId equals
-                                ps.PerformanceCounterId
-                            join entity in DataContext.BaseManagedEntities on ps.BaseManagedEntityId equals
-                                entity.BaseManagedEntityId
-                            join topEntity in DataContext.BaseManagedEntities on entity.TopLevelHostEntityId equals
-                                topEntity.BaseManagedEntityId
-                            join state in DataContext.States on entity.BaseManagedEntityId equals
-                                state.BaseManagedEntityId into tmpState
-                            from state in tmpState.Where(w => w.MonitorId == entityState).DefaultIfEmpty()
-                            join m in DataContext.MaintenanceModes on entity.BaseManagedEntityId equals
-                                m.BaseManagedEntityId into tmpM
-                            from m in tmpM.DefaultIfEmpty()
-                            join a in DataContext.AvailabilityViews on entity.BaseManagedEntityId equals
-                                a.BaseManagedEntityId into tmpA
-                            from a in tmpA.DefaultIfEmpty()
-                            let lastVal =
-                                DataContext.PerformanceDataInsertViews.Where(
-                                    p => p.PerformanceSourceInternalId == ps.PerformanceSourceInternalId)
-                                    .OrderByDescending(o => o.TimeSampled)
-                                    .FirstOrDefault()
-                            where entity.IsDeleted == false && lastVal != null
-                            //&& state.MonitorId == entityState
-                            select
-                                new ScomPerformanceDataView
-                                {
-                                    PerformanceDataId = ps.PerformanceSourceId,
-                                    PerformanceSourceInternalId =
-                                        ps.PerformanceSourceInternalId,
-                                    InstanceName = ps.PerfmonInstanceName,
-                                    RuleId = ps.RuleId,
-                                    CounterName = pc.CounterName,
-                                    ObjectName = pc.ObjectName,
-                                    ScaleLegend = pc.ScaleLegend,
-                                    ScaleFactor = pc.ScaleFactor,
-                                    EntityFullName = entity.FullName,
-                                    EntityDisplayName = entity.DisplayName,
-                                    EntityName = entity.Name,
-                                    EntityPath = entity.Path,
-                                    ManagedEntityId = entity.BaseManagedEntityId,
-                                    TopLevelHostEntityId = entity.TopLevelHostEntityId,
-                                    TopLevelHostDisplayName = topEntity.DisplayName,
-                                    TopLevelHostFullName = topEntity.FullName,
-                                    EntityHealthState =
-                                        state == null ? -1 : state.HealthState,
-                                    EntityStateLastModified =
-                                        state == null
-                                            ? new DateTime()
-                                            : state.LastModified,
-                                    EntityInMaintenanceMode =
-                                        m != null && m.IsInMaintenanceMode,
-                                    EntityMaintenanceModeLastModified =
-                                        m == null ? new DateTime() : m.LastModified,
-                                    EntityIsAvailable = a != null && a.IsAvailable.Value,
-                                    EntityAvailabilityLastModified =
-                                        (a == null || !a.AvailabilityLastModified.HasValue)
-                                            ? new DateTime()
-                                            : a.AvailabilityLastModified.Value,
-                                    LastSampledValue = lastVal.SampleValue,
-                                    LastModified = lastVal.TimeSampled
-                                });
-                        var scomPerfResult = await scomQuery.ToListAsync();
-                        if (scomPerfResult.IsNotNull() && scomPerfResult.Any())
+                var scomQuery = (from pc in DataContext.PerformanceCounters
+                    join ps in DataContext.PerformanceSources on pc.PerformanceCounterId equals
+                        ps.PerformanceCounterId
+                    join entity in DataContext.BaseManagedEntities on ps.BaseManagedEntityId equals
+                        entity.BaseManagedEntityId
+                    join topEntity in DataContext.BaseManagedEntities on entity.TopLevelHostEntityId equals
+                        topEntity.BaseManagedEntityId
+                    join state in DataContext.States on entity.BaseManagedEntityId equals
+                        state.BaseManagedEntityId into tmpState
+                    from state in tmpState.Where(w => w.MonitorId == entityState).DefaultIfEmpty()
+                    join m in DataContext.MaintenanceModes on entity.BaseManagedEntityId equals
+                        m.BaseManagedEntityId into tmpM
+                    from m in tmpM.DefaultIfEmpty()
+                    join a in DataContext.AvailabilityViews on entity.BaseManagedEntityId equals
+                        a.BaseManagedEntityId into tmpA
+                    from a in tmpA.DefaultIfEmpty()
+                    let lastVal =
+                        DataContext.PerformanceDataInsertViews.Where(
+                            p => p.PerformanceSourceInternalId == ps.PerformanceSourceInternalId)
+                            .OrderByDescending(o => o.TimeSampled)
+                            .FirstOrDefault()
+                    where entity.IsDeleted == false && lastVal != null
+                    //&& state.MonitorId == entityState
+                    select
+                        new ScomPerformanceDataView
                         {
-                            var getTopGroups = await GetTopLevelHostGroupsAsync();
+                            PerformanceDataId = ps.PerformanceSourceId,
+                            PerformanceSourceInternalId =
+                                ps.PerformanceSourceInternalId,
+                            InstanceName = ps.PerfmonInstanceName,
+                            RuleId = ps.RuleId,
+                            CounterName = pc.CounterName,
+                            ObjectName = pc.ObjectName,
+                            ScaleLegend = pc.ScaleLegend,
+                            ScaleFactor = pc.ScaleFactor,
+                            EntityFullName = entity.FullName,
+                            EntityDisplayName = entity.DisplayName,
+                            EntityName = entity.Name,
+                            EntityPath = entity.Path,
+                            ManagedEntityId = entity.BaseManagedEntityId,
+                            TopLevelHostEntityId = entity.TopLevelHostEntityId,
+                            TopLevelHostDisplayName = topEntity.DisplayName,
+                            TopLevelHostFullName = topEntity.FullName,
+                            EntityHealthState =
+                                state == null ? -1 : state.HealthState,
+                            EntityStateLastModified =
+                                state == null
+                                    ? new DateTime()
+                                    : state.LastModified,
+                            EntityInMaintenanceMode =
+                                m != null && m.IsInMaintenanceMode,
+                            EntityMaintenanceModeLastModified =
+                                m == null ? new DateTime() : m.LastModified,
+                            EntityIsAvailable = a != null && a.IsAvailable.Value,
+                            EntityAvailabilityLastModified =
+                                (a == null || !a.AvailabilityLastModified.HasValue)
+                                    ? new DateTime()
+                                    : a.AvailabilityLastModified.Value,
+                            LastSampledValue = lastVal.SampleValue,
+                            LastModified = lastVal.TimeSampled
+                        });
+                var scomPerfResult = await scomQuery.ToListAsync();
+                if (scomPerfResult.IsNotNull() && scomPerfResult.Any())
+                {
+                    var getTopGroups = await GetTopLevelHostGroupsAsync();
 
-                            var perfData = (from perf in scomPerfResult
-                                join r in GetRuleViews on perf.RuleId equals r.Id into tr
-                                from r in tr.DefaultIfEmpty()
-                                join g in getTopGroups on perf.TopLevelHostEntityId equals g.TopLevelHostId
-                                    into gtmp
-                                from g in gtmp.DefaultIfEmpty()
-                                //where r.Enabled == 4
-                                select ((Func<ScomPerformanceDataView>) (() =>
-                                {
-                                    if (r != null)
-                                    {
-                                        perf.RuleDisplayName = r.DisplayName;
-                                        perf.RuleDescription = r.Description;
-                                        perf.RuleName = r.Name;
-                                        perf.RuleCategory = r.Category;
-                                        perf.RuleEnabled = r.Enabled;
-                                    }
+                    var perfData = (from perf in scomPerfResult
+                        join r in GetRuleViews on perf.RuleId equals r.Id into tr
+                        from r in tr.DefaultIfEmpty()
+                        join g in getTopGroups on perf.TopLevelHostEntityId equals g.TopLevelHostId
+                            into gtmp
+                        from g in gtmp.DefaultIfEmpty()
+                        //where r.Enabled == 4
+                        select ((Func<ScomPerformanceDataView>) (() =>
+                        {
+                            if (r != null)
+                            {
+                                perf.RuleDisplayName = r.DisplayName;
+                                perf.RuleDescription = r.Description;
+                                perf.RuleName = r.Name;
+                                perf.RuleCategory = r.Category;
+                                perf.RuleEnabled = r.Enabled;
+                            }
 
-                                    perf.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
+                            perf.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
 
-                                    perf.EntityStateLastModified =
-                                        DateTime.SpecifyKind(perf.EntityStateLastModified, DateTimeKind.Utc)
-                                            .ToLocalTime();
-                                    perf.EntityMaintenanceModeLastModified =
-                                        DateTime.SpecifyKind(
-                                            perf.EntityMaintenanceModeLastModified,
-                                            DateTimeKind.Utc).ToLocalTime();
-                                    perf.LastModified =
-                                        DateTime.SpecifyKind(perf.LastModified, DateTimeKind.Utc).ToLocalTime();
-                                    return perf;
-                                }))()).ToList();
-                            queryTimer.End = DateTime.Now;
+                            perf.EntityStateLastModified =
+                                DateTime.SpecifyKind(perf.EntityStateLastModified, DateTimeKind.Utc)
+                                    .ToLocalTime();
+                            perf.EntityMaintenanceModeLastModified =
+                                DateTime.SpecifyKind(
+                                    perf.EntityMaintenanceModeLastModified,
+                                    DateTimeKind.Utc).ToLocalTime();
+                            perf.LastModified =
+                                DateTime.SpecifyKind(perf.LastModified, DateTimeKind.Utc).ToLocalTime();
+                            return perf;
+                        }))()).ToList();
+                    queryTimer.End = DateTime.Now;
 
-                            var performanceDataViews = new ScomPerformanceDataViews(perfData);
-                            _repoOperationStatus.Add(
-                                $"# of Performance:{performanceDataViews.Count()} [QueryTime:  {queryTimer}]");
+                    var performanceDataViews = new ScomPerformanceDataViews(perfData);
+                    _repoOperationStatus.Add(
+                        $"# of Performance:{performanceDataViews.Count()} [QueryTime:  {queryTimer}]");
 
-                            Logger.Info(
-                                $"GetAllPerformanceDataViewsFromDbAsync: from {_scomConfiguration.GetConfigId()}." +
-                                $"#{performanceDataViews?.Count} " +
-                                $" Memory Cache Until: {DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime)}" +
-                                $" [QueryTime: {queryTimer}]"
-                                );
-                            //Logger.Debug("Get Data From Db. # " + performanceDataViews.Count);
-                            //todo: dont renew it.
+                    Logger.Info(
+                        $"GetAllPerformanceDataViewsFromDbAsync: from {ScomConfiguration.GetConfigId()}." +
+                        $"#{performanceDataViews?.Count} " +
+                        $" Memory Cache Until: {DateTime.Now.Add(ScomConfiguration.CacheDatabaseTime)}" +
+                        $" [QueryTime: {queryTimer}]"
+                        );
+                    //Logger.Debug("Get Data From Db. # " + performanceDataViews.Count);
+                    //todo: dont renew it.
 
-                            return performanceDataViews;
-                        }
-                        queryTimer.End = DateTime.Now;
-                        _repoOperationStatus.Add(
-                            $"{_scomConfiguration.GetConfigId()} no Performance data.  [QueryTime:  {queryTimer}]");
+                    return performanceDataViews;
+                }
+                queryTimer.End = DateTime.Now;
+                _repoOperationStatus.Add(
+                    $"{ScomConfiguration.GetConfigId()} no Performance data.  [QueryTime:  {queryTimer}]");
 
-                        Logger.Info(
-                            $"GetAllPerformanceDataViewsFromDbAsync:  {_scomConfiguration.GetConfigId()} - No Data return from db.   [QueryTime:  {queryTimer}] ");
-                    }
-                    catch (Exception exp)
-                    {
-                        _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()}Performance Error", exp);
-                        //var debugConfig = _scomConfiguration;
-                        //debugConfig.ScomDb.Password = "XXXXX";
-                        Logger.Error(
-                            $"GetAllPerformanceDataViewsFromDbAsync Scom Db Error : {_scomConfiguration.GetConfigId()} ",
-                            exp);
-                    }
-                    return null;
-                },
-                "GetAllPerformanceDataViews" + _scomConfiguration.GetConfigId(),
-                _scomConfiguration.CacheDatabaseTime
-                );
+                Logger.Info(
+                    $"GetAllPerformanceDataViewsFromDbAsync:  {ScomConfiguration.GetConfigId()} - No Data return from db.   [QueryTime:  {queryTimer}] ");
+            }
+            catch (Exception exp)
+            {
+                _repoOperationStatus.Add($"{ScomConfiguration.GetConfigId()} Performance Error", exp);
+                //var debugConfig = _scomConfiguration;
+                //debugConfig.ScomDb.Password = "XXXXX";
+                Logger.Error(
+                    $"GetAllPerformanceDataViewsFromDbAsync Scom Db Error : {ScomConfiguration.GetConfigId()} ",
+                    exp);
+            }
+            return null;
+            //    },
+            //    "GetAllPerformanceDataViews" + _scomConfiguration.GetConfigId(),
+            //    _scomConfiguration.CacheDatabaseTime
+            //    );
 
-            Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync from {0}. # {1} ",
-                _scomConfiguration.GetConfigId(),
-                dataReturn?.Count);
+            //Logger.DebugFormat("GetAllPerformanceDataViewsFromDbAsync from {0}. # {1} ",
+            //    _scomConfiguration.GetConfigId(),
+            //    dataReturn?.Count);
 
-            return dataReturn;
+            //return dataReturn;
         }
     }
 }

@@ -18,8 +18,9 @@ namespace FsWeb.Repository
     {
         private readonly List<NetiqConnectorConfiguration> _allNetiqConnectorConfigurations =
             new List<NetiqConnectorConfiguration>();
-        
-        public NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config , bool fromDb=false, bool resetError = false)
+
+        public NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config,
+            bool fromDb = false, bool resetError = false)
         {
             try
             {
@@ -49,7 +50,7 @@ namespace FsWeb.Repository
                         //Logger.Debug($"UpdateAllConfigurationInMemory: Before update: {toUpdate.ToJson()}");
                         //Logger.Debug($"UpdateAllConfigurationInMemory: toupdate: {config.ToJson()}");
                         //modify
-                        if (fromDb )
+                        if (fromDb)
                         {
                             toUpdate.NetiqDbDataSource = config.NetiqDbDataSource;
                             toUpdate.NetiqDbDatabase = config.NetiqDbDatabase;
@@ -75,7 +76,6 @@ namespace FsWeb.Repository
                         {
                             toUpdate.CopyPropertiesFrom(config);
                         }
-                        
                     }
                 }
             }
@@ -119,9 +119,11 @@ namespace FsWeb.Repository
                         DataContext.NetiqConnectorConfigurations.Attach(saveConfig);
                         DataContext.Entry(saveConfig).State = EntityState.Modified;
                         opStatus.RecordsAffected = DataContext.SaveChanges();
+                        cacheMemory.GetOrUpdateRuntimeData(() => DataContext.NetiqConnectorConfigurations.ToList(),
+                            "AllNetiqConnectorConfig");
                     }
-                    
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
+
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
 
                     if (opStatus.RecordsAffected > 0)
                     {
@@ -138,9 +140,11 @@ namespace FsWeb.Repository
                 {
                     DataContext.NetiqConnectorConfigurations.Add(saveConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
+                    cacheMemory.GetOrUpdateRuntimeData(() => DataContext.NetiqConnectorConfigurations.ToList(),
+                        "AllNetiqConnectorConfig");
                 }
-                
-                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
+
+                opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
                 if (opStatus.RecordsAffected > 0)
                 {
                     return opStatus;
@@ -167,12 +171,13 @@ namespace FsWeb.Repository
                 }
                 //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
                 //{
-                    //todo: property change.
-                    var query = DataContext.NetiqConnectorConfigurations;
-
-                    query.ToList()
-                        .ForEach(x => { UpdateAllConfigurationInMemory(x, true); }
-                        );
+                //todo: property change.
+                var query =
+                    cacheMemory.GetOrSetRuntimeData(() => DataContext.NetiqConnectorConfigurations.ToList(),
+                        "AllNetiqConnectorConfig");
+                query
+                    .ForEach(x => { UpdateAllConfigurationInMemory(x, true); }
+                    );
                 //}
 
 
@@ -196,7 +201,10 @@ namespace FsWeb.Repository
             try
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
-                var query = DataContext.NetiqConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
+                var query =
+                    cacheMemory.GetOrSetRuntimeData(() => DataContext.NetiqConnectorConfigurations.ToList(),
+                        "AllNetiqConnectorConfig")
+                        .SingleOrDefault(q => q.Id == configId);
                 return UpdateAllConfigurationInMemory(query, true);
             }
             catch (Exception ex)

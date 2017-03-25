@@ -87,7 +87,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="HealthState\HealthStateExtensions.cs" />
-    <Compile Include="HealthState\INetiqRepository.cs" />
+    <Compile Include="HealthState\INetiqRepository.HealthState.cs" />
     <Compile Include="HealthState\NetiqRepository.HealthState.cs" />
     <Compile Include="Helpers\NetiqDbExtensions.cs" />
     <Compile Include="Helpers\NetiqExtensions.cs" />

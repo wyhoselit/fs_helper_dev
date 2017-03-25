@@ -1,31 +1,27 @@
-﻿namespace FSHelper.Scom.Model
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Reflection;
+using Foreshow.Helper;
+using Foreshow.Helper.Repository.Model;
+using Foreshow.Helper.Windows;
+using log4net;
+
+namespace FSHelper.Scom.Model
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.IO;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Repository.Model;
-    using Foreshow.Helper.Windows;
-
-    using log4net;
+    
 
     #endregion
 
     public class ScomConfiguration
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        private string _cacheFolder = String.Empty;
-
-        private string _cacheFileName = String.Empty;
-
         private TimeSpan _cacheDbTime;
-
+        private string _cacheFileName = string.Empty;
+        private string _cacheFolder = string.Empty;
         private DbSetting _scomDb = new DbSetting();
         private string _scomWebUrl;
 
@@ -50,46 +46,22 @@
             _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
         }
 
-        private void _scomDb_PropertyChanged(object sender, PropertyChangedEventArgs e)
-        {
-            OnPropertyChanged(new PropertyChangedEventArgs("ScomDb"));
-        }
-
         public DbSetting ScomDb
         {
-            get
-            {
-                return _scomDb;
-            }
-            set
-            {
-                SetPropertyField("ScomDb", ref _scomDb, value);
-            }
+            get { return _scomDb; }
+            set { SetPropertyField("ScomDb", ref _scomDb, value); }
         }
 
         public string ScomWebUrl
         {
-            get
-            {
-                return _scomWebUrl;
-            }
-            set
-            {
-                SetPropertyField("ScomWebUrl", ref _scomWebUrl, value);
-            }
+            get { return _scomWebUrl; }
+            set { SetPropertyField("ScomWebUrl", ref _scomWebUrl, value); }
         }
-
 
         public TimeSpan CacheDatabaseTime
         {
-            get
-            {
-                return _cacheDbTime;
-            }
-            set
-            {
-                SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value);
-            }
+            get { return _cacheDbTime; }
+            set { SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value); }
         }
 
         public string CacheFolder
@@ -118,22 +90,13 @@
                 return Path.Combine(Path.GetTempPath(), ".Cache");
                 ;
             }
-            set
-            {
-                SetPropertyField("CacheFolder", ref _cacheFolder, value);
-            }
+            set { SetPropertyField("CacheFolder", ref _cacheFolder, value); }
         }
 
         public string CacheFileName
         {
-            get
-            {
-                return _cacheFileName;
-            }
-            set
-            {
-                SetPropertyField("CacheFileName", ref _cacheFileName, value);
-            }
+            get { return _cacheFileName; }
+            set { SetPropertyField("CacheFileName", ref _cacheFileName, value); }
         }
 
         public virtual string ScomCachePath
@@ -149,6 +112,11 @@
             }
         }
 
+        private void _scomDb_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            OnPropertyChanged(new PropertyChangedEventArgs("ScomDb"));
+        }
+
         #region PropertyChanged
 
         /// <summary>
@@ -159,7 +127,7 @@
         /// </param>
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-            PropertyChangedEventHandler handler = PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);

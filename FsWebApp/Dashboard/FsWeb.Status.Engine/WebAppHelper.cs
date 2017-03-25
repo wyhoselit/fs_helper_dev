@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -115,7 +114,7 @@ namespace FsWeb.Status.Engine
                 var updateTimer = DateRange.StartFrom(DateTime.Now);
 
                 var result = _cacheData
-                                    .GetRuntimeData<OperationStatus>(statusUrl.GetRequestId());
+                    .GetRuntimeData<OperationStatus>(statusUrl.GetRequestId());
                 //var result = _cacheData.GetCacheData(
                 //   () => statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result,
                 //   statusUrl.GetRequestId(),

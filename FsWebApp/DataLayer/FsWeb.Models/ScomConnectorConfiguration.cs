@@ -168,6 +168,15 @@ namespace FsWeb.Models
         [NotMapped]
         public string ExceptionMessage { get; set; }
 
+        [NotMapped]
+        public string StatusOperationMessage { get; set; }
+
+        [NotMapped]
+        public string PerformanceOperationMessage { get; set; }
+
+        [NotMapped]
+        public string AlertOperationMessage { get; set; }
+
         #region PropertyChanged
 
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)

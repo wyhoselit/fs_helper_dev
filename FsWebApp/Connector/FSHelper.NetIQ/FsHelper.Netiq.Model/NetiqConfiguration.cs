@@ -1,37 +1,27 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.ComponentModel;
+using System.IO;
+using System.Reflection;
+using Foreshow.Helper;
+using Foreshow.Helper.Repository.Model;
+using Foreshow.Helper.Windows;
+using log4net;
 
 namespace FsHelper.Netiq.Model
 {
-    using System.ComponentModel;
-    using System.IO;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Repository.Model;
-    using Foreshow.Helper.Windows;
-
-    using log4net;
-
     public class NetiqConfiguration
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private string _cacheFolder = String.Empty;
-
-        private string _cacheFileName = String.Empty;
-
         private TimeSpan _cacheDbTime;
-
+        private string _cacheFileName = string.Empty;
+        private string _cacheFolder = string.Empty;
         private DbSetting _netiqDb = new DbSetting();
-        private double _outedateHours =0;
+        private double _outedateHours;
 
         public NetiqConfiguration()
             : this(new DbSetting())
         {
-            
         }
 
         public NetiqConfiguration(DbSetting dbSetting)
@@ -48,48 +38,23 @@ namespace FsHelper.Netiq.Model
             _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
         }
 
-
-        void _netiqDb_PropertyChanged(object sender, PropertyChangedEventArgs e)
-        {
-            OnPropertyChanged(new PropertyChangedEventArgs("NetiqDb"));
-        }
-
         public DbSetting NetiqDb
         {
-            get
-            {
-                return _netiqDb;
-            }
-            set
-            {
-                SetPropertyField("NetiqDb", ref _netiqDb, value);
-            }
+            get { return _netiqDb; }
+            set { SetPropertyField("NetiqDb", ref _netiqDb, value); }
         }
 
         public TimeSpan CacheDatabaseTime
         {
-            get
-            {
-                return _cacheDbTime;
-            }
-            set
-            {
-                SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value);
-            }
+            get { return _cacheDbTime; }
+            set { SetPropertyField("CacheDatabaseTime", ref _cacheDbTime, value); }
         }
 
         public double OutdateHours
         {
-            get
-            {
-                return _outedateHours;
-            }
-            set
-            {
-                SetPropertyField("OutdateHours", ref _outedateHours, value);
-            }
+            get { return _outedateHours; }
+            set { SetPropertyField("OutdateHours", ref _outedateHours, value); }
         }
-
 
         public string CacheFolder
         {
@@ -117,22 +82,13 @@ namespace FsHelper.Netiq.Model
                 return Path.Combine(Path.GetTempPath(), ".Cache");
                 ;
             }
-            set
-            {
-                SetPropertyField("CacheFolder", ref _cacheFolder, value);
-            }
+            set { SetPropertyField("CacheFolder", ref _cacheFolder, value); }
         }
 
         public string CacheFileName
         {
-            get
-            {
-                return _cacheFileName;
-            }
-            set
-            {
-                SetPropertyField("CacheFileName", ref _cacheFileName, value);
-            }
+            get { return _cacheFileName; }
+            set { SetPropertyField("CacheFileName", ref _cacheFileName, value); }
         }
 
         public virtual string NetiqCachePath
@@ -148,12 +104,17 @@ namespace FsHelper.Netiq.Model
             }
         }
 
+        private void _netiqDb_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            OnPropertyChanged(new PropertyChangedEventArgs("NetiqDb"));
+        }
+
         public string GetConfigId()
         {
             return "{0}-{1}-{2}".FormatString(
-                       _netiqDb.DataSource,
-                       _netiqDb.Database,
-                       _netiqDb.UserName);
+                _netiqDb.DataSource,
+                _netiqDb.Database,
+                _netiqDb.UserName);
         }
 
         #region PropertyChanged
@@ -166,7 +127,7 @@ namespace FsHelper.Netiq.Model
         /// </param>
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-            PropertyChangedEventHandler handler = PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);
@@ -202,7 +163,5 @@ namespace FsHelper.Netiq.Model
         public event PropertyChangedEventHandler PropertyChanged;
 
         #endregion
-
-
     }
 }

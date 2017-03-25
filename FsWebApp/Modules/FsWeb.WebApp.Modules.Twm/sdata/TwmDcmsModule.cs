@@ -48,18 +48,9 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 requestConfig.Fields = requestConfig.Fields ??
                                        "hostalias,inmaintenancecolor,healthState,healthStatecolor,modificationtime,modificationtimedisplay,owner,sourceConnector,externalKey"
                                            .Split(",");
-                var analysisView = _cacheData.GetOrSet(
-                    () =>
-                    {
-                        return fsDbRepo
-                            .GetTopNHealthStateAnalysisView(filter)
-                            ;
-                    }
-                    , "twm.host:" + filter.ToJson() //+ requestConfig.ToJson()
-                    , _cacheTime
-                    );
-
-                if (!analysisView.HealthStateView.Any())
+                var analysisView =  fsDbRepo
+                            .GetTopNHealthStateAnalysisView(filter);
+                if (analysisView == null || !analysisView.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
                     dataItem.Value = analysisView;
@@ -148,18 +139,10 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
-                var analysisView = _cacheData.GetOrSet(
-                    () =>
-                    {
-                        return fsDbRepo
-                            .GetTopNHealthStateAnalysisView(filter)
-                            ;
-                    }
-                    , "twm.port" + filter.ToJson() + requestConfig.ToJson()
-                    , _cacheTime
-                    );
+                var analysisView =  fsDbRepo
+                            .GetTopNHealthStateAnalysisView(filter);
 
-                if (!analysisView.HealthStateView.Any())
+                if (analysisView == null || !analysisView.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
                     dataItem.Value = analysisView;
@@ -253,17 +236,10 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
 
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
-                var analysisView = _cacheData.GetOrSet(() =>
-                {
-                    return fsDbRepo
-                        .GetTopNHealthStateAnalysisView(filter)
-                        ;
-                }
-                    , "twm.process." + filter.ToJson() //+ requestConfig.ToJson()
-                    , _cacheTime
-                    );
+                var analysisView = fsDbRepo
+                        .GetTopNHealthStateAnalysisView(filter);
 
-                if (!analysisView.HealthStateView.Any())
+                if (analysisView == null || !analysisView.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
                     dataItem.Value = analysisView;
@@ -356,17 +332,10 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
-                var analysisView = _cacheData.GetOrSet(() =>
-                {
-                    return fsDbRepo
-                        .GetTopNHealthStateAnalysisView(filter)
-                        ;
-                }
-                    ,"twm.urlcheck" + filter.ToJson() //+ requestConfig.ToJson(),
-                   , _cacheTime
-                    );
+                var analysisView = fsDbRepo
+                        .GetTopNHealthStateAnalysisView(filter);
 
-                if (!analysisView.HealthStateView.Any())
+                if (analysisView == null || !analysisView.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
                     dataItem.Value = analysisView;
@@ -457,18 +426,10 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
-                var analysisView = _cacheData.GetOrSet(
-                    () =>
-                    {
-                        return fsDbRepo
-                            .GetTopNHealthStateAnalysisView(filter)
-                            ;
-                    },
-                    "twm.service" + filter.ToJson() // + requestConfig.ToJson()
-                    , _cacheTime
-                    );
+                var analysisView = fsDbRepo
+                            .GetTopNHealthStateAnalysisView(filter);
 
-                if (!analysisView.HealthStateView.Any())
+                if (analysisView == null || !analysisView.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
                     dataItem.Value = analysisView;
@@ -555,19 +516,11 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-inMaintenance,-modificationTime";
 
-                var analysisView = _cacheData.GetOrSet(
-                    () =>
-                    {
-                        return fsDbRepo
-                            .GetTopNHealthStateAnalysisView(filter)
-                            ;
-                    },
-                    "twm.database" + filter.ToJson(),// + requestConfig.ToJson(),
-                    _cacheTime
-                    );
+                var analysisView = fsDbRepo
+                            .GetTopNHealthStateAnalysisView(filter);
 
 
-                if (!analysisView.HealthStateView.Any())
+                if (analysisView == null || !analysisView.HealthStateView.Any())
                 {
                     dataItem.TimeStamp = DateTime.Now;
                     dataItem.Value = analysisView;

@@ -103,8 +103,8 @@ namespace FsWeb.Repository
                         DataContext.ScomConnectorConfigurations.Attach(saveConfig);
                         DataContext.Entry(saveConfig).State = EntityState.Modified;
                         opStatus.RecordsAffected = DataContext.SaveChanges();
+                        cacheMemory.GetOrUpdateRuntimeData(() => DataContext.ScomConnectorConfigurations.ToList(), "AllScomConnectorConfig");
                     }
-                    
                     opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
 
 
@@ -123,6 +123,7 @@ namespace FsWeb.Repository
                 {
                     DataContext.ScomConnectorConfigurations.Add(saveConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
+                    cacheMemory.GetOrUpdateRuntimeData(() => DataContext.ScomConnectorConfigurations.ToList(), "AllScomConnectorConfig");
                 }
                 
                 opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
@@ -153,13 +154,13 @@ namespace FsWeb.Repository
                 }
                 //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
                 //{
-                    //todo: property change.
-                    var query = DataContext.ScomConnectorConfigurations;
+                //todo: property change.
 
-                    query.ToList()
-                        .ForEach(x => { UpdateAllConfigurationInMemory(x,true); }
+               var config =  cacheMemory.GetOrSetRuntimeData(() => DataContext.ScomConnectorConfigurations.ToList(), "AllScomConnectorConfig");
+                
+                config
+                    .ForEach(x => { UpdateAllConfigurationInMemory(x,true); }
                         );
-                //}
 
                 return _allScomConnectorConfigurations;
             }
@@ -180,7 +181,8 @@ namespace FsWeb.Repository
             try
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
-                var query = DataContext.ScomConnectorConfigurations.SingleOrDefault(q => q.Id == configId);
+                var query = cacheMemory.GetOrSetRuntimeData(() => DataContext.ScomConnectorConfigurations.ToList(), "AllScomConnectorConfig")
+                    .SingleOrDefault(q => q.Id == configId);
                 return UpdateAllConfigurationInMemory(query, true);
             }
             catch (Exception ex)

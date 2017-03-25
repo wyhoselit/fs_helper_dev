@@ -7,6 +7,9 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System.Reflection;
+using log4net;
+
 namespace Foreshow.Helper.Repository
 {
     #region
@@ -26,6 +29,8 @@ namespace Foreshow.Helper.Repository
     /// </summary>
     public static class ConnectionExtensions
     {
+
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         /// <summary>
         /// The to sql connection.
         /// </summary>
@@ -40,7 +45,26 @@ namespace Foreshow.Helper.Repository
             var sqlConn = new SqlConnection(dbSetting.ToSqlConnectionString());
             return sqlConn;
         }
-
+        public static string ToProviderSqlConnectionString(this DbSetting dbSetting)
+        {
+            //http://stackoverflow.com/questions/8243008/format-of-the-initialization-string-does-not-conform-to-specification-starting-a
+            if (!dbSetting.IntegratedSecuity)
+                return $"Server={dbSetting.DataSource};Database={dbSetting.Database};User Id={dbSetting.UserName};Password={dbSetting.Password};";
+            else
+            {
+                return "Server={dbSetting.DataSource};Database={dbSetting.Database};Trusted_Connection=True;";
+            }
+        }
+        public static string ToProviderMysqlConnectionString(this DbSetting dbSetting)
+        {
+            //http://stackoverflow.com/questions/8243008/format-of-the-initialization-string-does-not-conform-to-specification-starting-a
+            if (!dbSetting.IntegratedSecuity)
+                return $"Server=myServerAddress;Database=myDataBase;Uid=myUsername;Pwd=myPassword;";
+            else
+            {
+                return "Server=myServerAddress;Port=1234;Database=myDataBase;Uid=myUsername;Pwd=myPassword;";
+            }
+        }
         /// <summary>
         /// The to sql connection string.
         /// </summary>
@@ -50,6 +74,7 @@ namespace Foreshow.Helper.Repository
         /// <returns>
         /// The <see cref="string"/>.
         /// </returns>
+        /// 
         public static string ToSqlConnectionString(this DbSetting dbSetting)
         {
             var sqlConn = new SqlConnectionStringBuilder() { // InitialCatalog = dbSetting.Database,
@@ -114,6 +139,25 @@ namespace Foreshow.Helper.Repository
             return entityConnectionString.ConnectionString;
         }
 
+        public static void ChangeConnectionString(
+            this DbContext dbContext,
+            string connectionString)
+        {
+            //https://msdn.microsoft.com/en-us/library/system.data.entityclient.entityconnection.connectionstring(v=vs.110).aspx
+            // http://stackoverflow.com/questions/20216147/entity-framework-change-connection-at-runtime
+            try
+            {
+
+                // now flip the properties that were changed
+                dbContext.Database.Connection.ConnectionString = connectionString;
+            }
+            catch (Exception exp)
+            {
+                // set log
+                Logger.Error($"ChangeDatabase: Error: for {connectionString}", exp);
+            }
+        }
+
         /// <summary>
         /// The change database.
         /// </summary>
@@ -127,58 +171,59 @@ namespace Foreshow.Helper.Repository
         /// The config connection string name.
         /// </param>
         public static void ChangeDatabase(
-            this DbContext dbContext, 
+            this DbContext source, 
             DbSetting dbSetting, 
             string configConnectionStringName = "")
         {
             // http://stackoverflow.com/questions/20216147/entity-framework-change-connection-at-runtime
             try
             {
-                // use the const name if it's not null, otherwise
-                // using the convention of connection string = EF contextname
-                // grab the type name and we're done
-                var configNameEf = configConnectionStringName.IsEmpty()
-                                       ? dbContext.GetType().Name
-                                       : configConnectionStringName;
+                //// use the const name if it's not null, otherwise
+                //// using the convention of connection string = EF contextname
+                //// grab the type name and we're done
+                ////var configNameEf = string.IsNullOrEmpty(configConnectionStringName)
+                ////    ? source.GetType().Name
+                ////    : configConnectionStringName;
 
-                // add a reference to System.Configuration
-                var entityStringBuilder =
-                    new EntityConnectionStringBuilder(
-                        ConfigurationManager.ConnectionStrings[configNameEf].ConnectionString);
+                //// add a reference to System.Configuration
+                //var entityCnxStringBuilder = new EntityConnectionStringBuilder
+                //{
+                //    Provider = "System.Data.SqlClient",
+                //    Metadata = "res://*/",
+                //    ProviderConnectionString =
+                //                                     dbSetting.ToSqlConnectionString()
+                //};
 
-                // init the sqlbuilder with the full EF connectionstring cargo
-                var sqlStringBuilder = new SqlConnectionStringBuilder(entityStringBuilder.ProviderConnectionString);
+                ////new EntityConnectionStringBuilder
+                ////{
+                ////    ProviderConnectionString = dbSetting.ToEfConnectionString()
+                ////};
 
-                // only populate parameters with values if added
-                if (!dbSetting.Database.IsEmpty())
-                {
-                    sqlStringBuilder.InitialCatalog = dbSetting.Database;
-                }
+                //// init the sqlbuilder with the full EF connectionstring cargo
+                //var sqlCnxStringBuilder = new SqlConnectionStringBuilder
+                //    (entityCnxStringBuilder.ProviderConnectionString);
 
-                if (!dbSetting.DataSource.IsEmpty())
-                {
-                    sqlStringBuilder.DataSource = dbSetting.DataSource;
-                }
+                //// only populate parameters with values if added
+                //if (!string.IsNullOrEmpty(dbSetting.Database))
+                //    sqlCnxStringBuilder.InitialCatalog = dbSetting.Database;
+                //if (!string.IsNullOrEmpty(dbSetting.DataSource))
+                //    sqlCnxStringBuilder.DataSource = dbSetting.DataSource;
+                //if (!string.IsNullOrEmpty(dbSetting.UserName))
+                //    sqlCnxStringBuilder.UserID = dbSetting.UserName;
+                //if (!string.IsNullOrEmpty(dbSetting.Password))
+                //    sqlCnxStringBuilder.Password = dbSetting.Password;
 
-                if (!dbSetting.UserName.IsEmpty())
-                {
-                    sqlStringBuilder.UserID = dbSetting.UserName;
-                }
-
-                if (!dbSetting.Password.IsEmpty())
-                {
-                    sqlStringBuilder.Password = dbSetting.Password;
-                }
-
-                // set the integrated security status
-                sqlStringBuilder.IntegratedSecurity = dbSetting.IntegratedSecuity;
+                //// set the integrated security status
+                //sqlCnxStringBuilder.IntegratedSecurity = dbSetting.IntegratedSecuity;
 
                 // now flip the properties that were changed
-                dbContext.Database.Connection.ConnectionString = sqlStringBuilder.ConnectionString;
+                source.Database.Connection.ConnectionString
+                    = dbSetting.ToSqlConnectionString();
             }
-            catch (Exception)
+            catch (Exception exp)
             {
                 // set log
+                Logger.Error($"ChangeDatabase: Error: for source={dbSetting.DataSource} db={dbSetting.Database}", exp);
             }
         }
 

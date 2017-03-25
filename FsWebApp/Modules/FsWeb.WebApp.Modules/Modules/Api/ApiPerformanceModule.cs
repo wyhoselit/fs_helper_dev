@@ -96,27 +96,11 @@ namespace FsWeb.WebApp.Modules.Api
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
 
-                var perfViews = _cacheData.GetOrSet(
-                    () =>
-                    {
-                        var perfView = fsDbRepo.GetFsPerformanceViews(filter)
-                            .ApplyReplace(requestConfig);
-                        var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
-
-                        requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
-                        requestConfig = requestConfig.ApplyColorRange(analysisValue);
-                        return perfView
-                            .ApplyAlertState(requestConfig)
-                            .AsQueryable()
-                            .ApplySort(requestConfig.Sort)
-                            .ToList();
-                    },
-                    "apiPerf" + filter.ToJson() + requestConfig.ToJson(),
-                    _cacheTime
-                    );
-
+                var perfViews =  fsDbRepo.GetFsPerformanceViews(filter);
+                Logger.Debug($"Api/Get/: perfViews.Filter: {perfViews.Count}/ {filter.ToJson()}");
                 if (!perfViews.Any())
                 {
+                    Logger.Debug($"Api/Get/: perfViews.Filter: {perfViews.Count}/ {filter.ToJson()}");
                     var empty = new List<FsPerformanceView>
                     {
                         new FsPerformanceView("NA")
@@ -129,15 +113,26 @@ namespace FsWeb.WebApp.Modules.Api
                             .WithStatusCode(HttpStatusCode.Accepted);
                 }
 
+                // calculate data for metadata
+                var totalCount = perfViews.Count();
 
+                perfViews = perfViews
+                    .ApplyReplace(requestConfig);
+                var analysisValue = perfViews.Select(v => v.Value).ToList().GetAnalysisData();
+
+                requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
+                requestConfig = requestConfig.ApplyColorRange(analysisValue);
+                perfViews = perfViews
+                    .ApplyAlertState(requestConfig)
+                    .AsQueryable()
+                    .ApplySort(requestConfig.Sort)
+                    .ToList();
                 // ensure the page size isn't larger than the maximum.
                 //if (pageSize > maxPageSize)
                 //{
                 //    pageSize = maxPageSize;
                 //}
 
-                // calculate data for metadata
-                var totalCount = perfViews.Count();
 
                 //if (requestConfig.ColorRangeScheme.IsNull() || !requestConfig.ColorRangeScheme.Any())
                 //{

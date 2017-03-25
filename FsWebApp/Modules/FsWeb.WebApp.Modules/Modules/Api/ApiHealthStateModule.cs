@@ -49,21 +49,11 @@ namespace FsWeb.WebApp.Modules.Api
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
 
-                var sViews = _cacheData.GetOrSet(
-                    () =>
-                    {
-                        return fsDbRepo.GetFsHealthStateViews(filter)
-                    .ApplyReplace(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort)
-                    .ToList();
-                    },
-                    "apihealthstate" + filter.ToJson() +requestConfig.ToJson(),
-                    _cacheTime
-                    );
-                   
-                if (!sViews.Any())
+                var sViews = fsDbRepo.GetFsHealthStateViews(filter);
+                if (sViews == null || !sViews.Any())
                 {
+                   
+
                     var empty = new List<FsHealthStateView>
                     {
                         new FsHealthStateView()
@@ -75,6 +65,12 @@ namespace FsWeb.WebApp.Modules.Api
                             .OrPartial(empty)
                             .WithStatusCode(HttpStatusCode.Accepted);
                 }
+                sViews = sViews
+                   .ApplyReplace(requestConfig)
+                   .AsQueryable()
+                   .ApplySort(requestConfig.Sort)
+                   .ToList();
+
                 var totalCount = sViews.Count();
 
                 var resultData = sViews
@@ -117,16 +113,9 @@ namespace FsWeb.WebApp.Modules.Api
 
                 //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
 
-                var sViews = fsDbRepo
-                    .GetFsDbHealthStateList(filter)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort)
-                    .GroupBy(c => c.GetType().GetProperty(getProp).GetValue(c, null))
-                    .Select(t => t.Key)
-                    .Where(s => search.IsEmpty()
-                                || s.ToString()
-                                    .Match(search, RegexOptions.IgnoreCase));
-                if (!sViews.Any())
+                var sView = fsDbRepo
+                    .GetFsDbHealthStateList(filter);
+                if (sView == null || !sView.Any())
                 {
                     return Response.AsJson(new List<FsHealthStateView>
                     {
@@ -134,9 +123,17 @@ namespace FsWeb.WebApp.Modules.Api
                     },
                         HttpStatusCode.Accepted);
                 }
-                var totalCount = sViews.Count();
+                var spropViews = sView
+                    .AsQueryable()
+                    .ApplySort(requestConfig.Sort)
+                    .GroupBy(c => c.GetType().GetProperty(getProp).GetValue(c, null))
+                    .Select(t => t.Key)
+                    .Where(s => search.IsEmpty()
+                                || s.ToString()
+                                    .Match(search, RegexOptions.IgnoreCase));
+                var totalCount = spropViews.Count();
 
-                var resultData = sViews
+                var resultData = spropViews
                     .Take(requestConfig.PageSize)
                     .ToList();
                 ;
@@ -176,17 +173,18 @@ namespace FsWeb.WebApp.Modules.Api
                 //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
                 try
                 {
-                    var resultList = fsDbRepo.GetFsHealthStateViews(filter)
-                        .AsQueryable()
-                        .ApplySort(requestConfig.Sort);
+                    var resultList = fsDbRepo.GetFsHealthStateViews(filter);
                     //c.GetType().GetProperty(getProp).GetValue(c, null)
                     //var totalcount = resultList.Count();
 
-                    if (!resultList.Any())
+                    if (resultList == null || !resultList.Any())
                     {
                         var data = new List<string>();
                         Response.AsJson(data, HttpStatusCode.Accepted);
                     }
+                    resultList = resultList
+                        .AsQueryable()
+                        .ApplySort(requestConfig.Sort).ToList();
                     var propList =
                         resultList.GroupBy(c => c.GetPropertyValue(getProp))
                             .Select(t => t.Key as string)

@@ -7,22 +7,19 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.ComponentModel;
+using System.IO;
+using System.Reflection;
+using Foreshow.Helper;
+using log4net;
+using Newtonsoft.Json;
+
 namespace FsDashboard.Model
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.IO;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
-    using log4net;
-
-    using Newtonsoft.Json;
+    
 
     #endregion
 
@@ -36,58 +33,57 @@ namespace FsDashboard.Model
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        /// <summary>
-        ///     The _cache folder.
-        /// </summary>
-        private string _cacheFolder = string.Empty;
+        private bool _autoUpdateCache;
+        private TimeSpan _autoUpdateRate = TimeSpan.FromMinutes(1);
 
         /// <summary>
         ///     The _cache file name.
         /// </summary>
         private string _cacheFileName = string.Empty;
 
-        private bool _autoUpdateCache = false;
+        /// <summary>
+        ///     The _cache folder.
+        /// </summary>
+        private string _cacheFolder = string.Empty;
 
-        private TimeSpan _caheRepoTime;
+        private TimeSpan _cacheRepoTime;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DashboardConfiguration" /> class.
         /// </summary>
         public DashboardConfiguration()
         {
-            this._caheRepoTime = TimeSpan.FromSeconds(10);
-            this._cacheFolder = Path.Combine(Path.GetTempPath(), @".Cache");
-            this._cacheFileName = "FsDashboard";
+            _cacheRepoTime = TimeSpan.FromSeconds(10);
+            _cacheFolder = Path.Combine(Path.GetTempPath(), @".Cache");
+            _cacheFileName = "FsDashboard";
         }
- 
+
         /// <summary>
         ///     Gets or sets the cache repo time.
         /// </summary>
         public TimeSpan CacheRepoTime
         {
-            get
-            {
-                return this._caheRepoTime;
-            }
+            get { return _cacheRepoTime; }
 
-            set
-            {
-                this.SetPropertyField("CacheRepoTime", ref this._caheRepoTime, value);
-            }
+            set { SetPropertyField("CacheRepoTime", ref _cacheRepoTime, value); }
         }
+
+        public TimeSpan CacheWebTime { get; set; } = TimeSpan.FromSeconds(15);
 
         public bool AutoUpdateCache
         {
-            get
-            {
-                return this._autoUpdateCache;
-            }
+            get { return _autoUpdateCache; }
 
-            set
-            {
-                this.SetPropertyField("AutoUpdateCache", ref this._autoUpdateCache, value);
-            }
+            set { SetPropertyField("AutoUpdateCache", ref _autoUpdateCache, value); }
         }
+
+        public TimeSpan AutoUpdateRate
+        {
+            get { return _autoUpdateRate; }
+
+            set { SetPropertyField("AutoUpdateRate", ref _autoUpdateRate, value); }
+        }
+
         /// <summary>
         ///     Gets or sets the cache folder.
         /// </summary>
@@ -97,16 +93,16 @@ namespace FsDashboard.Model
             {
                 try
                 {
-                    this._cacheFolder = Path.GetFullPath(this._cacheFolder);
-                    if (!Directory.Exists(this._cacheFolder))
+                    _cacheFolder = Path.GetFullPath(_cacheFolder);
+                    if (!Directory.Exists(_cacheFolder))
                     {
-                        Directory.CreateDirectory(this._cacheFolder);
+                        Directory.CreateDirectory(_cacheFolder);
                     }
 
-                    if (Directory.Exists(this._cacheFolder))
+                    if (Directory.Exists(_cacheFolder))
                     {
                         //Logger.Debug("DashboardConfiguration Cache Folder: " + _cacheFolder);
-                        return this._cacheFolder;
+                        return _cacheFolder;
                     }
                 }
                 catch (Exception exp)
@@ -117,10 +113,7 @@ namespace FsDashboard.Model
                 return Path.GetTempPath();
             }
 
-            set
-            {
-                this.SetPropertyField("CacheFolder", ref this._cacheFolder, value);
-            }
+            set { SetPropertyField("CacheFolder", ref _cacheFolder, value); }
         }
 
         /// <summary>
@@ -128,18 +121,12 @@ namespace FsDashboard.Model
         /// </summary>
         public string CacheFileName
         {
-            get
-            {
-                return this._cacheFileName;
-            }
+            get { return _cacheFileName; }
 
-            set
-            {
-                this.SetPropertyField("CacheFileName", ref this._cacheFileName, value);
-            }
+            set { SetPropertyField("CacheFileName", ref _cacheFileName, value); }
         }
         
-      
+
         /// <summary>
         ///     Gets the sq lite cache path.
         /// </summary>
@@ -148,7 +135,7 @@ namespace FsDashboard.Model
         {
             get
             {
-                var cachePath = Path.Combine(this.CacheFolder, "{0}.db".FormatString(this._cacheFileName));
+                var cachePath = Path.Combine(CacheFolder, "{0}.db".FormatString(_cacheFileName));
                 //Logger.Debug("SQLiteCachePath: " + Path.GetFullPath(cachePath));
                 return cachePath;
             }
@@ -164,7 +151,7 @@ namespace FsDashboard.Model
         /// </param>
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-            PropertyChangedEventHandler handler = this.PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);
@@ -190,7 +177,7 @@ namespace FsDashboard.Model
             if (!field.Equals(newValue))
             {
                 field = newValue;
-                this.OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+                OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
             }
         }
 

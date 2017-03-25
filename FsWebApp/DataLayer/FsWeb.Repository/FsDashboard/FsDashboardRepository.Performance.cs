@@ -63,21 +63,29 @@ namespace FsWeb.Repository
                 () =>
                 {
                     var perfList = GetAllFsDbPerformanceList;
+                    //Logger.Debug($"FsDbPerformanceFilter: GetAllFsDbPerformanceList #{perfList.Count}");
+
+                    if (perfList == null || !perfList.Any())
+                    {
+                        Logger.Error("FsDbPerformanceFilter: GetAllFsDbPerformanceList No data?");
+                        return null;
+                    }
 
                     foreach (var filter in filters)
                     {
-                        perfList = perfList.Filter(filter);
                         perfList.ApplyFormula(filter.Formula);
+                        perfList = perfList.Filter(filter);
                     }
                     if (!perfList.Any())
                     {
-                        Logger.Warn("FsDbPerformanceFilter: No data found?".Add(filters.ToJsonNullIgnore()));
+                        Logger.Warn("FsDbPerformanceFilter: No data found?\n" + filters.ToJsonNullIgnore());
+                        return null;
                     }
 
                     return perfList;
                 },
-                "FsDbPerformanceFilter" + filters.ToJsonNullIgnore(),
-                _configuration.CacheRepoTime);
+                "FsDbPerformanceFilter." + filters.ToJsonNullIgnore(),
+                _configuration.CacheWebTime) ?? new FsDbPerformanceList();
         }
     }
 }

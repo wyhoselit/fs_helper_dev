@@ -19,7 +19,7 @@ namespace FSHelper.Scom.Repository
         public async Task<ScomHealthStateDataViews> GetAllHealthStateDataViewsFromDbAsync()
         {
             //Logger.Debug("GetAllHealthStateDataViewsFromDbAsync" + _scomConfiguration.GetConfigId());
-            
+
             //todo: check _cachetime;
             //Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync: {0}", _scomConfiguration.ToJsonNullIgnore());
 
@@ -31,7 +31,7 @@ namespace FSHelper.Scom.Repository
                 {
                     //this.ExecuteStoreCommand("SET TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;");
                     var queryTimer = DateRange.StartFrom(DateTime.Now);
-                    
+
                     var scomQuery = (from s in DataContext.States
                         join m in DataContext.Monitors on s.MonitorId equals m.MonitorId
                         join entity in DataContext.BaseManagedEntities on
@@ -55,13 +55,12 @@ namespace FSHelper.Scom.Repository
                                 code = mDisplay.LanguageCode
                             } into dTmp
                         from mDisplay in dTmp.DefaultIfEmpty()
-                            //let lastStateEvent =
-                            //    DataContext.StateChangeEvents.Where(
-                            //        e => e.StateId == s.StateId)
-                            //        .OrderByDescending(o => o.TimeGenerated)
-                            //        .FirstOrDefault()
-
-                                     select
+                        //let lastStateEvent =
+                        //    DataContext.StateChangeEvents.Where(
+                        //        e => e.StateId == s.StateId)
+                        //        .OrderByDescending(o => o.TimeGenerated)
+                        //        .FirstOrDefault()
+                        select
                             new ScomHealthStateDataView
                             {
                                 MonitorId = m.MonitorId,
@@ -88,7 +87,9 @@ namespace FSHelper.Scom.Repository
                                     mm == null ? new DateTime() : mm.LastModified,
                                 EntityIsAvailable = a != null && a.IsAvailable.HasValue && a.IsAvailable.Value,
                                 EntityAvailabilityLastModified =
-                                    (a == null || !a.AvailabilityLastModified.HasValue) ? new DateTime() : a.AvailabilityLastModified.Value
+                                    (a == null || !a.AvailabilityLastModified.HasValue)
+                                        ? new DateTime()
+                                        : a.AvailabilityLastModified.Value
                             });
 
                     var scomResult = await scomQuery.ToListAsync();
@@ -103,10 +104,10 @@ namespace FSHelper.Scom.Repository
                             select ((Func<ScomHealthStateDataView>) (() =>
                             {
                                 state.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
-                                
+
                                 state.EntityStateLastModified =
                                     DateTime.SpecifyKind(
-                                       state.EntityStateLastModified, DateTimeKind.Utc)
+                                        state.EntityStateLastModified, DateTimeKind.Utc)
                                         .ToLocalTime();
                                 state.EntityMaintenanceModeLastModified =
                                     DateTime.SpecifyKind(
@@ -122,7 +123,7 @@ namespace FSHelper.Scom.Repository
                                     new[]
                                     {
                                         DateTime.SpecifyKind(
-                                             state.LastModified, DateTimeKind.Utc)
+                                            state.LastModified, DateTimeKind.Utc)
                                             .ToLocalTime(),
                                         state.EntityStateLastModified,
                                         state.EntityMaintenanceModeLastModified,
@@ -135,12 +136,13 @@ namespace FSHelper.Scom.Repository
 
                         var stateDatas = new ScomHealthStateDataViews(stateData);
                         _repoOperationStatus.Add($"# of HealthState. # {stateDatas.Count} [QueryTime:  {queryTimer}]");
-                        Logger.InfoFormat("GetAllHealthStateDataViewsFromDbAsync from Db {0}. # {1} Memory cache Until: {2} [QueryTime:  {3}]",
-                                        _scomConfiguration.GetConfigId(),
-                                        stateDatas.Count,
-                                        DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime),
-                               queryTimer         
-                                        );
+                        Logger.InfoFormat(
+                            "GetAllHealthStateDataViewsFromDbAsync from Db {0}. # {1} Memory cache Until: {2} [QueryTime:  {3}]",
+                            ScomConfiguration.GetConfigId(),
+                            stateDatas.Count,
+                            DateTime.Now.Add(ScomConfiguration.CacheDatabaseTime),
+                            queryTimer
+                            );
 
                         //todo: delete healthstate only. dont renew it.
                         //_cacheData.CleanCache();
@@ -148,26 +150,29 @@ namespace FSHelper.Scom.Repository
                         return stateDatas;
                     }
                     queryTimer.End = DateTime.Now;
-                    _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} No HealthState Data [QueryTime: {queryTimer}]");
-                    Logger.Info($"GetAllHealthStateDataViewsFromDbAsync: _scomConfiguration.GetConfigId() - No Data return from db. [QueryTime:   {queryTimer}] ");
+                    _repoOperationStatus.Add(
+                        $"{ScomConfiguration.GetConfigId()} No HealthState Data [QueryTime: {queryTimer}]");
+                    Logger.Info(
+                        $"GetAllHealthStateDataViewsFromDbAsync: _scomConfiguration.GetConfigId() - No Data return from db. [QueryTime:   {queryTimer}] ");
                 }
                 catch (Exception exp)
                 {
-                    _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} Healthstate Exception.", exp);
+                    _repoOperationStatus.Add($"{ScomConfiguration.GetConfigId()} Healthstate Exception.", exp);
 
                     //var debugConfig = _scomConfiguration;
                     //debugConfig.ScomDb.Password = "XXXXX";
-                    Logger.Error($"GetAllHealthStateDataViewsFromDbAsync Scom Db Error: {_scomConfiguration.GetConfigId()}", exp);
+                    Logger.Error(
+                        $"GetAllHealthStateDataViewsFromDbAsync Scom Db Error: {ScomConfiguration.GetConfigId()}", exp);
                 }
                 return null;
             },
-                "GetAllHealthStateDataViews" + _scomConfiguration.GetConfigId()
-                , _scomConfiguration.CacheDatabaseTime
+                "GetAllHealthStateDataViews" + ScomConfiguration.GetConfigId()
+                , ScomConfiguration.CacheDatabaseTime
                 );
 
             //if (dataReturn != null)
             //{
-                
+
             //    Logger.DebugFormat("GetAllHealthStateDataViewsFromDbAsync from {0}. # {1}",
             //                            _scomConfiguration.GetConfigId() ,
             //                            dataReturn.Count);

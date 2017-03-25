@@ -8,9 +8,8 @@ using FSHelper.Scom.Repository.Performance;
 
 namespace FSHelper.Scom.Repository
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -22,12 +21,12 @@ namespace FSHelper.Scom.Repository
                 () =>
                 {
                     Logger.DebugFormat("Scom GetAllPerformanceDataViews {0} Memory Cache Until: {1} ",
-                        _scomConfiguration.GetConfigId(),
+                        ScomConfiguration.GetConfigId(),
                         DateTime.Now.Add(_cacheTimeSpan)
                         );
                     return GetAllPerformanceDataViewsFromDb();
                 },
-                "GetAllPerformanceDataViews" + GetSqlConnectionString,
+                "GetAllPerformanceDataViews" + ScomConfiguration.GetConfigId(),
                 _cacheTimeSpan);
         }
 
@@ -101,13 +100,13 @@ namespace FSHelper.Scom.Repository
                 () =>
                 {
                     Logger.DebugFormat("Scom GetAllPerformanceDataViewsFromCache {0} Sqlite Cache Until: {1} ",
-                        _scomConfiguration.GetConfigId(),
+                        ScomConfiguration.GetConfigId(),
                         DateTime.Now.Add(_cacheTimeSpan)
                         );
                     return GetAllPerformanceDataViewsFromDb();
                 },
-                GetType().FullName + GetSqlConnectionString,
-                _scomConfiguration.CacheDatabaseTime);
+                "AllPerformanceDataViews." + GetSqlConnectionString,
+                ScomConfiguration.CacheDatabaseTime);
         }
     }
 }

@@ -19,7 +19,6 @@ namespace FSHelper.Scom.Repository
 
     public partial class ScomRepository : RepositoryBase<ScomDbContext>, IScomRepository
     {
-        private static ScomConfiguration _scomConfiguration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         /// <summary>
@@ -49,37 +48,42 @@ namespace FSHelper.Scom.Repository
             //http://stackoverflow.com/questions/926656/entity-framework-with-nolock
 
             _cacheTimeSpan = TimeSpan.FromSeconds(5);
-            _scomConfiguration = scomConfiguration;
-            _sqLiteCache = new SqLiteCacheRepository(_scomConfiguration.ScomCachePath);
-            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _scomConfiguration.CacheDatabaseTime;
+            ScomConfiguration = scomConfiguration;
 
-            _scomConfiguration.PropertyChanged += _scomConfiguration_PropertyChanged;
+            DataContext.ChangeDatabase(ScomConfiguration.ScomDb);
+
+            _sqLiteCache = new SqLiteCacheRepository(ScomConfiguration.ScomCachePath);
+            _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = ScomConfiguration.CacheDatabaseTime;
+
+
+            ScomConfiguration.PropertyChanged += _scomConfiguration_PropertyChanged;
         }
 
-        public static string GetSqlConnectionString
+        public string GetSqlConnectionString
         {
-            get { return _scomConfiguration.ScomDb.ToSqlConnectionString(); }
+            get { return ScomConfiguration.ScomDb.ToSqlConnectionString(); }
         }
 
-        public static DbConnection GetSqlDbConnection
+        public DbConnection GetSqlDbConnection
         {
-            get { return new SqlConnection(_scomConfiguration.ScomDb.ToSqlConnectionString()); }
+            get { return new SqlConnection(ScomConfiguration.ScomDb.ToSqlConnectionString()); }
         }
 
-        public ScomConfiguration ScomConfiguration
-        {
-            get { return _scomConfiguration; }
-        }
+        public ScomConfiguration ScomConfiguration { get; }
 
         private void _scomConfiguration_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName.Match("cache"))
             {
-                Logger.DebugFormat("_scomConfiguration_PropertyChanged: id: {0}", _scomConfiguration.GetConfigId());
-                _sqLiteCache.SqLiteConfiguration.DbPath = _scomConfiguration.ScomCachePath;
-                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _scomConfiguration.CacheDatabaseTime;
-                _cacheTimeSpan = _scomConfiguration.CacheDatabaseTime;
+                Logger.DebugFormat("_scomConfiguration_PropertyChanged: id: {0}", ScomConfiguration.GetConfigId());
+                _sqLiteCache.SqLiteConfiguration.DbPath = ScomConfiguration.ScomCachePath;
+                _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = ScomConfiguration.CacheDatabaseTime;
+                _cacheTimeSpan = ScomConfiguration.CacheDatabaseTime;
                 Logger.DebugFormat("_scomConfiguration_PropertyChanged sqLiteCache: {0}", _sqLiteCache.ToJson());
+            }
+            if (e.PropertyName.Match("ScomDb"))
+            {
+                DataContext.ChangeDatabase(ScomConfiguration.ScomDb);
             }
         }
     }

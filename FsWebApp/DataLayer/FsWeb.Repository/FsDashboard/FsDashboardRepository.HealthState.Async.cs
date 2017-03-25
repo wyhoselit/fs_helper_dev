@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -54,6 +55,7 @@ namespace FsWeb.Repository
                 async () =>
                 {
                     var stateList = await GetAllFsDbHealthStateListAsync(ct);
+
                     foreach (var filter in filters)
                         stateList = stateList.Filter(filter);
 
@@ -70,8 +72,8 @@ namespace FsWeb.Repository
                     return stateList;
                 },
                 "FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
-                _configuration.CacheRepoTime);
-            ct.ThrowIfCancellationRequested();
+                _configuration.CacheWebTime);
+            //ct.ThrowIfCancellationRequested();
             return healthState;
         }
     }

@@ -94,12 +94,12 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
 
             //update Ping for host
             foreach (var h in healthViews
-                                            .Where(w => w.DisplayName.Match("PingMachine"))
-                                            .GroupBy(g => g.HostAlias)
-                                            .Select(g => g
-                                                    .OrderByDescending(o => o.ModificationTime)
-                                                    .First())
-                                            )
+                .Where(w => w.DisplayName.Match("PingMachine"))
+                .GroupBy(g => g.HostAlias)
+                .Select(g => g
+                    .OrderByDescending(o => o.ModificationTime)
+                    .First())
+                )
             {
                 perfData.Where(w => w.Host == h.HostAlias)
                     .Select(
@@ -115,9 +115,9 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             foreach (var h in healthViews
                 .GroupBy(g => g.HostPath)
                 .Select(s =>
-                                s
-                                .OrderByDescending(o => o.ModificationTime)
-                                .First())
+                    s
+                        .OrderByDescending(o => o.ModificationTime)
+                        .First())
                 )
             {
                 //Logger.Debug($"ApplyHealthState: {h.key}: {h.health}");
@@ -173,7 +173,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
         //            fsperf.HealthState = health;
         //            yield return fsperf;
         //        }
-                
+
         //    }
         //}
 
@@ -193,7 +193,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 var perfViews = netiqPerfViews.Select(s => s.ToFsDbPerformance(healthViews, config))
                     .ToList();
                 perfViews
-                        .ApplyHealthState(healthViews.ToFsDbHealthStateList(config));
+                    .ApplyHealthState(healthViews.ToFsDbHealthStateList(config));
 
                 fsPerfView.AddRange(perfViews);
             }
@@ -218,9 +218,9 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 IsAvailable = view.JobStatusView.Match("running"),
                 InMaintenance = view.InMaintenanceMode,
                 Group = view.Views,
-                DisplayName = machineName 
-                            + (!isMachineSame ? $";{view.MachineName}" : "") 
-                            + ";" + view.ModLegend,
+                DisplayName = machineName
+                              + (!isMachineSame ? $";{view.MachineName}" : "")
+                              + ";" + view.ModLegend,
                 HostAlias = machineName,
                 FullName = view.MachineName
                            + (!isMachineSame ? $";{machineName}" : "")
@@ -233,14 +233,14 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                     //        : "")
                            + ";" + view.KSLegend
                            + ";" + view.Units
-                           //+ ";" + view.ModLegend
-                           ,
+                //+ ";" + view.ModLegend
+                ,
                 MonitorName = view.KSLegend,
                 Description = "",
                 Host = machineName + (!isMachineSame ? $";{view.MachineName}" : ""),
                 HostPath =
-                    machineName 
-                    + (!isMachineSame ? $";{view.MachineName}" : "") 
+                    machineName
+                    + (!isMachineSame ? $";{view.MachineName}" : "")
                     + (!isSernameSame ? $";{view.ServerName}" : "")
                 ,
                 Unit = view.Units,

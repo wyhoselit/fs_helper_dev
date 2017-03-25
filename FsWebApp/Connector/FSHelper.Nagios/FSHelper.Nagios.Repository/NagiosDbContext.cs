@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using MySql.Data.Entity;
+
 namespace FSHelper.Nagios.Repository
 {
     #region
@@ -32,7 +34,7 @@ namespace FSHelper.Nagios.Repository
         /// </summary>
         public NagiosDbContext()
             : base(
-            NagiosRepository.GetDbConnection
+            new MySqlConnectionFactory().CreateConnection("")
             , true)
         {
             this.Configuration.LazyLoadingEnabled = false;

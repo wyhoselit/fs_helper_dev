@@ -50,7 +50,7 @@ namespace FsWeb.Repository.Helpers
         /// <summary>
         ///     The _configuration.
         /// </summary>
-        private readonly DashboardConfiguration _configuration;
+        private readonly DashboardConfiguration _configuration = new DashboardConfiguration();
 
         private readonly IWebAppRepository _webAppRepo;
         private bool isDataChanged;
@@ -83,7 +83,7 @@ namespace FsWeb.Repository.Helpers
             }
 
             _webAppRepo = webAppRepository;
-            _configuration = webAppRepository.ToDashboardConfiguration();
+            _configuration = _configuration.ToDashboardConfiguration(webAppRepository);
             _configuration.PropertyChanged += _configuration_PropertyChanged;
 
             _sqLiteCache = new SqLiteCacheRepository(_configuration.SQLiteCachePath);

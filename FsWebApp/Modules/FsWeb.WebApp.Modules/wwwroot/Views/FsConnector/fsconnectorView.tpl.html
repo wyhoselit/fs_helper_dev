@@ -147,7 +147,7 @@
                                 </span>
                             </td>
                             <td ng-class="(c.active)? 'text-success': 'text-muted'">
-                                <span ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge " ng-show="c.message"> {{c.message}}</span>
+                                <span ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge " ng-show="c.message" style="white-space: pre;">{{c.message}}</span>
                             </td>
                             <td ng-class="(c.active)? 'text-success': 'text-muted'">
                                 <code ng-show="c.exceptionMessage" ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" style="height: auto;

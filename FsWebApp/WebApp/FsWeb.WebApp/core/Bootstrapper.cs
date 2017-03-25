@@ -205,7 +205,7 @@ namespace fsWeb.WebApp.Core
 
             var webAppRepo = new WebAppRepository(NancyConfigHelper.GetWebAppDbPath);
             _fsdbRepo = new FsDashboardRepository(webAppRepo);
-            _fsdbRepo.CleanCache();
+            //_fsdbRepo.CleanCache();
             container.Register<IWebAppRepository>((c, p) => webAppRepo);
             container.Register((c, p) => _fsdbRepo);
 

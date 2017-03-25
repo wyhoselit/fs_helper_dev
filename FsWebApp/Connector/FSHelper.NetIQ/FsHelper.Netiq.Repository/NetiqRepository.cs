@@ -1,22 +1,15 @@
-﻿using System.Threading;
-using Foreshow.Helper.Model;
+﻿using System;
+using System.ComponentModel;
+using System.Reflection;
+using Foreshow.Helper;
+using Foreshow.Helper.Repository;
+using FsHelper.Netiq.Model;
+using log4net;
 
 namespace FsHelper.Netiq.Repository
 {
+
     #region
-
-    using System;
-    using System.Data.Common;
-    using System.Data.SqlClient;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.DB;
-    using Foreshow.Helper.Repository;
-
-    using FsHelper.Netiq.Model;
-
-    using log4net;
 
     #endregion
 
@@ -33,13 +26,9 @@ namespace FsHelper.Netiq.Repository
         //private static Lazy<NetiqConfiguration> _netiqConfiguration;
 
 
-        private NetiqConfiguration _netiqConfiguration;
-
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
-
-        private TimeSpan _cacheTimeSpan;
+        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private readonly TimeSpan _cacheTimeSpan;
 
         #region RepoInit
 
@@ -56,37 +45,30 @@ namespace FsHelper.Netiq.Repository
                 _repoOperationStatus.Add("config is null", new ArgumentNullException("Config not defined"));
                 throw new ArgumentNullException("Config not defined");
             }
-            
+
             _cacheTimeSpan = TimeSpan.FromSeconds(5);
 
 
-            _netiqConfiguration =config;
+            NetiqConfiguration = config;
             DataContext.ChangeDatabase(config.NetiqDb);
 
             //DataContext.ChangeConnectionString(config.NetiqDb.ToProviderSqlConnectionString());
 
 
-            _netiqConfiguration.PropertyChanged += NetiqConfiguration_PropertyChanged;
+            NetiqConfiguration.PropertyChanged += NetiqConfiguration_PropertyChanged;
         }
 
-        private void NetiqConfiguration_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        private void NetiqConfiguration_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             //on property change. 
-           if(e.PropertyName == "NetiqDb")
-           {
-
-                DataContext.ChangeDatabase(_netiqConfiguration.NetiqDb);
-                Logger.Debug($"NetiqDb_PropertyChanged: {_netiqConfiguration.GetConfigId()}");
-            }
-        }
-
-        public NetiqConfiguration NetiqConfiguration
-        {
-            get
+            if (e.PropertyName == "NetiqDb")
             {
-                return _netiqConfiguration;
+                DataContext.ChangeDatabase(NetiqConfiguration.NetiqDb);
+                Logger.Debug($"NetiqDb_PropertyChanged: {NetiqConfiguration.GetConfigId()}");
             }
         }
+
+        public NetiqConfiguration NetiqConfiguration { get; }
 
         //public static DbConnection GetSqlDbConnection
         //{

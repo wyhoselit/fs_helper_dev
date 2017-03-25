@@ -85,26 +85,26 @@ namespace FSHelper.Nagios.Repository
 
             _sqLiteCache = new SqLiteCacheRepository(_nagiosConfiguration.NagiosCachePath);
             _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
-
+            DataContext.ChangeConnectionString(_nagiosConfiguration.Mysql.ToConnectionString());
             _nagiosConfiguration.PropertyChanged += _nagiosConfiguration_PropertyChanged;
         }
 
         /// <summary>
         ///     Gets the get sql connection string.
         /// </summary>
-        public static string GetSqlConnectionString
+        public string GetSqlConnectionString
         {
             get { return _nagiosConfiguration.Mysql.ToConnectionString(); }
         }
 
-        public static DbConnection GetDbConnection
-        {
-            get
-            {
-                var connectionFactory = new MySqlConnectionFactory();
-                return connectionFactory.CreateConnection(_nagiosConfiguration.Mysql.ToConnectionString());
-            }
-        }
+        //public static DbConnection GetDbConnection
+        //{
+        //    get
+        //    {
+        //        var connectionFactory = new MySqlConnectionFactory();
+        //        return connectionFactory.CreateConnection(_nagiosConfiguration.Mysql.ToConnectionString());
+        //    }
+        //}
 
         /// <summary>
         ///     The get performance raw views.
@@ -501,6 +501,10 @@ namespace FSHelper.Nagios.Repository
                 _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
 
                 Logger.DebugFormat("_nagiosConfiguration_PropertyChanged sqLiteCache: {0}", _sqLiteCache.ToJson());
+            }
+            if (e.PropertyName.Match("Mysqldb"))
+            {
+                DataContext.ChangeConnectionString(_nagiosConfiguration.Mysql.ToConnectionString());
             }
         }
     }

@@ -230,6 +230,9 @@
         public DateTime CacheStatusTime { get; set; }
 
         [NotMapped]
+        public string StatusOperationMessage { get; set; }
+
+        [NotMapped]
         public int NumberOfPerformance { get; set; }
         [NotMapped]
         public DateTime LastPerformanceTime { get; set; }
@@ -237,11 +240,17 @@
         public DateTime CachePerformanceTime { get; set; }
 
         [NotMapped]
+        public string PerformanceOperationMessage { get; set; }
+
+        [NotMapped]
         public int NumberOfAlert { get; set; }
         [NotMapped]
         public DateTime LastAlertTime { get; set; }
         [NotMapped]
         public DateTime CacheAlertTime { get; set; }
+
+        [NotMapped]
+        public string AlertOperationMessage { get; set; }
 
         [NotMapped]
         public int NumberOfRetry { get; set; }

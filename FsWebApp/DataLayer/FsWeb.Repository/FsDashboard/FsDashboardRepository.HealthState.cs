@@ -76,6 +76,11 @@ namespace FsWeb.Repository
                 () =>
                 {
                     var stateList = GetAllFsDbHealthStateList;
+                    if (stateList == null || !stateList.Any())
+                    {
+                        Logger.Error($"FsDbHealthStateFilter: GetAllFsDbHealthStateList no data?");
+                        return null;
+                    }
                     foreach (var filter in filters)
                         stateList = stateList.Filter(filter);
 
@@ -83,16 +88,13 @@ namespace FsWeb.Repository
                     if (stateList.IsNull() || !stateList.Any())
                     {
                         Logger.Warn("FsDbHealthStateFilter: No data found?".Add(filters.ToJsonNullIgnore()));
+                        return null;
                     }
-                    //Logger.DebugFormat("GetAllFsDbHealthStateList {0} Memory Cache Until: {1} ",
-                    //            "FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
-                    //             DateTime.Now.Add(_configuration.CacheRepoTime)
-                    //             );
 
                     return stateList;
                 },
                 "FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
-                _configuration.CacheRepoTime);
+                _configuration.CacheWebTime) ?? new FsDbHealthStateList();
         }
     }
 }

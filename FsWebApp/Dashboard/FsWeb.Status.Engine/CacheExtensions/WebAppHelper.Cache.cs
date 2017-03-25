@@ -23,16 +23,16 @@ namespace FsWeb.Status.Engine
             var updateTimer = DateRange.StartFrom(DateTime.Now);
             Logger.Debug($"UpdateCache: Call");
             //call fswebapp update and update cache.
-
-            using (var semaphore = new SemaphoreSlim(_maxParallel))
-            {
+            //var maxParallel = fsWebUpdateList.Count;
+            //using (var semaphore = new SemaphoreSlim(maxParallel))
+            //{
                 var tasks = fsWebUpdateList.Select(async s =>
                 {
                     if (!_fsWebRunningList.ContainsKey(s.Key))
                     {
                         //http://dotnetpattern.com/csharp-concurrentdictionary
                         _fsWebRunningList.TryAdd(s.Key, true);
-                        await semaphore.WaitAsync();
+                        //await semaphore.WaitAsync();
 
                         try
                         {
@@ -71,7 +71,7 @@ namespace FsWeb.Status.Engine
                         {
                             bool running;
                             _fsWebRunningList.TryRemove(s.Key, out running);
-                            semaphore.Release();
+                            //semaphore.Release();
                         }
                     }
                     else
@@ -82,7 +82,7 @@ namespace FsWeb.Status.Engine
                 });
 
                 Task.WhenAll(tasks.ToArray());
-            }
+            //}
             updateTimer.End = DateTime.Now;
             Logger.Debug($"UpdateCache: Completed {updateTimer} @ cache Count: {_cacheData.CacheStatus().Count} ");
         }

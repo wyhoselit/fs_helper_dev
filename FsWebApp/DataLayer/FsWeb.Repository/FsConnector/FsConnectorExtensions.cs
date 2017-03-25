@@ -44,7 +44,9 @@ namespace FsWeb.Repository.FsConnector
                         ? dbConfig[alertState + "Color"]
                         : Color.Gray.HtmlColor(),
                 NumberOfDatas = config.NumberOfAlert + config.NumberOfStatus + config.NumberOfPerformance,
-                Message = config.Message,
+                Message = config.Message + "\n" +
+                          config.StatusOperationMessage + "\n" +
+                          config.PerformanceOperationMessage ,
                 ExceptionMessage = config.ExceptionMessage
             };
         }
@@ -83,7 +85,10 @@ namespace FsWeb.Repository.FsConnector
                         ? dbConfig[alertState + "Color"]
                         : Color.Gray.HtmlColor(),
                 NumberOfDatas = config.NumberOfAlert + config.NumberOfStatus + config.NumberOfPerformance,
-                Message = config.Message,
+                Message = config.Message + "\n" +
+                          config.StatusOperationMessage + "\n" +
+                          config.PerformanceOperationMessage + "\n" +
+                          config.AlertOperationMessage,
                 ExceptionMessage = config.ExceptionMessage
             };
         }
@@ -124,7 +129,9 @@ namespace FsWeb.Repository.FsConnector
                         ? dbConfig[alertState + "Color"]
                         : Color.Gray.HtmlColor(),
                 NumberOfDatas = config.NumberOfAlert + config.NumberOfStatus + config.NumberOfPerformance,
-                Message = config.Message,
+                Message = config.Message +"\n" +
+                          config.StatusOperationMessage +"\n" +
+                          config.PerformanceOperationMessage ,
                 ExceptionMessage = config.ExceptionMessage
             };
         }

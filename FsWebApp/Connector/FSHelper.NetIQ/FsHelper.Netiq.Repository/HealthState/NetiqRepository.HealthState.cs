@@ -1,19 +1,14 @@
-﻿using System;
-using FsHelper.Netiq.Repository.Helpers;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
+using Foreshow.Helper;
+using FsHelper.Netiq.Model;
+using FsHelper.Netiq.Repository.HealthState;
+using FsHelper.Netiq.Repository.Performance;
 
 namespace FsHelper.Netiq.Repository
 {
+
     #region
-
-    using System.Collections.Generic;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Repository;
-
-    using FsHelper.Netiq.Model;
-    using FsHelper.Netiq.Repository.HealthState;
-    using FsHelper.Netiq.Repository.Performance;
 
     #endregion
 
@@ -33,7 +28,7 @@ namespace FsHelper.Netiq.Repository
 
         public Task<NetiqHealthStateDataViews> GetHealthStateDataViewsAsync(NetiqHealthStateDataFilter filter)
         {
-            return GetHealthStateDataViewsAsync(new List<NetiqHealthStateDataFilter>() { filter });
+            return GetHealthStateDataViewsAsync(new List<NetiqHealthStateDataFilter> {filter});
         }
 
         public Task<NetiqHealthStateDataViews> GetHealthStateDataViewsAsync()
@@ -49,19 +44,17 @@ namespace FsHelper.Netiq.Repository
 
             //up-down
             stateDataViews.AddRange(
-                    perfData.Filter(
-                        new NetiqPerformanceDataFilter()
-                        { Units = "up-down" })
-                        .ToNetiqHealthStateDataViews()
-                    );
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter {Units = "up-down"})
+                    .ToNetiqHealthStateDataViews()
+                );
 
             //pingmachine
             stateDataViews.AddRange(
-                    perfData.Filter(
-                        new NetiqPerformanceDataFilter()
-                        { ModLegend = "pingmachine !response" })
-                        .ToNetiqHealthStateDataViews()
-                        );
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter {ModLegend = "pingmachine !response"})
+                    .ToNetiqHealthStateDataViews()
+                );
 
             //Availability.for.URL
             stateDataViews.AddRange(
@@ -76,27 +69,20 @@ namespace FsHelper.Netiq.Repository
             //processdown
             //FS Port Check VM88N210:9998 Health
             stateDataViews.AddRange(
-                    perfData.Filter(
-                        new NetiqPerformanceDataFilter()
-                        { ModLegend = "Port.*Health urlcheck:" })
-                        .ToNetiqHealthStateDataViews()
-                        );
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter {ModLegend = "Port.*Health urlcheck:"})
+                    .ToNetiqHealthStateDataViews()
+                );
             //Todo: 
             //porthealth
             //SQL01:1433 Health
             stateDataViews.AddRange(
-                   perfData.Filter(
-                       new NetiqPerformanceDataFilter()
-                       { ModLegend = @".*:\d+\sHealth" })
-                       .ToNetiqHealthStateDataViews()
-                       );
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter {ModLegend = @".*:\d+\sHealth"})
+                    .ToNetiqHealthStateDataViews()
+                );
 
             return stateDataViews;
-        }
-
-        public NetiqHealthStateDataViews GetHealthStateDataView()
-        {
-            return GetHealthStateDataViews(new NetiqHealthStateDataFilter());
         }
 
         public NetiqHealthStateDataViews GetHealthStateDataViews()
@@ -106,25 +92,24 @@ namespace FsHelper.Netiq.Repository
 
         public NetiqHealthStateDataViews GetHealthStateDataViews(NetiqHealthStateDataFilter filter)
         {
-            return GetHealthStateDataViews(new List<NetiqHealthStateDataFilter>(){filter});
+            return GetHealthStateDataViews(new List<NetiqHealthStateDataFilter> {filter});
         }
 
         public NetiqHealthStateDataViews GetHealthStateDataViews(List<NetiqHealthStateDataFilter> filters)
-            {
-                return _cacheData.GetAsync(
-                   async () =>
-                    {
-                        return await  GetHealthStateDataViewsAsync(filters);
-                        //Logger.DebugFormat("Netiq GetHealthStateDataViews {0} Memory Cache Until: {1} ",
-                        //            this.GetType().FullName + filters.ToJsonNullIgnore()
-                        //                + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
-                        //        DateTime.Now.Add(_cacheTimeSpan)
-                        //        );
-                    },
-                    "GetHealthStateDataViews" + filters.ToJsonNullIgnore()
-                        + _netiqConfiguration.GetConfigId(),
-                        _cacheTimeSpan).Result;
-
-            }
+        {
+            return _cacheData.GetAsync(
+                async () =>
+                {
+                    return await GetHealthStateDataViewsAsync(filters);
+                    //Logger.DebugFormat("Netiq GetHealthStateDataViews {0} Memory Cache Until: {1} ",
+                    //            this.GetType().FullName + filters.ToJsonNullIgnore()
+                    //                + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
+                    //        DateTime.Now.Add(_cacheTimeSpan)
+                    //        );
+                },
+                "GetHealthStateDataViews" + filters.ToJsonNullIgnore()
+                + NetiqConfiguration.GetConfigId(),
+                _cacheTimeSpan).Result;
+        }
     }
 }

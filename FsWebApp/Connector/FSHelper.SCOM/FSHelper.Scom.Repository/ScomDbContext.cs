@@ -1,4 +1,5 @@
 ﻿using System.Data.Entity;
+using System.Data.SqlClient;
 using System.Reflection;
 using Foreshow.Helper.Repository.Model;
 using FSHelper.Scom.Model;
@@ -15,7 +16,7 @@ namespace FSHelper.Scom.Repository
     public class ScomDbContext : DbContext
     {
         public ScomDbContext()
-            : base(ScomRepository.GetSqlDbConnection, true)
+            : base(new SqlConnection(), true)
         {
             Configuration.LazyLoadingEnabled = false;
             //((IObjectContextAdapter)this).ObjectContext.CommandTimeout = 200;

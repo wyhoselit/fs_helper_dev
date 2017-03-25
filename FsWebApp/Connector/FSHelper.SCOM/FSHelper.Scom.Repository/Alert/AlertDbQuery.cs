@@ -139,9 +139,10 @@ namespace FSHelper.Scom.Repository
                                 ModificationTime = new[]
                                 {
                                     DateTime.SpecifyKind(
-                                        a.TimeRaised?? new DateTime(), DateTimeKind.Utc)
+                                        a.TimeRaised ?? new DateTime(), DateTimeKind.Utc)
                                         .ToLocalTime(),
-                                    DateTime.SpecifyKind(a.StateLastModified?? new DateTime(), DateTimeKind.Utc).ToLocalTime(),
+                                    DateTime.SpecifyKind(a.StateLastModified ?? new DateTime(), DateTimeKind.Utc)
+                                        .ToLocalTime(),
                                     DateTime.SpecifyKind(
                                         a.TimeAdded, DateTimeKind.Utc)
                                         .ToLocalTime(),
@@ -149,7 +150,7 @@ namespace FSHelper.Scom.Repository
                                         a.LastModified, DateTimeKind.Utc)
                                         .ToLocalTime(),
                                     DateTime.SpecifyKind(
-                                        a.TimeResolved?? new DateTime(), DateTimeKind.Utc)
+                                        a.TimeResolved ?? new DateTime(), DateTimeKind.Utc)
                                         .ToLocalTime(),
                                     DateTime.SpecifyKind(
                                         a.TimeResolutionStateLastModified, DateTimeKind.Utc)
@@ -163,9 +164,9 @@ namespace FSHelper.Scom.Repository
                         _repoOperationStatus.Add($"# of HealthState. # {alertDatas.Count}");
                         Logger.DebugFormat(
                             "GetAllAlertDataViewsFromDbAsync: from Db {0}. # {1} Memory cache Until: {2}",
-                            _scomConfiguration.GetConfigId(),
+                            ScomConfiguration.GetConfigId(),
                             alertDatas.Count,
-                            DateTime.Now.Add(_scomConfiguration.CacheDatabaseTime));
+                            DateTime.Now.Add(ScomConfiguration.CacheDatabaseTime));
                         Logger.Debug($"GetAllAlertDataViewsFromDbAsync: total");
 
                         return alertDatas;
@@ -173,14 +174,14 @@ namespace FSHelper.Scom.Repository
                 }
                 catch (Exception exp)
                 {
-                    _repoOperationStatus.Add($"{_scomConfiguration.GetConfigId()} Healthstate Exception.", exp);
+                    _repoOperationStatus.Add($"{ScomConfiguration.GetConfigId()} Healthstate Exception.", exp);
 
-                    Logger.Error($"GetAllAlertDataViewsFromDbAsync: Error: {_scomConfiguration.GetConfigId()}", exp);
+                    Logger.Error($"GetAllAlertDataViewsFromDbAsync: Error: {ScomConfiguration.GetConfigId()}", exp);
                 }
                 return null;
             },
-                "GetAllAlertDataViews" + _scomConfiguration.GetConfigId()
-                , _scomConfiguration.CacheDatabaseTime
+                "GetAllAlertDataViews" + ScomConfiguration.GetConfigId()
+                , ScomConfiguration.CacheDatabaseTime
                 );
         }
     }

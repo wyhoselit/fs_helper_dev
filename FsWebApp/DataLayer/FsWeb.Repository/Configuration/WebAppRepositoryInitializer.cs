@@ -37,7 +37,7 @@ namespace FsWeb.Repository.Configuration
 
             //Default Start Version
             context.SchemaInfoes.AddOrUpdate(
-                new SchemaInfo()
+                new SchemaInfo
                 {
                     Version = WebAppContextHelper.RequiredDatabaseVersion
                 }

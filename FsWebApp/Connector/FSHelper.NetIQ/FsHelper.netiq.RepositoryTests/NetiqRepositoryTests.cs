@@ -1,24 +1,17 @@
-﻿using System.Threading;
-using Foreshow.Helper.Repository;
-using FsHelper.Netiq.Repository;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Foreshow.Helper;
+using Foreshow.Helper.Repository.Model;
+using FsHelper.Netiq.Model;
+using FsHelper.Netiq.Repository.Performance;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FsHelper.Netiq.Repository.Tests
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Repository.Model;
-
-    using FsHelper.Netiq.Model;
-    using FsHelper.Netiq.Repository.Performance;
-
-    using Microsoft.VisualStudio.TestTools.UnitTesting;
+    
 
     #endregion
 
@@ -27,17 +20,11 @@ namespace FsHelper.Netiq.Repository.Tests
     {
         private INetiqRepository _netiqRepo;
 
-        [TestInitialize]
-        public void RepoInit()
-        {
-            _netiqRepo = new NetiqRepository(GetConfig);
-        }
-
         public NetiqConfiguration GetConfig
         {
             get
             {
-                var dbsetting = new DbSetting { DataSource = ".", Database = "QDBDemo", IntegratedSecuity = true };
+                var dbsetting = new DbSetting {DataSource = ".", Database = "QDBDemo", IntegratedSecuity = true};
                 dbsetting = new DbSetting
                 {
                     DataSource = ".",
@@ -64,107 +51,31 @@ namespace FsHelper.Netiq.Repository.Tests
                 };
                 dbsetting = new DbSetting
                 {
-                    DataSource = "10.2.10.20",
-                    Database = "qdbtp",
+                    DataSource = "10.2.10.13",
+                    Database = "qdb",
                     IntegratedSecuity = false,
-                    UserName = "dashboard",
+                    UserName = "dashboard2",
                     Password = "dashboard"
                 };
                 return new NetiqConfiguration(dbsetting);
             }
         }
+
+        [TestInitialize]
+        public void RepoInit()
+        {
+            _netiqRepo = new NetiqRepository(GetConfig);
+        }
+
         [TestMethod]
-        public async Task MutliThreadUsageTest()
-        {
-            var configList = new List<NetiqConfiguration>();
-            configList.Add(
-               new NetiqConfiguration(new DbSetting
-               {
-                   DataSource = "10.2.10.20",
-                   Database = "qdbtp",
-                   IntegratedSecuity = false,
-                   UserName = "dashboard",
-                   Password = "dashboard"
-               })
-                );
-            configList.Add(
-               new NetiqConfiguration(new DbSetting
-               {
-                   DataSource = "10.2.10.20",
-                   Database = "qdb",
-                   IntegratedSecuity = false,
-                   UserName = "dashboard",
-                   Password = "dashboard"
-               })
-                );
-            configList.Add(
-               new NetiqConfiguration(new DbSetting
-               {
-                   DataSource = "10.2.10.20",
-                   Database = "QDBMoeaBoe",
-                   IntegratedSecuity = false,
-                   UserName = "dashboard",
-                   Password = "dashboard"
-               })
-                );
-            await Task.Run(() => Parallel.ForEach(configList,
-                //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
-                c =>
-                {
-                    Console.WriteLine(DateTime.Now+ ":"+ c.GetConfigId());
-                    CheckMultiThread(c);
-                    //CheckLazyThread(c);
-                }));
-
-        }
-
-        private static readonly object ThreadLock = new object();
-        public void CheckLazyThread(NetiqConfiguration config)
-        {
-            var repo = new NetiqRepository();
-            lock (ThreadLock)
-            {
-
-                var repoInst = new Lazy<NetiqRepository>(() => new NetiqRepository(config), LazyThreadSafetyMode.ExecutionAndPublication);
-                 repo = repoInst.Value;
-            }
-            using(repo)
-            {
-                Thread.Sleep((int)TimeSpan.FromSeconds(5).TotalMilliseconds);
-                repo.DataContext.ChangeDatabase(config.NetiqDb);
-                Console.WriteLine(DateTime.Now + $": Lazy configid: {config.GetConfigId()}" + " / repo id : " + repo.NetiqConfiguration.GetConfigId());
-
-            }
-            
-        }
-
-        public void CheckMultiThread(NetiqConfiguration config)
-        {
-
-            using (var repo = new NetiqRepository(config))
-            {
-                Console.WriteLine($"{repo.NetiqConfiguration.GetConfigId()}HealthState:" + repo.GetHealthStateDataViews().Count);
-                //Thread.Sleep((int)TimeSpan.FromSeconds(5).TotalMilliseconds);
-                //repo.DataContext.ChangeDatabase(config.NetiqDb);
-                Console.WriteLine(DateTime.Now + $": configid: {config.GetConfigId()}" 
-                    +" / repo id : " + repo.NetiqConfiguration.GetConfigId()
-                    + " / database : " + repo.DataContext.Database.Connection.ConnectionString
-                    );
-            }
-        }
-
-        [TestMethod()]
         public void GetHealthStateDataViewTest()
         {
-            var repoData = _netiqRepo.GetPerformanceDataViews();
             var allHealthState = _netiqRepo.GetHealthStateDataViews();
-
             Assert.AreNotEqual(0, allHealthState.Count, _netiqRepo.RepoOperationStatus.ToJson());
             Console.WriteLine("All Health State Count:" + allHealthState.Count);
 
-            foreach (var netiqHealthStateDataView in allHealthState.Take(10))
+            foreach (var netiqHealthStateDataView in allHealthState)
             {
-
                 Console.WriteLine("{0}:{1} {2}", netiqHealthStateDataView.MachineName,
                     netiqHealthStateDataView.ObjectName, netiqHealthStateDataView.HealthState);
             }
@@ -175,7 +86,7 @@ namespace FsHelper.Netiq.Repository.Tests
         {
             var allPerf = _netiqRepo.GetPerformanceDataViews();
 
-            var urlFilter = new NetiqPerformanceDataFilter()
+            var urlFilter = new NetiqPerformanceDataFilter
             {
                 KSLegend = "url"
             };
@@ -185,11 +96,11 @@ namespace FsHelper.Netiq.Repository.Tests
             Console.WriteLine(urlFilter.ToJsonNullIgnore() + "=" + url.Count);
 
             url.ForEach(f => Console.WriteLine("{0}-{1}:{2}",
-                                                                    f.MachineName,
-                                                                    f.KSLegend,
-                                                                    f.Units));
+                f.MachineName,
+                f.KSLegend,
+                f.Units));
 
-            var pingFilter = new NetiqPerformanceDataFilter()
+            var pingFilter = new NetiqPerformanceDataFilter
             {
                 ModLegend = "pingmachine !response"
             };
@@ -197,11 +108,11 @@ namespace FsHelper.Netiq.Repository.Tests
             Assert.AreNotEqual(0, ping.Count);
             Console.WriteLine(pingFilter.ToJsonNullIgnore() + "=" + ping.Count);
             ping.ForEach(f => Console.WriteLine("{0}-{1}:{2}",
-                                                                    f.MachineName,
-                                                                    f.KSLegend,
-                                                                    f.Units));
+                f.MachineName,
+                f.KSLegend,
+                f.Units));
 
-            var updownFilter = new NetiqPerformanceDataFilter()
+            var updownFilter = new NetiqPerformanceDataFilter
             {
                 Units = "up-down"
             };
@@ -210,10 +121,9 @@ namespace FsHelper.Netiq.Repository.Tests
             Assert.AreNotEqual(0, updown.Count);
             Console.WriteLine(updownFilter.ToJsonNullIgnore() + "=" + updown.Count);
             updown.ForEach(f => Console.WriteLine("{0}-{1}:{2}",
-                                                                    f.MachineName,
-                                                                    f.KSLegend,
-                                                                    f.Units));
-
+                f.MachineName,
+                f.KSLegend,
+                f.Units));
         }
 
         [TestMethod]
@@ -275,24 +185,23 @@ namespace FsHelper.Netiq.Repository.Tests
         public void CheckBitwiseTest()
         {
             var checklist = new List<int>
-                                {
-                                    268451846,
-                                    268435462,
-                                    0,
-                                    -1879048124,
-                                    268435462,
-                                    335544320,
-                                    268435460,
-                                    335548416,
-                                    -1711259644,
-                                    -1879048192,
-                                    268451908,
-                                    268435524,
-                                    402653184,
-                                    268435456,
-                                    1073741824,
-
-                                };
+            {
+                268451846,
+                268435462,
+                0,
+                -1879048124,
+                268435462,
+                335544320,
+                268435460,
+                335548416,
+                -1711259644,
+                -1879048192,
+                268451908,
+                268435524,
+                402653184,
+                268435456,
+                1073741824
+            };
             foreach (var i in checklist)
             {
                 CheckMaintenanceMode(i);
@@ -329,16 +238,15 @@ namespace FsHelper.Netiq.Repository.Tests
             //                  FormatBytes(bytes3), restored);
         }
 
-        private static string FormatBytes(Byte[] bytes)
+        private static string FormatBytes(byte[] bytes)
         {
-            string value = "";
+            var value = "";
             foreach (var byt in bytes)
             {
-                value += String.Format("{0:X2} ", byt);
+                value += string.Format("{0:X2} ", byt);
             }
 
             return value;
         }
-
     }
 }

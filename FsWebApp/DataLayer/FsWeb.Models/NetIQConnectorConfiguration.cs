@@ -7,9 +7,8 @@ using Foreshow.Helper;
 
 namespace FsWeb.Models
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -28,6 +27,12 @@ namespace FsWeb.Models
         private string _netiqDbPassword;
         private string _netiqDbUsername;
         private double _outedateHours;
+
+        [NotMapped] public DateTime LastAlertUpdateTime = DateTime.MinValue;
+
+        [NotMapped] public DateTime LastHealthStateUpdateTime = DateTime.MinValue;
+
+        [NotMapped] public DateTime LastPerformanceUpdateTime = DateTime.MinValue;
 
         [Key]
         public int Id { get; set; }
@@ -81,6 +86,7 @@ namespace FsWeb.Models
                 SetPropertyField("CacheFolder", ref _cacheFolder, value);
             }
         }
+
         [NotMapped]
         public virtual bool IsComplete
         {
@@ -122,17 +128,27 @@ namespace FsWeb.Models
             set { SetPropertyField("CollectPerformance", ref _collectPerformance, value); }
         }
 
+        //[NotMapped]
+        //public bool IsUpdatingPerformance = false;
+
+
         public bool CollectHealthState
         {
             get { return _collectHealthState; }
             set { SetPropertyField("CollectHealthState", ref _collectHealthState, value); }
         }
 
+        //[NotMapped]
+        //public bool IsUpdatingHealthState = false;
+
         public bool CollectAlert
         {
             get { return _collectAlert; }
             set { SetPropertyField("CollectAlert", ref _collectAlert, value); }
         }
+
+        //[NotMapped]
+        //public bool IsUpdatingAlert = false;
 
         [NotMapped]
         public DateTime LastUpdateTime
@@ -149,6 +165,8 @@ namespace FsWeb.Models
 
         [NotMapped]
         public DateTime CacheStatusTime { get; set; }
+        [NotMapped]
+        public string StatusOperationMessage { get; set; }
 
         [NotMapped]
         public int NumberOfPerformance { get; set; }
@@ -158,6 +176,8 @@ namespace FsWeb.Models
 
         [NotMapped]
         public DateTime CachePerformanceTime { get; set; }
+        [NotMapped]
+        public string PerformanceOperationMessage { get; set; }
 
         [NotMapped]
         public int NumberOfAlert { get; set; }
@@ -167,6 +187,8 @@ namespace FsWeb.Models
 
         [NotMapped]
         public DateTime CacheAlertTime { get; set; }
+        [NotMapped]
+        public string AlertOperationMessage { get; set; }
 
         [NotMapped]
         public int NumberOfRetry { get; set; }
