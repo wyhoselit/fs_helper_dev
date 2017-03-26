@@ -242,7 +242,8 @@ namespace FsWeb.Repository
                         _cacheData.GetOrUpdateRuntimeData(() => returnData,
                             c.ConfigId() + ".AllHealthState");
 
-                        SaveNetiqHealthStateSqLite(c,
+                        SaveFsDbHealthStateSqLite(c.ConfigId(),
+                            c.CacheRepoTime(),
                             returnData
                             );
                     }

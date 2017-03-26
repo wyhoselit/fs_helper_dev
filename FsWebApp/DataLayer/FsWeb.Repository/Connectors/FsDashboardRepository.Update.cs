@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using System.Timers;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
+using FsDashboard.Model;
 
 namespace FsWeb.Repository
 {
@@ -235,6 +236,33 @@ namespace FsWeb.Repository
             }
         }
 
+        public FsDbHealthStateList SaveFsDbHealthStateSqLite(string configId,
+            TimeSpan cacheRepoTime,
+            FsDbHealthStateList data)
+        {
+            if (data == null)
+            {
+                return new FsDbHealthStateList();
+            }
+            return _sqLiteCache.GetOrSet(() => data
+                , configId + ".AllHealthstate"
+                , cacheRepoTime
+                );
+        }
+
+        public FsDbPerformanceList SaveFsDbPerformanceList(string configId,
+            TimeSpan cacheRepoTime,
+            FsDbPerformanceList data)
+        {
+            if (data == null)
+            {
+                return new FsDbPerformanceList();
+            }
+            return _sqLiteCache.GetOrSet(() => data
+                , configId + ".AllPerformance"
+                , cacheRepoTime
+                );
+        }
         #endregion
     }
 }

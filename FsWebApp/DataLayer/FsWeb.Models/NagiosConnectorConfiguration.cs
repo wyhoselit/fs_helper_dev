@@ -176,15 +176,21 @@
             }
         }
 
-        [JsonIgnore]
-        public virtual string ConfigId
-        {
-            get
-            {
-                return "{0}-{1}-{2}-{3}".FormatString(MysqlServer, MysqlPort, MysqlDatabase, MysqlUsername);
-            }
-        }
+        //[JsonIgnore]
+        //public virtual string ConfigId
+        //{
+        //    get
+        //    {
+        //        return "{0}-{1}-{2}-{3}".FormatString(MysqlServer, MysqlPort, MysqlDatabase, MysqlUsername);
+        //    }
+        //}
 
+        public virtual string ConfigId()
+        {
+            
+                return "{0}-{1}-{2}-{3}".FormatString(MysqlServer, MysqlPort, MysqlDatabase, MysqlUsername);
+            
+        }
         #region PropertyChanged
 
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)

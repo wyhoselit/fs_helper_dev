@@ -7,7 +7,6 @@ using Foreshow.Helper;
 using FsDashboard.Model;
 using FsWeb.Models;
 using FsWeb.Repository.Scom.Helpers;
-using FSHelper.Repo.SqLite;
 using FSHelper.Scom.Model;
 using FSHelper.Scom.Repository;
 
@@ -16,7 +15,8 @@ namespace FsWeb.Repository
     public partial class FsDashboardRepository
     {
         private readonly ConcurrentDictionary<string, bool> _scomPerfRunning =
-           new ConcurrentDictionary<string, bool>();
+            new ConcurrentDictionary<string, bool>();
+
         public async Task<FsDbPerformanceList> GetAllScomPerformanceAsync()
         {
             var perfList = new FsDbPerformanceList();
@@ -30,7 +30,7 @@ namespace FsWeb.Repository
                 new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
                 c =>
                 {
-                    var data = GetScomPerformanceFromRuntime(c) ??new FsDbPerformanceList();
+                    var data = GetScomPerformanceFromRuntime(c) ?? new FsDbPerformanceList();
                     lock (perfList)
                     {
                         perfList.AddRange(data);
@@ -54,7 +54,7 @@ namespace FsWeb.Repository
         private FsDbPerformanceList GetScomPerformanceFromSqLite(ScomConnectorConfiguration config)
         {
             var data = new FsDbPerformanceList();
-           
+
             if (_configuration.AutoUpdateCache)
             {
                 Logger.Debug("GetScomPerformanceFromSqLite: GetLast");
@@ -69,10 +69,7 @@ namespace FsWeb.Repository
 
         public FsDbPerformanceList UpdateScomPerformanceSqLite(ScomConnectorConfiguration config)
         {
-            return _sqLiteCache.GetOrSet(() =>
-            {
-                return GetScomFsDbPerformanceList(config);
-            }
+            return _sqLiteCache.GetOrSet(() => { return GetScomFsDbPerformanceList(config); }
                 , config.ConfigId() + ".AllPerformance"
                 , config.CacheRepoTime()
                 );
@@ -85,6 +82,7 @@ namespace FsWeb.Repository
                 , config.CacheRepoTime()
                 );
         }
+
         public FsDbPerformanceList GetScomFsDbPerformanceList(ScomConnectorConfiguration config)
         {
             var lastData = new FsDbPerformanceList();
@@ -130,7 +128,6 @@ namespace FsWeb.Repository
             //Logger.Debug($"UpdateScomPerformanceSqLite: Update: {config.ConfigId() + "UpdateScomPerformanceSqLite"}");
             try
             {
-
                 _scomPerfRunning.TryAdd(config.ConfigId(), true);
                 var scomConfig = config.ToScomConfiguration();
                 using (var repo = new ScomRepository(scomConfig))
@@ -141,7 +138,7 @@ namespace FsWeb.Repository
 
                     var filters = new List<ScomPerformanceDataFilter>();
 
-                    var repoData =  repo.GetPerformanceDataViewsAsync(filters).Result;
+                    var repoData = repo.GetPerformanceDataViewsAsync(filters).Result;
                     var scomData = repoData?.ToFsDbPerformanceList(scomConfig);
 
                     config.LastUpdateTime = DateTime.Now;
@@ -211,7 +208,7 @@ namespace FsWeb.Repository
                 .GetAllScomConnectorConfigurations()
                 .Where(w => w.Active
                             && w.CollectPerformance
-                             && w.CachePerformanceTime <= DateTime.Now
+                            && w.CachePerformanceTime <= DateTime.Now
                             && (
                                 w.NumberOfRetry < 30
                                 || DateTime.Now.Subtract(w.LastUpdateTime).TotalMinutes >= 5 //wait 5min and try again
@@ -219,10 +216,11 @@ namespace FsWeb.Repository
                 )
                 .ToList();
             await Task.Run(() => Parallel.ForEach(allConnectors,
-                new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
-                c => { 
+                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                c =>
+                {
                     //update Runtime.//update Runtime data.
-                var returnData = GetScomFsDbPerformanceList(c);
+                    var returnData = GetScomFsDbPerformanceList(c);
                     if (returnData != null && returnData.Any())
                     {
                         _cacheData.GetOrUpdateRuntimeData(() => returnData,

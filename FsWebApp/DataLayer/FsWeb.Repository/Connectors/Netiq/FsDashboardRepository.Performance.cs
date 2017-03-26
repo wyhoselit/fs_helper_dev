@@ -42,7 +42,7 @@ namespace FsWeb.Repository
 
         private FsDbPerformanceList GetNetiqPerformanceFromRuntime(NetiqConnectorConfiguration config)
         {
-           if (_configuration.AutoUpdateCache)
+            if (_configuration.AutoUpdateCache)
             {
                 return _cacheData.GetOrSetRuntimeData(() => GetNetiqFsDbPerformanceList(config),
                     config.ConfigId() + ".AllPerformance");
@@ -53,18 +53,15 @@ namespace FsWeb.Repository
 
         private FsDbPerformanceList GetNetiqPerformanceFromSqLite(NetiqConnectorConfiguration config)
         {
-            var data = new FsDbPerformanceList();
-            
             if (_configuration.AutoUpdateCache)
             {
                 Logger.Debug("GetNetIQPerformanceFromSqLite: GetLast");
-                var cacheData = _sqLiteCache.GetLast(() => { return UpdateNetiqPerformanceSqLite(config); }
+                return _sqLiteCache.GetLast(() => { return UpdateNetiqPerformanceSqLite(config); }
                     , config.ConfigId() + "AllPerformance"
-                    );
-                return cacheData ?? data;
+                    ) ?? new FsDbPerformanceList();
             }
 
-            return UpdateNetiqPerformanceSqLite(config);
+            return UpdateNetiqPerformanceSqLite(config) ?? new FsDbPerformanceList();
         }
 
         public FsDbPerformanceList UpdateNetiqPerformanceSqLite(NetiqConnectorConfiguration config)
@@ -80,12 +77,13 @@ namespace FsWeb.Repository
                 );
         }
 
-        public FsDbPerformanceList SaveNetiqPerformanceSqLite(NetiqConnectorConfiguration config, FsDbPerformanceList data)
+        public FsDbPerformanceList SaveNetiqPerformanceSqLite(NetiqConnectorConfiguration config,
+            FsDbPerformanceList data)
         {
             return _sqLiteCache.GetOrSet(() => data
                 , config.ConfigId() + ".AllPerformance"
                 , config.CacheRepoTime()
-                );
+                ) ?? new FsDbPerformanceList();
         }
 
         public FsDbPerformanceList GetNetiqFsDbPerformanceList(NetiqConnectorConfiguration config)
@@ -102,7 +100,7 @@ namespace FsWeb.Repository
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
                 return lastData;
             }
-           
+
             try
             {
                 if (_netiqPerfRunning.ContainsKey(config.ConfigId()) ||
@@ -142,8 +140,9 @@ namespace FsWeb.Repository
 
                     config.CachePerformanceTime = DateTime.Now.Add(netiqConfig.CacheDatabaseTime);
 
-                    var repoData =repo.GetPerformanceDataViewsAsync(filters).Result;
-                    var repoHealthData =repo.GetHealthStateDataViewsAsync(new List<NetiqHealthStateDataFilter>()).Result;
+                    var repoData = repo.GetPerformanceDataViewsAsync(filters).Result;
+                    var repoHealthData =
+                        repo.GetHealthStateDataViewsAsync(new List<NetiqHealthStateDataFilter>()).Result;
 
                     var fsData = repoData?.ToFsDbPerformanceList(repoHealthData, netiqConfig);
 
@@ -197,7 +196,7 @@ namespace FsWeb.Repository
             }
             _webAppRepo.UpdateAllConfigurationInMemory(config);
             // get from sqlite;
-            lastData = _sqLiteCache.GetLast(() =>new FsDbPerformanceList()
+            lastData = _sqLiteCache.GetLast(() => new FsDbPerformanceList()
                 , config.ConfigId() + ".AllPerformance"
                 //, config.CacheRepoTime()
                 );
@@ -225,14 +224,15 @@ namespace FsWeb.Repository
                 {
                     //update Runtime.//update Runtime data.
                     var returnData = GetNetiqFsDbPerformanceList(c);
-                    if(returnData != null && returnData.Any())
+                    if (returnData != null && returnData.Any())
                     {
                         _cacheData.GetOrUpdateRuntimeData(() => returnData,
                             c.ConfigId() + ".AllPerformance");
                         //save it to sqlite.
-                        SaveNetiqPerformanceSqLite(c, returnData);
+                        SaveFsDbPerformanceList(c.ConfigId(),
+                            c.CacheRepoTime()
+                            , returnData);
                     }
-                   
                 }));
         }
     }

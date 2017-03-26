@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -13,6 +14,9 @@ namespace FsWeb.Repository
 {
     public partial class FsDashboardRepository
     {
+        private readonly ConcurrentDictionary<string, bool> _nagiosPerfRunning =
+            new ConcurrentDictionary<string, bool>();
+
         public async Task<FsDbPerformanceList> GetAllNagiosPerformanceAsync()
         {
             var perfList = new FsDbPerformanceList();
@@ -26,7 +30,7 @@ namespace FsWeb.Repository
                 new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
                 c =>
                 {
-                    var data = GetNagiosPerformanceFromSqLite(c);
+                    var data = GetNagiosPerformanceFromRuntime(c) ?? new FsDbPerformanceList();
                     lock (perfList)
                     {
                         perfList.AddRange(data);
@@ -36,99 +40,156 @@ namespace FsWeb.Repository
             return perfList;
         }
 
+        private FsDbPerformanceList GetNagiosPerformanceFromRuntime(NagiosConnectorConfiguration config)
+        {
+            if (_configuration.AutoUpdateCache)
+            {
+                return _cacheData.GetOrSetRuntimeData(() => GetNagiosFsDbPerformanceList(config),
+                    config.ConfigId() + ".AllPerformance");
+            }
+            return _cacheData.GetOrUpdateRuntimeData(() => GetNagiosFsDbPerformanceList(config),
+                config.ConfigId() + ".AllPerformance");
+        }
+
         private FsDbPerformanceList GetNagiosPerformanceFromSqLite(NagiosConnectorConfiguration config)
         {
-            var data = new FsDbPerformanceList();
+            if (_configuration.AutoUpdateCache)
+            {
+                Logger.Debug("GetNagiosPerformanceFromSqLite: GetLast");
+                return _sqLiteCache.GetLast(() => { return UpdateNagiosPerformanceSqLite(config); }
+                    , config.ConfigId() + ".AllPerformance"
+                    ) ?? new FsDbPerformanceList();
+            }
+
+            return UpdateNagiosPerformanceSqLite(config) ?? new FsDbPerformanceList();
+        }
+
+        public FsDbPerformanceList UpdateNagiosPerformanceSqLite(NagiosConnectorConfiguration config)
+        {
+            return _sqLiteCache.GetOrSet(() => { return GetNagiosFsDbPerformanceList(config); }
+                , config.ConfigId() + ".AllPerformance"
+                , config.CacheRepoTime()
+                ) ?? new FsDbPerformanceList();
+        }
+
+        public FsDbPerformanceList SaveNagiosPerformanceSqLite(NagiosConnectorConfiguration config,
+            FsDbPerformanceList data)
+        {
+            return _sqLiteCache.GetOrSet(() => data
+                , config.ConfigId() + ".AllPerformance"
+                , config.CacheRepoTime()
+                ) ?? new FsDbPerformanceList();
+        }
+
+        public FsDbPerformanceList GetNagiosFsDbPerformanceList(NagiosConnectorConfiguration config)
+        {
+            var lastData = new FsDbPerformanceList();
             if (!config.IsComplete())
             {
-                Logger.Info("GetNagiosPerformanceFromSqLite: Config not Complete:" + config.ConfigId);
+                Logger.Info("GetNagiosFsDbPerformanceList: Config not Complete:" + config.ConfigId());
                 config.NumberOfStatus = 0;
                 config.CacheStatusTime = DateTime.Now;
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
                 config.NumberOfRetry++;
                 _webAppRepo.UpdateAllConfigurationInMemory(config);
-                return data;
+                return lastData;
             }
-            var fsdbConfig = _webAppRepo.GetFsDashboardConfig();
-            var autoUpdateCache = (fsdbConfig.ContainsKey("AutoUpdateCache")
-                                   && fsdbConfig["AutoUpdateCache"].Convert<bool>());
-            if (autoUpdateCache)
+
+            try
             {
-                Logger.Debug("GetNagiosPerformanceFromSqLite: GetLast");
-                var cacheData = _sqLiteCache.GetLast(() => { return UpdateNagiosPerformanceSqLite(config); }
-                    , config.ConfigId + "UpdateNagiosPerformanceSqLite"
+                if (_nagiosPerfRunning.ContainsKey(config.ConfigId()) ||
+                    config.CachePerformanceTime > DateTime.Now)
+                {
+                    //Logger.Debug($"GetNetiqFsDbPerformanceList: return from Runtime. CacheTime:{config.CachePerformanceTime}");
+                    //already running return runtime data. or in cachetime.
+                    var data = _cacheData.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance");
+
+                    Logger.Debug($"GetNagiosFsDbPerformanceList -GetRuntimeData: {config.ConfigId()}: {data.Count} ");
+                    return data;
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"GetNagiosFsDbPerformanceList: GetRuntimeData Error?", exp);
+                lastData = _sqLiteCache.GetLast(() =>
+                    new FsDbPerformanceList()
+                    , config.ConfigId() + ".AllPerformance"
+                    //, config.CacheRepoTime()
                     );
-                return cacheData ?? data;
+
+                Logger.Info($"GetNagiosFsDbPerformanceList: No Data Get from sqLite. #{lastData?.Count}");
+                return lastData;
             }
-
-            return UpdateNagiosPerformanceSqLite(config);
-        }
-
-        public FsDbPerformanceList UpdateNagiosPerformanceSqLite(NagiosConnectorConfiguration config)
-        {
-            return _sqLiteCache.GetOrSet(() =>
+            //Logger.Debug(
+            //    $"UpdateNagiosPerformanceSqLite: Update: {config.ConfigId + "UpdateNagiosPerformanceSqLite"}");
+            try
             {
-                //Logger.Debug(
-                //    $"UpdateNagiosPerformanceSqLite: Update: {config.ConfigId + "UpdateNagiosPerformanceSqLite"}");
-                try
+                _nagiosPerfRunning.TryAdd(config.ConfigId(), true);
+                var nagiosConfig = config.ToNagiosConfiguration();
+                using (var repo = new NagiosRepository(nagiosConfig))
                 {
-                    var nagiosConfig = config.ToNagiosConfiguration();
-                    using (var repo = new NagiosRepository(nagiosConfig))
-                    {
-                        //get Default Filter
-                        var filters = new List<NagiosServiceStateFilter>();
-                        var repoData = repo.GetPerformanceRawViews(filters);
+                    config.CachePerformanceTime = DateTime.Now.Add(nagiosConfig.CacheDatabaseTime);
+                    //get Default Filter
+                    var filters = new List<NagiosServiceStateFilter>();
+                    var repoData = repo.GetPerformanceRawViews(filters);
 
-                        var fsData = repoData?.ToFsDbPerformanceList(nagiosConfig);
-
-                        config.CachePerformanceTime = DateTime.Now.Add(nagiosConfig.CacheDatabaseTime);
-                        config.LastUpdateTime = DateTime.Now;
-
-                        if (fsData != null && fsData.Any())
-                        {
-                            config.NumberOfPerformance = fsData.Count;
-                            config.LastPerformanceTime = fsData.Max(m => m.ModificationTime);
-                            config.NumberOfRetry = 0;
-                            config.CanConnect = true;
-                            config.Message = repo.RepoOperationStatus.Message;
-                            config.ExceptionMessage =
-                                repo.RepoOperationStatus.ExceptionMessage.Add(
-                                    repo.RepoOperationStatus.ExceptionInnerMessage);
-                            _webAppRepo.UpdateAllConfigurationInMemory(config);
-                            Logger.Debug(
-                                $"UpdateNagiosPerformanceSqLite: {config.ConfigId} Return {fsData.Count} cacheUntil: {config.CachePerformanceTime}");
-                            return fsData;
-                        }
-                        config.NumberOfPerformance = 0;
-                        config.Message = "No Data Return.";
-                        config.NumberOfRetry++;
-                        Logger.Warn($"UpdateNagiosPerformanceSqLite: no data: {config.ConfigId} \n" +
-                                    $" {repo.RepoOperationStatus.ToJson()}");
-                        config.Message = repo.RepoOperationStatus.Message;
-                        config.ExceptionMessage =
-                            repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
-                        Logger.Debug(
-                            $"UpdateNagiosPerformanceSqLite: From {config.ConfigId}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
-                    }
-                }
-                catch (Exception exp)
-                {
+                    var fsData = repoData?.ToFsDbPerformanceList(nagiosConfig);
                     config.LastUpdateTime = DateTime.Now;
-                    config.NumberOfStatus = 0;
-                    config.CanConnect = false;
-                    config.NumberOfRetry++;
-                    config.Message = "Exception: " + exp.Message;
-                    config.ExceptionMessage = exp.InnerException?.Message;
 
-                    Logger.Error("UpdateNagiosPerformanceSqLite: Error." + config.ConfigId, exp);
+                    if (fsData != null && fsData.Any())
+                    {
+                        config.NumberOfPerformance = fsData.Count;
+                        config.LastPerformanceTime = fsData.Max(m => m.ModificationTime);
+                        config.NumberOfRetry = 0;
+                        config.CanConnect = true;
+                        config.PerformanceOperationMessage = repo.RepoOperationStatus.Message;
+                        config.ExceptionMessage =
+                            repo.RepoOperationStatus.ExceptionMessage.Add(
+                                repo.RepoOperationStatus.ExceptionInnerMessage);
+                        _webAppRepo.UpdateAllConfigurationInMemory(config);
+                        Logger.Debug(
+                            $"GetNagiosFsDbPerformanceList: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CachePerformanceTime}");
+                        return fsData;
+                    }
+                    config.NumberOfPerformance = 0;
+                    config.PerformanceOperationMessage = "No Data Return.";
+                    config.NumberOfRetry++;
+                    Logger.Warn($"GetNagiosFsDbPerformanceList: no data: {config.ConfigId()} \n" +
+                                $" {repo.RepoOperationStatus.ToJson()}");
+                    config.PerformanceOperationMessage = repo.RepoOperationStatus.Message;
+                    config.ExceptionMessage =
+                        repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
+                    Logger.Debug(
+                        $"GetNagiosFsDbPerformanceList: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
                 }
-                _webAppRepo.UpdateAllConfigurationInMemory(config);
-                return null;
             }
-                , config.ConfigId + "UpdateNagiosPerformanceSqLite"
-                , config.CacheRepoTime()
+            catch (Exception exp)
+            {
+                config.LastUpdateTime = DateTime.Now;
+                config.NumberOfStatus = 0;
+                config.CanConnect = false;
+                config.NumberOfRetry++;
+                config.PerformanceOperationMessage = "Exception: " + exp.Message;
+                config.ExceptionMessage = exp.InnerException?.Message;
+
+                Logger.Error("GetNagiosFsDbPerformanceList: Error." + config.ConfigId(), exp);
+            }
+            finally
+            {
+                bool running;
+                _nagiosPerfRunning.TryRemove(config.ConfigId(), out running);
+            }
+            _webAppRepo.UpdateAllConfigurationInMemory(config);
+
+            // get from sqlite;
+            lastData = _sqLiteCache.GetLast(() => new FsDbPerformanceList()
+                , config.ConfigId() + ".AllPerformance"
+                //, config.CacheRepoTime()
                 );
+
+            Logger.Info($"GetNagiosFsDbPerformanceList: No Data Get from sqLite. #{lastData?.Count}");
+            return lastData;
         }
 
         public async Task UpdateAllNagiosPerformanceAsync()
@@ -138,6 +199,7 @@ namespace FsWeb.Repository
                 .GetAllNagiosConfigs()
                 .Where(w => w.Active
                             && w.CollectPerformance
+                            && w.CachePerformanceTime <= DateTime.Now
                             && (
                                 w.NumberOfRetry < 30
                                 || DateTime.Now.Subtract(w.LastUpdateTime).TotalMinutes >= 5 //wait 5min and try again
@@ -146,7 +208,20 @@ namespace FsWeb.Repository
                 .ToList();
             await Task.Run(() => Parallel.ForEach(allConnectors,
                 new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
-                c => { UpdateNagiosPerformanceSqLite(c); }));
+                c =>
+                {
+                    //update Runtime.//update Runtime data.
+                    var returnData = GetNagiosFsDbPerformanceList(c);
+                    if (returnData != null && returnData.Any())
+                    {
+                        _cacheData.GetOrUpdateRuntimeData(() => returnData,
+                            c.ConfigId() + ".AllPerformance");
+                        //save it to sqlite.
+                        SaveFsDbPerformanceList(c.ConfigId(),
+                            c.CacheRepoTime(),
+                            returnData);
+                    }
+                }));
         }
     }
 }

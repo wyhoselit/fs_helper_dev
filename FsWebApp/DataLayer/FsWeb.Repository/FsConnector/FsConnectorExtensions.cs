@@ -116,7 +116,7 @@ namespace FsWeb.Repository.FsConnector
 
             return new FsConnectorInfo
             {
-                ConnectorId = config.ConfigId,
+                ConnectorId = config.ConfigId(),
                 Connector = "nagios",
                 Id = config.Id,
                 LastUpdateTime = config.LastUpdateTime.ToLocalTime(),
