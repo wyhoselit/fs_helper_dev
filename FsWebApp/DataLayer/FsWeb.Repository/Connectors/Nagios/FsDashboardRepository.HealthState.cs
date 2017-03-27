@@ -26,16 +26,24 @@ namespace FsWeb.Repository
                             && w.CollectHealthState
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors,
-                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+            try
+            {
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+                //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
                 c =>
                 {
-                    var data = GetNagiosHealthStateFromRuntime(c)?? new FsDbHealthStateList();
+                    var data = GetNagiosHealthStateFromRuntime(c) ?? new FsDbHealthStateList();
                     lock (healthStateList)
                     {
                         healthStateList.AddRange(data);
                     }
                 }));
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllNagiosHealthStateAsync: Error", exp);
+            }
+            
 
             return healthStateList;
         }
@@ -45,8 +53,13 @@ namespace FsWeb.Repository
 
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetOrSetRuntimeData(() => GetNagiosFsDbHealthStateList(config),
-                    config.ConfigId() + ".AllHealthState");
+                return _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState")??
+                    _sqLiteCache.GetLast<FsDbHealthStateList>(
+                    config.ConfigId() + ".AllHealthState"
+                    );
+
+                //return _cacheData.GetOrSetRuntimeData(() => GetNagiosFsDbHealthStateList(config),
+                //    config.ConfigId() + ".AllHealthState");
             }
             return _cacheData.GetOrUpdateRuntimeData(() => GetNagiosHealthStateFromRuntime(config),
                 config.ConfigId() + ".AllHealthState");
@@ -98,9 +111,12 @@ namespace FsWeb.Repository
                 {
                     Logger.Debug($"GetNagiosFsDbHealthStateList: return from Runtime. CacheTime:{config.CacheStatusTime}");
                     //already running return runtime data. or in cachetime.
-                    var data = _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState");
+                    //var data = _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState")??
+                    var data =  _sqLiteCache.GetLast(() => new FsDbHealthStateList(),
+                    config.ConfigId() + ".AllHealthState"
+                    );
 
-                    Logger.Debug($"GetNagiosFsDbHealthStateList -GetRuntimeData: {config.ConfigId()}: {data.Count} ");
+                    Logger.Debug($"GetNagiosFsDbHealthStateList - GetlastData: {config.ConfigId()}: {data?.Count} ");
                     return data;
                 }
             }
@@ -140,7 +156,8 @@ namespace FsWeb.Repository
                         config.LastStatusTime = fsData.Max(m => m.ModificationTime);
                         config.NumberOfRetry = 0;
                         config.CanConnect = true;
-                        config.StatusOperationMessage = repo.RepoOperationStatus.Message;
+                        config.StatusOperationMessage = repo.RepoOperationStatus.Message
+                            + $"Cache Until: {config.CacheStatusTime.ToString("MM/dd HH:mm:ss")}\n";
                         config.ExceptionMessage =
                             repo.RepoOperationStatus.ExceptionMessage.Add(
                                 repo.RepoOperationStatus.ExceptionInnerMessage);
@@ -150,6 +167,7 @@ namespace FsWeb.Repository
                             $"UpdateNagiosHealthStateSqLite: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
                         return fsData;
                     }
+                    config.CacheStatusTime = DateTime.Now.AddSeconds(20);
                     config.NumberOfStatus = 0;
                     config.StatusOperationMessage = "No Data Return.";
                     config.NumberOfRetry++;
@@ -165,6 +183,7 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
+                config.CacheStatusTime = DateTime.Now.AddSeconds(20);
                 config.LastUpdateTime = DateTime.Now;
                 config.NumberOfStatus = 0;
                 config.CanConnect = false;
@@ -200,21 +219,29 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors,
-                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel}
-                , c => {
+            try
+            {
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+                //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                c => {
                     var returnData = GetNagiosFsDbHealthStateList(c);
                     if (returnData != null && returnData.Any())
                     {
                         _cacheData.GetOrUpdateRuntimeData(() => returnData,
-                            c.ConfigId() + ".AllHealthState");
+                             c.ConfigId() + ".AllHealthState");
 
                         SaveFsDbHealthStateSqLite(
-                            c.ConfigId(), 
-                            c.CacheRepoTime(), 
-                            returnData);
+                             c.ConfigId(),
+                             c.CacheRepoTime(),
+                             returnData);
                     }
                 }));
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateAllNagiosHealthStateAsync: Error", exp);
+            }
+           
         }
     }
 }

@@ -66,7 +66,7 @@ namespace FsWeb.WebApp.Modules
                         if (perfView == null || !perfView.Any())
                         {
                             dataItem.Value = new List<FsPerformanceView>();
-                            Logger.WarnFormat("/sdata/performance/topNPerfView: no data.\nFitler{0}", filter.ToJson());
+                            Logger.WarnFormat("/sdata/performance/topNPerfView: no data.\nFitler{0}", filter.ToJsonNullIgnore());
                             return Response.AsJson(dataItem, HttpStatusCode.Accepted);
                         }
 

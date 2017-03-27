@@ -99,7 +99,7 @@ namespace FsHelper.Twm.Repository
                 var dcmssetting = GetAllDcmsSettings().Where(w => w.Active)
                  .ToList();
                 Parallel.ForEach(dcmssetting,
-                new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
+                //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
                 t =>
                 {
                     var contacts = GetDcmsContacts(t);

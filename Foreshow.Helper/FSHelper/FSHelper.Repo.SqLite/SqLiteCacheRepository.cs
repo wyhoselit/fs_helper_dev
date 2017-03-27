@@ -32,9 +32,9 @@ namespace FSHelper.Repo.SqLite
         /// <summary>
         ///     The cache lock object.
         /// </summary>
-        private static readonly object CacheLockObject = new object();
+        private readonly object CacheLockObject = new object();
 
-        private static readonly object SaveLock = new object();
+        private readonly object SaveLock = new object();
         private readonly List<string> currentFunc = new List<string>();
 
         /// <summary>
@@ -180,19 +180,6 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
-        public List<CacheHistory> UpdateAllCacheHistories()
-        {
-            try
-            {
-                return _cacheData.GetOrUpdateRuntimeData(() => DataContext.CacheHistory.ToList(), "GetAllCacheHistories");
-
-            }
-            catch (Exception exp)
-            {
-                Logger.Error($"UpdateAllCacheHistories: Error", exp);
-            }
-           return new List<CacheHistory>();
-        }
         /// <summary>
         ///     The get all cache histories.
         /// </summary>
@@ -209,7 +196,11 @@ namespace FSHelper.Repo.SqLite
             try
             {
                 //Logger.Info($"GetAllCacheHistories: Db State {DataContext.Database.Connection.State}");
-                return  _cacheData.GetOrSetRuntimeData(() => DataContext.CacheHistory.ToList(), "GetAllCacheHistories");
+
+                return _cacheData.GetRuntimeData<List<CacheHistory>>("GetAllCacheHistories") 
+                            ??_cacheData.GetOrSetRuntimeData(
+                                () => DataContext.CacheHistory.ToList(),
+                                "GetAllCacheHistories");
 
                 //lock (currentFunc)
                 //{
@@ -456,6 +447,26 @@ namespace FSHelper.Repo.SqLite
             }
         }
 
+        public T GetLast<T>(object dependsOn) where T : class, new()
+        {
+            var cacheKey = GetCacheKey(dependsOn);
+
+            return GetLastCacheData<T>(cacheKey);
+        }
+
+        public List<CacheHistory> UpdateAllCacheHistories()
+        {
+            try
+            {
+                return _cacheData.GetOrUpdateRuntimeData(() => DataContext.CacheHistory.ToList(), "GetAllCacheHistories");
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"UpdateAllCacheHistories: Error", exp);
+            }
+            return new List<CacheHistory>();
+        }
+
         public int SaveDbCache()
         {
             try
@@ -469,7 +480,7 @@ namespace FSHelper.Repo.SqLite
                         DataContext.Database.Connection.Open();
                     }
                     //Logger.Info($"SaveDbCache: Db State {DataContext.Database.Connection.State}");
-                   
+
                     var saved = DataContext.SaveChanges();
                     UpdateAllCacheHistories();
                     Logger.DebugFormat("SaveDbCache: # {0} saved. @ {1} ", saved,

@@ -32,9 +32,9 @@ namespace Foreshow.Helper
     {
         //http://stackoverflow.com/questions/343899/how-to-cache-data-in-a-mvc-application/349111#349111
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private static readonly object CacheLockObject = new object();
+        private readonly object CacheLockObject = new object();
 
-        private static readonly ConcurrentDictionary<string, Lazy<object>> _runtimeData =
+        private readonly ConcurrentDictionary<string, Lazy<object>> _runtimeData =
             new ConcurrentDictionary<string, Lazy<object>>(StringComparer.Ordinal);
 
         private readonly MemoryCache _cache;
@@ -356,6 +356,8 @@ namespace Foreshow.Helper
             try
             {
                 var cacheKey = GetCacheKey(dependsOn);
+
+                if (!_runtimeData.ContainsKey(cacheKey)) return null;
 
                 Lazy<object> result;
                 _runtimeData.TryGetValue(cacheKey, out result);

@@ -97,7 +97,6 @@ namespace FsWeb.WebApp.Modules.Api
 
 
                 var perfViews =  fsDbRepo.GetFsPerformanceViews(filter);
-                Logger.Debug($"Api/Get/: perfViews.Filter: {perfViews.Count}/ {filter.ToJson()}");
                 if (!perfViews.Any())
                 {
                     Logger.Debug($"Api/Get/: perfViews.Filter: {perfViews.Count}/ {filter.ToJson()}");

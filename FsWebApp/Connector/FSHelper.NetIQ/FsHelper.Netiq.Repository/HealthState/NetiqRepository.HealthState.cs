@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using FsHelper.Netiq.Model;
 using FsHelper.Netiq.Repository.HealthState;
 using FsHelper.Netiq.Repository.Performance;
@@ -38,9 +40,22 @@ namespace FsHelper.Netiq.Repository
 
         public async Task<NetiqHealthStateDataViews> GetAllHealthSateDataViewsFromCacheAsync()
         {
+            var queryTimer = DateRange.StartFrom(DateTime.Now);
             var stateDataViews = new NetiqHealthStateDataViews();
-            var perfData = await GetAllPerformanceDataViewsFromDbAsync();
-            if (perfData.IsNull()) return stateDataViews;
+            var perfData = await GetAllPerformanceDataViewsFromCache();
+            if (perfData.IsNull())
+            {
+                queryTimer.End = DateTime.Now;
+
+                _repoOperationStatus.Add(
+                    $"{NetiqConfiguration.GetConfigId()}: no Performance data.  [QueryTime:  {queryTimer}]");
+
+                Logger.Info(
+                    $"GetAllHealthSateDataViewsFromCacheAsync: Cannot Get data from db: {NetiqConfiguration.GetConfigId()} " +
+                    $" [QueryTime:  {queryTimer}]: "
+                    + $"outdateSetting: {NetiqConfiguration.OutdateHours} (Unixtime:{NetiqConfiguration.OutdateHours})");
+                return stateDataViews;
+            }
 
             //up-down
             stateDataViews.AddRange(
@@ -82,6 +97,12 @@ namespace FsHelper.Netiq.Repository
                     .ToNetiqHealthStateDataViews()
                 );
 
+            queryTimer.End = DateTime.Now;
+
+            _repoOperationStatus.Add(
+                $"# of HealthState: {stateDataViews.Count} [QueryTime:  {queryTimer}] \n outDates UnixTime: {NetiqConfiguration.OutdateHours}");
+            Logger.Info(
+                $"GetAllHealthSateDataViewsFromCacheAsync: {NetiqConfiguration.GetConfigId()}: # of HealthState: {stateDataViews.Count} [QueryTime:  {queryTimer}]:: outDates UnixTime: {NetiqConfiguration.OutdateHours}");
             return stateDataViews;
         }
 

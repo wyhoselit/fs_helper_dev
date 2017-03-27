@@ -21,16 +21,24 @@ namespace FsWeb.Repository
                             && w.CollectPerformance
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors,
-                new ParallelOptions { MaxDegreeOfParallelism = MaxParallel }, 
-                c =>
+            try
             {
-                var data = GetSiteScopePerformanceFromSqLite(c);
-                lock (perfList)
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+                //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel }, 
+                c =>
                 {
-                    perfList.AddRange(data);
-                }
-            }));
+                    var data = GetSiteScopePerformanceFromSqLite(c);
+                    lock (perfList)
+                    {
+                        perfList.AddRange(data);
+                    }
+                }));
+
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllSiteScopePerformanceAsync: Error", exp);
+            }
 
             return perfList;
         }
@@ -41,7 +49,7 @@ namespace FsWeb.Repository
             if (!config.IsComplete)
             {
                 Logger.Info("GetSiteScopePerformanceFromSqLite: Config not Complete:" + config.ConfigId());
-                config.NumberOfStatus = 0;
+                config.NumberOfPerformance = 0;
                 config.CacheStatusTime = DateTime.Now;
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
@@ -70,6 +78,7 @@ namespace FsWeb.Repository
                 Logger.Debug($"UpdateSitescopePerformanceSqLite: Update: {config.ConfigId() + "UpdateSitescopePerformanceSqLite"}");
                 try
                 {
+                    config.CachePerformanceTime = DateTime.Now.Add(TimeSpan.FromMinutes(config.CacheDatabaseMinute));
                     var sitescopeConfig = config.ToSiteScopeConfiguration();
                     var repo = new SiteScopeRepository(sitescopeConfig);
 
@@ -79,7 +88,6 @@ namespace FsWeb.Repository
 
                     var fsData = repoData?.ToFsDbPerformanceList(config);
 
-                    config.CachePerformanceTime = DateTime.Now.Add(TimeSpan.FromMinutes(config.CacheDatabaseMinute));
                     config.LastUpdateTime = DateTime.Now;
 
                     if (fsData != null && fsData.Any())
@@ -88,28 +96,31 @@ namespace FsWeb.Repository
                         config.LastPerformanceTime = fsData.Max(m => m.ModificationTime);
                         config.NumberOfRetry = 0;
                         config.CanConnect = true;
-                        config.Message = repo.RepoOperationStatus.Message;
+                        config.PerformanceOperationMessage = repo.RepoOperationStatus.Message
+                            + $"Cache Until: {config.CachePerformanceTime.ToString("MM/dd HH:mm:ss")}\n";
                         config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                         _webAppRepo.UpdateAllConfigurationInMemory(config);
                         Logger.Debug(
                             $"UpdateSitescopePerformanceSqLite: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CachePerformanceTime}");
                         return fsData;
                     }
+                    config.CachePerformanceTime = DateTime.Now.AddSeconds(20);
                     config.NumberOfPerformance = 0;
-                    config.Message = "No Data Return.";
+                    config.PerformanceOperationMessage = "No Data Return.";
                     config.NumberOfRetry++;
                     Logger.Warn("UpdateSitescopePerformanceSqLite: no data:" + config.ConfigId());
                     Logger.Warn($"UpdateSitescopePerformanceSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
-                    config.Message = repo.RepoOperationStatus.Message;
+                    config.PerformanceOperationMessage = repo.RepoOperationStatus.Message;
                     config.ExceptionMessage = repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                     Logger.Debug(
-                        $"UpdateSitescopePerformanceSqLite: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
+                        $"UpdateSitescopePerformanceSqLite: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CachePerformanceTime}");
                     
                 }
                 catch (Exception exp)
                 {
+                    config.CachePerformanceTime = DateTime.Now.AddSeconds(20);
                     config.LastUpdateTime = DateTime.Now;
-                    config.NumberOfStatus = 0;
+                    config.NumberOfPerformance = 0;
                     config.CanConnect = false;
                     config.NumberOfRetry++;
                     config.Message = "Exception: " + exp.Message;
@@ -131,15 +142,24 @@ namespace FsWeb.Repository
                 .GetAllSitescopeConnectorConfigurations()
                 .Where(w => w.Active
                             && w.CollectPerformance
+                            && w.CachePerformanceTime <= DateTime.Now
                             && (
                                 w.NumberOfRetry < 30
                                 || DateTime.Now.Subtract(w.LastUpdateTime).TotalMinutes >= 5 //wait 5min and try again
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors,
-                new ParallelOptions { MaxDegreeOfParallelism = MaxParallel }, 
+            try
+            {
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+                //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel }, 
                 c => { UpdateSitescopePerformanceSqLite(c); }));
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateAllSitescopePerformanceAsync Error", exp);
+            }
+            
         }
     }
 }

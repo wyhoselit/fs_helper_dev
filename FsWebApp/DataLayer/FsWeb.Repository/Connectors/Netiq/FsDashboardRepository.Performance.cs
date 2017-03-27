@@ -26,8 +26,10 @@ namespace FsWeb.Repository
                             && w.CollectPerformance
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors,
-                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+            try
+            {
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+                //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
                 c =>
                 {
                     var data = GetNetiqPerformanceFromRuntime(c) ?? new FsDbPerformanceList();
@@ -37,6 +39,12 @@ namespace FsWeb.Repository
                     }
                 }));
 
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllNetiqPerformanceAsync", exp);
+            }
+            
             return perfList;
         }
 
@@ -44,8 +52,8 @@ namespace FsWeb.Repository
         {
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetOrSetRuntimeData(() => GetNetiqFsDbPerformanceList(config),
-                    config.ConfigId() + ".AllPerformance");
+                return _cacheData.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance") ?? _sqLiteCache.GetLast<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance");
+                //return _cacheData.GetOrSetRuntimeData(() => GetNetiqFsDbPerformanceList(config),config.ConfigId() + ".AllPerformance");
             }
             return _cacheData.GetOrUpdateRuntimeData(() => GetNetiqFsDbPerformanceList(config),
                 config.ConfigId() + ".AllPerformance");
@@ -92,7 +100,7 @@ namespace FsWeb.Repository
             if (!config.IsComplete)
             {
                 Logger.Info("GetNetiqFsDbPerformanceList: Config not Complete:" + config.ConfigId());
-                config.NumberOfStatus = 0;
+                config.NumberOfPerformance = 0;
                 config.CacheStatusTime = DateTime.Now;
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
@@ -108,9 +116,14 @@ namespace FsWeb.Repository
                 {
                     //Logger.Debug($"GetNetiqFsDbPerformanceList: return from Runtime. CacheTime:{config.CachePerformanceTime}");
                     //already running return runtime data. or in cachetime.
-                    var data = _cacheData.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance");
+                    //var data = _cacheData.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance")?? 
+                        var data = _sqLiteCache.GetLast(() =>
+                     new FsDbPerformanceList()
+                    , config.ConfigId() + ".AllPerformance"
+                    //, config.CacheRepoTime()
+                    );
 
-                    Logger.Debug($"GetNetiqFsDbPerformanceList -GetRuntimeData: {config.ConfigId()}: {data.Count} ");
+                    Logger.Debug($"GetNetiqFsDbPerformanceList - GetLastdata: {config.ConfigId()}: {data?.Count} ");
                     return data;
                 }
             }
@@ -155,7 +168,8 @@ namespace FsWeb.Repository
                         config.LastPerformanceTime = fsData.Max(m => m.ModificationTime);
                         config.NumberOfRetry = 0;
                         config.CanConnect = true;
-                        config.PerformanceOperationMessage = repo.RepoOperationStatus.Message;
+                        config.PerformanceOperationMessage = repo.RepoOperationStatus.Message
+                            + $"Cache Until: {config.CachePerformanceTime.ToString("MM/dd HH:mm:ss")}\n";
                         config.ExceptionMessage =
                             repo.RepoOperationStatus.ExceptionMessage.Add(
                                 repo.RepoOperationStatus.ExceptionInnerMessage);
@@ -166,6 +180,7 @@ namespace FsWeb.Repository
 
                         return fsData;
                     }
+                    config.CachePerformanceTime = DateTime.Now.AddSeconds(20);
                     config.NumberOfPerformance = 0;
                     config.PerformanceOperationMessage = "No Data Return.";
                     config.NumberOfRetry++;
@@ -180,8 +195,9 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
+                config.CachePerformanceTime = DateTime.Now.AddSeconds(20);
                 config.LastUpdateTime = DateTime.Now;
-                config.NumberOfStatus = 0;
+                config.NumberOfPerformance = 0;
                 config.CanConnect = false;
                 config.NumberOfRetry++;
                 config.PerformanceOperationMessage = "Exception: " + exp.Message;
@@ -218,8 +234,10 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors,
-                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+            try
+            {
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+                //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
                 c =>
                 {
                     //update Runtime.//update Runtime data.
@@ -234,6 +252,12 @@ namespace FsWeb.Repository
                             , returnData);
                     }
                 }));
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateAllNetiqPerformanceAsync: Error", exp);
+            }
+            
         }
     }
 }

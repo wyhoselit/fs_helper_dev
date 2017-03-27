@@ -27,6 +27,7 @@ namespace FSHelper.Repo.SqLite
 
         OperationStatus SaveCacheHistory(object cacheObj);
         T GetLast<T>(Func<T> getItemCallBack, object dependsOn) where T : class, new();
+        T GetLast<T>(object dependsOn) where T : class, new();
         List<CacheInformation> CleanCacheHistory();
         List<CacheInformation> GetCacheInformations();
     }

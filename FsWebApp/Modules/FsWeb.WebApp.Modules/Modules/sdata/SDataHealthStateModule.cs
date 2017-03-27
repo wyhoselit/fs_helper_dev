@@ -142,7 +142,7 @@ namespace FsWeb.WebApp.Modules
                     dataItem.TimeStamp = DateTime.Now;
                     dataItem.Value = analysisView;
 
-                    Logger.WarnFormat("/sdata/healthstate/topNstateAnalysisView: no data.\nFitler{0}", filter.ToJson());
+                    Logger.WarnFormat("/sdata/healthstate/topNstateAnalysisView: no data.\nFitler{0}", filter.ToJsonNullIgnore());
                     return Response.AsJson(dataItem,
                         HttpStatusCode.Accepted);
                 }

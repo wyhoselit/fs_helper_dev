@@ -5,6 +5,7 @@ using System.Reflection;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsHelper.Netiq.Model;
+using FsHelper.Netiq.Model.NetiqDb;
 using FsHelper.Netiq.Repository.Helpers;
 using log4net;
 
@@ -101,10 +102,10 @@ namespace FsHelper.Netiq.Repository.HealthState
             return new NetiqHealthStateDataViews(perfViews.Select(perfView =>
             {
                 //var machineName = perfView.MachineName.GetHost(perfView.ModLegend);
-              
                 return new NetiqHealthStateDataView
                 {
                     DataID = perfView.DataID,
+                    Views = perfView.Views,
                     JobID = perfView.JobID,
                     JobStatus = perfView.JobStatus,
                     JobStatusView = perfView.JobStatusView,

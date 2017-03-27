@@ -23,41 +23,39 @@ namespace FsHelper.Netiq.Repository
         {
             get
             {
-                return _cacheData.GetOrSet(
+                return _cacheData.GetOrSetRuntimeData(
                     () =>
                     {
                         try
                         {
-//1047    3594    33  33  Switch: Switch[172.18.1.210]    798 MNG05 MNG05
-//1047    3735    NULL    3734    AP  1   NULL[TPIntra]
-//1047    3736    NULL    3734    Database    1   NULL[TPIntra]
+                            //1047    3594    33  33  Switch: Switch[172.18.1.210]    798 MNG05 MNG05
+                            //1047    3735    NULL    3734    AP  1   NULL[TPIntra]
+                            //1047    3736    NULL    3734    Database    1   NULL[TPIntra]
                             var views = from vs in DataContext.VViewServer
                                 where vs.MachineObjID != null
                                 join v in DataContext.View on vs.ViewID equals v.ViewID
                                 select new {vViewServer = vs, View = v};
 
-                            return
-                                views.ToList()
-                                    .GroupBy(g => g.vViewServer.ServerObjID)
-                                    .Select(
-                                        t =>
-                                            new NetiqDbServerObjViews
-                                            {
-                                                ServerObjID = t.Key,
-                                                Views = t.Select(s => s.View.Name).JoinFormat(";", "")
-                                            }).ToList();
+                            return views?.ToList()
+                                .GroupBy(g => g.vViewServer.ServerObjID)
+                                .Select(
+                                    t =>
+                                        new NetiqDbServerObjViews
+                                        {
+                                            ServerObjID = t.Key,
+                                            Views = t.Select(s => s.View.Name).JoinFormat(";", "")
+                                        }).ToList();
                         }
                         catch (Exception exp)
                         {
-                            _repoOperationStatus.Add($"GetServerObjectViews DB Error", exp);
+                            _repoOperationStatus.Add($"GetServerObjectViews DB Error: {exp.Message}", exp);
                             Logger.Error($"GetServerObjectViews Db Error: {NetiqConfiguration.ToJsonNullIgnore()}",
                                 exp);
-                            return new List<NetiqDbServerObjViews>();
+                            return null;
                         }
-                    },
-                    "GetServerObjectViews"
-                    + NetiqConfiguration.GetConfigId(),
-                    _cacheTimeSpan);
+                    }
+                    , "GetServerObjectViews." + NetiqConfiguration.GetConfigId()
+                    ) ?? new List<NetiqDbServerObjViews>();
             }
         }
 
@@ -73,39 +71,48 @@ namespace FsHelper.Netiq.Repository
 
         public NetiqPerformanceDataViews GetPerformanceDataViews(List<NetiqPerformanceDataFilter> filters)
         {
-            return _cacheData.GetAsync(
-                async () =>
-                {
-                    var perfDataDb = await GetAllPerformanceDataViewsFromDbAsync();
-                    //  GetAllPerformanceDataViewsFromDb;
-                    //Logger.DebugFormat("Netiq GetPerformanceDataViews {0} Memory Cache Until: {1} ",
-                    //            this.GetType().FullName + filters.ToJsonNullIgnore()
-                    //                + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
-                    //        DateTime.Now.Add(_cacheTimeSpan)
-                    //        );
-                    return filters.Aggregate(perfDataDb, (current, filter) => current.Filter(filter));
-                },
-                "GetPerformanceDataViews" + filters.ToJsonNullIgnore()
-                + NetiqConfiguration.GetConfigId(),
-                _cacheTimeSpan).Result;
+
+            var perfDataDb = GetAllPerformanceDataViewsFromDb;
+
+            return filters.Aggregate(perfDataDb, (current, filter) => current.Filter(filter));
+
+            //return _cacheData.GetAsync(
+            //    () =>
+            //    {
+            //        //  GetAllPerformanceDataViewsFromDb;
+            //        //Logger.DebugFormat("Netiq GetPerformanceDataViews {0} Memory Cache Until: {1} ",
+            //        //            this.GetType().FullName + filters.ToJsonNullIgnore()
+            //        //                + _netiqConfiguration.NetiqDb.ToSqlConnectionString(),
+            //        //        DateTime.Now.Add(_cacheTimeSpan)
+            //        //        );
+            //    },
+            //    "GetPerformanceDataViews" + filters.ToJsonNullIgnore()
+            //    + NetiqConfiguration.GetConfigId(),
+            //    _cacheTimeSpan).Result;
         }
 
         public NetiqPerformanceDataViews GetAllPerformanceDataViewsFromDb
         {
             get
             {
-                return _cacheData.GetAsync(
+                return GetAllPerformanceDataViewsFromCache().Result;
+            }
+        }
+
+        public async Task<NetiqPerformanceDataViews>  GetAllPerformanceDataViewsFromCache()
+        {
+                return await _cacheData.GetAsync(
                     async () => { return await GetAllPerformanceDataViewsFromDbAsync(); },
                     "GetAllPerformanceDataViews" +
                     NetiqConfiguration.GetConfigId(),
-                    _cacheTimeSpan).Result;
-            }
+                    _cacheTimeSpan);
+            
         }
 
         public async Task<NetiqPerformanceDataViews> GetPerformanceDataViewsAsync(
             List<NetiqPerformanceDataFilter> filters)
         {
-            var perfDataDb = await GetAllPerformanceDataViewsFromDbAsync();
+            var perfDataDb = await GetAllPerformanceDataViewsFromCache();
             foreach (var filter in filters)
             {
                 perfDataDb = perfDataDb.Filter(filter);
@@ -191,7 +198,7 @@ namespace FsHelper.Netiq.Repository
 //   at FsHelper.Netiq.Repository.NetiqRepository.<<GetAllPerformanceDataViewsFromDbAsync>b__26_0>d.MoveNext() in E:\Projects\FSHelper.Dev\FsWebApp\Connector\FSHelper.NetIQ\FsHelper.Netiq.Repository\Performance\NetiqRepository.Perf.cs:line 186
 
                     var serverView = GetServerObjectViews?.ToList() ?? new List<NetiqDbServerObjViews>();
-                    ;
+                    
                     perfDataViews = new NetiqPerformanceDataViews(
                         from pdv in perfDataViews
                         from v in serverView.Where(v => v.ServerObjID == pdv.MachineObjID).DefaultIfEmpty()
@@ -204,7 +211,7 @@ namespace FsHelper.Netiq.Repository
                     queryTimer.End = DateTime.Now;
 
                     _repoOperationStatus.Add(
-                        $"# of Performance: {perfDataViews.Count()} [QueryTime:  {queryTimer}] : outDates UnixTime: {NetiqConfiguration.OutdateHours}");
+                        $"# of Performance: {perfDataViews.Count()} [QueryTime:  {queryTimer}] \noutDates UnixTime: {NetiqConfiguration.OutdateHours}");
                     Logger.InfoFormat(
                         "GetAllPerformanceDataViewsFromDbAsync Data From Db {0}. # {1} (outdate: {2} UnixTime:{3}) [QueryTime: {4}]",
                         NetiqConfiguration.GetConfigId(),
@@ -217,11 +224,11 @@ namespace FsHelper.Netiq.Repository
                 queryTimer.End = DateTime.Now;
 
                 _repoOperationStatus.Add(
-                    $"{NetiqConfiguration.GetConfigId()}: no Performance data.  [QueryTime:  {queryTimer}]");
+                    $"{NetiqConfiguration.GetConfigId()}: no Performance data.\n  [QueryTime:  {queryTimer}]");
 
                 Logger.Info(
                     $"GetAllPerformanceDataViewsFromDbAsync: Cannot Get data from db: {NetiqConfiguration.GetConfigId()} " +
-                    $" [QueryTime:  {queryTimer}] "
+                    $" [QueryTime:  {queryTimer}]: "
                     + $"outdateSetting: {NetiqConfiguration.OutdateHours} (Unixtime:{outDateUnixTime})");
                 //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: {querydebug}");
                 //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync: ");

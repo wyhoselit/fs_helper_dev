@@ -21,8 +21,10 @@ namespace FsWeb.Repository
                             && w.CollectAlert
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors,
-                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+            try
+            {
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+                //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
                 c =>
                 {
                     var data = GetScomAlertFromSqLite(c);
@@ -33,6 +35,12 @@ namespace FsWeb.Repository
                     }
                 }));
 
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("GetAllScomAlertAsync: Error", exp);
+            }
+            
             return dataList;
         }
 
@@ -42,7 +50,7 @@ namespace FsWeb.Repository
             if (!config.IsComplete)
             {
                 Logger.Info("GetScomAlertFromSqLite: Config not Complete:" + config.ConfigId());
-                config.NumberOfStatus = 0;
+                config.NumberOfAlert = 0;
                 config.CacheStatusTime = DateTime.Now;
                 config.CanConnect = false;
                 config.Message = "Config not Complete.";
@@ -78,11 +86,12 @@ namespace FsWeb.Repository
                         //get Default Filter
                         //var filters = new List<ScomAlertDataFilter>();
 
-                        var repoData = AsyncHelper.RunSync(() => repo.GetAllAlertDataViewsFromDbAsync());
+                        config.CacheAlertTime = DateTime.Now.Add(scomConfig.CacheDatabaseTime);
+
+                        var repoData = repo.GetAllAlertDataViewsFromDbAsync().Result;
 
                         var fsData = repoData?.ToFsDbAlertList(scomConfig);
 
-                        config.CacheStatusTime = DateTime.Now.Add(scomConfig.CacheDatabaseTime);
                         config.LastUpdateTime = DateTime.Now;
 
                         if (fsData != null && fsData.Any())
@@ -91,7 +100,8 @@ namespace FsWeb.Repository
                             config.LastStatusTime = fsData.Max(m => m.ModificationTime);
                             config.NumberOfRetry = 0;
                             config.CanConnect = true;
-                            config.Message = repo.RepoOperationStatus.Message;
+                            config.Message = repo.RepoOperationStatus.Message
+                            + $"Cache Until: {config.CacheAlertTime.ToString("MM/dd HH:mm:ss")}\n";
                             config.ExceptionMessage =
                                 repo.RepoOperationStatus.ExceptionMessage.Add(
                                     repo.RepoOperationStatus.ExceptionInnerMessage);
@@ -144,9 +154,17 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors,
-                new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
-                c => { UpdateScomAlertSqLite(c); }));
+            try
+            {
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+               //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+               c => { UpdateScomAlertSqLite(c); }));
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateAllScomAlertAsync: Error", exp);
+            }
+           
         }
     }
 }

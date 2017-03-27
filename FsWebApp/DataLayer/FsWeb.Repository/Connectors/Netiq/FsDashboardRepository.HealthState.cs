@@ -30,8 +30,9 @@ namespace FsWeb.Repository
                             && w.CollectHealthState
                 )
                 .ToList();
+               
                 await Task.Run(() => Parallel.ForEach(allConnectors,
-                    new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
+                    //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
                     c =>
                     {
                         var data = GetNetiqHealthStateFromRuntime(c)?? new FsDbHealthStateList();
@@ -56,8 +57,10 @@ namespace FsWeb.Repository
             
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetOrSetRuntimeData(() => GetNetiqFsDbHealthStateList(config),
-                    config.ConfigId() + ".AllHealthState");
+                return _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ??  _sqLiteCache.GetLast<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState");
+
+                //return _cacheData.GetOrSetRuntimeData(() => GetNetiqFsDbHealthStateList(config),
+                //    config.ConfigId() + ".AllHealthState");
             }
             return _cacheData.GetOrUpdateRuntimeData(() => GetNetiqHealthStateFromRuntime(config),
                 config.ConfigId() + ".AllHealthState");
@@ -119,9 +122,12 @@ namespace FsWeb.Repository
                 {
                     Logger.Debug($"GetNetiqFsDbHealthStateList: return from Runtime. CacheTime:{config.CacheStatusTime}");
                     //already running return runtime data. or in cachetime.
-                    var data = _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState");
+                    //var data = _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState")?? 
+                        var data = _sqLiteCache.GetLast(() => new FsDbHealthStateList(),
+                    config.ConfigId() + ".AllHealthState"
+                    );
 
-                    Logger.Debug($"GetNetiqFsDbHealthStateList -GetRuntimeData: {config.ConfigId()}: {data.Count} ");
+                    Logger.Debug($"GetNetiqFsDbHealthStateList - Get LastData: {config.ConfigId()}: {data?.Count} ");
                     return data;
                 }
             }
@@ -167,7 +173,8 @@ namespace FsWeb.Repository
                         config.LastStatusTime = fsData.Max(m => m.ModificationTime);
                         config.NumberOfRetry = 0;
                         config.CanConnect = true;
-                        config.StatusOperationMessage = repo.RepoOperationStatus.Message;
+                        config.StatusOperationMessage = repo.RepoOperationStatus.Message
+                            + $"Cache Until: {config.CacheStatusTime.ToString("MM/dd HH:mm:ss")}\n"; 
                         config.ExceptionMessage =
                             repo.RepoOperationStatus.ExceptionMessage.Add(
                                 repo.RepoOperationStatus.ExceptionInnerMessage);
@@ -177,6 +184,8 @@ namespace FsWeb.Repository
 
                         return fsData;
                     }
+
+                    config.CacheStatusTime = DateTime.Now.AddSeconds(20);
                     config.NumberOfStatus = 0;
                     config.StatusOperationMessage = "No Data Return.";
                     config.NumberOfRetry++;
@@ -193,6 +202,8 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
+
+                config.CacheStatusTime = DateTime.Now.AddSeconds(20);
                 config.LastUpdateTime = DateTime.Now;
                 config.NumberOfStatus = 0;
                 config.CanConnect = false;
@@ -230,24 +241,33 @@ namespace FsWeb.Repository
                                 )
                 )
                 .ToList();
-            await Task.Run(() => Parallel.ForEach(allConnectors,
-                //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
-                c =>
-                {
+            try
+            {
+                await Task.Run(() => Parallel.ForEach(allConnectors,
+               //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
+               c =>
+               {
                     //update Runtime data.
                     //Logger.Debug($"UpdateAllNetIqHealthStateAsync: {c.ConfigId()}");
                     var returnData = GetNetiqFsDbHealthStateList(c);
-                    if (returnData != null && returnData.Any())
-                    {
-                        _cacheData.GetOrUpdateRuntimeData(() => returnData,
-                            c.ConfigId() + ".AllHealthState");
+                   if (returnData != null && returnData.Any())
+                   {
+                       _cacheData.GetOrUpdateRuntimeData(() => returnData,
+                           c.ConfigId() + ".AllHealthState");
 
-                        SaveFsDbHealthStateSqLite(c.ConfigId(),
-                            c.CacheRepoTime(),
-                            returnData
-                            );
-                    }
-                }));
+                       SaveFsDbHealthStateSqLite(c.ConfigId(),
+                           c.CacheRepoTime(),
+                           returnData
+                           );
+                   }
+               }));
+            }
+            catch (Exception exp)
+            {
+                
+                Logger.Error("UpdateAllNetIqHealthStateAsync: error", exp);
+            }
+           
         }
     }
 }
