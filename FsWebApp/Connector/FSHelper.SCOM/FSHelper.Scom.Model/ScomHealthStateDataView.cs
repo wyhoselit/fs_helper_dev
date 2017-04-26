@@ -24,6 +24,8 @@
 
         public Guid ManagedEntityId { get; set; }
 
+        //public string TargetTypeViewName { get; set; }
+
         public string EntityFullName { get; set; }
 
         public string EntityName { get; set; }
@@ -64,15 +66,22 @@
 
         public string GroupIds { get; set; }
 
-
+        //use for targettype
         public string RuleName { get; set; }
-
+        //ManagedType.TypeName
         public string RuleCategory { get; set; }
 
         public int RuleEnabled { get; set; }
-
+        //mtDisplay.LTValue,
         public string RuleDisplayName { get; set; }
 
+        //target.TypeName 
+        //                                                      +((target.IsAbstract) ? ":Abstract":
+        //                                     "")
+        //                                     + ((target.IsHosted) ? ":Hosted" :
+        //                                     "")
+        //                                     + ((target.IsSingleton) ? ":Singleton" :
+        //                                     "")
         public string RuleDescription { get; set; }
 
 

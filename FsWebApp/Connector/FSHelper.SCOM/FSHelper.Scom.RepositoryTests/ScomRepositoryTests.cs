@@ -128,7 +128,7 @@ namespace FSHelper.Scom.Repository.Tests
             IScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
             var allState = await scomRepo.GetHealthStateDataViewsAsync();
             Assert.AreNotEqual(0, allState.Count);
-            Console.WriteLine("All Perf Data: " + allState.Count);
+            Console.WriteLine("All health Data: " + allState.Count);
 
             foreach (var scomState in allState.Take(10))
             {
@@ -174,6 +174,28 @@ namespace FSHelper.Scom.Repository.Tests
             var a = await scomRepo.GetAllAlertDataViewsFromDbAsync();
 
             Console.WriteLine($"{a.Count}");
+        }
+
+        [TestMethod()]
+        public async Task GetTopLevelHostGroupsAsync_Check_FSDBGroup()
+        {
+            ScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
+
+            var g = await scomRepo.GetTopLevelHostGroupsAsync();
+
+            Console.WriteLine("34042FC8-E697-112F-2D59-FA75423CA403");
+            foreach (var item in g.Where(w => w.TopLevelHostId == new Guid("34042FC8-E697-112F-2D59-FA75423CA403")))
+            {
+                Console.WriteLine(item.Groups);
+            }
+
+            Console.WriteLine("All FsDB");
+            foreach (var item in g.Where(w => w.Groups.Match ("fsdb")))
+            {
+                Console.WriteLine(item.Groups);
+            }
+            ;
+
         }
     }
 }

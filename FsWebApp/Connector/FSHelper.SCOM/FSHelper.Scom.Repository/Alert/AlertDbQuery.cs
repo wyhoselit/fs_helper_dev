@@ -47,7 +47,10 @@ namespace FSHelper.Scom.Repository
                             join g in getTopGroups on topHostEntityId
                                 equals g.TopLevelHostId into gtmp
                             from g in gtmp.DefaultIfEmpty(new ScomDbTopLevelHostGroupView())
-                            select new ScomAlertDataView
+                            join tg in getTopGroups on a.MonitoringObjectId equals tg.TopLevelHostId
+                                             into gbtmp
+                                          from tg in gbtmp.DefaultIfEmpty()
+                                          select new ScomAlertDataView
                             {
                                 Id = a.Id,
                                 Name = a.Name,
@@ -130,7 +133,9 @@ namespace FSHelper.Scom.Repository
                                 SiteName = a.SiteName,
                                 TopLevelHostFullName = topEntity.FullName,
                                 TopLevelHostDisplayName = topEntity.DisplayName,
-                                GroupDisplayNames = (g == null) ? string.Empty : g.Groups,
+                                GroupDisplayNames = (tg ==null)? (g == null) ? string.Empty : g.Groups
+                                : tg.Groups
+                                ,
                                 RuleDisplayName = r?.DisplayName ?? string.Empty,
                                 RuleDescription = r?.Description ?? string.Empty,
                                 RuleName = r?.Name ?? string.Empty,

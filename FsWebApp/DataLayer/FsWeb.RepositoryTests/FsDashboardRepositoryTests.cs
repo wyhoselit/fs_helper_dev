@@ -66,7 +66,10 @@ namespace FsWeb.Repository.Tests
                 ScomDbDatabase = "OperationsManager",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
-                ScomDbPassword = "dashboard"
+                ScomDbPassword = "dashboard",
+                CollectHealthState = true,
+                CollectPerformance = true,
+                CollectAlert = true
             };
             _webAppRepo.SaveScomConnectorConfig(scomConnector);
             scomConnector = new ScomConnectorConfiguration
@@ -77,50 +80,17 @@ namespace FsWeb.Repository.Tests
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
                 ScomDbPassword = "dashboard",
+                CollectHealthState = true,
+                CollectPerformance = true,
                 CollectAlert = true
             };
             _webAppRepo.SaveScomConnectorConfig(scomConnector);
 
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
         }
-
-        [TestMethod]
-        public void GetFsDashboardStateTest()
-        {
-            var stateAnalysisViews = _fsDashboardRepo.GetTopNHealthStateAnalysisView();
-
-            Assert.AreNotEqual(0, stateAnalysisViews.TotalCount);
-            Console.WriteLine(stateAnalysisViews.TotalCount);
-        }
-
-        [TestMethod]
-        public void GetFsDbHealthStateListTest()
-        {
-            FsDbHealthStateList stateList = _fsDashboardRepo.GetFsDbHealthStateList(new List<FsDbHealthStateFilter>());
-
-            Assert.AreNotEqual(0, stateList.Count);
-
-            foreach (var state in stateList.Take(10))
-            {
-                Console.WriteLine(state.ToJsonNullIgnore());
-            }
-        }
-
-        [TestMethod]
-        public void GetFsHealthStateViewTest()
-        {
-            var filters = new List<FsDbHealthStateFilter>();
-
-            List<FsHealthStateView> stateView = _fsDashboardRepo.GetFsHealthStateViews(filters);
-
-            Assert.AreNotEqual(0, stateView.Count);
-
-            foreach (var state in stateView.Take(10))
-            {
-                Console.WriteLine(state.ToJsonNullIgnore());
-            }
-        }
-
+        //Health State Test @ FsDbRepoHealthStateTests.cs
+        //Performance Test @ FsDbRepoPerformanceTests.cs
+        
         [TestMethod()]
         public void UpdateCacheTest()
         {
@@ -135,26 +105,7 @@ namespace FsWeb.Repository.Tests
 
         }
 
-        [TestMethod()]
-        public async Task GetAllScomHealthStateTest()
-        {
-            var scomHealthState = await _fsDashboardRepo.GetFsDbHealthStateAsync(new CancellationToken());
+        
 
-            Assert.AreNotEqual(0, scomHealthState.Count);
-
-            Console.WriteLine($"Number of data: {scomHealthState.Count}");
-            foreach (var healthstate in scomHealthState.Take(10))
-            {
-                Console.WriteLine(healthstate.ToJson());
-            }
-        }
-
-        [TestMethod()]
-        public async Task GetAllScomAlertAsyncTest()
-        {
-            var scomAlert = await _fsDashboardRepo.GetFsDbAlertAsync();
-            Assert.AreNotEqual(0 , scomAlert.Count);
-            Console.WriteLine($"Number of data: {scomAlert.Count}");
-        }
     }
 }

@@ -2,6 +2,7 @@
 using System.Reflection;
 using Foreshow.Helper.Repository.Model;
 using FsDashboard.Model;
+using FsDashboard.Model.Widget;
 using FsWeb.Models;
 using FsWeb.Repository.Configuration;
 using log4net;
@@ -32,6 +33,8 @@ namespace FsWeb.Repository
 
         public DbSet<NagiosFilter> NagiosFilters { get; set; }
         public DbSet<SchemaInfo> SchemaInfoes { get; set; }
+
+        public DbSet<WidgetSetting> WidgetSettings { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

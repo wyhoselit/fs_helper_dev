@@ -15,6 +15,18 @@
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
           <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
         </ConnectionNode>
+        <ConnectionNode Name="10.2.10.20:dashboard">
+          <Created>2017-03-30T08:56:17.8370778+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.20</Server>
+          <UserName>dashboard</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="10.2.10.20:sa">
           <Created>2016-11-07T18:12:08.8806382+08:00</Created>
           <Type>SQL</Type>
@@ -56,9 +68,9 @@
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
         <FileNode Name="Api.Performance.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dashboard</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>Api.Performance.sql</FullPath>
         </FileNode>
         <FileNode Name="ObjectProp.sql">

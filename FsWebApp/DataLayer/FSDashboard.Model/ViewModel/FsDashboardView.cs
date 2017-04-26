@@ -154,6 +154,23 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public string HealthStateColor { get; set; } = string.Empty;
 
+
+        public bool IsMonitored
+        {
+            get
+            {
+                bool isMonitored = true;
+                if (InMaintenance.HasValue
+                    && InMaintenance.Value) isMonitored = false;
+                if (IsAvailable.HasValue
+                    && !IsAvailable.Value) isMonitored = false;
+                return isMonitored; 
+            }
+        }
+
+        public double IsMonitoredOpacity => IsMonitored ? 1 : 0.6;
+
+
         /// <summary>
         ///     Gets or sets the value.
         /// </summary>

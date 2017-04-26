@@ -116,15 +116,15 @@
           <FullPath>API.AlertLinqDebug.sql</FullPath>
         </FileNode>
         <FileNode Name="API.HealthStateLinqDebug.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dashboard</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>API.HealthStateLinqDebug.sql</FullPath>
         </FileNode>
         <FileNode Name="API.PerformanceLinqDebug.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dashboard</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>API.PerformanceLinqDebug.sql</FullPath>
         </FileNode>
         <FileNode Name="Api.Repository.Query.sql">
@@ -176,9 +176,9 @@
           <FullPath>HealthStateSearch.sql</FullPath>
         </FileNode>
         <FileNode Name="HealthStateView.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dashboard</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>HealthStateView.sql</FullPath>
         </FileNode>
         <FileNode Name="MaintenanceDB.sql">
@@ -206,15 +206,15 @@
           <FullPath>ManagementPack.sql</FullPath>
         </FileNode>
         <FileNode Name="MiscOperationManager.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>MiscOperationManager.sql</FullPath>
         </FileNode>
         <FileNode Name="Monitors.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dashboard</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>Monitors.sql</FullPath>
         </FileNode>
         <FileNode Name="MonitorTypeView.sql">

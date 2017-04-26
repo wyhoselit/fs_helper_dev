@@ -15,6 +15,7 @@ namespace FSHelper.Scom.Repository
 
     public partial class ScomRepository
     {
+        [Obsolete("GetTopLevelHostGroupsAsync")]
         public IEnumerable<ScomDbTopLevelHostGroupView> GetTopLevelHostGroups
         {
             get
@@ -146,7 +147,12 @@ namespace FSHelper.Scom.Repository
                                                                              WHERE      (ManagedTypeId IN 
                                                                                                         (SELECT     DerivedManagedTypeId 
                                                                                                           FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
-                                                       GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
+                                                       GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) 
+UNION
+SELECT    SourceObjectDisplayName =[SourceMonitoringObjectDisplayName], TargetObjectId = [TargetMonitoringObjectId]
+                                                        FROM         RelationshipGenericView 
+                                                        WHERE    isdeleted=0 and (SourceMonitoringObjectFullName like N'%group' OR SourceMonitoringObjectFullName like N'UINameSpace%')
+";
                         //dbo.fn_ManagedTypeId_Group() D0B32736-5344-2FCC-74B3-F72DC64EF572
 
                         var data = DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToList();
@@ -175,7 +181,12 @@ namespace FSHelper.Scom.Repository
                                                                                              WHERE      (ManagedTypeId IN 
                                                                                                                         (SELECT     DerivedManagedTypeId 
                                                                                                                           FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
-                                                                                       GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
+                                                                                       GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) 
+UNION
+SELECT    SourceObjectDisplayName, TargetObjectId
+                                                        FROM         RelationshipGenericView 
+                                                        WHERE    isdeleted=0 and (SourceObjectFullName like N'%group' OR SourceObjectFullName like N'UINameSpace%')
+";
 
                         var data = DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query).ToList();
                         //txn.Complete();
@@ -236,7 +247,12 @@ namespace FSHelper.Scom.Repository
                                                                          WHERE      (ManagedTypeId IN 
                                                                                                     (SELECT     DerivedManagedTypeId 
                                                                                                       FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
-                                                   GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
+                                                   GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) 
+UNION
+SELECT    SourceObjectDisplayName =[SourceMonitoringObjectDisplayName], TargetObjectId = [TargetMonitoringObjectId]
+                                                        FROM         RelationshipGenericView 
+                                                        WHERE    isdeleted=0 and (SourceMonitoringObjectFullName like N'%group' OR SourceMonitoringObjectFullName like N'UINameSpace%')
+";
                                 //dbo.fn_ManagedTypeId_Group() D0B32736-5344-2FCC-74B3-F72DC64EF572
                                 return
                                     DataContext.Database.SqlQuery<ScomDbRelationshipGenericView>(query)
@@ -262,7 +278,13 @@ namespace FSHelper.Scom.Repository
                                                                          WHERE      (ManagedTypeId IN 
                                                                                                     (SELECT     DerivedManagedTypeId 
                                                                                                       FROM          dbo.fn_DerivedManagedTypes('D0B32736-5344-2FCC-74B3-F72DC64EF572') AS fn_DerivedManagedTypes_1))) AS GetOnlyGroups ON 
-                                                                   GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) ";
+                                                                   GetOnlyGroups.BaseManagedEntityId = ManagedEntityGenericView.Id)) 
+UNION
+SELECT    SourceObjectDisplayName, TargetObjectId
+                                                        FROM         RelationshipGenericView 
+                                                        WHERE    isdeleted=0 and (SourceObjectFullName like N'%group' OR SourceObjectFullName like N'UINameSpace%')
+
+";
 
 
                                 return

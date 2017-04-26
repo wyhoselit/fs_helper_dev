@@ -21,7 +21,7 @@ namespace FsWeb.Status.Engine
         public void UpdateCache(ConcurrentDictionary<string, StatusUrlFormat>  fsWebUpdateList)
         {
             var updateTimer = DateRange.StartFrom(DateTime.Now);
-            Logger.Debug($"UpdateCache: Call");
+            //Logger.Debug($"UpdateCache: Call");
             //call fswebapp update and update cache.
             //var maxParallel = fsWebUpdateList.Count;
             //using (var semaphore = new SemaphoreSlim(maxParallel))
@@ -39,18 +39,18 @@ namespace FsWeb.Status.Engine
                             //Logger.Debug($"UpdateCache: UpdateCache: {s.Key}");
                             
                             var returnValue =
-                                await s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery(), timeoutSec: 90);
+                                await s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery(), timeoutSec: 400);
                             if (returnValue.Status)
                             {
                                 _cacheData.GetOrUpdateRuntimeData(
                                     () => returnValue, s.Key);
 
                                 //FsWebCacheData.AddOrUpdate(s.Key, returnValue, (key,oldValue) => returnValue);
-                                //Logger.Debug($"UpdateCache: {s.Key}: Return - {returnValue.Data}");
+                                Logger.Debug($"UpdateCache: Data Update: {s.Key}: Return - {returnValue.Status}");
                             }
                             else
                             {
-                                Logger.Info($"UpdateCache: {s.Key}: Problem: {returnValue.ToJsonNullIgnore()}");
+                                Logger.Info($"UpdateCache: Problem: {s.Key}:  {returnValue.ToJsonNullIgnore()}");
                             }
                             //var returnValue = _cacheData.Set(
                             //    () => s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery()).Result,
@@ -77,14 +77,14 @@ namespace FsWeb.Status.Engine
                     else
                     {
                         Logger.Debug(
-                            $"UpdateCache: {s.Key} is alreadly running , passed.");
+                            $"UpdateCache: passed: {s.Key} is alreadly running.");
                     }
                 });
 
                 Task.WhenAll(tasks.ToArray());
             //}
             updateTimer.End = DateTime.Now;
-            Logger.Debug($"UpdateCache: Completed {updateTimer} @ cache Count: {_cacheData.CacheStatus().Count} ");
+            Logger.Debug($"UpdateCache: Completed {updateTimer} @# of update: {_fsWebRunningList.Count} @ cache Count: {_cacheData.CacheStatus().Count} ");
         }
 
     }

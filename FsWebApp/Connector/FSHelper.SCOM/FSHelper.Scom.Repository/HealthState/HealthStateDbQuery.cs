@@ -34,6 +34,7 @@ namespace FSHelper.Scom.Repository
 
                     var scomQuery = (from s in DataContext.States
                         join m in DataContext.Monitors on s.MonitorId equals m.MonitorId
+                        join target in DataContext.ManagedTypes on m.TargetManagedEntityType equals target.ManagedTypeId
                         join entity in DataContext.BaseManagedEntities on
                             new {id = s.BaseManagedEntityId, isDeleted = false} equals
                             new {id = entity.BaseManagedEntityId, isDeleted = entity.IsDeleted}
@@ -47,7 +48,12 @@ namespace FSHelper.Scom.Repository
                             a.BaseManagedEntityId into tmpA
                         from a in tmpA.DefaultIfEmpty()
                         join mDisplay in DataContext.LocalizedTexts on
-                            new {id = m.MonitorId, type = (byte) 1, code = "ENU"} equals
+                            new
+                            {
+                                id = m.MonitorId,
+                                type = (byte) 1,
+                                code = "ENU"
+                            } equals
                             new
                             {
                                 id = mDisplay.LTStringId,
@@ -55,6 +61,20 @@ namespace FSHelper.Scom.Repository
                                 code = mDisplay.LanguageCode
                             } into dTmp
                         from mDisplay in dTmp.DefaultIfEmpty()
+                        join mtDisplay in DataContext.LocalizedTexts on
+                            new
+                            {
+                                id = target.ManagedTypeId,
+                                type = (byte) 1,
+                                code = "ENU"
+                            } equals
+                            new
+                            {
+                                id = mtDisplay.LTStringId,
+                                type = mtDisplay.LTStringType,
+                                code = mtDisplay.LanguageCode
+                            } into mtTmp
+                        from mtDisplay in mtTmp.DefaultIfEmpty()
                         //let lastStateEvent =
                         //    DataContext.StateChangeEvents.Where(
                         //        e => e.StateId == s.StateId)
@@ -67,6 +87,19 @@ namespace FSHelper.Scom.Repository
                                 MonitorName = m.MonitorName,
                                 MonitorDisplayName = mDisplay.LTValue,
                                 TargetManagedEntityType = m.TargetManagedEntityType,
+                                //TargetTypeViewName = mtDisplay.LTValue,
+                                RuleDescription = target.TypeName
+                                                  + ((target.IsAbstract)
+                                                      ? ":Abstract"
+                                                      : "")
+                                                  + ((target.IsHosted)
+                                                      ? ":Hosted"
+                                                      : "")
+                                                  + ((target.IsSingleton)
+                                                      ? ":Singleton"
+                                                      : ""),
+                                RuleCategory = target.TypeName,
+                                RuleDisplayName = mtDisplay.LTValue,
                                 ManagementPackId = m.ManagementPackId,
                                 MonitorEnabled = m.MonitorEnabled,
                                 EntityFullName = entity.FullName,
@@ -101,9 +134,19 @@ namespace FSHelper.Scom.Repository
                             join g in getTopGroups on state.TopLevelHostEntityId equals
                                 g.TopLevelHostId into gtmp
                             from g in gtmp.DefaultIfEmpty()
+                            join tg in getTopGroups on state.ManagedEntityId equals tg.TopLevelHostId
+                                into gbtmp
+                            from tg in gbtmp.DefaultIfEmpty()
                             select ((Func<ScomHealthStateDataView>) (() =>
                             {
-                                state.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
+                                if (tg != null)
+                                {
+                                    state.GroupDisplayNames = tg.Groups;
+                                }
+                                else
+                                {
+                                    state.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
+                                }
 
                                 state.EntityStateLastModified =
                                     DateTime.SpecifyKind(

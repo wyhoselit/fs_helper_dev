@@ -268,6 +268,7 @@
             this.label1.TabIndex = 0;
             this.label1.Text = "Host:";
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.helper_toolTips.SetToolTip(this.label1, "netsh http add urlacl url=http://+:4567/ user=\"NT AUTHORITY\\Network Service\"");
             // 
             // hostUrlLink
             // 
@@ -412,7 +413,7 @@
             // settingStatusLabel
             // 
             this.settingStatusLabel.Name = "settingStatusLabel";
-            this.settingStatusLabel.Size = new System.Drawing.Size(103, 17);
+            this.settingStatusLabel.Size = new System.Drawing.Size(96, 17);
             this.settingStatusLabel.Text = "Web App Setting";
             // 
             // WebAppConfigSetting

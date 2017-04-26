@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Foreshow.Helper.Model;
+using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 
 namespace FsWeb.Repository
@@ -19,5 +20,10 @@ namespace FsWeb.Repository
         OperationStatus UpdatePerformanceCache();
         OperationStatus UpdateHealthStateCache();
         OperationStatus UpdateAlertCache();
+
+        /// <summary>
+        ///     Gets the configuration.
+        /// </summary>
+        DashboardConfiguration Configuration { get; }
     }
 }

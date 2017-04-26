@@ -128,6 +128,9 @@ System.Health.PerformanceState
                         join g in getTopGroups on perf.TopLevelHostEntityId equals g.TopLevelHostId
                             into gtmp
                         from g in gtmp.DefaultIfEmpty()
+                        join tg in getTopGroups on perf.ManagedEntityId equals tg.TopLevelHostId
+                            into gbtmp
+                        from tg in gbtmp.DefaultIfEmpty()
                         //where r.Enabled == 4
                         select ((Func<ScomPerformanceDataView>) (() =>
                         {
@@ -139,8 +142,14 @@ System.Health.PerformanceState
                                 perf.RuleCategory = r.Category;
                                 perf.RuleEnabled = r.Enabled;
                             }
-
-                            perf.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
+                            if (tg != null)
+                            {
+                                perf.GroupDisplayNames = tg.Groups;
+                            }
+                            else
+                            {
+                                perf.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
+                            }
 
                             perf.EntityStateLastModified =
                                 DateTime.SpecifyKind(perf.EntityStateLastModified, DateTimeKind.Utc)

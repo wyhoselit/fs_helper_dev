@@ -8,8 +8,7 @@ namespace FsWeb.Repository.Configuration
     public class WebAppContextHelper
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        public static int RequiredDatabaseVersion = 3;
+        public static int RequiredDatabaseVersion = 4;
         //public static int DefaultDatabaseVersion = 3;
         //context.SchemaInfoes.AddOrUpdate update default version @ WebAppContextHelper.Seed
 
@@ -20,10 +19,22 @@ namespace FsWeb.Repository.Configuration
             MigrationVersionScom20160923();
             MigrationVersionNetiq20161103();
             MigrationVersion20161209();
+            MigrationVersion20170417_Widget();
             RequiredDatabaseVersion = Migrations.Max(k => k.Key);
         }
+
         public Dictionary<int, IList<string>> Migrations { get; set; }
-        
+
+        private void MigrationVersion20170417_Widget()
+        {
+            IList<string> steps = new List<string>();
+            steps.Add(@"
+        CREATE TABLE ""WidgetSettings"" ([WidgetId] INTEGER, [Label] nvarchar,  [Name] nvarchar, [WidgetType] nvarchar, [WidgetFilters] nvarchar, [ApiConfig] nvarchar, [CreateBy] nvarchar, [ModificationTime] datetime NOT NULL, PRIMARY KEY(WidgetId))
+        ");
+
+            Migrations.Add(4, steps);
+        }
+
         private void MigrationVersion20161209()
         {
             IList<string> steps = new List<string>();
@@ -65,22 +76,22 @@ namespace FsWeb.Repository.Configuration
 
             steps.Add(@"ALTER TABLE NagiosConfiguration RENAME TO _NagiosConfiguration_old;");
             steps.Add(@"
-CREATE TABLE `NagiosConfigurations` (
-	`Id`	INTEGER,
-	`MysqlServer`	nvarchar,
-	`MysqlDatabase`	nvarchar,
-	`MysqlPort`	int NOT NULL,
-	`MysqlUsername`	nvarchar,
-	`MysqlPassword`	nvarchar,
-	`CacheDatabaseMinute`	integer NOT NULL,
-	`CacheFolder`	nvarchar,
-	`Active`	bit NOT NULL,
-	`CollectPerformance`	bit NOT NULL,
-	`CollectHealthState`	bit NOT NULL,
-    `Discriminator`	nvarchar(128) NOT NULL,
-	PRIMARY KEY(`Id`)
-);
-");
+            CREATE TABLE `NagiosConfigurations` (
+	            `Id`	INTEGER,
+	            `MysqlServer`	nvarchar,
+	            `MysqlDatabase`	nvarchar,
+	            `MysqlPort`	int NOT NULL,
+	            `MysqlUsername`	nvarchar,
+	            `MysqlPassword`	nvarchar,
+	            `CacheDatabaseMinute`	integer NOT NULL,
+	            `CacheFolder`	nvarchar,
+	            `Active`	bit NOT NULL,
+	            `CollectPerformance`	bit NOT NULL,
+	            `CollectHealthState`	bit NOT NULL,
+                `Discriminator`	nvarchar(128) NOT NULL,
+	            PRIMARY KEY(`Id`)
+            );
+            ");
             steps.Add(@"
             Insert into NagiosConfigurations
                   (Id
@@ -103,24 +114,24 @@ CREATE TABLE `NagiosConfigurations` (
             steps.Add(@"ALTER TABLE ScomConnectorConfigurations RENAME TO _ScomConnectorConfigurations_old;");
 
             steps.Add(@"
-CREATE TABLE `ScomConnectorConfigurations` (
-	`Id`	INTEGER,
-	`ScomDbDataSource`	nvarchar,
-	`ScomDbIntegratedSerurity`	bit NOT NULL,
-	`ScomDbDatabase`	nvarchar,
-	`ScomDbUsername`	nvarchar,
-	`ScomDbPassword`	nvarchar,
-	`ScomWebUrl`	nvarchar,
-	`CacheDatabaseMinute`	integer NOT NULL,
-	`CacheFolder`	nvarchar,
-	`Active`	bit NOT NULL,
-	`CollectPerformance`	bit NOT NULL,
-	`CollectHealthState`	bit NOT NULL,
-	`CollectAlert`	bit NOT NULL,
-    `Discriminator`	nvarchar(128) NOT NULL,
-	PRIMARY KEY(`Id`)
-);
-");
+            CREATE TABLE `ScomConnectorConfigurations` (
+	            `Id`	INTEGER,
+	            `ScomDbDataSource`	nvarchar,
+	            `ScomDbIntegratedSerurity`	bit NOT NULL,
+	            `ScomDbDatabase`	nvarchar,
+	            `ScomDbUsername`	nvarchar,
+	            `ScomDbPassword`	nvarchar,
+	            `ScomWebUrl`	nvarchar,
+	            `CacheDatabaseMinute`	integer NOT NULL,
+	            `CacheFolder`	nvarchar,
+	            `Active`	bit NOT NULL,
+	            `CollectPerformance`	bit NOT NULL,
+	            `CollectHealthState`	bit NOT NULL,
+	            `CollectAlert`	bit NOT NULL,
+                `Discriminator`	nvarchar(128) NOT NULL,
+	            PRIMARY KEY(`Id`)
+            );
+            ");
             steps.Add(@"
             Insert into ScomConnectorConfigurations
                   (Id
@@ -145,23 +156,22 @@ CREATE TABLE `ScomConnectorConfigurations` (
             steps.Add(@"DROP TABLE _ScomConnectorConfigurations_old;");
 
 
-
             steps.Add(@"ALTER TABLE SitescopeConnectorConfigurations RENAME TO _SitescopeConnectorConfigurations_old;");
             steps.Add(@"
-CREATE TABLE `SitescopeConnectorConfigurations` (
-	`Id`	INTEGER,
-	`Server`	nvarchar,
-	`Username`	nvarchar,
-	`Password`	nvarchar,
-	`AgeInMinute`	float NOT NULL,
-	`CacheDatabaseMinute`	integer NOT NULL,
-	`Active`	bit NOT NULL,
-	`CollectPerformance`	bit NOT NULL,
-	`CollectHealthState`	bit NOT NULL,
-    `Discriminator`	nvarchar(128) NOT NULL,
-	PRIMARY KEY(`Id`)
-);
-");
+            CREATE TABLE `SitescopeConnectorConfigurations` (
+	            `Id`	INTEGER,
+	            `Server`	nvarchar,
+	            `Username`	nvarchar,
+	            `Password`	nvarchar,
+	            `AgeInMinute`	float NOT NULL,
+	            `CacheDatabaseMinute`	integer NOT NULL,
+	            `Active`	bit NOT NULL,
+	            `CollectPerformance`	bit NOT NULL,
+	            `CollectHealthState`	bit NOT NULL,
+                `Discriminator`	nvarchar(128) NOT NULL,
+	            PRIMARY KEY(`Id`)
+            );
+            ");
             steps.Add(@"
             Insert into SitescopeConnectorConfigurations
                   (Id
@@ -198,7 +208,7 @@ CREATE TABLE `SitescopeConnectorConfigurations` (
         private void MigrationVersionScom20160923()
         {
             //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/
-            
+
             IList<string> steps = new List<string>();
             steps.Add(@"ALTER TABLE ScomConnectorConfigurations ADD COLUMN 	ScomWebUrl nvarchar;");
             Migrations.Add(1, steps);

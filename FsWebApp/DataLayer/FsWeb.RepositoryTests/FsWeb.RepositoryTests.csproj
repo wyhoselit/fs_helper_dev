@@ -112,6 +112,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="FsDbRepoAlertTests.cs" />
     <Compile Include="FsDbRepoHealthStateTests.cs" />
     <Compile Include="FsDashboardRepositoryTests.cs" />
     <Compile Include="FsDbRepoPerformanceTests.cs" />
@@ -127,6 +128,7 @@
     <Compile Include="Status\StatusMappingHelperTests.cs" />
     <Compile Include="Twm\TwmContactTests.cs" />
     <Compile Include="WebAppRepositoryTests.cs" />
+    <Compile Include="Widget\FsDashboardWidgetTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Connector\FSHelper.NetIQ\FsHelper.Netiq.Model\FsHelper.Netiq.Model.csproj">

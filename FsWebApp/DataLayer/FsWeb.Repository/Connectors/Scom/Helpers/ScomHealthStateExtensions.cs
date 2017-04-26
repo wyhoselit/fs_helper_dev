@@ -124,8 +124,11 @@ namespace FsWeb.Repository.Connectors.Scom.Helpers
                 HealthState = scomView.EntityHealthState.ToHealthState(scomView.MonitorName),
                 AlertState = scomView.EntityHealthState.ToHealthState(scomView.MonitorName),
                 FullName = scomView.EntityFullName,
-                MonitorName = scomView.MonitorDisplayName,
-                Description = scomView.MonitorName + ";" + scomView.MonitorDisplayName,
+                MonitorName = scomView.MonitorDisplayName 
+                                           + ";"+scomView.RuleDisplayName,
+                Description = scomView.MonitorName 
+                                        + ";" + scomView.MonitorDisplayName
+                                        + ";" + scomView.RuleCategory,
                 //RawData = scomView.EntityStateContext.XmlToJson(),
                 Host = topHost,
                 HostAlias =

@@ -118,6 +118,12 @@
     <Compile Include="ViewModel\TopNHealthStateAnalysisView.cs" />
     <Compile Include="ViewModel\TopNHealthStateGroupAnalysisView.cs" />
     <Compile Include="ViewModel\TopNPerfAnalysisView.cs" />
+    <Compile Include="ViewModel\TopNWidgetAnalysisView.cs" />
+    <Compile Include="Widget\FilterExpression.cs" />
+    <Compile Include="Widget\Widget.cs" />
+    <Compile Include="Widget\WidgetFilter.cs" />
+    <Compile Include="Widget\WidgetSetting.cs" />
+    <Compile Include="Widget\WidgetType.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />

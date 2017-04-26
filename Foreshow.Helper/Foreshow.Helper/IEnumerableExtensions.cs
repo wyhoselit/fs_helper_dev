@@ -20,9 +20,8 @@ using log4net;
 
 namespace Foreshow.Helper
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -49,16 +48,18 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// IEnumerable<MyNode> tree = ....
-        /// var res = tree.Flatten(node => node.Elements);
+        ///     IEnumerable
+        ///     <MyNode>
+        ///         tree = ....
+        ///         var res = tree.Flatten(node => node.Elements);
         /// </summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="items"></param>
         /// <param name="getChildren"></param>
         /// <returns></returns>
         public static IEnumerable<T> Flatten<T>(
-        this IEnumerable<T> items,
-        Func<T, IEnumerable<T>> getChildren)
+            this IEnumerable<T> items,
+            Func<T, IEnumerable<T>> getChildren)
         {
             //http://stackoverflow.com/questions/11830174/how-to-flatten-tree-via-linq
             var stack = new Stack<T>();
@@ -79,7 +80,7 @@ namespace Foreshow.Helper
         }
 
         public static IEnumerable<T> Expand<T>(
-        this IEnumerable<T> source, Func<T, IEnumerable<T>> elementSelector)
+            this IEnumerable<T> source, Func<T, IEnumerable<T>> elementSelector)
         {
             var stack = new Stack<IEnumerator<T>>();
             var e = source.GetEnumerator();

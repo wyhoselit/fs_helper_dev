@@ -72,6 +72,7 @@
     <Compile Include="ScomDb\ScomDbManagedEntityAvailabilityView.cs" />
     <Compile Include="ScomDb\ScomDbAvailability.cs" />
     <Compile Include="ScomDb\ScomDbLocalizedText.cs" />
+    <Compile Include="ScomDb\ScomDbManagedType.cs" />
     <Compile Include="ScomDb\ScomDbMonitor.cs" />
     <Compile Include="ScomDb\ScomDbMaintenanceMode.cs" />
     <Compile Include="ScomDb\ScomDbPerformanceCounter.cs" />

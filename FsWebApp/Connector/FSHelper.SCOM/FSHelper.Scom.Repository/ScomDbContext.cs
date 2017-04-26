@@ -39,6 +39,7 @@ namespace FSHelper.Scom.Repository
         public DbSet<ScomDbBaseManagedEntity> BaseManagedEntities { get; set; }
         public DbSet<ScomDbMomManagementGroupInfo> MomManagementGroupInfo { get; set; }
         public DbSet<ScomDbMonitor> Monitors { get; set; }
+        public DbSet<ScomDbManagedType> ManagedTypes { get; set; }
         public DbSet<ScomDbLocalizedText> LocalizedTexts { get; set; }
         public DbSet<ScomDbAlertView> AlertViews { get; set; }
 

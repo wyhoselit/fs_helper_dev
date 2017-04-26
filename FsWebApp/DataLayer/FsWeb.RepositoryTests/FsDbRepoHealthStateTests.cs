@@ -1,4 +1,6 @@
-﻿namespace FsWeb.Repository.Tests
+﻿using System.Threading;
+
+namespace FsWeb.Repository.Tests
 {
     #region
 
@@ -56,16 +58,52 @@
             //_webAppRepo.SaveNagiosConfiguration(nagiosConnector);
             var scomConnector = new ScomConnectorConfiguration
             {
-                Active = true,
-                ScomDbDataSource = "10.2.5.15",
-                ScomDbDatabase = "OperationsManager_TPMTW",
+                Active = false,
+                ScomDbDataSource = "10.2.10.20",
+                ScomDbDatabase = "OperationsManager",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
                 ScomDbPassword = "dashboard",
-                CollectHealthState = true
+                CollectHealthState = true,
+                CollectPerformance = true
             };
-            //_webAppRepo.SaveScomConnectorConfig(scomConnector);
+            _webAppRepo.SaveScomConnectorConfig(scomConnector);
+            scomConnector = new ScomConnectorConfiguration
+            {
+                Active = true,
+                ScomDbDataSource = "10.2.10.20",
+                ScomDbDatabase = "OperationsManagerTp",
+                ScomDbIntegratedSerurity = false,
+                ScomDbUsername = "dashboard",
+                ScomDbPassword = "dashboard",
+                CollectHealthState = true,
+                CollectPerformance = true
+            };
+            _webAppRepo.SaveScomConnectorConfig(scomConnector);
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
+        }
+
+        [TestMethod]
+        public void GetFsDashboardTopNStateTest()
+        {
+            var stateAnalysisViews = _fsDashboardRepo.GetTopNHealthStateAnalysisView();
+
+            Assert.AreNotEqual(0, stateAnalysisViews.TotalCount);
+            Console.WriteLine(stateAnalysisViews.TotalCount);
+        }
+
+        [TestMethod()]
+        public async Task GetAllScomHealthStateTest()
+        {
+            var scomHealthState = await _fsDashboardRepo.GetFsDbHealthStateAsync(new CancellationToken());
+
+            Assert.AreNotEqual(0, scomHealthState.Count);
+
+            Console.WriteLine($"Number of data: {scomHealthState.Count}");
+            foreach (var healthstate in scomHealthState.Take(10))
+            {
+                Console.WriteLine(healthstate.ToJson());
+            }
         }
 
         [TestMethod]

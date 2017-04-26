@@ -82,6 +82,7 @@
     <Compile Include="JsonExtensions.cs" />
     <Compile Include="LoggerExtensions.cs" />
     <Compile Include="MediaExtensions.cs" />
+    <Compile Include="NumericHelper.cs" />
     <Compile Include="ObjectExtensions.cs" />
     <Compile Include="OperationStatusExtensions.cs" />
     <Compile Include="ParseHelpers.cs" />

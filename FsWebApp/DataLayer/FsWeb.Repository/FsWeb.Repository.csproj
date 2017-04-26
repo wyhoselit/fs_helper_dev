@@ -132,6 +132,8 @@
     <Compile Include="FsDashboard\IFsDashboardRepository.Performance.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.Performance.cs" />
     <Compile Include="FsDashboard\WebAppRepository.FsDashboard.Scope.cs" />
+    <Compile Include="FsDashboard\Widget\FsDashboardRepository.Widget.cs" />
+    <Compile Include="FsDashboard\Widget\IFsDashboardRepository.Widget.cs" />
     <Compile Include="Helpers\FsDashboardEngine.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentions.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardFactory.cs" />
@@ -232,7 +234,9 @@
       <Name>FsWeb.Models</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Widget\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

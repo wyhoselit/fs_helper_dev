@@ -9,6 +9,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Data;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 
@@ -82,6 +83,8 @@ namespace FsDashboard.Model.ViewModel
         public List<FsPerformanceView> PerformanceView { get; set; } = new List<FsPerformanceView>();
 
         public List<object> TopNArray { get; set; } = new List<object>();
+
+        public DataTable TopNDataTable { get; set; } = new DataTable();
 
         /// <summary>
         ///     Gets or sets the alert analysis view.
