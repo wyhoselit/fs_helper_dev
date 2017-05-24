@@ -1,8 +1,10 @@
-﻿using Foreshow.Helper;
+﻿using System;
+using Foreshow.Helper;
 using Foreshow.Helper.Model;
 
 namespace FsDashboard.Model.ViewModel
 {
+    [Serializable]
     public class ColorRange
     {
         private string _htmlColor;

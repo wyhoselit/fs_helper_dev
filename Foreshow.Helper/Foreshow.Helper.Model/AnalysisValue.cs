@@ -5,6 +5,7 @@ namespace Foreshow.Helper.Model
     /// <summary>
     ///     The analysis.
     /// </summary>
+    [Serializable]
     public class AnalysisValue
     {
         /// <summary>

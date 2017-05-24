@@ -126,6 +126,11 @@ namespace Foreshow.Helper
             }
         }
 
+        public static List<T> ApplySort<T>(this IEnumerable<T> source, string sort, string splitBy = ",")
+        {
+            return new List<T>(source.AsQueryable().ApplySort(sort, splitBy));
+        }
+
         /// <summary>
         /// </summary>
         /// <typeparam name="T"></typeparam>

@@ -28,6 +28,12 @@ namespace Foreshow.Helper
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        
+        public static int GetTotalDigit(this int num)
+        {
+            //http://stackoverflow.com/questions/4483886/how-can-i-get-a-count-of-the-total-number-of-digits-in-a-number
+            return (int)Math.Floor(Math.Log10(num) + 1);
+        }
 
         // Extension method, call for any object, eg "if (x.IsNumeric())..."
         public static bool IsNumeric(this object x)

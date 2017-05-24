@@ -74,8 +74,8 @@ namespace FsWeb.WebApp.Modules
                 }
                 stateView = stateView
                     .ApplyReplace(requestConfig)
-                    .AsQueryable()
-                    .ApplySort(requestConfig.Sort).ToList();
+                    .ApplySort(requestConfig.Sort)
+                    .ApplyRowNumber();
 
                 var totalCount = stateView.Count();
                
@@ -161,8 +161,8 @@ namespace FsWeb.WebApp.Modules
 
                 analysisView.HealthStateView = analysisView.HealthStateView
                     .ApplyReplace(requestConfig)
-                    .AsQueryable()
                     .ApplySort(requestConfig.Sort)
+                    .ApplyRowNumber()
                     .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                     .Take(requestConfig.PageSize)
                     .ToList()
@@ -173,12 +173,24 @@ namespace FsWeb.WebApp.Modules
                         .HealthStateView
                         .DataShapedObject(requestConfig.Fields)
                         ;
+
+                    //analysisView.MergeTopNDataTable(analysisView.HealthStateView.ToDataTable(true, requestConfig.Fields));
+                    //analysisView.TopNArray = analysisView
+                    //    .HealthStateView
+                    //    .ToDataTable(true, requestConfig.Fields)
+                    //    .ToDynamic()
+                    //    ;
                 }
                 else
                 {
                     analysisView.TopNArray = analysisView
                         .HealthStateView
                         .DataShapedObject();
+                    //analysisView.MergeTopNDataTable(analysisView.HealthStateView.ToDataTable());
+                    //analysisView.TopNArray = analysisView
+                    //    .HealthStateView
+                    //    .ToDataTable()
+                    //    .ToDynamic();
                 }
                 if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
                 {
@@ -301,8 +313,8 @@ namespace FsWeb.WebApp.Modules
 
                 analysisView.HealthStateView = analysisView.HealthStateView
                     .ApplyReplace(requestConfig)
-                    .AsQueryable()
                     .ApplySort(requestConfig.Sort)
+                    .ApplyRowNumber()
                     .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                     .Take(requestConfig.PageSize)
                     .ToList();

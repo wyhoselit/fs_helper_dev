@@ -3,6 +3,7 @@ using Foreshow.Helper;
 
 namespace FsDashboard.Model.ViewModel
 {
+    [Serializable]
     public class FsAlertView : FsDashboardView
     {
         public string AlertStringName { get; set; }

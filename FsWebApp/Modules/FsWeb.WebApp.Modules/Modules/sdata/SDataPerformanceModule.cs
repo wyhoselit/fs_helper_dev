@@ -81,9 +81,8 @@ namespace FsWeb.WebApp.Modules
 
                         perfView = perfView
                             .ApplyAlertState(requestConfig)
-                            .AsQueryable()
                             .ApplySort(requestConfig.Sort)
-                            .ToList();
+                            .ApplyRowNumber();
 
                         var totalCount = perfView.Count();
 
@@ -207,11 +206,10 @@ namespace FsWeb.WebApp.Modules
 
 
                         analysisView.PerformanceView = analysisView.PerformanceView
-                            .AsQueryable()
                             .ApplySort(requestConfig.Sort)
+                            .ApplyRowNumber()
                             .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
-                            .ToList()
                             .ApplyColor(requestConfig)
                             ;
 
@@ -360,11 +358,10 @@ namespace FsWeb.WebApp.Modules
                         analysisView.PerformanceView =
                             analysisView.PerformanceView
                                 .ApplyReplace(requestConfig)
-                                .AsQueryable()
                                 .ApplySort(requestConfig.Sort)
+                                .ApplyRowNumber()
                                 .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                                 .Take(requestConfig.PageSize)
-                                .ToList()
                                 .ApplyColor(requestConfig);
                         if (requestConfig.Fields.IsNotNull())
                         {

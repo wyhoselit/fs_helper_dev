@@ -99,6 +99,7 @@
             getData: ApiData
         });
         vm.cols = [
+            { field: "row", title: "Row", show: true, getValue: DirectValue },
             { field: "group", title: "Group", show: true, getValue: renderedSelect, splitBy: ";" },
             { field: "hostAlias", title: "Host Alias", show: true, getValue: DirectValue },
             { field: "host", title: "Host", show: vm.Filter.hasOwnProperty("host"), getValue: DirectValue },

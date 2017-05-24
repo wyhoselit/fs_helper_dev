@@ -74,7 +74,6 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                         analysisView.HealthStateView = analysisView.HealthStateView
                             .ApplyDcms(_twmRepo)
                             .ApplyReplace(requestConfig)
-                            .AsQueryable()
                             .ApplySort(requestConfig.Sort)
                             .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
@@ -166,7 +165,6 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                         analysisView.HealthStateView = analysisView.HealthStateView
                             .ApplyDcms(_twmRepo)
                             .ApplyReplace(requestConfig)
-                            .AsQueryable()
                             .ApplySort(requestConfig.Sort)
                             .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
@@ -264,7 +262,6 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                     analysisView.HealthStateView = analysisView.HealthStateView
                         .ApplyDcms(_twmRepo)
                         .ApplyReplace(requestConfig)
-                        .AsQueryable()
                         .ApplySort(requestConfig.Sort)
                         .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                         .Take(requestConfig.PageSize)
@@ -359,7 +356,6 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                     analysisView.HealthStateView = analysisView.HealthStateView
                         .ApplyDcms(_twmRepo)
                         .ApplyReplace(requestConfig)
-                        .AsQueryable()
                         .ApplySort(requestConfig.Sort)
                         .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                         .Take(requestConfig.PageSize)
@@ -454,7 +450,6 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                         analysisView.HealthStateView = analysisView.HealthStateView
                             .ApplyDcms(_twmRepo)
                             .ApplyReplace(requestConfig)
-                            .AsQueryable()
                             .ApplySort(requestConfig.Sort)
                             .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)
@@ -545,7 +540,6 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
                         analysisView.HealthStateView = analysisView.HealthStateView
                             .ApplyDcms(_twmRepo)
                             .ApplyReplace(requestConfig)
-                            .AsQueryable()
                             .ApplySort(requestConfig.Sort)
                             .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                             .Take(requestConfig.PageSize)

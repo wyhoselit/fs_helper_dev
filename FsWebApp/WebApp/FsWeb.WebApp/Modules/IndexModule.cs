@@ -17,8 +17,10 @@ namespace FsWeb.WebApp.Modules
         public IndexModule(IWebAppRepository webAppRepo)
         {
             //todo: http://www.endycahyono.com/article/nancy-from-mvc-dev/
-            Get["/"] = _ => { return GetFsConnectorState(webAppRepo); };
-            Get["/fsconnector"] = _ => { return GetFsConnectorState(webAppRepo); };
+            Get["/"] =
+                Get["/fsconnector"] =
+                    _ => { return GetFsConnectorState(webAppRepo); };
+
             Get["/webAppConfig"] = _ =>
             {
                 var webconfig = new WebAppConfig();
@@ -37,7 +39,9 @@ namespace FsWeb.WebApp.Modules
 
                 var fsState = webAppRepo.GetFsConnectorStateView();
 
-                fsState.ConnectorInfos = fsState.ConnectorInfos?.AsQueryable().ApplySort(requestConfig.Sort).ToList();
+                fsState.ConnectorInfos = fsState.ConnectorInfos?
+                    .ApplySort(requestConfig.Sort)
+                    .ToList();
 
                 return Negotiate
                     .WithView("index")
@@ -46,11 +50,10 @@ namespace FsWeb.WebApp.Modules
             }
             catch (Exception exp)
             {
-                var err = (Response)$"Error: {exp.Message}\n";
+                var err = (Response) $"Error: {exp.Message}\n";
                 err.StatusCode = HttpStatusCode.InternalServerError;
                 return err;
             }
-            
         }
     }
 }

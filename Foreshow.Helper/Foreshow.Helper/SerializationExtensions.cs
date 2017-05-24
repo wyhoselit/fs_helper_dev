@@ -2,6 +2,8 @@
 using System.IO;
 using System.Reflection;
 using System.Runtime.Serialization.Formatters.Binary;
+using System.Text;
+using System.Xml;
 using System.Xml.Serialization;
 using Foreshow.Helper.Model;
 using log4net;
@@ -13,6 +15,33 @@ namespace Foreshow.Helper
     public static class SerializationExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        public class Utf8StringWriter : StringWriter
+        {
+            //http://stackoverflow.com/questions/3862063/serializing-an-object-as-utf-8-xml-in-net
+            public override Encoding Encoding { get { return Encoding.UTF8; } }
+        }
+        public static string ToXml<T>(this T value)
+        {
+            if (value == null)
+            {
+                return string.Empty;
+            }
+            try
+            {
+                var xmlserializer = new XmlSerializer(typeof(T));
+                var stringWriter = new Utf8StringWriter();
+                using (var writer = XmlWriter.Create(stringWriter))
+                {
+                    xmlserializer.Serialize(writer, value);
+                    return stringWriter.ToString();
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Error("ToXml Error.", ex);
+                return null;
+            }
+        }
 
         public static byte[] ToSerializer(this object o)
         {

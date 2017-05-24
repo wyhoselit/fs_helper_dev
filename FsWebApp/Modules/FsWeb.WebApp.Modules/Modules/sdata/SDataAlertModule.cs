@@ -57,7 +57,6 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
                             return fsDbRepo
                                 .GetFsAlertViews()
                                 .Where(w => w.ResolutionState < (int) ResolutionState.Closed)
-                                .AsQueryable()
                                 .ApplySort(requestConfig.Sort)
                                 .ToList();
                         },
@@ -106,8 +105,7 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
                         {
                             return fsDbRepo
                                 .GetFsAlertViews()
-                                .AsQueryable()
-                                .ApplySort(requestConfig.Sort).ToList();
+                                .ApplySort(requestConfig.Sort);
                         },
                         "sdata.Alert." + requestConfig.ToJson(),
                         _cacheTime

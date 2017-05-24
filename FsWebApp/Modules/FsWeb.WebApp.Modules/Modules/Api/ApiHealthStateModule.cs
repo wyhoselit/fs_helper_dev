@@ -67,9 +67,8 @@ namespace FsWeb.WebApp.Modules.Api
                 }
                 sViews = sViews
                    .ApplyReplace(requestConfig)
-                   .AsQueryable()
                    .ApplySort(requestConfig.Sort)
-                   .ToList();
+                   .ApplyRowNumber();
 
                 var totalCount = sViews.Count();
 
@@ -124,7 +123,6 @@ namespace FsWeb.WebApp.Modules.Api
                         HttpStatusCode.Accepted);
                 }
                 var spropViews = sView
-                    .AsQueryable()
                     .ApplySort(requestConfig.Sort)
                     .GroupBy(c => c.GetType().GetProperty(getProp).GetValue(c, null))
                     .Select(t => t.Key)
@@ -183,8 +181,7 @@ namespace FsWeb.WebApp.Modules.Api
                         Response.AsJson(data, HttpStatusCode.Accepted);
                     }
                     resultList = resultList
-                        .AsQueryable()
-                        .ApplySort(requestConfig.Sort).ToList();
+                        .ApplySort(requestConfig.Sort);
                     var propList =
                         resultList.GroupBy(c => c.GetPropertyValue(getProp))
                             .Select(t => t.Key as string)

@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+
 namespace FsDashboard.Model.ViewModel
 {
     #region
@@ -19,6 +21,7 @@ namespace FsDashboard.Model.ViewModel
     /// <summary>
     ///     The top n health state analysis view.
     /// </summary>
+    [Serializable]
     public class TopNHealthStateAnalysisView : TopNAnalysisView
     {
         /// <summary>

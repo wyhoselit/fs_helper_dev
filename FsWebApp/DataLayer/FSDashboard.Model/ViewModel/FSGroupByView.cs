@@ -3,12 +3,12 @@ using System.Collections.Generic;
 
 namespace FsDashboard.Model.ViewModel
 {
-    #region
 
-    
+    #region
 
     #endregion
 
+    [Serializable]
     public class FsGroupByView
     {
         public string GroupByName { get; set; } = string.Empty;

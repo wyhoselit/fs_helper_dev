@@ -10,6 +10,7 @@
 
     #endregion
 
+    [Serializable]
     public class FsDashboardQuery : DashboardData
     {
         private Dictionary<string, string> _replaceDictionary;

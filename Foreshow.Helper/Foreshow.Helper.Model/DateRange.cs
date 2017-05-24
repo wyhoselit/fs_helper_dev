@@ -66,6 +66,9 @@ namespace Foreshow.Helper.Model
     [Serializable]
     public class DateRange : IRange<DateTime?>
     {
+        public DateRange()
+        {
+        }
         /// <summary>
         /// Initializes a new instance of the <see cref="DateRange"/> class.
         /// </summary>

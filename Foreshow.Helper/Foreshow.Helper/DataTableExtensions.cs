@@ -62,17 +62,20 @@ namespace Foreshow.Helper
                 lstOfFields = typeProperty.OrderBy(s => s).ToArray();
             }
             var Index = 0;
+            var fill0 =lstOfFields.Length.GetTotalDigit();
             foreach (var field in lstOfFields)
             {
+
+                var index = Index.ToString().PadLeft(fill0, '0');
                 if (noColumnName)
                 {
                     dataTable.Columns.Add(
-                        new DataColumn($"Column_{Index.ToString("0000")}"));
+                        new DataColumn($"Column_{index}"));
                 }
                 else
                 {
                     dataTable.Columns.Add(
-                        new DataColumn(field));
+                        new DataColumn($"{index}_{field}"));
                 }
                 Index++;
             }

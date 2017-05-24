@@ -18,6 +18,7 @@ namespace FsDashboard.Model.ViewModel
     /// <summary>
     ///     The status data mapping format.
     /// </summary>
+    [Serializable]
     public class StatusDataMappingFormat
     {
         /// <summary>

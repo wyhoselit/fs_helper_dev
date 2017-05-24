@@ -1,3 +1,8 @@
+select * from RelationshipGenericView 
+                                        where [IsDeleted] =0 
+                                        and (SourceObjectFullName like N'%group' OR SourceObjectFullName like N'UINameSpace%')
+and SourceObjectDisplayName like 'fsdb%'
+
 --current version
 SELECT    SourceObjectDisplayName, TargetObjectId
                                                         FROM         RelationshipGenericView 

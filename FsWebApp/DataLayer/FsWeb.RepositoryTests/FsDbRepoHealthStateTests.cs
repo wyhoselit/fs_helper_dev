@@ -90,6 +90,7 @@ namespace FsWeb.Repository.Tests
 
             Assert.AreNotEqual(0, stateAnalysisViews.TotalCount);
             Console.WriteLine(stateAnalysisViews.TotalCount);
+            Console.WriteLine(stateAnalysisViews.ToJson());
         }
 
         [TestMethod()]

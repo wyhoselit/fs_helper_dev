@@ -7,12 +7,14 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.IO;
+
 namespace Foreshow.Helper
 {
     #region
 
-    using System;
-    using System.IO;
+    
 
     #endregion
 
@@ -22,25 +24,27 @@ namespace Foreshow.Helper
     public interface ICommonHelper
     {
         /// <summary>
-        /// Runs the time.
+        ///     Runs the time.
         /// </summary>
         /// <param name="methondToTime">
-        /// The methond to time.
+        ///     The methond to time.
         /// </param>
         /// <returns>
-        /// The <see cref="long"/>.
+        ///     The <see cref="long" />.
         /// </returns>
-        long RunTime(Action methondToTime);
+        long GetRunTime(Action methondToTime);
 
         /// <summary>
-        /// Copies the stream.
+        ///     Copies the stream.
         /// </summary>
         /// <param name="input">
-        /// The input.
+        ///     The input.
         /// </param>
         /// <param name="output">
-        /// The output.
+        ///     The output.
         /// </param>
         void CopyStream(Stream input, Stream output);
+
+        T MeasureRunTimeLog<T>(Func<T> func);
     }
 }

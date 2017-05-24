@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.CompilerServices;
 using Foreshow.Helper.Model;
 
 namespace FsDashboard.Model.ViewModel
 {
+    [Serializable]
     public class FsConnectorStateView
     {
         public FsConnectorStateView()
@@ -26,11 +26,11 @@ namespace FsDashboard.Model.ViewModel
                 StoppedConnectors = connectorInfos.Count(w => w.Stopped);
                 TotalErrors = connectorInfos.Where(w => w.Active).Sum(w => w.NumberOfRetry);
                 TotalDatas = connectorInfos.Where(w => w.Active).Sum(w => w.NumberOfDatas);
-                if(connectorInfos.Exists(e => e.Active))
+                if (connectorInfos.Exists(e => e.Active))
                 {
                     UpdateRange = new DateRange(
-                    connectorInfos.Where(w => w.Active).Min(s => s.LastUpdateTime),
-                    connectorInfos.Where(w => w.Active).Max(m => m.LastUpdateTime));
+                        connectorInfos.Where(w => w.Active).Min(s => s.LastUpdateTime),
+                        connectorInfos.Where(w => w.Active).Max(m => m.LastUpdateTime));
                     AlertState = connectorInfos
                         .Where(w => w.Active)
                         .Min(m => m.AlertState);
@@ -40,11 +40,12 @@ namespace FsDashboard.Model.ViewModel
                         .First()
                         .AlertStateColor;
                 }
-                
+
                 ConnectorInfos = connectorInfos;
             }
         }
-        public string FsWebVersion { get; set; } 
+
+        public string FsWebVersion { get; set; }
         public int TotalConnectors { get; set; }
         public int ActiveConnectors { get; set; }
         public int OnlineConnectors { get; set; }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
@@ -78,15 +79,26 @@ namespace FsWeb.WebApp.Helpers.Extensions
 
             return perfAnalysisView;
         }
-
+        public static List<FsPerformanceView> ApplyRowNumber(
+           this IEnumerable<FsPerformanceView> perfViews)
+        {
+            var rowno = 0;
+            return perfViews.Select(
+                p =>
+                {
+                    p.Row = ++rowno;
+                    return p;
+                }
+                 ).ToList();
+        }
         public static List<FsPerformanceView> ApplyReplace(
-            this List<FsPerformanceView> perfViews,
+            this IEnumerable<FsPerformanceView> perfViews,
             ApiRequestConfig config)
         {
             var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
             if (replace.IsNull())
             {
-                return perfViews;
+                return perfViews.ToList();
             }
 
             return perfViews.Select(
@@ -109,7 +121,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
         }
 
         public static List<FsPerformanceView> ApplyColor(
-            this List<FsPerformanceView> perfViews,
+            this IEnumerable<FsPerformanceView> perfViews,
             ApiRequestConfig config)
         {
             return perfViews.Select(

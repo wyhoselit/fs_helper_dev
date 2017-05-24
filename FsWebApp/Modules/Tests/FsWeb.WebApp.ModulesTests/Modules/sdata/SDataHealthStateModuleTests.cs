@@ -52,15 +52,15 @@ namespace FsWeb.WebAppTests
         }
 
         [TestMethod]
-        public void GettopNstateAnalysisViewTest()
+        public void GettopNstateAnalysisView_GetJsonTest()
         {
-            var response = _browser.Get("/sdata/healthstate/topNstateAnalysisView");
+            var response = _browser.Get("/sdata/healthstate/topNstateAnalysisView.json");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
             //
-            //Console.WriteLine(response.Body.AsString());
+            Console.WriteLine(response.Body.AsString());
+            var returnString = response.Body.AsString();
 
-
-            var dataItem = response.Body.AsString().FromJson<StatusDataItem>();
+            var dataItem = returnString.FromJson<StatusDataItem>();
 
             var data = dataItem.Value.ToString().FromJson<TopNHealthStateAnalysisView>();
 
@@ -70,7 +70,26 @@ namespace FsWeb.WebAppTests
                 Console.WriteLine(healthState.ToJsonNullIgnore());
             }
         }
+        [Ignore]
+        [TestMethod]
+        public void GettopNstateAnalysisView_GetXmlTest()
+        {
+            var response = _browser.Get("/sdata/healthstate/topNstateAnalysisView.xml");
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            //
+            Console.WriteLine(response.Body.AsString());
+            var returnString = response.Body.AsString();
 
+            var dataItem = returnString.FromJson<StatusDataItem>();
+
+            var data = dataItem.Value.ToString().FromJson<TopNHealthStateAnalysisView>();
+
+            Console.WriteLine(data.TotalCount);
+            foreach (var healthState in data.HealthStateView.Take(10))
+            {
+                Console.WriteLine(healthState.ToJsonNullIgnore());
+            }
+        }
         [TestMethod]
         public void GettopNstateAnalysisViewSortByTest()
         {

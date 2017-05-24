@@ -23,8 +23,11 @@ namespace FsDashboard.Model.ViewModel
     /// <summary>
     ///     The top n analysis view.
     /// </summary>
+    [Serializable]
     public class TopNAnalysisView
     {
+        private DataTable _topNDataTable = new DataTable();
+
         /// <summary>
         ///     The health state summary.
         /// </summary>
@@ -83,8 +86,7 @@ namespace FsDashboard.Model.ViewModel
         public List<FsPerformanceView> PerformanceView { get; set; } = new List<FsPerformanceView>();
 
         public List<object> TopNArray { get; set; } = new List<object>();
-
-        public DataTable TopNDataTable { get; set; } = new DataTable();
+        public dynamic TopNDataTable => _topNDataTable.ToDynamic();
 
         /// <summary>
         ///     Gets or sets the alert analysis view.
@@ -102,6 +104,25 @@ namespace FsDashboard.Model.ViewModel
             => $"{LastUpdateTime.ToString("HH:mm")} ({LastUpdateTime.ToRelativeShortString()})";
 
         public ApiRequestConfig ApiRequestConfig { get; set; } = new ApiRequestConfig();
+
+        public virtual DataTable SetTopNDataTable(DataTable dt)
+        {
+            if (dt != null)
+                _topNDataTable = dt;
+            return _topNDataTable;
+        }
+
+        public virtual DataTable MergeTopNDataTable(DataTable dt)
+        {
+            if (dt != null)
+                _topNDataTable.Merge(dt);
+            return _topNDataTable;
+        }
+
+        public virtual DataTable GetTopNDataTable()
+        {
+            return _topNDataTable;
+        }
 
         /// <summary>
         ///     The to string.

@@ -10,6 +10,7 @@ namespace FsDashboard.Model.ViewModel
 
     #endregion
 
+    [Serializable]
     public class TopNGroupAnalysisView
     {
         public HealthStateSummary AlertSummary = new HealthStateSummary();

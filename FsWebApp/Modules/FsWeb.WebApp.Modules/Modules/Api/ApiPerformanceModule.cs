@@ -123,9 +123,8 @@ namespace FsWeb.WebApp.Modules.Api
                 requestConfig = requestConfig.ApplyColorRange(analysisValue);
                 perfViews = perfViews
                     .ApplyAlertState(requestConfig)
-                    .AsQueryable()
                     .ApplySort(requestConfig.Sort)
-                    .ToList();
+                    .ApplyRowNumber();
                 // ensure the page size isn't larger than the maximum.
                 //if (pageSize > maxPageSize)
                 //{
@@ -219,7 +218,6 @@ namespace FsWeb.WebApp.Modules.Api
                         .ApplyColorRange(analysisValue);
                     perfView = perfView
                         .ApplyAlertState(requestConfig)
-                        .AsQueryable()
                         .ApplySort(requestConfig.Sort)
                         .ToList();
                     //c.GetType().GetProperty(getProp).GetValue(c, null)

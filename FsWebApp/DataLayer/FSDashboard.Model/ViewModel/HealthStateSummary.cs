@@ -7,20 +7,21 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 
 namespace FsDashboard.Model.ViewModel
 {
-    #region
 
-    
+    #region
 
     #endregion
 
     /// <summary>
     ///     The health state summary.
     /// </summary>
+    [Serializable]
     public class HealthStateSummary
     {
         /// <summary>
@@ -139,6 +140,7 @@ namespace FsDashboard.Model.ViewModel
         }
 
         public virtual double NotOffLinePercent => 100 - OffLinePercent;
+
         /// <summary>
         ///     Gets the un known percent.
         /// </summary>

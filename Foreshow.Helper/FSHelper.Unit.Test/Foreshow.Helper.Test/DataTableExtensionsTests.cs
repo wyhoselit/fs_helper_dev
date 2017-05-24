@@ -21,6 +21,10 @@ namespace Foreshow.Helper.Tests
             var column = "Name,Category,Description,Value,UpdateTime".Split(",");
 
             var columnFormat2 = "Name,Value,UpdateTime,Category,Description".Split(",");
+
+
+            Console.WriteLine("column Length:"+ column.Length.ToString().Length);
+
             var combine = new DataTable();
 
 

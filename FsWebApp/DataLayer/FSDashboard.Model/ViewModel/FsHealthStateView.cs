@@ -7,24 +7,26 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using Foreshow.Helper;
+
 namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using Foreshow.Helper;
-
-    using FsDashboard.Model.ViewModel;
+    
 
     #endregion
 
     /// <summary>
     ///     The fs health state view.
     /// </summary>
+    [Serializable]
     public class FsHealthStateView : FsDashboardView
     {
         public FsHealthStateView()
         {
-            this.IsHidden = true;
+            IsHidden = true;
         }
 
         public override string ToString()

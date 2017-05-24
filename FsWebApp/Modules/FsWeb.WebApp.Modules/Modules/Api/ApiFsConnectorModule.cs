@@ -43,8 +43,7 @@ namespace FsWeb.WebApp.Modules.Modules.Api
 
 
                 var fsState = webAppRepo.GetFsConnectorStateView();
-                fsState.ConnectorInfos = fsState.ConnectorInfos
-                    .AsQueryable()
+                fsState.ConnectorInfos = fsState.ConnectorInfos?
                     .ApplySort(requestConfig.Sort)
                     .ToList();
 

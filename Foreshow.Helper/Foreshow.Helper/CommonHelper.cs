@@ -39,7 +39,7 @@ namespace Foreshow.Helper
         /// <returns>
         /// The <see cref="long"/>.
         /// </returns>
-        public long RunTime(Action methondToTime)
+        public long GetRunTime(Action methondToTime)
         {
             // http://stackoverflow.com/questions/18119018/how-to-use-stopwatch-multiple-times-in-c
             var stopWatch = new Stopwatch();
@@ -47,6 +47,18 @@ namespace Foreshow.Helper
             methondToTime();
             stopWatch.Stop();
             return stopWatch.ElapsedMilliseconds;
+        }
+
+        public T MeasureRunTimeLog<T>(Func<T> func)
+        {
+            //MeasureRunTime(() => (gid == new Guid(sid)));
+            //http://stackoverflow.com/questions/38063698/comparing-guid-with-string
+            var sw = new Stopwatch();
+            sw.Start();
+            T result = func();
+            sw.Stop();
+            Logger.Info($"Run {func.Method.Name}: {sw.ElapsedMilliseconds} ms");
+            return result;
         }
 
         /// <summary>

@@ -142,9 +142,21 @@ System.Health.PerformanceState
                                 perf.RuleCategory = r.Category;
                                 perf.RuleEnabled = r.Enabled;
                             }
+
                             if (tg != null)
                             {
-                                perf.GroupDisplayNames = tg.Groups;
+                                if (g != null && !g.Groups.IsEmpty())
+                                {
+                                    perf.GroupDisplayNames =    (tg.Groups + g.Groups)
+                                                                                        .Split(";")
+                                                                                        .Distinct()
+                                                                                        .OrderBy(s => s)
+                                                                                        .JoinFormat(";", "") + ";";
+                                }
+                                else
+                                {
+                                    perf.GroupDisplayNames = tg.Groups;
+                                }
                             }
                             else
                             {

@@ -64,7 +64,7 @@ namespace FsWeb.WebApp.Modules.Fpg.Extensions.Tests
                 //Sort = "alertState,-modificationTime"
                 Fields = "displayName,alertState,step 1".Split(",")
             };
-            var winrtFormat = perfView.AsQueryable().ToWinRtDataTableFormat(config);
+            var winrtFormat = perfView.ToWinRtDataTableFormat(config);
 
             Console.WriteLine(winrtFormat.ToJson());
         }

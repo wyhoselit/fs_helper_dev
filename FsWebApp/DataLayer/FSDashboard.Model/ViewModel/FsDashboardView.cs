@@ -20,8 +20,12 @@ namespace FsDashboard.Model.ViewModel
     /// <summary>
     ///     The fs dashboard view.
     /// </summary>
+    [Serializable]
     public class FsDashboardView
     {
+
+        public int Row { get; set; }
+
         /// <summary>
         ///     Gets or sets the group.
         /// </summary>
@@ -154,22 +158,20 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public string HealthStateColor { get; set; } = string.Empty;
 
-
         public bool IsMonitored
         {
             get
             {
-                bool isMonitored = true;
+                var isMonitored = true;
                 if (InMaintenance.HasValue
                     && InMaintenance.Value) isMonitored = false;
                 if (IsAvailable.HasValue
                     && !IsAvailable.Value) isMonitored = false;
-                return isMonitored; 
+                return isMonitored;
             }
         }
 
         public double IsMonitoredOpacity => IsMonitored ? 1 : 0.6;
-
 
         /// <summary>
         ///     Gets or sets the value.

@@ -8,6 +8,7 @@
 
     #endregion
 
+    [Serializable]
     public class StatusDataItem //:IEquatable<StatusDataItem>
     {
         public string DisplayName { get; set; }

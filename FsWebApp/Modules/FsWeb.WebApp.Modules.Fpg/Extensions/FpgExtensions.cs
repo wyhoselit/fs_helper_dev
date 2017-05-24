@@ -21,7 +21,7 @@ namespace FsWeb.WebApp.Modules.Fpg.Extensions
     public static class FpgExtensions
     {
         public static TopNAnalysisView ToFpgPerformanceFormat(
-            this IQueryable<FsPerformanceView> perfView,
+            this IEnumerable<FsPerformanceView> perfView,
             ApiRequestConfig config)
         {
             var topAnalysisView = new TopNAnalysisView();
@@ -279,7 +279,7 @@ namespace FsWeb.WebApp.Modules.Fpg.Extensions
                     TotalCount = winRtFormat.Count()
                 },
                 TopNArray =
-                    winRtFormat.AsQueryable()
+                    winRtFormat
                         .ApplySort(config.Sort)
                         .DataShapedObject()
             };
@@ -288,7 +288,7 @@ namespace FsWeb.WebApp.Modules.Fpg.Extensions
         }
 
         public static TopNAnalysisView ToWinRtDataTableFormat(
-            this IQueryable<FsPerformanceView> perfView,
+            this IEnumerable<FsPerformanceView> perfView,
             ApiRequestConfig config)
         {
             var pattern =

@@ -16,6 +16,7 @@ namespace fsWeb.WebApp.Core
             });
             //http://beletsky.net/2012/08/camelcase-json-formatting-for-nancyfx.html
             Formatting = Formatting.Indented;
+            ReferenceLoopHandling = ReferenceLoopHandling.Ignore;
         }
     }
 }

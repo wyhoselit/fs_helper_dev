@@ -7,21 +7,22 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
 using System.Reflection;
 using Foreshow.Helper;
 using log4net;
 
 namespace FsDashboard.Model.ViewModel
 {
-    #region
 
-    
+    #region
 
     #endregion
 
     /// <summary>
     ///     The fs performance view.
     /// </summary>
+    [Serializable]
     public class FsPerformanceView : FsDashboardView
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);

@@ -1,8 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Foreshow.Helper;
 
 namespace FsDashboard.Model.ViewModel
 {
+    [Serializable]
     public class ApiRequestConfig
     {
         private string _criticalColor;

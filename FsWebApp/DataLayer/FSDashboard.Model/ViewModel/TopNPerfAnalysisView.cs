@@ -1,4 +1,6 @@
-﻿namespace FsDashboard.Model.ViewModel
+﻿using System;
+
+namespace FsDashboard.Model.ViewModel
 {
     #region
 
@@ -7,6 +9,7 @@
 
     #endregion
 
+    [Serializable]
     public class TopNPerfAnalysisView : TopNAnalysisView
     {
         public override string ToString()

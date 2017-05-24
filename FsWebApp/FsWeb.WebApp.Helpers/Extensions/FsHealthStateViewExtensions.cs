@@ -7,12 +7,12 @@ namespace FsWeb.WebApp.Helpers.Extensions
 {
     public static class FsHealthStateViewExtensions
     {
-        public static IEnumerable<FsHealthStateView> ApplyReplace(
+        public static List<FsHealthStateView> ApplyReplace(
             this IEnumerable<FsHealthStateView> stateViews,
             ApiRequestConfig config)
         {
             var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
-            if (replace.IsNull()) return stateViews;
+            if (replace.IsNull()) return stateViews.ToList();
 
             return
                 stateViews.Select(
@@ -31,6 +31,19 @@ namespace FsWeb.WebApp.Helpers.Extensions
                         p.SourceConnector = p.SourceConnector.MultipleReplace(replace);
                         return p;
                     }).ToList();
+        }
+
+        public static List<FsHealthStateView> ApplyRowNumber(
+            this IEnumerable<FsHealthStateView> stateViews)
+        {
+            var rowno = 0;
+            return stateViews.Select(
+                p =>
+                {
+                    p.Row = ++rowno;
+                    return p;
+                }
+                ).ToList();
         }
     }
 }

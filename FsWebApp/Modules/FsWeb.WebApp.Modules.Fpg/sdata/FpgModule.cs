@@ -68,8 +68,7 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
                     }
 
                     var perfView = fsDbRepo
-                    .GetFsPerformanceViews(filters)
-                    .AsQueryable();
+                    .GetFsPerformanceViews(filters);
                     if (!perfView.Any())
                     {
                         dataItem.Value = new TopNAnalysisView();
@@ -125,7 +124,7 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
                     {
                         filters.Add(filter);
                     }
-                    var perfView = fsDbRepo.GetFsPerformanceViews(filters).AsQueryable().ApplySort(requestConfig.Sort);
+                    var perfView = fsDbRepo.GetFsPerformanceViews(filters).ApplySort(requestConfig.Sort);
                     if (!perfView.Any())
                     {
                         dataItem.Value = new TopNAnalysisView();
@@ -140,7 +139,7 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
                         this.GetType().FullName + filters.ToJsonNullIgnore(),
                         TimeSpan.FromSeconds(10));
 
-                    //topNAnalysis.TopNArray.AsQueryable().ApplySort(requestConfig.Sort);
+                    //topNAnalysis.TopNArray.ApplySort(requestConfig.Sort);
 
                     var totalCount = topNAnalysis.TotalCount;
 
