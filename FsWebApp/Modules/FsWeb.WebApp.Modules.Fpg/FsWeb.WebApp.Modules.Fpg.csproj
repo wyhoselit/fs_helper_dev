@@ -39,9 +39,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
-    <Reference Include="log4net, Version=2.0.7.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
-      <HintPath>..\..\packages\log4net.2.0.7\lib\net45-full\log4net.dll</HintPath>
-      <SpecificVersion>False</SpecificVersion>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Nancy, Version=1.4.2.0, Culture=neutral, processorArchitecture=MSIL">
@@ -65,6 +64,7 @@
     <Compile Include="Models\FpgWinRtView.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="app.config" />
     <None Include="packages.config" />
     <Content Include="Views\Fpg\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
@@ -98,6 +98,7 @@ xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\" 
 
 md "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\FsLibs\"
+echo move "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\FsLibs\"
 move "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\FsLibs\"
 move "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\FsLibs\"
 move "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\FsLibs\"
@@ -110,9 +111,14 @@ xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(Solutio
 
 xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp"
 
+
+move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp\FsLibs\"
+move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp\FsLibs\"
+
 xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebProvider-4.2"
 
 
+xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebProvider-current"
 
 del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\Packages\FsWebApp.zip"
 "D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\Packages\FsWebApp.zip -w $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage

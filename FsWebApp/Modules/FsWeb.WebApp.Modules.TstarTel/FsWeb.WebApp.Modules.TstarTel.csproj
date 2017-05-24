@@ -9,8 +9,9 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>FsWeb.WebApp.Modules.TstarTel</RootNamespace>
     <AssemblyName>FsWeb.WebApp.Modules.TstarTel</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -30,6 +31,13 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy">
+      <HintPath>..\FsWeb.WebApp.Modules.Fpg\bin\Debug\Nancy.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -41,8 +49,58 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="TStarTelModule.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
+      <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
+      <Name>FsWeb.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
+      <Project>{19a71ea4-d103-4540-954a-34e3fe86c427}</Project>
+      <Name>FsWeb.Repository</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>xcopy /d /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+
+
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\" 
+
+md "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
+echo move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
+move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
+md "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\Plugins\"
+
+move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\Plugins\"
+
+
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp"
+
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp"
+
+
+move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\FsLibs\"
+move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\FsLibs\"
+
+xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebProvider-4.2"
+
+
+xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebProvider-current"
+
+del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\Packages\FsWebApp.zip"
+"D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\Packages\FsWebApp.zip -w $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage
+
+</PostBuildEvent>
+  </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">
