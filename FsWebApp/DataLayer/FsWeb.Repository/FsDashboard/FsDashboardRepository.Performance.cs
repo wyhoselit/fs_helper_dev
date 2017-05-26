@@ -52,6 +52,21 @@ namespace FsWeb.Repository
             return FsDbPerformanceFilter(filters).ToFsPerformanceViews();
         }
 
+        public FsDbPerformanceList GetFsPerformanceList()
+        {
+            return GetAllFsDbPerformanceList;
+        }
+
+        public FsDbPerformanceList GetFsPerformanceList(FsDbPerformanceFilter filter)
+        {
+            return FsDbPerformanceFilter(filter);
+        }
+
+        public FsDbPerformanceList GetFsPerformanceList(List<FsDbPerformanceFilter> filters)
+        {
+            return FsDbPerformanceFilter(filters);
+        }
+
         public FsDbPerformanceList FsDbPerformanceFilter(FsDbPerformanceFilter filter)
         {
             return FsDbPerformanceFilter(new List<FsDbPerformanceFilter> {filter});
@@ -62,7 +77,8 @@ namespace FsWeb.Repository
             return _cacheData.GetOrSet(
                 () =>
                 {
-                    var perfList = GetAllFsDbPerformanceList;
+                    //clone to new. otherwise Applyformula will change all value.
+                    var perfList = GetAllFsDbPerformanceList.CreateSerializedCopy();
                     //Logger.Debug($"FsDbPerformanceFilter: GetAllFsDbPerformanceList #{perfList.Count}");
 
                     if (perfList == null || !perfList.Any())

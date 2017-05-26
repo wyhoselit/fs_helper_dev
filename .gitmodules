@@ -7,3 +7,9 @@
 [submodule "Foreshow.Helper/Opensources/netserializer"]
 	path = Foreshow.Helper/Opensources/netserializer
 	url = https://github.com/tomba/netserializer.git
+[submodule "FsWebApp/References/Nancy"]
+	path = FsWebApp/References/Nancy
+	url = https://github.com/NancyFx/Nancy.git
+[submodule "FsWebApp/Nancy"]
+	path = FsWebApp/Nancy
+	url = https://github.com/NancyFx/Nancy.git

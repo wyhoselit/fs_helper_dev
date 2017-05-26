@@ -29,5 +29,13 @@ namespace FsWeb.Repository
         List<FsPerformanceView> GetFsPerformanceViews(FsDbPerformanceFilter filter);
 
         List<FsPerformanceView> GetFsPerformanceViews(List<FsDbPerformanceFilter> filters);
+
+
+        FsDbPerformanceList GetFsPerformanceList();
+
+        FsDbPerformanceList GetFsPerformanceList(FsDbPerformanceFilter filter);
+
+        FsDbPerformanceList GetFsPerformanceList(List<FsDbPerformanceFilter> filters);
+
     }
 }

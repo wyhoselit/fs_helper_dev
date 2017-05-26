@@ -257,6 +257,11 @@ namespace FsWeb.Repository.FsDashboard.Performance
             return new FsPerformanceView();
         }
 
+        public static TopNPerfAnalysisView ToTopNPerfAnalysisView(this List<FsDbPerformance> dbPerformanceList)
+        {
+            return new FsDbPerformanceList(dbPerformanceList)
+                                .ToTopNPerfAnalysisView();
+        }
         /// <summary>
         ///     The to top n perf analysis view.
         /// </summary>
@@ -282,6 +287,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
             analysisView.LastModificationTime = dbPerformance.Max(t => t.ModificationTime);
             analysisView.PerformanceView = dbPerformance.ToFsPerformanceViews();
             //use by value alert.
+            // no request Config
             //var alertState =
             //    dbPerformance.Where(a => a.AlertState.HasValue)
             //        .OrderBy(o => o.AlertState != null ? (int) o.AlertState.Value : (int)AlertState.Unknown)
@@ -352,6 +358,35 @@ namespace FsWeb.Repository.FsDashboard.Performance
                         formula = formula.RegReplace("val", "v");
                         var thisformula = formula.RegReplace("v", " " + p.Value.ToString() + " ");
                             //.RegReplace("v", " " + p.Value.ToString() + " ");
+
+                        val = new CompiledExpression<double>(thisformula).Eval();
+                        //Logger.Debug(formula +":"+ p.Value + ":" + thisformula+"="+val);
+                    }
+                    catch (Exception exp)
+                    {
+                        Logger.Warn("Apply Formula error: " + formula, exp);
+                    }
+                    p.Value = val;
+                    return p;
+                }).ToList().ToFsDbPerformanceList();
+        }
+
+        public static FsDbPerformanceList ApplyFormulaReturn(this FsDbPerformanceList perfList, string formula)
+        {
+            if (formula.IsEmpty())
+            {
+                return perfList;
+            }
+
+          return  perfList.Select(
+                p =>
+                {
+                    var val = p.Value;
+                    try
+                    {
+                        formula = formula.RegReplace("val", "v");
+                        var thisformula = formula.RegReplace("v", " " + p.Value.ToString() + " ");
+                        //.RegReplace("v", " " + p.Value.ToString() + " ");
 
                         val = new CompiledExpression<double>(thisformula).Eval();
                         //Logger.Debug(formula +":"+ p.Value + ":" + thisformula+"="+val);
