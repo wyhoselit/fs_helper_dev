@@ -131,11 +131,17 @@ namespace FsWeb.WebApp.Modules
 
                         //Default Value;
                         var dataItem = new StatusDataItem();
-                        requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
+                        requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,alertState";
 
-                        var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
+                        requestConfig = requestConfig
+                            .ApplyColorSchema(webAppRepo);
 
-                        if (analysisView == null || !analysisView.PerformanceView.Any())
+                        var analysisView = fsDbRepo
+                                            .GetTopNPerformanceAnalysisView(filter)
+                                            .ApplyAlertState(requestConfig);
+                        analysisView.Title = requestConfig.Title;
+
+                        if (!analysisView.PerformanceView.Any())
                         {
                             Logger.WarnFormat("/sdata/performance/topNPerfAnalysisView: no data.\nFitler{0}",
                                 filter.ToJson());
@@ -146,92 +152,8 @@ namespace FsWeb.WebApp.Modules
                             return Response.AsJson(dataItem, HttpStatusCode.Accepted);
                         }
 
-                        analysisView.Title = requestConfig.Title;
-                        requestConfig = requestConfig
-                            .ApplyColorSchema(webAppRepo)
-                            .ApplyColorRange(analysisView.AnalysisValue);
-                        analysisView.ApiRequestConfig = requestConfig;
-                        analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+                       analysisView.ApplyFormatAnalysisView(requestConfig);
 
-
-                        analysisView = analysisView.ApplyAnalysisColor(requestConfig);
-
-
-                        var totalCount = analysisView.PerformanceView.Count();
-
-                        analysisView.PerformanceView =
-                            analysisView.PerformanceView
-                                .ApplyReplace(requestConfig)
-                                .ApplyAlertState(requestConfig);
-                        try
-                        {
-                            analysisView.AlertSummary = analysisView.PerformanceView
-                                .Select(s => s.AlertState)
-                                .GetAlertStateSummary();
-                        }
-                        catch (Exception exp)
-                        {
-                            Logger.Error(analysisView.PerformanceView
-                                .Select(s => s.AlertState).ToJson());
-                            Logger.Error("topNPerfAnalysisView: AlertSummary Error", exp);
-                        }
-
-                        analysisView.AlertState =
-                            analysisView.PerformanceView.Min(m => m.AlertState);
-                        var config = FsDashboardRepository.FsDbConfig;
-                        analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
-                        try
-                        {
-                            if (analysisView.AlertState != null)
-                            {
-                                var thisAlertState = (AlertState) (int) analysisView.AlertState;
-                                analysisView.AlertStateColor = config[thisAlertState + "Color"];
-                            }
-                        }
-                        catch (Exception)
-                        {
-                        }
-
-
-                        //analysisView.AlertState = (double) alertState.Value;
-                        //try
-                        //{
-                        //    analysisView.AlertStateColor = config[alertState + "Color"];
-                        //}
-                        //catch (Exception)
-                        //{
-                        //    Logger.WarnFormat("ToTopNPerfAnalysisView: Alert {0} Color Not Found:", alertState);
-                        //    analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
-                        //}
-
-
-                        analysisView.PerformanceView = analysisView.PerformanceView
-                            .ApplySort(requestConfig.Sort)
-                            .ApplyRowNumber()
-                            .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
-                            .Take(requestConfig.PageSize)
-                            .ApplyColor(requestConfig)
-                            ;
-
-                        if (requestConfig.Fields.IsNotNull())
-                        {
-                            analysisView.TopNArray = analysisView
-                                .PerformanceView
-                                .DataShapedObject(requestConfig.Fields)
-                                ;
-                        }
-                        else
-                        {
-                            analysisView.TopNArray = analysisView
-                                .PerformanceView
-                                .DataShapedObject();
-                        }
-
-                        if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("PerformanceView")))
-                        {
-                            //default 
-                            analysisView.PerformanceView = new List<FsPerformanceView>();
-                        }
                         dataItem.TimeStamp = analysisView.LastUpdateTime;
                         dataItem.Value = analysisView;
                         //dataItem.ItemType = analysisView.GetType();
@@ -244,7 +166,7 @@ namespace FsWeb.WebApp.Modules
                             //.WithHeader("Cache-Control", "no-store")
                             .WithHeader("X-Pagination",
                                 this.BindTo(new Dictionary<string, string>())
-                                    .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                                    .GetPaginationHeader(Request.Url, requestConfig, analysisView.TotalCount)
                             );
                         //return Response.AsJson(dataItem)
                         //    .WithHeader(

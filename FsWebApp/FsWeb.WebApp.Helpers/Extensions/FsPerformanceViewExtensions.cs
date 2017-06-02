@@ -14,6 +14,56 @@ namespace FsWeb.WebApp.Helpers.Extensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+
+        public static void ApplyFormatAnalysisView(this TopNPerfAnalysisView analysisView
+            , ApiRequestConfig requestConfig)
+        {
+            if (analysisView.TotalCount <= 0) return;
+
+            requestConfig = requestConfig
+                .ApplyColorRange(analysisView.AnalysisValue);
+            analysisView.ApiRequestConfig = requestConfig;
+            analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+
+            analysisView = analysisView.ApplyAnalysisColor(requestConfig);
+
+            analysisView.PerformanceView =
+                analysisView.PerformanceView
+                    .ApplyReplace(requestConfig);
+
+
+            analysisView.PerformanceView = analysisView.PerformanceView
+                .ApplySort(requestConfig.Sort)
+                .ApplyRowNumber()
+                .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                .Take(requestConfig.PageSize)
+                .ApplyColor(requestConfig)
+                ;
+
+            if (requestConfig.Fields.IsNotNull())
+            {
+                analysisView.TopNArray = analysisView
+                    .PerformanceView
+                    .DataShapedObject(requestConfig.Fields)
+                    ;
+            }
+            else
+            {
+                analysisView.TopNArray = analysisView
+                    .PerformanceView
+                    .DataShapedObject();
+            }
+
+            if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("PerformanceView")))
+            {
+                //default 
+                analysisView.PerformanceView = new List<FsPerformanceView>();
+            }
+
+            //return analysisView;
+            
+        }
+
         public static HealthStateSummary GetAlertStateSummary(this IEnumerable<double?> alertState)
         {
             alertState = alertState.ToList();

@@ -61,7 +61,7 @@ namespace FsWeb.Repository
                 //return _cacheData.GetOrSetRuntimeData(() => GetNagiosFsDbHealthStateList(config),
                 //    config.ConfigId() + ".AllHealthState");
             }
-            return _cacheData.GetOrUpdateRuntimeData(() => GetNagiosHealthStateFromRuntime(config),
+            return _cacheData.GetOrUpdateRuntimeData(() => GetNagiosFsDbHealthStateList(config),
                 config.ConfigId() + ".AllHealthState");
         }
 

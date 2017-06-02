@@ -35,6 +35,12 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="AutoMapper, Version=6.0.2.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
       <HintPath>..\..\packages\AutoMapper.6.0.2\lib\net45\AutoMapper.dll</HintPath>
@@ -177,6 +183,7 @@
     <Content Include="wwwroot\Views\webappConfig\sitescopeManage.html" />
     <Content Include="wwwroot\Views\webappConfig\sitescopeView.html" />
     <None Include="app.config" />
+    <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
     <Content Include="Views\SDataPerformance\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

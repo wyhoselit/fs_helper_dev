@@ -102,7 +102,8 @@ namespace FsWeb.Status.Provider
                 _webApiUrl = WebAppHelper.GetWebUrlFromRegistry();
                 webAppHelper = new WebAppHelper(_webApiUrl, (int) _webApiCacheSec, _cacheData)
                 {
-                    ForceUpdate = _forceUpdate
+                    ForceUpdate = _forceUpdate,
+                    IsUseCachedData = true
                     //,FsWebCacheData = _fsWebCacheData
                 };
 
@@ -194,7 +195,8 @@ namespace FsWeb.Status.Provider
                 Logger.Debug($"_timer_UpdateCache: Suspended. no need to Update.");
                 return;
             }
-            webAppHelper.UpdateCache(_fsWebUpdateList);
+            //webAppHelper.UpdateCache(_fsWebUpdateList);
+            webAppHelper.UpdateCache();
 
             //Logger.Info($"_timer_UpdateCache: Completed {updateTimer} @ cache List: {_fsWebCacheData.Keys.ToJson()} ");
         }
@@ -499,6 +501,7 @@ namespace FsWeb.Status.Provider
                 {
                     _dataItemSubscriptions.Clear();
                     _fsWebUpdateList.Clear();
+                    webAppHelper.CacheUrlClean();
                     //var items = _dataItemSubscriptions.ToArray<DataItemSubscription>();
                     //Parallel.ForEach(items, item => { _dataItemSubscriptions.Remove(item); });
                 }
@@ -576,8 +579,9 @@ namespace FsWeb.Status.Provider
             foreach (var dataItemSubscription in itemSubscriptions)
             {
                 var browsePath = dataItemSubscription.BrowsePath;
-                var statusUrl = new StatusUrlFormat(_webApiUrl, browsePath.Trim());
-                _fsWebUpdateList[statusUrl.GetRequestId()] = statusUrl;
+                webAppHelper.CacheUrl(browsePath);
+                //var statusUrl = new StatusUrlFormat(_webApiUrl, browsePath.Trim());
+                //_fsWebUpdateList[statusUrl.GetRequestId()] = statusUrl;
                 //Logger.Debug("Subscribe: " + browsePath);
                 dataItemSubscription.SResult = SResult.Good;
 
@@ -614,6 +618,7 @@ namespace FsWeb.Status.Provider
             _dataItemSubscriptions.Clear();
             //Parallel.ForEach(itemSubscriptions, dataItem => { _dataItemSubscriptions.Remove(dataItem); });
 
+            webAppHelper.CacheUrlClean();
 
             return SResult.Good;
         }

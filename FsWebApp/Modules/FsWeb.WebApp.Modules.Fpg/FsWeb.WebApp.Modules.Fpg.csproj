@@ -30,6 +30,12 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Foreshow.Helper, Version=1.2016.16281.943, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -65,6 +71,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
     <Content Include="Views\Fpg\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

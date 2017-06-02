@@ -6,6 +6,7 @@ using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
+using FsWeb.Repository;
 using log4net;
 
 namespace FsWeb.WebApp.Helpers.Extensions
@@ -13,6 +14,49 @@ namespace FsWeb.WebApp.Helpers.Extensions
     public static class AnalysisValueExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static TopNPerfAnalysisView ApplyAlertState(this TopNPerfAnalysisView analysisView, ApiRequestConfig requestConfig)
+        {
+            if (analysisView == null ||
+                !analysisView.PerformanceView.Any())
+            {
+                return analysisView;
+            }
+            analysisView.PerformanceView = analysisView
+                                                                        .PerformanceView
+                                                                        .ApplyAlertState(requestConfig);
+            try
+            {
+                analysisView.AlertSummary = analysisView.PerformanceView
+                    .Select(s => s.AlertState)
+                    .GetAlertStateSummary();
+            }
+            catch (Exception exp)
+            {
+                Logger.Error(analysisView.PerformanceView
+                    .Select(s => s.AlertState).ToJson());
+                Logger.Error("ApplyAlertState: AlertSummary Error", exp);
+            }
+
+            analysisView.AlertState =
+                analysisView.PerformanceView.Min(m => m.AlertState);
+            var config = FsDashboardRepository.FsDbConfig;
+            analysisView.AlertStateColor = config[AlertState.Unknown + "Color"];
+            try
+            {
+                if (analysisView.AlertState != null)
+                {
+                    var thisAlertState = (AlertState)(int)analysisView.AlertState;
+                    analysisView.AlertStateColor = config[thisAlertState + "Color"];
+                }
+            }
+            catch (Exception)
+            {
+            }
+
+            return analysisView;
+
+        }
 
         public static AnalysisValue ApplyFormat(this AnalysisValue analysisValue, ApiRequestConfig config)
         {

@@ -167,14 +167,43 @@ namespace FsWeb.Status.Engine.Tests
 
         }
 
+
+        [TestMethod()]
+        public void GetHealthStateSummaryGetFieldsDataByCacheTest()
+        {
+            var getvalue = @"/sdata/healthstate/topNAnalysisView.json?group=fsdb_frontend_a_service&monitorname=Availability;Object&replace=.*\.(.*?):.*!!$1&fields=hostAlias,host,displayname,healthState,healthStateColor,isMonitored,isMonitoredOpacity,isAvailable,isAvailableColor,inMaintenance,inMaintenanceColor,modificationTime,modificationTimeDisplay,updateTime,updateTimeDisplay,url,fullname,sourceConnector&pagesize=50@@HealthStateSummary";
+           
+            _webHelper.CacheUrl(getvalue);
+            _webHelper.IsUseCachedData = true;
+            _webHelper.UpdateCache();
+
+            var opStaus = _webHelper.GetData(getvalue);
+            Assert.AreEqual(true, opStaus.Status);
+
+
+            var dataitem = opStaus.Data as StatusDataItem;
+
+            var jsonObject = (object[])dataitem.Value;
+
+
+            foreach (var obj in jsonObject)
+            {
+                Console.WriteLine(obj.ToJson());
+            }
+
+            Console.WriteLine(jsonObject[0]);
+            Console.WriteLine(jsonObject[1]);
+        }
+
         [TestMethod()]
         public void GetTopNPerfAnalysisViewTopNArrayOneDiemnsionGetFieldsDataTest()
         {
-            var perfAnalysisView = "/sdata/performance/topNPerfAnalysisView";
+            var perfAnalysisView = "/sdata/performance/topNAnalysisView.json";
             //healthStateview +=
             //    "?title=eStore 週邊介接系統&servicename=check url&group=estore&HostAlias=e_&replace=estore_(.*)=e_$1|.*URL Status=U|check.*=P";
-            perfAnalysisView += "?unit=%&page=2&pagesize=10&fields=hostAlias,modificationTime,modificationTimeDisplay,objectName@@TopNArray_0";
-
+            perfAnalysisView += "?unit=%&pagesize=10&fields=hostAlias,modificationTime,modificationTimeDisplay,objectName@@TopNArray_0";
+           _webHelper.CacheUrl(perfAnalysisView);
+            
             var opStaus = _webHelper.GetData(perfAnalysisView);
             Assert.AreEqual(true, opStaus.Status);
 

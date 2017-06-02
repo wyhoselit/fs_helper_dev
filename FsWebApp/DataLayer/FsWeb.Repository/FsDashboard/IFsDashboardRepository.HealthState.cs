@@ -17,7 +17,8 @@ namespace FsWeb.Repository
         TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView();
         TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView(FsDbHealthStateFilter filter);
         TopNHealthStateAnalysisView GetTopNHealthStateAnalysisView(List<FsDbHealthStateFilter> filters);
-       
+
+
         FsDbHealthStateList GetFsDbHealthStateList();
         FsDbHealthStateList GetFsDbHealthStateList(FsDbHealthStateFilter filter);
         FsDbHealthStateList GetFsDbHealthStateList(List<FsDbHealthStateFilter> filters);

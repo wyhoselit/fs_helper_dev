@@ -13,10 +13,39 @@ namespace FsWeb.Status.Engine
 {
     public partial class WebAppHelper
     {
+        private readonly ConcurrentDictionary<string, StatusUrlFormat> _fsWebUpdateList =
+            new ConcurrentDictionary<string, StatusUrlFormat>(StringComparer.Ordinal);
 
         private readonly ConcurrentDictionary<string, bool> _fsWebRunningList =
             new ConcurrentDictionary<string, bool>();
 
+        public void CacheUrlClean()
+        {
+            _fsWebUpdateList.Clear();
+        }
+
+        public void CacheUrl(string[] cacheIds)
+        {
+            foreach (var id in cacheIds)
+            {
+                CacheUrl(id);
+            }
+        }
+
+        public void CacheUrl(string cacheId)
+        {
+            var statusUrl = new StatusUrlFormat(_baseUrl, cacheId.Trim());
+            if (_fsWebUpdateList.ContainsKey(statusUrl.GetRequestId()))
+            {
+                return; //already in update list;
+            }
+            _fsWebUpdateList[statusUrl.GetRequestId()] = statusUrl;
+        }
+
+        public void UpdateCache()
+        {
+            UpdateCache(_fsWebUpdateList);
+        }
 
         public void UpdateCache(ConcurrentDictionary<string, StatusUrlFormat>  fsWebUpdateList)
         {
@@ -81,7 +110,7 @@ namespace FsWeb.Status.Engine
                     }
                 });
 
-                Task.WhenAll(tasks.ToArray());
+                Task.WaitAll(tasks.ToArray());
             //}
             updateTimer.End = DateTime.Now;
             Logger.Debug($"UpdateCache: Completed {updateTimer} @# of update: {_fsWebRunningList.Count} @ cache Count: {_cacheData.CacheStatus().Count} ");

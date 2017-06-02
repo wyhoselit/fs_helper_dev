@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using FsWeb.Repository;
+using FsWeb.Repository.Helpers;
 using log4net;
 
 namespace FsWeb.WebApp.Modules.TstarTel
@@ -20,8 +21,21 @@ namespace FsWeb.WebApp.Modules.TstarTel
         }
 
         public TStarTelModule(IWebAppRepository webAppRepo)
+            : base("/tstartel")
         {
-            
+            if (!_menuAdded)
+            {
+                //Logger.Debug("TStarTelModule: Add SideMenus");
+                webAppRepo.SideMenus.AddMenu("TstarTel", "Sdata", "/sdata/tstartel");
+                _menuAdded = true;
+            }
+            Get["/"] = _ =>
+            {
+                //twmRepo.GetRepoConfig();
+                return Negotiate
+                    .WithView("index")
+                    ;
+            };
         }
     }
 }

@@ -62,7 +62,7 @@ namespace FsWeb.Repository
                 //return _cacheData.GetOrSetRuntimeData(() => GetNetiqFsDbHealthStateList(config),
                 //    config.ConfigId() + ".AllHealthState");
             }
-            return _cacheData.GetOrUpdateRuntimeData(() => GetNetiqHealthStateFromRuntime(config),
+            return _cacheData.GetOrUpdateRuntimeData(() => GetNetiqFsDbHealthStateList(config),
                 config.ConfigId() + ".AllHealthState");
         }
 

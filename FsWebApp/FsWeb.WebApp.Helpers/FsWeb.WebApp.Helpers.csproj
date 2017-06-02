@@ -30,6 +30,12 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Foreshow.Helper">
       <HintPath>..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
@@ -59,6 +65,7 @@
     <Compile Include="DynamicModelBinder.cs" />
     <Compile Include="Extensions\AnalysisValueExtensions.cs" />
     <Compile Include="Extensions\ApiRequestExtensions.cs" />
+    <Compile Include="Extensions\FsHealthStateGroupViewExtensions.cs" />
     <Compile Include="Extensions\FsHealthStateViewExtensions.cs" />
     <Compile Include="Extensions\FsPerformanceViewExtensions.cs" />
     <Compile Include="Extensions\NancyExtensions.cs" />
@@ -84,6 +91,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
+    <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

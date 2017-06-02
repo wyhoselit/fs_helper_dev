@@ -28,15 +28,15 @@ namespace FsWeb.Status.Engine
 
         public static FolderItemDescription TopNPerfAnalysisView()
         {
-            var path = "/sdata/performance/topNPerfAnalysisView?";
+            var path = "/sdata/performance/topNAnalysisView.json?";
             //TopNPerfAnalysisView
-            var topNPerfAnalysisView = new FolderItemDescription(
+            var topNAnalysisView = new FolderItemDescription(
                 "TopN AnalysisView", true);
 
-            var topNPerfAnalysis = new TopNPerfAnalysisView();
+            var topNAnalysis = new TopNPerfAnalysisView();
 
 
-            foreach (var propName in topNPerfAnalysis
+            foreach (var propName in topNAnalysis
                 .GetProperties()
                 .Select(s => s.Name)
                 .OrderBy(o => o))
@@ -49,7 +49,7 @@ namespace FsWeb.Status.Engine
                 if (propName.Match("healthStateView")) continue;
                 if (propName.Match("analysisValueColor")) continue;
 
-                topNPerfAnalysisView.Properties.Add(
+                topNAnalysisView.Properties.Add(
                     new PropertyDescription(
                         propName,
                         propName,
@@ -73,42 +73,55 @@ namespace FsWeb.Status.Engine
             //    );
             //AnalysisValue
 
-            topNPerfAnalysisView.Properties.Add(
+            topNAnalysisView.Properties.Add(
                 new PropertyDescription(
                     "AnalysisValue",
                     "Analysis Value",
                     path,
-                    topNPerfAnalysis.AnalysisValue.GetProperties().
+                    topNAnalysis.AnalysisValue.GetProperties().
                         Select(s => s.Name).ToArray(),
                     CommonDataType.Double)
                 );
+
+            //healthStateSummary
+            topNAnalysisView.Properties.Add(
+                new PropertyDescription(
+                    "healthStateSummary",
+                    "HealthState Summary",
+                    path,
+                    topNAnalysis.HealthStateSummary.GetProperties().
+                        Select(s => s.Name)
+                        .OrderBy(o => o)
+                        .ToArray()
+                    , CommonDataType.Double)
+                );
             //analysisValueColor
-            topNPerfAnalysisView.Properties.Add(
+            topNAnalysisView.Properties.Add(
                 new PropertyDescription(
                     "AnalysisValueColor",
                     "Analysis Value Color",
                     path,
-                    topNPerfAnalysis.AnalysisValueColor.GetProperties().
+                    topNAnalysis.AnalysisValueColor.GetProperties().
                         Select(s => s.Name).ToArray())
                 );
             //apiRequestConfig
-            topNPerfAnalysisView.Properties.Add(
+            topNAnalysisView.Properties.Add(
                 new PropertyDescription(
                     "ApiRequestConfig",
                     "Api Request Config",
                     path,
-                    topNPerfAnalysis.ApiRequestConfig.GetProperties()
+                    topNAnalysis.ApiRequestConfig.GetProperties()
                         .Where(w => w.Name.Match("Color$"))
                         .Select(s => s.Name).ToArray())
                 );
-            return topNPerfAnalysisView;
+            return topNAnalysisView;
         }
 
         public static FolderItemDescription TopNHealthStateAnalysisView()
         {
-            var path = "/sdata/healthstate/topNstateAnalysisView";
+            var path = "/sdata/healthstate/topNAnalysisView.json?";
             //TopNPerfAnalysisView
-            var topNPerfAnalysisView = new FolderItemDescription(
+            var topNAnalysisView = new FolderItemDescription(
                 "TopN AnalysisView", true);
 
             var topNAnalysis = new TopNHealthStateAnalysisView();
@@ -127,7 +140,7 @@ namespace FsWeb.Status.Engine
                 if (propName.Match("performanceView")) continue;
                 if (propName.Match("analysisValueColor")) continue;
 
-                topNPerfAnalysisView.Properties.Add(
+                topNAnalysisView.Properties.Add(
                     new PropertyDescription(
                         propName,
                         propName,
@@ -135,10 +148,21 @@ namespace FsWeb.Status.Engine
                         propName)
                     );
             }
-
+            //healthStateSummary
+            topNAnalysisView.Properties.Add(
+                new PropertyDescription(
+                    "healthStateSummary",
+                    "HealthState Summary",
+                    path,
+                    topNAnalysis.HealthStateSummary.GetProperties().
+                        Select(s => s.Name)
+                        .OrderBy(o => o)
+                        .ToArray()
+                    , CommonDataType.Double)
+                );
 
             //alertSummary
-            topNPerfAnalysisView.Properties.Add(
+            topNAnalysisView.Properties.Add(
                 new PropertyDescription(
                     "AlertSummary",
                     "Alert Summary",
@@ -151,7 +175,7 @@ namespace FsWeb.Status.Engine
                 );
             //AnalysisValue
 
-            topNPerfAnalysisView.Properties.Add(
+            topNAnalysisView.Properties.Add(
                 new PropertyDescription(
                     "AnalysisValue",
                     "Analysis Value",
@@ -170,7 +194,7 @@ namespace FsWeb.Status.Engine
             //            Select(s => s.Name).ToArray())
             //    );
             //apiRequestConfig
-            topNPerfAnalysisView.Properties.Add(
+            topNAnalysisView.Properties.Add(
                 new PropertyDescription(
                     "ApiRequestConfig",
                     "Api Request Config",
@@ -179,7 +203,7 @@ namespace FsWeb.Status.Engine
                         .Where(w => w.Name.Match("Color$"))
                         .Select(s => s.Name).ToArray())
                 );
-            return topNPerfAnalysisView;
+            return topNAnalysisView;
         }
     }
 }

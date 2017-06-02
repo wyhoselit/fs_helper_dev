@@ -127,12 +127,15 @@
     <Compile Include="FsDashboard\FsDashboardRepository.Alert.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.Alert.Sqlite.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.HealthState.Async.cs" />
+    <Compile Include="FsDashboard\FsDashboardRepository.HealthState.Group.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.HealthState.Sqlite.cs" />
     <Compile Include="FsDashboard\HealthState\FsDbHealthStateExtensions.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.HealthState.cs" />
+    <Compile Include="FsDashboard\HealthState\FsDbhealthStateGroupExtensions.cs" />
     <Compile Include="FsDashboard\IFsDashboardRepository.Alert.cs" />
     <Compile Include="FsDashboard\IFsDashboardRepository.HealthState.Async.cs" />
     <Compile Include="FsDashboard\IFsDashboardRepository.HealthState.cs" />
+    <Compile Include="FsDashboard\IFsDashboardRepository.HealthState.Group.cs" />
     <Compile Include="FsDashboard\Performance\FsDbPerformanceExtensions.cs" />
     <Compile Include="FsDashboard\IFsDashboardRepository.Performance.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.Performance.cs" />

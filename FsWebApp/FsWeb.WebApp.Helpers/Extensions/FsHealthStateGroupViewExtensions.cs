@@ -1,0 +1,214 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Reflection;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Statistics;
+using FsDashboard.Model;
+using FsDashboard.Model.ViewModel;
+using FsWeb.Repository;
+using FsWeb.Repository.FsDashboard.HealthState;
+using log4net;
+
+namespace FsWeb.WebApp.Helpers.Extensions
+{
+    public static class FsHealthStateGroupViewExtensions
+    {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static TopNHealthStateGroupAnalysisView ApplyAnalysisView(this TopNHealthStateGroupAnalysisView analysisView
+            , ApiRequestConfig requestConfig)
+        {
+            if (analysisView.TotalCount <= 0) return analysisView;
+
+            requestConfig = requestConfig
+                .ApplyColorRange(analysisView.AnalysisValue);
+
+            analysisView.ApiRequestConfig = requestConfig;
+            analysisView.AnalysisValue = analysisView.AnalysisValue
+                .ApplyFormat(requestConfig);
+
+
+            analysisView.FsGroupByViews = analysisView.FsGroupByViews
+                .ApplySort(requestConfig.Sort)
+                .ApplyRowNumber()
+                .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                .Take(requestConfig.PageSize)
+                .ToList()
+                ;
+
+            analysisView.SetTopNDataTable(analysisView.FsGroupByViews.ToDataTable(requestConfig));
+
+            if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("FsGroupByViews")))
+            {
+                //default 
+                analysisView.FsGroupByViews = new List<FsGroupByView>();
+            }
+            return analysisView;
+        }
+
+        public static DataTable ToDataTable(this IEnumerable<FsGroupByView> gViews, ApiRequestConfig config)
+        {
+            var dataTable = new DataTable();
+            try
+            {
+                var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
+                var formatGroupFields = new List<string>();
+                var formatStateFields = new List<string>();
+
+                var typeProperty = (new FsGroupByView()).GetProperties()
+                    .Where(w => !w.Name.Match("View"))
+                    .Select(s => s.Name)
+                    .OrderBy(s => s)
+                    .ToList();
+                var stateProperty = (new FsHealthStateView()).GetProperties()
+                    .Select(s => s.Name)
+                    .OrderBy(s => s)
+                    .ToList();
+
+                var defaultStateView = "DisplayName,FullName,MonitorName,HealthState,HealthStateColor,Url,UpdateTime,ModificationTime".Split(",");
+                if (config.Fields.IsNull() || !config.Fields.Any())
+                {
+                    formatGroupFields = typeProperty;
+                    formatStateFields = defaultStateView.ToList();
+                }
+                else
+                {
+                    foreach (var field in config.Fields)
+                    {
+                        if(stateProperty.Exists(s => s.FastCompare(field.Trim())))
+                        {
+                            formatStateFields.Add(field.Trim());
+                            if(typeProperty.Exists(s => s.FastCompare(field.Trim())))
+                            {
+                                formatGroupFields.Add(field.Trim());
+                            }
+                        }
+                        else
+                        {
+                            formatGroupFields.Add(field.Trim());
+                        }
+                    }
+                }
+
+                var numColumn = 2 * (formatGroupFields.Count + (formatStateFields.Count * gViews.Max(m => m.TotalCount)));
+                var lastFields = new List<string>();
+                lastFields.AddRange(formatGroupFields);
+                lastFields.AddRange(formatStateFields);
+                config.Fields = lastFields.ToArray();
+                
+                var fill0 = numColumn.GetTotalDigit();
+                for (var index = 0; index < numColumn; index++)
+                {
+                    var colId = index.ToString().PadLeft(fill0, '0');
+
+                    dataTable.Columns.Add(
+                        new DataColumn($"Column_{colId}"));
+                }
+                foreach (var gView in gViews)
+                {
+                    var index = 0;
+                    var propValue = gView.ParseObjectProperties();
+
+                    var row = new object[numColumn];
+                    foreach (var propName in formatGroupFields)
+                    {
+                        row[index] = "g_"+ propName;
+                        index++;
+                        if (propValue.ContainsKey(propName))
+                        {
+                            if (propName.Match("GroupByName"))
+                            {
+                                row[index] = propValue[propName]
+                                    .MultipleReplace(replace);
+                            }
+                            else
+                            {
+                                row[index] = propValue[propName];
+                            }
+                        }
+                        else
+                        {
+                            row[index] = string.Empty;
+                        }
+                        index++;
+                    }
+                    var s_index = 0;
+                    foreach (var stateView in gView.HealthStateView
+                        .ApplyReplace(config)
+                        .OrderBy(o => o.MonitorName))
+                    {
+                        var stateValue = stateView.ParseObjectProperties();
+                        foreach (var propName in formatStateFields)
+                        {
+                            row[index] = $"s_{s_index}_{propName}";
+                            index++;
+                            if (stateValue.ContainsKey(propName))
+                            {
+                                row[index] = stateValue[propName];
+                            }
+                            else
+                            {
+                                row[index] = string.Empty;
+                            }
+                            index++;
+                        }
+                        s_index++;
+                    }
+                    dataTable.Rows.Add(row);
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ToDataTable Error", exp);
+            }
+            
+            return dataTable;
+        }
+
+        public static List<FsGroupByView> ApplyReplace(
+            this IEnumerable<FsGroupByView> stateViews,
+            ApiRequestConfig config)
+        {
+            var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
+            if (replace.IsNull()) return stateViews.ToList();
+
+            return
+                stateViews.Select(
+                    p =>
+                    {
+                        foreach (var view in p.HealthStateView)
+                        {
+                            view.Description = view.Description.MultipleReplace(replace);
+                            view.DisplayName = view.DisplayName.MultipleReplace(replace);
+                            view.FullName = view.FullName.MultipleReplace(replace);
+                            view.Group = view.Group.MultipleReplace(replace);
+                            view.Host = view.Host.MultipleReplace(replace);
+                            view.HostAlias = view.HostAlias.MultipleReplace(replace);
+                            view.HostPath = view.HostPath.MultipleReplace(replace);
+                            view.Location = view.Location.MultipleReplace(replace);
+                            view.MonitorName = view.MonitorName.MultipleReplace(replace);
+                            view.Owner = view.Owner.MultipleReplace(replace);
+                            view.SourceConnector = view.SourceConnector.MultipleReplace(replace);
+                        }
+                        return p;
+                    }).ToList();
+        }
+
+        public static List<FsGroupByView> ApplyRowNumber(
+            this IEnumerable<FsGroupByView> stateViews)
+        {
+            var rowno = 0;
+            return stateViews.Select(
+                p =>
+                {
+                    p.Row = ++rowno;
+                    return p;
+                }
+                ).ToList();
+        }
+
+    }
+}

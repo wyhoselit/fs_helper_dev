@@ -78,7 +78,8 @@ namespace FsWeb.Repository
                 () =>
                 {
                     //clone to new. otherwise Applyformula will change all value.
-                    var perfList = GetAllFsDbPerformanceList.CreateSerializedCopy();
+                    var filteredData = new FsDbPerformanceList();
+                    var perfList = GetAllFsDbPerformanceList;
                     //Logger.Debug($"FsDbPerformanceFilter: GetAllFsDbPerformanceList #{perfList.Count}");
 
                     if (perfList == null || !perfList.Any())
@@ -89,16 +90,27 @@ namespace FsWeb.Repository
 
                     foreach (var filter in filters)
                     {
-                        perfList.ApplyFormula(filter.Formula);
-                        perfList = perfList.Filter(filter);
+                        if(filter.Formula.IsEmpty() 
+                        || filter.Formula == "val" 
+                        || filter.Formula == "v")
+                        {
+                            filteredData.AddRange(perfList.Filter(filter));
+                        }
+                        else
+                        {
+                            filteredData.AddRange(perfList.Filter(filter)
+                            .CreateSerializedCopy()
+                            .ApplyFormulaReturn(filter.Formula));
+                        }
+                        
                     }
-                    if (!perfList.Any())
+                    //perfList.ApplyFormula(filter.Formula);
+                    if (!filteredData.Any())
                     {
-                        Logger.Warn("FsDbPerformanceFilter: No data found?\n" + filters.ToJsonNullIgnore());
+                        Logger.Warn("FsDbPerformanceFilter: Filter no data found?\n" + filters.ToJsonNullIgnore());
                         return null;
                     }
-
-                    return perfList;
+                    return filteredData;
                 },
                 "FsDbPerformanceFilter." + filters.ToJsonNullIgnore(),
                 _configuration.CacheWebTime) ?? new FsDbPerformanceList();

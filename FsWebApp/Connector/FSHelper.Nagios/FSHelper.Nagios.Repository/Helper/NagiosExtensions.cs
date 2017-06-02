@@ -120,7 +120,7 @@ namespace FSHelper.Nagios.Repository.Helper
                     var nagiosPerfValue = new NagiosPerfValue(
                         n.TryGetDouble(),
                         unit,
-                        description + "#" + valNum);
+                        description + "@v" + valNum);
                     valNum++;
                     nagiosPerfValueList.Add(nagiosPerfValue);
                 }

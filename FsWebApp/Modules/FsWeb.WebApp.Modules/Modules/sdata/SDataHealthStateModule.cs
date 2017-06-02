@@ -131,7 +131,8 @@ namespace FsWeb.WebApp.Modules
 
                 //Default Value;
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
-
+                requestConfig = requestConfig
+                    .ApplyColorSchema(webAppRepo);
 
                 var analysisView = await fsDbRepo
                     .GetTopNHealthStateAnalysisViewAsync(filter,ct)
@@ -147,56 +148,54 @@ namespace FsWeb.WebApp.Modules
                         HttpStatusCode.Accepted);
                 }
 
+                analysisView = analysisView.ApplyAnalysisView(requestConfig);
+                //requestConfig = requestConfig
+                //    .ApplyColorRange(analysisView.AnalysisValue);
 
-                var totalCount = analysisView.HealthStateView.Count();
-                requestConfig = requestConfig
-                    .ApplyColorSchema(webAppRepo)
-                    .ApplyColorRange(analysisView.AnalysisValue);
-
-                analysisView.ApiRequestConfig = requestConfig;
-                analysisView.AnalysisValue = analysisView.AnalysisValue
-                    .ApplyFormat(requestConfig);
+                //analysisView.ApiRequestConfig = requestConfig;
+                //analysisView.AnalysisValue = analysisView.AnalysisValue
+                //    .ApplyFormat(requestConfig);
 
                
 
-                analysisView.HealthStateView = analysisView.HealthStateView
-                    .ApplyReplace(requestConfig)
-                    .ApplySort(requestConfig.Sort)
-                    .ApplyRowNumber()
-                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
-                    .Take(requestConfig.PageSize)
-                    .ToList()
-                    ;
-                if (requestConfig.Fields.IsNotNull())
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject(requestConfig.Fields)
-                        ;
+                //analysisView.HealthStateView = analysisView.HealthStateView
+                //    .ApplyReplace(requestConfig)
+                //    .ApplySort(requestConfig.Sort)
+                //    .ApplyRowNumber()
+                //    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                //    .Take(requestConfig.PageSize)
+                //    .ToList()
+                //    ;
+                //if (requestConfig.Fields.IsNotNull())
+                //{
+                //    analysisView.TopNArray = analysisView
+                //        .HealthStateView
+                //        .DataShapedObject(requestConfig.Fields)
+                //        ;
 
-                    //analysisView.MergeTopNDataTable(analysisView.HealthStateView.ToDataTable(true, requestConfig.Fields));
-                    //analysisView.TopNArray = analysisView
-                    //    .HealthStateView
-                    //    .ToDataTable(true, requestConfig.Fields)
-                    //    .ToDynamic()
-                    //    ;
-                }
-                else
-                {
-                    analysisView.TopNArray = analysisView
-                        .HealthStateView
-                        .DataShapedObject();
-                    //analysisView.MergeTopNDataTable(analysisView.HealthStateView.ToDataTable());
-                    //analysisView.TopNArray = analysisView
-                    //    .HealthStateView
-                    //    .ToDataTable()
-                    //    .ToDynamic();
-                }
-                if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
-                {
-                    //default 
-                    analysisView.HealthStateView = new List<FsHealthStateView>();
-                }
+                //    //analysisView.MergeTopNDataTable(analysisView.HealthStateView.ToDataTable(true, requestConfig.Fields));
+                //    //analysisView.TopNArray = analysisView
+                //    //    .HealthStateView
+                //    //    .ToDataTable(true, requestConfig.Fields)
+                //    //    .ToDynamic()
+                //    //    ;
+                //}
+                //else
+                //{
+                //    analysisView.TopNArray = analysisView
+                //        .HealthStateView
+                //        .DataShapedObject();
+                //    //analysisView.MergeTopNDataTable(analysisView.HealthStateView.ToDataTable());
+                //    //analysisView.TopNArray = analysisView
+                //    //    .HealthStateView
+                //    //    .ToDataTable()
+                //    //    .ToDynamic();
+                //}
+                //if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("HealthStateView")))
+                //{
+                //    //default 
+                //    analysisView.HealthStateView = new List<FsHealthStateView>();
+                //}
                 dataItem.TimeStamp = analysisView.LastUpdateTime;
                 dataItem.Value = analysisView;
                 //dataItem.ItemType = analysisView.GetType();
@@ -207,7 +206,7 @@ namespace FsWeb.WebApp.Modules
                     //.WithHeader("Cache-Control", "no-store")
                     .WithHeader("X-Pagination",
                         this.BindTo(new Dictionary<string, string>())
-                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                            .GetPaginationHeader(Request.Url, requestConfig, analysisView.TotalCount)
                     );
 
                 //return Response.AsJson(dataItem).WithHeader(

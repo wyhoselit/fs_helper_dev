@@ -95,6 +95,8 @@ namespace FsWeb.WebApp.Modules.Api
 
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
+                requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
+
 
                 var perfViews =  fsDbRepo.GetFsPerformanceViews(filter);
                 if (!perfViews.Any())
@@ -116,13 +118,12 @@ namespace FsWeb.WebApp.Modules.Api
                 var totalCount = perfViews.Count();
 
                 perfViews = perfViews
-                    .ApplyReplace(requestConfig);
+                    .ApplyReplace(requestConfig)
+                    .ApplyAlertState(requestConfig);
                 var analysisValue = perfViews.Select(v => v.Value).ToList().GetAnalysisData();
 
-                requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
                 requestConfig = requestConfig.ApplyColorRange(analysisValue);
                 perfViews = perfViews
-                    .ApplyAlertState(requestConfig)
                     .ApplySort(requestConfig.Sort)
                     .ApplyRowNumber();
                 // ensure the page size isn't larger than the maximum.

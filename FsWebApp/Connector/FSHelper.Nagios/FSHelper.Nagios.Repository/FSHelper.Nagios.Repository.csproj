@@ -112,7 +112,10 @@
     <Compile Include="Helper\NagiosExtensions.cs" />
     <Compile Include="INagiosRepository.cs" />
     <Compile Include="NagiosDbContext.cs" />
+    <Compile Include="NagiosRepository.Core.cs" />
     <Compile Include="NagiosRepository.cs" />
+    <Compile Include="HealthState\NagiosRepository.HealthState.cs" />
+    <Compile Include="Performance\NagiosRepository.Perf.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

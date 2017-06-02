@@ -53,7 +53,7 @@
                             valNum++; //get next;
                             continue;
                         }
-                        var nagiosPerfValue = new NagiosPerfValue(n.TryGetDouble(), unit, description + "#" + valNum);
+                        var nagiosPerfValue = new NagiosPerfValue(n.TryGetDouble(), unit, description + "@v" + valNum);
                         valNum++;
                         nagiosPerfValueList.Add(nagiosPerfValue);
                     }

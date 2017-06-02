@@ -11,6 +11,7 @@ namespace FsDashboard.Model.ViewModel
     [Serializable]
     public class FsGroupByView
     {
+        public int Row { get; set; }
         public string GroupByName { get; set; } = string.Empty;
         public int? AlertState { get; set; } = 0;
         public string AlertStateColor { get; set; } = string.Empty;

@@ -42,6 +42,7 @@ namespace FsWeb.Status.Engine
             _cacheTime = TimeSpan.FromSeconds(cacheInSec);
             _cacheData = memCache;
         }
+        public bool IsUseCachedData { get; set; } = false;
 
         //[JsonIgnore]
         //public ConcurrentDictionary<string, OperationStatus> FsWebCacheData { get; set; }
@@ -112,9 +113,19 @@ namespace FsWeb.Status.Engine
             try
             {
                 var updateTimer = DateRange.StartFrom(DateTime.Now);
-
-                var result = _cacheData
-                    .GetRuntimeData<OperationStatus>(statusUrl.GetRequestId());
+                var result= new OperationStatus();
+                if (IsUseCachedData)
+                {
+                     result = _cacheData
+                        .GetRuntimeData<OperationStatus>(statusUrl.GetRequestId());
+                }
+                else
+                {
+                     result = _cacheData.GetOrUpdateRuntimeData<OperationStatus>(() =>
+                    {
+                        return statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result;
+                    },statusUrl.GetRequestId());
+                }
                 //var result = _cacheData.GetCacheData(
                 //   () => statusUrl.GetUrl().GetAsyncOperationStatus(statusUrl.GetQuery()).Result,
                 //   statusUrl.GetRequestId(),

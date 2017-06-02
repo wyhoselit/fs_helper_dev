@@ -30,6 +30,12 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Foreshow.Helper">
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
@@ -97,6 +103,7 @@
     <Content Include="wwwroot\Scripts\TWM\twmRepoConfig.js" />
     <Content Include="wwwroot\Views\Twm\repoConfig.html" />
     <None Include="app.config" />
+    <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
     <Content Include="Views\Twm\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
