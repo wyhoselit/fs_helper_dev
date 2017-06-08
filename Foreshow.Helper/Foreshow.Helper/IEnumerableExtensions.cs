@@ -316,10 +316,7 @@ namespace Foreshow.Helper
                         array[itemCounter, pCount] = $"{pCount + 2}:{property}";
                         pCount++;
                         object thisValue = null;
-                        if (dataDic.ContainsKey(property))
-                        {
-                            thisValue = dataDic[property];
-                        }
+                        thisValue = dataDic.ContainsKey(property) ? dataDic[property] : string.Empty;
                         array[itemCounter, pCount] = thisValue;
                         pCount++;
                     }

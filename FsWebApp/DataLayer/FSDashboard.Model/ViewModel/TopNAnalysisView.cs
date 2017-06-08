@@ -53,9 +53,26 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public string AlertStateColor { get; set; } = string.Empty;
 
+        public virtual string AlertStateTextColor
+        {
+            get
+            {
+                if (AlertStateColor.IsEmpty()) return string.Empty;
+                return AlertStateColor.ToInvertColor();
+            }
+        }
         public double? HealthState { get; set; } = 100;
         public string HealthStateColor { get; set; } = string.Empty;
-        public string HealthStateTextColor { get; set; } = string.Empty;
+
+        public virtual string HealthStateTextColor
+        {
+            get
+            {
+                if (HealthStateColor.IsEmpty()) return string.Empty;
+                return HealthStateColor.ToInvertColor();
+            }
+        }
+
         /// <summary>
         ///     Gets or sets the maintenance count.
         /// </summary>

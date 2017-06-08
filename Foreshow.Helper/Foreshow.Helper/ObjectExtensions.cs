@@ -166,12 +166,8 @@ namespace Foreshow.Helper
                 var propName = field.Trim();
                 // need to include public and instance, b/c specifying a binding flag overwrites the
                 // already-existing binding flags.
-                var fieldValue = new object();
-
-                if (propValue.ContainsKey(propName))
-                {
-                    fieldValue = propValue[propName];
-                }
+                
+               var fieldValue = propValue.ContainsKey(propName) ? propValue[propName]: string.Empty;
 
                 // add the field to the ExpandoObject
                 ((IDictionary<string, object>) objectToReturn).Add(objectToReturn.GetUniquePropertyName(propName),

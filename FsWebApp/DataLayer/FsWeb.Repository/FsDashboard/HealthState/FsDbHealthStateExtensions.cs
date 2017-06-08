@@ -159,7 +159,6 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                             : (int) AlertState.Unknown,
                     HealthStateDesc = healthState.HealthState?.ToString() ?? string.Empty,
                     HealthStateColor = healthColor,
-                    HealthStateTextColor = healthColor.ToInvertColor(),
                     Value =
                         healthState.HealthState.HasValue
                             ? (int) healthState.HealthState.Value

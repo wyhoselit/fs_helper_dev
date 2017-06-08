@@ -23,7 +23,6 @@ namespace FsDashboard.Model.ViewModel
     [Serializable]
     public class FsDashboardView
     {
-
         public int Row { get; set; }
 
         /// <summary>
@@ -146,6 +145,15 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public string AlertStateColor { get; set; } = string.Empty;
 
+        public virtual string AlertStateTextColor
+        {
+            get
+            {
+                if (AlertStateColor.IsEmpty()) return string.Empty;
+                return AlertStateColor.ToInvertColor();
+            }
+        }
+
         /// <summary>
         ///     Gets the health state.
         /// </summary>
@@ -157,9 +165,17 @@ namespace FsDashboard.Model.ViewModel
         ///     Gets or sets the alert state color.
         /// </summary>
         public string HealthStateColor { get; set; } = string.Empty;
-        public string HealthStateTextColor { get; set; } = string.Empty;
 
-        public bool IsMonitored
+        public virtual string HealthStateTextColor
+        {
+            get
+            {
+                if (HealthStateColor.IsEmpty()) return string.Empty;
+                return HealthStateColor.ToInvertColor();
+            }
+        }
+
+        public virtual bool IsMonitored
         {
             get
             {
