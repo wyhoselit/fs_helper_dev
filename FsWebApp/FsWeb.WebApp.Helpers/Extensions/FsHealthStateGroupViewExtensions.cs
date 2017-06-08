@@ -4,12 +4,7 @@ using System.Data;
 using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
-using Foreshow.Helper.Model;
-using Foreshow.Helper.Statistics;
-using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
-using FsWeb.Repository;
-using FsWeb.Repository.FsDashboard.HealthState;
 using log4net;
 
 namespace FsWeb.WebApp.Helpers.Extensions
@@ -18,7 +13,8 @@ namespace FsWeb.WebApp.Helpers.Extensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static TopNHealthStateGroupAnalysisView ApplyAnalysisView(this TopNHealthStateGroupAnalysisView analysisView
+        public static TopNHealthStateGroupAnalysisView ApplyAnalysisView(
+            this TopNHealthStateGroupAnalysisView analysisView
             , ApiRequestConfig requestConfig)
         {
             if (analysisView.TotalCount <= 0) return analysisView;
@@ -68,7 +64,9 @@ namespace FsWeb.WebApp.Helpers.Extensions
                     .OrderBy(s => s)
                     .ToList();
 
-                var defaultStateView = "DisplayName,FullName,MonitorName,HealthState,HealthStateColor,Url,UpdateTime,ModificationTime".Split(",");
+                var defaultStateView =
+                    "DisplayName,FullName,MonitorName,HealthState,HealthStateColor,Url,UpdateTime,ModificationTime"
+                        .Split(",");
                 if (config.Fields.IsNull() || !config.Fields.Any())
                 {
                     formatGroupFields = typeProperty;
@@ -78,10 +76,10 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 {
                     foreach (var field in config.Fields)
                     {
-                        if(stateProperty.Exists(s => s.FastCompare(field.Trim())))
+                        if (stateProperty.Exists(s => s.FastCompare(field.Trim())))
                         {
                             formatStateFields.Add(field.Trim());
-                            if(typeProperty.Exists(s => s.FastCompare(field.Trim())))
+                            if (typeProperty.Exists(s => s.FastCompare(field.Trim())))
                             {
                                 formatGroupFields.Add(field.Trim());
                             }
@@ -93,12 +91,12 @@ namespace FsWeb.WebApp.Helpers.Extensions
                     }
                 }
 
-                var numColumn = 2 * (formatGroupFields.Count + (formatStateFields.Count * gViews.Max(m => m.TotalCount)));
+                var numColumn = 2*(formatGroupFields.Count + (formatStateFields.Count*gViews.Max(m => m.TotalCount)));
                 var lastFields = new List<string>();
                 lastFields.AddRange(formatGroupFields);
                 lastFields.AddRange(formatStateFields);
                 config.Fields = lastFields.ToArray();
-                
+
                 var fill0 = numColumn.GetTotalDigit();
                 for (var index = 0; index < numColumn; index++)
                 {
@@ -115,7 +113,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
                     var row = new object[numColumn];
                     foreach (var propName in formatGroupFields)
                     {
-                        row[index] = "g_"+ propName;
+                        row[index] = "g_" + propName;
                         index++;
                         if (propValue.ContainsKey(propName))
                         {
@@ -164,7 +162,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
             {
                 Logger.Error("ToDataTable Error", exp);
             }
-            
+
             return dataTable;
         }
 
@@ -209,6 +207,5 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 }
                 ).ToList();
         }
-
     }
 }

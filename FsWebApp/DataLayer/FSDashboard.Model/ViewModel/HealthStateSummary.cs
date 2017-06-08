@@ -29,30 +29,42 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public int CriticalCount { get; set; } = 0;
 
+        public string CriticalColor { get; set; } = string.Empty;
+
         /// <summary>
         ///     Gets or sets the warning count.
         /// </summary>
         public int WarningCount { get; set; } = 0;
+
+        public string WarningColor { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the information count.
         /// </summary>
         public int InformationCount { get; set; } = 0;
 
+        public string InformationColor { get; set; } = string.Empty;
+
         /// <summary>
         ///     Gets or sets the on line count.
         /// </summary>
         public int OnLineCount { get; set; } = 0;
+
+        public string OnLineColor { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the off line count.
         /// </summary>
         public int OffLineCount { get; set; } = 0;
 
+        public string OffLineColor { get; set; } = string.Empty;
+
         /// <summary>
         ///     Gets or sets the un known count.
         /// </summary>
         public int UnKnownCount { get; set; } = 0;
+
+        public string UnKnownColor { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the total count.
@@ -77,7 +89,9 @@ namespace FsDashboard.Model.ViewModel
             }
         }
 
+        public string CriticalPercentColor { get; set; } = string.Empty;
         public virtual double NotCriticalPercent => 100 - CriticalPercent;
+        public string NotCriticalPercentColor { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets the warning percent.
@@ -94,6 +108,8 @@ namespace FsDashboard.Model.ViewModel
             }
         }
 
+        public string WarningPercentColor { get; set; } = string.Empty;
+
         /// <summary>
         ///     Gets the information percent.
         /// </summary>
@@ -108,6 +124,8 @@ namespace FsDashboard.Model.ViewModel
                 return 0;
             }
         }
+
+        public string InformationPercentColor { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets the on line percent.
@@ -124,6 +142,8 @@ namespace FsDashboard.Model.ViewModel
             }
         }
 
+        public string OnLinePercentColor { get; set; } = string.Empty;
+
         /// <summary>
         ///     Gets the off line percent.
         /// </summary>
@@ -139,6 +159,7 @@ namespace FsDashboard.Model.ViewModel
             }
         }
 
+        public string OffLinePercentColor { get; set; } = string.Empty;
         public virtual double NotOffLinePercent => 100 - OffLinePercent;
 
         /// <summary>
@@ -155,6 +176,8 @@ namespace FsDashboard.Model.ViewModel
                 return 0;
             }
         }
+
+        public string UnKnownPercentColor { get; set; } = string.Empty;
 
         /// <summary>
         ///     The to string.

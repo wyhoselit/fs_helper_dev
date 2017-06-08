@@ -1,12 +1,55 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Foreshow.Helper;
 using FsDashboard.Model.ViewModel;
+using log4net;
 
 namespace FsWeb.WebApp.Helpers.Extensions
 {
     public static class FsHealthStateViewExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+
+        public static void ApplyStateSummaryColor(this HealthStateSummary summary
+            , ApiRequestConfig requestConfig
+            )
+        {
+            if (summary.CriticalCount > 0)
+            {
+                summary.CriticalColor = requestConfig.CriticalColor;
+                summary.CriticalPercentColor = requestConfig.CriticalColor;
+                summary.NotCriticalPercentColor = requestConfig.CriticalColor;
+            }
+            else
+            {
+                summary.NotCriticalPercentColor = requestConfig.OnLineColor;
+            }
+            if (summary.WarningCount > 0)
+            {
+                summary.WarningColor = requestConfig.WarnColor;
+                summary.WarningPercentColor = requestConfig.WarnColor;
+            }
+            if (summary.InformationCount > 0)
+            {
+                summary.InformationColor = requestConfig.InfoColor;
+                summary.InformationPercentColor = requestConfig.InfoColor;
+            }
+
+            if (summary.OnLineCount > 0)
+            {
+                summary.OnLineColor = requestConfig.OnLineColor;
+                summary.OnLinePercentColor = requestConfig.OnLineColor;
+            }
+            if (summary.UnKnownCount > 0)
+            {
+                summary.UnKnownColor = requestConfig.UnkownColor;
+                summary.UnKnownPercentColor = requestConfig.UnkownColor;
+            }
+        }
+
 
         public static TopNHealthStateAnalysisView ApplyAnalysisView(this TopNHealthStateAnalysisView analysisView 
             ,ApiRequestConfig requestConfig)
@@ -17,17 +60,39 @@ namespace FsWeb.WebApp.Helpers.Extensions
                     .ApplyColorRange(analysisView.AnalysisValue);
 
             analysisView.ApiRequestConfig = requestConfig;
+
+            //set State Summary Color;
+            analysisView.HealthStateSummary
+                .ApplyStateSummaryColor(requestConfig);
+
             analysisView.AnalysisValue = analysisView.AnalysisValue
                 .ApplyFormat(requestConfig);
+            try
+            {
 
-            analysisView.HealthStateView = analysisView.HealthStateView
-                .ApplyReplace(requestConfig)
-                .ApplySort(requestConfig.Sort)
+                analysisView.HealthStateView = analysisView.HealthStateView
+                    .ApplyReplace(requestConfig)
+                    .ApplySort(requestConfig.Sort);
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ApplyAnalysisView: ApplyReplace.ApplySort Error", exp);
+            }
+
+            try
+            {
+                analysisView.HealthStateView = analysisView.HealthStateView
                 .ApplyRowNumber()
                 .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
                 .Take(requestConfig.PageSize)
                 .ToList()
                 ;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ApplyAnalysisView: ApplyRowNumber Error", exp);
+            }
+
             if (requestConfig.Fields.IsNotNull())
             {
                 analysisView.TopNArray = analysisView

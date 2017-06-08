@@ -3,7 +3,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:res="clr-namespace:Status.Resources.StatusResources;assembly=Status.Resources.StatusResources"
              d:DesignHeight="300"
              d:DesignWidth="300"
              mc:Ignorable="d">
@@ -26,7 +25,7 @@
         <GroupBox Grid.Row="0"
                   Margin="5"
                   HorizontalAlignment="Stretch"
-                  Header="{x:Static res:StatusStrings.DATA_PROVIDER_NAME}">
+                  Header="Foreshow WebApi Provider">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="120" />
@@ -41,7 +40,7 @@
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        Margin="5"
-                       Content="{x:Static res:StatusStrings.DISPLAY_NAME}" />
+                       Content="Provider Name" />
 
                 <TextBox Name="txtDataProviderName"
                          Grid.Row="1"
@@ -57,7 +56,7 @@
         <GroupBox Grid.Row="1"
                   Grid.Column="0"
                   HorizontalAlignment="Stretch"
-                  Header="{x:Static res:StatusStrings.DEFAULT_UPDATE_RATE}">
+                  Header="Update Rate">
             <Grid Margin="0,0,0,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="120" />
@@ -73,7 +72,7 @@
                 <Label Grid.Row="1"
                        Grid.Column="0"
                        HorizontalAlignment="Right"
-                       Content="{x:Static res:StatusStrings.RATE_S}" />
+                       Content="sec" />
 
 
 
@@ -145,7 +144,7 @@
                        Width="101"
                        Margin="0,5,5,5"
                        HorizontalAlignment="Right"
-                       Content="WebApi Cache (S)" />
+                       Content="Api Cache (s)" />
 
                 <TextBox Name="txtWebApiCacheSec"
                          Grid.Row="2"

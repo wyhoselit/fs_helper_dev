@@ -1,5 +1,8 @@
 ﻿using System;
+using System.Reflection;
 using System.Windows.Controls;
+using Foreshow.Helper;
+using log4net;
 using Status.Common.Diagnostics;
 using Status.DataConnector.Interfaces;
 using Status.Resources.StatusResources;
@@ -11,7 +14,7 @@ namespace FsWeb.Status.Provider.Configuration
     /// </summary>
     public partial class FsWebConfigurationForm : UserControl
     {
-        //private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private FsWebProvider _dataProvider;
 
@@ -32,10 +35,11 @@ namespace FsWeb.Status.Provider.Configuration
 
         public event EventHandler IsDirtyChanged;
 
-        public void Connect(int connectionId, object target)
-        {
-            throw new NotImplementedException();
-        }
+        //public void Connect(int connectionId, object target)
+        //{
+
+        //    Logger.Debug($"Call Connect: id: {connectionId}, target: {target.ToJson()}");
+        //}
 
         internal bool Save()
         {

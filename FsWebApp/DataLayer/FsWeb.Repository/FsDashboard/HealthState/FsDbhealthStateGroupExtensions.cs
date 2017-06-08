@@ -1,14 +1,65 @@
-﻿using System.Linq;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Statistics;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
+using log4net;
+using log4net.Repository.Hierarchy;
 
 namespace FsWeb.Repository.FsDashboard.HealthState
 {
     public static class FsDbhealthStateGroupExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+
+        /// <summary>
+        ///     The _cache data.
+        /// </summary>
+        /// <summary>
+        ///     The to group by views.
+        /// </summary>
+        /// <param name="healthStateViews">
+        ///     The health state views.
+        /// </param>
+        /// <returns>
+        ///     The <see cref="List{T}" />.
+        /// </returns>
+        public static List<FsGroupByView> ToGroupByViews(this List<FsHealthStateView> healthStateViews)
+        {
+            try
+            {
+                var group =
+                healthStateViews.GroupBy(g => new { g.HostAlias })
+                    .Select(
+                        g =>
+                            new FsGroupByView
+                            {
+                                GroupByName = g.Key.HostAlias,
+                                AlertState = (int?)g.Min(s => s.AlertState),
+                                AlertStateColor = g.OrderBy(o => o.AlertState).First().AlertStateColor,
+                                HealthState = (int?)g.Min(s => s.HealthState),
+                                HealthStateColor = g.OrderBy(o => o.HealthState).First().HealthStateColor,
+                                ModificationTime = g.Max(m => m.ModificationTime),
+                                TotalCount = g.Count(),
+                                InMaintenance = g.Any(s => s.InMaintenance != null && s.InMaintenance.Value),
+                                MaintenanceCount = g.Count(s => s.InMaintenance != null && s.InMaintenance.Value),
+                                HealthStateView = g.OrderBy(o => o.MonitorName).ToList()
+                            })
+                    .ToList();
+                return group;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"ToGroupByViews: Error\n{healthStateViews.ToJson()}", exp);
+            }
+            return new List<FsGroupByView>();
+        }
+
         /// <summary>
         ///     The to top n health state group analysis view.
         /// </summary>

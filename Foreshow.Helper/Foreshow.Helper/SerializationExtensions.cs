@@ -103,6 +103,7 @@ namespace Foreshow.Helper
         public static T CreateSerializedCopy<T>(this T oRecordToCopy)
         {
             // Exceptions are handled by the caller
+            //https://stackoverflow.com/questions/6569486/creating-a-copy-of-an-object-in-c-sharp
             // http://stackoverflow.com/questions/8568073/make-new-object-from-another-object-without-change-in-new-one-when-i-changed-in
             if (oRecordToCopy == null)
             {

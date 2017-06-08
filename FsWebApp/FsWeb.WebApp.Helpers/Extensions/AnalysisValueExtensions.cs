@@ -15,6 +15,53 @@ namespace FsWeb.WebApp.Helpers.Extensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        public static AnalysisValueView ToAnalysisValueView(this AnalysisValue analysisValue, ApiRequestConfig config)
+        {
+            var sampleCountColor = string.Empty;
+            try
+            {
+                if (config.SampleCount.HasValue)
+                {
+                    sampleCountColor = (config.SampleCount.Value == analysisValue.SampleCount)
+                        ? config.OnLineColor
+                        : config.OffLineColor;
+                }
+            }
+            catch (Exception exp)
+            {
+              Logger.Error($"ToAnalysisValueView: sampleCount Error: config{config.SampleCount}; analysisValue: {analysisValue.SampleCount}", exp);
+            }
+           
+
+            return new AnalysisValueView
+            {
+                Avg = analysisValue.Avg,
+                AvgColor = analysisValue.Avg.GetValueColor(config),
+                CompleteCase = analysisValue.CompleteCase,
+                CompleteCaseColor =  
+                    (analysisValue.CompleteCase == analysisValue.SampleCount) ? config.OnLineColor : config.OffLineColor,
+                FirstQuartile = analysisValue.FirstQuartile,
+                FirstQuartileColor = analysisValue.FirstQuartile.GetValueColor(config),
+                InterQuartileRangeColor  = analysisValue.InterQuartileRange.GetValueColor(config),
+                Max = analysisValue.Max,
+                MaxColor = analysisValue.Max.GetValueColor(config),
+                Median = analysisValue.Median,
+                MedianColor = analysisValue.Median.GetValueColor(config),
+                Mean = analysisValue.Mean,
+                MeanColor = analysisValue.Mean.GetValueColor(config),
+                Min = analysisValue.Min,
+                MinColor = analysisValue.Min.GetValueColor(config),
+                StandardDeviation = analysisValue.StandardDeviation,
+                StandardDeviationColor = analysisValue.StandardDeviation.GetValueColor(config),
+                ThirdQuartile = analysisValue.ThirdQuartile,
+                ThirdQuartileColor = analysisValue.ThirdQuartile.GetValueColor(config),
+                Sum = analysisValue.Sum,
+                SumColor = analysisValue.Sum.GetValueColor(config),
+                RangeColor = analysisValue.Range.GetValueColor(config),
+                SampleCountColor = sampleCountColor
+            };
+        }
+
         public static TopNPerfAnalysisView ApplyAlertState(this TopNPerfAnalysisView analysisView, ApiRequestConfig requestConfig)
         {
             if (analysisView == null ||
@@ -29,7 +76,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
             {
                 analysisView.AlertSummary = analysisView.PerformanceView
                     .Select(s => s.AlertState)
-                    .GetAlertStateSummary();
+                    .GetAlertStateSummary(requestConfig);
             }
             catch (Exception exp)
             {

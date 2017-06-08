@@ -157,6 +157,7 @@ namespace FsDashboard.Model.ViewModel
         ///     Gets or sets the alert state color.
         /// </summary>
         public string HealthStateColor { get; set; } = string.Empty;
+        public string HealthStateTextColor { get; set; } = string.Empty;
 
         public bool IsMonitored
         {

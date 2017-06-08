@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
@@ -14,7 +13,6 @@ namespace FsWeb.WebApp.Helpers.Extensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-
         public static void ApplyFormatAnalysisView(this TopNPerfAnalysisView analysisView
             , ApiRequestConfig requestConfig)
         {
@@ -24,6 +22,9 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 .ApplyColorRange(analysisView.AnalysisValue);
             analysisView.ApiRequestConfig = requestConfig;
             analysisView.AnalysisValue = analysisView.AnalysisValue.ApplyFormat(requestConfig);
+            //Set Health State Color.
+            analysisView.HealthStateSummary
+                .ApplyStateSummaryColor(requestConfig);
 
             analysisView = analysisView.ApplyAnalysisColor(requestConfig);
 
@@ -35,7 +36,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
             analysisView.PerformanceView = analysisView.PerformanceView
                 .ApplySort(requestConfig.Sort)
                 .ApplyRowNumber()
-                .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
+                .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
                 .Take(requestConfig.PageSize)
                 .ApplyColor(requestConfig)
                 ;
@@ -61,10 +62,10 @@ namespace FsWeb.WebApp.Helpers.Extensions
             }
 
             //return analysisView;
-            
         }
 
-        public static HealthStateSummary GetAlertStateSummary(this IEnumerable<double?> alertState)
+        public static HealthStateSummary GetAlertStateSummary(this IEnumerable<double?> alertState
+            , ApiRequestConfig requestConfig)
         {
             alertState = alertState.ToList();
             if (alertState.IsNull() || !alertState.Any()) return new HealthStateSummary();
@@ -90,6 +91,39 @@ namespace FsWeb.WebApp.Helpers.Extensions
                     UnKnownCount =
                         alertState.Count(s => s == null || s == (double) AlertState.Unknown)
                 };
+
+                if (summary.CriticalCount > 0)
+                {
+                    summary.CriticalColor = requestConfig.CriticalColor;
+                    summary.CriticalPercentColor = requestConfig.CriticalColor;
+                    summary.NotCriticalPercentColor = requestConfig.CriticalColor;
+                }
+                else
+                {
+                    summary.NotCriticalPercentColor = requestConfig.OnLineColor;
+                }
+                if (summary.WarningCount > 0)
+                {
+                    summary.WarningColor = requestConfig.WarnColor;
+                    summary.WarningPercentColor = requestConfig.WarnColor;
+                }
+
+                if (summary.OnLineCount > 0)
+                {
+                    summary.OnLineColor = requestConfig.OnLineColor;
+                    summary.OnLinePercentColor = requestConfig.OnLineColor   ;
+                }
+                if (summary.InformationCount > 0)
+                {
+                    summary.InformationColor = requestConfig.InfoColor;
+                    summary.InformationPercentColor = requestConfig.InfoColor;
+                }
+                if (summary.UnKnownCount > 0)
+                {
+                    summary.UnKnownColor = requestConfig.UnkownColor;
+                    summary.UnKnownPercentColor = requestConfig.UnkownColor;
+                }
+
                 return summary;
             }
             catch (Exception exp)
@@ -104,33 +138,13 @@ namespace FsWeb.WebApp.Helpers.Extensions
         {
             if (perfAnalysisView.IsNull() || perfAnalysisView.AnalysisValue.IsNull()) return perfAnalysisView;
             var analysisValue = perfAnalysisView.AnalysisValue;
-            perfAnalysisView.AnalysisValueColor = new AnalysisValueColor
-            {
-                Avg = analysisValue.Avg.GetValueColor(config),
-                CompleteCase =
-                    (analysisValue.CompleteCase == analysisValue.SampleCount) ? config.OnLineColor : config.OffLineColor,
-                FirstQuartile = analysisValue.FirstQuartile.GetValueColor(config),
-                InterQuartileRange = analysisValue.InterQuartileRange.GetValueColor(config),
-                Max = analysisValue.Max.GetValueColor(config),
-                Median = analysisValue.Median.GetValueColor(config),
-                Mean = analysisValue.Mean.GetValueColor(config),
-                Min = analysisValue.Min.GetValueColor(config),
-                StandardDeviation = analysisValue.StandardDeviation.GetValueColor(config),
-                ThirdQuartile = analysisValue.ThirdQuartile.GetValueColor(config),
-                Sum = analysisValue.Sum.GetValueColor(config),
-                Range = analysisValue.Range.GetValueColor(config)
-            };
-            if (config.SampleCount.HasValue)
-            {
-                perfAnalysisView.AnalysisValueColor.SampleCount = (config.SampleCount.Value == analysisValue.SampleCount)
-                    ? config.OnLineColor
-                    : config.OffLineColor;
-            }
-
+            perfAnalysisView.AnalysisValueView = analysisValue.ToAnalysisValueView(config);
+           
             return perfAnalysisView;
         }
+
         public static List<FsPerformanceView> ApplyRowNumber(
-           this IEnumerable<FsPerformanceView> perfViews)
+            this IEnumerable<FsPerformanceView> perfViews)
         {
             var rowno = 0;
             return perfViews.Select(
@@ -139,8 +153,9 @@ namespace FsWeb.WebApp.Helpers.Extensions
                     p.Row = ++rowno;
                     return p;
                 }
-                 ).ToList();
+                ).ToList();
         }
+
         public static List<FsPerformanceView> ApplyReplace(
             this IEnumerable<FsPerformanceView> perfViews,
             ApiRequestConfig config)

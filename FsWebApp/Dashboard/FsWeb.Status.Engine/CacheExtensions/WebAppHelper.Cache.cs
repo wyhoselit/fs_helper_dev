@@ -49,6 +49,11 @@ namespace FsWeb.Status.Engine
 
         public void UpdateCache(ConcurrentDictionary<string, StatusUrlFormat>  fsWebUpdateList)
         {
+            if(fsWebUpdateList == null ||  fsWebUpdateList.Count == 0)
+            {
+                Logger.Debug("UpdateCache: no updatelist");
+                return;
+            }
             var updateTimer = DateRange.StartFrom(DateTime.Now);
             //Logger.Debug($"UpdateCache: Call");
             //call fswebapp update and update cache.

@@ -44,30 +44,30 @@ namespace Foreshow.Helper.Tests
 
         }
 
-        [TestMethod]
-        public void Json2DArrayTest()
-        {
-            string jsonInput = @"
-            {
-                ""Car"": {
-                    ""Type"": [{
-                        ""sedan"": {
-                            ""make"": ""honda"",
-                            ""model"": ""civic""
-                        }
-                    },
-                    {
-                        ""coupe"": {
-                            ""make"": ""ford"",
-                            ""model"": ""escort""
-                        }
-                    }]
-                }
-            }";
-            var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(jsonInput);
-            Console.WriteLine(dict.ToJson());
+        //[TestMethod]
+        //public void Json2DArrayTest()
+        //{
+        //    string jsonInput = @"
+        //    {
+        //        ""Car"": {
+        //            ""Type"": [{
+        //                ""sedan"": {
+        //                    ""make"": ""honda"",
+        //                    ""model"": ""civic""
+        //                }
+        //            },
+        //            {
+        //                ""coupe"": {
+        //                    ""make"": ""ford"",
+        //                    ""model"": ""escort""
+        //                }
+        //            }]
+        //        }
+        //    }";
+        //    var dict = JsonConvert.DeserializeObject<Dictionary<string, string>>(jsonInput);
+        //    Console.WriteLine(dict.ToJson());
 
-        }
+        //}
 
         [TestMethod()]
         public void ParseJsonPropertiesTest()
@@ -161,8 +161,13 @@ namespace Foreshow.Helper.Tests
 
             var thisVal = jsonKeyValue["topNArray_0"];
             Console.WriteLine(thisVal.To1DArray().ToJson());
+
+             thisVal = jsonKeyValue["analysisValue"];
+            Console.WriteLine(thisVal.To1DArray().ToJson());
+
         }
 
+        
         public JsonStatusArray SampleData()
         {
             var sample = @"{
@@ -399,5 +404,6 @@ namespace Foreshow.Helper.Tests
 
 
         }
+
     }
 }

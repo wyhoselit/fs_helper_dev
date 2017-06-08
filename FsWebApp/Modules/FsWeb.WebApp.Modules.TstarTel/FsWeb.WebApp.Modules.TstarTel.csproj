@@ -121,6 +121,8 @@ move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsW
 xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebProvider-4.2"
 
 
+xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-5.3"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebProvider-5.3"
+
 xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebProvider-current"
 
 del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\Packages\FsWebApp.zip"

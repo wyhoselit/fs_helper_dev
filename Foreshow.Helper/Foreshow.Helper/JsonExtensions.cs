@@ -420,7 +420,18 @@ namespace Foreshow.Helper
 
         public static object[] To1DArray(this string jsonObject)
         {
-            return jsonObject.ToJObject().Properties().Select(v => v.Value.ToString()).ToArray();
+            var data = jsonObject.ToJObject().ParseObjectProperties();
+            var returnData = new List<object>();
+            var index = 1;
+
+            foreach (var kv in data)
+            {
+                returnData.Add($"{index}: {kv.Key}");
+                returnData.Add(kv.Value);
+                index += 2;
+            }
+            return returnData.ToArray();
+            //return jsonObject.ToJObject().Properties().Select(v => v.Value.ToString()).ToArray();
         }
 
         public static JObject ToJObject(this string valString)

@@ -389,7 +389,7 @@ namespace FsWeb.Status.Engine
                 var regHelper = new RegistryHelper();
                 var configFile = string.Empty;
                 var configFolder = string.Empty;
-                var webapiurl = string.Empty;
+                var webapiurl = "http://localhost:55555";
 
                 var regStatus = regHelper.RegistryRead(Registry.LocalMachine, @"SOFTWARE\FsWebApp", "ConfigFile");
                 if (regStatus.Status)

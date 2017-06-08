@@ -55,7 +55,7 @@ namespace FsDashboard.Model.ViewModel
 
         public double? HealthState { get; set; } = 100;
         public string HealthStateColor { get; set; } = string.Empty;
-
+        public string HealthStateTextColor { get; set; } = string.Empty;
         /// <summary>
         ///     Gets or sets the maintenance count.
         /// </summary>
@@ -73,7 +73,7 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public AnalysisValue AnalysisValue { get; set; } = new AnalysisValue();
 
-        public AnalysisValueColor AnalysisValueColor { get; set; } = new AnalysisValueColor();
+        public AnalysisValueView AnalysisValueView { get; set; } = new AnalysisValueView();
 
         /// <summary>
         ///     Gets or sets the health state view.

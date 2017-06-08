@@ -75,6 +75,7 @@ namespace FsWeb.Status.Provider
         private uint _updateRate = 10;
         private uint _webApiCacheSec = 19;
         private string _webApiUrl;
+
         //https://msdn.microsoft.com/en-us/library/dd537607(v=vs.110).aspx
         //http://stackoverflow.com/questions/15067865/how-to-use-the-cancellationtoken-property
         //private CancellationToken cancelToken = new CancellationToken();
@@ -114,11 +115,11 @@ namespace FsWeb.Status.Provider
                 Logger.Info("Init Error", exp);
             }
 
-            Logger.Debug($"FsWebProvider:  maxParallel: {_maxParallel}");
 
             PropertyChanged += FsWebProvider_PropertyChanged;
             _timer.Elapsed += _timer_Elapsed;
             _updateCacheTimer.Elapsed += _timer_UpdateCache;
+            Logger.Debug($"FsWebProvider:  maxParallel: {_maxParallel}");
         }
 
         public uint WebApiCacheSec

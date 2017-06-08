@@ -31,7 +31,7 @@ namespace FsWeb.Status.Provider.Configuration
         /// <summary>
         ///     The _is dirty.
         /// </summary>
-        private bool _isDirty;
+        private bool _isDirty = false;
 
         /// <summary>
         ///     The create default provider.
@@ -44,10 +44,26 @@ namespace FsWeb.Status.Provider.Configuration
         /// </returns>
         public IDataProvider CreateDefaultProvider(string name)
         {
-            var provider = new FsWebProvider();
-            provider.DisplayName = name;
-            provider.ProviderTypeId = Id;
-            return provider;
+            
+            try
+            {
+                var provider = new FsWebProvider
+                {
+                    DisplayName = name,
+                    ProviderTypeId = Id
+                };
+                Logger.Debug($"CreateDefaultProvider: {provider.ToJson()}");
+                return provider;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("CreateDefaultProvider Error:", exp);
+                return new FsWebProvider
+                {
+                    DisplayName = name,
+                    ProviderTypeId = Id
+                };
+            }
         }
 
         /// <summary>
@@ -69,17 +85,31 @@ namespace FsWeb.Status.Provider.Configuration
         /// </returns>
         public SResult GetConfigurationGUI(out FrameworkElement gui, IDataProvider dataProvider)
         {
-            if (dataProvider.IsNull())
+            Logger.Debug($"GetConfigurationGUI: {dataProvider.ToJson()}");
+            try
             {
-                gui = null;
-                return SResult.Create(StatusCodes.BadInvalidArgument, CommonStrings.VALUE_CANNOT_BE_NULL);
-            }
+                if (dataProvider.IsNull())
+                {
+                    gui = null;
+                    Logger.Error($"GetConfigurationGUI: is null");
+                    return SResult.Create(StatusCodes.BadInvalidArgument, CommonStrings.VALUE_CANNOT_BE_NULL);
+                }
 
-            _configurationForm = new FsWebConfigurationForm();
-            _configurationForm.DataProvider = dataProvider;
-            _configurationForm.DataProvider.PropertyChanged += DataProvider_PropertyChanged;
-            gui = _configurationForm;
-            return SResult.Good;
+                _configurationForm = new FsWebConfigurationForm
+                {
+                    DataProvider = dataProvider
+                };
+                _configurationForm.DataProvider.PropertyChanged += DataProvider_PropertyChanged;
+                gui = _configurationForm;
+                return SResult.Good;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"GetConfigurationGUI Error: {dataProvider.ToJson()}",exp);
+                gui = null;
+                return SResult.Create(exp, "GetConfigurationGUI Error", dataProvider.DisplayName);
+            }
+            
         }
 
         /// <summary>
@@ -105,7 +135,8 @@ namespace FsWeb.Status.Provider.Configuration
         }
 
         public string CategoryName => "Foreshow";
-        public bool IsLocalOnlyProvider { get; } = true;
+        public bool IsLocalOnlyProvider  => false;
+
         public event EventHandler IsDirtyChanged;
 
         private void DataProvider_PropertyChanged(object sender, PropertyChangedEventArgs e)

@@ -141,37 +141,45 @@ namespace Foreshow.Helper
         public static IQueryable<T> ApplySort<T>(this IQueryable<T> source, string sort, string splitBy = ",")
         {
             //http://buffered.io/posts/net-fu-signing-an-unsigned-assembly-without-delay-signing/
-
-            if (source == null)
+            try
             {
-                throw new ArgumentNullException("source");
+                if (source == null)
+                {
+                    throw new ArgumentNullException("source");
+                }
+
+                if (sort == null)
+                {
+                    return source;
+                }
+                
+                // split the sort string
+                var lstSort = sort.Split(splitBy);
+
+                // run through the sorting options and apply them - in reverse
+                // order, otherwise results will come out sorted by the last 
+                // item in the string first!
+
+                var result = source;
+                foreach (var s in lstSort.Reverse())
+                {
+                    try
+                    {
+                        result = s.StartsWith("-") ? result.OrderBy(s.Remove(0, 1) + " descending") : result.OrderBy(s);
+                    }
+                    catch (Exception exp)
+                    {
+                        Logger.Error("Sort Error for " + s, exp);
+                    }
+                }
+                return result;
             }
-
-            if (sort == null)
+            catch (Exception exp)
             {
+                Logger.Error($"ApplySort Error: {sort}",exp);
                 return source;
             }
-
-            // split the sort string
-            var lstSort = sort.Split(splitBy);
-
-            // run through the sorting options and apply them - in reverse
-            // order, otherwise results will come out sorted by the last 
-            // item in the string first!
-
-            var result = source;
-            foreach (var s in lstSort.Reverse())
-            {
-                try
-                {
-                    result = s.StartsWith("-") ? result.OrderBy(s.Remove(0, 1) + " descending") : result.OrderBy(s);
-                }
-                catch (Exception exp)
-                {
-                    Logger.Error("Sort Error for " + s, exp);
-                }
-            }
-            return result;
+            
         }
 
         /// <summary>
@@ -295,7 +303,7 @@ namespace Foreshow.Helper
             {
                 fields = typeProperty.OrderBy(s => s).ToArray();
             }
-            var array = new object[enumerable.Count(), fields.Count()];
+            var array = new object[enumerable.Count(), fields.Count()*2];
             var itemCounter = 0;
             enumerable.ForEach(
                 item =>
@@ -305,6 +313,8 @@ namespace Foreshow.Helper
 
                     foreach (var property in fields)
                     {
+                        array[itemCounter, pCount] = $"{pCount + 2}:{property}";
+                        pCount++;
                         object thisValue = null;
                         if (dataDic.ContainsKey(property))
                         {
@@ -373,7 +383,7 @@ namespace Foreshow.Helper
             {
                 fields = typeProperty.OrderBy(s => s).ToArray();
             }
-            var array = new string[enumerable.Count(), fields.Count()];
+            var array = new string[enumerable.Count(), fields.Count()*2];
             var itemCounter = 0;
 
             enumerable.ForEach(
@@ -384,6 +394,9 @@ namespace Foreshow.Helper
 
                     foreach (var property in fields)
                     {
+                        array[itemCounter, pCount] = $"{pCount + 2}:{property}";
+                        pCount++;
+
                         var thisValue = string.Empty;
                         if (dataDic.ContainsKey(property))
                         {

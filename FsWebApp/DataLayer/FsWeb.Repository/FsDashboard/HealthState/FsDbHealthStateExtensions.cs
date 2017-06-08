@@ -24,48 +24,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        /// <summary>
-        ///     The _cache data.
-        /// </summary>
-        /// <summary>
-        ///     The to group by views.
-        /// </summary>
-        /// <param name="healthStateViews">
-        ///     The health state views.
-        /// </param>
-        /// <returns>
-        ///     The <see cref="List" />.
-        /// </returns>
-        public static List<FsGroupByView> ToGroupByViews(this List<FsHealthStateView> healthStateViews)
-        {
-            try
-            {
-                var group =
-                healthStateViews.GroupBy(g => new { g.HostAlias })
-                    .Select(
-                        g =>
-                            new FsGroupByView
-                            {
-                                GroupByName = g.Key.HostAlias,
-                                AlertState = (int?) g.Min(s => s.AlertState),
-                                AlertStateColor = g.OrderBy(o => o.AlertState).First().AlertStateColor,
-                                HealthState = (int?) g.Min(s => s.HealthState),
-                                HealthStateColor = g.OrderBy(o => o.HealthState).First().HealthStateColor,
-                                ModificationTime = g.Max(m => m.ModificationTime),
-                                TotalCount = g.Count(),
-                                InMaintenance = g.Any(s => s.InMaintenance != null && s.InMaintenance.Value),
-                                MaintenanceCount = g.Count(s => s.InMaintenance != null && s.InMaintenance.Value),
-                                HealthStateView = g.OrderBy(o => o.MonitorName).ToList()
-                            })
-                    .ToList();
-                return group;
-            }
-            catch (Exception exp)
-            {
-                Logger.Error($"ToGroupByViews: Error\n{healthStateViews.ToJson()}",exp );
-            }
-            return new List<FsGroupByView>();
-        }
+        
 
         /// <summary>
         ///     The get health state summary.
@@ -178,6 +137,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                     try
                     {
                         healthColor = config[healthState.HealthState.Value + "Color"];
+                        
                     }
                     catch (Exception)
                     {
@@ -199,6 +159,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                             : (int) AlertState.Unknown,
                     HealthStateDesc = healthState.HealthState?.ToString() ?? string.Empty,
                     HealthStateColor = healthColor,
+                    HealthStateTextColor = healthColor.ToInvertColor(),
                     Value =
                         healthState.HealthState.HasValue
                             ? (int) healthState.HealthState.Value

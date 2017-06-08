@@ -98,10 +98,10 @@ namespace FsWeb.Status.Engine
             //analysisValueColor
             topNAnalysisView.Properties.Add(
                 new PropertyDescription(
-                    "AnalysisValueColor",
-                    "Analysis Value Color",
+                    "AnalysisValueView",
+                    "Analysis Value View",
                     path,
-                    topNAnalysis.AnalysisValueColor.GetProperties().
+                    topNAnalysis.AnalysisValueView.GetProperties().
                         Select(s => s.Name).ToArray())
                 );
             //apiRequestConfig
