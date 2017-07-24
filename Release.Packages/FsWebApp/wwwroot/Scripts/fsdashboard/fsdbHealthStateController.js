@@ -104,6 +104,7 @@
         vm.cols = [
             { field: "row", title: "Row", show: true, getValue: DirectValue },
             { field: "group", title: "Group", show: true, getValue: renderedSelect, splitBy: ";" },
+            { field: "topGroup", title: "Top Group", show: false, getValue: renderedSelect, splitBy: ";" },
             { field: "hostAlias", title: "Host Alias", show: true, getValue: DirectValue },
             { field: "host", title: "Host", show: vm.Filter.hasOwnProperty("host"), getValue: DirectValue },
             { field: "server", title: "Server", show: vm.Filter.hasOwnProperty("server"), getValue: DirectValue },
@@ -137,6 +138,7 @@
             { field: "inMaintenance", title: "In Maintenance", show: vm.Filter.hasOwnProperty("inMaintenance"), getValue: DirectValue },
             { field: "isAvailable", title: "Is Available", show: vm.Filter.hasOwnProperty("isAvailable"), getValue: DirectValue },
             { field: "url", title: "Url", show: vm.Filter.hasOwnProperty("url"), getValue: renderedUrl },
+            { field: "fsKey", title: "Key", show: vm.Filter.hasOwnProperty("fsKey"), getValue: DirectValue },
 //"isHidden": true,
 //"visibility": "Collapsed",
 //"opacity": 0,

@@ -142,26 +142,28 @@ System.Health.PerformanceState
                                 perf.RuleCategory = r.Category;
                                 perf.RuleEnabled = r.Enabled;
                             }
-
-                            if (tg != null)
+                            var allGroup = string.Empty;
+                            if (tg != null && !tg.Groups.IsEmpty())
                             {
-                                if (g != null && !g.Groups.IsEmpty())
+                                allGroup = tg.Groups;
+                            }
+                            if (g != null && !g.Groups.IsEmpty())
+                            {
+                                if (allGroup.IsEmpty())
                                 {
-                                    perf.GroupDisplayNames =    (tg.Groups + g.Groups)
-                                                                                        .Split(";")
-                                                                                        .Distinct()
-                                                                                        .OrderBy(s => s)
-                                                                                        .JoinFormat(";", "") + ";";
+                                    allGroup = g.Groups;
                                 }
                                 else
                                 {
-                                    perf.GroupDisplayNames = tg.Groups;
+                                    allGroup += g.Groups;
+                                    allGroup = allGroup.Split(";")
+                                                        .Distinct()
+                                                        .OrderBy(s => s)
+                                                        .JoinFormat(";", "") + ";";
                                 }
                             }
-                            else
-                            {
-                                perf.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
-                            }
+                            perf.GroupDisplayNames = allGroup;
+                            perf.TopGroupDisplayNames = allGroup;
 
                             perf.EntityStateLastModified =
                                 DateTime.SpecifyKind(perf.EntityStateLastModified, DateTimeKind.Utc)

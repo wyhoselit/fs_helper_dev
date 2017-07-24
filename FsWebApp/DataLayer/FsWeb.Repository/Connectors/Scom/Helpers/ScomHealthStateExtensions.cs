@@ -116,10 +116,12 @@ namespace FsWeb.Repository.Connectors.Scom.Helpers
 
             return new FsDbHealthState
             {
+                FsKey = $"{scomView.MonitorId}:{config.ScomDb.GetConfigId()}",
                 Guid = scomView.MonitorId,
                 IsAvailable = scomView.EntityIsAvailable,
                 InMaintenance = scomView.EntityInMaintenanceMode,
                 Group = scomView.GroupDisplayNames,
+                TopGroup = scomView.TopGroupDisplayNames,
                 DisplayName = scomView.EntityDisplayName,
                 HealthState = scomView.EntityHealthState.ToHealthState(scomView.MonitorName),
                 AlertState = scomView.EntityHealthState.ToHealthState(scomView.MonitorName),

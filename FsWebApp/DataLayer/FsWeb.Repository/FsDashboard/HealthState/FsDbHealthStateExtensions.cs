@@ -146,7 +146,9 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                 }
                 return new FsHealthStateView
                 {
+                    FsKey = healthState.FsKey,
                     Group = healthState.Group,
+                    TopGroup = healthState.TopGroup,
                     AlertState =
                         healthState.AlertState.HasValue
                             ? (int) healthState.AlertState.Value
@@ -238,7 +240,11 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                     filterState =
                         filterState.Where(
                             s =>
+                                s.FsKey.StringFilter(filter.Search, filter.SplitBy)
+                                || 
                                 s.Group.StringFilter(filter.Search, filter.SplitBy)
+                                ||
+                                s.TopGroup.StringFilter(filter.Search, filter.SplitBy)
                                 || s.DisplayName.StringFilter(filter.Search, filter.SplitBy)
                                 || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
                                 || s.FullName.StringFilter(filter.Search, filter.SplitBy)
@@ -255,7 +261,9 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                 filterState =
                     filterState.Where(
                         s =>
-                            s.Group.StringFilter(filter.Group, filter.SplitBy)
+                            s.FsKey.StringFilter(filter.FsKey, filter.SplitBy)
+                            && s.Group.StringFilter(filter.Group, filter.SplitBy)
+                            && s.TopGroup.StringFilter(filter.TopGroup, filter.SplitBy)
                             && s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)
                             && s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy)
                             && s.FullName.StringFilter(filter.FullName, filter.SplitBy)

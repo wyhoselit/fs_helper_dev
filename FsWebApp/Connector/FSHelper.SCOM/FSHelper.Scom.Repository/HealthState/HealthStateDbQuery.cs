@@ -147,6 +147,28 @@ namespace FSHelper.Scom.Repository
                                 {
                                     state.GroupDisplayNames = (g == null) ? string.Empty : g.Groups;
                                 }
+                                var allGroup = string.Empty;
+                                if(tg != null && !tg.Groups.IsEmpty())
+                                {
+                                    allGroup = tg.Groups;
+                                }
+                                if(g != null && !g.Groups.IsEmpty())
+                                {
+                                    if (allGroup.IsEmpty())
+                                    {
+                                        allGroup = g.Groups;
+                                    }
+                                    else
+                                    {
+                                        allGroup += g.Groups;
+                                        allGroup = allGroup.Split(";")
+                                                            .Distinct()
+                                                            .OrderBy(s => s)
+                                                            .JoinFormat(";", "") + ";";
+                                    }
+                                }
+                                state.TopGroupDisplayNames = allGroup;
+
 
                                 state.EntityStateLastModified =
                                     DateTime.SpecifyKind(

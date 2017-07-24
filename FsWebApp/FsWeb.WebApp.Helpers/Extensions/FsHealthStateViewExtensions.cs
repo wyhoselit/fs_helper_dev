@@ -32,21 +32,35 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 summary.WarningColor = requestConfig.WarnColor;
                 summary.WarningPercentColor = requestConfig.WarnColor;
             }
+            else
+            {
+                summary.WarningColor = requestConfig.OnLineColor;
+                summary.WarningPercentColor = requestConfig.OnLineColor;
+            }
             if (summary.InformationCount > 0)
             {
                 summary.InformationColor = requestConfig.InfoColor;
                 summary.InformationPercentColor = requestConfig.InfoColor;
             }
-
-            if (summary.OnLineCount > 0)
+            else
             {
+                summary.InformationColor = requestConfig.OnLineColor;
+                summary.InformationPercentColor = requestConfig.OnLineColor;
+            }
+            //if (summary.OnLineCount > 0)
+            //{
                 summary.OnLineColor = requestConfig.OnLineColor;
                 summary.OnLinePercentColor = requestConfig.OnLineColor;
-            }
+            //}
             if (summary.UnKnownCount > 0)
             {
                 summary.UnKnownColor = requestConfig.UnkownColor;
                 summary.UnKnownPercentColor = requestConfig.UnkownColor;
+            }
+            else
+            {
+                summary.UnKnownColor = string.Empty;
+                summary.UnKnownPercentColor = string.Empty;
             }
         }
 

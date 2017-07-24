@@ -1,35 +1,28 @@
-﻿namespace FSHelper.Nagios.Model
+﻿using System;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using Newtonsoft.Json;
+
+namespace FSHelper.Nagios.Model
 {
     #region
 
-    using System;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
-    using Newtonsoft.Json;
+    
 
     #endregion
 
     [Serializable]
     public class NagiosServiceStateView
     {
+        public string Id { get; set; }
         public string HostGroup { get; set; }
-
         public string HostAlias { get; set; }
-
         public string HostDisplayName { get; set; }
-
         public string HostAddress { get; set; }
-
         public string ServiceDisplayName { get; set; }
-
         public int ServiceCurrentState { get; set; }
-
         public string ServicePerfData { get; set; }
-
         public string ServiceOutput { get; set; }
-
         public DateTime StatusUpdateTime { get; set; }
 
         [JsonIgnore]

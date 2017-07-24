@@ -146,6 +146,7 @@
         {
             return new FsDbHealthState
                        {
+                            FsKey = $"{config.GetConfigId()}:{serviceState.Id}",
                            Group = serviceState.HostGroup,
                            DisplayName = serviceState.HostAlias + " " + serviceState.ServiceDisplayName,
                            HealthState = 

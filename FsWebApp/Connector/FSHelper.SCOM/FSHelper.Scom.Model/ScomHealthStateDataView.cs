@@ -64,6 +64,8 @@
 
         public string GroupDisplayNames { get; set; }
 
+        public string TopGroupDisplayNames { get; set; }
+
         public string GroupIds { get; set; }
 
         //use for targettype

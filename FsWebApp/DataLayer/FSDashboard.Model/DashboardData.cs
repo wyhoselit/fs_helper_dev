@@ -14,17 +14,19 @@ namespace FsDashboard.Model
     public class DashboardData
     {
         private AlertState? _alertState;
-        private AlertState? _healthState;
         private string _description;
         private string _displayName;
         private string _fullName;
         private string _group;
+        private AlertState? _healthState;
         private string _hostAlias;
         private string _hostPath;
         private string _location;
         private string _monitorServiceRule;
         private string _owner;
         private string _serverHost;
+        private string _topGroup;
+        public string FsKey { get; set; }
         public Guid Guid { get; set; }
         public int IntId { get; set; }
 
@@ -32,6 +34,12 @@ namespace FsDashboard.Model
         {
             get { return _group; }
             set { _group = value.UrlUnescape(); }
+        }
+
+        public string TopGroup
+        {
+            get { return _topGroup; }
+            set { _topGroup = value.UrlUnescape(); }
         }
 
         public string Host
@@ -89,14 +97,14 @@ namespace FsDashboard.Model
             get { return _monitorServiceRule; }
             set { _monitorServiceRule = value.UrlUnescape(); }
         }
-        
+
         [IgnoreDataMember]
         public virtual string RuleName
         {
             get { return _monitorServiceRule; }
             set { _monitorServiceRule = value.UrlUnescape(); }
         }
-        
+
         [IgnoreDataMember]
         public virtual string ServiceName
         {
@@ -111,9 +119,7 @@ namespace FsDashboard.Model
         }
 
         public DateTime ModificationTime { get; set; }
-
         public DateTime UpdateTime { get; set; }
-
         public bool? InMaintenance { get; set; }
         public bool? IsAvailable { get; set; }
 
@@ -122,7 +128,7 @@ namespace FsDashboard.Model
             get { return _alertState; }
             set { _alertState = value; }
         }
-        
+
         public virtual AlertState? HealthState
         {
             get { return _healthState; }
@@ -130,7 +136,7 @@ namespace FsDashboard.Model
         }
 
         public double Value { get; set; }
-        
+
         [IgnoreDataMember]
         public string RawData { get; set; }
 

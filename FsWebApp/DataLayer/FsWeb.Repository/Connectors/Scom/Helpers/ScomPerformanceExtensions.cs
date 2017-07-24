@@ -105,35 +105,37 @@ namespace FsWeb.Repository.Scom.Helpers
         }
 
         public static FsDbPerformance ToFsDbPerformance(
-            this ScomPerformanceDataView scomPerfView,
+            this ScomPerformanceDataView scomView,
             ScomConfiguration config)
         {
             var mPerfUrl = "";
             if (!config.ScomWebUrl.IsEmpty())
                 mPerfUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=PerformanceView&PmoID=" +
-                           scomPerfView.ManagedEntityId;
+                           scomView.ManagedEntityId;
 
             //update performanceView.html
             return new FsDbPerformance
             {
-                Guid = scomPerfView.ManagedEntityId,
-                IsAvailable = scomPerfView.EntityIsAvailable,
-                InMaintenance = scomPerfView.EntityInMaintenanceMode,
-                Group = scomPerfView.GroupDisplayNames,
-                DisplayName = scomPerfView.EntityDisplayName,
-                HealthState = scomPerfView.EntityHealthState.ToHealthState(),
-                AlertState = scomPerfView.EntityHealthState.ToHealthState(),
-                HostAlias = scomPerfView.TopLevelHostDisplayName.RegReplace(@"\..*", ""),
-                FullName = scomPerfView.EntityFullName,
-                MonitorName = scomPerfView.RuleDisplayName,
-                Description = scomPerfView.EntityFullName + " " + scomPerfView.RuleDescription,
-                Host = scomPerfView.TopLevelHostDisplayName,
-                HostPath = scomPerfView.EntityPath,
-                Value = scomPerfView.LastSampledValue ?? -1,
+                FsKey = $"{scomView.ManagedEntityId}:{config.ScomDb.GetConfigId()}",
+                Guid = scomView.ManagedEntityId,
+                IsAvailable = scomView.EntityIsAvailable,
+                InMaintenance = scomView.EntityInMaintenanceMode,
+                Group = scomView.GroupDisplayNames,
+                TopGroup = scomView.TopGroupDisplayNames,
+                DisplayName = scomView.EntityDisplayName,
+                HealthState = scomView.EntityHealthState.ToHealthState(),
+                AlertState = scomView.EntityHealthState.ToHealthState(),
+                HostAlias = scomView.TopLevelHostDisplayName.RegReplace(@"\..*", ""),
+                FullName = scomView.EntityFullName,
+                MonitorName = scomView.RuleDisplayName,
+                Description = scomView.EntityFullName + " " + scomView.RuleDescription,
+                Host = scomView.TopLevelHostDisplayName,
+                HostPath = scomView.EntityPath,
+                Value = scomView.LastSampledValue ?? -1,
                 ObjectName =
-                    scomPerfView.ObjectName + ";" + scomPerfView.CounterName + ";"
-                    + scomPerfView.InstanceName,
-                ModificationTime = scomPerfView.LastModified,
+                    scomView.ObjectName + ";" + scomView.CounterName + ";"
+                    + scomView.InstanceName,
+                ModificationTime = scomView.LastModified,
                 UpdateTime = DateTime.Now,
                 SourceConnector = "ScomRepo." + config.ScomDb.GetConfigId(),
                 Url = mPerfUrl

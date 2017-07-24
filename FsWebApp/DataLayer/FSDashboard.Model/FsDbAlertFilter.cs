@@ -72,6 +72,30 @@ namespace FsDashboard.Model
             }
         }
 
+        private string _query;
+        public string Query
+        {
+            get
+            {
+                return _query;
+            }
+            set
+            {
+                _query = value.UrlUnescape(); ;
+            }
+        }
+
+        public string Q
+        {
+            get
+            {
+                return _query;
+            }
+            set
+            {
+                _query = value.UrlUnescape(); ;
+            }
+        }
         /// <summary>
         ///     Gets or sets the split by.
         /// </summary>

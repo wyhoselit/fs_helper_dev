@@ -39,6 +39,7 @@ namespace FSHelper.Nagios.Repository.Helper
                 foreach (var nagiosPerfValue in perfView.NagiosPerfValues)
                 {
                     var perfRaw = new NagiosServicePerformanceRawView().CopyFrom(perfView);
+                    perfRaw.Id += nagiosPerfValue.Description;
                     perfRaw.NagiosPerfValue = nagiosPerfValue;
                     perfRaws.Add(perfRaw);
                 }
@@ -68,7 +69,7 @@ namespace FSHelper.Nagios.Repository.Helper
                     Logger.Warn("ToPerformanceViews Warn: No nagios Service Data?");
                     return new NagiosServicePerformanceViews();
                 }
-                var perfNotEmpty = nagiosServicesList.Where(p => !p.ServicePerfData.IsEmpty());
+                var perfNotEmpty = nagiosServicesList.Where(p => !p.ServicePerfData.IsEmpty()).ToList();
 
                 if (perfNotEmpty.Any())
                     return new NagiosServicePerformanceViews(perfNotEmpty

@@ -153,6 +153,7 @@ namespace FSHelper.Nagios.Repository
                                 select
                                     new NagiosServiceStateView
                                     {
+                                        Id = services.ServiceId+":"+services.HostObjectId,
                                         HostGroup =
                                             hostGroup.GroupAlias,
                                         HostAddress =
