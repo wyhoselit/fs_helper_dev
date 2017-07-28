@@ -39,7 +39,7 @@ namespace FsWeb.RepositoryTests.Widget
             var scomConnector = new ScomConnectorConfiguration
             {
                 Active = true,
-                ScomDbDataSource = "10.2.10.20",
+                ScomDbDataSource = "10.2.10.26",
                 ScomDbDatabase = "OperationsManager",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
@@ -51,7 +51,7 @@ namespace FsWeb.RepositoryTests.Widget
             scomConnector = new ScomConnectorConfiguration
             {
                 Active = true,
-                ScomDbDataSource = "10.2.10.20",
+                ScomDbDataSource = "10.2.10.26",
                 ScomDbDatabase = "OperationsManagerTp",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",

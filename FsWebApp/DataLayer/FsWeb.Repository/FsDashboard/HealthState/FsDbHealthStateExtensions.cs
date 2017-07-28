@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using System.Linq.Dynamic;
 using System.Reflection;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -234,6 +235,20 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                 }
 
                 var filterState = stateList.ToList();
+
+                if (!filter.Query.IsEmpty())
+                {
+                    try
+                    {
+                        filterState = filterState.Where(filter.Query).ToList();
+                    }
+                    catch (Exception exp)
+                    {
+
+                        Logger.Warn("FsDbHealthStateList Query: Error ", exp);
+                    }
+                }
+
                 if (!filter.Search.IsEmpty())
                 {
                     //apply search;

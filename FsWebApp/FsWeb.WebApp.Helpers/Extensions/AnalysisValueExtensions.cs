@@ -29,20 +29,22 @@ namespace FsWeb.WebApp.Helpers.Extensions
             }
             catch (Exception exp)
             {
-              Logger.Error($"ToAnalysisValueView: sampleCount Error: config{config.SampleCount}; analysisValue: {analysisValue.SampleCount}", exp);
+                Logger.Error(
+                    $"ToAnalysisValueView: sampleCount Error: config{config.SampleCount}; analysisValue: {analysisValue.SampleCount}",
+                    exp);
             }
-           
+
 
             return new AnalysisValueView
             {
                 Avg = analysisValue.Avg,
                 AvgColor = analysisValue.Avg.GetValueColor(config),
                 CompleteCase = analysisValue.CompleteCase,
-                CompleteCaseColor =  
+                CompleteCaseColor =
                     (analysisValue.CompleteCase == analysisValue.SampleCount) ? config.OnLineColor : config.OffLineColor,
                 FirstQuartile = analysisValue.FirstQuartile,
                 FirstQuartileColor = analysisValue.FirstQuartile.GetValueColor(config),
-                InterQuartileRangeColor  = analysisValue.InterQuartileRange.GetValueColor(config),
+                InterQuartileRangeColor = analysisValue.InterQuartileRange.GetValueColor(config),
                 Max = analysisValue.Max,
                 MaxColor = analysisValue.Max.GetValueColor(config),
                 Median = analysisValue.Median,
@@ -62,7 +64,8 @@ namespace FsWeb.WebApp.Helpers.Extensions
             };
         }
 
-        public static TopNPerfAnalysisView ApplyAlertState(this TopNPerfAnalysisView analysisView, ApiRequestConfig requestConfig)
+        public static TopNPerfAnalysisView ApplyAlertState(this TopNPerfAnalysisView analysisView,
+            ApiRequestConfig requestConfig)
         {
             if (analysisView == null ||
                 !analysisView.PerformanceView.Any())
@@ -70,8 +73,8 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 return analysisView;
             }
             analysisView.PerformanceView = analysisView
-                                                                        .PerformanceView
-                                                                        .ApplyAlertState(requestConfig);
+                .PerformanceView
+                .ApplyAlertState(requestConfig);
             try
             {
                 analysisView.AlertSummary = analysisView.PerformanceView
@@ -93,7 +96,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
             {
                 if (analysisView.AlertState != null)
                 {
-                    var thisAlertState = (AlertState)(int)analysisView.AlertState;
+                    var thisAlertState = (AlertState) (int) analysisView.AlertState;
                     analysisView.AlertStateColor = config[thisAlertState + "Color"];
                 }
             }
@@ -102,7 +105,6 @@ namespace FsWeb.WebApp.Helpers.Extensions
             }
 
             return analysisView;
-
         }
 
         public static AnalysisValue ApplyFormat(this AnalysisValue analysisValue, ApiRequestConfig config)
@@ -120,58 +122,55 @@ namespace FsWeb.WebApp.Helpers.Extensions
             return analysisValue;
         }
 
-        public static List<FsPerformanceView> ApplyAlertState(this List<FsPerformanceView> perfList, ApiRequestConfig config)
+        public static List<FsPerformanceView> ApplyAlertState(this List<FsPerformanceView> perfList,
+            ApiRequestConfig config)
         {
             //Logger.Debug($"ApplyAlertState: config: {config.ToJson()}");
             if (config.MiddleValue.HasValue)
             {
-
                 var infoRange = new DoubleRange(config.MinValue, config.MiddleValue);
                 //Logger.Debug($"ApplyAlertState: Info: {infoRange.Start} - {infoRange.End}");
 
                 perfList
-                        .Where(w => infoRange.Includes(w.Value))
-                        .Select(s =>
-                        {
-                            s.AlertState = (double)AlertState.Information;
-                            s.AlertStateColor = config.InfoColor;
-                            s.AlertStateDesc = AlertState.Information.ToString();
-                            return s;
-                        }).ToList();
+                    .Where(w => infoRange.Includes(w.Value))
+                    .Select(s =>
+                    {
+                        s.AlertState = (double) AlertState.Information;
+                        s.AlertStateColor = config.InfoColor;
+                        s.AlertStateDesc = AlertState.Information.ToString();
+                        return s;
+                    }).ToList();
             }
-             
-            if(config.HighValue.HasValue || config.MiddleValue.HasValue)
+
+            if (config.HighValue.HasValue || config.MiddleValue.HasValue)
             {
                 var warnRange = new DoubleRange(config.MiddleValue, config.HighValue);
 
                 //Logger.Debug($"ApplyAlertState: Warn: {warnRange.Start} - {warnRange.End}");
                 perfList
-                        .Where(w => warnRange.Includes(w.Value))
-                        .Select(s =>
-                        {
-                            s.AlertState = (double)AlertState.Warning;
-                            s.AlertStateColor = config.WarnColor;
-                            s.AlertStateDesc = AlertState.Warning.ToString();
-                            return s;
-                        }).ToList();
+                    .Where(w => warnRange.Includes(w.Value))
+                    .Select(s =>
+                    {
+                        s.AlertState = (double) AlertState.Warning;
+                        s.AlertStateColor = config.WarnColor;
+                        s.AlertStateDesc = AlertState.Warning.ToString();
+                        return s;
+                    }).ToList();
             }
 
             if (config.HighValue.HasValue)
             {
-
                 //Logger.Debug($"ApplyAlertState: High: {config.HighValue}");
 
                 perfList
-                      .Where(w => w.Value > config.HighValue)
-                      .Select(s =>
-                      {
-                          s.AlertState = (double)AlertState.Critical;
-                          s.AlertStateColor = config.CriticalColor;
-                          s.AlertStateDesc = AlertState.Critical.ToString();
-                          return s;
-                      }).ToList();
-
-
+                    .Where(w => w.Value > config.HighValue)
+                    .Select(s =>
+                    {
+                        s.AlertState = (double) AlertState.Critical;
+                        s.AlertStateColor = config.CriticalColor;
+                        s.AlertStateDesc = AlertState.Critical.ToString();
+                        return s;
+                    }).ToList();
             }
 
 

@@ -96,6 +96,10 @@
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\System.Data.SQLite.Linq.dll</HintPath>
     </Reference>
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Linq.Dynamic, Version=1.0.6132.35681, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Linq.Dynamic.1.0.7\lib\net40\System.Linq.Dynamic.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
   </ItemGroup>
   <Choose>
     <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
@@ -112,6 +116,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="FsDashboard\HealthState\FsDbHealthStateExtensionsTests.cs" />
     <Compile Include="FsDbRepoAlertTests.cs" />
     <Compile Include="FsDbRepoHealthStateTests.cs" />
     <Compile Include="FsDashboardRepositoryTests.cs" />

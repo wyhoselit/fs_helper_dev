@@ -1,4 +1,6 @@
 ﻿using System.Threading;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
 
 namespace FsWeb.Repository.Tests
 {
@@ -36,7 +38,7 @@ namespace FsWeb.Repository.Tests
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
             if (File.Exists(dbPath))
             {
-                //File.Delete(dbPath);
+                File.Delete(dbPath);
             }
             _webAppRepo = new WebAppRepository(dbPath);
 
@@ -59,7 +61,7 @@ namespace FsWeb.Repository.Tests
             var scomConnector = new ScomConnectorConfiguration
             {
                 Active = false,
-                ScomDbDataSource = "10.2.10.20",
+                ScomDbDataSource = "10.2.10.26",
                 ScomDbDatabase = "OperationsManager",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
@@ -71,7 +73,7 @@ namespace FsWeb.Repository.Tests
             scomConnector = new ScomConnectorConfiguration
             {
                 Active = true,
-                ScomDbDataSource = "10.2.10.20",
+                ScomDbDataSource = "10.2.10.26",
                 ScomDbDatabase = "OperationsManagerTp",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
@@ -80,8 +82,19 @@ namespace FsWeb.Repository.Tests
                 CollectPerformance = true
             };
             _webAppRepo.SaveScomConnectorConfig(scomConnector);
+            var config = new Dictionary<string, string>();
+            config.Add("AutoUpdateCache", "False");
+
+            config.Add("CacheFolder", @"E:\WebApp\FsWebApp\App_Data\.Cache");
+            _webAppRepo.SaveFsDashboardConfig(
+                config
+                );
+
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
         }
+
+
+
 
         [TestMethod]
         public void GetFsDashboardTopNStateTest()
@@ -129,6 +142,21 @@ namespace FsWeb.Repository.Tests
             }
         }
 
+        [TestMethod]
+        public void GetFsDbHealthStateListSaveJsonTest()
+        {
+            FsDbHealthStateList stateList = _fsDashboardRepo.GetFsDbHealthStateList(new List<FsDbHealthStateFilter>());
+
+            Assert.AreNotEqual(0, stateList.Count);
+
+            foreach (var state in stateList.Take(10))
+            {
+                Console.WriteLine(state.ToJsonNullIgnore());
+            }
+
+            stateList.WriteJsonFile("Samples/FsDbHealthStateList.Sample.json");
+
+        }
         [TestMethod]
         public void GetFsHealthStateViewTest()
         {

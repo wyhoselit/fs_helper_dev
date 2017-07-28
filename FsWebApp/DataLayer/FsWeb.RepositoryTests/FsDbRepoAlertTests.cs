@@ -62,7 +62,7 @@ namespace FsWeb.Repository.Tests
             var scomConnector = new ScomConnectorConfiguration
             {
                 Active = false,
-                ScomDbDataSource = "10.2.10.20",
+                ScomDbDataSource = "10.2.10.26",
                 ScomDbDatabase = "OperationsManager",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
@@ -73,7 +73,7 @@ namespace FsWeb.Repository.Tests
             scomConnector = new ScomConnectorConfiguration
             {
                 Active = true,
-                ScomDbDataSource = "10.2.10.20",
+                ScomDbDataSource = "10.2.10.26",
                 ScomDbDatabase = "OperationsManagerTp",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
@@ -81,7 +81,13 @@ namespace FsWeb.Repository.Tests
                 CollectAlert = true
             };
             _webAppRepo.SaveScomConnectorConfig(scomConnector);
+            var config = new Dictionary<string, string>();
+            config.Add("AutoUpdateCache", "False");
 
+            config.Add("CacheFolder", @"E:\WebApp\FsWebApp\App_Data\.Cache");
+            _webAppRepo.SaveFsDashboardConfig(
+                config
+                );
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
         }
         

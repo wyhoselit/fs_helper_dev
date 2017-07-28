@@ -74,7 +74,7 @@
             scomConnector = new ScomConnectorConfiguration
             {
                 Active = true,
-                ScomDbDataSource = "10.2.5.15",
+                ScomDbDataSource = "10.2.10.26",
                 ScomDbDatabase = "OperationsManager_TPMTW",
                 ScomDbIntegratedSerurity = false,
                 ScomDbUsername = "dashboard",
@@ -94,7 +94,13 @@
             //                             CollectPerformance = true
             //                         };
             //_webAppRepo.SaveNetiqConnectorConfig(netiqConnector);
+            var config = new Dictionary<string, string>();
+            config.Add("AutoUpdateCache", "False");
 
+            config.Add("CacheFolder", @"E:\WebApp\FsWebApp\App_Data\.Cache");
+            _webAppRepo.SaveFsDashboardConfig(
+                config
+                );
             _fsDashboardRepo = new FsDashboardRepository(_webAppRepo);
         } //TestInit
 
