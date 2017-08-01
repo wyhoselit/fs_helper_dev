@@ -11,6 +11,7 @@ using FsDashboard.Model.ViewModel;
 using FsWeb.Repository.FsDashboard.HealthState;
 using log4net;
 using UnitConversionLib;
+using System.Linq.Dynamic;
 
 namespace FsWeb.Repository.FsDashboard.Performance
 {
@@ -59,6 +60,19 @@ namespace FsWeb.Repository.FsDashboard.Performance
                 }
 
                 var filterPerf = perfList.ToList();
+
+                if (!filter.Query.IsEmpty())
+                {
+                    try
+                    {
+                        filterPerf = filterPerf.Where(filter.Query).ToList();
+                    }
+                    catch (Exception exp)
+                    {
+
+                        Logger.Warn("FsDbPerformanceList Query: Error ", exp);
+                    }
+                }
                 if (!filter.Search.IsEmpty())
                 {
                     //apply search;
