@@ -103,6 +103,17 @@ namespace FsDashboard.Model.ViewModel
         public List<FsPerformanceView> PerformanceView { get; set; } = new List<FsPerformanceView>();
 
         public List<object> TopNArray { get; set; } = new List<object>();
+        //public List<object> TopNDataTable
+        //{
+        //    get
+        //    {
+        //        return _topNDataTable.ToDynamic();
+        //    }
+        //    set
+        //    {
+
+        //    }
+        //}
         public dynamic TopNDataTable => _topNDataTable.ToDynamic();
 
         /// <summary>

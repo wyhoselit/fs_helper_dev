@@ -21,6 +21,8 @@ namespace FsDashboard.Model.ViewModel
 
         public dynamic TopNDataTable => _topNDataTable.ToDynamic();
 
+        public List<object> TopNArray { get; set; } = new List<object>();
+
         public HealthStateSummary HealthStateSummary = new HealthStateSummary();
         public int MaintenanceCount = 0;
         public int TotalCount = 0;

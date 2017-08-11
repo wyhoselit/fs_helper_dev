@@ -36,6 +36,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 ;
 
             analysisView.SetTopNDataTable(analysisView.FsGroupByViews.ToDataTable(requestConfig));
+            analysisView.TopNArray = analysisView.TopNDataTable;
 
             if (requestConfig.Fields.IsNull() || !requestConfig.Fields.Any(s => s.Match("FsGroupByViews")))
             {

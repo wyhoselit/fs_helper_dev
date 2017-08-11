@@ -39,7 +39,7 @@ namespace Foreshow.Helper
         }
 
         /// <summary>
-        /// Extension for 'Object' that copies the properties to a destination object.
+        ///     Extension for 'Object' that copies the properties to a destination object.
         /// </summary>
         /// <param name="copyFrom">The source.</param>
         /// <param name="copyTo">The destination.</param>
@@ -64,28 +64,27 @@ namespace Foreshow.Helper
             if (copyFrom == null || copyTo == null)
                 throw new Exception("Source or/and Destination Objects are null");
             // Getting the Types of the objects
-            Type typeDest = copyTo.GetType();
-            Type typeSrc = copyFrom.GetType();
+            var typeDest = copyTo.GetType();
+            var typeSrc = copyFrom.GetType();
             // Collect all the valid properties to map
             var results = from srcProp in typeSrc.GetProperties()
-                          let targetProperty = typeDest.GetProperty(srcProp.Name)
-                          where srcProp.CanRead
-                          && targetProperty != null
-                          && (targetProperty.GetSetMethod(true) != null && !targetProperty.GetSetMethod(true).IsPrivate)
-                          && (targetProperty.GetSetMethod().Attributes & MethodAttributes.Static) == 0
-                          && targetProperty.PropertyType.IsAssignableFrom(srcProp.PropertyType)
-                          select new { sourceProperty = srcProp, targetProperty = targetProperty };
+                let targetProperty = typeDest.GetProperty(srcProp.Name)
+                where srcProp.CanRead
+                      && targetProperty != null
+                      && (targetProperty.GetSetMethod(true) != null && !targetProperty.GetSetMethod(true).IsPrivate)
+                      && (targetProperty.GetSetMethod().Attributes & MethodAttributes.Static) == 0
+                      && targetProperty.PropertyType.IsAssignableFrom(srcProp.PropertyType)
+                select new {sourceProperty = srcProp, targetProperty};
             //map the properties
             foreach (var props in results)
             {
                 var propValue = props.sourceProperty.GetValue(copyFrom, null);
-                if(propValue != null)
+                if (propValue != null)
                 {
-                    props.targetProperty.SetValue(copyTo,propValue , null);
+                    props.targetProperty.SetValue(copyTo, propValue, null);
                 }
             }
         }
-
 
         public static long MemorySize(this object obj)
         {
@@ -166,8 +165,8 @@ namespace Foreshow.Helper
                 var propName = field.Trim();
                 // need to include public and instance, b/c specifying a binding flag overwrites the
                 // already-existing binding flags.
-                
-               var fieldValue = propValue.ContainsKey(propName) ? propValue[propName]: string.Empty;
+
+                var fieldValue = propValue.ContainsKey(propName) ? propValue[propName] : string.Empty;
 
                 // add the field to the ExpandoObject
                 ((IDictionary<string, object>) objectToReturn).Add(objectToReturn.GetUniquePropertyName(propName),

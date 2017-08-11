@@ -34,10 +34,25 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
             Get["/cpu"] = _ =>
             {
                 //Bind Request.
-                var filterWindows = this.Bind<FsDbPerformanceFilter>();
+                var filterWindows = new FsDbPerformanceFilter();
+                try
+                {
+                    filterWindows = this.Bind<FsDbPerformanceFilter>();
+                }
+                catch (Exception)
+                {
+                    
+                }
                 filterWindows.DisplayName = "CPU.Usage.5_min_avg_Load@v1";
-
-                var filterUnix = this.Bind<FsDbPerformanceFilter>();
+                var filterUnix = new FsDbPerformanceFilter(); 
+                try
+                {
+                    filterUnix = this.Bind<FsDbPerformanceFilter>();
+                }
+                catch (Exception)
+                {
+                    
+                }
                 filterUnix.DisplayName = "CPU.Stats.idle@v0";
                 filterUnix.Formula = "100-v";
                 var perfData = new FsDbPerformanceList();
@@ -49,8 +64,15 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
 
                 //Logger.Debug($"/sdata/tstartel/cpu perfData All: {perfData.Count}");
                 var dataItem = new StatusDataItem();
-
-                var requestConfig = this.Bind<ApiRequestConfig>();
+                var requestConfig = new ApiRequestConfig();
+                try
+                {
+                    requestConfig = this.Bind<ApiRequestConfig>();
+                }
+                catch (Exception)
+                {
+                    
+                }
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,alertState";
 
                 requestConfig = requestConfig
@@ -89,13 +111,30 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
             Get["/mem"] = _ =>
             {
                 //Bind Request.
-                var filter = this.Bind<FsDbPerformanceFilter>();
+
+                var filter = new FsDbPerformanceFilter();
+                try
+                {
+                    filter = this.Bind<FsDbPerformanceFilter>();
+                }
+                catch (Exception)
+                {
+                    
+                }
                 filter.ObjectName = "Memory_usage@v[14]";
 
 
                 var dataItem = new StatusDataItem();
-
-                var requestConfig = this.Bind<ApiRequestConfig>();
+                var requestConfig = new ApiRequestConfig();
+                try
+                {
+                    requestConfig = this.Bind<ApiRequestConfig>();
+                }
+                catch (Exception)
+                {
+                    
+                }
+                
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,alertState";
 
                 requestConfig = requestConfig
@@ -148,13 +187,28 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
             Get["/disk"] = _ =>
             {
                 //Bind Request.
-                var filter = this.Bind<FsDbPerformanceFilter>();
+                var filter = new FsDbPerformanceFilter();
+                try
+                {
+                        filter = this.Bind<FsDbPerformanceFilter>();
+                }
+                catch (Exception)
+                {
+                }
                 filter.DisplayName = "Disk.Usage.*@v[14]";
 
 
                 var dataItem = new StatusDataItem();
 
-                var requestConfig = this.Bind<ApiRequestConfig>();
+                var requestConfig = new ApiRequestConfig();
+                try
+                {
+                    requestConfig = this.Bind<ApiRequestConfig>();
+                }
+                catch (Exception)
+                {
+                    
+                }
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,alertState";
 
                 requestConfig = requestConfig
@@ -223,12 +277,28 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
             Get["/posfos"] = _ =>
             {
                 //Bind Request.
-                var filter = this.Bind<FsDbHealthStateFilter>();
+                var filter = new FsDbHealthStateFilter();
+                try
+                {
+                    filter = this.Bind<FsDbHealthStateFilter>();
+                }
+                catch (Exception)
+                {
+                    
+                }
                 filter.MonitorName = "url";
                 
                 var dataItem = new StatusDataItem();
 
-                var requestConfig = this.Bind<ApiRequestConfig>();
+                var requestConfig =new ApiRequestConfig();
+                try
+                {
+                    requestConfig = this.Bind<ApiRequestConfig>();
+                }
+                catch (Exception)
+                {
+                    
+                }
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
                 requestConfig = requestConfig
@@ -264,6 +334,51 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                     );
             };
 
+
+            Get["/estore"] = _ =>
+            {
+                //Bind Request.
+                var filter =  this.Bind<FsDbHealthStateFilter>();
+                filter.MonitorName = "url j sql";
+                filter.Group = "estore";
+
+                var dataItem = new StatusDataItem();
+
+                var requestConfig = this.Bind<ApiRequestConfig>();
+                requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
+
+                requestConfig = requestConfig
+                    .ApplyColorSchema(webAppRepo);
+
+                var analysisView = fsDbRepo
+                    .GetTopNHealthStateHostAliasGroupAnalysisView(filter);
+
+                if (!analysisView.FsGroupByViews.Any())
+                {
+                    Logger.Warn(
+                        $"/sdata/tstartel/estore: no data.\n  Fitler{filter.ToJson()}");
+                    dataItem.TimeStamp = DateTime.Now;
+
+                    dataItem.Value = new TopNHealthStateAnalysisView();
+                    return Response.AsJson(dataItem, HttpStatusCode.Accepted);
+                }
+                analysisView.Title = requestConfig.Title;
+                analysisView = analysisView.ApplyAnalysisView(requestConfig);
+
+                //analysisView.ApplyFormatAnalysisView(requestConfig);
+                dataItem.TimeStamp = analysisView.LastUpdateTime;
+                dataItem.Value = analysisView;
+
+                return Negotiate
+                    .WithView("index")
+                    .WithModel(analysisView.FsGroupByViews)
+                    .OrPartial(dataItem)
+                    //.WithHeader("Cache-Control", "no-store")
+                    .WithHeader("X-Pagination",
+                        this.BindTo(new Dictionary<string, string>())
+                            .GetPaginationHeader(Request.Url, requestConfig, analysisView.TotalCount)
+                    );
+            };
         }
     }
 }

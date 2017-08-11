@@ -90,19 +90,18 @@ namespace FsWeb.Repository
 
                     foreach (var filter in filters)
                     {
-                        if(filter.Formula.IsEmpty() 
-                        || filter.Formula == "val" 
-                        || filter.Formula == "v")
+                        if (filter.Formula.IsEmpty()
+                            || filter.Formula == "val"
+                            || filter.Formula == "v")
                         {
                             filteredData.AddRange(perfList.Filter(filter));
                         }
                         else
                         {
                             filteredData.AddRange(perfList.Filter(filter)
-                            .CreateSerializedCopy()
-                            .ApplyFormulaReturn(filter.Formula));
+                                .CreateSerializedCopy()
+                                .ApplyFormulaReturn(filter.Formula));
                         }
-                        
                     }
                     //perfList.ApplyFormula(filter.Formula);
                     if (!filteredData.Any())

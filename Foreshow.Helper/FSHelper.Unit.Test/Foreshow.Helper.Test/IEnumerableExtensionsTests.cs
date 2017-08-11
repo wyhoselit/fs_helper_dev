@@ -54,7 +54,7 @@ namespace Foreshow.Helper.Tests
 
             var lines = new List<Line>();
             lines.Add(new Line() { Id = 1, Name = "One", Age = 25 });
-            lines.Add(new Line() { Id = 2,  Age = 35 });
+            lines.Add(new Line() { Id = 2, Age = 35 });
             lines.Add(new Line() { Id = 3, Name = "Three" });
 
             Console.WriteLine(lines.ToJson());
@@ -82,12 +82,12 @@ namespace Foreshow.Helper.Tests
             lines.Add(new Line() { Id = 3, Name = "Three" });
 
             Console.WriteLine(lines.ToJson());
-            var range = lines.To2DArray("Name","Age");
+            var range = lines.To2DArray("Name", "Age");
 
             Console.WriteLine(range.ToJson());
-            
-            
-            range = lines.To2DArray( "Age","Name");
+
+
+            range = lines.To2DArray("Age", "Name");
 
             Console.WriteLine(range.ToJson());
 
@@ -107,7 +107,7 @@ namespace Foreshow.Helper.Tests
 
             Console.WriteLine(range.ToJson());
 
-            
+
         }
 
 
@@ -137,7 +137,7 @@ namespace Foreshow.Helper.Tests
             lines.Add(new Line() { Id = 3, Name = "Three" });
 
             //Console.WriteLine(lines.ToJson());
-            var range = lines.DataShapedObject("Name","Age");
+            var range = lines.DataShapedObject("Name", "Age");
 
             Console.WriteLine(range.ToJson());
 
@@ -166,7 +166,7 @@ namespace Foreshow.Helper.Tests
             Console.WriteLine(json);
 
             var twoDArray = JsonConvert.DeserializeObject<string[,]>(json);
-            Console.WriteLine(twoDArray[1,1]);
+            Console.WriteLine(twoDArray[1, 1]);
 
         }
 
@@ -187,7 +187,7 @@ namespace Foreshow.Helper.Tests
 
         }
 
-        
+
 
         class Line
         {
@@ -208,6 +208,16 @@ namespace Foreshow.Helper.Tests
             //Console.WriteLine(test.ToJson());
         }
 
-       
+        [TestMethod()]
+        public void ApplySortTest()
+        {
+            var lines = new List<Line>();
+            lines.Add(new Line() { Id = 1, Name = "One", Age = 25 });
+            lines.Add(new Line() { Id = 2, Age = 35 });
+            lines.Add(new Line() { Id = 3, Name = "Three" });
+            Console.WriteLine(lines.ToJson());
+           var linesort =  lines.ApplySort("age");
+            Console.WriteLine(linesort.ToJson());
+        }
     }
 }

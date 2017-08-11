@@ -6,6 +6,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using CsQuery.ExtensionMethods;
 using Foreshow.Helper;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Models.ViewModels;
@@ -21,26 +22,58 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata.Tests
     public class TstarTelSdataModulesTests
     {
 
+
         [TestMethod()]
-        public void TstarTelSdataPosFosModulesTest()
+        public void TstarTelSdataModulesEstoreTest()
         {
-            var response = _browser.Get("/sdata/tstartel/posfos.json");
+            var response = _browser.Get("/sdata/tstartel/estore.json", with =>
+            {
+                with.HttpRequest();
+                with.Query("fields", "row,GroupByName,healthState,healthStateColor,displayname,monitorName,updateTimeDisplay,modificationTime,isAvailableColor,url");
+                with.Query("pagesize", "10");
+            });
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response.Body
+                                    .AsString()
+                                    ?.FromJson<StatusDataItem>();
+            var data = dataItem?.Value.ToString();
+            //Console.WriteLine(data);
+
+            var dataDic = data.FromJson<TopNAnalysisView>();
+
+            //Console.WriteLine(dataDic.ToJson());
+            var array = dataDic.TopNArray.To2DArrayString();
+
+            Console.WriteLine(array.ToJson());
         }
         [TestMethod()]
-        public void TstarTelSdataPosFosModulesFormatFieldsTest()
+        public void TstarTelSdataModulesPosFosFormatFieldsTest()
         {
             var response = _browser.Get("/sdata/tstartel/posfos.json", with =>
             {
                 with.HttpRequest();
                 with.Query("fields", "row,GroupByName,healthState,healthStateColor,displayname,monitorName,updateTimeDisplay,modificationTime,isAvailableColor,url");
-                with.Query("pagesize", "100");
+                with.Query("pagesize", "10");
             });
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response.Body
+                                            .AsString()
+                                            ?.FromJson<StatusDataItem>();
+            var data = dataItem?.Value.ToString();
+            //Console.WriteLine(data);
+
+            var dataDic = data.FromJson<TopNAnalysisView>();
+
+            //Console.WriteLine(dataDic.ToJson());
+            var array = dataDic.TopNArray.To2DArrayString();
+
+            Console.WriteLine(array.ToJson());
         }
 
         [TestMethod()]
-        public void TstarTelSdataModulesTest()
+        public void TstarTelSdataModulesCpuTest()
         {
             var response = _browser.Get("/sdata/tstartel/cpu.json");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
