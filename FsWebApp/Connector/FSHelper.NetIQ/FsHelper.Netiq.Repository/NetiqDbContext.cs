@@ -5,9 +5,8 @@ using FsHelper.Netiq.Model;
 
 namespace FsHelper.Netiq.Repository
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -29,6 +28,7 @@ namespace FsHelper.Netiq.Repository
         public DbSet<NetiqVTimezone> VTimezones { get; set; }
         public DbSet<NetiqDbvViewServer> VViewServer { get; set; }
         public DbSet<NetiqDbViews> View { get; set; }
+        public DbSet<NetiqDbVirtualKS> VirtualKS { get; set; }
 
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {

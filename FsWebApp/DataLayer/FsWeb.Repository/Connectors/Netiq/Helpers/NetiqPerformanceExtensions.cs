@@ -217,6 +217,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 IntId = view.DataID ?? 0,
                 IsAvailable = view.JobStatusView.Match("running"),
                 InMaintenance = view.InMaintenanceMode,
+                TopGroup = view.Views,
                 Group = view.Views,
                 DisplayName = machineName
                               + (!isMachineSame ? $";{view.MachineName}" : "")
@@ -246,6 +247,10 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 Unit = view.Units,
                 Value = view.LastVal ?? -1,
                 ObjectName = view.ObjectName,
+                FsKey = machineName
+                + (!isMachineSame ? $";{view.MachineName}" : "")
+                + (!isSernameSame ? $";{view.ServerName}" : "")
+                + $"@{view.ModLegend}",
                 ModificationTime = view.ModificationTime,
                 UpdateTime = DateTime.Now,
                 SourceConnector = "NetIQRepo." + config.NetiqDb.GetConfigId()

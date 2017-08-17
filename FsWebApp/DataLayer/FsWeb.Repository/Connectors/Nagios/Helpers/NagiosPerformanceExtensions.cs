@@ -1,23 +1,17 @@
-﻿namespace FsWeb.Repository.Nagios.Helpers
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FSHelper.Nagios.Model;
+using log4net;
+
+namespace FsWeb.Repository.Nagios.Helpers
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Reflection;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Models;
-    using FsWeb.Models.ViewModels;
-
-    using FSHelper.Nagios.Model;
-
-    using global::FsDashboard.Model;
-
-    using log4net;
+    
 
     #endregion
 
@@ -42,7 +36,7 @@
 
         //        if (config.IsComplete())
         //        {
-                    
+
         //            var nagiosEngine = new NagiosEngine(config.ToNagiosConfiguration());
         //            //Todo: get filter from webappRepo.
         //            var filters = new List<NagiosServiceStateFilter>();
@@ -50,7 +44,7 @@
         //            var perfData = nagiosEngine.GetAllNagiosPerformanceData(filters);
 
         //            config.LastUpdateTime = DateTime.UtcNow;
-                    
+
         //            if (perfData.IsNotNull() && perfData.Any())
         //            {
         //                config.NumberOfRetry = 0;
@@ -63,7 +57,7 @@
         //                config.ExceptionMessage = "";
         //                perfList.AddRange(perfData);
         //                webAppRepo.UpdateAllConfigurationInMemory(config);
-                        
+
         //                return perfList;
         //            }
         //            else
@@ -82,7 +76,7 @@
         //            config.CanConnect = false;
         //            config.NumberOfRetry++;
         //        }
-                
+
         //    }
         //    catch (Exception exp)
         //    {
@@ -99,7 +93,7 @@
         //    webAppRepo.UpdateAllConfigurationInMemory(config);
 
         //    return null;
-            
+
         //}
 
         public static FsDbPerformanceList ToFsDbPerformanceList(
@@ -120,39 +114,41 @@
         }
 
         public static FsDbPerformance ToFsDbPerformance(
-            this NagiosServicePerformanceRawView perfRawView,
+            this NagiosServicePerformanceRawView view,
             NagiosConfiguration config)
         {
             //update performanceView.html
             return new FsDbPerformance
-                       {
-                           Group = perfRawView.HostGroup,
-                           DisplayName =
-                               perfRawView.HostAlias + " " + perfRawView.ServiceDisplayName + " "
-                               + perfRawView.NagiosPerfValue.Description,
-                           HealthState = 
-                               (perfRawView.ServiceCurrentState == 0)
-                                   ? AlertState.OnLine
-                                   : AlertState.Critical,
-                            AlertState = 
-                                           (perfRawView.ServiceCurrentState == 0)
-                                               ? AlertState.OnLine
-                                               : AlertState.Critical,
-                            HostAlias = perfRawView.HostAlias,
-                           MonitorName = perfRawView.ServiceDisplayName,
-                           Description = perfRawView.ServicePerfData + " " + perfRawView.ServiceOutput,
-                           Host = perfRawView.HostDisplayName,
-                           FullName =
-                               perfRawView.HostDisplayName + "$" + perfRawView.HostAddress + "$"
-                               + perfRawView.NagiosPerfValue.Description,
-                           Value = perfRawView.NagiosPerfValue.Amount,
-                           ObjectName = perfRawView.NagiosPerfValue.Description,
-                           Unit = perfRawView.NagiosPerfValue.Unit,
-                           RawData = perfRawView.RawData,
-                           ModificationTime = perfRawView.StatusUpdateTime,
-                           UpdateTime = DateTime.Now,
-                           SourceConnector = "NagiosRepo." + config.GetConfigId()
-                       };
+            {
+                TopGroup = view.HostGroup,
+                Group = view.HostGroup,
+                DisplayName =
+                    view.HostAlias + " " + view.ServiceDisplayName + " "
+                    + view.NagiosPerfValue.Description,
+                HealthState =
+                    (view.ServiceCurrentState == 0)
+                        ? AlertState.OnLine
+                        : AlertState.Critical,
+                AlertState =
+                    (view.ServiceCurrentState == 0)
+                        ? AlertState.OnLine
+                        : AlertState.Critical,
+                HostAlias = view.HostAlias,
+                MonitorName = view.ServiceDisplayName,
+                Description = view.ServicePerfData + " " + view.ServiceOutput,
+                Host = view.HostDisplayName,
+                FullName =
+                    view.HostDisplayName + "$" + view.HostAddress + "$"
+                    + view.NagiosPerfValue.Description,
+                Value = view.NagiosPerfValue.Amount,
+                ObjectName = view.NagiosPerfValue.Description,
+                Unit = view.NagiosPerfValue.Unit,
+                RawData = view.RawData,
+                ModificationTime = view.StatusUpdateTime,
+                FsKey = $"{view.HostDisplayName}${view.ServiceDisplayName}${view.NagiosPerfValue.Description}@{config.GetConfigId()}",
+                UpdateTime = DateTime.Now,
+                SourceConnector = "NagiosRepo." + config.GetConfigId()
+            };
         }
     }
 }

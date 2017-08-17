@@ -71,7 +71,6 @@ namespace FsHelper.Netiq.Repository
 
         public NetiqPerformanceDataViews GetPerformanceDataViews(List<NetiqPerformanceDataFilter> filters)
         {
-
             var perfDataDb = GetAllPerformanceDataViewsFromDb;
 
             return filters.Aggregate(perfDataDb, (current, filter) => current.Filter(filter));
@@ -93,20 +92,7 @@ namespace FsHelper.Netiq.Repository
 
         public NetiqPerformanceDataViews GetAllPerformanceDataViewsFromDb
         {
-            get
-            {
-                return GetAllPerformanceDataViewsFromCache().Result;
-            }
-        }
-
-        public async Task<NetiqPerformanceDataViews>  GetAllPerformanceDataViewsFromCache()
-        {
-                return await _cacheData.GetAsync(
-                    async () => { return await GetAllPerformanceDataViewsFromDbAsync(); },
-                    "GetAllPerformanceDataViews" +
-                    NetiqConfiguration.GetConfigId(),
-                    _cacheTimeSpan);
-            
+            get { return GetAllPerformanceDataViewsFromCache().Result; }
         }
 
         public async Task<NetiqPerformanceDataViews> GetPerformanceDataViewsAsync(
@@ -118,6 +104,42 @@ namespace FsHelper.Netiq.Repository
                 perfDataDb = perfDataDb.Filter(filter);
             }
             return perfDataDb;
+        }
+
+        public string GetKSGroupName(string rawKs)
+        {
+            var pattern = @"^(\d+):.*";
+            if (!rawKs.Match(pattern)) return string.Empty;
+            var ksGroupId = rawKs.RegReplace(pattern, "$1").ToInteger();
+
+            var virtualKs = _cacheData.GetOrSetRuntimeData(() =>
+            {
+                try
+                {
+                    var vs = DataContext.VirtualKS.ToList();
+                    Logger.Debug($"GetKSGroupName: GetDbData return #{vs.Count}");
+                    return vs;
+                }
+                catch (Exception exp)
+                {
+                    Logger.Warn($"GetKSGroupName: Error", exp);
+                    return null;
+                }
+            },
+                "GetVirtualKs." + NetiqConfiguration.GetConfigId()
+                );
+            if (virtualKs.IsNull()) return string.Empty;
+
+            return virtualKs.Where(w => w.VirtualKSID == ksGroupId).Select(s => s.Name).JoinFormat(";", "");
+        }
+
+        public async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromCache()
+        {
+            return await _cacheData.GetAsync(
+                async () => { return await GetAllPerformanceDataViewsFromDbAsync(); },
+                "GetAllPerformanceDataViews" +
+                NetiqConfiguration.GetConfigId(),
+                _cacheTimeSpan);
         }
 
         //[Obsolete("Direct Call GetAllPerformanceDataViewsFromDbAsync")]
@@ -198,13 +220,19 @@ namespace FsHelper.Netiq.Repository
 //   at FsHelper.Netiq.Repository.NetiqRepository.<<GetAllPerformanceDataViewsFromDbAsync>b__26_0>d.MoveNext() in E:\Projects\FSHelper.Dev\FsWebApp\Connector\FSHelper.NetIQ\FsHelper.Netiq.Repository\Performance\NetiqRepository.Perf.cs:line 186
 
                     var serverView = GetServerObjectViews?.ToList() ?? new List<NetiqDbServerObjViews>();
-                    
+
                     perfDataViews = new NetiqPerformanceDataViews(
                         from pdv in perfDataViews
                         from v in serverView.Where(v => v.ServerObjID == pdv.MachineObjID).DefaultIfEmpty()
                         select ((Func<NetiqPerformanceDataView>) (() =>
                         {
-                            pdv.Views = (v.IsNull()) ? string.Empty : v.Views;
+                            var views = (v.IsNull()) ? string.Empty : v.Views;
+                            var ksGroup = GetKSGroupName(pdv.RawKSName);
+                            if(ksGroup.IsNotNull() && ksGroup.Any())
+                            {
+                                views += ((views.IsEmpty())?"":";") + ksGroup;
+                            }
+                            pdv.Views = views;
                             return pdv;
                         }))());
 

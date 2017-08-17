@@ -51,10 +51,10 @@ namespace FsHelper.Netiq.Repository.Tests
                 };
                 dbsetting = new DbSetting
                 {
-                    DataSource = "10.2.10.13",
-                    Database = "qdb",
+                    DataSource = "10.2.10.26",
+                    Database = "qdbTp91",
                     IntegratedSecuity = false,
-                    UserName = "dashboard2",
+                    UserName = "dashboard",
                     Password = "dashboard"
                 };
                 return new NetiqConfiguration(dbsetting);

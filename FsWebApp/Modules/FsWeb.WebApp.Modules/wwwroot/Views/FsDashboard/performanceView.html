@@ -333,13 +333,13 @@
                                 <td>Nagios</td>
                                 <td>Sitescope</td>
                             </tr>
-                                <tr>
-                                    <td>AlertState</td>
-                                    <td>[Entity State(Base)(1:Online,2:Warning,3:Critical,other:Unkown)]</td>
-                                    <td>NetIq(0:Critical,Other:OnLine)</td>
-                                    <td>[CurrenState (0:Online,Other:Critical)]</td>
-                                    <td>Sitescope</td>
-                                </tr>
+                            <tr>
+                                <td>AlertState</td>
+                                <td>[Entity State(Base)(1:Online,2:Warning,3:Critical,other:Unkown)]</td>
+                                <td>NetIq(0:Critical,Other:OnLine)</td>
+                                <td>[CurrenState (0:Online,Other:Critical)]</td>
+                                <td>Sitescope</td>
+                            </tr>
                             <tr>
                                 <td>Value</td>
                                 <td>[LastSampledValue]</td>
@@ -373,6 +373,14 @@
                                 <td>[ScomConfig.Url]</td>
                                 <td>NetIq</td>
                                 <td>Nagios</td>
+                                <td>Sitescope</td>
+                            </tr>
+
+                            <tr>
+                                <td>FsKey</td>
+                                <td>[ManagedEntityId];[ScomDbID]</td>
+                                <td>[MachineName];[LegendHost?];[ServerName?]@[ModLegend];</td>
+                                <td>[Host]$[MonitorName]$[ObjectName]@[NagiosDbId]</td>
                                 <td>Sitescope</td>
                             </tr>
                             </tbody>

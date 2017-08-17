@@ -69,7 +69,6 @@
     <Compile Include="Models\FpgWinRtView.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
     <Content Include="Views\Fpg\index.cshtml">

@@ -1,30 +1,22 @@
-﻿namespace FsWeb.Repository.Nagios.Helpers
+﻿using System;
+using System.Linq;
+using System.Reflection;
+using Foreshow.Helper;
+using FsDashboard.Model;
+using FSHelper.Nagios.Model;
+using log4net;
+
+namespace FsWeb.Repository.Nagios.Helpers
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
-    using System.Linq;
-    using System.Reflection;
-    using System.Threading.Tasks;
-
-    using Foreshow.Helper;
-
-    using FsWeb.Models;
-    using FsWeb.Models.ViewModels;
-
-    using FSHelper.Nagios.Model;
-
-    using global::FsDashboard.Model;
-
-    using log4net;
+    
 
     #endregion
 
     public static class NagiosHealthStateExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
         //public static FsDbHealthStateList GetHealthStateList(
         //    this NagiosConnectorConfiguration config,
         //    IWebAppRepository webAppRepo)
@@ -78,8 +70,8 @@
         //            config.CanConnect = false;
         //            config.NumberOfRetry++;
         //        }
-                
-               
+
+
         //    }
         //    catch (Exception exp)
         //    {
@@ -131,7 +123,7 @@
         /// <summary>
         ///     The to fs db health state.
         /// </summary>
-        /// <param name="serviceState">
+        /// <param name="view">
         ///     The service state.
         /// </param>
         /// <param name="dbName">
@@ -141,36 +133,35 @@
         ///     The <see cref="FsDbHealthState" />.
         /// </returns>
         public static FsDbHealthState ToFsDbHealthState(
-            this NagiosServiceStateView serviceState,
+            this NagiosServiceStateView view,
             NagiosConfiguration config)
         {
             return new FsDbHealthState
-                       {
-                            FsKey = $"{config.GetConfigId()}:{serviceState.Id}",
-                           Group = serviceState.HostGroup,
-                           DisplayName = serviceState.HostAlias + " " + serviceState.ServiceDisplayName,
-                           HealthState = 
-                               (serviceState.ServiceCurrentState == 0)
-                                   ? AlertState.OnLine
-                                   : AlertState.Critical,
-                            AlertState = 
-                               (serviceState.ServiceCurrentState == 0)
-                                   ? AlertState.OnLine
-                                   : AlertState.Critical,
-                            HostAlias = serviceState.HostAlias,
-                           MonitorName = serviceState.ServiceDisplayName,
-                           Description = serviceState.ServiceOutput,
-                           Host = serviceState.HostDisplayName,
-                           FullName =
-                               "{0}${1}".FormatString(
-                                   serviceState.HostDisplayName,
-                                   serviceState.HostAddress),
-                           Value = serviceState.ServiceCurrentState,
-                           RawData = serviceState.RawData,
-                           ModificationTime = serviceState.StatusUpdateTime,
-                           UpdateTime = DateTime.Now,
-                           SourceConnector = "NagiosRepo." + config.GetConfigId()
-                       };
+            {
+                FsKey = $"{view.HostDisplayName}${view.ServiceDisplayName}@{config.GetConfigId()}",
+                TopGroup = view.HostGroup,
+                Group = view.HostGroup,
+                DisplayName = view.HostAlias + " " + view.ServiceDisplayName,
+                HealthState =
+                    (view.ServiceCurrentState == 0)
+                        ? AlertState.OnLine
+                        : AlertState.Critical,
+                AlertState =
+                    (view.ServiceCurrentState == 0)
+                        ? AlertState.OnLine
+                        : AlertState.Critical,
+                HostAlias = view.HostAlias,
+                MonitorName = view.ServiceDisplayName,
+                Description = view.ServiceOutput,
+                Host = view.HostDisplayName,
+                FullName =
+                    $"{view.HostDisplayName}${view.HostAddress}",
+                Value = view.ServiceCurrentState,
+                RawData = view.RawData,
+                ModificationTime = view.StatusUpdateTime,
+                UpdateTime = DateTime.Now,
+                SourceConnector = "NagiosRepo." + config.GetConfigId()
+            };
         }
     }
 }

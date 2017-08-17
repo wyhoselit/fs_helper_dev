@@ -12,83 +12,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
     public static class NetiqHealthStateExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        //public static FsDbHealthStateList GetHealthStateList(
-        //    this NetiqConnectorConfiguration config,
-        //    IWebAppRepository webRepo)
-        //{
-        //    return AsyncHelper.RunSync(() => GetDbHealthStateListAsync(config, webRepo));
-        //}
-
-        //public static async Task<FsDbHealthStateList> GetDbHealthStateListAsync(
-        //    this NetiqConnectorConfiguration config,
-        //    IWebAppRepository webAppRepo)
-        //{
-            
-        //    try
-        //    {
-        //        var dataList = new FsDbHealthStateList();
-        //        if (config.IsComplete)
-        //        {
-        //            var netiqConfig = config.ToNetiqConfiguration();
-                    
-        //            var engine = new NetiqEngine(netiqConfig);
-        //            var filters = new List<NetiqHealthStateDataFilter>();
-
-        //            //Todo: get filter from webappRepo.
-
-        //            var data = await engine.GetAllHealthStateAsync(filters);
-
-        //            config.LastUpdateTime = DateTime.UtcNow;
-
-        //            if (data.IsNotNull() && data.Any())
-        //            {
-        //                config.NumberOfStatus = data.Count;
-        //                config.LastStatusTime = data.Max(m => m.ModificationTime);
-        //                config.CanConnect = true;
-        //                config.NumberOfRetry = 0;
-        //                config.Message = "";
-        //                config.ExceptionMessage = "";
-        //                webAppRepo.UpdateAllConfigurationInMemory(config);
-
-        //                dataList.AddRange(data);
-        //                return dataList;
-        //            }
-        //            else
-        //            {
-        //                config.NumberOfStatus = 0;
-        //                Logger.Warn("Netiq GetDbHealthStateListAsync no data:" + config.ConfigId());
-        //                config.Message = "No Data Return.";
-        //                config.NumberOfRetry++;
-        //            }
-        //        }
-        //        else
-        //        {
-        //            Logger.Info("Netiq GetDbHealthStateListAsync Config not Complete:" + config.ConfigId());
-        //            config.NumberOfStatus = 0;
-        //            config.Message = "Configuration Not Complete.";
-        //            config.CanConnect = false;
-        //            config.NumberOfRetry++;
-        //        }
-
-        //        //ToDo: Crash
-        //        //webAppRepo.SaveNetiqConnectorConfig(config);
-
-        //    }
-        //    catch (Exception exp)
-        //    {
-        //        config.LastUpdateTime = DateTime.UtcNow;
-        //        config.NumberOfStatus = 0;
-        //        config.CanConnect = false;
-        //        config.NumberOfRetry++;
-        //        config.Message = "Exception: " + exp.Message;
-        //        config.ExceptionMessage = exp.Message;
-        //        Logger.Error("GetDbHealthStateListAsync Error." + config.ConfigId(), exp);
-        //    }
-        //    webAppRepo.UpdateAllConfigurationInMemory(config);
-        //    return null;
-        //}
-
+        
         public static FsDbHealthStateList ToFsDbHealthStateList(
             this NetiqHealthStateDataViews stateViews,
             NetiqConfiguration config)
@@ -121,6 +45,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 IntId = view.DataID ?? 0,
                 IsAvailable = view.JobStatusView.Match("running"),
                 InMaintenance = view.InMaintenanceMode,
+                TopGroup = view.Views,
                 Group = view.Views,
                 DisplayName = machineName 
                             + (!isMachineSame ? $";{view.MachineName}" : "") 
@@ -151,6 +76,10 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 Value = view.LastVal ?? -1,
                 ModificationTime = view.ModificationTime,
                 UpdateTime = DateTime.Now,
+                FsKey = machineName
+                + (!isMachineSame ? $"${view.MachineName}" : "")
+                + (!isSernameSame ? $"${view.ServerName}" : "")
+                + $"${view.ModLegend}@{config.NetiqDb.GetConfigId()}",
                 SourceConnector = "NetIQRepo." + config.NetiqDb.GetConfigId()
             };
         }

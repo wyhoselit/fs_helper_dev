@@ -83,17 +83,45 @@ namespace FsHelper.Netiq.Repository
 
             //processdown
             //FS Port Check VM88N210:9998 Health
+            //urlcheck
             stateDataViews.AddRange(
                 perfData.Filter(
                     new NetiqPerformanceDataFilter {ModLegend = "Port.*Health urlcheck:"})
                     .ToNetiqHealthStateDataViews()
                 );
-            //Todo: 
             //porthealth
             //SQL01:1433 Health
             stateDataViews.AddRange(
                 perfData.Filter(
                     new NetiqPerformanceDataFilter {ModLegend = @".*:\d+\sHealth"})
+                    .ToNetiqHealthStateDataViews()
+                );
+            //IIS_HealthCheck
+            //Service Status -msftpsvc
+            stateDataViews.AddRange(
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter { ModLegend = @"^Service.Status.-" })
+                    .ToNetiqHealthStateDataViews()
+                );
+            //IIS_HealthCheck
+            //Site Status -Default Web Site (Site id - 1)
+            stateDataViews.AddRange(
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter { ModLegend = @"^Site.Status.-" })
+                    .ToNetiqHealthStateDataViews()
+                );
+            //SQL_Connectivity
+            //SQL Server connectivity @PH88N196
+            stateDataViews.AddRange(
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter { ModLegend = @"^SQL.Server.connectivity.@" })
+                    .ToNetiqHealthStateDataViews()
+                );
+            //AD_DomainConnectivity
+            //Connectivity to domain Force1.Local
+            stateDataViews.AddRange(
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter { ModLegend = @"^Connectivity.to.domain" })
                     .ToNetiqHealthStateDataViews()
                 );
 

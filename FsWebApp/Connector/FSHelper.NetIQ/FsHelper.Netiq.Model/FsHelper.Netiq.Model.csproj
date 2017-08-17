@@ -75,6 +75,7 @@
     <Compile Include="NetiqDb\NetiqDbViewHierarchy.cs" />
     <Compile Include="NetiqDb\NetiqVTimezone.cs" />
     <Compile Include="NetiqDb\NetiqDbvViewServer.cs" />
+    <Compile Include="NetiqDb\NetiqDbVirtualKS.cs" />
     <Compile Include="NetiqHealthStateDataFilter.cs" />
     <Compile Include="NetiqHealthStateDataView.cs" />
     <Compile Include="NetiqHealthStateDataViews.cs" />
