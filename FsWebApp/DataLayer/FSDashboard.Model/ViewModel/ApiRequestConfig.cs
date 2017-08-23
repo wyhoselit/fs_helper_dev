@@ -80,6 +80,12 @@ namespace FsDashboard.Model.ViewModel
             set { _infoColor = value.UrlUnescape(); }
         }
 
+        public string InformationColor
+        {
+            get { return _infoColor; }
+            set { _infoColor = value.UrlUnescape(); }
+        }
+
         public string WarnColor
         {
             get { return _warnColor; }

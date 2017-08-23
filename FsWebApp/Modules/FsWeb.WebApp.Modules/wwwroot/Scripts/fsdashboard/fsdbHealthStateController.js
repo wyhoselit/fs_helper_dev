@@ -287,7 +287,7 @@
         function renderedSelect($scope, row) {
             //debugger;
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
-            if (!row[this.field]) return "";
+            if (!row[this.field] ) return "";
 
             var optionsplit = row[this.field].split(";");
             //console.log("optionsplit" + optionsplit);

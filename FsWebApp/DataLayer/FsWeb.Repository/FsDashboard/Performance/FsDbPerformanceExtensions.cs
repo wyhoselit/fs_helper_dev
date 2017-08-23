@@ -101,7 +101,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                 filterPerf =
                     filterPerf.Where(
                         s =>
-                            s.FsKey.StringFilter(filter.Group, filter.SplitBy)
+                            s.FsKey.StringFilter(filter.FsKey, filter.SplitBy)
                             && s.Group.StringFilter(filter.Group, filter.SplitBy)
                             && s.TopGroup.StringFilter(filter.TopGroup, filter.SplitBy)
                             && s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)

@@ -100,6 +100,7 @@
         });
         vm.cols = [
             { field: "row", title: "Row", show: true, getValue: DirectValue },
+            { field: "topGroup", title: "Top Group", show: false, getValue: renderedSelect, splitBy: ";" },
             { field: "group", title: "Group", show: true, getValue: renderedSelect, splitBy: ";" },
             { field: "hostAlias", title: "Host Alias", show: true, getValue: DirectValue },
             { field: "host", title: "Host", show: vm.Filter.hasOwnProperty("host"), getValue: DirectValue },
