@@ -221,7 +221,9 @@ namespace FsWeb.Status.Engine
                         }
                         if (thisVal.StartsWith("{"))
                         {
-                            result1DArray = thisVal.To1DArray();
+                            thisVal = $"[{thisVal}]";
+                            resultArray = thisVal.FromJson<List<object>>()
+                                .To2DArray(statusUrl.GetFields()); ;
                         }
                         allValue.Add(thisVal);
                     }
