@@ -62,7 +62,7 @@ namespace FsWeb.Repository
             var netiqTask = UpdateAllNetiqPerformanceAsync();
             var nagiosTask = UpdateAllNagiosPerformanceAsync();
             var sitescopeTask = UpdateAllSitescopePerformanceAsync();
-            Logger.Info($"UpdateFsDbPerformanceAsync: Server Perf: {new FsDbPerformanceInfo()}"); Logger.Info($"UpdateFsDbPerformanceAsync: Cache Count:  {this.GetCacheStatus().Count}");
+            Logger.Info($"UpdateFsDbPerformanceAsync: Server Usage: {new FsDbPerformanceInfo()}"); Logger.Info($"UpdateFsDbPerformanceAsync: Cache Count:  {this.GetCacheStatus().Count}");
 
             await Task.WhenAll(scomTask,
                 netiqTask,

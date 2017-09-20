@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Collections.Concurrent;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
+using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 
 namespace FsWeb.Status.Engine
@@ -47,9 +45,9 @@ namespace FsWeb.Status.Engine
             UpdateCache(_fsWebUpdateList);
         }
 
-        public void UpdateCache(ConcurrentDictionary<string, StatusUrlFormat>  fsWebUpdateList)
+        public void UpdateCache(ConcurrentDictionary<string, StatusUrlFormat> fsWebUpdateList)
         {
-            if(fsWebUpdateList == null ||  fsWebUpdateList.Count == 0)
+            if (fsWebUpdateList == null || fsWebUpdateList.Count == 0)
             {
                 Logger.Debug("UpdateCache: no updatelist");
                 return;
@@ -60,66 +58,67 @@ namespace FsWeb.Status.Engine
             //var maxParallel = fsWebUpdateList.Count;
             //using (var semaphore = new SemaphoreSlim(maxParallel))
             //{
-                var tasks = fsWebUpdateList.Select(async s =>
+            var tasks = fsWebUpdateList.Select(async s =>
+            {
+                if (!_fsWebRunningList.ContainsKey(s.Key))
                 {
-                    if (!_fsWebRunningList.ContainsKey(s.Key))
+                    //http://dotnetpattern.com/csharp-concurrentdictionary
+                    _fsWebRunningList.TryAdd(s.Key, true);
+                    //await semaphore.WaitAsync();
+
+                    try
                     {
-                        //http://dotnetpattern.com/csharp-concurrentdictionary
-                        _fsWebRunningList.TryAdd(s.Key, true);
-                        //await semaphore.WaitAsync();
+                        //Logger.Debug($"UpdateCache: UpdateCache: {s.Key}");
 
-                        try
+                        var returnValue =
+                            await s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery(), timeoutSec: 400);
+                        if (returnValue.Status)
                         {
-                            //Logger.Debug($"UpdateCache: UpdateCache: {s.Key}");
-                            
-                            var returnValue =
-                                await s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery(), timeoutSec: 400);
-                            if (returnValue.Status)
-                            {
-                                _cacheData.GetOrUpdateRuntimeData(
-                                    () => returnValue, s.Key);
+                            _cacheData.GetOrUpdateRuntimeData(
+                                () => returnValue, s.Key);
 
-                                //FsWebCacheData.AddOrUpdate(s.Key, returnValue, (key,oldValue) => returnValue);
-                                Logger.Debug($"UpdateCache: Data Update: {s.Key}: Return - {returnValue.Status}");
-                            }
-                            else
-                            {
-                                Logger.Info($"UpdateCache: Problem: {s.Key}:  {returnValue.ToJsonNullIgnore()}");
-                            }
-                            //var returnValue = _cacheData.Set(
-                            //    () => s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery()).Result,
-                            //    s.Key,
-                            //    TimeSpan.FromMinutes(WebApiCacheSec),
-                            //    traceLog: true
-                            //    );
-                            //var returnValue = await _cacheData.SetAsync(async
-                            //    () => await s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery()),
-                            //    s.Key,
-                            //    TimeSpan.FromMinutes(WebApiCacheSec),
-                            //    new CancellationToken(),
-                            //    traceLog: true
-                            //    );
-                            //Logger.Debug($"_timer_UpdateCache: {s.Key}: Return - {returnValue.Data}");
+                            //FsWebCacheData.AddOrUpdate(s.Key, returnValue, (key,oldValue) => returnValue);
+                            //Logger.Debug($"UpdateCache: Data Update: {s.Key}: Return - {returnValue.Status}");
                         }
-                        finally
+                        else
                         {
-                            bool running;
-                            _fsWebRunningList.TryRemove(s.Key, out running);
-                            //semaphore.Release();
+                            Logger.Info($"UpdateCache: Problem: {s.Key}:  {returnValue.ToJsonNullIgnore()}");
                         }
+                        //var returnValue = _cacheData.Set(
+                        //    () => s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery()).Result,
+                        //    s.Key,
+                        //    TimeSpan.FromMinutes(WebApiCacheSec),
+                        //    traceLog: true
+                        //    );
+                        //var returnValue = await _cacheData.SetAsync(async
+                        //    () => await s.Value.GetUrl().GetAsyncOperationStatus(s.Value.GetQuery()),
+                        //    s.Key,
+                        //    TimeSpan.FromMinutes(WebApiCacheSec),
+                        //    new CancellationToken(),
+                        //    traceLog: true
+                        //    );
+                        //Logger.Debug($"_timer_UpdateCache: {s.Key}: Return - {returnValue.Data}");
                     }
-                    else
+                    finally
                     {
-                        Logger.Debug(
-                            $"UpdateCache: passed: {s.Key} is alreadly running.");
+                        bool running;
+                        _fsWebRunningList.TryRemove(s.Key, out running);
+                        //semaphore.Release();
                     }
-                });
+                }
+                else
+                {
+                    Logger.Debug(
+                        $"UpdateCache: passed: {s.Key} is alreadly running.");
+                }
+            });
 
-                Task.WaitAll(tasks.ToArray());
+            Logger.Debug($"UpdateCache: Server Usage {new FsDbPerformanceInfo()}");
+            Task.WaitAll(tasks.ToArray());
             //}
             updateTimer.End = DateTime.Now;
-            Logger.Debug($"UpdateCache: Completed {updateTimer} @# of update: {_fsWebRunningList.Count} @ cache Count: {_cacheData.CacheStatus().Count} ");
+            Logger.Debug(
+                $"UpdateCache: Completed {updateTimer} @# of update: {_fsWebRunningList.Count} @ cache Count: {_cacheData.CacheStatus().Count} ");
         }
-
     }
 }

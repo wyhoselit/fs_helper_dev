@@ -6,6 +6,7 @@ using System.Reflection;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Windows;
+using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using log4net;
 using Microsoft.Win32;
@@ -262,6 +263,7 @@ namespace FsWeb.Status.Engine
                 ;
                 //return new OperationStatus {Status = false, Data = null};
             }
+            
         }
 
         public OperationStatus GetDataMemoryCache(string id)

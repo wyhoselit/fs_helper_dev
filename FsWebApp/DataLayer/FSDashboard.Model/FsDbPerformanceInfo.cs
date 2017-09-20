@@ -31,13 +31,16 @@ namespace FsDashboard.Model
                     (new PerformanceCounter("Process", "Private Bytes", PerfProcessName)).NextValue();
                 PerfProcessVirtualBytes =
                     (new PerformanceCounter("Process", "Virtual Bytes", PerfProcessName)).NextValue();
+
+                PerfProcessBytesinAllHeaps = (new PerformanceCounter(".NET CLR Memory", "# Bytes in all Heaps", PerfProcessName)).NextValue();
+                PerfProcessUnmanagedMemoryBytes = PerfProcessPrivateBytes - PerfProcessBytesinAllHeaps;
                 //https://blogs.msdn.microsoft.com/bclteam/2006/06/02/how-to-read-performance-counters-ryan-byington/
                 //System.Threading.Thread.Sleep(1000); // 1 second wait
 
                 PerfProcessorTimeTotal = cpuCounter.NextValue();
                 //https://stackoverflow.com/questions/278071/how-to-get-the-cpu-usage-in-c
                 //https://stackoverflow.com/questions/13015794/how-to-get-number-of-cpus-logical-cores-threads-in-c
-                PerfProcessTime = processCounter.NextValue()/ PerfProcessorCount;
+                PerfProcessTime = processCounter.NextValue()/PerfProcessorCount;
             }
             catch (Exception exp)
             {
@@ -46,6 +49,10 @@ namespace FsDashboard.Model
         }
 
         /**
+         * https://www.codeproject.com/Articles/42721/Best-Practices-No-Detecting-NET-application-memo
+         * Using private bytes performance counters to detect memory leak
+         * The second counter which we need to add is the 『bytes in all heaps'. So select 『.NET CLR memory' in the performance object, from the counter list, select 『Bytes in all heaps' and the select the application which has the memory leak.
+         * Unmanaged memory + Bytes in all helps = private bytes
          * https://stackoverflow.com/questions/1984186/what-is-private-bytes-virtual-bytes-working-set
          * Private Bytes refer to the amount of memory that the process executable has asked for - not necessarily the amount it is actually using. They are "private" because they (usually) exclude memory-mapped files (i.e. shared DLLs). But - here's the catch - they don't necessarily exclude memory allocated by those files. There is no way to tell whether a change in private bytes was due to the executable itself, or due to a linked library. Private bytes are also not exclusively physical memory; they can be paged to disk or in the standby page list (i.e. no longer in use, but not paged yet either).
          * Private Bytes are what your app has actually allocated, but include pagefile usage;
@@ -58,25 +65,35 @@ namespace FsDashboard.Model
         public int PerfProcessorCount => Environment.ProcessorCount;
         public double PerfProcessorTimeTotal { get; set; }
         public double PerfMemAvailableMBytes { get; set; }
-        public string PerfMemAvailableMBytesDisplay => (PerfMemAvailableMBytes * 1024 * 1024).ToDisplayNumber("B", format: "0.00");
+
+        public string PerfMemAvailableMBytesDisplay
+            => (PerfMemAvailableMBytes*1024*1024).ToDisplayNumber("B", format: "0.00");
 
         public string PerfProcessName { get; set; }
         public double PerfProcessWorkingSetBytes { get; set; }
-        public string PerfProcessWorkingSetBytesDisplay => PerfProcessWorkingSetBytes.ToDisplayNumber("B", format: "0.00");
+
+        public string PerfProcessWorkingSetBytesDisplay
+            => PerfProcessWorkingSetBytes.ToDisplayNumber("B", format: "0.00");
+
         public double PerfProcessPrivateBytes { get; set; }
         public string PerfProcessPrivateBytesDisplay => PerfProcessPrivateBytes.ToDisplayNumber("B", format: "0.00");
         public double PerfProcessVirtualBytes { get; set; }
         public string PerfProcessVirtualBytesDisplay => PerfProcessVirtualBytes.ToDisplayNumber("B", format: "0.00");
         public double PerfProcessTime { get; set; }
 
+        public double PerfProcessBytesinAllHeaps { get; set; }
+        public string PerfProcessBytesinAllHeapsDisplay => PerfProcessBytesinAllHeaps.ToDisplayNumber("B", format: "0.00");
+        public double PerfProcessUnmanagedMemoryBytes { get; set; }
+        public string PerfProcessUnmanagedMemoryBytesDisplay => PerfProcessUnmanagedMemoryBytes.ToDisplayNumber("B", format: "0.00");
+
         public override string ToString()
         {
             return $"\nTotal ProcessorTime: {PerfProcessorTimeTotal.ToDisplayNumber("%", format: "0.00")}\n" +
                    $"MEM Avail MBytes: {PerfMemAvailableMBytesDisplay}({PerfMemAvailableMBytes} MB)\n" +
                    $"Process Name : {PerfProcessName}\n" +
-                   $"Processor Time: {PerfProcessTime.ToDisplayNumber("%",format:"0.00")} \n" +
+                   $"Processor Time: {PerfProcessTime.ToDisplayNumber("%", format: "0.00")} \n" +
                    $"WorkingSet: {PerfProcessWorkingSetBytesDisplay} ({PerfProcessWorkingSetBytes})\n" +
-                   $"PrivateBytes: {PerfProcessPrivateBytesDisplay}({PerfProcessPrivateBytes})\n" +
+                   $"PrivateBytes: {PerfProcessPrivateBytesDisplay}({PerfProcessBytesinAllHeapsDisplay} Heaps+ {PerfProcessUnmanagedMemoryBytesDisplay} Unmanaged)({PerfProcessPrivateBytes})\n" +
                    $"VirtualBytes: {PerfProcessVirtualBytesDisplay} ({PerfProcessVirtualBytes})";
         }
     }
