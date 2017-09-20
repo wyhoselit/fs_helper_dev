@@ -59,7 +59,7 @@ namespace FsWeb.Repository
         public OperationStatus UpdatePerformanceCache()
         {
             var optStatus = new OperationStatus {Status = true};
-            if (!_updatingHealthState)
+            if (!_updatingPerformance)
             {
                 try
                 {
@@ -88,7 +88,7 @@ namespace FsWeb.Repository
                         }
                         Logger.DebugFormat("UpdatePerformanceCache: SaveChange: #{0} changed", saveDb.RecordsAffected);
                     }
-
+                    
                     //}
                     return optStatus;
                 }
@@ -138,7 +138,7 @@ namespace FsWeb.Repository
                         Logger.DebugFormat("UpdateHealthStateCache SaveChange: #{0} changed", saveDb.RecordsAffected);
                     }
 
-
+                    
                     return optStatus;
                 }
                 catch (Exception exp)
@@ -186,8 +186,8 @@ namespace FsWeb.Repository
                         }
                         Logger.DebugFormat("UpdateAlertCache SaveChange: #{0} changed", saveDb.RecordsAffected);
                     }
-
-
+                    
+                    
                     return optStatus;
                 }
                 catch (Exception exp)

@@ -181,12 +181,6 @@ xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\log4net.dll" "$(Solut
 xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\FSHelper.Log.config" "$(SolutionDir)\..\Release.Packages\FsWebProvider-4.2\Fsdashboard"
 
 
-xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)..\Release.Packages\FsWebProvider-current\Fsdashboard\DataProviderAssemblies\"
-
-xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\log4net.dll" "$(SolutionDir)\..\Release.Packages\FsWebProvider-current\Fsdashboard"
-
-xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\FSHelper.Log.config" "$(SolutionDir)\..\Release.Packages\FsWebProvider-current\Fsdashboard"
-
 
 xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider-4.2"
 

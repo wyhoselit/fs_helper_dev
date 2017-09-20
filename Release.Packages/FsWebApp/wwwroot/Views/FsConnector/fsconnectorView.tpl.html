@@ -22,14 +22,17 @@
                 <div class="col-md-3 col-sm-6 col-xs-12">
                     <div class="small-box bg-aqua">
                         <div class="inner">
-                            <h4>{{vm.fsConnector.totalConnectors}}</h4>
-                            <p>Total Connectors</p>
-                            <h4>{{vm.fsConnector.activeConnectors}}</h4>
-                            <p>Active Connectors</p>
-
+                            
+                            <h4>CPU: {{vm.fsConnector.fsDbPerformanceInfo.perfProcessorTimeTotal |number:2}}%/MEM Avail: {{vm.fsConnector.fsDbPerformanceInfo.perfMemAvailableMBytesDisplay}}</h4>
+                            <h4>Process ({{vm.fsConnector.fsDbPerformanceInfo.perfProcessName}}): </h4>
+                            <h4> CPU: {{vm.fsConnector.fsDbPerformanceInfo.perfProcessTime |number:2}} %</h4>
+                            <h4>{{vm.fsConnector.fsDbPerformanceInfo.perfProcessWorkingSetBytesDisplay}}(W)
+                                /{{vm.fsConnector.fsDbPerformanceInfo.perfProcessPrivateBytesDisplay}}(P)
+                                /{{vm.fsConnector.fsDbPerformanceInfo.perfProcessVirtualBytesDisplay}}(V)
+                             </h4>
                         </div>
                         <div class="icon">
-                            <i class="fa fa-plug"></i>
+                            <i class="fa fa-heartbeat"></i>
                         </div>
 
                         <span class="small-box-footer"> </span>
@@ -42,12 +45,10 @@
                     <div class="small-box {{ (vm.fsConnector.stoppedConnectors > 0 || vm.totalErrors >0) ? 'bg-red' : 'bg-green' }}">
                         <!-- small box -->
                         <div class="inner">
-                            <h4>{{vm.fsConnector.stoppedConnectors}}</h4>
-
-                            <p>Stopped Connectors</p>
-
-                            <h4>{{vm.fsConnector.totalErrors}}</h4>
-                            <p>Total Errors</p>
+                            <h4>Total Connectors: {{vm.fsConnector.totalConnectors}}</h4>
+                            <h4>Active Connectors: {{vm.fsConnector.activeConnectors}}</h4>
+                            <h4>Stopped Connectors: {{vm.fsConnector.stoppedConnectors}}</h4>
+                            <h4>Total Errors: {{vm.fsConnector.totalErrors}}</h4>
                         </div>
                         <div class="icon">
                             <i class="fa {{ (vm.fsConnector.stoppedConnectors > 0 || vm.fsConnector.totalErrors >0) ? 'fa-times-circle' : 'fa-check' }}"></i>

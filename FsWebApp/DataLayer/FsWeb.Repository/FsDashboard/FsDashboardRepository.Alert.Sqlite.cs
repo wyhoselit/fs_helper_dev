@@ -48,6 +48,9 @@ namespace FsWeb.Repository
         public async Task UpdateFsDbAlertAsync()
         {
             var scomTask = UpdateAllScomAlertAsync();
+            Logger.Info($"UpdateFsDbAlertAsync: Server Perf: {new FsDbPerformanceInfo()}");
+
+            Logger.Info($"UpdateFsDbAlertAsync: Cache Count:  {this.GetCacheStatus().Count}");
             await Task.WhenAll(scomTask);
 
         } 

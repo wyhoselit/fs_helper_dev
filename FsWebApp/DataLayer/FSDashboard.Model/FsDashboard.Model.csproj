@@ -89,6 +89,7 @@
     <Compile Include="FsDbHealthStateFilter.cs" />
     <Compile Include="FsDbHealthStateList.cs" />
     <Compile Include="FsDbPerformance.cs" />
+    <Compile Include="FsDbPerformanceInfo.cs" />
     <Compile Include="FsDbPerformanceList.cs" />
     <Compile Include="FsDbTag.cs" />
     <Compile Include="FsScomConfiguration.cs" />

@@ -166,7 +166,12 @@ namespace FsWeb.Status.Engine
                     return OperationStatus.CreateFromException($"No Data Return: {result.ToJsonNullIgnore()}",
                         new NullReferenceException());
                 }
-                var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
+                var dataItem = result.Data
+                                    .ToString()
+                                    //.ToUtf8()
+                                    //.ToDefaultToUtf8()
+                                    //.ToUtf8ToDefault()
+                                    .FromJson<StatusDataItem>();
 
 
                 //get RequestValue

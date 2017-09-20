@@ -16,6 +16,7 @@ namespace FsWeb.Repository
         void StartUpdateCache();
         void StopUpdateCache();
         List<CacheInformation> GetCacheStatus();
+        FsDbPerformanceInfo FsDbPerformanceInfo();
         List<CacheInformation> CleanCache();
         OperationStatus UpdatePerformanceCache();
         OperationStatus UpdateHealthStateCache();

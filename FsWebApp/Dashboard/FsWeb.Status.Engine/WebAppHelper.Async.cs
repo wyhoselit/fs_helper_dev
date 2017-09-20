@@ -83,7 +83,11 @@ namespace FsWeb.Status.Engine
                                 result.ToJsonNullIgnore());
                             return result;
                         }
-                        var dataItem = result.Data.ToString().FromJson<StatusDataItem>();
+                        var dataItem = result.Data
+                                        .ToString()
+                                        //.ToUtf8()
+                                        //.ToDefaultToUtf8()
+                                        .FromJson<StatusDataItem>();
 
 
                         //get RequestValue
@@ -136,7 +140,9 @@ namespace FsWeb.Status.Engine
                                 }
                                 if (thisVal.StartsWith("{"))
                                 {
-                                    result1DArray = thisVal.To1DArray();
+                                    thisVal = $"[{thisVal}]";
+                                    resultArray = thisVal.FromJson<List<object>>()
+                                        .To2DArray(statusUrl.GetFields()); ;
                                 }
                                 allValue.Add(thisVal);
                             }

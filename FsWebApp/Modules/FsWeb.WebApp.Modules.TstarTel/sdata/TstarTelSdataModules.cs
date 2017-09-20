@@ -121,7 +121,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 {
                     
                 }
-                filter.ObjectName = "Memory_usage@v[14]";
+                filter.ObjectName = "Memory_usage@v[14] Physical_memory@v[14]";
 
 
                 var dataItem = new StatusDataItem();
@@ -339,8 +339,10 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
             {
                 //Bind Request.
                 var filter =  this.Bind<FsDbHealthStateFilter>();
-                filter.MonitorName = "url j sql";
-                filter.Group = "estore";
+
+                
+                filter.MonitorName = filter.MonitorName.IsEmpty() ? "url j sql": filter.MonitorName;
+                filter.Group = filter.Group.IsEmpty()? "estore": filter.Group;
 
                 var dataItem = new StatusDataItem();
 

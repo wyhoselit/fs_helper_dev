@@ -173,8 +173,14 @@ foreach (var item in filesToCleanup)
     <PostBuildEvent>xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)..\Release.Packages\FsWebProvider-5.3\Fsdashboard\DataProviderAssemblies\"
 xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\log4net.dll" "$(SolutionDir)\..\Release.Packages\FsWebProvider-5.3\Fsdashboard"
 xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\FSHelper.Log.config" "$(SolutionDir)\..\Release.Packages\FsWebProvider-5.3\Fsdashboard"
-
 xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-5.3"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider-5.3"
+
+
+
+xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)..\Release.Packages\FsWebProvider-current\Fsdashboard\DataProviderAssemblies\"
+xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\log4net.dll" "$(SolutionDir)\..\Release.Packages\FsWebProvider-current\Fsdashboard"
+xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\FSHelper.Log.config" "$(SolutionDir)\..\Release.Packages\FsWebProvider-current\Fsdashboard"
+
 </PostBuildEvent>
   </PropertyGroup>
   <Import Project="..\..\packages\Fody.1.29.4\build\portable-net+sl+win+wpa+wp\Fody.targets" Condition="Exists('..\..\packages\Fody.1.29.4\build\portable-net+sl+win+wpa+wp\Fody.targets')" />

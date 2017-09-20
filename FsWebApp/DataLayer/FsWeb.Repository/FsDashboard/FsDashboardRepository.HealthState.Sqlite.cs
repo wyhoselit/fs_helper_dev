@@ -60,6 +60,8 @@ namespace FsWeb.Repository
                 var scomTask = UpdateAllScomHealthStateAsync();
                 var netiqTask = UpdateAllNetIqHealthStateAsync();
                 var nagiosTask = UpdateAllNagiosHealthStateAsync();
+                Logger.Info($"UpdateFsDbHealthStateAsync: Server Perf: {new FsDbPerformanceInfo()}");
+                Logger.Info($"UpdateFsDbHealthStateAsync: Cache Count:  {this.GetCacheStatus().Count}");
 
                 await Task.WhenAll(scomTask,
                     netiqTask,

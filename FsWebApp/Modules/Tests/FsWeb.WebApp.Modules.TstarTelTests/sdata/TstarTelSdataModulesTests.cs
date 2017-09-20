@@ -53,7 +53,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata.Tests
             var response = _browser.Get("/sdata/tstartel/posfos.json", with =>
             {
                 with.HttpRequest();
-                with.Query("fields", "row,GroupByName,healthState,healthStateColor,displayname,monitorName,updateTimeDisplay,modificationTime,isAvailableColor,url");
+                //with.Query("fields", "row,GroupByName,healthState,healthStateColor,displayname,monitorName,updateTimeDisplay,modificationTime,isAvailableColor,url");
                 with.Query("pagesize", "10");
             });
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);

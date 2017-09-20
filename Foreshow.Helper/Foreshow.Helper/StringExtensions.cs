@@ -1329,6 +1329,40 @@ namespace Foreshow.Helper
             var bytes = Encoding.UTF8.GetBytes(str);
             return encoder.GetString(bytes);
         }
+        public static string ToDefaultToUtf8(this string str)
+        {
+            return Encoding.UTF8.GetString(
+                         Encoding.Convert(Encoding.Default, Encoding.UTF8, Encoding.Default.GetBytes(str))
+                        //Encoding.Default.GetBytes(str)
+                        );
+        }
+        public static string ToUtf8ToDefault(this string str)
+        {
+            return Encoding.Default.GetString(
+                         Encoding.Convert(Encoding.UTF8, Encoding.Default, Encoding.UTF8.GetBytes(str))
+                        //Encoding.Default.GetBytes(str)
+                        );
+        }
+        public static string ToUtf8ToANSI(this string str)
+        {
+            //https://bytes.com/topic/c-sharp/answers/865205-how-convert-utf8-file-into-ansi
+            Encoding ansi = Encoding.GetEncoding(1252);
+            return ansi.GetString(
+                         Encoding.Convert(Encoding.UTF8, ansi, Encoding.UTF8.GetBytes(str))
+                        //Encoding.Default.GetBytes(str)
+                        );
+        }
+
+        public static string ToUTF8toASCII(this string text)
+        {
+            System.Text.Encoding utf8 = System.Text.Encoding.UTF8;
+            Byte[] encodedBytes = utf8.GetBytes(text);
+            Byte[] convertedBytes =
+                    Encoding.Convert(Encoding.UTF8, Encoding.ASCII, encodedBytes);
+            System.Text.Encoding ascii = System.Text.Encoding.ASCII;
+
+            return ascii.GetString(convertedBytes);
+        }
 
         // This is the extension method.
         // The first parameter takes the "this" modifier
