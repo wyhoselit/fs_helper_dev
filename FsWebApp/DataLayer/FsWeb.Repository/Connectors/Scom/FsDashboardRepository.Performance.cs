@@ -78,18 +78,26 @@ namespace FsWeb.Repository
 
         public FsDbPerformanceList UpdateScomPerformanceSqLite(ScomConnectorConfiguration config)
         {
+            if (_configuration.UseSqLiteCache)
+            {
             return _sqLiteCache.GetOrSet(() => { return GetScomFsDbPerformanceList(config); }
                 , config.ConfigId() + ".AllPerformance"
                 , config.CacheRepoTime()
-                );
+                ); 
+            }
+            return GetScomFsDbPerformanceList(config);
         }
 
         public FsDbPerformanceList SaveScomPerformanceSqLite(ScomConnectorConfiguration config, FsDbPerformanceList data)
         {
-            return _sqLiteCache.GetOrSet(() => data
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => data
                 , config.ConfigId() + ".AllPerformance"
                 , config.CacheRepoTime()
                 );
+            }
+            return data;
         }
 
         public FsDbPerformanceList GetScomFsDbPerformanceList(ScomConnectorConfiguration config)

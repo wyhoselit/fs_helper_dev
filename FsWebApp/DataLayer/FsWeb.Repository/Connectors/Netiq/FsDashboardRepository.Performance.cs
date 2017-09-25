@@ -29,22 +29,21 @@ namespace FsWeb.Repository
             try
             {
                 await Task.Run(() => Parallel.ForEach(allConnectors,
-                //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
-                c =>
-                {
-                    var data = GetNetiqPerformanceFromRuntime(c) ?? new FsDbPerformanceList();
-                    lock (perfList)
+                    //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                    c =>
                     {
-                        perfList.AddRange(data);
-                    }
-                }));
-
+                        var data = GetNetiqPerformanceFromRuntime(c) ?? new FsDbPerformanceList();
+                        lock (perfList)
+                        {
+                            perfList.AddRange(data);
+                        }
+                    }));
             }
             catch (Exception exp)
             {
                 Logger.Error("GetAllNetiqPerformanceAsync", exp);
             }
-            
+
             return perfList;
         }
 
@@ -52,7 +51,8 @@ namespace FsWeb.Repository
         {
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance") ?? _sqLiteCache.GetLast<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance");
+                return _cacheData.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance") ??
+                       _sqLiteCache.GetLast<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance");
                 //return _cacheData.GetOrSetRuntimeData(() => GetNetiqFsDbPerformanceList(config),config.ConfigId() + ".AllPerformance");
             }
             return _cacheData.GetOrUpdateRuntimeData(() => GetNetiqFsDbPerformanceList(config),
@@ -74,24 +74,36 @@ namespace FsWeb.Repository
 
         public FsDbPerformanceList UpdateNetiqPerformanceSqLite(NetiqConnectorConfiguration config)
         {
-            return _sqLiteCache.GetOrSet(() =>
+            if (_configuration.UseSqLiteCache)
             {
-                //Logger.Debug(
-                //    $"UpdateNetIQPerformanceSqLite: Update: {config.ConfigId() + "UpdateNetIQPerformanceSqLite"}");
-                return GetNetiqFsDbPerformanceList(config);
+                return _sqLiteCache.GetOrSet(() =>
+                {
+                    //Logger.Debug(
+                    //    $"UpdateNetIQPerformanceSqLite: Update: {config.ConfigId() + "UpdateNetIQPerformanceSqLite"}");
+                    return GetNetiqFsDbPerformanceList(config);
+                }
+                    , config.ConfigId() + ".AllPerformance"
+                    , config.CacheRepoTime()
+                    );
             }
-                , config.ConfigId() + ".AllPerformance"
-                , config.CacheRepoTime()
-                );
+            return GetNetiqFsDbPerformanceList(config) ?? new FsDbPerformanceList();
         }
 
         public FsDbPerformanceList SaveNetiqPerformanceSqLite(NetiqConnectorConfiguration config,
             FsDbPerformanceList data)
         {
-            return _sqLiteCache.GetOrSet(() => data
+            if (data.IsNull())
+            {
+                return new FsDbPerformanceList();
+            }
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => data
                 , config.ConfigId() + ".AllPerformance"
                 , config.CacheRepoTime()
                 ) ?? new FsDbPerformanceList();
+            }
+            return data;
         }
 
         public FsDbPerformanceList GetNetiqFsDbPerformanceList(NetiqConnectorConfiguration config)
@@ -117,11 +129,11 @@ namespace FsWeb.Repository
                     //Logger.Debug($"GetNetiqFsDbPerformanceList: return from Runtime. CacheTime:{config.CachePerformanceTime}");
                     //already running return runtime data. or in cachetime.
                     //var data = _cacheData.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance")?? 
-                        var data = _sqLiteCache.GetLast(() =>
-                     new FsDbPerformanceList()
-                    , config.ConfigId() + ".AllPerformance"
-                    //, config.CacheRepoTime()
-                    );
+                    var data = _sqLiteCache.GetLast(() =>
+                        new FsDbPerformanceList()
+                        , config.ConfigId() + ".AllPerformance"
+                        //, config.CacheRepoTime()
+                        );
 
                     Logger.Debug($"GetNetiqFsDbPerformanceList - GetLastdata: {config.ConfigId()}: {data?.Count} ");
                     return data;
@@ -169,7 +181,8 @@ namespace FsWeb.Repository
                         config.NumberOfRetry = 0;
                         config.CanConnect = true;
                         config.PerformanceOperationMessage = repo.RepoOperationStatus.Message
-                            + $"Cache Until: {config.CachePerformanceTime.ToString("MM/dd HH:mm:ss")}\n";
+                                                             +
+                                                             $"Cache Until: {config.CachePerformanceTime.ToString("MM/dd HH:mm:ss")}\n";
                         config.ExceptionMessage =
                             repo.RepoOperationStatus.ExceptionMessage.Add(
                                 repo.RepoOperationStatus.ExceptionInnerMessage);
@@ -237,27 +250,26 @@ namespace FsWeb.Repository
             try
             {
                 await Task.Run(() => Parallel.ForEach(allConnectors,
-                //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
-                c =>
-                {
-                    //update Runtime.//update Runtime data.
-                    var returnData = GetNetiqFsDbPerformanceList(c);
-                    if (returnData != null && returnData.Any())
+                    //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
+                    c =>
                     {
-                        _cacheData.GetOrUpdateRuntimeData(() => returnData,
-                            c.ConfigId() + ".AllPerformance");
-                        //save it to sqlite.
-                        SaveFsDbPerformanceList(c.ConfigId(),
-                            c.CacheRepoTime()
-                            , returnData);
-                    }
-                }));
+                        //update Runtime.//update Runtime data.
+                        var returnData = GetNetiqFsDbPerformanceList(c);
+                        if (returnData != null && returnData.Any())
+                        {
+                            _cacheData.GetOrUpdateRuntimeData(() => returnData,
+                                c.ConfigId() + ".AllPerformance");
+                            //save it to sqlite.
+                            SaveFsDbPerformanceListSqLite(c.ConfigId(),
+                                c.CacheRepoTime()
+                                , returnData);
+                        }
+                    }));
             }
             catch (Exception exp)
             {
                 Logger.Error("UpdateAllNetiqPerformanceAsync: Error", exp);
             }
-            
         }
     }
 }

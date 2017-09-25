@@ -1,15 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Dynamic;
 using System.Linq;
 using System.Reflection;
 using System.Threading;
-using System.Threading.Tasks;
-using System.Timers;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsDashboard.Model;
-using FsDashboard.Model.ViewModel;
 using FsWeb.Repository.Helpers;
 using FsWeb.Repository.Helpers.FsDashboard;
 using FSHelper.Repo.SqLite;
@@ -28,14 +26,14 @@ namespace FsWeb.Repository
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static readonly object CacheLockObject = new object();
         private static IWebAppRepository _webAppRepo;
-        public static readonly Version Version = typeof(FsDashboardRepository).Assembly.GetName().Version;
+        public static readonly Version Version = typeof (FsDashboardRepository).Assembly.GetName().Version;
         private readonly FsDashboardEngine _dashboardEngine;
         private readonly Timer _timerPerformance = new Timer();
         private readonly Timer _timerHealthState = new Timer();
         private readonly Timer _timerAlert = new Timer();
         //private static Dictionary<string, string> _fsdbConfig;
 
-        private static readonly int _maxParallel = Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount * 0.75) * 1.0));
+        private static readonly int _maxParallel = Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount*0.75)*1.0));
 
         //private bool _autoUpdateCache;
         //private long _autoUpdateRateSec = 60;
@@ -48,6 +46,7 @@ namespace FsWeb.Repository
         ///     The _sqLite cache.
         /// </summary>
         private static ISqLiteCacheRepository _sqLiteCache;
+
         /// <summary>
         ///     The _configuration.
         /// </summary>
@@ -62,7 +61,7 @@ namespace FsWeb.Repository
             }
             _webAppRepo = webAppRepo;
 
-            _configuration =_configuration.ToDashboardConfiguration(_webAppRepo);
+            _configuration = _configuration.ToDashboardConfiguration(_webAppRepo);
             _sqLiteCache = new SqLiteCacheRepository(_configuration.SQLiteCachePath);
             _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheRepoTime;
 
@@ -78,7 +77,7 @@ namespace FsWeb.Repository
             _configuration.PropertyChanged += FsDashboardConfig_PropertyChanged;
         }
 
-        private void FsDashboardConfig_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        private void FsDashboardConfig_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             if (e.PropertyName.Match("AutoUpdate"))
             {
@@ -86,7 +85,7 @@ namespace FsWeb.Repository
             }
         }
 
-        private void WebRepoConfiguration_PropertyChanged(object sender, System.ComponentModel.PropertyChangedEventArgs e)
+        private void WebRepoConfiguration_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {
             // WerbRepoConfigChanged.
         }
@@ -94,15 +93,17 @@ namespace FsWeb.Repository
         public static Dictionary<string, string> FsDbConfig => _webAppRepo.GetFsDashboardConfig();
         public static ExpandoObject FsDbConfigObject => _webAppRepo.GetFsDashboardConfigObject();
 
-        public static int MaxParallel => Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount * 0.75) * 1.0));
+        public static int MaxParallel => Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount*0.75)*1.0));
 
         public List<CacheInformation> GetCacheStatus()
         {
             //return _dashboardEngine.GetCacheStatus();
             var cacheInfo = new List<CacheInformation>();
-
-            cacheInfo.AddRange(_sqLiteCache.GetCacheInformations()
-                );
+            if (_configuration.UseSqLiteCache)
+            {
+                cacheInfo.AddRange(_sqLiteCache.GetCacheInformations()
+                    );
+            }
             cacheInfo.AddRange(
                 _cacheData.CacheStatus()
                 );
@@ -118,6 +119,11 @@ namespace FsWeb.Repository
             return GetCacheStatus();
         }
 
+        public FsDbPerformanceInfo FsDbPerformanceInfo()
+        {
+            return new FsDbPerformanceInfo();
+        }
+
         /// <summary>
         ///     Gets the configuration.
         /// </summary>
@@ -125,7 +131,5 @@ namespace FsWeb.Repository
         {
             get { return _configuration.ToDashboardConfiguration(_webAppRepo); }
         }
-
-
     }
 }

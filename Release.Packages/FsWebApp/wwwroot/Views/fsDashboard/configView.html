@@ -49,6 +49,17 @@
             </div>
         </div>
         <div class="row">
+            <div class="col-md-4">Use Sqlite Cache: </div>
+            <div class="col-md-8">
+                <a href="#"
+                    editable-checkbox="vm.fsdbConfig.usesqlitecache"
+                    e-title="Use SqLite?"
+                    onaftersave="vm.updateConfig()">
+                    {{ vm.fsdbConfig.usesqlitecache && "Use SqLite" || "Not Use SqLite" }}
+                </a>
+            </div>
+        </div>
+        <div class="row">
             <div class="col-md-4">Auto Update Cache: </div>
             <div class="col-md-8">
                 <a href="#"

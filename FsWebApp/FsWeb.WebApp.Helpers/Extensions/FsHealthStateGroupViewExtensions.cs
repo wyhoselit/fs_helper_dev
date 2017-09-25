@@ -23,6 +23,11 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 .ApplyColorRange(analysisView.AnalysisValue);
 
             analysisView.ApiRequestConfig = requestConfig;
+
+            //set State Summary Color;
+            analysisView.HealthStateSummary
+                .ApplyStateSummaryColor(requestConfig);
+
             analysisView.AnalysisValue = analysisView.AnalysisValue
                 .ApplyFormat(requestConfig);
 
@@ -48,6 +53,8 @@ namespace FsWeb.WebApp.Helpers.Extensions
 
         public static DataTable ToDataTable(this IEnumerable<FsGroupByView> gViews, ApiRequestConfig config)
         {
+            gViews = gViews.ToList();
+            if (gViews.IsNull() || !gViews.Any()) return new DataTable();
             var dataTable = new DataTable();
             try
             {

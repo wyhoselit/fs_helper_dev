@@ -42,24 +42,24 @@ namespace FsWeb.Repository
 
         private void _timer_PerformanceElapsed(object sender, ElapsedEventArgs e)
         {
-                UpdatePerformanceCache();
+            UpdatePerformanceCache();
         }
 
         private void _timer_HealthStateElapsed(object sender, ElapsedEventArgs e)
         {
-                UpdateHealthStateCache();
+            UpdateHealthStateCache();
         }
 
         private void _timer_AlertElapsed(object sender, ElapsedEventArgs e)
         {
-                UpdateAlertCache();
+            UpdateAlertCache();
         }
 
 
         public OperationStatus UpdatePerformanceCache()
         {
             var optStatus = new OperationStatus {Status = true};
-            if (!_updatingHealthState)
+            if (!_updatingPerformance)
             {
                 try
                 {
@@ -73,7 +73,7 @@ namespace FsWeb.Repository
                     var perfTask = UpdateFsDbPerformanceAsync();
 
                     Task.WhenAll(perfTask);
-                    updateTimer.End = DateTime.Now; 
+                    updateTimer.End = DateTime.Now;
                     Logger.Debug($"UpdatePerformanceCache: Span {updateTimer}");
                     // skip save every update.
                     var checkTime = _configuration.AutoUpdateRate.TotalSeconds*3;
@@ -244,13 +244,17 @@ namespace FsWeb.Repository
             {
                 return new FsDbHealthStateList();
             }
-            return _sqLiteCache.GetOrSet(() => data
-                , configId + ".AllHealthstate"
-                , cacheRepoTime
-                );
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => data
+                    , configId + ".AllHealthstate"
+                    , cacheRepoTime
+                    );
+            }
+            return data;
         }
 
-        public FsDbPerformanceList SaveFsDbPerformanceList(string configId,
+        public FsDbPerformanceList SaveFsDbPerformanceListSqLite(string configId,
             TimeSpan cacheRepoTime,
             FsDbPerformanceList data)
         {
@@ -258,11 +262,16 @@ namespace FsWeb.Repository
             {
                 return new FsDbPerformanceList();
             }
-            return _sqLiteCache.GetOrSet(() => data
-                , configId + ".AllPerformance"
-                , cacheRepoTime
-                );
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => data
+                    , configId + ".AllPerformance"
+                    , cacheRepoTime
+                    );
+            }
+            return data;
         }
+
         #endregion
     }
 }

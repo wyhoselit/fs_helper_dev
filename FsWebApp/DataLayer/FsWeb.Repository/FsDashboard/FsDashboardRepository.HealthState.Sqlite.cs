@@ -9,48 +9,48 @@ namespace FsWeb.Repository
     public partial class FsDashboardRepository
     {
         private readonly SemaphoreSlim semaphoreSlimHealthState = new SemaphoreSlim(1);
-        private FsDbHealthStateList _lastFsDbHealthStateList = new FsDbHealthStateList();
+        //private FsDbHealthStateList _lastFsDbHealthStateList = new FsDbHealthStateList();
 
         public async Task<FsDbHealthStateList> GetFsDbHealthStateAsync(CancellationToken ct)
         {
-            return await _cacheData.GetAsync(
-                async () =>
+            //reduce memory cache.
+            //return await _cacheData.GetAsync(
+            //    async () =>
+            //    {
+            var allHealthState = new FsDbHealthStateList();
+            try
+            {
+                var scomHealthState = GetAllScomHealthStateAsync(ct);
+                var netiqHealthState = GetAllNetIqHealthStateAsync();
+                var nagiosHealthState = GetAllNagiosHealthStateAsync();
+
+                await Task.WhenAll(scomHealthState,
+                    netiqHealthState,
+                    nagiosHealthState);
+                //ct.ThrowIfCancellationRequested();
+                allHealthState.AddRange(scomHealthState.Result);
+                allHealthState.AddRange(netiqHealthState.Result);
+                allHealthState.AddRange(nagiosHealthState.Result);
+                if (allHealthState.Any())
                 {
-                    try
-                    {
-                        var allHealthState = new FsDbHealthStateList();
+                    //Logger.Info($"GetFsDbHealthStateAsync: # of Data: {allHealthState.Count}");
+                    //_lastFsDbHealthStateList = allHealthState;
+                    return allHealthState;
+                }
+                Logger.Warn($"GetFsDbHealthStateAsync: cannot get data?");
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"GetFsDbHealthStateAsync: Error", exp);
+            }
 
-                        var scomHealthState = GetAllScomHealthStateAsync(ct);
-                        var netiqHealthState = GetAllNetIqHealthStateAsync();
-                        var nagiosHealthState = GetAllNagiosHealthStateAsync();
-
-                        await Task.WhenAll(scomHealthState,
-                            netiqHealthState,
-                            nagiosHealthState);
-                        //ct.ThrowIfCancellationRequested();
-                        allHealthState.AddRange(scomHealthState.Result);
-                        allHealthState.AddRange(netiqHealthState.Result);
-                        allHealthState.AddRange(nagiosHealthState.Result);
-                        if (allHealthState.Any())
-                        {
-                            Logger.Info($"GetFsDbHealthStateAsync: # of Data: {allHealthState.Count}");
-                            _lastFsDbHealthStateList = allHealthState;
-                            return allHealthState;
-                        }
-                        Logger.Warn($"GetFsDbHealthStateAsync: cannot get data?");
-                    }
-                    catch (Exception exp)
-                    {
-                        Logger.Error($"GetFsDbHealthStateAsync: Error", exp);
-                    }
-
-                    return null;
-                },
-                "AllFsDbHealthStateList",
-                _configuration.CacheWebTime
-                //TimeSpan.FromSeconds(10)
-                //,ct
-                ) ?? _lastFsDbHealthStateList;
+            return allHealthState;
+            //},
+            //"AllFsDbHealthStateList",
+            //_configuration.CacheWebTime
+            ////TimeSpan.FromSeconds(10)
+            ////,ct
+            //) ?? _lastFsDbHealthStateList;
         }
 
         public async Task UpdateFsDbHealthStateAsync(CancellationToken ct)
@@ -60,6 +60,8 @@ namespace FsWeb.Repository
                 var scomTask = UpdateAllScomHealthStateAsync();
                 var netiqTask = UpdateAllNetIqHealthStateAsync();
                 var nagiosTask = UpdateAllNagiosHealthStateAsync();
+                Logger.Info($"UpdateFsDbHealthStateAsync: Server Usage: {new FsDbPerformanceInfo()}");
+                Logger.Info($"UpdateFsDbHealthStateAsync: Cache Count:  {GetCacheStatus().Count}");
 
                 await Task.WhenAll(scomTask,
                     netiqTask,

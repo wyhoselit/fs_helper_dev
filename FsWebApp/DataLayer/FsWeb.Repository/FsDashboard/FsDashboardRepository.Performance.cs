@@ -74,9 +74,10 @@ namespace FsWeb.Repository
 
         public FsDbPerformanceList FsDbPerformanceFilter(List<FsDbPerformanceFilter> filters)
         {
-            return _cacheData.GetOrSet(
-                () =>
-                {
+            //reduce memory usage.
+            //return _cacheData.GetOrSet(
+            //    () =>
+            //    {
                     //clone to new. otherwise Applyformula will change all value.
                     var filteredData = new FsDbPerformanceList();
                     var perfList = GetAllFsDbPerformanceList;
@@ -107,12 +108,12 @@ namespace FsWeb.Repository
                     if (!filteredData.Any())
                     {
                         Logger.Warn("FsDbPerformanceFilter: Filter no data found?\n" + filters.ToJsonNullIgnore());
-                        return null;
+                        return new FsDbPerformanceList();
                     }
                     return filteredData;
-                },
-                "FsDbPerformanceFilter." + filters.ToJsonNullIgnore(),
-                _configuration.CacheWebTime) ?? new FsDbPerformanceList();
+                //},
+                //"FsDbPerformanceFilter." + filters.ToJsonNullIgnore(),
+                //_configuration.CacheWebTime) ?? new FsDbPerformanceList();
         }
     }
 }

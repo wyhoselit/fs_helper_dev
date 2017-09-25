@@ -27,6 +27,8 @@ namespace FsWeb.WebApp.Modules
         private static bool _menuAdded;
         public dynamic Model = new ExpandoObject();
 
+        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+
         static SDataPerformanceModule()
         {
             _menuAdded = false;
@@ -61,12 +63,20 @@ namespace FsWeb.WebApp.Modules
                         var dataItem = new StatusDataItem();
                         requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
-                        var perfView = fsDbRepo
-                            .GetFsPerformanceViews(filter);
+                        var perfView = _cacheData.GetOrSet(
+                            () =>
+                            {
+                                return fsDbRepo
+                                    .GetFsPerformanceViews(filter);
+                            },
+                            $"GetFsPerformanceViews.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20)
+                            );
                         if (perfView == null || !perfView.Any())
                         {
                             dataItem.Value = new List<FsPerformanceView>();
-                            Logger.WarnFormat("/sdata/performance/topNPerfView: no data.\nFitler{0}", filter.ToJsonNullIgnore());
+                            Logger.WarnFormat("/sdata/performance/topNPerfView: no data.\nFitler{0}",
+                                filter.ToJsonNullIgnore());
                             return Response.AsJson(dataItem, HttpStatusCode.Accepted);
                         }
 
@@ -135,10 +145,16 @@ namespace FsWeb.WebApp.Modules
 
                         requestConfig = requestConfig
                             .ApplyColorSchema(webAppRepo);
-
-                        var analysisView = fsDbRepo
-                                            .GetTopNPerformanceAnalysisView(filter)
-                                            .ApplyAlertState(requestConfig);
+                        var analysisView = _cacheData.GetOrSet(
+                            () =>
+                            {
+                                return fsDbRepo
+                                    .GetTopNPerformanceAnalysisView(filter)
+                                    .ApplyAlertState(requestConfig);
+                            },
+                            $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20)
+                            );
                         analysisView.Title = requestConfig.Title;
 
                         if (!analysisView.PerformanceView.Any())
@@ -152,7 +168,7 @@ namespace FsWeb.WebApp.Modules
                             return Response.AsJson(dataItem, HttpStatusCode.Accepted);
                         }
 
-                       analysisView.ApplyFormatAnalysisView(requestConfig);
+                        analysisView.ApplyFormatAnalysisView(requestConfig);
 
                         dataItem.TimeStamp = analysisView.LastUpdateTime;
                         dataItem.Value = analysisView;
@@ -201,8 +217,16 @@ namespace FsWeb.WebApp.Modules
                             dataItem.Value = requestConfig.Title;
                             return Response.AsJson(dataItem);
                         }
-
-                        var analysisView = fsDbRepo.GetTopNPerformanceAnalysisView(filter);
+                        var analysisView = _cacheData.GetOrSet(
+                            () =>
+                            {
+                                return fsDbRepo
+                                    .GetTopNPerformanceAnalysisView(filter)
+                                    .ApplyAlertState(requestConfig);
+                            },
+                            $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20)
+                            );
 
                         if (analysisView == null || !analysisView.PerformanceView.Any())
                         {

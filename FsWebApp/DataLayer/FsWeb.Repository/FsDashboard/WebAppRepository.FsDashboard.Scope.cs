@@ -30,16 +30,22 @@ namespace FsWeb.Repository
                     {
                     "OnlineColor", "CriticalColor", "WarningColor", "UnknownColor", "InformationColor",
                     "OffLineColor", "MaintenanceColor", "NotAvailableColor", "ItemForeground",
-                    "WidgetBackground", "WidgetForeground", "AutoUpdateCache", "AutoUpdateRateSec"
+                    "WidgetBackground", "WidgetForeground", "UseSqLiteCache", "AutoUpdateCache", "AutoUpdateRateSec"
                 };
                     foreach (var s in check)
                     {
                         if (!config.ContainsKey(s))
                         {
                             isDirty = true;
+                            if (s.Match("UseSqLiteCache"))
+                            {
+
+                                config.Add(s.ToLower(), false.ToString());
+                                continue;
+                            }
                             if (s.Match("AutoUpdateCache"))
                             {
-                                config.Add(s.ToLower(), false.ToString());
+                                config.Add(s.ToLower(), true.ToString());
                                 continue;
                             }
                             if (s.Match("AutoUpdateRateSec"))

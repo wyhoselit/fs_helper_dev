@@ -83,10 +83,15 @@ namespace FsWeb.Repository
 
         private FsDbHealthStateList UpdateNetiqHealthStateSqLite(NetiqConnectorConfiguration config)
         {
-            return _sqLiteCache.GetOrSet(() => { return GetNetiqFsDbHealthStateList(config); }
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => { return GetNetiqFsDbHealthStateList(config); }
                 , config.ConfigId() + ".AllHealthstate"
                 , config.CacheRepoTime()
                 );
+            }
+            return GetNetiqFsDbHealthStateList(config) ?? new FsDbHealthStateList();
+                
         }
 
         private FsDbHealthStateList SaveNetiqHealthStateSqLite(NetiqConnectorConfiguration config,
@@ -96,10 +101,14 @@ namespace FsWeb.Repository
             {
                 return new FsDbHealthStateList();
             }
-            return _sqLiteCache.GetOrSet(() => data
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => data
                 , config.ConfigId() + ".AllHealthstate"
                 , config.CacheRepoTime()
                 );
+            }
+            return data;
         }
 
         public FsDbHealthStateList GetNetiqFsDbHealthStateList(NetiqConnectorConfiguration config)

@@ -1,4 +1,5 @@
-﻿using Foreshow.Helper;
+﻿using System.Text;
+using Foreshow.Helper;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
  // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="StringExtensionsTests.cs" company="">
@@ -35,7 +36,7 @@ namespace Foreshow.Helper.Tests
         {
             var test = "abcdefgh";
             var m = "abc";
-            Assert.AreEqual(true, test.Match(m), "not match "+m);
+            Assert.AreEqual(true, test.Match(m), "not match " + m);
             m = "efg";
             Assert.AreEqual(true, test.Match(m), "not match " + m);
             m = "EFG";
@@ -111,12 +112,12 @@ namespace Foreshow.Helper.Tests
             var str = @"test dets ""cjkldw sdf""";
             str = @"test dets 'cjkldw sdf'";
             var splitter = " ";
-            var replace = new char[] { '"', '\'', '[', ']', '(', ')', '|','#'};
+            var replace = new char[] { '"', '\'', '[', ']', '(', ')', '|', '#' };
 
-           var rp =  Regex.Split(str, "(?<=^[^\"]*(?:\"[^\"]*\"[^\"]*)*)" + splitter + "(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
+            var rp = Regex.Split(str, "(?<=^[^\"]*(?:\"[^\"]*\"[^\"]*)*)" + splitter + "(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)");
             foreach (var s in rp)
             {
-                Console.WriteLine(s+":"+s.Trim(replace));
+                Console.WriteLine(s + ":" + s.Trim(replace));
             }
 
 
@@ -131,13 +132,58 @@ namespace Foreshow.Helper.Tests
         public void SplitSingleQuoteTest()
         {
             string input = "one 'two two' three \"four four\" five six";
-            var replace = new char[] { '"','\'' };
+            var replace = new char[] { '"', '\'' };
             var parts =
                 Regex.Matches(input, @"[\""'].+?[\""']|[^ ]+")
                     .Cast<Match>()
                     .Select(m => m.Value.Trim(replace))
                     .ToList();
             Console.WriteLine(parts.ToJson());
+        }
+
+        [TestMethod()]
+        public void ToDefaultToUtf8Test()
+        {
+            var test = "Status 中文問題 Json 跟目前用FsWebapp 問題看起來是同樣的問題";
+            Console.WriteLine($"{test} :  {test.ToDefaultToUtf8()}: {test.ToUtf8()}");
+            Console.WriteLine($"ANSI: {test.ToUtf8ToANSI()}");
+            Console.WriteLine($"Default: {test.ToUtf8ToDefault()}: ASCII: {test.ToUTF8toASCII()}");
+
+            Console.WriteLine("++++++++++++++");
+
+            Console.WriteLine(Encoding.Default.GetString( Encoding.Default.GetBytes(test)
+                        ));
+            Console.WriteLine(Encoding.Default.GetString(
+                Encoding.Convert(Encoding.Default, Encoding.UTF8, Encoding.Default.GetBytes(test))
+                        ));
+
+            Console.WriteLine(Encoding.Default.GetString(
+                Encoding.Convert(Encoding.Default, Encoding.UTF8, Encoding.UTF8.GetBytes(test))
+                        ));
+
+            Console.WriteLine(Encoding.Default.GetString(
+                Encoding.Convert(Encoding.UTF8, Encoding.Default, Encoding.UTF8.GetBytes(test))
+                        ));
+            Console.WriteLine("++++++++++++++");
+            Console.WriteLine(Encoding.Default.GetString(Encoding.UTF8.GetBytes(test)
+                        ));
+            Console.WriteLine(Encoding.Default.GetString(
+                Encoding.Convert(Encoding.UTF8, Encoding.Default, Encoding.UTF8.GetBytes(test))
+                        ));
+
+            Console.WriteLine("++++++++++++++");
+            Console.WriteLine(Encoding.Default.GetString(
+                         Encoding.Convert(Encoding.UTF8, Encoding.Default, Encoding.Default.GetBytes(test))
+                        //Encoding.Default.GetBytes(str)
+                        ));
+            test = "AcciÃ³n";
+            Console.WriteLine($"{test} :  {test.ToDefaultToUtf8()}: {test.ToUtf8()}");
+            Console.WriteLine($"Default: {test.ToUtf8ToDefault()}");
+
+            test = "dayâ€™s";
+            Console.WriteLine($"{test} :  {test.ToDefaultToUtf8()}: {test.ToUtf8()}");
+            Console.WriteLine($"Default: {test.ToUtf8ToDefault()}");
+
         }
     }
 }

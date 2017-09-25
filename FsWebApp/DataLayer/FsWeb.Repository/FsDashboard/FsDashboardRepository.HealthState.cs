@@ -72,9 +72,10 @@ namespace FsWeb.Repository
 
         public FsDbHealthStateList FsDbHealthStateFilter(List<FsDbHealthStateFilter> filters)
         {
-            return _cacheData.GetOrSet(
-                () =>
-                {
+            //reduce memory usage
+            //return _cacheData.GetOrSet(
+            //    () =>
+            //    {
                     var stateList = GetAllFsDbHealthStateList;
                     if (stateList == null || !stateList.Any())
                     {
@@ -88,13 +89,13 @@ namespace FsWeb.Repository
                     if (stateList.IsNull() || !stateList.Any())
                     {
                         Logger.Warn("FsDbHealthStateFilter: No data found?".Add(filters.ToJsonNullIgnore()));
-                        return null;
+                        return new FsDbHealthStateList();
                     }
 
                     return stateList;
-                },
-                "FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
-                _configuration.CacheWebTime) ?? new FsDbHealthStateList();
+                //},
+                //"FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
+                //_configuration.CacheWebTime) ?? new FsDbHealthStateList();
         }
     }
 }

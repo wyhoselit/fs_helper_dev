@@ -1,13 +1,16 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using Foreshow.Helper.Model;
+using log4net;
 
 namespace FsDashboard.Model.ViewModel
 {
     [Serializable]
     public class FsConnectorStateView
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         public FsConnectorStateView()
             : this(new List<FsConnectorInfo>())
         {
@@ -45,6 +48,7 @@ namespace FsDashboard.Model.ViewModel
             }
         }
 
+        public FsDbPerformanceInfo FsDbPerformanceInfo => new FsDbPerformanceInfo();
         public string FsWebVersion { get; set; }
         public int TotalConnectors { get; set; }
         public int ActiveConnectors { get; set; }

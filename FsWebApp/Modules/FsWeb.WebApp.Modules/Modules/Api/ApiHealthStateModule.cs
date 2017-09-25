@@ -48,12 +48,15 @@ namespace FsWeb.WebApp.Modules.Api
 
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
-
-                var sViews = fsDbRepo.GetFsHealthStateViews(filter);
+                var sViews = _cacheData.GetOrSet(() =>
+                {
+                    return fsDbRepo.GetFsHealthStateViews(filter);
+                },
+                            $"GetFsHealthStateViews.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20));
+                
                 if (sViews == null || !sViews.Any())
                 {
-                   
-
                     var empty = new List<FsHealthStateView>
                     {
                         new FsHealthStateView()
@@ -66,9 +69,9 @@ namespace FsWeb.WebApp.Modules.Api
                             .WithStatusCode(HttpStatusCode.Accepted);
                 }
                 sViews = sViews
-                   .ApplyReplace(requestConfig)
-                   .ApplySort(requestConfig.Sort)
-                   .ApplyRowNumber();
+                    .ApplyReplace(requestConfig)
+                    .ApplySort(requestConfig.Sort)
+                    .ApplyRowNumber();
 
                 var totalCount = sViews.Count();
 
@@ -112,8 +115,12 @@ namespace FsWeb.WebApp.Modules.Api
 
                 //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
 
-                var sView = fsDbRepo
-                    .GetFsDbHealthStateList(filter);
+                var sView = _cacheData.GetOrSet(() =>
+                {
+                    return fsDbRepo.GetFsHealthStateViews(filter);
+                },
+                            $"GetFsHealthStateViews.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20));
                 if (sView == null || !sView.Any())
                 {
                     return Response.AsJson(new List<FsHealthStateView>
@@ -145,7 +152,7 @@ namespace FsWeb.WebApp.Modules.Api
             Get["/Property"] = _ =>
             {
                 var filter = new FsDbHealthStateFilter();
-                var stateView =  new FsHealthStateView();
+                var stateView = new FsHealthStateView();
                 var requestConfig = new ApiRequestConfig();
                 return Response.AsJson(new
                 {
@@ -171,7 +178,15 @@ namespace FsWeb.WebApp.Modules.Api
                 //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
                 try
                 {
-                    var resultList = fsDbRepo.GetFsHealthStateViews(filter);
+
+                    var resultList = _cacheData.GetOrSet(() =>
+                    {
+                        return fsDbRepo.GetFsHealthStateViews(filter);
+                    },
+                            $"GetFsHealthStateViews.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20));
+                    
+                    
                     //c.GetType().GetProperty(getProp).GetValue(c, null)
                     //var totalcount = resultList.Count();
 

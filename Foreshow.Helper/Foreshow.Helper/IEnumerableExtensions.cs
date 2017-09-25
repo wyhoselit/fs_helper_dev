@@ -399,7 +399,8 @@ namespace Foreshow.Helper
                         {
                             thisValue = dataDic[property];
                         }
-                        array[itemCounter, pCount] = thisValue;
+                        
+                        array[itemCounter, pCount] = thisValue.ToString();
                         pCount++;
                     }
 

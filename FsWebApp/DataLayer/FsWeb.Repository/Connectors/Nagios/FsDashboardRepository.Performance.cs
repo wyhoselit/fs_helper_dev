@@ -79,19 +79,28 @@ namespace FsWeb.Repository
 
         public FsDbPerformanceList UpdateNagiosPerformanceSqLite(NagiosConnectorConfiguration config)
         {
-            return _sqLiteCache.GetOrSet(() => { return GetNagiosFsDbPerformanceList(config); }
-                , config.ConfigId() + ".AllPerformance"
-                , config.CacheRepoTime()
-                ) ?? new FsDbPerformanceList();
+            if (_configuration.UseSqLiteCache)
+            {
+
+                return _sqLiteCache.GetOrSet(() => { return GetNagiosFsDbPerformanceList(config); }
+                    , config.ConfigId() + ".AllPerformance"
+                    , config.CacheRepoTime()
+                    ) ?? new FsDbPerformanceList();
+            }
+            return GetNagiosFsDbPerformanceList(config) ?? new FsDbPerformanceList();
         }
 
         public FsDbPerformanceList SaveNagiosPerformanceSqLite(NagiosConnectorConfiguration config,
             FsDbPerformanceList data)
         {
-            return _sqLiteCache.GetOrSet(() => data
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => data
                 , config.ConfigId() + ".AllPerformance"
                 , config.CacheRepoTime()
                 ) ?? new FsDbPerformanceList();
+            }
+            return data;
         }
 
         public FsDbPerformanceList GetNagiosFsDbPerformanceList(NagiosConnectorConfiguration config)
@@ -240,7 +249,7 @@ namespace FsWeb.Repository
                        _cacheData.GetOrUpdateRuntimeData(() => returnData,
                            c.ConfigId() + ".AllPerformance");
                         //save it to sqlite.
-                        SaveFsDbPerformanceList(c.ConfigId(),
+                        SaveFsDbPerformanceListSqLite(c.ConfigId(),
                            c.CacheRepoTime(),
                            returnData);
                    }
