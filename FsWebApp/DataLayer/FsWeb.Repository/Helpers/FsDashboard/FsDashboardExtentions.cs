@@ -68,6 +68,8 @@ namespace FsWeb.Repository.Helpers.FsDashboard
                     : "FsDashboard";
                 config.AutoUpdateCache = (dbConfig.ContainsKey("AutoUpdateCache")
                                           && dbConfig["AutoUpdateCache"].Convert<bool>());
+                config.UseSqLiteCache = (dbConfig.ContainsKey("UseSqLiteCache")
+                                          && dbConfig["UseSqLiteCache"].Convert<bool>());
 
                 if (dbConfig.ContainsKey("AutoUpdateRateSec"))
                 {

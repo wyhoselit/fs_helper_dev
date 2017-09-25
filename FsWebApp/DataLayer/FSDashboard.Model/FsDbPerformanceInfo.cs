@@ -34,6 +34,8 @@ namespace FsDashboard.Model
 
                 PerfProcessBytesinAllHeaps = (new PerformanceCounter(".NET CLR Memory", "# Bytes in all Heaps", PerfProcessName)).NextValue();
                 PerfProcessUnmanagedMemoryBytes = PerfProcessPrivateBytes - PerfProcessBytesinAllHeaps;
+                //https://stackoverflow.com/questions/19341032/memory-allocation-is-very-high-when-using-specific-dll-library-maybe-not-sure
+                PerfNumOfLogicalThreads = (new PerformanceCounter(".NET CLR LocksAndThreads", "# of current logical threads", PerfProcessName)).NextValue();
                 //https://blogs.msdn.microsoft.com/bclteam/2006/06/02/how-to-read-performance-counters-ryan-byington/
                 //System.Threading.Thread.Sleep(1000); // 1 second wait
 
@@ -49,10 +51,16 @@ namespace FsDashboard.Model
         }
 
         /**
+         * https://stackoverflow.com/questions/19341032/memory-allocation-is-very-high-when-using-specific-dll-library-maybe-not-sure
+         * https://mitch-wheat.blogspot.tw/2010/11/determine-if-your-net-application-has.html
+         * .NET CLR LocksAndThreads / # of current logical threads
+         * If Private bytes is increasing but # bytes in all heaps is not, then unmanaged memory is leaking. If both are increasing, then managed memory is leaking.
+         * If the # of current logical threads is increasing beyond what you expect, then thread stacks are leaking.
+         * If Private Bytes is periodically jumping in 1MB increments with a corresponding increase in # of current logical Threads, a thread stack leak is the likely cause.
          * https://www.codeproject.com/Articles/42721/Best-Practices-No-Detecting-NET-application-memo
          * Using private bytes performance counters to detect memory leak
          * The second counter which we need to add is the 『bytes in all heaps'. So select 『.NET CLR memory' in the performance object, from the counter list, select 『Bytes in all heaps' and the select the application which has the memory leak.
-         * Unmanaged memory + Bytes in all helps = private bytes
+         * Unmanaged memory + Bytes in all heaps = private bytes
          * https://stackoverflow.com/questions/1984186/what-is-private-bytes-virtual-bytes-working-set
          * Private Bytes refer to the amount of memory that the process executable has asked for - not necessarily the amount it is actually using. They are "private" because they (usually) exclude memory-mapped files (i.e. shared DLLs). But - here's the catch - they don't necessarily exclude memory allocated by those files. There is no way to tell whether a change in private bytes was due to the executable itself, or due to a linked library. Private bytes are also not exclusively physical memory; they can be paged to disk or in the standby page list (i.e. no longer in use, but not paged yet either).
          * Private Bytes are what your app has actually allocated, but include pagefile usage;
@@ -85,6 +93,7 @@ namespace FsDashboard.Model
         public string PerfProcessBytesinAllHeapsDisplay => PerfProcessBytesinAllHeaps.ToDisplayNumber("B", format: "0.00");
         public double PerfProcessUnmanagedMemoryBytes { get; set; }
         public string PerfProcessUnmanagedMemoryBytesDisplay => PerfProcessUnmanagedMemoryBytes.ToDisplayNumber("B", format: "0.00");
+        public double PerfNumOfLogicalThreads { get; set; }
 
         public override string ToString()
         {
@@ -93,7 +102,7 @@ namespace FsDashboard.Model
                    $"Process Name : {PerfProcessName}\n" +
                    $"Processor Time: {PerfProcessTime.ToDisplayNumber("%", format: "0.00")} \n" +
                    $"WorkingSet: {PerfProcessWorkingSetBytesDisplay} ({PerfProcessWorkingSetBytes})\n" +
-                   $"PrivateBytes: {PerfProcessPrivateBytesDisplay}({PerfProcessBytesinAllHeapsDisplay} Heaps+ {PerfProcessUnmanagedMemoryBytesDisplay} Unmanaged)({PerfProcessPrivateBytes})\n" +
+                   $"PrivateBytes: {PerfProcessPrivateBytesDisplay}({PerfProcessBytesinAllHeapsDisplay} Heaps+ {PerfProcessUnmanagedMemoryBytesDisplay} Unmanaged)[# of Logical Threads: {PerfNumOfLogicalThreads}]({PerfProcessPrivateBytes})\n" +
                    $"VirtualBytes: {PerfProcessVirtualBytesDisplay} ({PerfProcessVirtualBytes})";
         }
     }

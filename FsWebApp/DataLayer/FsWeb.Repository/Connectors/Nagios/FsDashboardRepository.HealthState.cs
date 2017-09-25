@@ -71,7 +71,7 @@ namespace FsWeb.Repository
             if (_configuration.AutoUpdateCache)
             {
                 Logger.Debug("GetNagiosHealthStateFromSqLite: GetLast");
-                var cacheData = _sqLiteCache.GetLast(() => { return UpdateNagiosHealthStateSqLite(config); }
+                return _sqLiteCache.GetLast(() => { return UpdateNagiosHealthStateSqLite(config); }
                     , config.ConfigId() + ".AllHealthState"
                     ) ?? new FsDbHealthStateList();
             }
@@ -81,13 +81,17 @@ namespace FsWeb.Repository
 
         private FsDbHealthStateList UpdateNagiosHealthStateSqLite(NagiosConnectorConfiguration config)
         {
-            return _sqLiteCache.GetOrSet(() =>
+            if (_configuration.UseSqLiteCache)
             {
-                return GetNagiosFsDbHealthStateList(config);
+                return _sqLiteCache.GetOrSet(() =>
+                {
+                    return GetNagiosFsDbHealthStateList(config);
+                }
+                    , config.ConfigId() + ".AllHealthState"
+                    , config.CacheRepoTime()
+                    );
             }
-                , config.ConfigId() + ".AllHealthState"
-                , config.CacheRepoTime()
-                );
+            return GetNagiosFsDbHealthStateList(config);
         }
         
         public FsDbHealthStateList GetNagiosFsDbHealthStateList(NagiosConnectorConfiguration config)

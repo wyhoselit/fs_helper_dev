@@ -50,10 +50,11 @@ namespace FsWeb.Repository
 
         public async Task<FsDbHealthStateList> FsDbHealthStateFilterAsync(List<FsDbHealthStateFilter> filters, CancellationToken ct)
         {
+            //need to reduce memory
             //http://blog.jonathanchannon.com/2013/08/24/async-route-handling-with-nancy/
-            var healthState = await _cacheData.GetAsync(
-                async () =>
-                {
+            //var healthState = await _cacheData.GetAsync(
+            //    async () =>
+            //    {
                     var stateList = await GetAllFsDbHealthStateListAsync(ct);
 
                     foreach (var filter in filters)
@@ -70,11 +71,11 @@ namespace FsWeb.Repository
                     //             );
 
                     return stateList;
-                },
-                "FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
-                _configuration.CacheWebTime);
-            //ct.ThrowIfCancellationRequested();
-            return healthState;
+            //    },
+            //    "FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
+            //    _configuration.CacheWebTime);
+            ////ct.ThrowIfCancellationRequested();
+            //return healthState;
         }
     }
 }

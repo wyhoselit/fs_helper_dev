@@ -107,10 +107,14 @@ namespace FsWeb.Repository
 
         public FsDbHealthStateList UpdateScomHealthStateSqLite(ScomConnectorConfiguration config)
         {
-            return _sqLiteCache.GetOrSet(() => { return GetScomFsDbHealthStateList(config); }
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => { return GetScomFsDbHealthStateList(config); }
                 , config.ConfigId() + ".AllHealthstate"
                 , config.CacheRepoTime()
                 );
+            }
+            return GetScomFsDbHealthStateList(config);
         }
 
         private FsDbHealthStateList SaveScomHealthStateListSqlite(ScomConnectorConfiguration config,
@@ -120,9 +124,13 @@ namespace FsWeb.Repository
             {
                 return new FsDbHealthStateList();
             }
-            return _sqLiteCache.GetOrSet(() => data,
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => data,
                 config.ConfigId() + ".AllHealthState",
                 config.CacheRepoTime());
+            }
+            return data;
         }
 
         public FsDbHealthStateList GetScomFsDbHealthStateList(ScomConnectorConfiguration config)

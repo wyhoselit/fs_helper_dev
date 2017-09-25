@@ -56,10 +56,27 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 filterUnix.DisplayName = "CPU.Stats.idle@v0";
                 filterUnix.Formula = "100-v";
                 var perfData = new FsDbPerformanceList();
+
                 lock (perfData)
                 {
-                    perfData.AddRange(fsDbRepo.GetFsPerformanceList(filterWindows));
-                    perfData.AddRange(fsDbRepo.GetFsPerformanceList(filterUnix));
+                    ;
+
+                    perfData.AddRange(
+                        _cacheData.GetOrSet(() =>
+                    {
+                        return fsDbRepo.GetFsPerformanceList(filterWindows);
+                    },
+                            $"GetFsPerformanceList.{filterWindows.ToJson()}",
+                            TimeSpan.FromSeconds(20))
+                            );
+                    perfData.AddRange(
+                        _cacheData.GetOrSet(() =>
+                        {
+                            return fsDbRepo.GetFsPerformanceList(filterUnix);
+                        },
+                            $"GetFsPerformanceList.{filterUnix.ToJson()}",
+                            TimeSpan.FromSeconds(20))
+                            );
                 }
 
                 //Logger.Debug($"/sdata/tstartel/cpu perfData All: {perfData.Count}");
@@ -140,9 +157,16 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 
-                var analysisView = fsDbRepo
-                    .GetTopNPerformanceAnalysisView(filter)
-                    .ApplyAlertState(requestConfig);
+                var analysisView = _cacheData.GetOrSet(
+                            () =>
+                            {
+                                return fsDbRepo
+                                    .GetTopNPerformanceAnalysisView(filter)
+                                    .ApplyAlertState(requestConfig);
+                            },
+                            $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20)
+                            );
                 analysisView.Title = requestConfig.Title;
 
                 if (!analysisView.PerformanceView.Any())
@@ -214,9 +238,17 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 
-                var analysisView = fsDbRepo
-                    .GetTopNPerformanceAnalysisView(filter)
-                    .ApplyAlertState(requestConfig);
+                var analysisView = _cacheData.GetOrSet(
+                            () =>
+                            {
+                                return fsDbRepo
+                                    .GetTopNPerformanceAnalysisView(filter)
+                                    .ApplyAlertState(requestConfig);
+                            },
+                            $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20)
+                            );
+                
                 analysisView.Title = requestConfig.Title;
 
                 if (!analysisView.PerformanceView.Any())
@@ -304,8 +336,13 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 
-                var analysisView = fsDbRepo
-                    .GetTopNHealthStateHostAliasGroupAnalysisView(filter);
+                var analysisView = _cacheData.GetOrSet(() =>
+                {
+                    return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter);
+                },
+                            $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20));
+                
 
                 if (!analysisView.FsGroupByViews.Any())
                 {
@@ -352,8 +389,12 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 
-                var analysisView = fsDbRepo
-                    .GetTopNHealthStateHostAliasGroupAnalysisView(filter);
+                var analysisView = _cacheData.GetOrSet(() =>
+                {
+                    return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter);
+                },
+                            $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20));
 
                 if (!analysisView.FsGroupByViews.Any())
                 {

@@ -84,6 +84,12 @@ namespace FsWeb.Repository.Configuration
                     Value = true.ToString(),
                     UpdateOn = DateTime.Now
                 },
+                new FsDashboardConfig
+                {
+                    Name = "UseSqLiteCache".ToLower(),
+                    Value = false.ToString(),
+                    UpdateOn = DateTime.Now
+                },
                 new FsDashboardConfig {Name = "AutoUpdateRateSec".ToLower(), Value = "40", UpdateOn = DateTime.Now},
                 new FsDashboardConfig {Name = "OnLineColor".ToLower(), Value = Color.LimeGreen.HtmlColor()},
                 new FsDashboardConfig {Name = "CriticalColor".ToLower(), Value = Color.Crimson.HtmlColor()},

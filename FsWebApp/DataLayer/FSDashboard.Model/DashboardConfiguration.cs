@@ -34,6 +34,7 @@ namespace FsDashboard.Model
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private bool _autoUpdateCache;
+        private bool _useSqLiteCache;
         private TimeSpan _autoUpdateRate = TimeSpan.FromMinutes(1);
 
         /// <summary>
@@ -56,6 +57,7 @@ namespace FsDashboard.Model
             _cacheRepoTime = TimeSpan.FromSeconds(10);
             _cacheFolder = Path.Combine(Path.GetTempPath(), @".Cache");
             _cacheFileName = "FsDashboard";
+            _useSqLiteCache = false;
         }
 
         /// <summary>
@@ -84,6 +86,11 @@ namespace FsDashboard.Model
             set { SetPropertyField("AutoUpdateRate", ref _autoUpdateRate, value); }
         }
 
+        public bool UseSqLiteCache
+        {
+            get { return _useSqLiteCache; }
+            set { SetPropertyField("UseSqLiteCache", ref _useSqLiteCache, value); }
+        }
         /// <summary>
         ///     Gets or sets the cache folder.
         /// </summary>

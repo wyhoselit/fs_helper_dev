@@ -99,9 +99,11 @@ namespace FsWeb.Repository
         {
             //return _dashboardEngine.GetCacheStatus();
             var cacheInfo = new List<CacheInformation>();
-
-            cacheInfo.AddRange(_sqLiteCache.GetCacheInformations()
-                );
+            if (_configuration.UseSqLiteCache)
+            {
+                cacheInfo.AddRange(_sqLiteCache.GetCacheInformations()
+                    );
+            }
             cacheInfo.AddRange(
                 _cacheData.CacheStatus()
                 );

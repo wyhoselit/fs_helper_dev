@@ -96,6 +96,7 @@ namespace FSHelper.Nagios.Repository
         /// <returns>NagiosServiceStateViews</returns>
         public NagiosServiceStateViews GetNagiosServicesFromSqLite()
         {
+
             return _sqLiteCache.GetOrSet(() =>
             {
                 Logger.DebugFormat("Nagios GetAllServiceData {0} Sqlite Cache Until: {1} ",

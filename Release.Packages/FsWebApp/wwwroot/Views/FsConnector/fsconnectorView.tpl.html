@@ -24,13 +24,13 @@
                         <div class="inner">
                             
                             <h4>CPU: {{vm.fsConnector.fsDbPerformanceInfo.perfProcessorTimeTotal |number:2}}%/MEM Avail: {{vm.fsConnector.fsDbPerformanceInfo.perfMemAvailableMBytesDisplay}}</h4>
-                            <h4>Process ({{vm.fsConnector.fsDbPerformanceInfo.perfProcessName}}): </h4>
+                            <h4>Process ({{vm.fsConnector.fsDbPerformanceInfo.perfProcessName}}) </h4>
                             <h4> CPU: {{vm.fsConnector.fsDbPerformanceInfo.perfProcessTime |number:2}} %</h4>
                             <h4>{{vm.fsConnector.fsDbPerformanceInfo.perfProcessWorkingSetBytesDisplay}}(W)
                                 /{{vm.fsConnector.fsDbPerformanceInfo.perfProcessVirtualBytesDisplay}}(V)
                             </h4>
-                            <h4> {{vm.fsConnector.fsDbPerformanceInfo.perfProcessPrivateBytesDisplay}}(P) 
-                            [{{vm.fsConnector.fsDbPerformanceInfo.perfProcessBytesinAllHeapsDisplay}}(H)+{{vm.fsConnector.fsDbPerformanceInfo.perfProcessUnmanagedMemoryBytesDisplay}}(U)]</h4>
+                            <h5> {{vm.fsConnector.fsDbPerformanceInfo.perfProcessPrivateBytesDisplay}}(P) 
+                            [{{vm.fsConnector.fsDbPerformanceInfo.perfProcessBytesinAllHeapsDisplay}}(H)+{{vm.fsConnector.fsDbPerformanceInfo.perfProcessUnmanagedMemoryBytesDisplay}}(U)][LT: {{vm.fsConnector.fsDbPerformanceInfo.perfNumOfLogicalThreads}} ] </h5>
                         </div>
                         <div class="icon">
                             <i class="fa fa-heartbeat"></i>
@@ -70,7 +70,7 @@
                             <h4>
                                 {{ vm.cacheTotal }}
                             </h4>
-                            <p># of Cache in SqLite </p>
+                            <p># of Cache</p>
 
                         </div>
                         <div class="icon">

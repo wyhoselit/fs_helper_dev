@@ -95,6 +95,7 @@ namespace FSHelper.Scom.Repository
 
         public ScomPerformanceDataViews GetAllPerformanceDataViewsFromCache()
         {
+
             //http://stackoverflow.com/questions/32372167/convert-sql-server-query-to-linq-query/32372420#32372420
             return _sqLiteCache.GetOrSet(
                 () =>

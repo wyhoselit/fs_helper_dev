@@ -98,7 +98,15 @@ namespace FsWeb.WebApp.Modules.Api
                 requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
 
 
-                var perfViews =  fsDbRepo.GetFsPerformanceViews(filter);
+                var perfViews = _cacheData.GetOrSet(
+                            () =>
+                            {
+                                return fsDbRepo
+                                    .GetFsPerformanceViews(filter);
+                            },
+                            $"GetFsPerformanceViews.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20)
+                            );
                 if (!perfViews.Any())
                 {
                     Logger.Debug($"Api/Get/: perfViews.Filter: {perfViews.Count}/ {filter.ToJson()}");
@@ -212,7 +220,15 @@ namespace FsWeb.WebApp.Modules.Api
                 //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
                 try
                 {
-                    var perfView = fsDbRepo.GetFsPerformanceViews(filter);
+                    var perfView = _cacheData.GetOrSet(
+                            () =>
+                            {
+                                return fsDbRepo
+                                    .GetFsPerformanceViews(filter);
+                            },
+                            $"GetFsPerformanceViews.{filter.ToJson()}",
+                            TimeSpan.FromSeconds(20)
+                            );
                     var analysisValue = perfView.Select(v => v.Value).ToList().GetAnalysisData();
                     requestConfig = requestConfig
                         .ApplyColorSchema(webAppRepo)

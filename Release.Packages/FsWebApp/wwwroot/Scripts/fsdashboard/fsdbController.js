@@ -24,7 +24,9 @@
             //Success
                 angular.copy(response.data, vm.fsdbConfig);
                 vm.fsdbConfig.repocacheminute = parseInt(vm.fsdbConfig.repocacheminute, 10);
-                vm.fsdbConfig.autoupdatecache = (vm.fsdbConfig.autoupdatecache == "True")? true: false;
+
+                vm.fsdbConfig.autoupdatecache = (vm.fsdbConfig.autoupdatecache == "True") ? true : false;
+                vm.fsdbConfig.usesqlitecache = (vm.fsdbConfig.usesqlitecache == "True") ? true : false;
                 vm.fsdbConfig.autoupdateratesec = parseInt(vm.fsdbConfig.autoupdateratesec, 10);
         }, function (error) {
             //Failure
@@ -46,6 +48,9 @@
                                                                 vm.fsdbConfig = response.data.data;
                                                                 vm.fsdbConfig.repocacheminute = parseInt(vm.fsdbConfig.repocacheminute, 10);
                                                                 vm.fsdbConfig.autoupdateratesec = parseInt(vm.fsdbConfig.autoupdateratesec, 10);
+
+                                                                vm.fsdbConfig.autoupdatecache = (vm.fsdbConfig.autoupdatecache == "True") ? true : false;
+                                                                vm.fsdbConfig.usesqlitecache = (vm.fsdbConfig.usesqlitecache == "True") ? true : false;
                                                             },
                                                             function (error) {
                                                                 vm.optMessage = error.data;
