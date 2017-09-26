@@ -1,0 +1,90 @@
+﻿@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
+
+@{
+    ViewBag.Title = "Twm DCMS Setting";
+}
+
+@section Scripts {
+<script src="/scripts/twm/app-twm.js"></script>
+<script src="/scripts/twm/twmRepoConfig.js"></script>
+<script src="/scripts/twm/twmDcmsController.js"></script>
+
+}
+
+<div ng-module="app_twm">
+
+    <section class="content-header">
+        <h1>
+            Foreshow WebApp @ViewBag.Title
+        </h1>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/"><i class="fa fa-dashboard"></i> Home</a>
+            </li>
+            <li class="active">{{vm.title}}</li>
+        </ol>
+    </section>
+    <!-- Main content -->
+
+    <section class="content">
+
+        <!-- Your Page Content Here -->
+        <div ng-view>
+
+        </div>
+    </section>
+    <!-- /.content -->
+
+
+    <div class="box box-default box-solid">
+        <div class="box-header with-border">
+            <h3 class="box-title">/sdata/twm API List:</h3>
+        </div>
+        <!-- /.box-header -->
+        <div class="box-body" style="display: block;">
+            <ui>
+                <li>
+                    <a href="/sdata/twm/host" target="_blank">/sdata/twm/host</a>
+                    (<a href="/sdata/twm/host.csv?pagesize=3000">csv</a>)
+                    (<a href="/sdata/twm/host.json">json</a>)
+                    (<a href="/dcms/mappings/host.csv">Mapping</a>)
+                </li>
+                <li>
+                    <a href="/sdata/twm/port" target="_blank">/sdata/twm/port</a>
+                    (<a href="/sdata/twm/port.csv?pagesize=3000">.csv</a>)
+                    (<a href="/sdata/twm/port.json">.json</a>)
+                    (<a href="/dcms/mappings/port.csv">Mapping</a>)
+                </li>
+
+                <li>
+                    <a href="/sdata/twm/process" target="_blank">/sdata/twm/process</a>
+                    (<a href="/sdata/twm/process.csv?pagesize=3000">.csv</a>)
+                    (<a href="/sdata/twm/process.json">.json</a>)
+                    (<a href="/dcms/mappings/process.csv">Mapping</a>)
+                </li>
+
+                <li>
+                    <a href="/sdata/twm/database" target="_blank">/sdata/twm/database</a>
+                    (<a href="/sdata/twm/database.csv?pagesize=3000">.csv</a>)
+                    (<a href="/sdata/twm/database.json">.json</a>)
+                    (<a href="/dcms/mappings/database.csv">Mapping</a>)
+                </li>
+
+                <li>
+                    <a href="/sdata/twm/service" target="_blank">/sdata/twm/service</a>
+                    (<a href="/sdata/twm/service.csv?pagesize=3000">.csv</a>)
+                    (<a href="/sdata/twm/service.json">.json</a>)
+                    (<a href="/dcms/mappings/service.csv">Mapping</a>)
+                </li>
+
+                <li>
+                    <a href="/sdata/twm/urlcheck" target="_blank">/sdata/twm/urlcheck</a>
+                    (<a href="/sdata/twm/urlcheck.csv?pagesize=3000">.csv</a>)
+                    (<a href="/sdata/twm/urlcheck.json">.json</a>)
+                    (<a href="/dcms/mappings/urlcheck.csv">Mapping</a>)
+                </li>
+            </ui>
+        </div>
+    </div>
+
+</div>

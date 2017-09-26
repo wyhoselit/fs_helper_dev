@@ -119,33 +119,33 @@ xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
 xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
 
-xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\" 
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\" 
 
-md "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
-echo move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
-md "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\Plugins\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\FsLibs\"
+echo move "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\FsLibs\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\FsLibs\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\*.pdb" "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\FsLibs\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\*.xml" "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\FsLibs\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\Plugins\"
 
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\Plugins\"
-
-
-xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
-
-xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
+move "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\FsLibs\*Modules*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Twm\Plugins\"
 
 
-move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
-move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp" "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
 
-xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebProvider-4.2"
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Twm" "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
 
 
-xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebProvider-current"
+move "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
+move "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
 
-del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\Packages\FsWebApp.zip"
-"D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\Packages\FsWebApp.zip -w $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage
+xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebProvider-4.2"
+
+
+xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebProvider-current"
+
+del "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\Packages\FsWebApp.zip"
+"D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\Packages\FsWebApp.zip -w $(SolutionDir)..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage
 
 </PostBuildEvent>
   </PropertyGroup>

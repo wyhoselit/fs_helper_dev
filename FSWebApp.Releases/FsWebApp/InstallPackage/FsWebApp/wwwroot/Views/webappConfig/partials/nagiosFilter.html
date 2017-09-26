@@ -1,0 +1,104 @@
+﻿<!-- Item template -->
+<div as-sortable-item-handle>
+    <div class="row">
+
+        <form role="form" novalidate name="updateFilter" ng-submit="vm.updateFiler()">
+            <div class="box box-solid">
+                <div class="box-header with-border">
+                    <h3 class="box-title">
+                        <input type="text" class="form-control" placeholder="Enter">
+                        <a data-no-drag
+                           class="pull-right btn btn-xs"
+                           ng-click="removeFilter(filter)">
+                            <span class="glyphicon glyphicon-remove"></span>
+                        </a>
+                    </h3>
+                </div>
+                <!-- /.box-header -->
+                <div class="box-body">
+                    <blockquote>
+                        <div class="box-body">
+                            <div class="row">
+                                <div class="form-group">
+                                    <div class="col-xs-3">
+                                        <label for="hostGroup">Host Group</label>
+                                        <input type="text" class="form-control"
+                                               id="hostGroup"
+                                               placeholder="Enter host Group"
+                                               ng-model="filter.filter.hostGroup">
+                                    </div>
+                                    <div class="col-xs-3">
+                                        <label for="hostAlias">Host Alias</label>
+                                        <input type="text" class="form-control"
+                                               id="hostAlias"
+                                               placeholder="Alias"
+                                               ng-model="filter.filter.hostAlias"
+                                               required>
+                                    </div>
+                                    <div class="col-xs-3">
+                                        <label for="hostDisplayName">Host DisplayName</label>
+                                        <input type="text" class="form-control"
+                                               id="hostDisplayName"
+                                               placeholder="Display Name"
+                                               ng-model="filter.filter.hostDisplayName"
+                                               required>
+                                    </div>
+
+                                    <div class="col-xs-3">
+                                        <label for="hostAddress">Host Address</label>
+                                        <input type="text" class="form-control"
+                                               id="hostAddress"
+                                               placeholder="Address"
+                                               ng-model="filter.filter.hostAddress"
+                                               required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-2">
+                                        <label for="serviceDisplayName">Service</label>
+                                        <input type="text" class="form-control"
+                                               id="serviceDisplayName"
+                                               placeholder="Service Name"
+                                               ng-model="filter.filter.serviceDisplayName"
+                                               required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-xs-2">
+                                        <label for="servicePerfData">PerfData</label>
+                                        <input type="text" class="form-control"
+                                               id="servicePerfData"
+                                               placeholder="Service PerfData"
+                                               ng-model="filter.filter.servicePerfData"
+                                               required>
+                                    </div>
+                                    <div class="col-xs-2">
+                                        <label for="serviceOutput">Service Output</label>
+                                        <input type="text" class="form-control"
+                                               id="serviceOutput"
+                                               placeholder="Service Output"
+                                               ng-model="filter.filter.serviceOutput"
+                                               required>
+                                    </div>
+
+                                    <div class="col-xs-2">
+                                        <input type="submit"
+                                               class="btn btn-primary btn-success"
+                                               value="Add"
+                                               ng-disabled="newNagiosForm.$invalid" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /.box-body -->
+
+
+
+
+                    </blockquote>
+                </div>
+                <!-- /.box-body -->
+            </div>
+        </form>
+    </div>
+</div>

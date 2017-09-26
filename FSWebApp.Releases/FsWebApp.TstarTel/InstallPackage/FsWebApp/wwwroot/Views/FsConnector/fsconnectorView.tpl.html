@@ -1,0 +1,186 @@
+﻿   <!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Foreshow Repository WebApp
+        <small>FSConnector Information: V: {{vm.fsConnector.fsWebVersion}}</small>
+    </h1>
+
+</section>
+<!-- Main content -->
+<section class="content">
+    <!-- Your Page Content Here -->
+    <div class="box box-default box-solid">
+        <div class="box-header with-border">
+            <h3 class="box-title"><abbr title="{{vm.fsConnector.fsWebVersion}}">FSConnector Information</abbr></h3>
+        </div>
+        <!-- /.box-header -->
+
+        <div class="box-body" style="display: block;">
+
+
+            <div class="row">
+                <div class="col-md-3 col-sm-6 col-xs-12">
+                    <div class="small-box bg-aqua">
+                        <div class="inner">
+                            
+                            <h4>CPU: {{vm.fsConnector.fsDbPerformanceInfo.perfProcessorTimeTotal |number:2}}%/MEM Avail: {{vm.fsConnector.fsDbPerformanceInfo.perfMemAvailableMBytesDisplay}}</h4>
+                            <h4>Process ({{vm.fsConnector.fsDbPerformanceInfo.perfProcessName}}) </h4>
+                            <h4> CPU: {{vm.fsConnector.fsDbPerformanceInfo.perfProcessTime |number:2}} %</h4>
+                            <h4>{{vm.fsConnector.fsDbPerformanceInfo.perfProcessWorkingSetBytesDisplay}}(W)
+                                /{{vm.fsConnector.fsDbPerformanceInfo.perfProcessVirtualBytesDisplay}}(V)
+                            </h4>
+                            <h5> {{vm.fsConnector.fsDbPerformanceInfo.perfProcessPrivateBytesDisplay}}(P) 
+                            [{{vm.fsConnector.fsDbPerformanceInfo.perfProcessBytesinAllHeapsDisplay}}(H)+{{vm.fsConnector.fsDbPerformanceInfo.perfProcessUnmanagedMemoryBytesDisplay}}(U)][LT: {{vm.fsConnector.fsDbPerformanceInfo.perfNumOfLogicalThreads}} ] </h5>
+                        </div>
+                        <div class="icon">
+                            <i class="fa fa-heartbeat"></i>
+                        </div>
+
+                        <span class="small-box-footer"> </span>
+                    </div>
+
+
+                </div>
+                <!-- /.col -->
+                <div class="col-md-3 col-sm-6 col-xs-12">
+                    <div class="small-box {{ (vm.fsConnector.stoppedConnectors > 0 || vm.totalErrors >0) ? 'bg-red' : 'bg-green' }}">
+                        <!-- small box -->
+                        <div class="inner">
+                            <h4>Total Connectors: {{vm.fsConnector.totalConnectors}}</h4>
+                            <h4>Active Connectors: {{vm.fsConnector.activeConnectors}}</h4>
+                            <h4>Stopped Connectors: {{vm.fsConnector.stoppedConnectors}}</h4>
+                            <h4>Total Errors: {{vm.fsConnector.totalErrors}}</h4>
+                        </div>
+                        <div class="icon">
+                            <i class="fa {{ (vm.fsConnector.stoppedConnectors > 0 || vm.fsConnector.totalErrors >0) ? 'fa-times-circle' : 'fa-check' }}"></i>
+                        </div>
+                        <span class="small-box-footer"> </span>
+                    </div>
+                </div> <!-- /.col -->
+                <div class="col-md-3 col-sm-6 col-xs-12">
+
+                    <div class="small-box bg-green">
+                        <div class="inner">
+                            <h4>
+                                {{vm.fsConnector.totalDatas | number}}
+
+                            </h4>
+                            <p>Total number of Data</p>
+
+                            <h4>
+                                {{ vm.cacheTotal }}
+                            </h4>
+                            <p># of Cache</p>
+
+                        </div>
+                        <div class="icon">
+                            <i class="fa  fa-area-chart" "></i>
+                        </div>
+                        <a href="" ng-click="vm.cleanCache()" class="small-box-footer">Clean SqLite Cache <i class="fa fa-fw fa-recycle"></i></a>
+                    </div>
+                </div>
+                <!-- /.col -->
+                <div class="col-md-3 col-sm-6 col-xs-12">
+                    <div class="small-box bg-yellow">
+                        <div class="inner">
+                            <h4>Current: {{vm.fsConnector.currentDate | date:'yyyy/MM/dd HH:mm:ss'}}</h4>
+                            <h4>From: {{vm.fsConnector.updateRange.start | date:'yyyy/MM/dd HH:mm:ss'}}</h4>
+                            <h4>To: {{vm.fsConnector.updateRange.end | date:'yyyy/MM/dd HH:mm:ss'}}</h4>
+                            <p>Update Range</p>
+
+                        </div>
+                        <div class="icon">
+                            <i class="fa fa-calendar"></i>
+                        </div>
+                        <span class="small-box-footer"> </span>
+
+                    </div>
+
+                </div>
+                <!-- /.col -->
+
+
+            </div>
+
+            <!-- /.col -->
+        </div>
+
+
+        <div class="box">
+
+            <div class="box-header with-border">
+                <h3 class="box-title">Connectors Detail</h3>
+            </div>
+
+            <div class="box-body">
+                <table class="table table-bordered">
+                    <!-- table rows here -->
+                    <tbody>
+                        <tr>
+                            <th>ID</th>
+                            <th>Last UpdateTime</th>
+                            <th>Active</th>
+                            <th>Stopped</th>
+                            <th>Number Of Retry</th>
+                            <th>Number Of Data</th>
+                            <th>Message</th>
+                            <th>Exception</th>
+                        </tr>
+
+                        <tr ng-repeat="c in vm.fsConnector.connectorInfos">
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <a href="/Admin/Configuration#/{{c.connector}}manage/{{c.id}}" target="_config">{{c.connectorId}}</a>
+                            </td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                {{c.lastUpdateTime | date:'yyyy/MM/dd HH:mm:ss' }}
+                            </td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                {{ (c.active ) ? "Active": "InActive"}}
+                            </td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <span ng-class="(c.stopped && c.active) ? 'bg-red' : 'bg-green'" class="badge">{{c.stopped}}</span>
+                            </td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <span ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge pull-right"> {{c.numberOfRetry}}</span>
+                            </td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <span ng-class="(c.numberOfDatas <=0 && c.active) ? 'bg-red' : 'bg-green'" class="badge pull-right">
+                                    {{c.numberOfDatas | number}}
+                                </span>
+                            </td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <span ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" class="badge " ng-show="c.message" style="white-space: pre; text-align: left">{{c.message}}</span>
+                            </td>
+                            <td ng-class="(c.active)? 'text-success': 'text-muted'">
+                                <code ng-show="c.exceptionMessage" ng-class="(c.numberOfRetry > 0) ? 'bg-red' : 'bg-green'" style="height: auto;
+                                                    max-height: 200px;
+                                                    max-width: 350px;
+                                                    overflow: auto;
+                                                    word-break: normal !important;
+                                                    word-wrap: normal !important;
+                                                    white-space: pre !important;">
+                                             {{c.exceptionMessage}}
+                                    </code>
+
+                            </td>
+                        </tr>
+
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <ui>
+            <li>
+                <dt>/sdata/fsconnector</dt>
+                (<a href="/sdata/fsconnector.csv">csv</a>)
+                (<a href="/sdata/fsconnector.json">json</a>)
+                (<a href="/fsconnector/Mappings/fsconnector.mapping.csv">Mapping</a>)
+            </li>
+        </ui>
+    </div>
+    </div>
+
+
+</section>
+<!-- /.content -->

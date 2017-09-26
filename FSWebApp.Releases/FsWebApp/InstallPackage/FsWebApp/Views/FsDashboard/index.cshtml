@@ -1,0 +1,87 @@
+﻿
+@{
+    ViewBag.Title = "FsDashboard";
+}
+
+@section Scripts {
+
+    @*<script src="/lib/angular-sanitize/angular-sanitize.min.js"></script>
+    <script src="/lib/angular-resource/angular-resource.min.js"></script>
+    <script src="/lib/angular-animate/angular-animate.min.js"></script>
+    <script src="/lib/angular-route/angular-route.min.js"></script>
+
+    <script src="/lib/angular-strap/dist/angular-strap.min.js"></script>
+    <script src="/lib/angular-strap/dist/angular-strap.tpl.min.js"></script>*@
+
+    @*//3rd Party Modules*@
+
+    @*<script src="/lib/angular-xeditable/dist/js/xeditable.min.js"></script>
+    <script src="/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
+    <script src="/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
+    <script src="/lib/ng-table/dist/ng-table.min.js"></script>
+       <script src="/lib/stickytableheaders/js/jquery.stickytableheaders.min.js"></script>
+    <script src="/lib/angular-loading-bar/build/loading-bar.min.js"></script>*@
+    @*
+
+        <script src="/lib/angular-dialog-service/dist/dialogs.min.js"></script>
+
+        <script src="/lib/ng-sortable/dist/ng-sortable.min.js"></script>
+
+        <script src="/lib/angular-ui/build/angular-ui.min.js"></script>
+
+        <script src="/lib/d3/d3.min.js"></script>
+        <script src="/lib/ng-knob/dist/ng-knob.min.js"></script>
+    *@
+    @*// Custom modules*@
+      
+    <script src="/scripts/fsdashboard/app-fsDashboard.js"></script>
+    <script src="/scripts/fsdashboard/appbindcompiledhtml.js"></script>
+    <script src="/scripts/fsdashboard/apiservice.js"></script>
+    <script src="/scripts/fsdashboard/fsdbcontroller.js"></script>
+
+    <script src="/scripts/fsdashboard/fsdbperformancecontroller.js"></script>
+    <script src="/scripts/fsdashboard/fsdbhealthstatecontroller.js"></script>
+
+    <script src="/scripts/simplecontrols.js"></script>
+    <script src="/scripts/optmessagecontrols.js"></script>
+}
+
+@section Styles{
+
+    @*<link href="/lib/angular-motion/dist/angular-motion.min.css" rel="stylesheet"/>
+    <link href="/lib/bootstrap-additions/dist/bootstrap-additions.css" rel="stylesheet"/>
+    <link href="/lib/angular-bootstrap/ui-bootstrap-csp.css" rel="stylesheet"/>
+    <link href="/lib/angular-ui/build/angular-ui.min.css" rel="stylesheet"/>
+    <link href="/lib/angular-loading-bar/build/loading-bar.min.css" rel="stylesheet" media="all"/>*@
+    @*<link href="/lib/ng-sortable/dist/ng-sortable.min.css" rel="stylesheet" />
+        <link href="/lib/ng-sortable/dist/ng-sortable.style.min.css" rel="stylesheet" />*@
+    @*<link href="/lib/ng-table/dist/ng-table.min.css" rel="stylesheet"/>*@
+    @*<link href="/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />*@
+    @*<link href="/lib/adminlte/bootstrap/css/bootstrap.min.css" rel="stylesheet" />*@
+    @*<link href="/lib/angular-xeditable/dist/css/xeditable.min.css" rel="stylesheet"/>*@
+}
+<!-- Content Header (Page header) -->
+
+    <section class="content-header">
+        <h1>
+            Foreshow WebApp @ViewBag.Title
+        </h1>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/"><i class="fa fa-dashboard"></i> Home</a>
+            </li>
+            <li class="active">{{vm.title}}</li>
+        </ol>
+    </section>
+    <!-- Main content -->
+
+<div ng-module="app">
+    <section class="content">
+        <!-- Your Page Content Here -->
+
+        <div ng-view></div>
+
+    </section>
+</div>
+
+    <!-- /.content -->

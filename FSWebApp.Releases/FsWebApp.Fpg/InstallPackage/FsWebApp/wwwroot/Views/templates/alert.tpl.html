@@ -1,0 +1,5 @@
+﻿<div class="alert" ng-class="[type ? 'alert-' + type : null]" style="opacity:0.3; ">
+    <button type="button" class="close" ng-if="dismissable" ng-click="$hide()">&times;</button>
+    <h4><strong ng-bind="title"></strong>&nbsp;</h4>
+    <span ng-bind-html="content"></span>
+</div>

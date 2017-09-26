@@ -1,0 +1,93 @@
+﻿@{
+    ViewBag.Title = "Configuration";
+}
+
+@section Scripts {
+
+    @*<script src="/lib/angular-strap/dist/angular-strap.min.js"></script>
+    <script src="/lib/angular-strap/dist/angular-strap.tpl.min.js"></script>
+    <script src="/lib/angular-animate/angular-animate.min.js"></script>
+
+    <script src="/lib/angular-route/angular-route.min.js"></script>
+    <script src="/lib/angular-sanitize/angular-sanitize.min.js"></script>*@
+
+    @*// 3rd Party Modules*@
+    @*<script src="/lib/angular-loading-bar/build/loading-bar.min.js"></script>
+
+    <script src="/lib/angular-dialog-service/dist/dialogs.min.js"></script>
+
+    <script src="/lib/angular-bootstrap/ui-bootstrap.min.js"></script>
+    <script src="/lib/angular-bootstrap/ui-bootstrap-tpls.min.js"></script>
+    <script src="/lib/ng-sortable/dist/ng-sortable.min.js"></script>
+
+    <script src="/lib/angular-ui/build/angular-ui.min.js"></script>
+
+    <script src="/lib/d3/d3.min.js"></script>
+    <script src="/lib/ng-knob/dist/ng-knob.min.js"></script>*@
+
+    @*// Custom modules*@
+    <script src="/scripts/config/app-webAppConfig.js"></script>
+    <script src="/lib/js/dialogs-default-translations.min.js"></script>
+    
+    <script src="/Scripts/config/webAppConfigController.js"></script>
+
+    <script src="/Scripts/config/nagiosConfigController.js"></script>
+    <script src="/scripts/config/nagiosmanagecontroller.js"></script>
+    <script src="/scripts/config/nagiosnewfiltercontroller.js"></script>
+    <script src="/scripts/config/nagiosnewcontroller.js"></script>
+
+    <script src="/scripts/config/netiqconfigcontroller.js"></script>
+    <script src="/scripts/config/netiqnewcontroller.js"></script>
+    <script src="/scripts/config/netiqmanagecontroller.js"></script>
+
+    <script src="/Scripts/config/scomConfigController.js"></script>
+    <script src="/scripts/config/scomformcontroller.js"></script>
+    <script src="/scripts/config/scomnewcontroller.js"></script>
+    <script src="/scripts/config/scommanagecontroller.js"></script>
+
+
+    <script src="/Scripts/config/sitescope/ConfigController.js"></script>
+        <script src="/scripts/config/sitescope/formcontroller.js"></script>
+    <script src="/scripts/config/sitescope/managecontroller.js"></script>
+
+    <script src="/scripts/simplecontrols.js"></script>
+    <script src="/scripts/optmessagecontrols.js"></script>
+}
+
+@section Styles{
+
+    @*<link href="/lib/angular-motion/dist/angular-motion.min.css" rel="stylesheet"/>
+    <link href="/lib/bootstrap-additions/dist/bootstrap-additions.css" rel="stylesheet" />
+    <link href="/lib/angular-bootstrap/ui-bootstrap-csp.css" rel="stylesheet"/>
+    <link href="/lib/angular-ui/build/angular-ui.min.css" rel="stylesheet"/>
+    <link href="/lib/ng-sortable/dist/ng-sortable.min.css" rel="stylesheet"/>
+    <link href="/lib/ng-sortable/dist/ng-sortable.style.min.css" rel="stylesheet"/>
+
+    <link href="/lib/angular-loading-bar/build/loading-bar.min.css" rel="stylesheet" media="all"/>*@
+
+}
+<!-- Content Header (Page header) -->
+<section class="content-header">
+    <h1>
+        Foreshow WebApp - @ViewBag.Title
+        <small>Foreshow WebApp Configuration</small>
+    </h1>
+    <ol class="breadcrumb">
+        <li>
+            <a href="/"><i class="fa fa-dashboard"></i> Home</a>
+        </li>
+        <li class="active">Configuration</li>
+    </ol>
+</section>
+<!-- Main content -->
+
+<div ng-module="app">
+    <section class="content">
+        <!-- Your Page Content Here -->
+
+        <div ng-view></div>
+
+    </section>
+</div>
+
+<!-- /.content -->

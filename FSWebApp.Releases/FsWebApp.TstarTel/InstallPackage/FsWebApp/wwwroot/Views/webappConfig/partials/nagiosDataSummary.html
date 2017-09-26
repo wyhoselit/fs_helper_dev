@@ -1,0 +1,45 @@
+﻿<div class="box">
+    <div class="box-header with-border">
+        <h3 class="box-title">Nagios Data Summary #{{vm.totalNumberData}} ({{vm.NagiosConnector.lastUpdateTime | date:'yy-MM-dd HH:mm:ss'}})</h3>
+    </div>
+    <!-- /.box-header -->
+    <div class="box-body">
+        <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
+
+        <div class="row">
+
+            <div class="col-xs-4" style="border-right: 1px solid #f4f4f4">
+
+                <div class="small-box bg-{{vm.NagiosConnector.numberOfRetry >0 ? 'red': 'green'}}">
+                    <div class="inner">
+                        <h3 ng-bind="vm.NagiosConnector.numberOfRetry"></h3>
+
+                        <p>Number of Retry</p>
+                    </div>
+                    <div class="icon">
+                        <i class="fa fa-refresh"></i>
+                    </div>
+                    <a href="" ng-click="vm.CheckConnection();" class="small-box-footer">Try Again<i class="fa fa-refresh"></i></a>
+                </div>
+                <div>
+                    <opt-message data="vm.connectionStatus" title="Connection Status"></opt-message>
+                </div>
+
+            </div>
+            <!--http://radmie.github.io/ng-knob/-->
+
+            <div class="col-xs-4 text-center" style="border-right: 1px solid #f4f4f4">
+                <div class="box-title"># Status Data {{vm.NagiosConnector.numberOfStatus}}</div>
+                    <ui-knob value="vm.statusPercent" options="vm.knobOptions"></ui-knob>
+                
+                </div>
+            <div class="col-xs-4 text-center" style="border-right: 1px solid #f4f4f4">
+                <div class="box-title"># Performance Data ({{vm.NagiosConnector.numberOfPerformance}})</div>
+
+                <ui-knob value="vm.perfPercent" options="vm.knobOptions"></ui-knob>
+
+            </div>
+        </div>
+        </div>
+    <!-- /.box-body -->
+</div>

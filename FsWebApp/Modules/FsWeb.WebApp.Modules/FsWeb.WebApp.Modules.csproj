@@ -243,20 +243,20 @@
 xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
 xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
-xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp" 
 
-md "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp\*.pdb" "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
 
-md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
 
-move "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
 
 
-del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip"
-"D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip -w $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage
+del "$(SolutionDir)..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip"
+"D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip -w $(SolutionDir)..\FSWebApp.Releases\FsWebApp\InstallPackage
 </PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

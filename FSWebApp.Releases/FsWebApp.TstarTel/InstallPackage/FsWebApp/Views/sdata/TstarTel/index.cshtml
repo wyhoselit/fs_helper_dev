@@ -1,0 +1,78 @@
+﻿@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
+
+@{
+    ViewBag.Title = "TstarTel ";
+}
+
+@section Scripts {
+
+}
+
+<div ng-module="app_tstartel">
+
+    <section class="content-header">
+        <h1>
+            Foreshow WebApp @ViewBag.Title
+        </h1>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/"><i class="fa fa-dashboard"></i> Home</a>
+            </li>
+            <li class="active">{{vm.title}}</li>
+        </ol>
+    </section>
+    <!-- Main content -->
+
+    <section class="content">
+
+        <!-- Your Page Content Here -->
+        <div ng-view>
+
+        </div>
+    </section>
+    <!-- /.content -->
+
+
+    <div class="box box-default box-solid">
+        <div class="box-header with-border">
+            <h3 class="box-title">/sdata/tstartel API List:</h3>
+        </div>
+        <!-- /.box-header -->
+        <div class="box-body" style="display: block;">
+            <ui>
+                <li>
+                    <span>/sdata/tstartel/cpu</span>
+                    (<a href="/sdata/tstartel/cpu.csv?pagesize=3000">csv</a>)
+                    (<a href="/sdata/tstartel/cpu.json">json</a>)
+                    (<a href="/sdata/tstartel/cpu.csv">Mapping</a>)
+                </li>
+                <li>
+                    <span>/sdata/tstartel/mem</span>
+                    (<a href="/sdata/tstartel/mem.csv?pagesize=3000">csv</a>)
+                    (<a href="/sdata/tstartel/mem.json">json</a>)
+                    (<a href="/sdata/tstartel/mem.csv">Mapping</a>)
+                </li>
+                <li>
+                    <span>/sdata/tstartel/disk</span>
+                    (<a href="/sdata/tstartel/disk.csv?pagesize=3000">csv</a>)
+                    (<a href="/sdata/tstartel/disk.json">json</a>)
+                    (<a href="/sdata/tstartel/disk.csv">Mapping</a>)
+                </li>
+                <li>
+                    <span>/sdata/tstartel/posfos</span>
+                    (<a href="/sdata/tstartel/posfos.csv?pagesize=3000">csv</a>)
+                    (<a href="/sdata/tstartel/posfos.json">json</a>)
+                    (<a href="/sdata/tstartel/posfos.csv">Mapping</a>)
+                </li>
+                <li>
+                    <span>/sdata/tstartel/estore</span>
+                    (<a href="/sdata/tstartel/estore.csv?pagesize=3000">csv</a>)
+                    (<a href="/sdata/tstartel/estore.json">json</a>)
+                    (<a href="/sdata/tstartel/estore.csv">Mapping</a>)
+                </li>
+                
+            </ui>
+        </div>
+    </div>
+
+</div>
