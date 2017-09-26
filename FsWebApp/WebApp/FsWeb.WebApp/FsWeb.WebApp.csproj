@@ -14,6 +14,10 @@
     <FileAlignment>512</FileAlignment>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\..\</SolutionDir>
     <RestorePackages>true</RestorePackages>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
     <PublishUrl>publish\</PublishUrl>
     <Install>true</Install>
     <InstallFrom>Disk</InstallFrom>
@@ -26,12 +30,8 @@
     <MapFileExtensions>true</MapFileExtensions>
     <ApplicationRevision>0</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
-    <NuGetPackageImportStamp>
-    </NuGetPackageImportStamp>
-    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <PlatformTarget>AnyCPU</PlatformTarget>
@@ -360,21 +360,24 @@ xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 md "$(TargetDir)FsLibs\"
 echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
 move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
+move "$(TargetDir)*.pdb" "$(TargetDir)FsLibs\"
 
 
 move "$(TargetDir)*.xml" "$(TargetDir)FsLibs\"
 
-xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
-md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp" 
+md "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\FsLibs\*Modules*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\Logs\*.log"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\de"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
+md "$(SolutionDir)..\FSWebApp.Releases\"
+md "$(SolutionDir)..\FSWebApp.Releases\FsWebApp"
 
-xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp"
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp"
 </PostBuildEvent>
   </PropertyGroup>
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
@@ -391,7 +394,7 @@ xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(Solutio
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
+      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

@@ -5,7 +5,6 @@ using FsDashboard.Model;
 using FsDashboard.Model.Widget;
 using FsWeb.Models;
 using FsWeb.Repository.Configuration;
-using log4net;
 
 namespace FsWeb.Repository
 {
@@ -23,6 +22,7 @@ namespace FsWeb.Repository
         }
 
         public DbSet<WebAppSetting> WebAppSettings { get; set; }
+        public DbSet<ElkConfiguration> ElkConfigurations { get; set; }
         public DbSet<FsDashboardConfig> FsDashboardConfigs { get; set; }
         public DbSet<WebAppRepositoryConfig> WebAppRepositoryConfig { get; set; }
         public DbSet<NagiosConnectorConfiguration> NagiosConfigurations { get; set; }

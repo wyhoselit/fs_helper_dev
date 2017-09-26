@@ -68,6 +68,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ElkConfiguration.cs" />
     <Compile Include="FsMenu.cs" />
     <Compile Include="Menu.cs" />
     <Compile Include="MenuItemAttribute.cs" />
@@ -82,6 +83,7 @@
     <Compile Include="SchemaInfo.cs" />
     <Compile Include="ScomConnectorConfiguration.cs" />
     <Compile Include="SubMenu.cs" />
+    <Compile Include="ViewModels\ElkConfigurationView.cs" />
     <Compile Include="ViewModels\NagiosConnectorConfigView.cs" />
     <Compile Include="ViewModels\ScomConnectorConfigView.cs" />
     <Compile Include="ViewModels\SitescopeConnectorConfigView.cs" />

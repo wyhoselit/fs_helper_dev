@@ -118,6 +118,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
+    <Compile Include="Connectors\Elk\IWebAppRepository.Elk.cs" />
+    <Compile Include="Connectors\Elk\WebAppRepository.Elk.cs" />
     <Compile Include="Connectors\Scom\FsDashboardRepository.Alert.cs" />
     <Compile Include="Connectors\Scom\Helpers\ScomAlertExtensions.cs" />
     <Compile Include="FsConnector\FsConnectorExtensions.cs" />

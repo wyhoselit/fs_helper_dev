@@ -116,6 +116,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="Elk\WebAppRepoElkTests.cs" />
     <Compile Include="FsDashboard\HealthState\FsDbHealthStateExtensionsTests.cs" />
     <Compile Include="FsDbRepoAlertTests.cs" />
     <Compile Include="FsDbRepoHealthStateTests.cs" />
