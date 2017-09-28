@@ -1,0 +1,53 @@
+﻿
+
+<div ng-module="app.fsweb">
+
+
+    <div ng-controller="fswebmenu as vm">
+
+        <ul class="sidebar-menu" ng-repeat="c in vm.fsMenu">
+            
+            <li class="treeview active">
+                <a ng-click="m.url">
+                    <i class="{{m.cssIcon ? m.cssIcon :  'fa fa-link'}}"></i> <span>{{c.category}}</span>
+                </a>
+                <ul class="treeview-menu">
+
+                    <li ng-repeat="m in c.menu"><a ng-href="{{m.url}}"><i class="{{m.cssIcon  ? m.cssIcon : 'fa fa-link'}}"></i> <span>{{m.name}}</span></a></li>
+
+                </ul>
+            </li>
+
+        </ul>
+
+        @*<ul class="treeview-menu menu-open" style="display: block;">
+                    <li>
+                        <a href="/fsdashboard"><i class="fa fa-link"></i>Widgets Config</a>
+                    </li>
+                    <li class="active">
+                        <a href="#">
+                            <i class="fa fa-circle-o"></i>Widgets Setting
+                            <i class="fa fa-angle-left pull-right"></i>
+                        </a>
+                        <ul class="treeview-menu menu-open" style="display: block;">
+                            <li>
+                                <a href="/fsdashboard#/filter">
+                                    <i class="fa fa-link"></i> <span>Filters</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/fsdashboard#/mapping">
+                                    <i class="fa fa-link"></i> <span>Mapping</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/fsdashboard#/guage">
+                                    <i class="fa fa-link"></i> <span>Gauges</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>*@
+
+    </div>
+</div>

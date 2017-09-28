@@ -15,7 +15,7 @@ using Nancy.Diagnostics;
 using Nancy.Json;
 using Nancy.TinyIoc;
 
-namespace fsWeb.WebApp.Core
+namespace FsWeb.WebApp.Core
 {
 
     #region

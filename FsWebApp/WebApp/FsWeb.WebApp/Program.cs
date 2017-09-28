@@ -1,4 +1,4 @@
-﻿using fsWeb.WebApp.Core;
+﻿using FsWeb.WebApp.Core;
 
 namespace FsWeb.WebApp
 {

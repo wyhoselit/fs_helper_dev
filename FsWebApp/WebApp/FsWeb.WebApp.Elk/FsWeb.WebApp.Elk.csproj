@@ -1,0 +1,414 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.props" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{6BAE1408-E49D-4126-8224-277E311ACF68}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FsWeb.WebApp.Elk</RootNamespace>
+    <AssemblyName>fsWeb.WebApp.Elk</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\..\..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <CodeAnalysisRuleSet>ManagedMinimumRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject>
+    </StartupObject>
+  </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>false</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="AutoMapper, Version=6.1.1.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\AutoMapper.6.1.1\lib\net45\AutoMapper.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="CommandLine, Version=2.0.0.0, Culture=neutral, PublicKeyToken=de6f01bd326f8c32, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\CommandLineParser21.2.1.0.0\lib\net40\CommandLine.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repository\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Scom.Repo\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper">
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Model">
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Repository">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy, Version=1.4.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Nancy.1.4.4\lib\net40\Nancy.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy.Hosting.Self, Version=1.4.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Nancy.Hosting.Self.1.4.1\lib\net40\Nancy.Hosting.Self.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy.Serialization.JsonNet, Version=1.4.1.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Nancy.Serialization.JsonNet.1.4.1\lib\net40\Nancy.Serialization.JsonNet.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy.ViewEngines.Razor">
+      <HintPath>..\..\packages\Nancy.Viewengines.Razor.1.4.3\lib\net40\Nancy.ViewEngines.Razor.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Newtonsoft.Json.10.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ServiceStack.Text, Version=4.5.12.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\ServiceStack.Text.4.5.12\lib\net45\ServiceStack.Text.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.SQLite, Version=1.0.105.2, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Data.SQLite.Core.1.0.105.2\lib\net46\System.Data.SQLite.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Linq.Dynamic">
+      <HintPath>..\..\..\Release.Packages\FsLibs\System.Linq.Dynamic.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Web" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Web.Extensions">
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Topshelf, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b800c4cfcdeea87b, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Topshelf.4.0.3\lib\net452\Topshelf.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Topshelf.Linux, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Topshelf.Linux.1.0.16.15\lib\Topshelf.Linux.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Topshelf.Log4Net, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b800c4cfcdeea87b, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Topshelf.Log4Net.4.0.3\lib\net452\Topshelf.Log4Net.dll</HintPath>
+      <SpecificVersion>False</SpecificVersion>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Core\CsvProcessor.cs" />
+    <Compile Include="Core\CsvResponse.cs" />
+    <Compile Include="Core\CsvSerializer.cs" />
+    <Compile Include="Core\Data\UnitOfWork.cs" />
+    <Compile Include="Core\Bootstrapper.cs" />
+    <Compile Include="Extensions\WebAppConfigExtensions.cs" />
+    <Compile Include="Core\CustomJsonSerializer.cs" />
+    <Compile Include="Core\JsonRegistration.cs" />
+    <Compile Include="Core\RazorConfig.cs" />
+    <Compile Include="HostServices\TopshelfInstaller.cs" />
+    <Compile Include="Models\WebAppConfig.cs" />
+    <Compile Include="Modules\AdminLTE2\AdminLTE2Module.cs" />
+    <Compile Include="Modules\FsDashboardModule.cs" />
+    <Compile Include="Modules\ConfigurationModule.cs" />
+    <Compile Include="Modules\ConnectorModule.cs" />
+    <Compile Include="Modules\IndexModule.cs" />
+    <Compile Include="Core\NancySelfHostService.cs" />
+    <Compile Include="Modules\sbsamples\sbSampleModule.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Core\ServiceRootPathProvider.cs" />
+    <Compile Include="ViewModels\WebAppConnectorViewConfigViewModel.cs" />
+    <Compile Include="WinSetting\DialogExtensions.cs" />
+    <Compile Include="WinSetting\TextBoxAppender.cs" />
+    <Compile Include="WinSetting\WebAppConfigSetting.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="WinSetting\WebAppConfigSetting.Designer.cs">
+      <DependentUpon>WebAppConfigSetting.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="gulpfile.js" />
+    <Content Include="Tools\checkFsWebApi.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="wwwroot\css\fswebapp.css" />
+    <Content Include="wwwroot\imgs\fs_logo.png" />
+    <Content Include="wwwroot\Scripts\fsweb\app-fsweb.js" />
+    <Content Include="wwwroot\Scripts\fsweb\fsweb-menu.js" />
+    <Content Include="wwwroot\Scripts\optMessageControls.js" />
+    <Content Include="wwwroot\Scripts\_references.js" />
+    <Content Include="wwwroot\Views\fsweb\fsweb-menu.tpl.html" />
+    <Content Include="wwwroot\Views\partials\OperationStatusModal.html" />
+    <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
+    <Content Include="wwwroot\Views\templates\operationStatus.tpl.html" />
+    <Content Include="wwwroot\Views\templates\alert.tpl.html" />
+    <Content Include="wwwroot\Views\waitCursor.html" />
+    <Content Include="icon.png" />
+    <None Include=".bin\node.cmd" />
+    <None Include="app.config">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="npmPlaceholder.txt" />
+    <Content Include="packages.config" />
+    <Content Include="wwwroot\Scripts\flot-data.js" />
+    <Content Include="wwwroot\Scripts\jquery-2.2.0.intellisense.js" />
+    <Content Include="wwwroot\Scripts\morris-data.js" />
+    <Content Include="wwwroot\Scripts\sb-admin-2.js" />
+    <Content Include="wwwroot\Scripts\simpleControls.js" />
+    <Content Include="Views\home.html" />
+    <EmbeddedResource Include="Views\index.cshtml" />
+    <None Include="app.manifest" />
+    <None Include="bower.json" />
+    <None Include="FSHelper.Log.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="FSWeb.Log.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <Content Include="Views\AdminLTE2\Form\General.cshtml" />
+    <None Include="Logs\FsWeblog4net.db">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="package.json" />
+    <None Include="Views\Shared\_MainStyle.cshtml" />
+    <None Include="Views\Shared\_MainScript.cshtml" />
+    <None Include="Views\Shared\_MainSidebarMenu.cshtml" />
+    <None Include="wwwroot\Scripts\mixins.less" />
+    <None Include="wwwroot\Scripts\sb-admin-2.less" />
+    <None Include="wwwroot\Scripts\variables.less" />
+    <EmbeddedResource Include="Views\AdminLTE2\index.cshtml" />
+    <EmbeddedResource Include="Views\AdminLTE2\_Layout.cshtml" />
+    <EmbeddedResource Include="Views\Home\webAppConfig.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\index.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\Forms.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Navigation-Side.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Navigation-Top.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Navigation.cshtml" />
+    <EmbeddedResource Include="Views\sbsamples\_Layout.cshtml" />
+    <Content Include="web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="FSDeveloperSigned.snk" />
+    <EmbeddedResource Include="Views\_ViewStart.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_Layout.cshtml" />
+    <EmbeddedResource Include="Views\AdminLTE2\_ViewStart.cshtml" />
+    <Content Include="Views\Connector\Add.cshtml" />
+    <EmbeddedResource Include="Views\Connector\index.cshtml" />
+    <None Include="Views\AdminLTE2\Charts\Inline.cshtml" />
+    <None Include="Views\AdminLTE2\Charts\Flot.cshtml" />
+    <None Include="Views\AdminLTE2\Charts\ChartJS.cshtml" />
+    <Content Include="Views\AdminLTE2\Examples\Register.cshtml" />
+    <None Include="Views\AdminLTE2\Form\Advanced.cshtml" />
+    <None Include="Views\AdminLTE2\Form\Editors.cshtml" />
+    <Content Include="Views\Admin\Add.cshtml" />
+    <EmbeddedResource Include="Views\Admin\index.cshtml" />
+    <Content Include="Views\AdminLTE2\Tables\Simple.cshtml" />
+    <Content Include="Views\AdminLTE2\Tables\Data.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\General.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Icons.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Buttons.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Sliders.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Timeline.cshtml" />
+    <Content Include="Views\AdminLTE2\UI\Modals.cshtml" />
+    <None Include="Views\AdminLTE2\widgets.cshtml" />
+    <None Include="Views\AdminLTE2\_ControlSidebar.cshtml" />
+    <None Include="Views\AdminLTE2\_MainSidebar.cshtml" />
+    <None Include="Views\AdminLTE2\_NavigationTop.cshtml" />
+    <EmbeddedResource Include="Views\Admin\Detail.cshtml" />
+    <EmbeddedResource Include="Views\Connector\Details.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_MainSidebar.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_MainHeader.cshtml" />
+    <EmbeddedResource Include="Views\Shared\_ControlSidebar.cshtml" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.5">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4.5 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
+      <Name>FsDashboard.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
+      <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
+      <Name>FsWeb.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
+      <Project>{19a71ea4-d103-4540-954a-34e3fe86c427}</Project>
+      <Name>FsWeb.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FsWeb.WebApp.Helpers\FsWeb.WebApp.Helpers.csproj">
+      <Project>{395C1B30-69F6-4472-8A2C-4F083CEDBB77}</Project>
+      <Name>FsWeb.WebApp.Helpers</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="WinSetting\WebAppConfigSetting.resx">
+      <DependentUpon>WebAppConfigSetting.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Content\" />
+    <Folder Include="Helpers\" />
+    <Folder Include="Plugins\" />
+    <Folder Include="Views\Plugins\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>if exist "$(DevEnvDir)..\tools\vsvars32.bat" (
+    call "$(DevEnvDir)..\tools\vsvars32.bat"
+    editbin /largeaddressaware "$(TargetPath)"
+)
+
+mt.exe -manifest "$(ProjectDir)app.manifest" -updateresource:"$(TargetDir)$(TargetName).exe;#1"
+
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+
+md "$(TargetDir)FsLibs\"
+echo move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
+move "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
+move "$(TargetDir)*.pdb" "$(TargetDir)FsLibs\"
+
+
+move "$(TargetDir)*.xml" "$(TargetDir)FsLibs\"
+
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp.Elk" 
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\Plugins\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\Plugins\FsLibs\*Modules*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\Plugins\"
+
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp.Elk\*.pdb"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp.Elk\*.xml"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp.Elk\Logs\*.log"
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp.Elk\de"
+del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp.Elk\*.vshost.exe.*"
+md "$(SolutionDir)..\FsWebApp.Releases\"
+md "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.Elk"
+
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Elk" "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.Elk\InstallPackage\FsWebApp"
+</PostBuildEvent>
+  </PropertyGroup>
+  <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
+  <Import Project="..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets" Condition="Exists('..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets'))" />
+    <Error Condition="!Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.props')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\Bower.js.1.2.7.10\build\bower.js.props'))" />
+    <Error Condition="!Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets'))" />
+    <Error Condition="!Exists('..\..\packages\Npm.js.2.13.1.0\build\npm.js.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\Npm.js.2.13.1.0\build\npm.js.targets'))" />
+    <Error Condition="!Exists('..\..\packages\System.Data.SQLite.Core.1.0.105.2\build\net46\System.Data.SQLite.Core.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\packages\System.Data.SQLite.Core.1.0.105.2\build\net46\System.Data.SQLite.Core.targets'))" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />
+  <Import Project="..\..\packages\Npm.js.2.13.1.0\build\npm.js.targets" Condition="Exists('..\..\packages\Npm.js.2.13.1.0\build\npm.js.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  http://www.codeproject.com/Tips/1077253/Visual-Studio-Share-Files-in-Web-Application
+  -->
+  <Target Name="CopyLinkedContentFiles" BeforeTargets="Build">
+    <Copy SourceFiles="%(Content.Identity)" DestinationFiles="%(Content.Link)" SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" Condition="'%(Content.Link)' != ''" />
+  </Target>
+  <Import Project="..\..\packages\System.Data.SQLite.Core.1.0.105.2\build\net46\System.Data.SQLite.Core.targets" Condition="Exists('..\..\packages\System.Data.SQLite.Core.1.0.105.2\build\net46\System.Data.SQLite.Core.targets')" />
+</Project>

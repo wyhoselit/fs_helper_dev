@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using log4net;
 using Nancy.Bootstrapper;
 
-namespace fsWeb.WebApp.Core.Data
+namespace FsWeb.WebApp.Core.Data
 {
     public static class UnitOfWork
     {

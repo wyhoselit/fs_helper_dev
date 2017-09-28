@@ -2,7 +2,7 @@
 using Newtonsoft.Json.Converters;
 using Newtonsoft.Json.Serialization;
 
-namespace fsWeb.WebApp.Core
+namespace FsWeb.WebApp.Core
 {
     public class CustomJsonSerializer : JsonSerializer
     {

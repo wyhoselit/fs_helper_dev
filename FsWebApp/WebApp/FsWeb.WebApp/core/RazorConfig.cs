@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Nancy.ViewEngines.Razor;
 
-namespace fsWeb.WebApp.Core
+namespace FsWeb.WebApp.Core
 {
     public class RazorConfig : IRazorConfiguration
     {

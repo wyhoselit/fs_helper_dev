@@ -1,0 +1,47 @@
+{
+    "name": "FsWebApp",
+    "private": true,
+    "dependencies": {
+        "angular": "latest",
+        "angular-route": "latest",
+        "angular-bootstrap": "latest",
+        "angular-ui": "latest",
+        "angular-strap": "latest",
+        "angular-resource": "latest",
+        "angular-animate": "latest",
+        "angular-sanitize": "latest",
+        "angular-motion": "latest",
+        "ng-module": "latest",
+        "ng-sortable": "latest",
+        "ng-knob": "latest",
+        "ng-table": "latest",
+        "angu-fixed-header-table": "latest",
+        "angular-xeditable": "latest",
+        "angucomplete-alt": "latest",
+        "angular-loading-bar": "latest",
+        "angular-dialog-service": "latest",
+        "admin-lte": "latest",
+        "bootstrap": "latest",
+        "bootstrap-additions": "latest",
+        "ionicons": "latest",
+        "font-awesome": "latest",
+        "jquery": "2.1.4"
+    },
+    "overrides": { 
+        "bootstrap": { 
+            "main": [
+                "dist/js/bootstrap.js",
+                "dist/css/bootstrap.css" 
+            ]
+        }
+    },
+    "ignore": [
+        "**/.*",
+        "node_modules",
+        "bower_components",
+        "Content/lib",
+        "lib",
+        "test",
+        "tests"
+    ]
+}

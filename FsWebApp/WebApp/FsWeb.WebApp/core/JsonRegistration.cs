@@ -2,7 +2,7 @@
 using Nancy.Bootstrapper;
 using Newtonsoft.Json;
 
-namespace fsWeb.WebApp.Core
+namespace FsWeb.WebApp.Core
 {
     public class JsonRegistration : IRegistrations
     {

@@ -183,6 +183,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Elk", "Elk", "{8C1E47B2-61A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.Elk.Repository", "DataLayer\FsWeb.Elk.Repository\FsWeb.Elk.Repository.csproj", "{26A97C92-CC8A-4976-9F54-CA9DD0D76A48}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Elk", "WebApp\FsWeb.WebApp.Elk\FsWeb.WebApp.Elk.csproj", "{6BAE1408-E49D-4126-8224-277E311ACF68}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -1195,6 +1197,30 @@ Global
 		{26A97C92-CC8A-4976-9F54-CA9DD0D76A48}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{26A97C92-CC8A-4976-9F54-CA9DD0D76A48}.Release|x86.ActiveCfg = Release|Any CPU
 		{26A97C92-CC8A-4976-9F54-CA9DD0D76A48}.Release|x86.Build.0 = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Debug|x86.Build.0 = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoDebug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoDebug|Any CPU.Build.0 = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoDebug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoDebug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoDebug|x86.ActiveCfg = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoDebug|x86.Build.0 = Debug|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoRelease|Any CPU.ActiveCfg = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoRelease|Any CPU.Build.0 = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoRelease|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoRelease|Mixed Platforms.Build.0 = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoRelease|x86.ActiveCfg = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.MonoRelease|x86.Build.0 = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Release|x86.ActiveCfg = Release|Any CPU
+		{6BAE1408-E49D-4126-8224-277E311ACF68}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -1260,5 +1286,6 @@ Global
 		{1681CD44-90F2-4D11-B88E-012DE2B6CA5E} = {8C1E47B2-61A8-4778-B2EB-04FF98FF14C7}
 		{8C1E47B2-61A8-4778-B2EB-04FF98FF14C7} = {EB0F4378-A5AA-49FD-BF84-2508DCB933D8}
 		{26A97C92-CC8A-4976-9F54-CA9DD0D76A48} = {8C1E47B2-61A8-4778-B2EB-04FF98FF14C7}
+		{6BAE1408-E49D-4126-8224-277E311ACF68} = {4A3AF407-E2F1-4AEE-A5CA-4171D1C3A1CF}
 	EndGlobalSection
 EndGlobal

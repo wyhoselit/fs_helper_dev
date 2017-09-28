@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using fsWeb.WebApp.Core;
+using FsWeb.WebApp.Core;
 
 namespace FsWeb.WebAppTests
 {

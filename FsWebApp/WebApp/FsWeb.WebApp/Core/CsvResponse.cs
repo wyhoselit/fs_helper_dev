@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 using Foreshow.Helper;
 using Nancy;
 
-namespace fsWeb.WebApp.Core
+namespace FsWeb.WebApp.Core
 {
     //http://www.philliphaydon.com/2013/05/20/nancyfx-revisiting-content-negotiation-and-apis-part-3/
 //    CsvProcessor

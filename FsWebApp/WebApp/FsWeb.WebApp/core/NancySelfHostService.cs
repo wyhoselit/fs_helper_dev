@@ -5,7 +5,7 @@ using Foreshow.Helper.Model;
 using log4net;
 using Nancy.Hosting.Self;
 
-namespace fsWeb.WebApp.Core
+namespace FsWeb.WebApp.Core
 {
     //http://blog.amosti.net/self-hosted-http-service-in-c-with-nancy-and-topshelf/
     //Install-Package Nancy.Hosting.Self 

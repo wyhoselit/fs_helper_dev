@@ -6,7 +6,7 @@ using log4net;
 using Nancy;
 using Nancy.Hosting.Self;
 
-namespace fsWeb.WebApp.Core
+namespace FsWeb.WebApp.Core
 {
     public class ServiceRootPathProvider : IRootPathProvider
     {

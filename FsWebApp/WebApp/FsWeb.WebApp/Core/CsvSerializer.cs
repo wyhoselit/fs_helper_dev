@@ -8,7 +8,7 @@ using Nancy;
 using Nancy.IO;
 using Newtonsoft.Json.Linq;
 
-namespace fsWeb.WebApp.Core
+namespace FsWeb.WebApp.Core
 {
     public class CsvSerializer : ISerializer
     {
