@@ -19,7 +19,8 @@ namespace FsWeb.Repository
 
         public async Task<FsDbPerformanceList> GetAllNetiqPerformanceAsync()
         {
-            var perfList = new FsDbPerformanceList();
+            //var perfList = new FsDbPerformanceList();
+            var resultBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
                 .GetAllNetiqConnectorConfigurations()
                 .Where(w => w.Active
@@ -33,10 +34,11 @@ namespace FsWeb.Repository
                     c =>
                     {
                         var data = GetNetiqPerformanceFromRuntime(c) ?? new FsDbPerformanceList();
-                        lock (perfList)
-                        {
-                            perfList.AddRange(data);
-                        }
+                        data.AsParallel().ForAll(i => resultBag.Add(i));
+                        //lock (perfList)
+                        //{
+                        //    perfList.AddRange(data);
+                        //}
                     }));
             }
             catch (Exception exp)
@@ -44,7 +46,8 @@ namespace FsWeb.Repository
                 Logger.Error("GetAllNetiqPerformanceAsync", exp);
             }
 
-            return perfList;
+            //return perfList;
+            return new FsDbPerformanceList(resultBag.ToList());
         }
 
         private FsDbPerformanceList GetNetiqPerformanceFromRuntime(NetiqConnectorConfiguration config)

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -14,7 +15,8 @@ namespace FsWeb.Repository
     {
         public async Task<FsDbPerformanceList> GetAllSiteScopePerformanceAsync()
         {
-            var perfList = new FsDbPerformanceList();
+            //var perfList = new FsDbPerformanceList();
+            var resultBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
                 .GetAllSitescopeConnectorConfigurations()
                 .Where(w => w.Active
@@ -28,10 +30,11 @@ namespace FsWeb.Repository
                 c =>
                 {
                     var data = GetSiteScopePerformanceFromSqLite(c);
-                    lock (perfList)
-                    {
-                        perfList.AddRange(data);
-                    }
+                    data.AsParallel().ForAll(i => resultBag.Add(i));
+                    //lock (perfList)
+                    //{
+                    //    perfList.AddRange(data);
+                    //}
                 }));
 
             }
@@ -40,7 +43,8 @@ namespace FsWeb.Repository
                 Logger.Error("GetAllSiteScopePerformanceAsync: Error", exp);
             }
 
-            return perfList;
+            //return perfList;
+            return new FsDbPerformanceList(resultBag.ToArray());
         }
 
         private IEnumerable<FsDbPerformance> GetSiteScopePerformanceFromSqLite(SitescopeConnectorConfiguration config)

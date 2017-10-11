@@ -21,43 +21,44 @@ namespace FsWeb.Repository
 
         public async Task<FsDbHealthStateList> GetAllNetIqHealthStateAsync()
         {
-            var healthStateList = new FsDbHealthStateList();
+            //var healthStateList = new FsDbHealthStateList();
+            var resultBag = new ConcurrentBag<FsDbHealthState>();
             try
             {
                 var allConnectors = _webAppRepo
-                .GetAllNetiqConnectorConfigurations()
-                .Where(w => w.Active
-                            && w.CollectHealthState
-                )
-                .ToList();
-               
+                    .GetAllNetiqConnectorConfigurations()
+                    .Where(w => w.Active
+                                && w.CollectHealthState
+                    )
+                    .ToList();
+
                 await Task.Run(() => Parallel.ForEach(allConnectors,
                     //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
                     c =>
                     {
-                        var data = GetNetiqHealthStateFromRuntime(c)?? new FsDbHealthStateList();
-                        lock (healthStateList)
-                        {
-                            
-                            healthStateList.AddRange(data);
-                        }
+                        var data = GetNetiqHealthStateFromRuntime(c) ?? new FsDbHealthStateList();
+                        data.AsParallel().ForAll(i => resultBag.Add(i));
+                        //lock (healthStateList)
+                        //{
+                        //    healthStateList.AddRange(data);
+                        //}
                     }));
-
             }
             catch (Exception exp)
             {
                 Logger.Error("GetAllNetIQHealthStateAsync: error", exp);
             }
-            
-            return healthStateList;
+
+            //return healthStateList;
+            return new FsDbHealthStateList(resultBag.ToList());
         }
 
         private FsDbHealthStateList GetNetiqHealthStateFromRuntime(NetiqConnectorConfiguration config)
         {
-            
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ??  _sqLiteCache.GetLast<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState");
+                return _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ??
+                       _sqLiteCache.GetLast<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState");
 
                 //return _cacheData.GetOrSetRuntimeData(() => GetNetiqFsDbHealthStateList(config),
                 //    config.ConfigId() + ".AllHealthState");
@@ -68,7 +69,6 @@ namespace FsWeb.Repository
 
         private FsDbHealthStateList GetNetIQHealthStateFromSqLite(NetiqConnectorConfiguration config)
         {
-            
             if (_configuration.AutoUpdateCache)
             {
                 Logger.Debug("GetNetIQHealthStateFromSqLite: GetLast");
@@ -86,12 +86,11 @@ namespace FsWeb.Repository
             if (_configuration.UseSqLiteCache)
             {
                 return _sqLiteCache.GetOrSet(() => { return GetNetiqFsDbHealthStateList(config); }
-                , config.ConfigId() + ".AllHealthstate"
-                , config.CacheRepoTime()
-                );
+                    , config.ConfigId() + ".AllHealthstate"
+                    , config.CacheRepoTime()
+                    );
             }
             return GetNetiqFsDbHealthStateList(config) ?? new FsDbHealthStateList();
-                
         }
 
         private FsDbHealthStateList SaveNetiqHealthStateSqLite(NetiqConnectorConfiguration config,
@@ -104,9 +103,9 @@ namespace FsWeb.Repository
             if (_configuration.UseSqLiteCache)
             {
                 return _sqLiteCache.GetOrSet(() => data
-                , config.ConfigId() + ".AllHealthstate"
-                , config.CacheRepoTime()
-                );
+                    , config.ConfigId() + ".AllHealthstate"
+                    , config.CacheRepoTime()
+                    );
             }
             return data;
         }
@@ -132,9 +131,9 @@ namespace FsWeb.Repository
                     Logger.Debug($"GetNetiqFsDbHealthStateList: return from Runtime. CacheTime:{config.CacheStatusTime}");
                     //already running return runtime data. or in cachetime.
                     //var data = _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState")?? 
-                        var data = _sqLiteCache.GetLast(() => new FsDbHealthStateList(),
-                    config.ConfigId() + ".AllHealthState"
-                    );
+                    var data = _sqLiteCache.GetLast(() => new FsDbHealthStateList(),
+                        config.ConfigId() + ".AllHealthState"
+                        );
 
                     Logger.Debug($"GetNetiqFsDbHealthStateList - Get LastData: {config.ConfigId()}: {data?.Count} ");
                     return data;
@@ -183,7 +182,8 @@ namespace FsWeb.Repository
                         config.NumberOfRetry = 0;
                         config.CanConnect = true;
                         config.StatusOperationMessage = repo.RepoOperationStatus.Message
-                            + $"Cache Until: {config.CacheStatusTime.ToString("MM/dd HH:mm:ss")}\n"; 
+                                                        +
+                                                        $"Cache Until: {config.CacheStatusTime.ToString("MM/dd HH:mm:ss")}\n";
                         config.ExceptionMessage =
                             repo.RepoOperationStatus.ExceptionMessage.Add(
                                 repo.RepoOperationStatus.ExceptionInnerMessage);
@@ -211,7 +211,6 @@ namespace FsWeb.Repository
             }
             catch (Exception exp)
             {
-
                 config.CacheStatusTime = DateTime.Now.AddSeconds(20);
                 config.LastUpdateTime = DateTime.Now;
                 config.NumberOfStatus = 0;
@@ -253,30 +252,28 @@ namespace FsWeb.Repository
             try
             {
                 await Task.Run(() => Parallel.ForEach(allConnectors,
-               //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
-               c =>
-               {
-                    //update Runtime data.
-                    //Logger.Debug($"UpdateAllNetIqHealthStateAsync: {c.ConfigId()}");
-                    var returnData = GetNetiqFsDbHealthStateList(c);
-                   if (returnData != null && returnData.Any())
-                   {
-                       _cacheData.GetOrUpdateRuntimeData(() => returnData,
-                           c.ConfigId() + ".AllHealthState");
+                    //new ParallelOptions { MaxDegreeOfParallelism = MaxParallel },
+                    c =>
+                    {
+                        //update Runtime data.
+                        //Logger.Debug($"UpdateAllNetIqHealthStateAsync: {c.ConfigId()}");
+                        var returnData = GetNetiqFsDbHealthStateList(c);
+                        if (returnData != null && returnData.Any())
+                        {
+                            _cacheData.GetOrUpdateRuntimeData(() => returnData,
+                                c.ConfigId() + ".AllHealthState");
 
-                       SaveFsDbHealthStateSqLite(c.ConfigId(),
-                           c.CacheRepoTime(),
-                           returnData
-                           );
-                   }
-               }));
+                            SaveFsDbHealthStateSqLite(c.ConfigId(),
+                                c.CacheRepoTime(),
+                                returnData
+                                );
+                        }
+                    }));
             }
             catch (Exception exp)
             {
-                
                 Logger.Error("UpdateAllNetIqHealthStateAsync: error", exp);
             }
-           
         }
     }
 }

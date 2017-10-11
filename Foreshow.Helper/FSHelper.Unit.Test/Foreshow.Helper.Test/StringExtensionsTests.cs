@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
 using Foreshow.Helper;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
  // --------------------------------------------------------------------------------------------------------------------
@@ -184,6 +185,104 @@ namespace Foreshow.Helper.Tests
             Console.WriteLine($"{test} :  {test.ToDefaultToUtf8()}: {test.ToUtf8()}");
             Console.WriteLine($"Default: {test.ToUtf8ToDefault()}");
 
+        }
+
+        [TestMethod]
+        public void CheckEncodeTest()
+        {
+            var big5 = Encoding.GetEncoding("big5");
+            var utf8 = Encoding.GetEncoding("utf-8");
+
+            Console.WriteLine($"UTF8Encoding.Default = {UTF8Encoding.Default} , Encoding.UTF8 = {Encoding.UTF8} ");
+
+            Console.WriteLine($"Encoding.GetEncoding.big5 = {big5} , Encoding.GetEncoding.UTF8 = {utf8} ");
+
+
+            Console.WriteLine("Big5 Reading");
+            Big5Test(File.ReadAllText("big5.txt"));
+
+            Console.WriteLine("Big5 Reading as UTF8");
+            Big5Test(File.ReadAllText("big5.txt", Encoding.UTF8));
+
+            Console.WriteLine("Big5 Reading as Default");
+            Big5Test(File.ReadAllText("big5.txt",Encoding.Default));
+
+
+            Console.WriteLine("Ansii Reading");
+            Big5Test(File.ReadAllText("Ansii.txt"));
+
+
+            var unicodetest = File.ReadAllText("utf8.txt");
+            Console.WriteLine($"unicodetest = {unicodetest}");
+
+            var encoder = new UTF8Encoding();
+            Console.WriteLine($"unicodetest Utf8Encoding: {encoder.GetString(Encoding.UTF8.GetBytes(unicodetest))}"); ;
+
+
+        }
+
+        private void Big5Test(string big5test)
+        {
+            var regex = Regex.Matches(big5test, "�");
+            Console.WriteLine($"{big5test}: number of match {regex.Count}");
+            
+            Big5Utf8EncodingPrint(big5test);
+            Big5Utf8EncodeGetPrint(big5test);
+            Big5DefaultEncodePrint(big5test);
+
+            Console.WriteLine("Using big5ConvertUtf8");
+            Console.WriteLine(Big5toUtf8Convert(big5test) );
+        }
+
+        private void Big5Utf8EncodingPrint(string big5test)
+        {
+            Console.WriteLine("Using UTF8Encoding..");
+            var encoder = new UTF8Encoding();
+
+            Console.WriteLine($"big5test test = {big5test}");
+            Console.WriteLine($"big5test Encoding.UTF8: {encoder.GetString(Encoding.UTF8.GetBytes(big5test))}");
+            Console.WriteLine($"big5test Encoding.Default: {encoder.GetString(Encoding.Default.GetBytes(big5test))}");
+            Console.WriteLine($"big5test Encoding.BigEndianUnicode: {encoder.GetString(Encoding.BigEndianUnicode.GetBytes(big5test))}");
+            Console.WriteLine($"big5test Encoding.ASCII: {encoder.GetString(Encoding.ASCII.GetBytes(big5test))}");
+
+            
+        }
+
+
+        private void Big5Utf8EncodeGetPrint(string big5test)
+        {
+            Console.WriteLine("Using Encode.UTF8.GetString");
+            
+            Console.WriteLine($"Encoding.UTF8.GetString(Encoding.UTF8.GetBytes(): {Encoding.UTF8.GetString(Encoding.UTF8.GetBytes(big5test))}");
+            Console.WriteLine($"Encoding.UTF8.GetString(Encoding.Default.GetBytes(): {Encoding.UTF8.GetString(Encoding.Default.GetBytes(big5test))}");
+
+
+
+            Console.WriteLine($"Encoding.UTF8.GetString(Convert->Encoding.Default.GetBytes(): {Encoding.UTF8.GetString(Encoding.Convert(Encoding.Default, Encoding.UTF8, Encoding.Default.GetBytes(big5test)))}");
+        }
+
+        private void Big5DefaultEncodePrint(string big5test)
+        {
+
+            Console.WriteLine("Using Encode.Default.GetString");
+            Console.WriteLine($"Encoding.Default.GetString(Encoding.Default.GetBytes(): {Encoding.Default.GetString(Encoding.Default.GetBytes(big5test))}");
+        }
+
+        public string Big5toUtf8Convert(string big5String)
+        {
+            Encoding big5 = Encoding.GetEncoding("big5");
+            Encoding utf8 = Encoding.GetEncoding("utf-8");
+
+            // convert string to bytes
+            byte[] big5Bytes = big5.GetBytes(big5String);
+
+            // convert encoding from big5 to utf8
+            byte[] utf8Bytes = Encoding.Convert(big5, utf8, big5Bytes);
+
+            char[] utf8Chars = new char[utf8.GetCharCount(utf8Bytes, 0, utf8Bytes.Length)];
+            utf8.GetChars(utf8Bytes, 0, utf8Bytes.Length, utf8Chars, 0);
+            
+            return new string(utf8Chars);
         }
     }
 }

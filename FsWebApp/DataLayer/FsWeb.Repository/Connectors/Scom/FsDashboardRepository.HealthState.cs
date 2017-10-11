@@ -26,8 +26,8 @@ namespace FsWeb.Repository
 
         public async Task<FsDbHealthStateList> GetAllScomHealthStateAsync(CancellationToken ct)
         {
-            var healthStateList = new FsDbHealthStateList();
-
+            //var healthStateList = new FsDbHealthStateList();
+            var resultBag = new ConcurrentBag<FsDbHealthState>();
             try
             {
                 var allConnectors = _webAppRepo
@@ -45,10 +45,11 @@ namespace FsWeb.Repository
                         var data = GetScomHealthStateFromRuntime(c) ?? new FsDbHealthStateList();
                         //Logger.Debug(
                         //    $"GetAllScomHealthStateAsync: {c.ScomDbDataSource}: {c.ScomDbDatabase} Get: {data.Count}");
-                        lock (healthStateList)
-                        {
-                            healthStateList.AddRange(data);
-                        }
+                        data.AsParallel().ForAll(i => resultBag.Add(i));
+                        //lock (healthStateList)
+                        //{
+                        //    healthStateList.AddRange(data);
+                        //}
                     }), ct);
                     //ct.ThrowIfCancellationRequested();
                 }
@@ -56,14 +57,15 @@ namespace FsWeb.Repository
                 {
                     Logger.Error("GetAllScomHealthStateAsync: Error", exp);
                 }
-                
-                return healthStateList;
+
+                //return healthStateList;
+                return new FsDbHealthStateList(resultBag.ToList());
             }
             catch (Exception exp)
             {
                 Logger.Error("GetAllScomHealthStateAsync: error", exp);
             }
-            return healthStateList;
+            return new FsDbHealthStateList();
         }
 
         private FsDbHealthStateList GetScomHealthStateFromRuntime(ScomConnectorConfiguration config)

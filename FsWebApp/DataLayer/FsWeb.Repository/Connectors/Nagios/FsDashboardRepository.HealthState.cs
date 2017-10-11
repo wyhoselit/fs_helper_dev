@@ -19,7 +19,9 @@ namespace FsWeb.Repository
             new ConcurrentDictionary<string, bool>();
         public async Task<FsDbHealthStateList> GetAllNagiosHealthStateAsync()
         {
-            var healthStateList = new FsDbHealthStateList();
+            //https://stackoverflow.com/questions/8001748/parallel-foreach-with-adding-to-list
+            //var healthStateList = new FsDbHealthStateList();
+            var healthStateBag = new ConcurrentBag<FsDbHealthState>();
             var allConnectors = _webAppRepo
                 .GetAllNagiosConfigs()
                 .Where(w => w.Active
@@ -33,19 +35,21 @@ namespace FsWeb.Repository
                 c =>
                 {
                     var data = GetNagiosHealthStateFromRuntime(c) ?? new FsDbHealthStateList();
-                    lock (healthStateList)
-                    {
-                        healthStateList.AddRange(data);
-                    }
+                    data.AsParallel().ForAll(i => healthStateBag.Add(i));
+                    //lock (healthStateList)
+                    //{
+                    //    healthStateList.AddRange(data);
+                    //}
                 }));
             }
             catch (Exception exp)
             {
                 Logger.Error("GetAllNagiosHealthStateAsync: Error", exp);
             }
-            
 
-            return healthStateList;
+
+            //return healthStateList;
+            return new FsDbHealthStateList(healthStateBag.ToList()) ;
         }
 
         private FsDbHealthStateList GetNagiosHealthStateFromRuntime(NagiosConnectorConfiguration config)

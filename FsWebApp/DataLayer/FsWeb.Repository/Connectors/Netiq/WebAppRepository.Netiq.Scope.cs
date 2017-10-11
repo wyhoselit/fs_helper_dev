@@ -98,13 +98,13 @@ namespace FsWeb.Repository
                     }
                     );
                     
-                    return _allNetiqConnectorConfigurations;
+                    return _allNetiqConnectorConfigurations.Select(s => s.Value).ToList();
                 }
             }
             catch (Exception ex)
             {
                 Logger.Error("GetAllNetiqConnectorConfigurationsScope Error: ".Add(ex.Message), ex);
-                return _allNetiqConnectorConfigurations;
+                return _allNetiqConnectorConfigurations.Select(s => s.Value).ToList();
             }
         }
 

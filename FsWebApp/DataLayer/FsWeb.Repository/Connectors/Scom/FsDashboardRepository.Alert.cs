@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
@@ -14,7 +15,8 @@ namespace FsWeb.Repository
     {
         public async Task<FsDbAlertList> GetAllScomAlertAsync()
         {
-            var dataList = new FsDbAlertList();
+            //var dataList = new FsDbAlertList();
+            var resultBag = new ConcurrentBag<FsDbAlert>();
             var allConnectors = _webAppRepo
                 .GetAllScomConnectorConfigurations()
                 .Where(w => w.Active
@@ -28,11 +30,12 @@ namespace FsWeb.Repository
                 c =>
                 {
                     var data = GetScomAlertFromSqLite(c);
-                    lock (dataList)
-                    {
-                        if (data != null)
-                            dataList.AddRange(data);
-                    }
+                    data.AsParallel().ForAll(i => resultBag.Add(i));
+                    //lock (dataList)
+                    //{
+                    //    if (data != null)
+                    //        dataList.AddRange(data);
+                    //}
                 }));
 
             }
@@ -40,8 +43,9 @@ namespace FsWeb.Repository
             {
                 Logger.Error("GetAllScomAlertAsync: Error", exp);
             }
-            
-            return dataList;
+
+            //return dataList;
+            return new FsDbAlertList(resultBag.ToList());
         }
 
         private FsDbAlertList GetScomAlertFromSqLite(ScomConnectorConfiguration config)
