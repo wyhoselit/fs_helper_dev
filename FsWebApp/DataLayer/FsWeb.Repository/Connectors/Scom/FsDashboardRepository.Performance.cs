@@ -19,7 +19,8 @@ namespace FsWeb.Repository
 
         public async Task<FsDbPerformanceList> GetAllScomPerformanceAsync()
         {
-            var perfList = new FsDbPerformanceList();
+            //var perfList = new FsDbPerformanceList();
+            var resultBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
                 .GetAllScomConnectorConfigurations()
                 .Where(w => w.Active
@@ -33,10 +34,11 @@ namespace FsWeb.Repository
                c =>
                {
                    var data = GetScomPerformanceFromRuntime(c) ?? new FsDbPerformanceList();
-                   lock (perfList)
-                   {
-                       perfList.AddRange(data);
-                   }
+                   data.AsParallel().ForAll(i => resultBag.Add(i));
+                   //lock (perfList)
+                   //{
+                   //    perfList.AddRange(data);
+                   //}
                }));
 
             }
@@ -44,8 +46,9 @@ namespace FsWeb.Repository
             {
                 Logger.Error("GetAllScomPerformanceAsync: Error", exp);
             }
-           
-            return perfList;
+
+            //return perfList;
+            return new FsDbPerformanceList(resultBag.ToArray());
         }
 
         private FsDbPerformanceList GetScomPerformanceFromRuntime(ScomConnectorConfiguration config)

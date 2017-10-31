@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -6,6 +7,7 @@ using System.Linq;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsWeb.Models;
+using FsWeb.Models.ViewModels;
 using FsWeb.Repository.Nagios.Helpers;
 using FSHelper.Nagios.Repository;
 
@@ -18,24 +20,30 @@ namespace FsWeb.Repository
 
     public partial class WebAppRepository
     {
-        private readonly List<NagiosConnectorConfiguration> _allNagiosConnectorConfigurations =
-            new List<NagiosConnectorConfiguration>();
+        //private readonly List<NagiosConnectorConfiguration> _allNagiosConnectorConfigurations = new List<NagiosConnectorConfiguration>();
+        private readonly ConcurrentDictionary<int, NagiosConnectorConfiguration> _allNagiosConnectorConfigurations =
+            new ConcurrentDictionary<int, NagiosConnectorConfiguration>();
 
-        public NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config, bool fromDb = false, bool resetError = false)
+        public NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config,
+            bool fromDb = false, bool resetError = false)
         {
             try
             {
-                lock (_allNagiosConnectorConfigurations)
-                {
-                    var toUpdate = _allNagiosConnectorConfigurations
-                        .SingleOrDefault(s => s.Id == config.Id);
-                    if (toUpdate == null)
+                //lock (_allNagiosConnectorConfigurations)
+                //{
+                NagiosConnectorConfiguration toUpdate = new NagiosConnectorConfigView();
+
+                _allNagiosConnectorConfigurations.TryGetValue(config.Id, out toUpdate);
+
+                //.SingleOrDefault(s => s.Id == config.Id);
+                if (toUpdate == null)
                     {
-                        _allNagiosConnectorConfigurations.Add(config);
+                        _allNagiosConnectorConfigurations.GetOrAdd(config.Id, config);
                     }
                     else
                     {
-                        if (fromDb)
+
+                    if (fromDb)
                         {
                             toUpdate.MysqlServer = config.MysqlServer;
                             toUpdate.MysqlPort = config.MysqlPort;
@@ -45,7 +53,7 @@ namespace FsWeb.Repository
                             toUpdate.CacheDatabaseMinute = config.CacheDatabaseMinute;
                             toUpdate.CollectHealthState = config.CollectHealthState;
                             toUpdate.CollectPerformance = config.CollectPerformance;
-                            if(resetError)
+                            if (resetError)
                             {
                                 toUpdate.LastUpdateTime = config.LastUpdateTime;
                                 Logger.Debug("UpdateAllConfigurationInMemory: Nagios - Reset Error.");
@@ -53,21 +61,19 @@ namespace FsWeb.Repository
                                 toUpdate.Message = string.Empty;
                                 toUpdate.ExceptionMessage = string.Empty;
                             }
-                            
                         }
                         else
                         {
                             toUpdate.CopyPropertiesFrom(config);
                         }
                     }
-                }
+                //}
             }
             catch (Exception exp)
             {
                 Logger.Error("UpdateAllConfigurationInMemory: Nagios Error", exp);
             }
-            return _allNagiosConnectorConfigurations
-                .SingleOrDefault(s => s.Id == config.Id)
+            return _allNagiosConnectorConfigurations[config.Id]
                    ?? new NagiosConnectorConfiguration();
         }
 
@@ -90,7 +96,7 @@ namespace FsWeb.Repository
                             OperationStatus.CreateFromException("Not Found Existing Config for id: ".Add(saveConfig.Id),
                                 new NullReferenceException("No Existing Config."));
                     }
-                    
+
                     if (existingConfig.MysqlPassword != saveConfig.MysqlPassword)
                     {
                         //password changed.
@@ -112,7 +118,7 @@ namespace FsWeb.Repository
 
                         opStatus.RecordsAffected = DataContext.SaveChanges();
                     }
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig,fromDb: true,resetError: true);
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
                     if (opStatus.RecordsAffected > 0)
                     {
                         return opStatus;
@@ -133,7 +139,7 @@ namespace FsWeb.Repository
                     saveConfig.NumberOfRetry = 0;
                     saveConfig.Message = "";
                     saveConfig.ExceptionMessage = "";
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
                     return opStatus;
                 }
                 opStatus.Status = false;
@@ -153,25 +159,27 @@ namespace FsWeb.Repository
             try
             {
                 if (DataContext.Database.Connection.State != ConnectionState.Open
-                     && DataContext.Database.Connection.State != ConnectionState.Connecting)
+                    && DataContext.Database.Connection.State != ConnectionState.Connecting)
                 {
                     DataContext.Database.Connection.Open();
                 }
                 //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
                 //{
-                    var query = DataContext.NagiosConfigurations;
-                    query.ToList()
-                        .ForEach(x => {
-                            //update only db data.
-                            UpdateAllConfigurationInMemory(x, true); }
-                        );
+                var query = DataContext.NagiosConfigurations;
+                query.ToList()
+                    .ForEach(x =>
+                    {
+                        //update only db data.
+                        UpdateAllConfigurationInMemory(x, true);
+                    }
+                    );
                 //}
-                return _allNagiosConnectorConfigurations;
+                return _allNagiosConnectorConfigurations.Select(s => s.Value).ToList();
             }
             catch (Exception exp)
             {
                 Logger.Error("GetAllNagiosConfigs Error: ", exp);
-                return _allNagiosConnectorConfigurations;
+                return _allNagiosConnectorConfigurations.Select(s => s.Value).ToList();
             }
         }
 
@@ -204,7 +212,7 @@ namespace FsWeb.Repository
                 var query = DataContext.NagiosConfigurations
                     .SingleOrDefault(q => q.Id == configId);
 
-                return UpdateAllConfigurationInMemory(query,true);
+                return UpdateAllConfigurationInMemory(query, true);
             }
             catch (Exception ex)
             {
@@ -243,14 +251,15 @@ namespace FsWeb.Repository
                     DataContext.NagiosConfigurations.Remove(existingConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-                lock (_allNagiosConnectorConfigurations)
-                {
-                    var itemRemove = _allNagiosConnectorConfigurations.SingleOrDefault(s => s.Id == existingConfig.Id);
-                    if (itemRemove.IsNotNull())
-                    {
-                        _allNagiosConnectorConfigurations.Remove(itemRemove);
-                    }
-                }
+                //lock (_allNagiosConnectorConfigurations)
+                //{
+                //var itemRemove = _allNagiosConnectorConfigurations.SingleOrDefault(s => s.Id == existingConfig.Id);
+                //if (itemRemove.IsNotNull())
+                //{
+                NagiosConnectorConfiguration ignored;
+                _allNagiosConnectorConfigurations.TryRemove(existingConfig.Id, out ignored);
+                //}
+                //}
 
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
@@ -272,7 +281,6 @@ namespace FsWeb.Repository
         {
             var repo = new NagiosRepository(config.ToNagiosConfiguration());
             return repo.DbConnectionStatus;
-            
         }
 
         public OperationStatus GetNagiosConfigConnectionState(int configId)
@@ -280,8 +288,6 @@ namespace FsWeb.Repository
             var opStatus = new OperationStatus {Status = true};
             try
             {
-
-                
                 if (configId.IsNull() || configId < 1)
                 {
                     opStatus.Status = false;
@@ -289,7 +295,7 @@ namespace FsWeb.Repository
                     return opStatus;
                 }
                 var config = GetAllNagiosConfigs().SingleOrDefault(s => s.Id == configId);
-                
+
                 if (config.IsNull())
                 {
                     return OperationStatus.CreateFromException("Cannot get Data for id:" + configId,
@@ -302,7 +308,7 @@ namespace FsWeb.Repository
                     });
 
                 var repo = new NagiosRepository(config.ToNagiosConfiguration());
-                
+
                 var dbStatus = repo.GetDatabaseStatus;
                 if (!dbStatus.Status)
                 {
@@ -324,7 +330,7 @@ namespace FsWeb.Repository
                     configStatus.NumberOfStatus = data.StatusCount;
                     configStatus.NumberOfPerformance = data.PerformanceCount;
                 }
-                UpdateAllConfigurationInMemory(configStatus,true);
+                UpdateAllConfigurationInMemory(configStatus, true);
                 return dbStatus;
             }
             catch (Exception exp)
@@ -335,8 +341,9 @@ namespace FsWeb.Repository
 
         public NagiosConnectorConfiguration GetConfigurationInMemory(NagiosConnectorConfiguration config)
         {
-            return _allNagiosConnectorConfigurations
-                .SingleOrDefault(w => w.Id == config.Id)
+            NagiosConnectorConfiguration memConfig;
+            _allNagiosConnectorConfigurations.TryGetValue(config.Id, out memConfig);
+            return memConfig
                    ?? config;
         }
     }

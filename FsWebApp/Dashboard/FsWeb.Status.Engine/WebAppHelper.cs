@@ -211,7 +211,6 @@ namespace FsWeb.Status.Engine
                 object[,] resultArray = null;
                 object[] result1DArray = null;
 
-
                 foreach (var valueKey in statusUrl.GetProperty().Split(","))
                 {
                     //Logger.Error($"GetData: statusUrl.GetProperty(): <{valueKey}>");
@@ -235,9 +234,10 @@ namespace FsWeb.Status.Engine
                     }
                     else
                     {
-                        getValue.Status = false;
+                        //getValue.Status = false;
+                        //fill empty array;
+                        resultArray = new object[0, 0];
                         Logger.WarnFormat("GetData: result.Data: {0}", result.Data);
-
                         Logger.WarnFormat("GetData: {0}: key:{1} not Found\n{2}",
                             statusUrl.GetRequestId(),
                             valueKey,

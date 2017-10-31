@@ -48,7 +48,7 @@ namespace FsWeb.WebApp.Core
             get { return new DiagnosticsConfiguration {Password = "97417849"}; }
         }
 
-#if DEBUG
+//#if DEBUG
         protected override NancyInternalConfiguration InternalConfiguration
         {
             get
@@ -59,7 +59,7 @@ namespace FsWeb.WebApp.Core
                 return base.InternalConfiguration;
             }
         }
-#endif
+//#endif
 
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {

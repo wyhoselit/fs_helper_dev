@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -16,19 +17,20 @@ namespace FsWeb.Repository
 
     public partial class WebAppRepository
     {
-        private List<ScomConnectorConfiguration> _allScomConnectorConfigurations = new List<ScomConnectorConfiguration>();
+        //private List<ScomConnectorConfiguration> _allScomConnectorConfigurations = new List<ScomConnectorConfiguration>();
+        private ConcurrentDictionary<int, ScomConnectorConfiguration> _allScomConnectorConfigurations = new ConcurrentDictionary<int, ScomConnectorConfiguration>();
 
         public ScomConnectorConfiguration UpdateAllConfigurationInMemory(ScomConnectorConfiguration config, bool fromDb=false, bool resetError = false)
         {
             try
             {
-                lock (_allScomConnectorConfigurations)
-                {
-                    var toUpdate = _allScomConnectorConfigurations
-                        .SingleOrDefault(s => s.Id == config.Id);
+                //lock (_allScomConnectorConfigurations)
+                //{
+                ScomConnectorConfiguration toUpdate;
+                 _allScomConnectorConfigurations.TryGetValue(config.Id, out toUpdate);
                     if (toUpdate == null)
                     {
-                        _allScomConnectorConfigurations.Add(config);
+                        _allScomConnectorConfigurations.GetOrAdd(config.Id, config);
                     }
                     else
                     {
@@ -63,14 +65,13 @@ namespace FsWeb.Repository
                         }
                        
                     }
-                }
+                //}
             }
             catch (Exception exp)
             {
                 Logger.Error("UpdateAllConfigurationInMemory: SCOM Error", exp);
             }
-            return _allScomConnectorConfigurations
-                .SingleOrDefault(s => s.Id == config.Id) ?? new ScomConnectorConfiguration();
+            return _allScomConnectorConfigurations[config.Id] ?? new ScomConnectorConfiguration();
         }
 
         public OperationStatus SaveScomConnectorConfig(ScomConnectorConfiguration saveConfig)
@@ -162,7 +163,7 @@ namespace FsWeb.Repository
                     .ForEach(x => { UpdateAllConfigurationInMemory(x,true); }
                         );
 
-                return _allScomConnectorConfigurations;
+                return _allScomConnectorConfigurations.Select(s => s.Value).ToList();
             }
             catch (Exception ex)
             {
@@ -172,7 +173,7 @@ namespace FsWeb.Repository
                 //於 System.Data.Entity.Core.Objects.ObjectContext.EnsureContextIsEnlistedInCurrentTransaction [T](Transaction currentTransaction, Func`1 openConnection, T defaultValue)
 
                 Logger.Error("GetAllScomConnectorConfig Error: ".Add(ex.Message), ex);
-                return _allScomConnectorConfigurations;
+                return _allScomConnectorConfigurations.Select(s => s.Value).ToList();
             }
         }
 
@@ -209,14 +210,16 @@ namespace FsWeb.Repository
                     DataContext.ScomConnectorConfigurations.Remove(existingConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-                lock (_allScomConnectorConfigurations)
-                {
-                    var itemRemove = _allScomConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id);
-                    if (itemRemove.IsNotNull())
-                    {
-                        _allScomConnectorConfigurations.Remove(itemRemove);
-                    }
-                }
+                ScomConnectorConfiguration ignored;
+                _allScomConnectorConfigurations.TryRemove(config.Id,out ignored);
+                //lock (_allScomConnectorConfigurations)
+                //{
+                //    var itemRemove = _allScomConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id);
+                //    if (itemRemove.IsNotNull())
+                //    {
+                //        _allScomConnectorConfigurations.Remove(itemRemove);
+                //    }
+                //}
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
                 {
@@ -246,8 +249,9 @@ namespace FsWeb.Repository
 
         public ScomConnectorConfiguration GetConfigurationInMemory(ScomConnectorConfiguration config)
         {
-            return _allScomConnectorConfigurations
-                .SingleOrDefault(w => w.Id == config.Id)
+            ScomConnectorConfiguration memConfig;
+            _allScomConnectorConfigurations.TryGetValue(config.Id,out memConfig);
+            return memConfig
                    ?? config;
         }
     }

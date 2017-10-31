@@ -40,6 +40,10 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 .Take(requestConfig.PageSize)
                 .ApplyColor(requestConfig)
                 ;
+            //set alert state to first value state. after sort and 
+            var topValue = analysisView.PerformanceView.First();
+            analysisView.AlertState = topValue.AlertState;
+            analysisView.AlertStateColor = topValue.AlertStateColor;
 
             if (requestConfig.Fields.IsNotNull())
             {

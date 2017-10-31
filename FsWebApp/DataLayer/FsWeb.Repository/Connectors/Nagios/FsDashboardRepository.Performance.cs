@@ -19,7 +19,8 @@ namespace FsWeb.Repository
 
         public async Task<FsDbPerformanceList> GetAllNagiosPerformanceAsync()
         {
-            var perfList = new FsDbPerformanceList();
+            //var perfList = new FsDbPerformanceList();
+            var perfBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
                 .GetAllNagiosConfigs()
                 .Where(w => w.Active
@@ -33,10 +34,11 @@ namespace FsWeb.Repository
                 c =>
                 {
                     var data = GetNagiosPerformanceFromRuntime(c) ?? new FsDbPerformanceList();
-                    lock (perfList)
-                    {
-                        perfList.AddRange(data);
-                    }
+                    data.AsParallel().ForAll(i => perfBag.Add(i));
+                    //lock (perfList)
+                    //{
+                    //    perfList.AddRange(data);
+                    //}
                 }));
 
             }
@@ -44,8 +46,9 @@ namespace FsWeb.Repository
             {
                 Logger.Error("GetAllNagiosPerformanceAsync: Error", exp);
             }
-            
-            return perfList;
+
+            //return perfList;
+            return new FsDbPerformanceList(perfBag.ToList());
         }
 
         private FsDbPerformanceList GetNagiosPerformanceFromRuntime(NagiosConnectorConfiguration config)

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -59,8 +60,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
 
                 lock (perfData)
                 {
-                    ;
-
+                    
                     perfData.AddRange(
                         _cacheData.GetOrSet(() =>
                     {
@@ -166,7 +166,8 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                             },
                             $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
                             TimeSpan.FromSeconds(20)
-                            );
+                            )
+                            .CreateSerializedCopy();
                 analysisView.Title = requestConfig.Title;
 
                 if (!analysisView.PerformanceView.Any())
@@ -247,7 +248,8 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                             },
                             $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
                             TimeSpan.FromSeconds(20)
-                            );
+                            )
+                            .CreateSerializedCopy();
                 
                 analysisView.Title = requestConfig.Title;
 
@@ -341,7 +343,8 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                     return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter);
                 },
                             $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
-                            TimeSpan.FromSeconds(20));
+                            TimeSpan.FromSeconds(20))
+                            .CreateSerializedCopy();
                 
 
                 if (!analysisView.FsGroupByViews.Any())
@@ -394,7 +397,8 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                     return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter);
                 },
                             $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
-                            TimeSpan.FromSeconds(20));
+                            TimeSpan.FromSeconds(20))
+                            .CreateSerializedCopy();
 
                 if (!analysisView.FsGroupByViews.Any())
                 {

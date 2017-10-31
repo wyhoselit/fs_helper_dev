@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -16,8 +17,9 @@ namespace FsWeb.Repository
 
     public partial class WebAppRepository
     {
-        private readonly List<NetiqConnectorConfiguration> _allNetiqConnectorConfigurations =
-            new List<NetiqConnectorConfiguration>();
+        //private readonly List<NetiqConnectorConfiguration> _allNetiqConnectorConfigurations =
+        //    new List<NetiqConnectorConfiguration>();
+        private readonly ConcurrentDictionary<int, NetiqConnectorConfiguration> _allNetiqConnectorConfigurations = new ConcurrentDictionary<int, NetiqConnectorConfiguration>();
 
         public NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config,
             bool fromDb = false, bool resetError = false)
@@ -33,17 +35,19 @@ namespace FsWeb.Repository
                 //        _allNetiqConnectorConfigurations.AddRange(query);
                 //    }
                 //}
-                lock (_allNetiqConnectorConfigurations)
-                {
-                    //Logger.Debug($"UpdateAllConfigurationInMemory: Netiq fromDb : {fromDb}");
+                //lock (_allNetiqConnectorConfigurations)
+                //{
+                //Logger.Debug($"UpdateAllConfigurationInMemory: Netiq fromDb : {fromDb}");
 
-                    //http://stackoverflow.com/questions/14729239/i-have-list-of-objects-how-update-only-single-item-using-linq-in-c-which-has-p
-                    var toUpdate = _allNetiqConnectorConfigurations
-                        .SingleOrDefault(s => s.Id == config.Id);
+                //http://stackoverflow.com/questions/14729239/i-have-list-of-objects-how-update-only-single-item-using-linq-in-c-which-has-p
+                NetiqConnectorConfiguration toUpdate;
+
+                 _allNetiqConnectorConfigurations.TryGetValue(config.Id,out toUpdate);
+                        //.SingleOrDefault(s => s.Id == config.Id);
                     if (toUpdate == null)
                     {
                         //Logger.Debug($"UpdateAllConfigurationInMemory: A{config.ToJson()}");
-                        _allNetiqConnectorConfigurations.Add(config);
+                        _allNetiqConnectorConfigurations.GetOrAdd(config.Id, config);
                     }
                     else
                     {
@@ -77,7 +81,7 @@ namespace FsWeb.Repository
                             toUpdate.CopyPropertiesFrom(config);
                         }
                     }
-                }
+                //}
             }
             catch (Exception exp)
             {
@@ -87,8 +91,8 @@ namespace FsWeb.Repository
             //Logger.Debug(
             //                 $"UpdateAllConfigurationInMemory: After update: {_allNetiqConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id).ToJson()}");
 
-            return _allNetiqConnectorConfigurations
-                .SingleOrDefault(s => s.Id == config.Id) ?? new NetiqConnectorConfiguration();
+            return _allNetiqConnectorConfigurations[config.Id] ?? new NetiqConnectorConfiguration();
+            //.SingleOrDefault(s => s.Id == config.Id) ?? new NetiqConnectorConfiguration();
         }
 
         public OperationStatus SaveNetiqConnectorConfig(NetiqConnectorConfiguration saveConfig)
@@ -182,7 +186,7 @@ namespace FsWeb.Repository
 
 
                 //_allNetiqConnectorConfigurations = query.ToList();
-                return _allNetiqConnectorConfigurations;
+                return _allNetiqConnectorConfigurations.Select(s => s.Value).ToList();
             }
             catch (Exception ex)
             {
@@ -192,7 +196,7 @@ namespace FsWeb.Repository
                 //System.Data.Entity.Core.EntityException: The underlying provider failed on Open. --->System.InvalidOperationException: Connection was closed, statement was terminated
                 //  at System.Data.SQLite.SQLiteDataReader.CheckClosed()
                 Logger.Error("GetAllNetiqConnectorConfigurations Error: ".Add(ex.Message), ex);
-                return _allNetiqConnectorConfigurations;
+                return _allNetiqConnectorConfigurations.Select(s => s.Value).ToList();
             }
         }
 
@@ -231,14 +235,16 @@ namespace FsWeb.Repository
                     DataContext.NetiqConnectorConfigurations.Remove(existingConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-                lock (_allNetiqConnectorConfigurations)
-                {
-                    var itemRemove = _allNetiqConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id);
-                    if (itemRemove.IsNotNull())
-                    {
-                        _allNetiqConnectorConfigurations.Remove(itemRemove);
-                    }
-                }
+                NetiqConnectorConfiguration ignored;
+                _allNetiqConnectorConfigurations.TryRemove(config.Id, out ignored);
+                //lock (_allNetiqConnectorConfigurations)
+                //{
+                //    var itemRemove = _allNetiqConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id);
+                //    if (itemRemove.IsNotNull())
+                //    {
+                //        _allNetiqConnectorConfigurations.Remove(itemRemove);
+                //    }
+                //}
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
                 {
@@ -268,8 +274,11 @@ namespace FsWeb.Repository
 
         public NetiqConnectorConfiguration GetConfigurationInMemory(NetiqConnectorConfiguration config)
         {
-            return _allNetiqConnectorConfigurations
-                .SingleOrDefault(w => w.Id == config.Id)
+            NetiqConnectorConfiguration memConfig;
+
+            _allNetiqConnectorConfigurations.TryGetValue(config.Id, out memConfig);
+
+            return memConfig
                    ?? config;
         }
     }

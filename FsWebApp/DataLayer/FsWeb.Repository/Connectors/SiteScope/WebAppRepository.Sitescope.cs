@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
@@ -11,21 +12,21 @@ namespace FsWeb.Repository
 {
     public partial class WebAppRepository
     {
-        private readonly List<SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations =
-            new List<SitescopeConnectorConfiguration>();
-
+        //private readonly List<SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations =
+        //new List<SitescopeConnectorConfiguration>();
+        private readonly ConcurrentDictionary<int, SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations = new ConcurrentDictionary<int, SitescopeConnectorConfiguration>();
         public SitescopeConnectorConfiguration UpdateAllConfigurationInMemory(SitescopeConnectorConfiguration config,
             bool fromDb = false, bool resetError = false)
         {
             try
             {
-                lock (_allSitescopeConnectorConfigurations)
-                {
-                    var toUpdate = _allSitescopeConnectorConfigurations
-                        .SingleOrDefault(s => s.Id == config.Id);
+                //lock (_allSitescopeConnectorConfigurations)
+                //{
+                SitescopeConnectorConfiguration toUpdate;
+                 _allSitescopeConnectorConfigurations.TryGetValue(config.Id, out toUpdate);
                     if (toUpdate == null)
                     {
-                        _allSitescopeConnectorConfigurations.Add(config);
+                        _allSitescopeConnectorConfigurations.GetOrAdd(config.Id, config);
                     }
                     else
                     {
@@ -52,14 +53,13 @@ namespace FsWeb.Repository
                             toUpdate.CopyPropertiesFrom(config);
                         }
                     }
-                }
+                //}
             }
             catch (Exception exp)
             {
                 Logger.Error("UpdateAllConfigurationInMemory: Sitescope Error", exp);
             }
-            return _allSitescopeConnectorConfigurations
-                .SingleOrDefault(s => s.Id == config.Id) ?? new SitescopeConnectorConfiguration();
+            return _allSitescopeConnectorConfigurations[config.Id] ?? new SitescopeConnectorConfiguration();
         }
 
         public OperationStatus SaveSitescopeConnectorConfig(SitescopeConnectorConfiguration saveConfig)
@@ -154,7 +154,7 @@ namespace FsWeb.Repository
                     );
 
 
-                return _allSitescopeConnectorConfigurations;
+                return _allSitescopeConnectorConfigurations.Select(s => s.Value).ToList();
             }
             catch (Exception ex)
             {
@@ -164,7 +164,7 @@ namespace FsWeb.Repository
 //System.InvalidOperationException: Unexpected connection state. When using a wrapping provider ensure that the StateChange event is implemented on the wrapped DbConnection.
 //   at System.Data.Entity.Core.Objects.ObjectContext.EnsureContextIsEnlistedInCurrentTransaction [T](Transaction currentTransaction, Func`1 openConnection, T defaultValue)
                 Logger.Error("GetAllSitescopeConnectorConfigurations Error: ".Add(ex.Message), ex);
-                return _allSitescopeConnectorConfigurations;
+                return _allSitescopeConnectorConfigurations.Select(s => s.Value).ToList();
             }
         }
 
@@ -200,14 +200,16 @@ namespace FsWeb.Repository
                     DataContext.SitescopeConnectorConfigurations.Remove(existingConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                 }
-                lock (_allSitescopeConnectorConfigurations)
-                {
-                    var itemRemove = _allSitescopeConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id);
-                    if (itemRemove.IsNotNull())
-                    {
-                        _allSitescopeConnectorConfigurations.Remove(itemRemove);
-                    }
-                }
+                SitescopeConnectorConfiguration ignored;
+                _allSitescopeConnectorConfigurations.TryRemove(config.Id, out ignored);
+                //lock (_allSitescopeConnectorConfigurations)
+                //{
+                //    var itemRemove = _allSitescopeConnectorConfigurations.SingleOrDefault(s => s.Id == config.Id);
+                //    if (itemRemove.IsNotNull())
+                //    {
+                //        _allSitescopeConnectorConfigurations.Remove(itemRemove);
+                //    }
+                //}
                 opStatus.Data = existingConfig;
                 if (opStatus.RecordsAffected <= 0)
                 {
@@ -237,8 +239,9 @@ namespace FsWeb.Repository
 
         public SitescopeConnectorConfiguration GetConfigurationInMemory(SitescopeConnectorConfiguration config)
         {
-            return _allSitescopeConnectorConfigurations
-                .SingleOrDefault(w => w.Id == config.Id)
+            SitescopeConnectorConfiguration memConfig;
+            _allSitescopeConnectorConfigurations.TryGetValue(config.Id, out memConfig);
+            return memConfig
                    ?? config;
         }
     }
