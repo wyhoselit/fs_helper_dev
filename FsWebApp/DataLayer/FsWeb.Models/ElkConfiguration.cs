@@ -16,6 +16,7 @@ namespace FsWeb.Models
         public ElkConfiguration()
         {
             _serverUrl = "http://localhost:9200";
+            _active = false;
         }
         [Key]
         public int Id { get; set; }
@@ -38,7 +39,7 @@ namespace FsWeb.Models
             set { SetPropertyField("Password", ref _password, value); }
         }
 
-        private bool Active
+        public bool Active
         {
             get { return _active; }
             set { SetPropertyField("Active", ref _active, value); }

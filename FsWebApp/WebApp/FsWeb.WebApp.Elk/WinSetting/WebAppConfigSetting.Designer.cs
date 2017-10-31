@@ -243,7 +243,7 @@
             this.input_Port.Name = "input_Port";
             this.input_Port.Size = new System.Drawing.Size(456, 26);
             this.input_Port.TabIndex = 2;
-            this.helper_toolTips.SetToolTip(this.input_Port, "Default Port: 55555");
+            this.helper_toolTips.SetToolTip(this.input_Port, "Default Port: 50055");
             // 
             // label2
             // 

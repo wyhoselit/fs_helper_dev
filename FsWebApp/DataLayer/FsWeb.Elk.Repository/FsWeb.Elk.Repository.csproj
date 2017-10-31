@@ -89,12 +89,14 @@
   <ItemGroup>
     <Compile Include="Configuration\Elk\IWebAppElkRepository.Elk.cs" />
     <Compile Include="Configuration\Elk\WebAppElkRepository.Elk.cs" />
+    <Compile Include="IWebAppRepository.Config.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="sqLite\Helper\WebAppDbContextHelper.cs" />
     <Compile Include="sqLite\Helper\WebAppDbContextMigrate.cs" />
     <Compile Include="sqLite\Helper\WebAppElkRepositoryInitializer.cs" />
     <Compile Include="sqLite\WebAppDbContext.cs" />
     <Compile Include="sqLite\WebAppElkRepository.Sqlite.cs" />
+    <Compile Include="WebAppElkRepository.Config.cs" />
     <Compile Include="WebAppElkRepository.Core.cs" />
     <Compile Include="WebAppElkRepository.cs" />
   </ItemGroup>

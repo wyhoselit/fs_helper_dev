@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
-using Foreshow.Helper.Repository.Entity;
+using FsWeb.Elk.Repository;
 using FsWeb.Repository;
 using FsWeb.WebApp.Core;
 using FsWeb.WebApp.Helpers;
@@ -26,8 +26,8 @@ namespace FsWeb.WebApp.Elk.Core
     public class Bootstrapper : DefaultNancyBootstrapper
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private AmbientDbContextLocator _ambientDbContextLocator = new AmbientDbContextLocator();
-        private DbContextScopeFactory _dbContextScopyFactory = new DbContextScopeFactory();
+        //private AmbientDbContextLocator _ambientDbContextLocator = new AmbientDbContextLocator();
+        //private DbContextScopeFactory _dbContextScopyFactory = new DbContextScopeFactory();
         // The bootstrapper enables you to reconfigure the composition of the framework,
         // by overriding the various methods and properties.
         // For more information https://github.com/NancyFx/Nancy/wiki/Bootstrapper
@@ -35,7 +35,7 @@ namespace FsWeb.WebApp.Elk.Core
         //http://www.philliphaydon.com/category/nancyfx/
         //http://simoncropp.com/embeddingviewsasresourcesinnancyfx
         //http://colinmackay.scot/2013/05/02/configuring-the-nancy-to-use-views-in-a-separate-assembly/
-
+        // todo FSDbRepo
         private IFsDashboardRepository _fsdbRepo;
 
         protected override IRootPathProvider RootPathProvider
@@ -49,7 +49,7 @@ namespace FsWeb.WebApp.Elk.Core
             get { return new DiagnosticsConfiguration {Password = "97417849"}; }
         }
 
-#if DEBUG
+//#if DEBUG
         protected override NancyInternalConfiguration InternalConfiguration
         {
             get
@@ -60,7 +60,8 @@ namespace FsWeb.WebApp.Elk.Core
                 return base.InternalConfiguration;
             }
         }
-#endif
+
+//#endif
 
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
         {
@@ -107,7 +108,8 @@ namespace FsWeb.WebApp.Elk.Core
                 if (!ctx.Response.Headers.ContainsKey("Cache-Control"))
                     ctx.Response.Headers.Add("Cache-Control", "no-store");
             };
-            _fsdbRepo.StartUpdateCache();
+            // todo FSDbRepo
+            //_fsdbRepo.StartUpdateCache();
 
 
             //StaticConfiguration.EnableRequestTracing = true;
@@ -204,9 +206,11 @@ namespace FsWeb.WebApp.Elk.Core
             base.ConfigureApplicationContainer(container);
 
 
+            var webAppElkRepo = new WebAppElkRepository(NancyConfigHelper.GetWebAppDbPath);
             var webAppRepo = new WebAppRepository(NancyConfigHelper.GetWebAppDbPath);
             _fsdbRepo = new FsDashboardRepository(webAppRepo);
             //_fsdbRepo.CleanCache();
+            container.Register<IWebAppElkRepository>((c, p) => webAppElkRepo);
             container.Register<IWebAppRepository>((c, p) => webAppRepo);
             container.Register((c, p) => _fsdbRepo);
 

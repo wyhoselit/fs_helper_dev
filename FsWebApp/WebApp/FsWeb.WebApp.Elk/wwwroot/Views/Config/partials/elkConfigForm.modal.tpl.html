@@ -1,0 +1,14 @@
+﻿<form role="form" novalidate name="elkConfigForm" ng-submit="vm.addConfig()">
+    <div class="modal-inner-content">
+        {{vm.title}} - {{vm.id}}
+        <div class="box-body"
+             ng-init="ngvm = vm.elkConfigUpdate;"
+             ng-include="'/views/config/partials/elkConfigform.tpl.html'">
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-success" ng-disabled="elkConfigForm.$invalid" >Save changes</button>
+
+    </div>
+    <div class="modal-footer">
+    </div>
+</form>

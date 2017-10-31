@@ -40,7 +40,7 @@ namespace FsWeb.WebApp.Elk.WinSetting
 
             this._webAppConfig = config;
             if (_webAppConfig.Host.IsEmpty()) _webAppConfig.Host = "localhost";
-            if (_webAppConfig.Port.IsNull() || _webAppConfig.Port < 1) _webAppConfig.Port = 55555;
+            if (_webAppConfig.Port.IsNull() || _webAppConfig.Port < 1) _webAppConfig.Port = 50055;
             if (_webAppConfig.ConfigFolder.IsEmpty()) _webAppConfig.ConfigFolder = path.GetFolder();
 
             //Logger.Debug("Setting Config: " + _webAppConfig.ToJsonNullIgnore());

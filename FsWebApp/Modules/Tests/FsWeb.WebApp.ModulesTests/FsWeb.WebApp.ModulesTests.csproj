@@ -81,7 +81,6 @@
     <Compile Include="Modules\Api\NetiqModuleTests.cs" />
     <Compile Include="Modules\Api\ScomConfigTests.cs" />
     <Compile Include="Modules\Api\SitescopeModuleTests.cs" />
-    <Compile Include="Modules\Api\WebAppConfigTests.cs" />
     <Compile Include="Modules\sdata\SDataAlertModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataModuleTests.cs" />

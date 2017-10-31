@@ -1,0 +1,15 @@
+﻿
+
+<div class="box box-default box-solid">
+    <div class="box-header with-border">
+        <h3 class="box-title">/sdata/performance API List:</h3>
+    </div>
+    <!-- /.box-header -->
+    <div class="box-body" style="display: block;">
+      @
+        <ui>
+            <li><a href="/sdata/performance/topNPerfView" target="_blank">/sdata/performance/topNPerfView</a></li>
+            <li><a href="/sdata/performance/topNPerfAnalysisView" target="_blank">/sdata/performance/topNPerfAnalysisView</a></li>
+        </ui>
+    </div>
+</div>

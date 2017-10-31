@@ -45,7 +45,8 @@ namespace FsWeb.Repository.Helpers
             return menus
                 .Where(w => w.Active)
                 .Distinct()
-                .OrderBy(o => o.Category)
+                .OrderBy(o => o.Order)
+                .ThenBy(o => o.Category)
                 .GroupBy(g => g.Category).Select(
                 c =>
                     new FsMenu

@@ -10,7 +10,7 @@ namespace FsWeb.Elk.Repository
 
     #endregion
 
-    public interface IWebAppElkRepository
+    public partial interface IWebAppElkRepository
     {
         OperationStatus DeleteElkConfiguration(int configId);
         OperationStatus DeleteElkConfiguration(ElkConfiguration config);

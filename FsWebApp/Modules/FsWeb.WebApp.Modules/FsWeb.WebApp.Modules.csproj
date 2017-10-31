@@ -106,14 +106,16 @@
     <Compile Include="Modules\Admin\AdminModule.cs" />
     <Compile Include="Modules\Api\ApiFsConnectorModule.cs" />
     <Compile Include="Modules\Api\ApiFsDashboardConfigModule.cs" />
-    <Compile Include="Modules\Api\ApiConfigurationModule.cs" />
     <Compile Include="Modules\Api\ApiHealthStateModule.cs" />
     <Compile Include="Modules\Api\ApiStatusModule.cs" />
-    <Compile Include="Modules\Api\NagiosModule.cs" />
-    <Compile Include="Modules\Api\NetiqModule.cs" />
+    <Compile Include="Modules\Connector\NagiosModule.cs" />
+    <Compile Include="Modules\Connector\NetiqModule.cs" />
     <Compile Include="Modules\Api\ApiPerformanceModule.cs" />
-    <Compile Include="Modules\Api\ScomModule.cs" />
-    <Compile Include="Modules\Api\SitescopeModule.cs" />
+    <Compile Include="Modules\Connector\ScomModule.cs" />
+    <Compile Include="Modules\Connector\SitescopeModule.cs" />
+    <Compile Include="Modules\ConnectorModule.cs" />
+    <Compile Include="Modules\ConfigurationModule.cs" />
+    <Compile Include="Modules\FsDashboardModule.cs" />
     <Compile Include="Modules\sdata\SDataAlertModule.cs" />
     <Compile Include="Modules\sdata\SDataDebugModule.cs" />
     <Compile Include="Modules\sdata\SDataFsConnectorModule.cs" />
@@ -123,6 +125,24 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="wwwroot\Scripts\connector\app-webAppConnector.js" />
+    <Content Include="wwwroot\Scripts\connector\model.js" />
+    <Content Include="wwwroot\Scripts\connector\nagiosConfigController.js" />
+    <Content Include="wwwroot\Scripts\connector\nagiosManageController.js" />
+    <Content Include="wwwroot\Scripts\connector\nagiosNewController.js" />
+    <Content Include="wwwroot\Scripts\connector\nagiosNewFilterController.js" />
+    <Content Include="wwwroot\Scripts\connector\NagiosService.js" />
+    <Content Include="wwwroot\Scripts\connector\netiqConfigController.js" />
+    <Content Include="wwwroot\Scripts\connector\netiqManageController.js" />
+    <Content Include="wwwroot\Scripts\connector\netiqNewController.js" />
+    <Content Include="wwwroot\Scripts\connector\scomConfigController.js" />
+    <Content Include="wwwroot\Scripts\connector\scomFormController.js" />
+    <Content Include="wwwroot\Scripts\connector\scomManageController.js" />
+    <Content Include="wwwroot\Scripts\connector\scomNewController.js" />
+    <Content Include="wwwroot\Scripts\connector\sitescope\ConfigController.js" />
+    <Content Include="wwwroot\Scripts\connector\sitescope\FormController.js" />
+    <Content Include="wwwroot\Scripts\connector\sitescope\ManageController.js" />
+    <Content Include="wwwroot\Scripts\connector\webAppConnectorController.js" />
     <Content Include="wwwroot\Scripts\config\app-webAppConfig.js" />
     <Content Include="wwwroot\Scripts\config\model.js" />
     <Content Include="wwwroot\Scripts\config\nagiosConfigController.js" />
@@ -156,6 +176,31 @@
     <Content Include="wwwroot\Views\FsDashboard\healthstateView.html" />
     <Content Include="wwwroot\Views\FsDashboard\partials\perfTable.html" />
     <Content Include="wwwroot\Views\FsDashboard\performanceView.html" />
+    <Content Include="wwwroot\Views\connector\configView.html" />
+    <Content Include="wwwroot\Views\connector\nagiosManage.html" />
+    <Content Include="wwwroot\Views\connector\nagiosView.html" />
+    <Content Include="wwwroot\Views\connector\netiqManage.html" />
+    <Content Include="wwwroot\Views\connector\netiqView.html" />
+    <Content Include="wwwroot\Views\connector\partials\nagiosDataSummary.html" />
+    <Content Include="wwwroot\Views\connector\partials\nagiosFilter.html" />
+    <Content Include="wwwroot\Views\connector\partials\nagiosFilterForm.html" />
+    <Content Include="wwwroot\Views\connector\partials\nagiosForm.html" />
+    <Content Include="wwwroot\Views\connector\partials\nagiosFormTemplate.html" />
+    <Content Include="wwwroot\Views\connector\partials\nagiosStatusData.html" />
+    <Content Include="wwwroot\Views\connector\partials\netiqDataSummary.html" />
+    <Content Include="wwwroot\Views\connector\partials\netiqForm.html" />
+    <Content Include="wwwroot\Views\connector\partials\netiqFormTemplate.html" />
+    <Content Include="wwwroot\Views\connector\partials\scomDataSummary.html" />
+    <Content Include="wwwroot\Views\connector\partials\scomForm.html" />
+    <Content Include="wwwroot\Views\connector\partials\scomForm.modal.tpl.html" />
+    <Content Include="wwwroot\Views\connector\partials\scomFormTemplate.html" />
+    <Content Include="wwwroot\Views\connector\partials\sitescopeDataSummary.html" />
+    <Content Include="wwwroot\Views\connector\partials\sitescopeForm.modal.tpl.html" />
+    <Content Include="wwwroot\Views\connector\partials\sitescopeForm.tpl.html" />
+    <Content Include="wwwroot\Views\connector\scomManage.html" />
+    <Content Include="wwwroot\Views\connector\scomView.html" />
+    <Content Include="wwwroot\Views\connector\sitescopeManage.html" />
+    <Content Include="wwwroot\Views\connector\sitescopeView.html" />
     <Content Include="wwwroot\Views\webappConfig\configView.html" />
     <Content Include="wwwroot\Views\webappConfig\nagiosManage.html" />
     <Content Include="wwwroot\Views\webappConfig\nagiosView.html" />
@@ -187,6 +232,9 @@
     <Content Include="Views\SDataPerformance\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Views\Admin\Add.cshtml" />
+    <EmbeddedResource Include="Views\Admin\Detail.cshtml" />
+    <EmbeddedResource Include="Views\Admin\index.cshtml" />
     <None Include="Views\ApiConfiguration\repoConfig.sshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -196,6 +244,7 @@
     <Content Include="Views\SDataFsConnector\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <None Include="Views\Connector\index.cshtml" />
     <None Include="Views\Configuration\index.cshtml" />
     <None Include="Views\FsDashboard\index.cshtml" />
     <None Include="Views\FsDashboard\partials\_fsConnector.cshtml" />
@@ -207,13 +256,15 @@
     </None>
     <None Include="wwwroot\FsConnector\Mappings\fsConnector.Mapping.csv" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Modules\Connector\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Elk.Repository\FsWeb.Elk.Repository.csproj">
+      <Project>{26A97C92-CC8A-4976-9F54-CA9DD0D76A48}</Project>
+      <Name>FsWeb.Elk.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
       <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
@@ -244,20 +295,35 @@ xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
 xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
 xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp" 
+xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp.Elk" 
 
 md "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
 move "$(SolutionDir)..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
 move "$(SolutionDir)..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
 move "$(SolutionDir)..\Release.Packages\FsWebApp\*.pdb" "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
 
+
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\FsLibs\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\FsLibs\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\*.xml" "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\FsLibs\"
+move "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\*.pdb" "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\FsLibs\"
+
+
 md "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
 
 move "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
 
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\Plugins\"
+
+move "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\FsLibs\*module*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Elk\Plugins\"
+
+
 
 del "$(SolutionDir)..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip"
 "D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip -w $(SolutionDir)..\FSWebApp.Releases\FsWebApp\InstallPackage
-</PostBuildEvent>
+
+del "$(SolutionDir)..\FSWebApp.Releases\FsWebApp.Elk\Packages\FsWebApp.zip"
+"D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\FSWebApp.Releases\FsWebApp.Elk\Packages\FsWebApp.Elk.zip -w $(SolutionDir)..\FSWebApp.Releases\FsWebApp.Elk\InstallPackage</PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

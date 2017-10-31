@@ -1,0 +1,114 @@
+﻿<div class="row">
+
+    <div class="col-xs-12">
+        <div class="box box-default box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">Netiq Connector Manage</h3>
+                <div class="box-tools pull-right">
+                    
+
+                    <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                        <i class="fa fa-minus"></i>
+                    </button>
+                </div>
+                <!-- /.box-tools -->
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="display: block;">
+                <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
+                
+
+                <div class="row">
+                    <div class="col-md-4 col-sm-6 col-xs-12">
+                       
+                        
+                        <div class="info-box bg-aqua ">
+                            <span class="info-box-icon">
+                                    <i class="fa  fa-arrow-circle-left" onclick="location.href = '#/netiq'"></i>
+                            </span>
+                            
+                            <div class="info-box-content">
+                                <span class="progress-description"></span>
+                                
+                                <form class="progress-description" role="form" novalidate name="UpdateNetiq" ng-submit="vm.updateNetiq()">
+                                    <div class="box-body"
+                                         ng-init="ngvm = vm.netiqConnector;"
+                                         ng-include="'/views/webappConfig/partials/netiqformtemplate.html'">
+                                    </div>
+
+                                    <!-- /.box-body -->
+                                    <div class="box-footer">
+                                        <input type="submit"
+                                               class="btn btn-primary btn-success"
+                                               value="Update"
+                                               ng-disabled="UpdateNetiq.$invalid"/>
+                                    </div>
+                                </form>
+                                
+                            </div>
+                            <!-- /.info-box-content -->
+                        </div>
+
+                        
+                        <!--col-->
+                    </div>
+
+                    <div class="col-md-8 col-sm-6 col-xs-12">
+                        <div class="row"
+                             
+                             ng-include="'/views/webappConfig/partials/netiqDataSummary.html'">
+
+                        </div>
+
+                        <div class="row">
+                            <div class="box box-primary" style="position: relative;">
+                                <div class="box-header">
+                                    <h3 class="box-title">
+                                        <a title="Add Netiq State Filter" ng-click="vm.addStateFilter(vm.newFilter)">
+                                            <i class="glyphicon glyphicon-plus addNewCard"></i>
+                                        </a>
+                                        Netiq State Filter
+                                    </h3>
+
+                                    <div class="box-tools pull-right">
+                                    </div>
+                                </div>
+
+                                <!-- /.box-header -->
+                                <div data-ng-model="netiqFilters" id="filter">
+                                    <div id="columns" class="row">
+                                        <div class="col-sm-10 col-xs-12">
+                                            <ul class="ui-sortable treeview-menu"
+                                                as-sortable="sortOptions"
+                                                data-ng-model="vm.netiqFilters">
+                                                <li class="ui-sortable-handle" style="cursor: move;"
+                                                    ng-repeat="filter in vm.netiqFilters"
+                                                    as-sortable-item
+                                                    ng-include="'/views/webappConfig/partials/netiqfilter.html'">
+                                                </li>
+                                            </ul>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                            </div> 
+                            <!--filter col-->
+
+
+                        </div>
+
+
+                    </div>
+                    <!-- row -->
+                </div>
+
+                
+
+                
+            </div>
+            <!-- /.box-body -->
+        </div>
+    </div>
+ </div>

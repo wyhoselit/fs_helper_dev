@@ -7,7 +7,6 @@ using Foreshow.Helper.Windows;
 using log4net;
 using Nancy;
 using Nancy.Bootstrapper;
-using Nancy.TinyIoc;
 
 namespace FsWeb.WebApp.Helpers
 {
@@ -18,7 +17,6 @@ namespace FsWeb.WebApp.Helpers
 
         public static IEnumerable<TypeRegistration> GetPluginRegistrations()
         {
-
             var typeRegistration = new List<TypeRegistration>();
             try
             {
@@ -39,8 +37,6 @@ namespace FsWeb.WebApp.Helpers
 
                                 typeRegistration.AddRange(reg.TypeRegistrations
                                     .ToList());
-                                
-                                    
                             }
                             )
                             ;
@@ -48,7 +44,6 @@ namespace FsWeb.WebApp.Helpers
                     catch (Exception exp)
                     {
                         Logger.Error("AddTypeRegistrations Error:", exp);
-                        continue;
                     }
                 }
                 return typeRegistration;

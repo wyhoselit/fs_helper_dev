@@ -42,7 +42,7 @@ namespace FsWeb.WebApp.Elk.Models
         public WebAppConfig()
         {
             //_host = Dns.GetHostName();
-            //_port = 55555;
+            //_port = 50055;
             //_configFolder = new ServiceRootPathProvider().GetRootPath();
             _serviceName = "FsWebHostElk";
             _serviceDisplayName = "Foreshow Web Host Elk";

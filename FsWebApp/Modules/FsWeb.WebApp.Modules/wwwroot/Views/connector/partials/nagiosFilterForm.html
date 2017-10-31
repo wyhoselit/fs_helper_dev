@@ -1,0 +1,82 @@
+﻿
+
+
+<form ng-submit="vm.addNagiosFilter()" class="noMargin" name="addNagiosFilterForm">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" ng-click="vm.close()" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                    <h4 class="modal-title">{{vm.title}}</h4>
+                </div>
+                <div class="modal-body">
+                    <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
+                    <div class="box-body">
+                        <div class="row">
+                            <div class="form-group">
+                                <div class="col-xs-3">
+                                    <label for="hostGroup">Host Group</label>
+                                    <input type="text" class="form-control"
+                                           id="hostGroup"
+                                           placeholder="Enter host Group"
+                                           ng-model="vm.newFilter.filter.hostGroup">
+                                </div>
+                                <div class="col-xs-3">
+                                    <label for="hostAlias">Host Alias</label>
+                                    <input type="text" class="form-control"
+                                           id="hostAlias"
+                                           placeholder="Alias"
+                                           ng-model="vm.newFilter.filter.hostAlias">
+                                </div>
+                                <div class="col-xs-3">
+                                    <label for="hostDisplayName">Host DisplayName</label>
+                                    <input type="text" class="form-control"
+                                           id="hostDisplayName"
+                                           placeholder="Display Name"
+                                           ng-model="vm.newFilter.filter.hostDisplayName">
+                                </div>
+
+                                <div class="col-xs-3">
+                                    <label for="hostAddress">Host Address</label>
+                                    <input type="text" class="form-control"
+                                           id="hostAddress"
+                                           placeholder="Address"
+                                           ng-model="vm.newFilter.filter.hostAddress">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-2">
+                                    <label for="serviceDisplayName">Service</label>
+                                    <input type="text" class="form-control"
+                                           id="serviceDisplayName"
+                                           placeholder="Service Name"
+                                           ng-model="vm.newFilter.filter.serviceDisplayName">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-xs-2">
+                                    <label for="servicePerfData">PerfData</label>
+                                    <input type="text" class="form-control"
+                                           id="servicePerfData"
+                                           placeholder="Service PerfData"
+                                           ng-model="vm.newFilter.filter.servicePerfData">
+                                </div>
+                                <div class="col-xs-2">
+                                    <label for="serviceOutput">Service Output</label>
+                                    <input type="text" class="form-control"
+                                           id="serviceOutput"
+                                           placeholder="Service Output"
+                                           ng-model="vm.newFilter.filter.serviceOutput">
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default pull-left" data-dismiss="modal" ng-click="vm.close()">Close</button>
+                    <button type="submit" class="btn btn-primary" ng-disabled="addNagiosFilterForm.$invalid">Save changes</button>
+                </div>
+
+    </div>
+</form>

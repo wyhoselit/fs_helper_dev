@@ -103,7 +103,7 @@ namespace FsWeb.Elk.Repository
 
                     if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                     {
-                        opStatus.Message = "Edit Scom Connector for id: " + saveConfig.Id;
+                        opStatus.Message = "Edit ElkConfig for id: " + saveConfig.Id;
                         var existingConfig =
                             dbContext.ElkConfigurations.FirstOrDefault(i => i.Id == saveConfig.Id);
 
@@ -127,6 +127,7 @@ namespace FsWeb.Elk.Repository
 
                         if (opStatus.RecordsAffected > 0)
                         {
+                            opStatus.Message = $"Edit ELKConfig with id: {saveConfig.Id} successed." ;
                             return opStatus;
                         }
 
@@ -144,6 +145,7 @@ namespace FsWeb.Elk.Repository
 
                     if (opStatus.RecordsAffected > 0)
                     {
+                        opStatus.Message = $"Added ELKConfig with id: {saveConfig.Id} successed.";
                         return opStatus;
                     }
                     opStatus.Status = false;

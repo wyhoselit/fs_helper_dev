@@ -177,9 +177,9 @@
     <Compile Include="HostServices\TopshelfInstaller.cs" />
     <Compile Include="Models\WebAppConfig.cs" />
     <Compile Include="Modules\AdminLTE2\AdminLTE2Module.cs" />
-    <Compile Include="Modules\FsDashboardModule.cs" />
-    <Compile Include="Modules\ConfigurationModule.cs" />
-    <Compile Include="Modules\ConnectorModule.cs" />
+    <Compile Include="Modules\Api\ApiConfigurationModule.cs" />
+    <Compile Include="Modules\Api\ApiElkConfigModule.cs" />
+    <Compile Include="Modules\ElkConfigModule.cs" />
     <Compile Include="Modules\IndexModule.cs" />
     <Compile Include="Core\NancySelfHostService.cs" />
     <Compile Include="Modules\sbsamples\sbSampleModule.cs" />
@@ -203,10 +203,21 @@
     </Content>
     <Content Include="wwwroot\css\fswebapp.css" />
     <Content Include="wwwroot\imgs\fs_logo.png" />
+    <Content Include="wwwroot\Scripts\ElkConfigViewModel.js" />
+    <Content Include="wwwroot\Scripts\config\app-config.js" />
+    <Content Include="wwwroot\Scripts\config\elkconfig\ConfigController.js" />
+    <Content Include="wwwroot\Scripts\config\elkconfig\FormController.js" />
+    <Content Include="wwwroot\Scripts\config\elkconfig\ManageController.js" />
+    <Content Include="wwwroot\Scripts\config\configController.js" />
     <Content Include="wwwroot\Scripts\fsweb\app-fsweb.js" />
     <Content Include="wwwroot\Scripts\fsweb\fsweb-menu.js" />
     <Content Include="wwwroot\Scripts\optMessageControls.js" />
     <Content Include="wwwroot\Scripts\_references.js" />
+    <Content Include="wwwroot\Views\Config\partials\elkConfigDataSummary.html" />
+    <Content Include="wwwroot\Views\Config\partials\elkConfigForm.modal.tpl.html" />
+    <Content Include="wwwroot\Views\Config\partials\elkConfigForm.tpl.html" />
+    <Content Include="wwwroot\Views\Config\elkConfigManage.html" />
+    <Content Include="wwwroot\Views\Config\elkConfigView.html" />
     <Content Include="wwwroot\Views\fsweb\fsweb-menu.tpl.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusModal.html" />
     <Content Include="wwwroot\Views\partials\OperationStatusMessage.html" />
@@ -241,6 +252,8 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="package.json" />
+    <None Include="Views\elkconfig\index.cshtml" />
+    <None Include="Views\elkconfig\partials\_fsConnector.cshtml" />
     <None Include="Views\Shared\_MainStyle.cshtml" />
     <None Include="Views\Shared\_MainScript.cshtml" />
     <None Include="Views\Shared\_MainSidebarMenu.cshtml" />
@@ -271,8 +284,6 @@
     <Content Include="Views\AdminLTE2\Examples\Register.cshtml" />
     <None Include="Views\AdminLTE2\Form\Advanced.cshtml" />
     <None Include="Views\AdminLTE2\Form\Editors.cshtml" />
-    <Content Include="Views\Admin\Add.cshtml" />
-    <EmbeddedResource Include="Views\Admin\index.cshtml" />
     <Content Include="Views\AdminLTE2\Tables\Simple.cshtml" />
     <Content Include="Views\AdminLTE2\Tables\Data.cshtml" />
     <Content Include="Views\AdminLTE2\UI\General.cshtml" />
@@ -285,7 +296,6 @@
     <None Include="Views\AdminLTE2\_ControlSidebar.cshtml" />
     <None Include="Views\AdminLTE2\_MainSidebar.cshtml" />
     <None Include="Views\AdminLTE2\_NavigationTop.cshtml" />
-    <EmbeddedResource Include="Views\Admin\Detail.cshtml" />
     <EmbeddedResource Include="Views\Connector\Details.cshtml" />
     <EmbeddedResource Include="Views\Shared\_MainSidebar.cshtml" />
     <EmbeddedResource Include="Views\Shared\_MainHeader.cshtml" />
@@ -319,12 +329,16 @@
       <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
       <Name>FsDashboard.Model</Name>
     </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Elk.Repository\FsWeb.Elk.Repository.csproj">
+      <Project>{26a97c92-cc8a-4976-9f54-ca9dd0d76a48}</Project>
+      <Name>FsWeb.Elk.Repository</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
       <Project>{2da9b911-3b79-4554-ae49-9d18c246f903}</Project>
       <Name>FsWeb.Models</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
-      <Project>{19a71ea4-d103-4540-954a-34e3fe86c427}</Project>
+      <Project>{19A71EA4-D103-4540-954A-34E3FE86C427}</Project>
       <Name>FsWeb.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\FsWeb.WebApp.Helpers\FsWeb.WebApp.Helpers.csproj">
