@@ -71,7 +71,8 @@ namespace FsWeb.WebApp.Modules
                             },
                             $"GetFsPerformanceViews.{filter.ToJson()}",
                             TimeSpan.FromSeconds(20)
-                            );
+                            )
+                            .CreateSerializedCopy();
                         if (perfView == null || !perfView.Any())
                         {
                             dataItem.Value = new List<FsPerformanceView>();
@@ -93,7 +94,7 @@ namespace FsWeb.WebApp.Modules
                             .ApplyAlertState(requestConfig)
                             .ApplySort(requestConfig.Sort)
                             .ApplyRowNumber();
-
+                        
                         var totalCount = perfView.Count();
 
                         dataItem.TimeStamp = perfView.Max(o => o.ModificationTime);
@@ -152,9 +153,10 @@ namespace FsWeb.WebApp.Modules
                                     .GetTopNPerformanceAnalysisView(filter)
                                     .ApplyAlertState(requestConfig);
                             },
-                            $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
+                            $"GetTopNPerformanceAnalysisView.{filter.ToJson()}.{requestConfig.ToJson()}",
                             TimeSpan.FromSeconds(20)
-                            );
+                            )
+                            .CreateSerializedCopy();
                         analysisView.Title = requestConfig.Title;
 
                         if (!analysisView.PerformanceView.Any())
@@ -169,6 +171,7 @@ namespace FsWeb.WebApp.Modules
                         }
 
                         analysisView.ApplyFormatAnalysisView(requestConfig);
+                        
 
                         dataItem.TimeStamp = analysisView.LastUpdateTime;
                         dataItem.Value = analysisView;
@@ -226,7 +229,8 @@ namespace FsWeb.WebApp.Modules
                             },
                             $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
                             TimeSpan.FromSeconds(20)
-                            );
+                            )
+                            .CreateSerializedCopy();
 
                         if (analysisView == null || !analysisView.PerformanceView.Any())
                         {

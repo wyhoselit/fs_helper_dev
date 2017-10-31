@@ -63,13 +63,12 @@ namespace FsWeb.WebApp.Modules
                             var dataItem = new StatusDataItem();
                             requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
-                            var stateView = _cacheData.GetOrSet(() =>
-                            {
-                                return fsDbRepo.GetFsHealthStateViews(filter);
-                            },
-                            $"GetFsHealthStateViews.{filter.ToJson()}",
-                            TimeSpan.FromSeconds(20));
-                            
+                            var stateView =
+                                _cacheData.GetOrSet(() => { return fsDbRepo.GetFsHealthStateViews(filter); },
+                                    $"GetFsHealthStateViews.{filter.ToJson()}",
+                                    TimeSpan.FromSeconds(20))
+                                    .CreateSerializedCopy();
+
                             if (stateView == null || !stateView.Any())
                             {
                                 Logger.WarnFormat("/sdata/healthstate/topNstateView: no data.\nFitler{0}",
@@ -141,13 +140,12 @@ namespace FsWeb.WebApp.Modules
                             requestConfig = requestConfig
                                 .ApplyColorSchema(webAppRepo);
 
-                            var analysisView = _cacheData.GetOrSet(() =>
-                            {
-                                return fsDbRepo.GetTopNHealthStateAnalysisView(filter);
-                            },
-                            $"GetTopNHealthStateAnalysisView.{filter.ToJson()}",
-                            TimeSpan.FromSeconds(20));
-                            
+                            var analysisView =
+                                _cacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateAnalysisView(filter); },
+                                    $"GetTopNHealthStateAnalysisView.{filter.ToJson()}",
+                                    TimeSpan.FromSeconds(20))
+                                    .CreateSerializedCopy();
+
                             if (analysisView == null || !analysisView.HealthStateView.Any())
                             {
                                 dataItem.TimeStamp = DateTime.Now;
@@ -248,14 +246,12 @@ namespace FsWeb.WebApp.Modules
                         return Response.AsJson(dataItem);
                     }
 
-                    var analysisView = _cacheData.GetOrSet(() =>
-                    {
-                        return fsDbRepo.GetTopNHealthStateAnalysisView(filter);
-                    },
+                    var analysisView =
+                        _cacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateAnalysisView(filter); },
                             $"GetTopNHealthStateAnalysisView.{filter.ToJson()}",
-                            TimeSpan.FromSeconds(20));
+                            TimeSpan.FromSeconds(20))
+                            .CreateSerializedCopy();
 
-                    
 
                     if (analysisView == null || !analysisView.HealthStateView.Any())
                     {
@@ -394,7 +390,7 @@ namespace FsWeb.WebApp.Modules
                             "X-Pagination",
                             this.BindTo(new Dictionary<string, string>())
                                 .GetPaginationHeader(Request.Url, requestConfig, totalCount));
-                    ;
+                    
                 };
         }
     }

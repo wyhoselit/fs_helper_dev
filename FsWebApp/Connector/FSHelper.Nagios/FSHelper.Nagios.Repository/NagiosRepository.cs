@@ -35,7 +35,7 @@ namespace FSHelper.Nagios.Repository
         /// <summary>
         ///     The _nagios configuration.
         /// </summary>
-        private static NagiosConfiguration _nagiosConfiguration;
+        private NagiosConfiguration _nagiosConfiguration;
 
         /// <summary>
         ///     The logger.
@@ -71,7 +71,7 @@ namespace FSHelper.Nagios.Repository
             }
 
             _nagiosConfiguration = nagiosConfiguration;
-
+            DataContext.ChangeConnectionString(_nagiosConfiguration.Mysql.ToConnectionString());
             //Logger.Debug("Renew NagiosRepository. NagiosConfiguration.".Add(_nagiosConfiguration.ToJsonNullIgnore()));
 
             _sqLiteCache = new SqLiteCacheRepository(_nagiosConfiguration.NagiosCachePath);
