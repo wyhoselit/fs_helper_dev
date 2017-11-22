@@ -121,7 +121,7 @@ namespace FsWeb.Repository.Nagios.Helpers
             return new FsDbPerformance
             {
                 TopGroup = view.HostGroup,
-                Group = view.HostGroup,
+                Group = view.ServiceGroup,
                 DisplayName =
                     view.HostAlias + " " + view.ServiceDisplayName + " "
                     + view.NagiosPerfValue.Description,

@@ -71,7 +71,7 @@ namespace FSHelper.Nagios.Repository
                             _nagiosConfiguration.Mysql.Server,
                             DateTime.Now.Add(_nagiosConfiguration.CacheDatabaseTime)
                             );
-                        
+
                         return GetNagiosServicesDataFromDb();
 
                         // var task = Task.Run(() =>
@@ -96,7 +96,6 @@ namespace FSHelper.Nagios.Repository
         /// <returns>NagiosServiceStateViews</returns>
         public NagiosServiceStateViews GetNagiosServicesFromSqLite()
         {
-
             return _sqLiteCache.GetOrSet(() =>
             {
                 Logger.DebugFormat("Nagios GetAllServiceData {0} Sqlite Cache Until: {1} ",
@@ -141,22 +140,28 @@ namespace FSHelper.Nagios.Repository
                             var context = DataContext;
 
                             // http://www.dotnet-tricks.com/Tutorial/linq/UXPF181012-SQL-Joins-with-C
-                            var serviceStateViewList = (from services in context.NagiosServices
-                                join serviceStatus in context.NagiousServiceStatus on
-                                    services.ServiceObjectId equals
-                                    serviceStatus.ServiceObjectId
+                            var serviceStateViewQuery = (from services in context.NagiosServices
+                                join serviceStatus in context.NagiousServiceStatus on 
+                                    new
+                                    {
+                                        services.ServiceObjectId,
+                                        services.InstanceId
+                                    }
+                                     equals new
+                                     {
+                                         serviceStatus.ServiceObjectId,
+                                         serviceStatus.InstanceId
+                                     }
+                                    
                                 join host in context.NagiosHosts on services.HostObjectId
                                     equals host.HostObjectId
-                                join hostgroupMember in context.NagiosHostgroupMembers on
-                                    host.HostObjectId equals hostgroupMember.HostObjectId
-                                join hostGroup in context.NagiosHostGroups on
-                                    hostgroupMember.HostGroupId equals hostGroup.HostgroupId
                                 select
                                     new NagiosServiceStateView
                                     {
-                                        Id = services.ServiceId+":"+services.HostObjectId,
-                                        HostGroup =
-                                            hostGroup.GroupAlias,
+                                        Id = services.ServiceId + ":" + services.HostObjectId,
+                                        HostObjectId = services.HostObjectId,
+                                        ServiceObjectId = services.ServiceObjectId,
+                                        InstanceId = services.InstanceId,
                                         HostAddress =
                                             host.HostAddress,
                                         HostAlias =
@@ -177,8 +182,48 @@ namespace FSHelper.Nagios.Repository
                                         StatusUpdateTime =
                                             serviceStatus
                                                 .StatusUpdateTime
-                                    })
+                                    });
+                            var serviceStateViewList = serviceStateViewQuery
                                 .ToList();
+                            if (serviceStateViewList.IsNotNull() && serviceStateViewList.Any())
+                            {
+                                var getServiceGroups = GetTopServiceGroups();
+                                var getHostGroups = GetTopHostGroups();
+                                serviceStateViewList = (from service in serviceStateViewList
+                                    join g in getServiceGroups on
+                                    new
+                                    {
+                                        service.ServiceObjectId,
+                                        service.InstanceId
+                                    } equals new
+                                    {
+                                        g.ServiceObjectId,
+                                        g.InstanceId
+                                    } 
+                                        into groupJoined
+                                    from serviceGroup in groupJoined.DefaultIfEmpty()
+                                    join h in getHostGroups on 
+                                    new
+                                    {
+                                        service.HostObjectId,
+                                        service.InstanceId
+                                    }
+                                    equals new
+                                    {
+                                        h.HostObjectId,
+                                        h.InstanceId
+                                    } 
+                                    into hostJoined
+                                    from hostGroup in hostJoined.DefaultIfEmpty()
+                                    select ((Func<NagiosServiceStateView>) (() =>
+                                    {
+                                        service.ServiceGroup = (serviceGroup == null) ? "" : serviceGroup.Groups;
+                                        service.HostGroup = (hostGroup == null) ? "" : hostGroup.Groups;
+
+                                        return service;
+                                    }))()).ToList();
+                            }
+
 
                             queryTimer.End = DateTime.Now;
 
@@ -194,15 +239,15 @@ namespace FSHelper.Nagios.Repository
                         {
                             queryTimer.End = DateTime.Now;
                             RepoOperationStatus.Add(
-                                $"{NagiosConfiguration.GetConfigId()}: no Performance data.\n  [QueryTime:  {queryTimer}]");
+                                $"{NagiosConfiguration.GetConfigId()}: no HealthState data.\n  [QueryTime:  {queryTimer}]");
 
-                            RepoOperationStatus.Add("Get Performance Error", exp);
-
-                            Logger.Error(
-                                "Mysql Query Error.".Add(_nagiosConfiguration.ToJsonNullIgnore(JsonFormatting.Indented)),
-                                exp);
+                            RepoOperationStatus.Add("Get Heat Error", exp);
                             var setting = _nagiosConfiguration;
                             setting.Mysql.Password = _nagiosConfiguration.Mysql.Password.Encrypt();
+                            Logger.Error(
+                                "Mysql Query Error.".Add(setting.ToJsonNullIgnore(JsonFormatting.Indented)),
+                                exp);
+
                             return
                                 OperationStatus.CreateFromException(
                                     "Get Nagios Data Error. ".Add(setting.ToJsonNullIgnore(JsonFormatting.Indented)),

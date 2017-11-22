@@ -68,12 +68,16 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="MySqlDbSetting.cs" />
+    <Compile Include="NagiosDb\NagiosDbHostGroups.cs" />
     <Compile Include="NagiosDb\NagiosHostgroupMembers.cs" />
+    <Compile Include="NagiosDb\NagiosServiceGroupMembers.cs" />
+    <Compile Include="NagiosDb\NagiosServiceGroups.cs" />
     <Compile Include="NagiosDb\NagiosHostGroups.cs" />
     <Compile Include="NagiosDb\NagiosHosts.cs" />
     <Compile Include="NagiosDb\NagiosServices.cs" />
     <Compile Include="NagiosDb\NagiousServiceStatus.cs" />
     <Compile Include="NagiosPerfValue.cs" />
+    <Compile Include="NagiosDb\NagiosDbServiceGroups.cs" />
     <Compile Include="NagiosServicePerformanceRawView.cs" />
     <Compile Include="NagiosServicePerformanceView.cs" />
     <Compile Include="NagiosServiceStateFilter.cs" />

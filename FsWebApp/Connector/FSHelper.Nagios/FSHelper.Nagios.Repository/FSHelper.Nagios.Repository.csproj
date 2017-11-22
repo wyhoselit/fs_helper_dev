@@ -110,6 +110,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="HealthState\NagiosRepository.DbQuery.cs" />
     <Compile Include="Helper\NagiosExtensions.cs" />
     <Compile Include="INagiosRepository.cs" />
     <Compile Include="NagiosDbContext.cs" />

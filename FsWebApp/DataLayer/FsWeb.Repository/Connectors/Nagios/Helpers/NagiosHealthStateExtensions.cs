@@ -140,7 +140,7 @@ namespace FsWeb.Repository.Nagios.Helpers
             {
                 FsKey = $"{view.HostDisplayName}${view.ServiceDisplayName}@{config.GetConfigId()}",
                 TopGroup = view.HostGroup,
-                Group = view.HostGroup,
+                Group = view.ServiceGroup,
                 DisplayName = view.HostAlias + " " + view.ServiceDisplayName,
                 HealthState =
                     (view.ServiceCurrentState == 0)

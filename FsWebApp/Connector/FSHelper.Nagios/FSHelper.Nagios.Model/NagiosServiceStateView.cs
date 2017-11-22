@@ -5,9 +5,8 @@ using Newtonsoft.Json;
 
 namespace FSHelper.Nagios.Model
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -16,6 +15,10 @@ namespace FSHelper.Nagios.Model
     {
         public string Id { get; set; }
         public string HostGroup { get; set; }
+        public int InstanceId { get; set; }
+        public int HostObjectId { get; set; }
+        public int ServiceObjectId { get; set; }
+        public string ServiceGroup { get; set; }
         public string HostAlias { get; set; }
         public string HostDisplayName { get; set; }
         public string HostAddress { get; set; }
