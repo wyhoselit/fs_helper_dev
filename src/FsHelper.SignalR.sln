@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tutorials", "Tutorials", "{
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignalR.SimpleChat", "Tutorials\SignalR.SimpleChat\SignalR.SimpleChat.csproj", "{9DE405AF-038C-4DB9-A3DE-A4AE41FC67E5}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SignalR.StockTicker", "Tutorials\SignalR.StockTicker\SignalR.StockTicker.csproj", "{324DB394-0A09-4E9E-B2F0-A525198863A6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -17,11 +19,16 @@ Global
 		{9DE405AF-038C-4DB9-A3DE-A4AE41FC67E5}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9DE405AF-038C-4DB9-A3DE-A4AE41FC67E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9DE405AF-038C-4DB9-A3DE-A4AE41FC67E5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{324DB394-0A09-4E9E-B2F0-A525198863A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{324DB394-0A09-4E9E-B2F0-A525198863A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{324DB394-0A09-4E9E-B2F0-A525198863A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{324DB394-0A09-4E9E-B2F0-A525198863A6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{9DE405AF-038C-4DB9-A3DE-A4AE41FC67E5} = {8B13689A-3C4A-4CAC-B288-4F0ABB7D4326}
+		{324DB394-0A09-4E9E-B2F0-A525198863A6} = {8B13689A-3C4A-4CAC-B288-4F0ABB7D4326}
 	EndGlobalSection
 EndGlobal
