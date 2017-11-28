@@ -12,6 +12,15 @@ namespace SignalR.SimpleChat
         //You can create public methods on your hub class and then access those methods by calling them from scripts in a web page.
         public void Send(string name, string message)
         {
+            Clients.Caller.addNewMessage(name, message);
+            //same as above
+            Clients.Client(Context.ConnectionId).addNewMessage(name, message);
+
+            //except caller.
+            Clients.AllExcept(Context.ConnectionId).addNewMessage(name, message);
+
+
+
             //The hub in turn sends the message to all clients by calling Clients.All.addNewMessageToPage.
             //Use the Microsoft.AspNet.SignalR.Hub.Clients property to access all clients connected to this hub.
             Clients.All.addNewMessageToPage(name, message);
