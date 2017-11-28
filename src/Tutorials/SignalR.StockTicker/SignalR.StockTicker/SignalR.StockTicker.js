@@ -6,6 +6,7 @@
 */
 
 // Crockford's supplant method (poor man's templating)
+// A simple templating method for replacing placeholders enclosed in curly braces.
 if (!String.prototype.supplant) {
     String.prototype.supplant = function (o) {
         return this.replace(/{([^{}]*)}/g,
@@ -60,6 +61,8 @@ $(function () {
             $stockTableBody.empty();
             $stockTickerUl.empty();
             $.each(stocks, function () {
+                //HTML for a table row is created for each stock object received from the server by calling formatStock to format properties of the stock object, and then by calling supplant (which is defined at the top of StockTicker.js) to replace placeholders in the rowTemplate variable with the stock object property values. The resulting HTML is then appended to the stock table.
+                //You call init by passing it in as a callback function that executes after the asynchronous start function completes. 
                 var stock = formatStock(this);
                 $stockTableBody.append(rowTemplate.supplant(stock));
                 $stockTickerUl.append(liTemplate.supplant(stock));
@@ -68,6 +71,7 @@ $(function () {
     }
 
     // Add client-side hub methods that the server will call
+    //When the server changes a stock's price, it calls the updateStockPrice on connected clients. The function is added to the client property of the stockTicker proxy in order to make it available to calls from the server.
     $.extend(ticker.client, {
         updateStockPrice: function (stock) {
             var displayStock = formatStock(stock),
@@ -76,7 +80,7 @@ $(function () {
                 bg = stock.LastChange < 0
                         ? '255,148,148' // red
                         : '154,240,117'; // green
-
+            //However, instead of appending the row to the table, it finds the stock's current row in the table and replaces that row with the new one.
             $stockTableBody.find('tr[data-symbol=' + stock.Symbol + ']')
                 .replaceWith($row);
             $stockTickerUl.find('li[data-symbol=' + stock.Symbol + ']')
@@ -131,4 +135,8 @@ $(function () {
                 ticker.server.reset();
             });
         });
+
+    // Start the connection
+    $.connection.hub.logging = true;
+    $.connection.hub.start().done(init);
 });

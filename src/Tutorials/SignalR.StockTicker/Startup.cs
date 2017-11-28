@@ -9,6 +9,8 @@ namespace SignalR.StockTicker
     {
         public void Configuration(IAppBuilder app)
         {
+            //Register the SignalR route
+            //The server needs to know which URL to intercept and direct to SignalR.To do that you'll add and OWIN startup class.
             SignalR.StockTicker.Startup.ConfigureSignalR(app);
          
         }
