@@ -4,12 +4,22 @@
 }
 
 <h2>Chat</h2>
-<div class="container">
+<div class="container displaymessage">
     <input type="text" id="message"/>
     <input type="button" id="sendmessage" value="Send"/>
     <input type="hidden" id="displayname" />
     <ul id="discussion"></ul>
 </div>
+
+
+@section Style {
+    .displaymessage {
+            background-color: #99CCFF;
+            border: thick solid #808080;
+            padding: 20px;
+            margin: 20px;
+        }
+}
 
 @section scripts {
     <!--Script references. -->
