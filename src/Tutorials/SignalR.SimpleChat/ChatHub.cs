@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNet.SignalR;
+﻿using System.Threading.Tasks;
+using Microsoft.AspNet.SignalR;
 using Microsoft.AspNet.SignalR.Hubs;
 
 namespace SignalR.SimpleChat
@@ -15,5 +16,22 @@ namespace SignalR.SimpleChat
             //Use the Microsoft.AspNet.SignalR.Hub.Clients property to access all clients connected to this hub.
             Clients.All.addNewMessageToPage(name, message);
         }
+
+
+        public void SendData(SendData data)
+        {
+            Clients.All.addNewSendDataToPage(data);
+        }
+        //public Task<int> SendDataAsync()
+        //{
+        //    //async .. work
+            
+        //}
+    }
+
+    public class SendData
+    {
+        public string Name { get; set; }
+        public string Message { get; set; }
     }
 }
