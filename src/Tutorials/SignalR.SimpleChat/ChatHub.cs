@@ -3,12 +3,17 @@ using Microsoft.AspNet.SignalR.Hubs;
 
 namespace SignalR.SimpleChat
 {
+    //Add a using statement to reference the Microsoft.AspNet.SignalR.Hubs namespace.Then add the HubName attribute to the ChatHub class, for example[HubName("ChatHub")]. Finally, update your jQuery reference to the ChatHub class.
     [HubName("chat")]
+    //ChatHub class derives from the Microsoft.AspNet.SignalR.Hub class. 
     public class ChatHub : Hub
     {
-        public void SendMessage(string message)
+        //You can create public methods on your hub class and then access those methods by calling them from scripts in a web page.
+        public void Send(string name, string message)
         {
-            Clients.All.hello();
+            //The hub in turn sends the message to all clients by calling Clients.All.addNewMessageToPage.
+            //Use the Microsoft.AspNet.SignalR.Hub.Clients property to access all clients connected to this hub.
+            Clients.All.addNewMessageToPage(name, message);
         }
     }
 }
