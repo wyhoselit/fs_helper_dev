@@ -47,6 +47,30 @@ namespace SignalR.SimpleChat
         //    //async .. work
             
         //}
+        public override Task OnConnected()
+        {
+            SendMonitoringData("Connected", Context.ConnectionId);
+            return base.OnConnected();
+        }
+
+        private void SendMonitoringData(string eventType, string connectionId)
+        {
+            var context = GlobalHost.ConnectionManager.GetHubContext<MonitorHub>();
+            context.Clients.All.newEvent(eventType, connectionId);
+        }
+
+        public override Task OnDisconnected(bool stopCalled)
+        {
+            SendMonitoringData("Disconnected", Context.ConnectionId);
+            return base.OnDisconnected(stopCalled);
+        }
+
+        public override Task OnReconnected()
+        {
+            SendMonitoringData("Reconnected", Context.ConnectionId);
+            return base.OnReconnected();
+        }
+
     }
 
     public class SendData
