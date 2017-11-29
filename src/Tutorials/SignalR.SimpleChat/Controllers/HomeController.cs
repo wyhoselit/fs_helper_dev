@@ -30,5 +30,13 @@ namespace SignalR.SimpleChat.Controllers
         {
             return View();
         }
+        public ActionResult ChatRoom()
+        {
+            return View();
+        }
+        public ActionResult Monitor()
+        {
+            return View();
+        }
     }
 }

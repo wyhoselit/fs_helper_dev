@@ -31,10 +31,14 @@ namespace SignalR.SimpleChat
             // NOTE: this is not presisted - 
             Groups.Add(Context.ConnectionId, room);
         }
-
-        public void SendMessageForRoom(string room, string name, string message)
+        public void SendMessage(string name, string message)
         {
             var msg = $"{name}: {message}<{Context.ConnectionId}>";
+            Clients.All.newMessage(msg);
+        }
+        public void SendMessageToRoom(string room, string name, string message)
+        {
+            var msg = $"({room}){name}: {message}<{Context.ConnectionId}>";
             Clients.Group(room).newMessage(msg);
         }
 
