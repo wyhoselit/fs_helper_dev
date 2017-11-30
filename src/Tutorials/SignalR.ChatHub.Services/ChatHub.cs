@@ -2,7 +2,7 @@
 using Microsoft.AspNet.SignalR;
 using Microsoft.AspNet.SignalR.Hubs;
 
-namespace SignalR.SimpleChat
+namespace SignalR.ChatHub.Services
 {
     //Add a using statement to reference the Microsoft.AspNet.SignalR.Hubs namespace.Then add the HubName attribute to the ChatHub class, for example[HubName("ChatHub")]. Finally, update your jQuery reference to the ChatHub class.
     [HubName("chat")]
