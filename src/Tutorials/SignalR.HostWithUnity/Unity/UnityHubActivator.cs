@@ -8,6 +8,9 @@ using Unity;
 
 namespace SignalR.HostWithUnity.Unity
 {
+//    Step 2:
+//Create an UnityHubActivator class.
+//This class implements the IHubActivator interface. The Unity container is used in the public IHub Create(HubDescriptor descriptor) method.
     public class UnityHubActivator : IHubActivator
     {
         private readonly IUnityContainer _container;
