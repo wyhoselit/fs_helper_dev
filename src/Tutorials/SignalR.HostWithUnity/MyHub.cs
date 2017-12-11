@@ -4,10 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNet.SignalR;
+using Microsoft.AspNet.SignalR.Hubs;
 using SignalR.HostWithUnity.DataAccess;
 
 namespace SignalR.HostWithUnity
 {
+    [HubName("myhub")]
     public class MyHub : Hub
     {
         private readonly IRepositoryUnityTestClass _repositoryUnityTestClass;

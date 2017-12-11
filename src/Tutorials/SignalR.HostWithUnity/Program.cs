@@ -18,6 +18,7 @@ namespace SignalR.HostWithUnity
         private static IHubContext _hubContext;
         static void Main(string[] args)
         {
+            //https://www.codeproject.com/Articles/1218260/Creating-a-Real-time-Cryptocurrency-Websocket-API-Part-1-
             //https://damienbod.com/2013/11/05/using-signalr-with-unity/
             GlobalHost.DependencyResolver.Register(
                         typeof(IHubActivator),

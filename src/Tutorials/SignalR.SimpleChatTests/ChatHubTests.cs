@@ -1,39 +1,51 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using SignalR.SimpleChat;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Dynamic;
+using System.Reflection;
 using Microsoft.AspNet.SignalR.Client;
+using Microsoft.AspNet.SignalR.Hubs;
+using Moq;
+using Xunit;
+using SignalR.ChatHub;
+using SignalR.ChatHub.Services;
 
 namespace SignalR.SimpleChat.Tests
 {
-    
-    [TestClass()]
     public class ChatHubTests
     {
         private IHubProxy chat;
         private List<string> messages = new List<string>();
-            
-        [TestMethod()]
-        public void SendTest()
+        //https://xunit.github.io/docs/getting-started-desktop.html
+        [Fact]
+        public void HubsAreMockableViaDynamic()
         {
-            var hubConnection = new HubConnection("http://localhost:49859/Home/ChatRoom");
-            chat = hubConnection.CreateHubProxy("chat");
-
-            chat.On<string>("newMessage",
-                msg => messages.Add(msg));
-            hubConnection.Start().Wait();
-
-            chat.Invoke<string>("sendMessage", "Hello from .net test");
-
-            Assert.AreNotEqual(0, messages.Count);
-
+            var sendCalled = false;
+            try
+            {
+                var a = Assembly.LoadFrom("SignalR.ChatHub.Services.dll");
+            }
+            catch (Exception exp)
+            {
+                Console.WriteLine("Error LoadFrom Dll Services");
+                Console.WriteLine(exp.Message);
+            }
+            var hub = new ChatHub.Services.ChatHub();
+            //a test client is created using the Mock object from the Moq library, of type IHubCallerConnectionContext(in SignalR 2.1, assign dynamic for the type parameter.)
+            var mockClients = new Mock<IHubCallerConnectionContext<dynamic>>();
+            // The IHubCallerConnectionContext interface is the proxy object with which you invoke methods on the client. 
+            hub.Clients = mockClients.Object;
+            dynamic all = new ExpandoObject();
+            // The broadcastMessage function is then defined for the mock client so that it can be called by the ChatHub class. 
+            all.broadcastMessage = new Action<string, string>((name, message) => { sendCalled = true; });
+            mockClients.Setup(m => m.All).Returns((ExpandoObject) all);
+            //The test engine then calls the Send method of the ChatHub class, which in turn calls the mocked broadcastMessage function.
+            hub.Send("TestUser", "TestMessage");
+            Assert.True(sendCalled);
         }
-        [TestInitialize]
-        private  void TestInit()
+
+        public interface IClientContract
         {
+            void broadcastMessage(string name, string message);
         }
     }
 }

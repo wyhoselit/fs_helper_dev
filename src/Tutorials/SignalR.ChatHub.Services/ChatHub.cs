@@ -1,4 +1,5 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Threading.Tasks;
 using Microsoft.AspNet.SignalR;
 using Microsoft.AspNet.SignalR.Hubs;
 
@@ -12,18 +13,26 @@ namespace SignalR.ChatHub.Services
         //You can create public methods on your hub class and then access those methods by calling them from scripts in a web page.
         public void Send(string name, string message)
         {
-            //Clients.Caller.addNewMessage(name, message);
-            ////same as above
-            //Clients.Client(Context.ConnectionId).addNewMessage(name, message);
+            try
+            {
+                Clients.Caller.addNewMessage(name, message);
+                ////same as above
+                //Clients.Client(Context.ConnectionId).addNewMessage(name, message);
 
-            ////except caller.
-            //Clients.AllExcept(Context.ConnectionId).addNewMessage(name, message);
+                ////except caller.
+                //Clients.AllExcept(Context.ConnectionId).addNewMessage(name, message);
 
 
-
-            //The hub in turn sends the message to all clients by calling Clients.All.addNewMessageToPage.
-            //Use the Microsoft.AspNet.SignalR.Hub.Clients property to access all clients connected to this hub.
-            Clients.All.addNewMessageToPage(name, message, Context.ConnectionId);
+                //The hub in turn sends the message to all clients by calling Clients.All.addNewMessageToPage.
+                //Use the Microsoft.AspNet.SignalR.Hub.Clients property to access all clients connected to this hub.
+                //Clients.All.addNewMessageToPage(name, message, Context.ConnectionId);
+            }
+            catch (Exception exp)
+            {
+                
+                throw;
+            }
+            
         }
 
         public void JoinRoom(string room)
@@ -31,11 +40,13 @@ namespace SignalR.ChatHub.Services
             // NOTE: this is not presisted - 
             Groups.Add(Context.ConnectionId, room);
         }
+
         public void SendMessage(string name, string message)
         {
             var msg = $"{name}: {message}<{Context.ConnectionId}>";
             Clients.All.newMessage(msg);
         }
+
         public void SendMessageToRoom(string room, string name, string message)
         {
             var msg = $"({room}){name}: {message}<{Context.ConnectionId}>";
@@ -46,10 +57,11 @@ namespace SignalR.ChatHub.Services
         {
             Clients.All.addNewSendDataToPage(data);
         }
+
         //public Task<int> SendDataAsync()
         //{
         //    //async .. work
-            
+
         //}
         public override Task OnConnected()
         {
@@ -74,7 +86,6 @@ namespace SignalR.ChatHub.Services
             SendMonitoringData("Reconnected", Context.ConnectionId);
             return base.OnReconnected();
         }
-
     }
 
     public class SendData
