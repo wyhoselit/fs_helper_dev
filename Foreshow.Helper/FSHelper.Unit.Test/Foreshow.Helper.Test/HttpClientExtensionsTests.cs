@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 namespace Foreshow.Helper.Tests
 {
@@ -26,11 +27,19 @@ namespace Foreshow.Helper.Tests
         [TestMethod()]
         public async Task GetAsyncOperationStatusTest()
         {
-            var r = await "http://localhost:55555/sdata/performance/topNPerfAnalysisView?servicename=empty".GetAsyncOperationStatus();
-            Console.WriteLine(r.ToJsonNullIgnore());
+            var r = new OperationStatus();
+            //r = await "http://localhost:55555/sdata/performance/topNPerfAnalysisView?servicename=empty".GetAsyncOperationStatus();
+            //Console.WriteLine(r.ToJsonNullIgnore());
 
+            //r = await "https://www.google.com.tw/search?q=test&oq=test".GetAsyncOperationStatus();
+            //Console.WriteLine(r.ToJsonNullIgnore());
+            r = await "https://d1.foreshow.com.tw/moea/20171116_Mainpage_Network.json".GetAsyncOperationStatus();
+            Console.WriteLine(r.ToJson(JsonFormatting.Indented));
 
-             r = await "http://localhost:55555/api/config/nagios/1".GetAsyncOperationStatus();
+            r = await "https://jsonplaceholder.typicode.com/albums".GetAsyncOperationStatus();
+            Console.WriteLine(r.ToJson());
+
+            r = await "http://localhost:55555/api/config/nagios/1".GetAsyncOperationStatus();
             Console.WriteLine(r.ToJsonNullIgnore());
             r = await "http://localhost:55555/api/config/nagios?q=test".GetAsyncOperationStatus();
             Console.WriteLine(r.ToJsonNullIgnore());

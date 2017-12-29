@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using Foreshow.Helper.Repository.Entity;
 using FsWeb.Repository;
 using FsWeb.WebApp.Helpers;
@@ -162,25 +163,36 @@ namespace fsWeb.WebApp.Core
 
         private void StopWatchStop(NancyContext ctx)
         {
-            if (ctx.Items.ContainsKey("stopwatch"))
+            //if (ctx.Items.ContainsKey("stopwatch"))
+            //{
+            //    var stopWatch = (Stopwatch) ctx.Items["stopwatch"];
+            //    stopWatch.Stop();
+            //    Logger.DebugFormat("Request: {0}{1} [{2} ms]",
+            //        ctx.Request.Path,
+            //        (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty())
+            //            ? Uri.UnescapeDataString(ctx.Request.Url.Query)
+            //            : "",
+            //        stopWatch.ElapsedMilliseconds
+            //        );
+            //}
+            if (ctx.Items.ContainsKey("queryTimer"))
             {
-                var stopWatch = (Stopwatch) ctx.Items["stopwatch"];
-                stopWatch.Stop();
-                Logger.DebugFormat("Request: {0}{1} [{2} ms]",
-                    ctx.Request.Path,
-                    (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty())
+                var queryTimer = (DateRange)ctx.Items["queryTimer"];
+                queryTimer.End = DateTime.Now;
+                var query = (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty())
                         ? Uri.UnescapeDataString(ctx.Request.Url.Query)
-                        : "",
-                    stopWatch.ElapsedMilliseconds
-                    );
+                        : "";
+
+                Logger.Debug($"Request: {ctx.Request.Path}{query} <{queryTimer}>");
             }
         }
 
         private Response StopWatchStart(NancyContext ctx)
         {
-            var stopWatch = new Stopwatch();
-            ctx.Items["stopwatch"] = stopWatch;
-            stopWatch.Start();
+            //var stopWatch = new Stopwatch();
+            //ctx.Items["stopwatch"] = stopWatch;
+            //stopWatch.Start();
+            ctx.Items["queryTimer"] = DateRange.StartFrom(DateTime.Now);
             return null;
         }
 

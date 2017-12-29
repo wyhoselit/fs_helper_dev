@@ -382,7 +382,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
 
                 
                 filter.MonitorName = filter.MonitorName.IsEmpty() ? "url j sql": filter.MonitorName;
-                filter.Group = filter.Group.IsEmpty()? "estore": filter.Group;
+                //filter.TopGroup = filter.TopGroup.IsEmpty()? "estore": filter.TopGroup;
 
                 var dataItem = new StatusDataItem();
 
