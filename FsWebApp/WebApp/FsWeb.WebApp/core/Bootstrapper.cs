@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Diagnostics;
 using System.Linq;
 using System.Reflection;
 using Foreshow.Helper;
@@ -60,6 +59,7 @@ namespace fsWeb.WebApp.Core
                 return base.InternalConfiguration;
             }
         }
+
 //#endif
 
         protected override void ApplicationStartup(TinyIoCContainer container, IPipelines pipelines)
@@ -177,11 +177,11 @@ namespace fsWeb.WebApp.Core
             //}
             if (ctx.Items.ContainsKey("queryTimer"))
             {
-                var queryTimer = (DateRange)ctx.Items["queryTimer"];
+                var queryTimer = (DateRange) ctx.Items["queryTimer"];
                 queryTimer.End = DateTime.Now;
                 var query = (ctx.Request.Url != null && !ctx.Request.Url.Query.IsEmpty())
-                        ? Uri.UnescapeDataString(ctx.Request.Url.Query)
-                        : "";
+                    ? Uri.UnescapeDataString(ctx.Request.Url.Query)
+                    : "";
 
                 Logger.Debug($"Request: {ctx.Request.Path}{query} <{queryTimer}>");
             }

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -7,7 +6,6 @@ using Foreshow.Helper;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Repository;
-using FsWeb.Repository.FsDashboard.HealthState;
 using FsWeb.Repository.FsDashboard.Performance;
 using FsWeb.WebApp.Helpers.Extensions;
 using log4net;
@@ -42,17 +40,15 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 }
                 catch (Exception)
                 {
-                    
                 }
                 filterWindows.DisplayName = "CPU.Usage.5_min_avg_Load@v1";
-                var filterUnix = new FsDbPerformanceFilter(); 
+                var filterUnix = new FsDbPerformanceFilter();
                 try
                 {
                     filterUnix = this.Bind<FsDbPerformanceFilter>();
                 }
                 catch (Exception)
                 {
-                    
                 }
                 filterUnix.DisplayName = "CPU.Stats.idle@v0";
                 filterUnix.Formula = "100-v";
@@ -60,23 +56,16 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
 
                 lock (perfData)
                 {
-                    
                     perfData.AddRange(
-                        _cacheData.GetOrSet(() =>
-                    {
-                        return fsDbRepo.GetFsPerformanceList(filterWindows);
-                    },
+                        _cacheData.GetOrSet(() => { return fsDbRepo.GetFsPerformanceList(filterWindows); },
                             $"GetFsPerformanceList.{filterWindows.ToJson()}",
                             TimeSpan.FromSeconds(20))
-                            );
+                        );
                     perfData.AddRange(
-                        _cacheData.GetOrSet(() =>
-                        {
-                            return fsDbRepo.GetFsPerformanceList(filterUnix);
-                        },
+                        _cacheData.GetOrSet(() => { return fsDbRepo.GetFsPerformanceList(filterUnix); },
                             $"GetFsPerformanceList.{filterUnix.ToJson()}",
                             TimeSpan.FromSeconds(20))
-                            );
+                        );
                 }
 
                 //Logger.Debug($"/sdata/tstartel/cpu perfData All: {perfData.Count}");
@@ -88,7 +77,6 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 }
                 catch (Exception)
                 {
-                    
                 }
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,alertState";
 
@@ -136,7 +124,6 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 }
                 catch (Exception)
                 {
-                    
                 }
                 filter.ObjectName = "Memory_usage@v[14] Physical_memory@v[14]";
 
@@ -149,25 +136,24 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 }
                 catch (Exception)
                 {
-                    
                 }
-                
+
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,alertState";
 
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 
                 var analysisView = _cacheData.GetOrSet(
-                            () =>
-                            {
-                                return fsDbRepo
-                                    .GetTopNPerformanceAnalysisView(filter)
-                                    .ApplyAlertState(requestConfig);
-                            },
-                            $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
-                            TimeSpan.FromSeconds(20)
-                            )
-                            .CreateSerializedCopy();
+                    () =>
+                    {
+                        return fsDbRepo
+                            .GetTopNPerformanceAnalysisView(filter)
+                            .ApplyAlertState(requestConfig);
+                    },
+                    $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
+                    TimeSpan.FromSeconds(20)
+                    )
+                    .CreateSerializedCopy();
                 analysisView.Title = requestConfig.Title;
 
                 if (!analysisView.PerformanceView.Any())
@@ -215,7 +201,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 var filter = new FsDbPerformanceFilter();
                 try
                 {
-                        filter = this.Bind<FsDbPerformanceFilter>();
+                    filter = this.Bind<FsDbPerformanceFilter>();
                 }
                 catch (Exception)
                 {
@@ -232,7 +218,6 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 }
                 catch (Exception)
                 {
-                    
                 }
                 requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,alertState";
 
@@ -240,17 +225,17 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                     .ApplyColorSchema(webAppRepo);
 
                 var analysisView = _cacheData.GetOrSet(
-                            () =>
-                            {
-                                return fsDbRepo
-                                    .GetTopNPerformanceAnalysisView(filter)
-                                    .ApplyAlertState(requestConfig);
-                            },
-                            $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
-                            TimeSpan.FromSeconds(20)
-                            )
-                            .CreateSerializedCopy();
-                
+                    () =>
+                    {
+                        return fsDbRepo
+                            .GetTopNPerformanceAnalysisView(filter)
+                            .ApplyAlertState(requestConfig);
+                    },
+                    $"GetTopNPerformanceAnalysisView.{filter.ToJson()}",
+                    TimeSpan.FromSeconds(20)
+                    )
+                    .CreateSerializedCopy();
+
                 analysisView.Title = requestConfig.Title;
 
                 if (!analysisView.PerformanceView.Any())
@@ -287,9 +272,9 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                     .Sum(s => s.Value)
                     ;
                 analysisView.AnalysisValue.Avg = analysisView.AnalysisValue.Min
-                                                                        .Percent(
-                                                                            analysisView.AnalysisValue.Max
-                                                                        );
+                    .Percent(
+                        analysisView.AnalysisValue.Max
+                    );
 
 
                 analysisView.ApplyFormatAnalysisView(requestConfig);
@@ -318,34 +303,30 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 }
                 catch (Exception)
                 {
-                    
                 }
                 filter.MonitorName = "url";
-                
+
                 var dataItem = new StatusDataItem();
 
-                var requestConfig =new ApiRequestConfig();
+                var requestConfig = new ApiRequestConfig();
                 try
                 {
                     requestConfig = this.Bind<ApiRequestConfig>();
                 }
                 catch (Exception)
                 {
-                    
                 }
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 
-                var analysisView = _cacheData.GetOrSet(() =>
-                {
-                    return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter);
-                },
-                            $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
-                            TimeSpan.FromSeconds(20))
-                            .CreateSerializedCopy();
-                
+                var analysisView =
+                    _cacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter); },
+                        $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
+                        TimeSpan.FromSeconds(20))
+                        .CreateSerializedCopy();
+
 
                 if (!analysisView.FsGroupByViews.Any())
                 {
@@ -378,10 +359,10 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
             Get["/estore"] = _ =>
             {
                 //Bind Request.
-                var filter =  this.Bind<FsDbHealthStateFilter>();
+                var filter = this.Bind<FsDbHealthStateFilter>();
 
-                
-                filter.MonitorName = filter.MonitorName.IsEmpty() ? "url j sql": filter.MonitorName;
+
+                filter.MonitorName = filter.MonitorName.IsEmpty() ? "url j sql" : filter.MonitorName;
                 //filter.TopGroup = filter.TopGroup.IsEmpty()? "estore": filter.TopGroup;
 
                 var dataItem = new StatusDataItem();
@@ -392,13 +373,11 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 
-                var analysisView = _cacheData.GetOrSet(() =>
-                {
-                    return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter);
-                },
-                            $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
-                            TimeSpan.FromSeconds(20))
-                            .CreateSerializedCopy();
+                var analysisView =
+                    _cacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter); },
+                        $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
+                        TimeSpan.FromSeconds(20))
+                        .CreateSerializedCopy();
 
                 if (!analysisView.FsGroupByViews.Any())
                 {
