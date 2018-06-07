@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System.Collections.Concurrent;
+
 namespace Foreshow.Helper.Model.DB
 {
     /// <summary>
@@ -38,6 +40,39 @@ namespace Foreshow.Helper.Model.DB
         ///     Gets or sets the password.
         /// </summary>
         public string Password { get; set; }
+
+        public OperationStatus IsSettingCompleted()
+        {
+            var opStatus = new OperationStatus() {Status = true};
+            if(string.IsNullOrEmpty(DataSource) )
+            {
+                opStatus.Status = false;
+                opStatus.Message = $"\nPlease fill DataSource";
+            }
+            if (string.IsNullOrEmpty(Database))
+            {
+                opStatus.Status = false;
+                opStatus.Message += $"\nPlease fill Database";
+            }
+
+            if (Auth == null || Auth.Equals(LoginType.None))
+            {
+                if (string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(Password))
+                {
+                    opStatus.Status = false;
+                    opStatus.Message += $"\nPlease Select Login Type.";
+                }
+            }
+            if (Auth.Equals(LoginType.SqlLogin) || Auth.Equals(LoginType.WebForm))
+            {
+                if(string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(Password))
+                {
+                    opStatus.Status = false;
+                    opStatus.Message += $"\nPlease fill Sql Login Info.";
+                }
+            }
+            return opStatus;
+        }
     }
 
     /// <summary>
@@ -50,17 +85,17 @@ namespace Foreshow.Helper.Model.DB
         /// <summary>
         ///     The windows user.
         /// </summary>
-        WindowsUser = 10, 
+        WindowsUser = 10,
 
         /// <summary>
         ///     The sql login.
         /// </summary>
-        SqlLogin = 20, 
+        SqlLogin = 20,
 
         /// <summary>
         ///     The web form.
         /// </summary>
-        WebForm = 30, 
+        WebForm = 30,
 
         /// <summary>
         ///     The none.
@@ -84,13 +119,13 @@ namespace Foreshow.Helper.Model.DB
         public string Caption;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="LoginTypeName"/> struct.
+        ///     Initializes a new instance of the <see cref="LoginTypeName" /> struct.
         /// </summary>
         /// <param name="authType">
-        /// The auth type.
+        ///     The auth type.
         /// </param>
         /// <param name="caption">
-        /// The caption.
+        ///     The caption.
         /// </param>
         public LoginTypeName(LoginType authType, string caption)
         {
@@ -129,7 +164,7 @@ namespace Foreshow.Helper.Model.DB
         /// <summary>
         ///     The windows account auth.
         /// </summary>
-        WindowsAccountAuth, 
+        WindowsAccountAuth,
 
         /// <summary>
         ///     The sql account auth.
@@ -153,13 +188,13 @@ namespace Foreshow.Helper.Model.DB
         public string Caption;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SqlAuthTypeName"/> struct.
+        ///     Initializes a new instance of the <see cref="SqlAuthTypeName" /> struct.
         /// </summary>
         /// <param name="authType">
-        /// The auth type.
+        ///     The auth type.
         /// </param>
         /// <param name="caption">
-        /// The caption.
+        ///     The caption.
         /// </param>
         public SqlAuthTypeName(SqlAuthType authType, string caption)
         {
