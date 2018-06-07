@@ -7,7 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
-using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace Foreshow.Helper.Model.DB
 {
@@ -16,46 +17,130 @@ namespace Foreshow.Helper.Model.DB
     /// </summary>
     public class DBSetting
     {
+        private string _datasource;
+        private int _port;
+        private LoginType _loginType;
+        private bool _integratedSecurity;
+        private string _database;
+
+        private string _username;
+
+        private string _password;
+
+        public DBSetting()
+        {
+            _datasource = ".";
+            Auth = LoginType.WindowsUser;
+        }
         /// <summary>
         ///     Gets or sets the data source.
         /// </summary>
-        public string DataSource { get; set; }
+        public string DataSource {
+            get
+            {
+                return _datasource;
+            }
+            set
+            {
+                SetPropertyField("DataSource", ref _datasource, value);
+            }
+        }
+
+        public int Port {
+            get
+            {
+                return _port;
+            }
+            set
+            {
+                SetPropertyField("Port", ref _port, value);
+            }
+        }
 
         /// <summary>
         ///     Gets or sets the database.
         /// </summary>
-        public string Database { get; set; }
+        public string Database {
+            get
+            {
+                return _database;
+            }
+            set
+            {
+                SetPropertyField("Database", ref _database, value);
+            }
+        }
 
         /// <summary>
         ///     Gets or sets the auth.
         /// </summary>
-        public LoginType Auth { get; set; }
+        public LoginType Auth {
+            get
+            {
+                return _loginType;
+            }
+            set
+            {
+                IntegratedSecuity  = (value.Equals(LoginType.WindowsUser) || value.Equals(LoginType.None));
+                SetPropertyField("Auth", ref _loginType, value);
+            }
+        }
 
         /// <summary>
         ///     Gets or sets the user name.
         /// </summary>
-        public string UserName { get; set; }
+        public string UserName {
+            get
+            {
+                return _username;
+            }
+            set
+            {
+                SetPropertyField("UserName", ref _username, value);
+            }
+        }
 
         /// <summary>
         ///     Gets or sets the password.
         /// </summary>
-        public string Password { get; set; }
+        public string Password {
+            get
+            {
+                return _password;
+            }
+            set
+            {
+                SetPropertyField("Password", ref _password, value);
+            }
+        }
+
+        public bool IntegratedSecuity
+        {
+            get
+            {
+                return _integratedSecurity;
+            }
+            set
+            {
+                SetPropertyField("IntegratedSecuity", ref _integratedSecurity, value);
+            }
+        }
 
         public OperationStatus IsSettingCompleted()
         {
-            var opStatus = new OperationStatus() {Status = true};
-            if(string.IsNullOrEmpty(DataSource) )
+            var opStatus = new OperationStatus {Status = true};
+            if (string.IsNullOrEmpty(DataSource))
             {
                 opStatus.Status = false;
                 opStatus.Message = $"\nPlease fill DataSource";
             }
-            if (string.IsNullOrEmpty(Database))
-            {
-                opStatus.Status = false;
-                opStatus.Message += $"\nPlease fill Database";
-            }
+            //if (string.IsNullOrEmpty(Database))
+            //{
+            //    opStatus.Status = false;
+            //    opStatus.Message += $"\nPlease fill Database";
+            //}
 
-            if (Auth == null || Auth.Equals(LoginType.None))
+            if (!IntegratedSecuity)
             {
                 if (string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(Password))
                 {
@@ -63,16 +148,54 @@ namespace Foreshow.Helper.Model.DB
                     opStatus.Message += $"\nPlease Select Login Type.";
                 }
             }
-            if (Auth.Equals(LoginType.SqlLogin) || Auth.Equals(LoginType.WebForm))
-            {
-                if(string.IsNullOrEmpty(UserName) || string.IsNullOrEmpty(Password))
-                {
-                    opStatus.Status = false;
-                    opStatus.Message += $"\nPlease fill Sql Login Info.";
-                }
-            }
             return opStatus;
         }
+        #region PropertyChanged
+
+        /// <summary>
+        ///     The on property changed.
+        /// </summary>
+        /// <param name="e">
+        ///     The e.
+        /// </param>
+        protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
+        {
+            PropertyChangedEventHandler handler = PropertyChanged;
+            if (handler != null)
+            {
+                handler(this, e);
+            }
+        }
+
+        /// <summary>
+        ///     The set property field.
+        /// </summary>
+        /// <param name="propertyName">
+        ///     The property name.
+        /// </param>
+        /// <param name="field">
+        ///     The field.
+        /// </param>
+        /// <param name="newValue">
+        ///     The new value.
+        /// </param>
+        /// <typeparam name="T">
+        /// </typeparam>
+        protected void SetPropertyField<T>(string propertyName, ref T field, T newValue)
+        {
+            if (!EqualityComparer<T>.Default.Equals(field, newValue))
+            {
+                field = newValue;
+                OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+            }
+        }
+
+        /// <summary>
+        ///     The property changed.
+        /// </summary>
+        public event PropertyChangedEventHandler PropertyChanged;
+
+        #endregion
     }
 
     /// <summary>

@@ -7,6 +7,8 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using Foreshow.Helper.Model.DB;
+
 namespace Foreshow.Helper.Repository
 {
     #region
@@ -25,7 +27,7 @@ namespace Foreshow.Helper.Repository
         /// <summary>
         /// The _db setting.
         /// </summary>
-        private static DbSetting _dbSetting;
+        private static DBSetting _dbSetting;
 
         // private string _connectionString = null;
 
@@ -42,7 +44,7 @@ namespace Foreshow.Helper.Repository
         /// <param name="dbSetting">
         /// The db setting.
         /// </param>
-        public ConnectionHelper(DbSetting dbSetting)
+        public ConnectionHelper(DBSetting dbSetting)
         {
             _dbSetting = dbSetting;
         }
@@ -72,7 +74,7 @@ namespace Foreshow.Helper.Repository
         /// <returns>
         /// The <see cref="string"/>.
         /// </returns>
-        public static string CreateEfConnectionString(DbSetting dbSetting)
+        public static string CreateEfConnectionString(DBSetting dbSetting)
         {
             _dbSetting = dbSetting;
             return _dbSetting.ToEfConnectionString();
@@ -106,14 +108,15 @@ namespace Foreshow.Helper.Repository
             string password = "", 
             bool integratedSecurity = true)
         {
-            _dbSetting = new DbSetting
+            var auth = 
+            _dbSetting = new DBSetting
                              {
                                  DataSource = dataSource, 
                                  Database = database, 
                                  UserName = userName, 
                                  Password = password, 
-                                 IntegratedSecuity = integratedSecurity
-                             };
+                                 Auth = (integratedSecurity) ? LoginType.WindowsUser:LoginType.SqlLogin
+        };
             return _dbSetting.ToEfConnectionString();
         }
     }

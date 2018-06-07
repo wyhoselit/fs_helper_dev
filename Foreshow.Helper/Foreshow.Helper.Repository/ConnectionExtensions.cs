@@ -21,6 +21,7 @@ namespace Foreshow.Helper.Repository
     using System.Data.SqlClient;
 
     using Foreshow.Helper.Repository.Model;
+    using Helper.Model.DB;
 
     #endregion
 
@@ -40,30 +41,31 @@ namespace Foreshow.Helper.Repository
         /// <returns>
         /// The <see cref="SqlConnection"/>.
         /// </returns>
-        public static SqlConnection ToSqlConnection(this DbSetting dbSetting)
+        public static SqlConnection ToSqlConnection(this DBSetting dbSetting)
         {
             var sqlConn = new SqlConnection(dbSetting.ToSqlConnectionString());
             return sqlConn;
         }
-        public static string ToProviderSqlConnectionString(this DbSetting dbSetting)
+        public static string ToProviderSqlConnectionString(this DBSetting dbSetting)
         {
             //http://stackoverflow.com/questions/8243008/format-of-the-initialization-string-does-not-conform-to-specification-starting-a
             if (!dbSetting.IntegratedSecuity)
                 return $"Server={dbSetting.DataSource};Database={dbSetting.Database};User Id={dbSetting.UserName};Password={dbSetting.Password};";
             else
             {
-                return "Server={dbSetting.DataSource};Database={dbSetting.Database};Trusted_Connection=True;";
+                return $"Server={dbSetting.DataSource};Database={dbSetting.Database};Trusted_Connection=True;";
             }
         }
-        public static string ToProviderMysqlConnectionString(this DbSetting dbSetting)
+        public static string ToProviderMysqlConnectionString(this DBSetting dbSetting)
         {
             //http://stackoverflow.com/questions/8243008/format-of-the-initialization-string-does-not-conform-to-specification-starting-a
-            if (!dbSetting.IntegratedSecuity)
-                return $"Server=myServerAddress;Database=myDataBase;Uid=myUsername;Pwd=myPassword;";
-            else
-            {
-                return "Server=myServerAddress;Port=1234;Database=myDataBase;Uid=myUsername;Pwd=myPassword;";
-            }
+            return $"Server={dbSetting.DataSource};Port={dbSetting.Port};Database={dbSetting.Database};Uid={dbSetting.UserName};Pwd={dbSetting.Password}";
+            //if (!dbSetting.IntegratedSecuity)
+            //    return $"Server=myServerAddress;Database=myDataBase;Uid=myUsername;Pwd=myPassword;";
+            //else
+            //{
+            //    return $"Server=myServerAddress;Port=1234;Database=myDataBase;Uid=myUsername;Pwd=myPassword;";
+            //}
         }
         /// <summary>
         /// The to sql connection string.
@@ -75,14 +77,15 @@ namespace Foreshow.Helper.Repository
         /// The <see cref="string"/>.
         /// </returns>
         /// 
-        public static string ToSqlConnectionString(this DbSetting dbSetting)
+        public static string ToSqlConnectionString(this DBSetting dbSetting)
         {
             var sqlConn = new SqlConnectionStringBuilder() { // InitialCatalog = dbSetting.Database,
                                                                DataSource = dbSetting.DataSource, 
 
                                                                // UserID = dbSetting.UserName,
                                                                // Password = dbSetting.Password,
-                                                               IntegratedSecurity = dbSetting.IntegratedSecuity };
+                                                               IntegratedSecurity = dbSetting.IntegratedSecuity
+            };
 
             if (!dbSetting.Database.IsEmpty())
             {
@@ -122,7 +125,7 @@ namespace Foreshow.Helper.Repository
         /// <returns>
         /// The <see cref="string"/>.
         /// </returns>
-        public static string ToEfConnectionString(this DbSetting dbSetting)
+        public static string ToEfConnectionString(this DBSetting dbSetting)
         {
             // Metadata
             // http://bartwullems.blogspot.tw/2011/06/entity-framework-connection-strings.html
@@ -172,7 +175,7 @@ namespace Foreshow.Helper.Repository
         /// </param>
         public static void ChangeDatabase(
             this DbContext source, 
-            DbSetting dbSetting, 
+            DBSetting dbSetting, 
             string configConnectionStringName = "")
         {
             // http://stackoverflow.com/questions/20216147/entity-framework-change-connection-at-runtime
@@ -260,13 +263,13 @@ namespace Foreshow.Helper.Repository
             bool integratedSecuity = true, 
             string configConnectionStringName = "")
         {
-            var dbSetting = new DbSetting
+            var dbSetting = new DBSetting
                                 {
                                     DataSource = dataSource, 
                                     Database = initialCatalog, 
                                     UserName = userId, 
                                     Password = password, 
-                                    IntegratedSecuity = integratedSecuity
+                                    Auth = integratedSecuity ?LoginType.WindowsUser : LoginType.SqlLogin
                                 };
 
             // // assumes a connectionString name in .config of MyDbEntities

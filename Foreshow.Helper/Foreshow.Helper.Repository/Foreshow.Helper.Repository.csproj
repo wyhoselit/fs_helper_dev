@@ -68,7 +68,6 @@
     <Compile Include="Entity\IDbContextReadOnlyScope.cs" />
     <Compile Include="Entity\IDbContextScope.cs" />
     <Compile Include="Entity\IDbContextScopeFactory.cs" />
-    <Compile Include="Model\DbSetting.cs" />
     <Compile Include="Model\MultipleDbConfiguration.cs" />
     <Compile Include="Model\RepositoryActionResult.cs" />
     <Compile Include="Model\RepositoryActionState.cs" />
