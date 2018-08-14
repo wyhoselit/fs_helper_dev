@@ -39,6 +39,18 @@
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
           <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
         </ConnectionNode>
+        <ConnectionNode Name="10.2.10.26:sa">
+          <Created>2018-05-24T15:59:57.3655578+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.26</Server>
+          <UserName>sa</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="W7DEV2013:dashboard">
           <Created>2016-02-19T20:57:18.3618543+08:00</Created>
           <Type>SQL</Type>
@@ -68,9 +80,9 @@
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
         <FileNode Name="Api.Performance.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:dashboard</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>dashboard</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
           <FullPath>Api.Performance.sql</FullPath>
         </FileNode>
         <FileNode Name="ObjectProp.sql">
@@ -108,6 +120,12 @@
           <AssociatedConnSrvName>W7DEV2013</AssociatedConnSrvName>
           <AssociatedConnUserName>dashboard</AssociatedConnUserName>
           <FullPath>PortalSeverityEventSummary.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SQLQuery1.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>SQLQuery1.sql</FullPath>
         </FileNode>
         <FileNode Name="VDailyAverageData.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:W7DEV2013:False:dashboard</AssociatedConnectionMoniker>

@@ -47,6 +47,10 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
+    <Reference Include="Foreshow.Helper.Model, Version=1.2018.18158.241, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
     <Reference Include="Foreshow.Helper.Repository">
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>

@@ -11,6 +11,7 @@
     using FSHelper.Scom.Repository.Performance;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
+    using Foreshow.Helper.Model.DB;
 
     #endregion
 
@@ -21,7 +22,7 @@
         {
             get
             {
-                var dbSetting = new DbSetting
+                var dbSetting = new DBSetting
                                     {
                                         DataSource = ".",
                                         Database = "OperationsManagerTrend",

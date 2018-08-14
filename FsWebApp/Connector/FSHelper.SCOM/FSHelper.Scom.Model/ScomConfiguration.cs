@@ -7,6 +7,7 @@ using Foreshow.Helper;
 using Foreshow.Helper.Repository.Model;
 using Foreshow.Helper.Windows;
 using log4net;
+using Foreshow.Helper.Model.DB;
 
 namespace FSHelper.Scom.Model
 {
@@ -22,15 +23,15 @@ namespace FSHelper.Scom.Model
         private TimeSpan _cacheDbTime;
         private string _cacheFileName = string.Empty;
         private string _cacheFolder = string.Empty;
-        private DbSetting _scomDb = new DbSetting();
+        private DBSetting _scomDb = new DBSetting();
         private string _scomWebUrl;
 
         public ScomConfiguration()
-            : this(new DbSetting())
+            : this(new DBSetting())
         {
         }
 
-        public ScomConfiguration(DbSetting dbSetting)
+        public ScomConfiguration(DBSetting dbSetting)
         {
             if (dbSetting.IsNull())
             {
@@ -46,7 +47,7 @@ namespace FSHelper.Scom.Model
             _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
         }
 
-        public DbSetting ScomDb
+        public DBSetting ScomDb
         {
             get { return _scomDb; }
             set { SetPropertyField("ScomDb", ref _scomDb, value); }

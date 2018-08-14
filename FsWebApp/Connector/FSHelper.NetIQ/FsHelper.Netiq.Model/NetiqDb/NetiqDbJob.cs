@@ -78,7 +78,7 @@ namespace FsHelper.Netiq.Model
 
         public int? PropID { get; set; }
 
-        public byte? QDW_Flag { get; set; }
+        //public byte? QDW_Flag { get; set; }
 
         public int? ReservedInteger1 { get; set; }
 

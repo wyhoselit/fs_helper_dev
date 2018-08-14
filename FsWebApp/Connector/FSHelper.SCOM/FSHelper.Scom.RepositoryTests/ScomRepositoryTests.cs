@@ -16,6 +16,7 @@ namespace FSHelper.Scom.Repository.Tests
     using FSHelper.Scom.Repository.Performance;
 
     using Microsoft.VisualStudio.TestTools.UnitTesting;
+    using Foreshow.Helper.Model.DB;
 
     #endregion
 
@@ -26,13 +27,13 @@ namespace FSHelper.Scom.Repository.Tests
         {
             get
             {
-                var dbSetting = new DbSetting
+                var dbSetting = new DBSetting
                 {
                     DataSource = ".",
                     Database = "OperationsManagerTrend",
                     IntegratedSecuity = true
                 };
-                dbSetting = new DbSetting
+                dbSetting = new DBSetting
                 {
                     DataSource = ".",
                     Database = "OperationsManagerTrend",
@@ -40,7 +41,7 @@ namespace FSHelper.Scom.Repository.Tests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbSetting = new DbSetting
+                dbSetting = new DBSetting
                 {
                     DataSource = ".",
                     Database = "OperationsManagerTPOM",
@@ -48,7 +49,7 @@ namespace FSHelper.Scom.Repository.Tests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbSetting = new DbSetting()
+                dbSetting = new DBSetting()
                 {
                     Database = "OperationsManager_TPMTW",
                     DataSource = "10.2.5.15",
@@ -56,7 +57,7 @@ namespace FSHelper.Scom.Repository.Tests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbSetting = new DbSetting()
+                dbSetting = new DBSetting()
                 {
                     Database = "OperationsManager_TPMTW",
                     DataSource = "10.2.10.20,1433",
@@ -64,7 +65,7 @@ namespace FSHelper.Scom.Repository.Tests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbSetting = new DbSetting()
+                dbSetting = new DBSetting()
                 {
                     DataSource = "10.2.10.20",
                     Database = "OperationsManager",
@@ -79,7 +80,7 @@ namespace FSHelper.Scom.Repository.Tests
         [TestMethod]
         public void GetPerformanceFor2007Test()
         {
-            var dbSetting = new DbSetting
+            var dbSetting = new DBSetting
             {
                 DataSource = "172.16.88.1",
                 Database = "OperationsManager_TWFPG",

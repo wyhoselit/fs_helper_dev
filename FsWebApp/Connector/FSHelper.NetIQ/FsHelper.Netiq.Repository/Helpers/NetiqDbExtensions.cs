@@ -125,27 +125,34 @@
         {
             return new NetiqPerformanceDataView
                        {
-                           DataID = dbPerfView.VDataHeader.DataID,
+                           DataID = dbPerfView.DataHeader.DataID,
                            JobID = dbPerfView.DataHeader.JobID,
                            JobStatus = dbPerfView.Job.Status,
                            JobStatusView = dbPerfView.Job.Status.GetJobStatus(),
                            JobLastRunTime =
                                dbPerfView.Job.LastRunTime.Value.GetNetiqLocalTime(
-                                   dbPerfView.VTimezone.activebias),
-                           RawKSName = dbPerfView.VDataHeader.RawKSName,
-                           ModKSName = dbPerfView.VDataHeader.ModKSName,
-                           ModLegend = dbPerfView.VDataHeader.ModLegend,
-                           KSLegend = dbPerfView.VDataHeader.KSLegend,
-                           Units = dbPerfView.VDataHeader.Units,
-                           MachineName = dbPerfView.VDataHeader.MachineName,
-                           ServerName = dbPerfView.VDataHeader.ServerName,
-                           ObjectName = dbPerfView.VDataHeader.ObjectName,
-                           InMaintenanceMode = dbPerfView.Object.Status.InMaintainanceMode(),
-                           MachineObjID = dbPerfView.VDataHeader.MachineObjID,
-                           ObjID = dbPerfView.VDataHeader.ObjID,
+                                   dbPerfView.Timezone.activebias),
+                           RawKSName = dbPerfView.DataHeader.KPName,
+                //RawKSName    ModKSName
+//2358:FS_PortHealth - UDP - 138  FS_PortHealth - UDP - 138
+                //dbo.fnGetModKSNames(A.KPName) 
+                ModKSName = dbPerfView.DataHeader.KPName.FnGetModKsNames(),
+                //dbo.fnGetRawLegend(A.Legend)
+                ModLegend = dbPerfView.DataHeader.Legend.FnGetRawLegend(),
+                ////dbo.fnGetModKSNames(A.KPName) + ' <' + dbo.fnGetRawLegend(A.Legend) + '>' 
+                KSLegend = $"{dbPerfView.DataHeader.KPName.FnGetModKsNames()} <{dbPerfView.DataHeader.Legend.FnGetRawLegend()}>",
+                ////dbo.fnGetUnitsFromLegend(A.Legend) 
+                Units = dbPerfView.DataHeader.Legend.FnGetUnitsFromLegend(),
+                MachineName = dbPerfView.DataHeader.MachineName,
+                ServerName = dbPerfView.ServerObject.Name,
+
+                ObjectName = dbPerfView.Object.Name,
+                InMaintenanceMode = dbPerfView.MachineObject.Status.InMaintainanceMode(),
+                           MachineObjID = dbPerfView.DataHeader.MCMachineObjID,
+                           ObjID = dbPerfView.DataHeader.ObjID,
                            ModificationTime =
-                               dbPerfView.VDataHeader.ModificationTime.GetNetiqLocalTime(
-                                   dbPerfView.VTimezone.activebias),
+                               dbPerfView.DataHeader.ModificationTime.GetNetiqLocalTime(
+                                   dbPerfView.Timezone.activebias),
                            StreamName = dbPerfView.DataHeader.StreamName,
                            LastVal = dbPerfView.DataHeader.LastVal,
                            Interval = dbPerfView.DataHeader.Interval,

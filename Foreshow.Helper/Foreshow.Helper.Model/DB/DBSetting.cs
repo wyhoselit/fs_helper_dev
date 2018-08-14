@@ -9,6 +9,7 @@
 
 using System.Collections.Generic;
 using System.ComponentModel;
+using Newtonsoft.Json;
 
 namespace Foreshow.Helper.Model.DB
 {
@@ -125,7 +126,8 @@ namespace Foreshow.Helper.Model.DB
                 SetPropertyField("IntegratedSecuity", ref _integratedSecurity, value);
             }
         }
-
+        [JsonIgnore]
+        public string SqlServerInfo => $"source={DataSource};db={Database};integrated={IntegratedSecuity}; user={UserName}";
         public OperationStatus IsSettingCompleted()
         {
             var opStatus = new OperationStatus {Status = true};

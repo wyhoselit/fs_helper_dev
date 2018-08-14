@@ -97,14 +97,18 @@ namespace Foreshow.Helper.Repository
                 sqlConn.DataSource = dbSetting.DataSource;
             }
 
-            if (!dbSetting.UserName.IsEmpty())
+            if (!dbSetting.IntegratedSecuity)
             {
-                sqlConn.UserID = dbSetting.UserName;
-            }
+                if (!dbSetting.UserName.IsEmpty())
+                {
+                    sqlConn.UserID = dbSetting.UserName;
+                }
 
-            if (!dbSetting.Password.IsEmpty())
-            {
-                sqlConn.Password = dbSetting.Password;
+                if (!dbSetting.Password.IsEmpty())
+                {
+                    sqlConn.Password = dbSetting.Password;
+                }
+
             }
 
             sqlConn.IntegratedSecurity = dbSetting.IntegratedSecuity;

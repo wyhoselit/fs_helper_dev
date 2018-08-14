@@ -5,6 +5,7 @@ using Foreshow.Helper.Repository.Model;
 using FSHelper.Scom.Model;
 using FSHelper.Scom.Repository;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Foreshow.Helper.Model.DB;
 
 namespace FSHelper.Scom.RepositoryTests
 {
@@ -16,13 +17,13 @@ namespace FSHelper.Scom.RepositoryTests
         {
             get
             {
-                var dbSetting = new DbSetting
+                var dbSetting = new DBSetting
                 {
                     DataSource = ".",
                     Database = "OperationsManagerTrend",
                     IntegratedSecuity = true
                 };
-                dbSetting = new DbSetting
+                dbSetting = new DBSetting
                 {
                     DataSource = ".",
                     Database = "OperationsManagerTrend",
@@ -30,7 +31,7 @@ namespace FSHelper.Scom.RepositoryTests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbSetting = new DbSetting
+                dbSetting = new DBSetting
                 {
                     DataSource = ".",
                     Database = "OperationsManagerTPOM",
@@ -38,7 +39,7 @@ namespace FSHelper.Scom.RepositoryTests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbSetting = new DbSetting()
+                dbSetting = new DBSetting()
                 {
                     Database = "OperationsManager_TPMTW",
                     DataSource = "10.2.5.15",
@@ -46,7 +47,7 @@ namespace FSHelper.Scom.RepositoryTests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbSetting = new DbSetting()
+                dbSetting = new DBSetting()
                 {
                     Database = "OperationsManager",
                     DataSource = "172.16.88.194",

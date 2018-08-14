@@ -6,6 +6,7 @@ using FsDashboard.Repository;
 using FsWeb.Models;
 using FSHelper.Scom.Model;
 using log4net;
+using Foreshow.Helper.Model.DB;
 
 namespace FsWeb.Repository.Scom.Helpers
 {
@@ -33,7 +34,7 @@ namespace FsWeb.Repository.Scom.Helpers
             {
                 return null;
             }
-            var dbsetting = new DbSetting
+            var dbsetting = new DBSetting
             {
                 Database = config.ScomDbDatabase,
                 DataSource = config.ScomDbDataSource,
@@ -60,7 +61,7 @@ namespace FsWeb.Repository.Scom.Helpers
             {
                 return null;
             }
-            var dbsetting = new DbSetting
+            var dbsetting = new DBSetting
             {
                 Database = fsConfig.ScomDatabase,
                 DataSource = fsConfig.ScomDataSource,

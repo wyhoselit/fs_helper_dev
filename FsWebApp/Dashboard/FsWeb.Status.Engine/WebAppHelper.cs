@@ -200,9 +200,17 @@ namespace FsWeb.Status.Engine
                     //{
                     //    result1DArray = thisVal.To1DArray();
                     //}
-
-                    getValue.Data = dataItem;
-                    return getValue;
+                    
+                    return new OperationStatus
+                    {
+                        Status = true,
+                        Data = new StatusDataItem
+                        {
+                            TimeStamp = dataItem.TimeStamp,
+                            DisplayName = dataItem.DisplayName,
+                            Value = dataItem.Value.ToJson()
+                        }
+                };
                 }
 
 

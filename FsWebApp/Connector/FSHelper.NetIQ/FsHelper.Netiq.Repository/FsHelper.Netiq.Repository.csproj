@@ -92,6 +92,7 @@
     <Compile Include="HealthState\INetiqRepository.HealthState.cs" />
     <Compile Include="HealthState\NetiqRepository.HealthState.cs" />
     <Compile Include="Helpers\NetiqDbExtensions.cs" />
+    <Compile Include="Helpers\NetiqDbFunctionExtensions.cs" />
     <Compile Include="Helpers\NetiqExtensions.cs" />
     <Compile Include="INetiqRepository.cs" />
     <Compile Include="NetiqDbContext.cs" />

@@ -67,7 +67,7 @@ namespace FsHelper.Netiq.Model
 
         public int? RootSrvObjID { get; set; }
 
-        public byte? QDW_Flag { get; set; }
+        //public byte? QDW_Flag { get; set; }
 
         //[DatabaseGenerated(DatabaseGeneratedOption.Computed)]
         public int IsValid { get; set; }

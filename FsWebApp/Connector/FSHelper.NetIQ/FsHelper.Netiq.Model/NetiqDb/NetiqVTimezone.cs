@@ -10,6 +10,10 @@ namespace FsHelper.Netiq.Model
     [Table("vtimezone")]
     public class NetiqVTimezone
     {
+        //SELECT A.id, A.objid, A.time, A.bias, A.activebias, A.mt
+        //FROM timezone A, (select objid, max(mt) mt from timezone group by objid) B
+        //WHERE A.objid = B.objid
+        //AND A.mt = B.mt
         [Key]
         [Column(Order = 0)]
         [DatabaseGenerated(DatabaseGeneratedOption.None)]

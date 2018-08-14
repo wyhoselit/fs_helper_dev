@@ -15,6 +15,7 @@ using Foreshow.Helper;
 using Foreshow.Helper.Repository.Model;
 using FsDashboard.Model;
 using log4net;
+using Foreshow.Helper.Model.DB;
 
 namespace FsWeb.Repository.Helpers.FsDashboard
 {
@@ -34,7 +35,7 @@ namespace FsWeb.Repository.Helpers.FsDashboard
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static string GetConfigId(this DbSetting config)
+        public static string GetConfigId(this DBSetting config)
         {
             return "{0}.{1}.{2}".FormatString(
                 config.DataSource,

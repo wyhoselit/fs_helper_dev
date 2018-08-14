@@ -22,11 +22,17 @@ namespace FsHelper.Netiq.Repository
         }
 
         public DbSet<NetiqDbDataHeader> DataHeaders { get; set; }
-        public DbSet<NetiqDbvDataHeader> VDataHeaders { get; set; }
+        // 9.2 obsolate this view 
+        //public DbSet<NetiqDbvDataHeader> VDataHeaders { get; set; }
         public DbSet<NetiqDbJob> Jobs { get; set; }
+        public DbSet<NetiqDbJobObject> JobObjects { get; set; }
         public DbSet<NetiqDbObject> Objects { get; set; }
-        public DbSet<NetiqVTimezone> VTimezones { get; set; }
-        public DbSet<NetiqDbvViewServer> VViewServer { get; set; }
+        public DbSet<NetiqDbTimezone> Timezones { get; set; }
+        //9.2 obsolate this view
+        //public DbSet<NetiqVTimezone> VTimezones { get; set; }
+        public DbSet<NetiqViewServerObject> ViewServerObjects { get; set; }
+        //9.2 obsolate this view
+        //public DbSet<NetiqDbvViewServer> VViewServer { get; set; }
         public DbSet<NetiqDbViews> View { get; set; }
         public DbSet<NetiqDbVirtualKS> VirtualKS { get; set; }
 

@@ -65,6 +65,7 @@
   <ItemGroup>
     <Compile Include="NetiqConfiguration.cs" />
     <Compile Include="NetiqDataView.cs" />
+    <Compile Include="NetiqDb\NetiqDbJobObject.cs" />
     <Compile Include="NetiqDb\NetiqDbJob.cs" />
     <Compile Include="NetiqDb\NetiqDbDataHeader.cs" />
     <Compile Include="NetiqDb\NetiqDbPerformanceView.cs" />
@@ -76,6 +77,8 @@
     <Compile Include="NetiqDb\NetiqVTimezone.cs" />
     <Compile Include="NetiqDb\NetiqDbvViewServer.cs" />
     <Compile Include="NetiqDb\NetiqDbVirtualKS.cs" />
+    <Compile Include="NetiqDb\NetiqDbViewServerObject.cs" />
+    <Compile Include="NetiqDb\NetiqDbtimezone.cs" />
     <Compile Include="NetiqHealthStateDataFilter.cs" />
     <Compile Include="NetiqHealthStateDataView.cs" />
     <Compile Include="NetiqHealthStateDataViews.cs" />

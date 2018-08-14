@@ -1,25 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsHelper.Netiq.Model.NetiqDb
+﻿namespace FsHelper.Netiq.Model.NetiqDb
 {
     public class NetiqDbPerformanceView
     {
         public NetiqDbPerformanceView()
         {
-            DataHeader = new NetiqDbDataHeader();
-            VDataHeader = new NetiqDbvDataHeader();
-            Object = new NetiqDbObject();
-            Job = new NetiqDbJob();
-            VTimezone = new NetiqVTimezone();;
         }
-        public NetiqDbDataHeader DataHeader { get; set; }
-        public NetiqDbvDataHeader VDataHeader { get; set; }
-        public NetiqDbObject Object { get; set; }
-        public NetiqDbJob Job { get; set; }
-        public NetiqVTimezone VTimezone { get; set; }
+
+        public NetiqDbDataHeader DataHeader { get; set; } = new NetiqDbDataHeader();
+        //public NetiqDbvDataHeader VDataHeader { get; set; }
+        public NetiqDbObject MachineObject { get; set; } = new NetiqDbObject();
+        public NetiqDbObject ServerObject { get; set; } = new NetiqDbObject();
+        public NetiqDbObject Object { get; set; } = new NetiqDbObject();
+        public NetiqDbJob Job { get; set; } = new NetiqDbJob();
+        //public NetiqVTimezone VTimezone { get; set; } = new NetiqVTimezone();
+        public NetiqDbTimezone Timezone { get; set; } = new NetiqDbTimezone();
     }
 }

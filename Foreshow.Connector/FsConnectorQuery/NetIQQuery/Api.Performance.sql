@@ -1,4 +1,242 @@
+SELECT * FROM      [dbo].[DataHeader] AS [Extent1]
 
+select * from JobObject;
+
+
+SELECT * FROM      [dbo].[DataHeader] AS [Extent1]
+		INNER JOIN [dbo].[Job] AS [Extent2] ON [Extent1].[JobID] = [Extent2].[JobID]
+        INNER JOIN [dbo].[JobObject] AS [Extent3] ON [Extent2].[JobID] = [Extent3].[JobID]
+        INNER JOIN [dbo].[Object] AS [Extent4] ON [Extent1].[MCMachineObjID] = [Extent4].[ObjID]
+        INNER JOIN [dbo].[Object] AS [Extent5] ON [Extent3].[RootSrvObjID] = [Extent5].[ObjID]
+        INNER JOIN [dbo].[Object] AS [Extent6] ON [Extent1].[ObjID] = [Extent6].[ObjID]
+
+SELECT 
+    [Filter4].[DataID] AS [DataID], 
+    [Filter4].[ParentJobID1] AS [ParentJobID], 
+    [Filter4].[JobID1] AS [JobID], 
+    [Filter4].[Config] AS [Config], 
+    [Filter4].[nLogIter] AS [nLogIter], 
+    [Filter4].[MCMachineObjID] AS [MCMachineObjID], 
+    [Filter4].[ObjID1] AS [ObjID], 
+    [Filter4].[KPID] AS [KPID], 
+    [Filter4].[StreamID] AS [StreamID], 
+    [Filter4].[GraphID] AS [GraphID], 
+    [Filter4].[Legend] AS [Legend], 
+    [Filter4].[DynamicLegendXMLPt] AS [DynamicLegendXMLPt], 
+    [Filter4].[SchemaXMLPt] AS [SchemaXMLPt], 
+    [Filter4].[LogLimit] AS [LogLimit], 
+    [Filter4].[Color] AS [Color], 
+    [Filter4].[Style] AS [Style], 
+    [Filter4].[MaxVal] AS [MaxVal], 
+    [Filter4].[MinVal] AS [MinVal], 
+    [Filter4].[HighWatermark] AS [HighWatermark], 
+    [Filter4].[LowWatermark] AS [LowWatermark], 
+    [Filter4].[Interval] AS [Interval], 
+    [Filter4].[PtCount] AS [PtCount], 
+    [Filter4].[ModificationTime1] AS [ModificationTime], 
+    [Filter4].[Status1] AS [Status], 
+    [Filter4].[MachineName] AS [MachineName], 
+    [Filter4].[KPName] AS [KPName], 
+    [Filter4].[IconID1] AS [IconID], 
+    [Filter4].[HiddenLegend] AS [HiddenLegend], 
+    [Filter4].[StreamName] AS [StreamName], 
+    [Filter4].[LastVal] AS [LastVal], 
+    [Filter4].[StatAvgVal] AS [StatAvgVal], 
+    [Filter4].[StatMaxVal] AS [StatMaxVal], 
+    [Filter4].[StatMinVal] AS [StatMinVal], 
+    [Filter4].[ReservedInteger11] AS [ReservedInteger1], 
+    [Filter4].[ReservedInteger21] AS [ReservedInteger2], 
+    [Filter4].[ReservedVarchar11] AS [ReservedVarchar1], 
+    [Filter4].[tStamp1] AS [tStamp], 
+    [Filter4].[JobID2] AS [JobID1], 
+    [Filter4].[KSName] AS [KSName], 
+    [Filter4].[ParentJobID2] AS [ParentJobID1], 
+    [Filter4].[VirtualJobID] AS [VirtualJobID], 
+    [Filter4].[VersID] AS [VersID], 
+    [Filter4].[LangID] AS [LangID], 
+    [Filter4].[OrigViewID] AS [OrigViewID], 
+    [Filter4].[Status2] AS [Status1], 
+    [Filter4].[MachineObjID] AS [MachineObjID], 
+    [Filter4].[DropKPObjID] AS [DropKPObjID], 
+    [Filter4].[SubmitUserID] AS [SubmitUserID], 
+    [Filter4].[SubmitTime] AS [SubmitTime], 
+    [Filter4].[StopUserID] AS [StopUserID], 
+    [Filter4].[StopTime] AS [StopTime], 
+    [Filter4].[PauseUserID] AS [PauseUserID], 
+    [Filter4].[PauseTime] AS [PauseTime], 
+    [Filter4].[RestartUserID] AS [RestartUserID], 
+    [Filter4].[RestartTime] AS [RestartTime], 
+    [Filter4].[MCPauseTime] AS [MCPauseTime], 
+    [Filter4].[LastRunTime] AS [LastRunTime], 
+    [Filter4].[ModificationTime2] AS [ModificationTime1], 
+    [Filter4].[ChildCount] AS [ChildCount], 
+    [Filter4].[ChildRunningCount] AS [ChildRunningCount], 
+    [Filter4].[ChildOpenCount] AS [ChildOpenCount], 
+    [Filter4].[ChildStopCount] AS [ChildStopCount], 
+    [Filter4].[ChildErrorCount] AS [ChildErrorCount], 
+    [Filter4].[IconID2] AS [IconID1], 
+    [Filter4].[SourceID] AS [SourceID], 
+    [Filter4].[BuildID] AS [BuildID], 
+    [Filter4].[PropID] AS [PropID], 
+    [Filter4].[ReservedInteger12] AS [ReservedInteger11], 
+    [Filter4].[ReservedInteger22] AS [ReservedInteger21], 
+    [Filter4].[ReservedVarchar12] AS [ReservedVarchar11], 
+    [Filter4].[MasterJobID] AS [MasterJobID], 
+    [Filter4].[IsMasterJob] AS [IsMasterJob], 
+    [Filter4].[NodeID] AS [NodeID], 
+    [Filter4].[DisplayAs] AS [DisplayAs], 
+    [Filter4].[tStamp2] AS [tStamp1], 
+    [Filter4].[HasSensitiveData] AS [HasSensitiveData], 
+    [Filter4].[blobid] AS [blobid], 
+    [Filter4].[ObjID2] AS [ObjID1], 
+    [Filter4].[Name1] AS [Name], 
+    [Filter4].[TypeID1] AS [TypeID], 
+    [Filter4].[DiscoveryTime1] AS [DiscoveryTime], 
+    [Filter4].[Status3] AS [Status2], 
+    [Filter4].[Platform1] AS [Platform], 
+    [Filter4].[Proxy1] AS [Proxy], 
+    [Filter4].[C1EventCount1] AS [C1EventCount], 
+    [Filter4].[C2EventCount1] AS [C2EventCount], 
+    [Filter4].[C3EventCount1] AS [C3EventCount], 
+    [Filter4].[C4EventCount1] AS [C4EventCount], 
+    [Filter4].[JobCount1] AS [JobCount], 
+    [Filter4].[RootMachineObjID1] AS [RootMachineObjID], 
+    [Filter4].[String11] AS [String1], 
+    [Filter4].[String21] AS [String2], 
+    [Filter4].[String31] AS [String3], 
+    [Filter4].[String41] AS [String4], 
+    [Filter4].[String51] AS [String5], 
+    [Filter4].[String61] AS [String6], 
+    [Filter4].[String71] AS [String7], 
+    [Filter4].[String81] AS [String8], 
+    [Filter4].[ModificationTime3] AS [ModificationTime2], 
+    [Filter4].[RootSrvObjID1] AS [RootSrvObjID], 
+    [Filter4].[IsValid1] AS [IsValid], 
+    [Filter4].[IsMachine1] AS [IsMachine], 
+    [Filter4].[LinkID1] AS [LinkID], 
+    [Filter4].[ProxyMachineObjID1] AS [ProxyMachineObjID], 
+    [Filter4].[ParentObjID1] AS [ParentObjID], 
+    [Filter4].[FCObjID1] AS [FCObjID], 
+    [Filter4].[ParentFCObjID1] AS [ParentFCObjID], 
+    [Filter4].[RootDeviceObjID1] AS [RootDeviceObjID], 
+    [Filter4].[ObjID3] AS [ObjID2], 
+    [Filter4].[Name2] AS [Name1], 
+    [Filter4].[TypeID2] AS [TypeID1], 
+    [Filter4].[DiscoveryTime2] AS [DiscoveryTime1], 
+    [Filter4].[Status4] AS [Status3], 
+    [Filter4].[Platform2] AS [Platform1], 
+    [Filter4].[Proxy2] AS [Proxy1], 
+    [Filter4].[C1EventCount2] AS [C1EventCount1], 
+    [Filter4].[C2EventCount2] AS [C2EventCount1], 
+    [Filter4].[C3EventCount2] AS [C3EventCount1], 
+    [Filter4].[C4EventCount2] AS [C4EventCount1], 
+    [Filter4].[JobCount2] AS [JobCount1], 
+    [Filter4].[RootMachineObjID2] AS [RootMachineObjID1], 
+    [Filter4].[String12] AS [String11], 
+    [Filter4].[String22] AS [String21], 
+    [Filter4].[String32] AS [String31], 
+    [Filter4].[String42] AS [String41], 
+    [Filter4].[String52] AS [String51], 
+    [Filter4].[String62] AS [String61], 
+    [Filter4].[String72] AS [String71], 
+    [Filter4].[String82] AS [String81], 
+    [Filter4].[ModificationTime4] AS [ModificationTime3], 
+    [Filter4].[RootSrvObjID2] AS [RootSrvObjID1], 
+    [Filter4].[IsValid2] AS [IsValid1], 
+    [Filter4].[IsMachine2] AS [IsMachine1], 
+    [Filter4].[LinkID2] AS [LinkID1], 
+    [Filter4].[ProxyMachineObjID2] AS [ProxyMachineObjID1], 
+    [Filter4].[ParentObjID2] AS [ParentObjID1], 
+    [Filter4].[FCObjID2] AS [FCObjID1], 
+    [Filter4].[ParentFCObjID2] AS [ParentFCObjID1], 
+    [Filter4].[RootDeviceObjID2] AS [RootDeviceObjID1], 
+    [Filter4].[ObjID4] AS [ObjID3], 
+    [Filter4].[Name3] AS [Name2], 
+    [Filter4].[TypeID3] AS [TypeID2], 
+    [Filter4].[DiscoveryTime3] AS [DiscoveryTime2], 
+    [Filter4].[Status5] AS [Status4], 
+    [Filter4].[Platform3] AS [Platform2], 
+    [Filter4].[Proxy3] AS [Proxy2], 
+    [Filter4].[C1EventCount3] AS [C1EventCount2], 
+    [Filter4].[C2EventCount3] AS [C2EventCount2], 
+    [Filter4].[C3EventCount3] AS [C3EventCount2], 
+    [Filter4].[C4EventCount3] AS [C4EventCount2], 
+    [Filter4].[JobCount3] AS [JobCount2], 
+    [Filter4].[RootMachineObjID3] AS [RootMachineObjID2], 
+    [Filter4].[String13] AS [String12], 
+    [Filter4].[String23] AS [String22], 
+    [Filter4].[String33] AS [String32], 
+    [Filter4].[String43] AS [String42], 
+    [Filter4].[String53] AS [String52], 
+    [Filter4].[String63] AS [String62], 
+    [Filter4].[String73] AS [String72], 
+    [Filter4].[String83] AS [String82], 
+    [Filter4].[ModificationTime5] AS [ModificationTime4], 
+    [Filter4].[RootSrvObjID3] AS [RootSrvObjID2], 
+    [Filter4].[IsValid3] AS [IsValid2], 
+    [Filter4].[IsMachine3] AS [IsMachine2], 
+    [Filter4].[LinkID3] AS [LinkID2], 
+    [Filter4].[ProxyMachineObjID3] AS [ProxyMachineObjID2], 
+    [Filter4].[ParentObjID3] AS [ParentObjID2], 
+    [Filter4].[FCObjID3] AS [FCObjID2], 
+    [Filter4].[ParentFCObjID3] AS [ParentFCObjID2], 
+    [Filter4].[RootDeviceObjID3] AS [RootDeviceObjID2], 
+    [Extent7].[id] AS [id], 
+    [Extent7].[objid] AS [ObjID4], 
+    [Extent7].[time] AS [time], 
+    [Extent7].[bias] AS [bias], 
+    [Extent7].[activebias] AS [activebias], 
+    [Extent7].[mt] AS [mt]
+    FROM   (SELECT [Extent1].[DataID] AS [DataID], [Extent1].[ParentJobID] AS [ParentJobID1], [Extent1].[JobID] AS [JobID1], [Extent1].[Config] AS [Config], [Extent1].[nLogIter] AS [nLogIter], [Extent1].[MCMachineObjID] AS [MCMachineObjID], [Extent1].[ObjID] AS [ObjID1], [Extent1].[KPID] AS [KPID], [Extent1].[StreamID] AS [StreamID], [Extent1].[GraphID] AS [GraphID], [Extent1].[Legend] AS [Legend], [Extent1].[DynamicLegendXMLPt] AS [DynamicLegendXMLPt], [Extent1].[SchemaXMLPt] AS [SchemaXMLPt], [Extent1].[LogLimit] AS [LogLimit], [Extent1].[Color] AS [Color], [Extent1].[Style] AS [Style], [Extent1].[MaxVal] AS [MaxVal], [Extent1].[MinVal] AS [MinVal], [Extent1].[HighWatermark] AS [HighWatermark], [Extent1].[LowWatermark] AS [LowWatermark], [Extent1].[Interval] AS [Interval], [Extent1].[PtCount] AS [PtCount], [Extent1].[ModificationTime] AS [ModificationTime1], [Extent1].[Status] AS [Status1], [Extent1].[MachineName] AS [MachineName], [Extent1].[KPName] AS [KPName], [Extent1].[IconID] AS [IconID1], [Extent1].[HiddenLegend] AS [HiddenLegend], [Extent1].[StreamName] AS [StreamName], [Extent1].[LastVal] AS [LastVal], [Extent1].[StatAvgVal] AS [StatAvgVal], [Extent1].[StatMaxVal] AS [StatMaxVal], [Extent1].[StatMinVal] AS [StatMinVal], [Extent1].[ReservedInteger1] AS [ReservedInteger11], [Extent1].[ReservedInteger2] AS [ReservedInteger21], [Extent1].[ReservedVarchar1] AS [ReservedVarchar11], [Extent1].[tStamp] AS [tStamp1], [Extent2].[JobID] AS [JobID2], [Extent2].[KSName] AS [KSName], [Extent2].[ParentJobID] AS [ParentJobID2], [Extent2].[VirtualJobID] AS [VirtualJobID], [Extent2].[VersID] AS [VersID], [Extent2].[LangID] AS [LangID], [Extent2].[OrigViewID] AS [OrigViewID], [Extent2].[Status] AS [Status2], [Extent2].[MachineObjID] AS [MachineObjID], [Extent2].[DropKPObjID] AS [DropKPObjID], [Extent2].[SubmitUserID] AS [SubmitUserID], [Extent2].[SubmitTime] AS [SubmitTime], [Extent2].[StopUserID] AS [StopUserID], [Extent2].[StopTime] AS [StopTime], [Extent2].[PauseUserID] AS [PauseUserID], [Extent2].[PauseTime] AS [PauseTime], [Extent2].[RestartUserID] AS [RestartUserID], [Extent2].[RestartTime] AS [RestartTime], [Extent2].[MCPauseTime] AS [MCPauseTime], [Extent2].[LastRunTime] AS [LastRunTime], [Extent2].[ModificationTime] AS [ModificationTime2], [Extent2].[ChildCount] AS [ChildCount], [Extent2].[ChildRunningCount] AS [ChildRunningCount], [Extent2].[ChildOpenCount] AS [ChildOpenCount], [Extent2].[ChildStopCount] AS [ChildStopCount], [Extent2].[ChildErrorCount] AS [ChildErrorCount], [Extent2].[IconID] AS [IconID2], [Extent2].[SourceID] AS [SourceID], [Extent2].[BuildID] AS [BuildID], [Extent2].[PropID] AS [PropID], [Extent2].[ReservedInteger1] AS [ReservedInteger12], [Extent2].[ReservedInteger2] AS [ReservedInteger22], [Extent2].[ReservedVarchar1] AS [ReservedVarchar12], [Extent2].[MasterJobID] AS [MasterJobID], [Extent2].[IsMasterJob] AS [IsMasterJob], [Extent2].[NodeID] AS [NodeID], [Extent2].[DisplayAs] AS [DisplayAs], [Extent2].[tStamp] AS [tStamp2], [Extent2].[HasSensitiveData] AS [HasSensitiveData], [Extent2].[blobid] AS [blobid], [Limit1].[ObjID] AS [ObjID2], [Limit1].[Name] AS [Name1], [Limit1].[TypeID] AS [TypeID1], [Limit1].[DiscoveryTime] AS [DiscoveryTime1], [Limit1].[Status] AS [Status3], [Limit1].[Platform] AS [Platform1], [Limit1].[Proxy] AS [Proxy1], [Limit1].[C1EventCount] AS [C1EventCount1], [Limit1].[C2EventCount] AS [C2EventCount1], [Limit1].[C3EventCount] AS [C3EventCount1], [Limit1].[C4EventCount] AS [C4EventCount1], [Limit1].[JobCount] AS [JobCount1], [Limit1].[RootMachineObjID] AS [RootMachineObjID1], [Limit1].[String1] AS [String11], [Limit1].[String2] AS [String21], [Limit1].[String3] AS [String31], [Limit1].[String4] AS [String41], [Limit1].[String5] AS [String51], [Limit1].[String6] AS [String61], [Limit1].[String7] AS [String71], [Limit1].[String8] AS [String81], [Limit1].[ModificationTime] AS [ModificationTime3], [Limit1].[RootSrvObjID] AS [RootSrvObjID1], [Limit1].[IsValid] AS [IsValid1], [Limit1].[IsMachine] AS [IsMachine1], [Limit1].[LinkID] AS [LinkID1], [Limit1].[ProxyMachineObjID] AS [ProxyMachineObjID1], [Limit1].[ParentObjID] AS [ParentObjID1], [Limit1].[FCObjID] AS [FCObjID1], [Limit1].[ParentFCObjID] AS [ParentFCObjID1], [Limit1].[RootDeviceObjID] AS [RootDeviceObjID1], [Limit2].[ObjID3], [Limit2].[Name2], [Limit2].[TypeID2], [Limit2].[DiscoveryTime2], [Limit2].[Status4], [Limit2].[Platform2], [Limit2].[Proxy2], [Limit2].[C1EventCount2], [Limit2].[C2EventCount2], [Limit2].[C3EventCount2], [Limit2].[C4EventCount2], [Limit2].[JobCount2], [Limit2].[RootMachineObjID2], [Limit2].[String12], [Limit2].[String22], [Limit2].[String32], [Limit2].[String42], [Limit2].[String52], [Limit2].[String62], [Limit2].[String72], [Limit2].[String82], [Limit2].[ModificationTime4], [Limit2].[RootSrvObjID2], [Limit2].[IsValid2], [Limit2].[IsMachine2], [Limit2].[LinkID2], [Limit2].[ProxyMachineObjID2], [Limit2].[ParentObjID2], [Limit2].[FCObjID2], [Limit2].[ParentFCObjID2], [Limit2].[RootDeviceObjID2], [Limit3].[ObjID] AS [ObjID4], [Limit3].[Name] AS [Name3], [Limit3].[TypeID] AS [TypeID3], [Limit3].[DiscoveryTime] AS [DiscoveryTime3], [Limit3].[Status] AS [Status5], [Limit3].[Platform] AS [Platform3], [Limit3].[Proxy] AS [Proxy3], [Limit3].[C1EventCount] AS [C1EventCount3], [Limit3].[C2EventCount] AS [C2EventCount3], [Limit3].[C3EventCount] AS [C3EventCount3], [Limit3].[C4EventCount] AS [C4EventCount3], [Limit3].[JobCount] AS [JobCount3], [Limit3].[RootMachineObjID] AS [RootMachineObjID3], [Limit3].[String1] AS [String13], [Limit3].[String2] AS [String23], [Limit3].[String3] AS [String33], [Limit3].[String4] AS [String43], [Limit3].[String5] AS [String53], [Limit3].[String6] AS [String63], [Limit3].[String7] AS [String73], [Limit3].[String8] AS [String83], [Limit3].[ModificationTime] AS [ModificationTime5], [Limit3].[RootSrvObjID] AS [RootSrvObjID3], [Limit3].[IsValid] AS [IsValid3], [Limit3].[IsMachine] AS [IsMachine3], [Limit3].[LinkID] AS [LinkID3], [Limit3].[ProxyMachineObjID] AS [ProxyMachineObjID3], [Limit3].[ParentObjID] AS [ParentObjID3], [Limit3].[FCObjID] AS [FCObjID3], [Limit3].[ParentFCObjID] AS [ParentFCObjID3], [Limit3].[RootDeviceObjID] AS [RootDeviceObjID3]
+        FROM     [dbo].[DataHeader] AS [Extent1]
+        INNER JOIN [dbo].[Job] AS [Extent2] ON [Extent1].[JobID] = [Extent2].[JobID]
+        OUTER APPLY  (SELECT TOP (1) [Extent3].[ObjID] AS [ObjID], [Extent3].[Name] AS [Name], [Extent3].[TypeID] AS [TypeID], [Extent3].[DiscoveryTime] AS [DiscoveryTime], [Extent3].[Status] AS [Status], [Extent3].[Platform] AS [Platform], [Extent3].[Proxy] AS [Proxy], [Extent3].[C1EventCount] AS [C1EventCount], [Extent3].[C2EventCount] AS [C2EventCount], [Extent3].[C3EventCount] AS [C3EventCount], [Extent3].[C4EventCount] AS [C4EventCount], [Extent3].[JobCount] AS [JobCount], [Extent3].[RootMachineObjID] AS [RootMachineObjID], [Extent3].[String1] AS [String1], [Extent3].[String2] AS [String2], [Extent3].[String3] AS [String3], [Extent3].[String4] AS [String4], [Extent3].[String5] AS [String5], [Extent3].[String6] AS [String6], [Extent3].[String7] AS [String7], [Extent3].[String8] AS [String8], [Extent3].[ModificationTime] AS [ModificationTime], [Extent3].[RootSrvObjID] AS [RootSrvObjID], [Extent3].[IsValid] AS [IsValid], [Extent3].[IsMachine] AS [IsMachine], [Extent3].[LinkID] AS [LinkID], [Extent3].[ProxyMachineObjID] AS [ProxyMachineObjID], [Extent3].[ParentObjID] AS [ParentObjID], [Extent3].[FCObjID] AS [FCObjID], [Extent3].[ParentFCObjID] AS [ParentFCObjID], [Extent3].[RootDeviceObjID] AS [RootDeviceObjID]
+            FROM [dbo].[Object] AS [Extent3]
+            WHERE [Extent1].[MCMachineObjID] = [Extent3].[ObjID] ) AS [Limit1]
+        OUTER APPLY  (SELECT TOP (1) [Extent4].[ObjID] AS [ObjID3], [Extent4].[Name] AS [Name2], [Extent4].[TypeID] AS [TypeID2], [Extent4].[DiscoveryTime] AS [DiscoveryTime2], [Extent4].[Status] AS [Status4], [Extent4].[Platform] AS [Platform2], [Extent4].[Proxy] AS [Proxy2], [Extent4].[C1EventCount] AS [C1EventCount2], [Extent4].[C2EventCount] AS [C2EventCount2], [Extent4].[C3EventCount] AS [C3EventCount2], [Extent4].[C4EventCount] AS [C4EventCount2], [Extent4].[JobCount] AS [JobCount2], [Extent4].[RootMachineObjID] AS [RootMachineObjID2], [Extent4].[String1] AS [String12], [Extent4].[String2] AS [String22], [Extent4].[String3] AS [String32], [Extent4].[String4] AS [String42], [Extent4].[String5] AS [String52], [Extent4].[String6] AS [String62], [Extent4].[String7] AS [String72], [Extent4].[String8] AS [String82], [Extent4].[ModificationTime] AS [ModificationTime4], [Extent4].[RootSrvObjID] AS [RootSrvObjID2], [Extent4].[IsValid] AS [IsValid2], [Extent4].[IsMachine] AS [IsMachine2], [Extent4].[LinkID] AS [LinkID2], [Extent4].[ProxyMachineObjID] AS [ProxyMachineObjID2], [Extent4].[ParentObjID] AS [ParentObjID2], [Extent4].[FCObjID] AS [FCObjID2], [Extent4].[ParentFCObjID] AS [ParentFCObjID2], [Extent4].[RootDeviceObjID] AS [RootDeviceObjID2]
+            FROM  [dbo].[Object] AS [Extent4]
+            INNER JOIN  (SELECT 
+                MAX([Extent5].[RootSrvObjID]) AS [A1]
+                FROM [dbo].[JobObject] AS [Extent5]
+                WHERE [Extent5].[JobID] = [Extent2].[JobID] ) AS [GroupBy1] ON [Extent4].[ObjID] = [GroupBy1].[A1] ) AS [Limit2]
+        OUTER APPLY  (SELECT TOP (1) [Extent6].[ObjID] AS [ObjID], [Extent6].[Name] AS [Name], [Extent6].[TypeID] AS [TypeID], [Extent6].[DiscoveryTime] AS [DiscoveryTime], [Extent6].[Status] AS [Status], [Extent6].[Platform] AS [Platform], [Extent6].[Proxy] AS [Proxy], [Extent6].[C1EventCount] AS [C1EventCount], [Extent6].[C2EventCount] AS [C2EventCount], [Extent6].[C3EventCount] AS [C3EventCount], [Extent6].[C4EventCount] AS [C4EventCount], [Extent6].[JobCount] AS [JobCount], [Extent6].[RootMachineObjID] AS [RootMachineObjID], [Extent6].[String1] AS [String1], [Extent6].[String2] AS [String2], [Extent6].[String3] AS [String3], [Extent6].[String4] AS [String4], [Extent6].[String5] AS [String5], [Extent6].[String6] AS [String6], [Extent6].[String7] AS [String7], [Extent6].[String8] AS [String8], [Extent6].[ModificationTime] AS [ModificationTime], [Extent6].[RootSrvObjID] AS [RootSrvObjID], [Extent6].[IsValid] AS [IsValid], [Extent6].[IsMachine] AS [IsMachine], [Extent6].[LinkID] AS [LinkID], [Extent6].[ProxyMachineObjID] AS [ProxyMachineObjID], [Extent6].[ParentObjID] AS [ParentObjID], [Extent6].[FCObjID] AS [FCObjID], [Extent6].[ParentFCObjID] AS [ParentFCObjID], [Extent6].[RootDeviceObjID] AS [RootDeviceObjID]
+            FROM [dbo].[Object] AS [Extent6]
+            WHERE [Extent1].[ObjID] = [Extent6].[ObjID] ) AS [Limit3]
+        WHERE 0 = [Extent1].[Status] ) AS [Filter4]
+    INNER JOIN [dbo].[timezone] AS [Extent7] ON [Filter4].[MCMachineObjID] = [Extent7].[objid]
+--    WHERE ((@p__linq__0 <= cast(0 as float(53))) OR ( CAST( [Filter4].[ModificationTime1] AS float) >= @p__linq__1))
+--  AND ( NOT (((([Filter4].[Status3]) & (@p__linq__2)) = @p__linq__3) 
+-- AND ((CASE WHEN (([Filter4].[Status3]) & (@p__linq__2) IS NULL) THEN cast(1 as bit) ELSE cast(0 as bit) END) = 0) AND (0 = (([Filter4].[Status3]) & (@p__linq__4))) AND (([Filter4].[Status3]) & (@p__linq__4) IS NOT NULL)))
+   WHERE  NOT (((([Filter4].[Status3]) &  0x08000000) = 0x40) AND ((CASE WHEN (([Filter4].[Status3]) & 0x40 IS NULL) THEN cast(1 as bit) ELSE cast(0 as bit) END) = 0) AND (0 = (([Filter4].[Status3]) & 0x40)) AND (([Filter4].[Status3]) & 0x40 IS NOT NULL))
+
+
+
+
+   SELECT 
+    [Extent1].[ViewID] AS [ViewID], 
+    [Extent1].[SrvObjID] AS [SrvObjID], 
+    [Extent1].[MachObjID] AS [MachObjID], 
+    [Extent1].[IconID] AS [IconID], 
+    [Extent1].[ModificationTime] AS [ModificationTime], 
+    [Extent1].[Status] AS [Status], 
+    [Extent2].[ViewID] AS [ViewID1], 
+    [Extent2].[Name] AS [Name], 
+    [Extent2].[CreateUserID] AS [CreateUserID], 
+    [Extent2].[CreateTime] AS [CreateTime], 
+    [Extent2].[MapID] AS [MapID], 
+    [Extent2].[RootObjID] AS [RootObjID], 
+    [Extent2].[ModificationTime] AS [ModificationTime1], 
+    [Extent2].[ViewType] AS [ViewType], 
+    [Extent2].[Status] AS [Status1]
+    FROM  [dbo].[ViewServerObject] AS [Extent1]
+    INNER JOIN [dbo].[Views] AS [Extent2] ON [Extent1].[ViewID] = [Extent2].[ViewID]
+    WHERE [Extent1].[MachObjID] > 0
+	
+	
+	
+	
+	
+	/*
 	select modlegend,ModKSName from [vDataHeader] group by modlegend,ModKSName order by modlegend
 
 
@@ -147,3 +385,5 @@ SELECT
     WHERE  NOT (((([Filter1].[Status3]) &  0x08000000) = 0x40) AND ((CASE WHEN (([Filter1].[Status3]) & 0x40 IS NULL) THEN cast(1 as bit) ELSE cast(0 as bit) END) = 0) AND (0 = (([Filter1].[Status3]) & 0x40)) AND (([Filter1].[Status3]) & 0x40 IS NOT NULL))
 
 	order by modlegend
+
+	*/

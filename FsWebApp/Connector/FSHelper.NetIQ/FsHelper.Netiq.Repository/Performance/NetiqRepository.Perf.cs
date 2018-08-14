@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Data.Entity.Core.Objects;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -9,6 +11,7 @@ using FsHelper.Netiq.Model;
 using FsHelper.Netiq.Model.NetiqDb;
 using FsHelper.Netiq.Repository.Helpers;
 using FsHelper.Netiq.Repository.Performance;
+using log4net;
 
 namespace FsHelper.Netiq.Repository
 {
@@ -19,6 +22,7 @@ namespace FsHelper.Netiq.Repository
 
     public partial class NetiqRepository
     {
+
         public IList<NetiqDbServerObjViews> GetServerObjectViews
         {
             get
@@ -28,22 +32,36 @@ namespace FsHelper.Netiq.Repository
                     {
                         try
                         {
+                            //                         SELECT DISTINCT A.ViewID, A.ObjID ServerObjID, C.RootMachineObjID MachineObjID, A.ParentObjID, C.Name ObjectName, C.TypeID TypeID
+                            //         --dbo.fnGetNameFromObjID(C.RootMachineObjID) MachineName, 
+                            //--dbo.fnGetNameFromObjID(A.ParentObjID) ParentObjectName
+                            //     FROM dbo.ViewHierarchy A, dbo.ViewServerObject B, dbo.Object C
+                            //     WHERE A.ObjID = B.SrvObjID
+                            //     AND B.SrvObjID = C.ObjID
+                            //     AND A.Status & 0x08000000 = 0
+                            //     AND B.Status & 0x08000000 = 0
+                            //     AND C.Status & 0x08000000 = 0
                             //1047    3594    33  33  Switch: Switch[172.18.1.210]    798 MNG05 MNG05
                             //1047    3735    NULL    3734    AP  1   NULL[TPIntra]
                             //1047    3736    NULL    3734    Database    1   NULL[TPIntra]
-                            var views = from vs in DataContext.VViewServer
-                                where vs.MachineObjID != null
-                                join v in DataContext.View on vs.ViewID equals v.ViewID
-                                select new {vViewServer = vs, View = v};
+                            
+                            var views = from vs in DataContext.ViewServerObjects
+                                                        .Where(w => w.MachObjID > 0)
+                                        from view in DataContext.View.Where(w => vs.ViewID == w.ViewID)
+                                        select new { ViewServer = vs, View = view };
+                            Logger.Debug($"GetServerObjectViews query: {views.ToString()}");
+
 
                             return views?.ToList()
-                                .GroupBy(g => g.vViewServer.ServerObjID)
+                                .GroupBy(g => g.ViewServer.MachObjID)
                                 .Select(
                                     t =>
                                         new NetiqDbServerObjViews
                                         {
                                             ServerObjID = t.Key,
-                                            Views = t.Select(s => s.View.Name).JoinFormat(";", "")
+                                            Views = t.Select(s => s.View.Name)
+                                            .Distinct()
+                                            .JoinFormat(";", "")
                                         }).ToList();
                         }
                         catch (Exception exp)
@@ -170,27 +188,49 @@ namespace FsHelper.Netiq.Repository
                 var queryTimer = DateRange.StartFrom(DateTime.Now);
 
                 var objects = DataContext.Objects;
-                var vDataHeader = DataContext.VDataHeaders;
+                //var vDataHeader = DataContext.VDataHeaders;
                 var dataHeader = DataContext.DataHeaders;
                 var job = DataContext.Jobs;
-                var timezone = DataContext.VTimezones;
+                var jobObject = DataContext.JobObjects;
+                var timezone = DataContext.Timezones;
 
                 var outDateUnixTime =
                     DateTime.UtcNow.AddHours(-NetiqConfiguration.OutdateHours).DateTimeToUnixTimestamp();
                 var s1 = 0x40;
                 var s2 = 0x08000000;
-                var dbPerfDataList = (from vdh in vDataHeader
-                    join dh in dataHeader on vdh.DataID equals dh.DataID
-                    join jb in job on dh.JobID equals jb.JobID
-                    join obj in objects on dh.MCMachineObjID equals obj.ObjID
-                    join tz in timezone on dh.MCMachineObjID equals tz.objid
+                var dbPerfDataList = ( //from vdh in vDataHeader
+                                       //join dh in dataHeader on vdh.DataID equals dh.DataID
+                    from dh in dataHeader
+                    from jb in job.Where(w => dh.JobID == w.JobID) 
+                    from machineobj in objects.Where(w => dh.MCMachineObjID == w.ObjID).Take(1).DefaultIfEmpty()
+                        //SELECT @serverid = MAX(RootSrvObjID)
+                        //    FROM dbo.JobObject
+                        //    WHERE JobID = @jobid
+                        // SELECT @name = Name
+                        //FROM dbo.Object(NOLOCK)
+                        //WHERE ObjID = @objid
+                        ////dbo.fnGetObjNameFromID(dbo.fnGetServerIDFromJobID(A.JobID)) 
+                        /// SQL Server:FSDASHBOARD  
+                        /// 
+                        //jbobj in jobObject on jb.JobID equals jbobj.JobID
+                        //    serverObj in objects on jbobj.RootSrvObjID equals serverObj.ObjID
+                        //ServerObject = serverObj,
+                    from serverobj in objects.Where(w => w.ObjID == jobObject
+                                                                       .Where(j => j.JobID == jb.JobID)
+                                                                       .Max(s => s.RootSrvObjID))
+                                                                       .Take(1).DefaultIfEmpty()
+                        ////dbo.fnGetObjNameFromID(A.ObjID) ObjectName
+                        /// Databases
+                    from objname in objects.Where(w => dh.ObjID == w.ObjID).Take(1).DefaultIfEmpty()
+                    from tz in timezone.Where(w => dh.MCMachineObjID == w.objid)
                     where
                         //(jb.Status & 0x10) > 0  //Get Only Running Jobs
                         (NetiqConfiguration.OutdateHours <= 0 ||
                          dh.ModificationTime >= outDateUnixTime
                             )
                         &&
-                        dh.Status == 0 && !((obj.Status & s1) == s1 && (obj.Status & s2) == 0)
+                        dh.Status == 0 && !((machineobj.Status & s1) == s1 && (machineobj.Status & s2) == 0
+                        )
 
                     //&& (dh.LastVal != null && dh.LastVal >= 0)
                     select
@@ -198,12 +238,15 @@ namespace FsHelper.Netiq.Repository
                         {
                             DataHeader = dh,
                             Job = jb,
-                            VDataHeader = vdh,
-                            Object = obj,
-                            VTimezone = tz
+                            //VDataHeader = vdh,
+                            MachineObject = machineobj,
+                            ServerObject = serverobj,
+                            Object = objname,
+                            Timezone = tz
                         });
-                //var querydebug = dbPerfDataList.ToString();
 
+                Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync query: {dbPerfDataList.ToString()}");
+                
 
                 var perfResult = await dbPerfDataList.ToListAsync();
 

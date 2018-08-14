@@ -7,6 +7,7 @@ using Foreshow.Helper;
 using Foreshow.Helper.Repository.Model;
 using Foreshow.Helper.Windows;
 using log4net;
+using Foreshow.Helper.Model.DB;
 
 namespace FsHelper.Netiq.Model
 {
@@ -16,15 +17,15 @@ namespace FsHelper.Netiq.Model
         private TimeSpan _cacheDbTime;
         private string _cacheFileName = string.Empty;
         private string _cacheFolder = string.Empty;
-        private DbSetting _netiqDb = new DbSetting();
+        private DBSetting _netiqDb = new DBSetting();
         private double _outedateHours;
 
         public NetiqConfiguration()
-            : this(new DbSetting())
+            : this(new DBSetting())
         {
         }
 
-        public NetiqConfiguration(DbSetting dbSetting)
+        public NetiqConfiguration(DBSetting dbSetting)
         {
             if (dbSetting.IsNull())
             {
@@ -38,7 +39,7 @@ namespace FsHelper.Netiq.Model
             _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
         }
 
-        public DbSetting NetiqDb
+        public DBSetting NetiqDb
         {
             get { return _netiqDb; }
             set { SetPropertyField("NetiqDb", ref _netiqDb, value); }

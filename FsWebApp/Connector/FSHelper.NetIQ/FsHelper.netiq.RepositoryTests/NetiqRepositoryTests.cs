@@ -6,6 +6,7 @@ using Foreshow.Helper.Repository.Model;
 using FsHelper.Netiq.Model;
 using FsHelper.Netiq.Repository.Performance;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Foreshow.Helper.Model.DB;
 
 namespace FsHelper.Netiq.Repository.Tests
 {
@@ -24,8 +25,8 @@ namespace FsHelper.Netiq.Repository.Tests
         {
             get
             {
-                var dbsetting = new DbSetting {DataSource = ".", Database = "QDBDemo", IntegratedSecuity = true};
-                dbsetting = new DbSetting
+                var dbsetting = new DBSetting {DataSource = ".", Database = "QDBDemo", IntegratedSecuity = true};
+                dbsetting = new DBSetting
                 {
                     DataSource = ".",
                     Database = "QDBDemo",
@@ -33,7 +34,7 @@ namespace FsHelper.Netiq.Repository.Tests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbsetting = new DbSetting
+                dbsetting = new DBSetting
                 {
                     DataSource = ".",
                     Database = "QDBfpg",
@@ -41,7 +42,7 @@ namespace FsHelper.Netiq.Repository.Tests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbsetting = new DbSetting
+                dbsetting = new DBSetting
                 {
                     DataSource = "10.2.5.15",
                     Database = "qdbtp",
@@ -49,10 +50,18 @@ namespace FsHelper.Netiq.Repository.Tests
                     UserName = "dashboard",
                     Password = "dashboard"
                 };
-                dbsetting = new DbSetting
+                dbsetting = new DBSetting
                 {
                     DataSource = "10.2.10.26",
                     Database = "qdbTp91",
+                    IntegratedSecuity = false,
+                    UserName = "dashboard",
+                    Password = "dashboard"
+                };
+                dbsetting = new DBSetting
+                {
+                    DataSource = "10.2.10.26",
+                    Database = "qdb92",
                     IntegratedSecuity = false,
                     UserName = "dashboard",
                     Password = "dashboard"

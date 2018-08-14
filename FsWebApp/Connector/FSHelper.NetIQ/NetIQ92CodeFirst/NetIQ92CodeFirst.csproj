@@ -1,0 +1,279 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9EC8A56B-9B3F-42F1-958D-5B70805D920D}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NetIQ92CodeFirst</RootNamespace>
+    <AssemblyName>NetIQ92CodeFirst</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ActionBaseScript.cs" />
+    <Compile Include="ActionHistory.cs" />
+    <Compile Include="ActionParentProperty.cs" />
+    <Compile Include="ActionTmpl.cs" />
+    <Compile Include="AgentKey.cs" />
+    <Compile Include="Agent_IPAddress.cs" />
+    <Compile Include="AMComponents.cs" />
+    <Compile Include="AMHeartbeat.cs" />
+    <Compile Include="ArcAvgDailyData.cs" />
+    <Compile Include="ArcAvgDailyDataHeader.cs" />
+    <Compile Include="ArcAvgHourlyData.cs" />
+    <Compile Include="ArcAvgHourlyDataHeader.cs" />
+    <Compile Include="ArcAvgMonthlyData.cs" />
+    <Compile Include="ArcAvgMonthlyDataHeader.cs" />
+    <Compile Include="ArchiveData.cs" />
+    <Compile Include="ArchiveDataHeader.cs" />
+    <Compile Include="ArchiveDataPreserveLegend.cs" />
+    <Compile Include="ArchiveDataPreserveList.cs" />
+    <Compile Include="ArchiveEvent.cs" />
+    <Compile Include="ArchiveEventDetail.cs" />
+    <Compile Include="BaseKS.cs" />
+    <Compile Include="BaseKS_ObjectType.cs" />
+    <Compile Include="blob.cs" />
+    <Compile Include="CCSMV_ServerForTree.cs" />
+    <Compile Include="CC_CacheManager.cs" />
+    <Compile Include="CC_CMLastModFetchTime.cs" />
+    <Compile Include="CC_CMMGLastRetrievalTimeProfile.cs" />
+    <Compile Include="CC_CMMGLastRetrievalTime_Event.cs" />
+    <Compile Include="CC_CMMGLastRetrievalTime_Job.cs" />
+    <Compile Include="CC_CMMGLastRetrievalTime_ObjType.cs" />
+    <Compile Include="CC_CMMGLastRetrievalTime_Server.cs" />
+    <Compile Include="CC_CommandExecuted.cs" />
+    <Compile Include="CC_FetchTrace.cs" />
+    <Compile Include="CC_FetchTrace_Event.cs" />
+    <Compile Include="CC_ManagementGroup.cs" />
+    <Compile Include="CC_MGMember.cs" />
+    <Compile Include="CC_MGServer.cs" />
+    <Compile Include="CC_MPropertyValue_temp.cs" />
+    <Compile Include="CC_OCDeletedMGMember.cs" />
+    <Compile Include="CC_OCMPToDelete.cs" />
+    <Compile Include="CC_Parameter.cs" />
+    <Compile Include="CC_RefreshTime.cs" />
+    <Compile Include="CC_SGServerObject.cs" />
+    <Compile Include="CC_SrvEventJobCount.cs" />
+    <Compile Include="CC_TempTxtFiller.cs" />
+    <Compile Include="CC_ViewCCSG_Modtime.cs" />
+    <Compile Include="CC_ViewWithServerMembershipChange.cs" />
+    <Compile Include="Component.cs" />
+    <Compile Include="ComponentCurrentVersion.cs" />
+    <Compile Include="CustomActionSchedule.cs" />
+    <Compile Include="Data.cs" />
+    <Compile Include="DataHeader.cs" />
+    <Compile Include="DataLogon.cs" />
+    <Compile Include="DataSource.cs" />
+    <Compile Include="Data_20180410.cs" />
+    <Compile Include="Data_20180411.cs" />
+    <Compile Include="Data_20180412.cs" />
+    <Compile Include="Data_20180413.cs" />
+    <Compile Include="Data_20180414.cs" />
+    <Compile Include="Data_20180415.cs" />
+    <Compile Include="Data_20180416.cs" />
+    <Compile Include="Data_20180417.cs" />
+    <Compile Include="Data_20180418.cs" />
+    <Compile Include="Data_20180419.cs" />
+    <Compile Include="Data_20180420.cs" />
+    <Compile Include="Data_20180421.cs" />
+    <Compile Include="Data_20180422.cs" />
+    <Compile Include="Data_20180423.cs" />
+    <Compile Include="Data_20180424.cs" />
+    <Compile Include="Data_20180425.cs" />
+    <Compile Include="Data_20180426.cs" />
+    <Compile Include="Data_20180427.cs" />
+    <Compile Include="Data_20180428.cs" />
+    <Compile Include="Data_20180429.cs" />
+    <Compile Include="Data_20180430.cs" />
+    <Compile Include="Data_20180501.cs" />
+    <Compile Include="Data_20180502.cs" />
+    <Compile Include="Data_20180503.cs" />
+    <Compile Include="Data_20180504.cs" />
+    <Compile Include="Data_20180505.cs" />
+    <Compile Include="Data_20180506.cs" />
+    <Compile Include="Data_20180507.cs" />
+    <Compile Include="Data_20180508.cs" />
+    <Compile Include="Data_20180509.cs" />
+    <Compile Include="Data_20180510.cs" />
+    <Compile Include="Data_20180511.cs" />
+    <Compile Include="Data_20180512.cs" />
+    <Compile Include="Data_20180513.cs" />
+    <Compile Include="Data_20180514.cs" />
+    <Compile Include="Data_20180515.cs" />
+    <Compile Include="Data_20180516.cs" />
+    <Compile Include="Data_20180517.cs" />
+    <Compile Include="DeletedMachJob.cs" />
+    <Compile Include="DeletedObject.cs" />
+    <Compile Include="DiscoveryChecksum.cs" />
+    <Compile Include="DiscoveryEventStatus.cs" />
+    <Compile Include="DPL_AppDetectCheckParam.cs" />
+    <Compile Include="DPL_AppDetectCheckType.cs" />
+    <Compile Include="DPL_AppDetection.cs" />
+    <Compile Include="DPL_AppDetectResult.cs" />
+    <Compile Include="DPL_CheckSum.cs" />
+    <Compile Include="DPL_GlobalParameter.cs" />
+    <Compile Include="Event.cs" />
+    <Compile Include="EventDetail.cs" />
+    <Compile Include="EventDetailAction.cs" />
+    <Compile Include="EventHistory.cs" />
+    <Compile Include="EventLock.cs" />
+    <Compile Include="EventStagingCache.cs" />
+    <Compile Include="EventStagingComment.cs" />
+    <Compile Include="EventTransition.cs" />
+    <Compile Include="GlobalPref.cs" />
+    <Compile Include="HealthCheckJobsDownForEachMS.cs" />
+    <Compile Include="icon.cs" />
+    <Compile Include="Job.cs" />
+    <Compile Include="JobErrorCount.cs" />
+    <Compile Include="JobHistory.cs" />
+    <Compile Include="JobObject.cs" />
+    <Compile Include="KPW.cs" />
+    <Compile Include="KS.cs" />
+    <Compile Include="KSAudit.cs" />
+    <Compile Include="KS_ObjectType.cs" />
+    <Compile Include="licensekey.cs" />
+    <Compile Include="licensemapping.cs" />
+    <Compile Include="licensesql.cs" />
+    <Compile Include="licensesum.cs" />
+    <Compile Include="licensesumBundle.cs" />
+    <Compile Include="Logon.cs" />
+    <Compile Include="machineinfo.cs" />
+    <Compile Include="MachineMntHistory.cs" />
+    <Compile Include="MCVersLang.cs" />
+    <Compile Include="modtime.cs" />
+    <Compile Include="MonitoringPolicy.cs" />
+    <Compile Include="MProperty.cs" />
+    <Compile Include="MPropertyEntityType.cs" />
+    <Compile Include="MPropertyLastSync.cs" />
+    <Compile Include="MPropertyValueBinary.cs" />
+    <Compile Include="MPropertyValueDatetime.cs" />
+    <Compile Include="MPropertyValueFloat.cs" />
+    <Compile Include="MPropertyValueInt.cs" />
+    <Compile Include="MPropertyValueString.cs" />
+    <Compile Include="MPropertyValueText.cs" />
+    <Compile Include="MPropertyValueType.cs" />
+    <Compile Include="MSDesignation.cs" />
+    <Compile Include="MSStatus.cs" />
+    <Compile Include="ndNewObj.cs" />
+    <Compile Include="NetIQModel.cs" />
+    <Compile Include="nqAMTS_BaseJobs.cs" />
+    <Compile Include="nqAMTS_Jobs.cs" />
+    <Compile Include="nqAMTS_JobSchedules.cs" />
+    <Compile Include="nqAMTS_JobStepParameters.cs" />
+    <Compile Include="nqAMTS_JobSteps.cs" />
+    <Compile Include="nqAMTS_Log.cs" />
+    <Compile Include="nqAMTS_LogDetail.cs" />
+    <Compile Include="nqAMTS_Service.cs" />
+    <Compile Include="Object.cs" />
+    <Compile Include="ObjectProp.cs" />
+    <Compile Include="ObjectType.cs" />
+    <Compile Include="ObjectType20.cs" />
+    <Compile Include="ParameterOverrides.cs" />
+    <Compile Include="ParameterOverridesRaw.cs" />
+    <Compile Include="ParentJobProperty.cs" />
+    <Compile Include="ParentJobScript.cs" />
+    <Compile Include="PortalJobSummary.cs" />
+    <Compile Include="PortalMasterEventSummary.cs" />
+    <Compile Include="PortalSeverityEventSummary.cs" />
+    <Compile Include="Preference.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Props.cs" />
+    <Compile Include="QLogonoffHistory.cs" />
+    <Compile Include="Query.cs" />
+    <Compile Include="REMachineFacts.cs" />
+    <Compile Include="rpObjectDispName.cs" />
+    <Compile Include="Rules.cs" />
+    <Compile Include="ServerGroup.cs" />
+    <Compile Include="SExRight.cs" />
+    <Compile Include="SGMember.cs" />
+    <Compile Include="Site.cs" />
+    <Compile Include="SRole.cs" />
+    <Compile Include="SRoleKS.cs" />
+    <Compile Include="SRoleRight.cs" />
+    <Compile Include="SRoleView.cs" />
+    <Compile Include="Ssp.cs" />
+    <Compile Include="Style.cs" />
+    <Compile Include="SUser.cs" />
+    <Compile Include="SUserLookup.cs" />
+    <Compile Include="SUserRole.cs" />
+    <Compile Include="TextPt.cs" />
+    <Compile Include="timezone.cs" />
+    <Compile Include="tmpJobObj.cs" />
+    <Compile Include="tmpMatchingObjList.cs" />
+    <Compile Include="TmpObjS.cs" />
+    <Compile Include="TmpSJI.cs" />
+    <Compile Include="tmp_actions.cs" />
+    <Compile Include="tmp_MonitoringPolicy.cs" />
+    <Compile Include="tmp_rootmach.cs" />
+    <Compile Include="tmp_ViewHierarchy.cs" />
+    <Compile Include="tmp_WebAncestorGroups.cs" />
+    <Compile Include="tmp_WebChildrenEvent.cs" />
+    <Compile Include="tmp_WebChildrenJob.cs" />
+    <Compile Include="tmp_WebParentEvent.cs" />
+    <Compile Include="tmp_WebParentEvent2.cs" />
+    <Compile Include="tmp_WebParentJob.cs" />
+    <Compile Include="tmp_WebParentJob2.cs" />
+    <Compile Include="Version.cs" />
+    <Compile Include="ViewMember.cs" />
+    <Compile Include="Views.cs" />
+    <Compile Include="ViewServerObject.cs" />
+    <Compile Include="VirtualJob.cs" />
+    <Compile Include="VirtualKS.cs" />
+    <Compile Include="VirtualKS_ObjectType.cs" />
+    <Compile Include="vwVirtualKSReconciled.cs" />
+    <Compile Include="WebRunningJobForView.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

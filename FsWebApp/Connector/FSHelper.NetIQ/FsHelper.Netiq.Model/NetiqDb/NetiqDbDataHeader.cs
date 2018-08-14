@@ -91,7 +91,7 @@ using System.ComponentModel.DataAnnotations;
         [StringLength(255)]
         public string ReservedVarchar1 { get; set; }
 
-        public byte? QDW_Flag { get; set; }
+        //public byte? QDW_Flag { get; set; }
 
         [Column(TypeName = "timestamp")]
         [MaxLength(8)]

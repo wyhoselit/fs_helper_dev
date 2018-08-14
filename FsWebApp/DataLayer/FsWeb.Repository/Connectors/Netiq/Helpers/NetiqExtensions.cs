@@ -5,6 +5,7 @@ using Foreshow.Helper.Repository.Model;
 using FsHelper.Netiq.Model;
 using FsWeb.Models;
 using log4net;
+using Foreshow.Helper.Model.DB;
 
 namespace FsWeb.Repository.Connectors.Netiq.Helpers
 {
@@ -81,7 +82,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
 
         public static NetiqConfiguration ToNetiqConfiguration(this NetiqConnectorConfiguration config)
         {
-            var dbSetting = new DbSetting
+            var dbSetting = new DBSetting
             {
                 DataSource = config.NetiqDbDataSource,
                 Database = config.NetiqDbDatabase,
