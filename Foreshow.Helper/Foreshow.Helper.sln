@@ -64,6 +64,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EncodingTools", "Opensource
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EncodingToolsTests", "Opensources\EncodingToolsTests\EncodingToolsTests.csproj", "{D6FAAE6B-95B7-4A75-8AE4-26A6B7375AC4}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Helper.RepositoryTests", "Foreshow.Helper.RepositoryTests\Foreshow.Helper.RepositoryTests.csproj", "{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -316,6 +318,22 @@ Global
 		{D6FAAE6B-95B7-4A75-8AE4-26A6B7375AC4}.Release|x64.Build.0 = Release|Any CPU
 		{D6FAAE6B-95B7-4A75-8AE4-26A6B7375AC4}.Release|x86.ActiveCfg = Release|Any CPU
 		{D6FAAE6B-95B7-4A75-8AE4-26A6B7375AC4}.Release|x86.Build.0 = Release|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Debug|ARM.ActiveCfg = Debug|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Debug|ARM.Build.0 = Debug|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Debug|x64.Build.0 = Debug|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Debug|x86.Build.0 = Debug|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Release|ARM.ActiveCfg = Release|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Release|ARM.Build.0 = Release|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Release|x64.ActiveCfg = Release|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Release|x64.Build.0 = Release|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Release|x86.ActiveCfg = Release|Any CPU
+		{7888AC1C-4BDB-4D4E-81DF-08F4DE9F00AB}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

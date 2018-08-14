@@ -72,6 +72,7 @@
     <Compile Include="IntExtensionsTests.cs" />
     <Compile Include="JsonStatusArray.cs" />
     <Compile Include="JsonExtensionsTests.cs" />
+    <Compile Include="NetworkExtensionsTests.cs" />
     <Compile Include="ObjectExtensionsTests.cs" />
     <Compile Include="StatisticsExtensionTest.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

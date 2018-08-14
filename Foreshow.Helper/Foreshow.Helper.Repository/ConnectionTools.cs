@@ -7,56 +7,85 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Configuration;
+using System.Data.Entity;
+using System.Data.Entity.Core.EntityClient;
+using System.Data.SqlClient;
+using Foreshow.Helper.Model;
+
 namespace Foreshow.Helper.Repository
 {
     #region
 
-    using System;
-    using System.Configuration;
-    using System.Data.Entity;
-    using System.Data.Entity.Core.EntityClient;
-    using System.Data.SqlClient;
+    
 
     #endregion
 
     /// <summary>
-    /// The connection tools.
+    ///     The connection tools.
     /// </summary>
     public static class ConnectionTools
     {
+        public static OperationStatus CheckConnection(this DbContext source)
+        {
+            //https://stackoverflow.com/questions/19211082/testing-an-entity-framework-database-connection
+            var opStatus = new OperationStatus {Status = true};
+
+            try
+            {
+                source.Database.Connection.Open();
+                source.Database.Connection.Close();
+            }
+            catch (SqlException exp)
+            {
+                return
+                    OperationStatus.CreateFromException(
+                        $"Sql Exception: {source.Database.Connection.ConnectionString}", exp);
+            }
+            catch (Exception exp)
+            {
+                return OperationStatus.CreateFromException($"Exception: {source.Database.Connection.ConnectionString}",
+                    exp);
+            }
+
+
+            return opStatus;
+        }
+
         // http://stackoverflow.com/questions/20216147/entity-framework-change-connection-at-runtime
         // all params are optional
         /// <summary>
-        /// The change database.
+        ///     The change database.
         /// </summary>
         /// <param name="source">
-        /// The source.
+        ///     The source.
         /// </param>
         /// <param name="initialCatalog">
-        /// The initial catalog.
+        ///     The initial catalog.
         /// </param>
         /// <param name="dataSource">
-        /// The data source.
+        ///     The data source.
         /// </param>
         /// <param name="userId">
-        /// The user id.
+        ///     The user id.
         /// </param>
         /// <param name="password">
-        /// The password.
+        ///     The password.
         /// </param>
         /// <param name="integratedSecuity">
-        /// The integrated secuity.
+        ///     The integrated secuity.
         /// </param>
         /// <param name="configConnectionStringName">
-        /// The config connection string name.
+        ///     The config connection string name.
         /// </param>
         public static void ChangeDatabase(
-            this DbContext source, 
-            string initialCatalog = "", 
-            string dataSource = "", 
-            string userId = "", 
-            string password = "", 
-            bool integratedSecuity = true, 
+            this DbContext source,
+            string initialCatalog = "",
+            string dataSource = "",
+            string userId = "",
+            string password = "",
+            bool integratedSecuity = true,
             string configConnectionStringName = "") /* this would be used if the
         *  connectionString name varied from 
         *  the base EF class name */
@@ -67,8 +96,8 @@ namespace Foreshow.Helper.Repository
                 // using the convention of connection string = EF contextname
                 // grab the type name and we're done
                 var configNameEf = string.IsNullOrEmpty(configConnectionStringName)
-                                       ? source.GetType().Name
-                                       : configConnectionStringName;
+                    ? source.GetType().Name
+                    : configConnectionStringName;
 
                 // add a reference to System.Configuration
                 var entityCnxStringBuilder =

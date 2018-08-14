@@ -78,6 +78,7 @@
     <Compile Include="HttpClientExtensions.cs" />
     <Compile Include="ICommonHelper.cs" />
     <Compile Include="IEnumerableExtensions.cs" />
+    <Compile Include="NetworkExtensions.cs" />
     <Compile Include="NumericExtensions.cs" />
     <Compile Include="JsonExtensions.cs" />
     <Compile Include="LoggerExtensions.cs" />
