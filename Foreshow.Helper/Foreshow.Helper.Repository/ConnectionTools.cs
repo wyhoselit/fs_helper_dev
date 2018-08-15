@@ -35,6 +35,15 @@ namespace Foreshow.Helper.Repository
             try
             {
                 source.Database.Connection.Open();
+
+                if (!source.Database.Exists())
+                {
+                    opStatus.Status = false;
+                    opStatus.Message = $"Database: {source.Database.Connection.ConnectionString} not Exists";
+
+                }
+                    
+
                 source.Database.Connection.Close();
             }
             catch (SqlException exp)

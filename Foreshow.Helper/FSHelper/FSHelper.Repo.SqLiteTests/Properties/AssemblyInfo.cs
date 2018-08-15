@@ -32,5 +32,5 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.2018.18226.0802")]
-[assembly: AssemblyFileVersion("1.2018.18226.0802")]
+[assembly: AssemblyVersion("1.2018.18227.0538")]
+[assembly: AssemblyFileVersion("1.2018.18227.0538")]

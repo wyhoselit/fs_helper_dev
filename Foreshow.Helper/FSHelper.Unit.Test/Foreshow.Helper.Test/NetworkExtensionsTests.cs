@@ -1,23 +1,28 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Foreshow.Helper;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Foreshow.Helper.Tests
 {
-    [TestClass()]
+    [TestClass]
     public class NetworkExtensionsTests
     {
-        [TestMethod()]
+        [TestMethod]
         public void PingReplyTest()
         {
             var test = "10.2.10.10".PingReply();
             Assert.AreEqual(true, test.Status, test.ToJson());
             test = "10.2.10.90".PingReply();
             Assert.AreEqual(true, test.Status, test.ToJson());
+        }
+
+        [TestMethod]
+        public void CheckHostNameTest()
+        {
+            Assert.AreEqual(true, "10.2.10.10".CheckHostName(), "10.2.10.10");
+            Assert.AreEqual(true, "10.2.10".CheckHostName(), "10.2.10");
+            Assert.AreEqual(true, "localhost".CheckHostName(), "localhost");
+            Assert.AreEqual(false, ".".CheckHostName(), ".");
+            Assert.AreEqual(false, "(local)".CheckHostName(), "(local)");
+            Assert.AreEqual(false, "server,104".CheckHostName(), "server,104");
         }
     }
 }
