@@ -14,7 +14,10 @@ namespace FsHelper.Zabbix.RepositoryTests.DbQuery
             Mysql = new MysqlDbSetting
             {
                 Server = "10.2.80.10",
-                Database = "zabbixtp",
+                //Database = "zabbixtppingoff",
+                //Database = "zabbixtp",
+                Database =  "zabbix",
+
                 UserName = "zabbix",
                 Password = "zabbix"
             }

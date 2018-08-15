@@ -49,7 +49,7 @@ namespace FsHelper.Netiq.Repository
                                                         .Where(w => w.MachObjID > 0)
                                         from view in DataContext.View.Where(w => vs.ViewID == w.ViewID)
                                         select new { ViewServer = vs, View = view };
-                            Logger.Debug($"GetServerObjectViews query: {views.ToString()}");
+                            //Logger.Debug($"GetServerObjectViews query: {views.ToString()}");
 
 
                             return views?.ToList()
@@ -245,7 +245,7 @@ namespace FsHelper.Netiq.Repository
                             Timezone = tz
                         });
 
-                Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync query: {dbPerfDataList.ToString()}");
+                //Logger.Debug($"GetAllPerformanceDataViewsFromDbAsync query: {dbPerfDataList.ToString()}");
                 
 
                 var perfResult = await dbPerfDataList.ToListAsync();

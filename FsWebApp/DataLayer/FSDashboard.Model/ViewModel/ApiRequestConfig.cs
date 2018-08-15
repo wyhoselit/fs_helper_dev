@@ -12,7 +12,7 @@ namespace FsDashboard.Model.ViewModel
         private string _infoColor;
         private string _maColor;
         private string _naColor;
-        private string _numFomart = "0.0";
+        private string _numFomart = "0.0000";
         private string _offLineColor;
         private string _onLineColor;
         private string _sort;

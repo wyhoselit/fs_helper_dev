@@ -52,7 +52,8 @@ FROM
         history_uint
     GROUP BY itemid) AS ld ON i.itemid = ld.itemid
     inner join 
-    (select * from history_uint ) as hu on hu.itemid = ld.itemid and hu.clock = ld.lastUpdate";
+    (select * from history_uint ) as hu on hu.itemid = ld.itemid and hu.clock = ld.lastUpdate 
+where i.key_ = ""icmpping""";
                 var query = DataContext.Database.SqlQuery<ZabbixLastData>(lastQuery);
 
                 queryTimer.End = DateTime.Now;
