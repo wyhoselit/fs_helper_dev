@@ -1,4 +1,7 @@
-﻿namespace FsHelper.Netiq.Repository.Helpers
+﻿using System.Reflection;
+using log4net;
+
+namespace FsHelper.Netiq.Repository.Helpers
 {
     #region
 
@@ -15,6 +18,8 @@
 
     public static class NetiqDbExtensions
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         public static bool InMaintainanceMode(this int objStatus)
         {
             return (objStatus & 0x00004000) > 0 || (objStatus & 0x00000100) > 0;
@@ -123,48 +128,58 @@
 
         public static NetiqPerformanceDataView ToNetiqPerformanceDataView(this NetiqDbPerformanceView dbPerfView)
         {
-            return new NetiqPerformanceDataView
-                       {
-                           DataID = dbPerfView.DataHeader.DataID,
-                           JobID = dbPerfView.DataHeader.JobID,
-                           JobStatus = dbPerfView.Job.Status,
-                           JobStatusView = dbPerfView.Job.Status.GetJobStatus(),
-                           JobLastRunTime =
+            try
+            {
+                return new NetiqPerformanceDataView
+                {
+                    DataID = dbPerfView.DataHeader.DataID,
+                    JobID = dbPerfView.DataHeader.JobID,
+                    JobStatus = dbPerfView.Job.Status,
+                    JobStatusView = dbPerfView.Job.Status.GetJobStatus(),
+                    JobLastRunTime =
                                dbPerfView.Job.LastRunTime.Value.GetNetiqLocalTime(
                                    dbPerfView.Timezone.activebias),
-                           RawKSName = dbPerfView.DataHeader.KPName,
-                //RawKSName    ModKSName
-//2358:FS_PortHealth - UDP - 138  FS_PortHealth - UDP - 138
-                //dbo.fnGetModKSNames(A.KPName) 
-                ModKSName = dbPerfView.DataHeader.KPName.FnGetModKsNames(),
-                //dbo.fnGetRawLegend(A.Legend)
-                ModLegend = dbPerfView.DataHeader.Legend.FnGetRawLegend(),
-                ////dbo.fnGetModKSNames(A.KPName) + ' <' + dbo.fnGetRawLegend(A.Legend) + '>' 
-                KSLegend = $"{dbPerfView.DataHeader.KPName.FnGetModKsNames()} <{dbPerfView.DataHeader.Legend.FnGetRawLegend()}>",
-                ////dbo.fnGetUnitsFromLegend(A.Legend) 
-                Units = dbPerfView.DataHeader.Legend.FnGetUnitsFromLegend(),
-                MachineName = dbPerfView.DataHeader.MachineName,
-                ServerName = dbPerfView.ServerObject.Name,
+                    RawKSName = dbPerfView.DataHeader.KPName,
+                    //RawKSName    ModKSName
+                    //2358:FS_PortHealth - UDP - 138  FS_PortHealth - UDP - 138
+                    //dbo.fnGetModKSNames(A.KPName) 
+                    ModKSName = dbPerfView.DataHeader.KPName.FnGetModKsNames(),
+                    //dbo.fnGetRawLegend(A.Legend)
+                    ModLegend = dbPerfView.DataHeader.Legend.FnGetRawLegend(),
+                    ////dbo.fnGetModKSNames(A.KPName) + ' <' + dbo.fnGetRawLegend(A.Legend) + '>' 
+                    KSLegend = $"{dbPerfView.DataHeader.KPName.FnGetModKsNames()} <{dbPerfView.DataHeader.Legend.FnGetRawLegend()}>",
+                    ////dbo.fnGetUnitsFromLegend(A.Legend) 
+                    Units = dbPerfView.DataHeader.Legend.FnGetUnitsFromLegend(),
+                    MachineName = dbPerfView.DataHeader.MachineName,
+                    ServerName = dbPerfView.ServerObject.Name,
 
-                ObjectName = dbPerfView.Object.Name,
-                InMaintenanceMode = dbPerfView.MachineObject.Status.InMaintainanceMode(),
-                           MachineObjID = dbPerfView.DataHeader.MCMachineObjID,
-                           ObjID = dbPerfView.DataHeader.ObjID,
-                           ModificationTime =
+                    ObjectName = dbPerfView.Object?.Name,
+                    InMaintenanceMode = dbPerfView.MachineObject.Status.InMaintainanceMode(),
+                    MachineObjID = dbPerfView.DataHeader.MCMachineObjID,
+                    ObjID = dbPerfView.DataHeader.ObjID,
+                    ModificationTime =
                                dbPerfView.DataHeader.ModificationTime.GetNetiqLocalTime(
                                    dbPerfView.Timezone.activebias),
-                           StreamName = dbPerfView.DataHeader.StreamName,
-                           LastVal = dbPerfView.DataHeader.LastVal,
-                           Interval = dbPerfView.DataHeader.Interval,
-                           PtCount = dbPerfView.DataHeader.PtCount,
-                           Status = dbPerfView.DataHeader.Status,
-                           StatAvgVal = dbPerfView.DataHeader.StatAvgVal,
-                           StatMaxVal = dbPerfView.DataHeader.StatMaxVal,
-                           StatMinVal = dbPerfView.DataHeader.StatMinVal,
-                           ReservedInteger1 = dbPerfView.DataHeader.ReservedInteger1,
-                           ReservedInteger2 = dbPerfView.DataHeader.ReservedInteger2,
-                           ReservedVarchar1 = dbPerfView.DataHeader.ReservedVarchar1
-                       };
+                    StreamName = dbPerfView.DataHeader.StreamName,
+                    LastVal = dbPerfView.DataHeader.LastVal,
+                    Interval = dbPerfView.DataHeader.Interval,
+                    PtCount = dbPerfView.DataHeader.PtCount,
+                    Status = dbPerfView.DataHeader.Status,
+                    StatAvgVal = dbPerfView.DataHeader.StatAvgVal,
+                    StatMaxVal = dbPerfView.DataHeader.StatMaxVal,
+                    StatMinVal = dbPerfView.DataHeader.StatMinVal,
+                    ReservedInteger1 = dbPerfView.DataHeader.ReservedInteger1,
+                    ReservedInteger2 = dbPerfView.DataHeader.ReservedInteger2,
+                    ReservedVarchar1 = dbPerfView.DataHeader.ReservedVarchar1
+                };
+            }
+            catch (Exception exp)
+            {
+                Logger.Warn("ToNetiqPerformanceDataView Error ", exp);
+                Logger.Debug(dbPerfView.ToJson());
+                return new NetiqPerformanceDataView();
+            }
+            
         }
     }
 }

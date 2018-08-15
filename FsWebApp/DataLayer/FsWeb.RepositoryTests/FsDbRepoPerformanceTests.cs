@@ -71,29 +71,29 @@
             //};
             //_webAppRepo.SaveScomConnectorConfig(scomConnector);
 
-            scomConnector = new ScomConnectorConfiguration
+            //scomConnector = new ScomConnectorConfiguration
+            //{
+            //    Active = true,
+            //    ScomDbDataSource = "10.2.10.26",
+            //    ScomDbDatabase = "OperationsManager_TPMTW",
+            //    ScomDbIntegratedSerurity = false,
+            //    ScomDbUsername = "dashboard",
+            //    ScomDbPassword = "dashboard",
+            //    CollectPerformance = true
+            //};
+            //_webAppRepo.SaveScomConnectorConfig(scomConnector);
+
+            var netiqConnector = new NetiqConnectorConfiguration
             {
                 Active = true,
-                ScomDbDataSource = "10.2.10.26",
-                ScomDbDatabase = "OperationsManager_TPMTW",
-                ScomDbIntegratedSerurity = false,
-                ScomDbUsername = "dashboard",
-                ScomDbPassword = "dashboard",
+                NetiqDbDataSource = "10.2.10.26",
+                NetiqDbDatabase = "QDBTaipower",
+                NetiqDbIntegratedSerurity = false,
+                NetiqDbUsername = "dashboard",
+                NetiqDbPassword = "dashboard",
                 CollectPerformance = true
             };
-            _webAppRepo.SaveScomConnectorConfig(scomConnector);
-
-            //var netiqConnector = new NetiqConnectorConfiguration
-            //                         {
-            //                             Active = true,
-            //                             NetiqDbDataSource = ".",
-            //                             NetiqDbDatabase = "QDBFPG",
-            //                             NetiqDbIntegratedSerurity = false,
-            //                             NetiqDbUsername = "dashboard",
-            //                             NetiqDbPassword = "dashboard",
-            //                             CollectPerformance = true
-            //                         };
-            //_webAppRepo.SaveNetiqConnectorConfig(netiqConnector);
+            _webAppRepo.SaveNetiqConnectorConfig(netiqConnector);
             var config = new Dictionary<string, string>();
             config.Add("AutoUpdateCache", "False");
 

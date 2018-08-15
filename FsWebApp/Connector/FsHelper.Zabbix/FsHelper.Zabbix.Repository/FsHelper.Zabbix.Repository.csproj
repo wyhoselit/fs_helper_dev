@@ -64,10 +64,11 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="DbQuery\ZabbixRepository.DbQuery.cs" />
     <Compile Include="IZabbixRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ZabbixDbContext.cs" />
-    <Compile Include="ZabbixExtensions.cs" />
+    <Compile Include="Helper\ZabbixExtensions.cs" />
     <Compile Include="ZabbixRepository.cs" />
   </ItemGroup>
   <ItemGroup>

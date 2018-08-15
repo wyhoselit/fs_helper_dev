@@ -1,0 +1,79 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using FsHelper.Zabbix.Models;
+
+namespace FsHelper.Zabbix.Repository
+{
+    public partial class ZabbixRepository
+    {
+        public List<ZabbixLastData> GetLastData()
+        {
+            var queryTimer = DateRange.StartFrom(DateTime.Now);
+            try
+            {
+                //var query = (from items in DataContext.ZabbixDbItems
+                //             join hosts in DataContext.ZabbixDbHosts
+                //                 on new { items.HostId } equals new { hosts.HostId }
+                //             join history in DataContext.ZabbixDbHistoryUints
+                //             on items.ItemId equals history.ItemId
+                //             let lastVal = DataContext.ZabbixDbHistoryUints
+                //             .Where(
+                //                     h => h.ItemId == items.ItemId
+                //                     )
+                //                 .OrderByDescending(o => o.Clock)
+                //                 .FirstOrDefault()
+                //             where items.ItemKey == "icmpping"
+                //                   &&
+                //             select new ZabbixLastData
+                //             {
+                //                 Host = hosts.Host,
+                //                 HostName = hosts.HostName,
+                //                 ItemKey = items.ItemKey,
+                //                 ItemName = items.ItemName,
+
+                //                 Value = history.Value,
+                //                 Clock = history.Clock
+
+                //                 Value = (lastVal != null) ? lastVal.Value : Double.NaN,
+                //                 Clock = lastVal.Clock
+                //             });
+                var lastQuery = @"SELECT 
+  h.host as Host, h.name as HostName ,  i.name as itemName, i.key_ as ItemKey, hu.value as Value, FROM_UNIXTIME(hu.clock) as UpdateAt, hu.clock as Clock
+FROM
+    items i
+    join hosts h on h.hostid = i.hostid
+        INNER JOIN
+    (SELECT 
+        itemid, MAX(clock) AS lastUpdate
+    FROM
+        history_uint
+    GROUP BY itemid) AS ld ON i.itemid = ld.itemid
+    inner join 
+    (select * from history_uint ) as hu on hu.itemid = ld.itemid and hu.clock = ld.lastUpdate";
+                var query = DataContext.Database.SqlQuery<ZabbixLastData>(lastQuery);
+
+                queryTimer.End = DateTime.Now;
+
+                Logger.Debug($"GetLastData Zabbix Query: {query.ToString()} ");
+                RepoOperationStatus.Add(
+                    $"# of State: {query.Count()} [QueryTime:  {queryTimer}] ");
+
+                return query.ToList();
+            }
+            catch (Exception exp)
+            {
+                RepoOperationStatus.Add($"{_zabbixConfiguration.GetConfigId()} Error", exp);
+                Logger.Error($"GetLastData Zabbix Db Error : {_zabbixConfiguration.GetConfigId()} ",
+                    exp); 
+                return null; 
+            }
+            
+            /*
+             * 
+             */
+        }
+    }
+}

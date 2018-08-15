@@ -57,6 +57,7 @@
     <Compile Include="ZabbixDb\ZabbixDbHostGroup.cs" />
     <Compile Include="ZabbixDb\ZabbixDbItems.cs" />
     <Compile Include="ZabbixDb\ZabbixDbHostsGroups.cs" />
+    <Compile Include="ZabbixLastData.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

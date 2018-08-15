@@ -1,0 +1,75 @@
+﻿using System;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.Reflection;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using Foreshow.Helper.Repository;
+using FsHelper.Zabbix.Models;
+using FsHelper.Zabbix.Repository.Helper;
+using log4net;
+
+namespace FsHelper.Zabbix.Repository
+{
+    public partial class ZabbixRepository : RepositoryBase<ZabbixDbContext>, IZabbixRepository
+    {
+        /// <summary>
+        ///     The logger.
+        /// </summary>
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+
+        private OperationStatus _repoOperationStatus = new OperationStatus { Status = true };
+
+        public OperationStatus RepoOperationStatus => _repoOperationStatus;
+
+        private readonly ZabbixConfiguration _zabbixConfiguration;
+
+        public ZabbixRepository(ZabbixConfiguration config)
+        {
+            if (config.IsNull())
+            {
+                Logger.Error("ZabbixRepository: configuration is null.");
+                throw new ArgumentException("Configuration is not defined.");
+            }
+            _zabbixConfiguration = config;
+            DataContext.ChangeConnectionString(_zabbixConfiguration.Mysql.ToConnectionString());
+            _zabbixConfiguration.PropertyChanged += _zabbixConfiguration_PropertyChanged;
+        }
+
+        /// <summary>
+        ///     Gets the get sql connection string.
+        /// </summary>
+        public string GetSqlConnectionString => _zabbixConfiguration.Mysql.ToConnectionString();
+
+        public OperationStatus DbConnectionStatus
+        {
+            get
+            {
+                var opStatus = new OperationStatus {Status = true};
+                opStatus = _zabbixConfiguration.Mysql.Server.CheckPort(_zabbixConfiguration.Mysql.Port);
+
+                if (opStatus.Status)
+                {
+                    opStatus = DataContext.CheckConnection();
+                }
+
+                return opStatus;
+            }
+        }
+
+        private void _zabbixConfiguration_PropertyChanged(object sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName.Match("Mysqldb"))
+            {
+                DataContext.ChangeConnectionString(_zabbixConfiguration.Mysql.ToConnectionString());
+            }
+        }
+
+        public virtual string AssemblyFileVersion
+        {
+            get { return FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion; }
+        }
+
+    }
+}
