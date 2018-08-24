@@ -68,5 +68,23 @@ namespace FsWeb.RepositoryTests.Zabbix
             Console.WriteLine(del.ToJsonNullIgnore());
 
         }
+
+        [TestMethod]
+        public void UpdateZabbixConfigTest()
+        {
+            var allZabbix = _webappRepo.GetAllZabbixConnectorConfigurations();
+            var thisZabbix = allZabbix[0];
+            Console.WriteLine("before");
+            Console.WriteLine(thisZabbix.ToJsonNullIgnore());
+
+            thisZabbix.Active = !thisZabbix.Active;
+
+            var update = _webappRepo.SaveZabbixConnectorConfig(thisZabbix);
+
+                Assert.AreEqual(true,update.Status);
+
+            Console.WriteLine("After");
+            Console.WriteLine(_webappRepo.GetAllZabbixConnectorConfigurations()[0].ToJsonNullIgnore());
+        }
     }
 }
