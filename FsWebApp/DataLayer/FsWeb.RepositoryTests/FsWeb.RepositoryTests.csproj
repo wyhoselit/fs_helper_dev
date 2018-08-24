@@ -135,6 +135,7 @@
     <Compile Include="Twm\TwmContactTests.cs" />
     <Compile Include="WebAppRepositoryTests.cs" />
     <Compile Include="Widget\FsDashboardWidgetTests.cs" />
+    <Compile Include="Zabbix\WebAppRepositoryTests.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Connector\FSHelper.NetIQ\FsHelper.Netiq.Model\FsHelper.Netiq.Model.csproj">

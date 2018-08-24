@@ -119,6 +119,8 @@
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
     <Compile Include="Connectors\Scom\FsDashboardRepository.Alert.cs" />
     <Compile Include="Connectors\Scom\Helpers\ScomAlertExtensions.cs" />
+    <Compile Include="Connectors\Zabbix\IWebAppRepository.Zabbix.cs" />
+    <Compile Include="Connectors\Zabbix\WebAppRepository.Zabbix.cs" />
     <Compile Include="FsConnector\FsConnectorExtensions.cs" />
     <Compile Include="FsConnector\IWebAppRepository.FsConnector.cs" />
     <Compile Include="FsConnector\WebAppRepository.FsConnector.cs" />

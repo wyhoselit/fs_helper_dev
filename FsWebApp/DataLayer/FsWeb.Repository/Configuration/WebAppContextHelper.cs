@@ -2,13 +2,14 @@
 using System.Linq;
 using System.Reflection;
 using log4net;
+using Newtonsoft.Json;
 
 namespace FsWeb.Repository.Configuration
 {
     public class WebAppContextHelper
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        public static int RequiredDatabaseVersion = 4;
+        public static int RequiredDatabaseVersion = 5;
         //public static int DefaultDatabaseVersion = 3;
         //context.SchemaInfoes.AddOrUpdate update default version @ WebAppContextHelper.Seed
 
@@ -20,7 +21,16 @@ namespace FsWeb.Repository.Configuration
             MigrationVersionNetiq20161103();
             MigrationVersion20161209();
             MigrationVersion20170417_Widget();
+            MigrationVersionZabbix20180824();
             RequiredDatabaseVersion = Migrations.Max(k => k.Key);
+        }
+
+        private void MigrationVersionZabbix20180824()
+        {
+            IList<string> steps = new List<string>();
+            Logger.Debug("MigrationVersionZabbix20180824");
+            steps.Add(@"CREATE TABLE ""ZabbixConfigurations"" ([Id] INTEGER PRIMARY KEY, [MysqlServer] nvarchar, [MysqlDatabase] nvarchar, [MysqlPort] int NOT NULL, [MysqlUsername] nvarchar, [MysqlPassword] nvarchar, [CacheDatabaseMinute] integer NOT NULL, [Active] bit NOT NULL, [CollectPerformance] bit NOT NULL, [CollectHealthState] bit NOT NULL)");
+            Migrations.Add(5, steps);
         }
 
         public Dictionary<int, IList<string>> Migrations { get; set; }
@@ -32,11 +42,13 @@ namespace FsWeb.Repository.Configuration
         CREATE TABLE ""WidgetSettings"" ([WidgetId] INTEGER, [Label] nvarchar,  [Name] nvarchar, [WidgetType] nvarchar, [WidgetFilters] nvarchar, [ApiConfig] nvarchar, [CreateBy] nvarchar, [ModificationTime] datetime NOT NULL, PRIMARY KEY(WidgetId))
         ");
 
+            Logger.Debug("MigrationVersion20170417_Widget");
             Migrations.Add(4, steps);
         }
 
         private void MigrationVersion20161209()
         {
+            Logger.Debug("MigrationVersion20161209");
             IList<string> steps = new List<string>();
             steps.Add(@"ALTER TABLE NetiqConnectorConfigurations RENAME TO _NetiqConnectorConfigurations_old;");
             steps.Add(@"CREATE TABLE `NetiqConnectorConfigurations` (
@@ -200,6 +212,7 @@ namespace FsWeb.Repository.Configuration
         {
             //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/
 
+            Logger.Debug("MigrationVersionNetiq20161103");
             IList<string> steps = new List<string>();
             steps.Add(@"ALTER TABLE NetiqConnectorConfigurations ADD COLUMN 	OutdateHours real default 0;");
             Migrations.Add(2, steps);
@@ -207,6 +220,7 @@ namespace FsWeb.Repository.Configuration
 
         private void MigrationVersionScom20160923()
         {
+            Logger.Debug("MigrationVersionScom20160923");
             //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/
 
             IList<string> steps = new List<string>();

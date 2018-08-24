@@ -87,6 +87,7 @@
     <Compile Include="ViewModels\SitescopeConnectorConfigView.cs" />
     <Compile Include="WebAppRepositoryConfig.cs" />
     <Compile Include="WebAppSetting.cs" />
+    <Compile Include="ZabbixConnectorConfiguration.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="FSDeveloperSigned.snk" />

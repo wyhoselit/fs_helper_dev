@@ -26,6 +26,8 @@ namespace FsWeb.Repository
         public DbSet<FsDashboardConfig> FsDashboardConfigs { get; set; }
         public DbSet<WebAppRepositoryConfig> WebAppRepositoryConfig { get; set; }
         public DbSet<NagiosConnectorConfiguration> NagiosConfigurations { get; set; }
+        public DbSet<ZabbixConnectorConfiguration> ZabbixConfigurations { get; set; }
+
         public DbSet<ScomConnectorConfiguration> ScomConnectorConfigurations { get; set; }
         public DbSet<NetiqConnectorConfiguration> NetiqConnectorConfigurations { get; set; }
 
