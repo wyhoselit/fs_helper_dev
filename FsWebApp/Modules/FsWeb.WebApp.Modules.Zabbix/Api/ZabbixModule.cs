@@ -14,22 +14,11 @@ namespace FsWeb.WebApp.Modules.Zabbix.Api
     public class ZabbixModule : NancyModule
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private static bool _menuAdded;
-
-        static ZabbixModule()
-        {
-            _menuAdded = false;
-        }
-
+        
         public ZabbixModule(IWebAppRepository webAppRepo)
             : base("/api/config/zabbix")
         {
-            if (!_menuAdded)
-            {
-                webAppRepo.SideMenus.AddMenu("Connector", "Zabbix Connector", "/Admin/Configuration#/zabbix");
-                _menuAdded = true;
-            }
-
+           
             Get["/"] = _ => { return Response.AsJson(webAppRepo.GetAllZabbixConnectorConfigurations()); };
 
             Post["/"] = _ =>

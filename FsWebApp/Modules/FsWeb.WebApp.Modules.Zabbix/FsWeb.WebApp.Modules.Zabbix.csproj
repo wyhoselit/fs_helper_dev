@@ -69,12 +69,14 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Admin\ZabbixAdminModule.cs" />
     <Compile Include="Api\ZabbixModule.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
     <None Include="packages.config" />
+    <None Include="Views\admin\config\zabbix\ZabbixAdmin\zabbixConfig.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\Connector\FsHelper.Zabbix\FsHelper.Zabbix.Models\FsHelper.Zabbix.Models.csproj">
@@ -91,6 +93,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="wwwroot\Scripts\config\zabbix\app-zabbixConfig.js" />
     <Content Include="wwwroot\Scripts\config\zabbix\ConfigController.js" />
     <Content Include="wwwroot\Scripts\config\zabbix\FormController.js" />
     <Content Include="wwwroot\Scripts\config\zabbix\ManageController.js" />

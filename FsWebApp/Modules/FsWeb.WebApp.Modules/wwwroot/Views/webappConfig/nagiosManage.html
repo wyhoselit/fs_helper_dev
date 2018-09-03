@@ -73,44 +73,6 @@
 
                         </div>
 
-                        <div class="row">
-                            <div class="box box-primary" style="position: relative;">
-                                <div class="box-header">
-                                    <h3 class="box-title">
-                                        <a title="Add Nagios State Filter" ng-click="vm.addStateFilter(vm.newFilter)">
-                                            <i class="glyphicon glyphicon-plus addNewCard"></i>
-                                        </a>
-                                        Nagios State Filter
-                                    </h3>
-
-                                    <div class="box-tools pull-right">
-                                    </div>
-                                </div>
-
-                                <!-- /.box-header -->
-                                <div data-ng-model="nagiosFilters" id="filter">
-                                    <div id="columns" class="row">
-                                        <div class="col-sm-10 col-xs-12">
-                                            <ul class="ui-sortable treeview-menu"
-                                                as-sortable="sortOptions"
-                                                data-ng-model="vm.nagiosFilters">
-                                                <li class="ui-sortable-handle" style="cursor: move;"
-                                                    ng-repeat="filter in vm.nagiosFilters"
-                                                    as-sortable-item
-                                                    ng-include="'/views/webappConfig/partials/nagiosfilter.html'">
-                                                </li>
-                                            </ul>
-                                        </div>
-
-                                    </div>
-                                </div>
-
-
-                            </div>
-                            <!--filter col-->
-
-
-                        </div>
 
 
                     </div>

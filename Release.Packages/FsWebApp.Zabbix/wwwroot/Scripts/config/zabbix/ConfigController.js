@@ -51,7 +51,7 @@
         //http://plnkr.co/edit/KnRMGw5Avz2MW3TnzuVT?p=preview
         //http://stackoverflow.com/questions/33526505/return-data-from-angular-strap-modal
         vm.newZabbix = {
-            ageInMinute: 60,
+            mysqlPort: 3306,
             cacheDatabaseMinute: 3
         };
         vm.showAddModal = function () {
@@ -63,7 +63,7 @@
                     debugger;
                     vm.zabbixConfigs.push(result);
                     vm.newZabbix = {
-                        ageInMinute: 60,
+                        mysqlPort: 3306,
                         cacheDatabaseMinute: 3
                     };
                 }
@@ -88,15 +88,16 @@
             //dialogs.confirm(header, msg, opts)
             var dlg = dialogs.confirm("Please Confirm delete",
                 "Delete " + item.id
-                + " <br/>Server:" + item.server);
+                + " <br/>Server:" + item.mysqlServer + ":" + item.mysqlPort
+                + " <br/> Database:" + item.mysqlDatabase);
             dlg.result.then(function (btn) {
                 vm.errorState = {}
                 //$scope.confirmed = 'You confirmed "Yes."';
                 $http.delete(zabbixModule + "/" + item.id)
                         .then(function (response) {
                             //Success
-                            var index = vm.zabbixConfigs.indexOf(item);
-                            vm.zabbixConfigs.splice(index, 1);
+                            var index = vm.ZabbixConfigs.indexOf(item);
+                            vm.ZabbixConfigs.splice(index, 1);
                         }, function (error) {
                             //Failure
                             vm.errorState = error;

@@ -4,7 +4,7 @@
         .module('app')
         .controller("zabbixManageController", zabbixManageController);
 
-    function zabbixManageController($routeParams, $filter, $http, $scope, $q) {
+    function zabbixManageController($routeParams, $alert, $filter, $http, $scope, $q) {
         var vm = this;
 
         vm.id = $routeParams.id;
@@ -30,9 +30,9 @@
         vm.connectionStatus = {};
 
         var urlBase = "/api/config/zabbix/" + vm.id;
-        var urlFilter = urlBase + "/filters";
+        //var urlFilter = urlBase + "/filters";
         vm.getConfig = $http.get(urlBase, { cache: false });
-        vm.getFilter = $http.get(urlBase + "/filters", { cache: false });
+        //vm.getFilter = $http.get(urlBase + "/filters", { cache: false });
         $q.all([vm.getConfig
             //, vm.getFilter
         ])
@@ -42,12 +42,18 @@
                 //vm.CheckConnection();
                 vm.SummaryData();
                 //filter
-                if (responses[1]) {
-                    angular.forEach(responses[1].data, function (value, key) {
-                        value.filter = JSON.parse(value.filter);
-                        vm.itescopeFilters.push(value);
-                    });
-                }
+                //if (responses[1]) {
+                //    angular.forEach(responses[1].data, function (value, key) {
+                //        value.filter = JSON.parse(value.filter);
+                //        vm.itescopeFilters.push(value);
+                //    });
+                //}
+                vm.alertDisplay({
+                    title: "Get Data Successed.",
+                    message:"",
+                    status: true
+                });
+                
             }, function (errors) {
                 //config
 
@@ -128,17 +134,46 @@
                     vm.SummaryData();
                     //vm.CheckConnection();
                     //http://mgcrea.github.io/angular-strap/#/alerts
+                    vm.alertDisplay({
+                        title: "Update Data Successed.",
+                        message: response.data.message,
+                        status: true,
+                        placement: "center",
+                        duration: 15
+
+                    });
+
                 },
                 function (error) {
                     //failure
-                    console.log("Update Scom Error." + error.message);
+                    console.log("Update Zabbix Error." + error.message);
                     vm.optMessage = error.data;
+                    vm.alertDisplay({
+                        title: "Update Data Error:",
+                        message: error.data.message,
+                        status: true,
+                        placement: "center",
+                        duration: 15
+                    });
                 })
                 .finally(function () {
                     vm.isBusy = false;
                 }
                 );
         };
+
+        vm.alertDisplay = function (msg) {
+            $alert({
+                title: msg.title,
+                content: msg.message,
+                placement: msg.placement ? msg.placement : 'bottom-right',
+                container: 'body',
+                //type: 'info',
+                type: msg.status ? 'info' : 'danger',
+                show: true,
+                duration: msg.duration ? msg.duration : 5
+            });
+        }
 
         vm.addFunction = function () {
             vm.isBusy = true;
