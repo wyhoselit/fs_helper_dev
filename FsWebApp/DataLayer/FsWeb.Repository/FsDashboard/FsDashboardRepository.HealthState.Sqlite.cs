@@ -23,14 +23,17 @@ namespace FsWeb.Repository
                 var scomHealthState = GetAllScomHealthStateAsync(ct);
                 var netiqHealthState = GetAllNetIqHealthStateAsync();
                 var nagiosHealthState = GetAllNagiosHealthStateAsync();
+                var zabbixHealthState = GetAllZabbixHealthStateAsync(ct);
 
                 await Task.WhenAll(scomHealthState,
                     netiqHealthState,
-                    nagiosHealthState);
+                    nagiosHealthState,
+                    zabbixHealthState);
                 //ct.ThrowIfCancellationRequested();
                 allHealthState.AddRange(scomHealthState.Result);
                 allHealthState.AddRange(netiqHealthState.Result);
                 allHealthState.AddRange(nagiosHealthState.Result);
+                allHealthState.AddRange(zabbixHealthState.Result);
                 if (allHealthState.Any())
                 {
                     //Logger.Info($"GetFsDbHealthStateAsync: # of Data: {allHealthState.Count}");
@@ -60,12 +63,15 @@ namespace FsWeb.Repository
                 var scomTask = UpdateAllScomHealthStateAsync();
                 var netiqTask = UpdateAllNetIqHealthStateAsync();
                 var nagiosTask = UpdateAllNagiosHealthStateAsync();
+                var zabbixTask = UpdateAllZabbixHealthStateAsync();
+
                 Logger.Info($"UpdateFsDbHealthStateAsync: Server Usage: {new FsDbPerformanceInfo()}");
                 Logger.Info($"UpdateFsDbHealthStateAsync: Cache Count:  {GetCacheStatus().Count}");
 
                 await Task.WhenAll(scomTask,
                     netiqTask,
-                    nagiosTask);
+                    nagiosTask,
+                    zabbixTask);
                 //ct.ThrowIfCancellationRequested();
             }
             catch (Exception ex)

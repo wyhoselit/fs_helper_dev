@@ -119,6 +119,9 @@
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
     <Compile Include="Connectors\Scom\FsDashboardRepository.Alert.cs" />
     <Compile Include="Connectors\Scom\Helpers\ScomAlertExtensions.cs" />
+    <Compile Include="Connectors\Zabbix\FsDashboardRepository.HealthState.cs" />
+    <Compile Include="Connectors\Zabbix\Helpers\ZabbixExtensions.cs" />
+    <Compile Include="Connectors\Zabbix\Helpers\ZabbixHealthStateExtensions.cs" />
     <Compile Include="Connectors\Zabbix\IWebAppRepository.Zabbix.cs" />
     <Compile Include="Connectors\Zabbix\WebAppRepository.Zabbix.cs" />
     <Compile Include="FsConnector\FsConnectorExtensions.cs" />
@@ -236,6 +239,14 @@
     <ProjectReference Include="..\..\Connector\FsHelper.SiteScope\FsHelper.SiteScope.Repository\FsHelper.SiteScope.Repository.csproj">
       <Project>{464C1F14-4A82-4F87-8818-48BB2E6E493B}</Project>
       <Name>FsHelper.SiteScope.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FsHelper.Zabbix\FsHelper.Zabbix.Models\FsHelper.Zabbix.Models.csproj">
+      <Project>{A8129C2F-55B4-4523-8F03-B3B0A89D4C0A}</Project>
+      <Name>FsHelper.Zabbix.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FsHelper.Zabbix\FsHelper.Zabbix.Repository\FsHelper.Zabbix.Repository.csproj">
+      <Project>{9A3967F2-1503-428A-B12C-AA94F0790DFE}</Project>
+      <Name>FsHelper.Zabbix.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>

@@ -74,6 +74,11 @@ namespace FsWeb.Models
             set { SetPropertyField("CacheDatabaseMinute", ref _cacheDbMinute, value); }
         }
 
+
+        public virtual bool IsComplete => !(MysqlServer.IsEmpty() || MysqlDatabase.IsEmpty() || MysqlPort <= 0
+                                            || MysqlUsername.IsEmpty() || MysqlPassword.IsEmpty());
+
+
         public bool Active
         {
             get { return _active; }

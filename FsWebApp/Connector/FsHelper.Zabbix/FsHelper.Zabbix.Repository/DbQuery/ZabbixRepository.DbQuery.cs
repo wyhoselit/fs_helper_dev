@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsHelper.Zabbix.Models;
@@ -9,6 +10,46 @@ namespace FsHelper.Zabbix.Repository
 {
     public partial class ZabbixRepository
     {
+        public async Task<List<ZabbixLastData>> GetLastDataAsync()
+        {
+            var queryTimer = DateRange.StartFrom(DateTime.Now);
+            try
+            {
+                
+                var lastQuery = @"SELECT 
+  h.host as Host, h.name as HostName ,  i.name as itemName, i.key_ as ItemKey, hu.value as Value, FROM_UNIXTIME(hu.clock) as UpdateAt, hu.clock as Clock
+FROM
+    items i
+    join hosts h on h.hostid = i.hostid
+        INNER JOIN
+    (SELECT 
+        itemid, MAX(clock) AS lastUpdate
+    FROM
+        history_uint
+    GROUP BY itemid) AS ld ON i.itemid = ld.itemid
+    inner join 
+    (select * from history_uint ) as hu on hu.itemid = ld.itemid and hu.clock = ld.lastUpdate 
+where i.key_ = ""icmpping""";
+                var query = DataContext.Database.SqlQuery<ZabbixLastData>(lastQuery);
+
+                queryTimer.End = DateTime.Now;
+
+                //Logger.Debug($"GetLastData Zabbix Query: {query.ToString()} ");
+                RepoOperationStatus.Add(
+                    $"# of State: {query.Count()} [QueryTime:  {queryTimer}] ");
+
+                return await query.ToListAsync();
+            }
+            catch (Exception exp)
+            {
+                RepoOperationStatus.Add($"{_zabbixConfiguration.GetConfigId()} Error", exp);
+                Logger.Error($"GetLastData Zabbix Db Error : {_zabbixConfiguration.GetConfigId()} ",
+                    exp);
+                return null;
+            }
+
+        }
+
         public List<ZabbixLastData> GetLastData()
         {
             var queryTimer = DateRange.StartFrom(DateTime.Now);
@@ -58,7 +99,7 @@ where i.key_ = ""icmpping""";
 
                 queryTimer.End = DateTime.Now;
 
-                Logger.Debug($"GetLastData Zabbix Query: {query.ToString()} ");
+                //Logger.Debug($"GetLastData Zabbix Query: {query.ToString()} ");
                 RepoOperationStatus.Add(
                     $"# of State: {query.Count()} [QueryTime:  {queryTimer}] ");
 

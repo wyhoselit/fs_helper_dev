@@ -1,4 +1,6 @@
-﻿using System;
+﻿using FsHelper.Zabbix.Repository;
+using System;
+using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsHelper.Zabbix.Models;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -114,5 +116,6 @@ namespace FsHelper.Zabbix.Repository.Tests
 
             Console.WriteLine(dbStatus.ToJson());
         }
+
     }
 }
