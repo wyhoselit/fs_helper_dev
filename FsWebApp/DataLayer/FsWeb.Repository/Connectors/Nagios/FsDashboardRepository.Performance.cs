@@ -22,7 +22,7 @@ namespace FsWeb.Repository
             //var perfList = new FsDbPerformanceList();
             var perfBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
-                .GetAllNagiosConfigs()
+                .GetAllNagiosConfigsInMemory()
                 .Where(w => w.Active
                             && w.CollectPerformance
                 )
@@ -229,7 +229,7 @@ namespace FsWeb.Repository
         {
             //var perfList = new FsDbPerformanceList();
             var allConnectors = _webAppRepo
-                .GetAllNagiosConfigs()
+                .GetAllNagiosConfigsInMemory()
                 .Where(w => w.Active
                             && w.CollectPerformance
                             && w.CachePerformanceTime <= DateTime.Now

@@ -31,7 +31,7 @@ namespace FsWeb.Repository
             try
             {
                 var allConnectors = _webAppRepo
-                    .GetAllScomConnectorConfigurations()
+                    .GetAllScomConnectorConfigurationsInMemory()
                     .Where(w => w.Active
                                 && w.CollectHealthState
                     )
@@ -253,7 +253,7 @@ namespace FsWeb.Repository
         public async Task UpdateAllScomHealthStateAsync()
         {
             var allConnectors = _webAppRepo
-                .GetAllScomConnectorConfigurations()
+                .GetAllScomConnectorConfigurationsInMemory()
                 .Where(w => w.Active
                             && w.CollectHealthState
                             && w.CacheStatusTime <= DateTime.Now

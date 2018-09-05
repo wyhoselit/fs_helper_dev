@@ -21,6 +21,7 @@
 
         List<ScomConnectorConfiguration> GetAllScomConnectorConfigurations();
 
+        List<ScomConnectorConfiguration> GetAllScomConnectorConfigurationsInMemory();
         ScomConnectorConfiguration GetScomConnectorConfig(int configId);
 
         OperationStatus DeleteScomConfig(ScomConnectorConfiguration scomView);

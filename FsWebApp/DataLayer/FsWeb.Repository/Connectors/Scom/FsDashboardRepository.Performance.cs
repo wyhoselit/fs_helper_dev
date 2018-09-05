@@ -22,7 +22,7 @@ namespace FsWeb.Repository
             //var perfList = new FsDbPerformanceList();
             var resultBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
-                .GetAllScomConnectorConfigurations()
+                .GetAllScomConnectorConfigurationsInMemory()
                 .Where(w => w.Active
                             && w.CollectPerformance
                 )
@@ -234,7 +234,7 @@ namespace FsWeb.Repository
         public async Task UpdateAllScomPerformanceAsync()
         {
             var allConnectors = _webAppRepo
-                .GetAllScomConnectorConfigurations()
+                .GetAllScomConnectorConfigurationsInMemory()
                 .Where(w => w.Active
                             && w.CollectPerformance
                             && w.CachePerformanceTime <= DateTime.Now

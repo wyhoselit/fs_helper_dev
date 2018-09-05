@@ -19,6 +19,9 @@ namespace FsWeb.Repository
     public partial class WebAppRepository : RepositoryBase<WebAppDbContext>, IWebAppRepository
     {
         private static readonly object CacheLockObject = new object();
+        private static ReaderWriterLockSlim ReaderWriterLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
+
+
         private static readonly InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         private static WebAppRepositoryConfig _configuration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
@@ -61,8 +64,8 @@ namespace FsWeb.Repository
             _configuration.PropertyChanged += _configuration_PropertyChanged;
 
             //Default current Version
-            DataContext.SchemaInfoes.Add(
-                new SchemaInfo { Version = 2 });
+            //DataContext.SchemaInfoes.Add(
+            //    new SchemaInfo { Version = WebAppContextHelper.RequiredDatabaseVersion });
             DbMigrate();
         }
 
@@ -73,84 +76,139 @@ namespace FsWeb.Repository
 
         private void DbMigrate()
         {
-            lock (CacheLockObject)
-            {
-                //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/
-                //Logger.Debug("DbMigrate: Called");
-
-                var currentVersion = 0;
-                var schemaInfo = DataContext.SchemaInfoes;
-                if (schemaInfo.Any())
-                {
-                    currentVersion = schemaInfo.Max(x => x.Version);
-                }
-                var sqliteHelper = new WebAppContextHelper();
-                Logger.Debug($"Required Database Version: {WebAppContextHelper.RequiredDatabaseVersion}");
-                while (currentVersion < WebAppContextHelper.RequiredDatabaseVersion)
-                {
-                    Logger.DebugFormat("DbMigrate: Run current Ver: {0}", currentVersion);
-                    currentVersion++;
-                    foreach (var migration in sqliteHelper.Migrations[currentVersion])
-                    {
-                        try
-                        {
-                            Logger.DebugFormat("DbMigrate: Run Migration: {0}", migration);
-                            DataContext.Database.ExecuteSqlCommand(migration);
-                        }
-                        catch (Exception exp)
-                        {
-                            Logger.Warn("DbMigrate: Run Migration: Error", exp);
-                        }
-                    }
-                    DataContext.SchemaInfoes.Add(new SchemaInfo {Version = currentVersion});
-                    DataContext.SaveChanges();
-                }
-
-                //var tables = DataContext.Database.SqlQuery<string>("SELECT name FROM sqlite_master WHERE type = 'table'");
-                //Logger.Debug($"All Tables: {tables.ToJson()}");
-
-            }
-        }
-
-        public OperationStatus SaveDbChanges()
-        {
+            bool isbreaked = false;
             try
             {
-                lock (CacheLockObject)
+                ReaderWriterLock.EnterWriteLock();
+                if(ReaderWriterLock.WaitingReadCount > 0)
                 {
-                    var opStatus = new OperationStatus {Status = true};
-                    if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                    isbreaked = true;
+                    Logger.Debug($"DbMigrate: Waiting Read{ReaderWriterLock.WaitingReadCount}");
+                }
+                else
+                {
+                    //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/
+                    //Logger.Debug("DbMigrate: Called");
+
+                    var currentVersion = 0;
+                    var schemaInfo = DataContext.SchemaInfoes;
+                    if (schemaInfo.Any())
                     {
-                        opStatus.RecordsAffected = DataContext.SaveChanges();
+                        currentVersion = schemaInfo.Select(x => x.Version).Max();
+
+                        //Logger.Debug($"DbMigrate: currentVersion: {currentVersion}");
+
                     }
-                    else
+                    var sqliteHelper = new WebAppContextHelper();
+                    Logger.Debug($"Required Database Version: {WebAppContextHelper.RequiredDatabaseVersion} vs current version {currentVersion}");
+                    while (currentVersion < WebAppContextHelper.RequiredDatabaseVersion)
                     {
-                        opStatus.Status = false;
-                        opStatus.Message = "Db Connection not open";
+                        Logger.DebugFormat("DbMigrate: Run current Ver: {0}", currentVersion);
+                        currentVersion++;
+                        foreach (var migration in sqliteHelper.Migrations[currentVersion])
+                        {
+                            try
+                            {
+                                Logger.DebugFormat("DbMigrate: Run Migration: {0}", migration);
+                                DataContext.Database.ExecuteSqlCommand(migration);
+                            }
+                            catch (Exception exp)
+                            {
+                                Logger.Warn("DbMigrate: Run Migration: Error", exp);
+                            }
+                        }
+                        DataContext.SchemaInfoes.Add(new SchemaInfo { Version = currentVersion });
+                        DataContext.SaveChanges();
+                        //SaveDbChanges().RecordsAffected;
                     }
+
+                    //var tables = DataContext.Database.SqlQuery<string>("SELECT name FROM sqlite_master WHERE type = 'table'");
+                    //Logger.Debug($"All Tables: {tables.ToJson()}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"DbMigrate: Error",ex);
+            }
+            finally
+            {
+                ReaderWriterLock.ExitWriteLock();
+            }
+            if (isbreaked)
+            {
+                Logger.Error($"DbMigrate: Sleep 10");
+                Thread.Sleep(10);
+                DbMigrate();
+            }
+
+        }
+
+        public OperationStatus SaveDbChanges(bool submitChanges = true)
+        {
+            var opStatus = new OperationStatus { Status = true };
+            bool isbreaked = false;
+            try
+            {
+                ReaderWriterLock.EnterWriteLock();
+                if(ReaderWriterLock.WaitingReadCount > 0)
+                {
+                    isbreaked = true;
+                    Logger.Debug($"SaveDbChanges: Waiting Read{ReaderWriterLock.WaitingReadCount}");
+                }
+                else
+                {
+
+                    if (null != DataContext && ConnectionState.Closed != DataContext.Database.Connection.State)
+                    {
+                        //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
+                        //{
+
+                        //}
+                        //else
+                        //{
+                        //    opStatus.Status = false;
+                        //    opStatus.Message = "Db Connection not open";
+                        //}
+                        if (true == submitChanges)
+                        {
+                            opStatus.RecordsAffected = DataContext.SaveChanges();
+                        }
+                        //DataContext.Database.Connection.Close();
+                    }
+
+
                     return opStatus;
                 }
+                
             }
             catch (Exception exp)
             {
                 Logger.Error("WebAppRepo.SaveDbChanges: Error", exp);
                 return OperationStatus.CreateFromException("SaveDbChanges: Error", exp);
             }
+            finally
+            {
+                ReaderWriterLock.ExitWriteLock();
+            }
+
+            if (isbreaked)
+            {
+                Logger.Error($"SaveDbChanges: Sleep 10");
+                Thread.Sleep(10);
+                SaveDbChanges(submitChanges);
+            }
+            return opStatus;
+
         }
 
         public WebAppRepositoryConfig Configuration => _configuration;
 
-        public static SQLiteConnection GetSqLiteConnection => new SQLiteConnection
+        public static SQLiteConnection GetSqLiteConnection
         {
-            ////http://stackoverflow.com/questions/19111064/cannot-use-sqlite-wal-mode
-            /// https://www.sqlite.org/wal.html
-            /// SQLite is pretty performant but in singlethreaded and/or read-mostly environment.
-            /// It starts choking once you have many threads that need to also write data, new WAL mode helps, 
-            /// but it wont be as good as your generic SQL database server. But at that point you probably have either 
-            /// pretty complicated queries or push thousands requests per sec
-
-            ConnectionString =
-                new SQLiteConnectionStringBuilder
+            get
+            {
+                //https://stackoverflow.com/questions/31971905/enable-shared-cache-mode-in-system-data-sqlite-net
+                var builder = new SQLiteConnectionStringBuilder
                 {
                     DataSource =
                         _configuration
@@ -162,9 +220,23 @@ namespace FsWeb.Repository
                     DateTimeKind =
                         DateTimeKind.Utc,
                     JournalMode = SQLiteJournalModeEnum.Wal
-                }
+                };
+                builder.Add("cache", "shared");
+                Logger.Debug($"GetSqLiteConnection: {builder.ConnectionString}");
+               return new SQLiteConnection
+                {
+                    ////http://stackoverflow.com/questions/19111064/cannot-use-sqlite-wal-mode
+                    /// https://www.sqlite.org/wal.html
+                    /// SQLite is pretty performant but in singlethreaded and/or read-mostly environment.
+                    /// It starts choking once you have many threads that need to also write data, new WAL mode helps, 
+                    /// but it wont be as good as your generic SQL database server. But at that point you probably have either 
+                    /// pretty complicated queries or push thousands requests per sec
+                    
+                    ConnectionString = builder
                     .ConnectionString
-        };
+                };
+            }
+        }
 
         public static readonly Version Version = typeof (WebAppRepository).Assembly.GetName().Version;
 

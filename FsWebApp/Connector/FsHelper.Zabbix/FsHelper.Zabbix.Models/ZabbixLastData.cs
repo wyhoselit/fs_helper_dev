@@ -5,7 +5,8 @@ namespace FsHelper.Zabbix.Models
 {
     public class ZabbixLastData
     {
-        public string Group { get; set; }
+        public string Groups { get; set; }
+        public int HostId { get; set; }
         public string Host { get; set; }
         public string HostName { get; set; }
         public string ItemName { get; set; }

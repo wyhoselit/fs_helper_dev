@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.Entity;
 using System.Linq;
+using System.Threading;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsWeb.Models;
@@ -37,36 +38,35 @@ namespace FsWeb.Repository
 
                 //.SingleOrDefault(s => s.Id == config.Id);
                 if (toUpdate == null)
+                {
+                    _allNagiosConnectorConfigurations.GetOrAdd(config.Id, config);
+                }
+                else
+                {
+                    if (fromDb)
                     {
-                        _allNagiosConnectorConfigurations.GetOrAdd(config.Id, config);
+                        toUpdate.MysqlServer = config.MysqlServer;
+                        toUpdate.MysqlPort = config.MysqlPort;
+                        toUpdate.MysqlDatabase = config.MysqlDatabase;
+                        toUpdate.MysqlPassword = config.MysqlPassword;
+                        toUpdate.Active = config.Active;
+                        toUpdate.CacheDatabaseMinute = config.CacheDatabaseMinute;
+                        toUpdate.CollectHealthState = config.CollectHealthState;
+                        toUpdate.CollectPerformance = config.CollectPerformance;
+                        if (resetError)
+                        {
+                            toUpdate.LastUpdateTime = config.LastUpdateTime;
+                            Logger.Debug("UpdateAllConfigurationInMemory: Nagios - Reset Error.");
+                            toUpdate.NumberOfRetry = 0;
+                            toUpdate.Message = string.Empty;
+                            toUpdate.ExceptionMessage = string.Empty;
+                        }
                     }
                     else
                     {
-
-                    if (fromDb)
-                        {
-                            toUpdate.MysqlServer = config.MysqlServer;
-                            toUpdate.MysqlPort = config.MysqlPort;
-                            toUpdate.MysqlDatabase = config.MysqlDatabase;
-                            toUpdate.MysqlPassword = config.MysqlPassword;
-                            toUpdate.Active = config.Active;
-                            toUpdate.CacheDatabaseMinute = config.CacheDatabaseMinute;
-                            toUpdate.CollectHealthState = config.CollectHealthState;
-                            toUpdate.CollectPerformance = config.CollectPerformance;
-                            if (resetError)
-                            {
-                                toUpdate.LastUpdateTime = config.LastUpdateTime;
-                                Logger.Debug("UpdateAllConfigurationInMemory: Nagios - Reset Error.");
-                                toUpdate.NumberOfRetry = 0;
-                                toUpdate.Message = string.Empty;
-                                toUpdate.ExceptionMessage = string.Empty;
-                            }
-                        }
-                        else
-                        {
-                            toUpdate.CopyPropertiesFrom(config);
-                        }
+                        toUpdate.CopyPropertiesFrom(config);
                     }
+                }
                 //}
             }
             catch (Exception exp)
@@ -80,33 +80,44 @@ namespace FsWeb.Repository
         public OperationStatus SaveNagiosConfiguration(NagiosConnectorConfiguration saveConfig)
         {
             var opStatus = new OperationStatus {Status = true};
+            var isbreaked = false;
             try
             {
-                Logger.Debug("nagiosConfig Save:".Add(saveConfig.ToJsonNullIgnore()));
-                if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
+                ReaderWriterLock.EnterWriteLock();
+
+                if (ReaderWriterLock.WaitingReadCount > 0)
                 {
-                    opStatus.Message = "Edit Nagios Connector for id:" + saveConfig.Id;
-                    //edit
-                    var existingConfig = DataContext.NagiosConfigurations
-                        .FirstOrDefault(c => c.Id == saveConfig.Id);
-
-                    if (existingConfig == null)
+                    isbreaked = true;
+                    Logger.Debug($"SaveNagiosConfiguration: Waiting Read{ReaderWriterLock.WaitingReadCount}");
+                }
+                else
+                {
+                    Logger.Debug($"SaveNagiosConfiguration Save {saveConfig.ToJsonNullIgnore()}");
+                    if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                     {
-                        return
-                            OperationStatus.CreateFromException("Not Found Existing Config for id: ".Add(saveConfig.Id),
-                                new NullReferenceException("No Existing Config."));
-                    }
+                        opStatus.Message = "Edit Nagios Connector for id:" + saveConfig.Id;
+                        //edit
+                        var existingConfig = DataContext.NagiosConfigurations
+                            .FirstOrDefault(c => c.Id == saveConfig.Id);
 
-                    if (existingConfig.MysqlPassword != saveConfig.MysqlPassword)
-                    {
-                        //password changed.
-                        saveConfig.MysqlPassword = saveConfig.MysqlPassword.Encrypt();
-                    }
-                    // change the original entity status to detached; otherwise, we get an error on attach
-                    // as the entity is already in the dbSet
+                        if (existingConfig == null)
+                        {
+                            return
+                                OperationStatus.CreateFromException(
+                                    "Not Found Existing Config for id: ".Add(saveConfig.Id),
+                                    new NullReferenceException("No Existing Config."));
+                        }
 
-                    lock (CacheLockObject)
-                    {
+                        if (existingConfig.MysqlPassword != saveConfig.MysqlPassword)
+                        {
+                            //password changed.
+                            saveConfig.MysqlPassword = saveConfig.MysqlPassword.Encrypt();
+                        }
+                        // change the original entity status to detached; otherwise, we get an error on attach
+                        // as the entity is already in the dbSet
+
+                        //lock (CacheLockObject)
+                        //{
                         // set original entity state to detached
                         DataContext.Entry(existingConfig).State = EntityState.Detached;
 
@@ -117,47 +128,60 @@ namespace FsWeb.Repository
                         DataContext.Entry(saveConfig).State = EntityState.Modified;
 
                         opStatus.RecordsAffected = DataContext.SaveChanges();
+                        //}
+                        opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
+                        if (opStatus.RecordsAffected > 0)
+                        {
+                            return opStatus;
+                        }
+                        opStatus.Status = false;
+                        opStatus.Message = "No More Rule Affected on update.";
+                        return opStatus;
                     }
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
+                    saveConfig.MysqlPassword = saveConfig.MysqlPassword.Encrypt();
+                    //lock (CacheLockObject)
+                    //{
+                    DataContext.NagiosConfigurations.Add(saveConfig);
+                    opStatus.RecordsAffected = DataContext.SaveChanges();
+                    //}
                     if (opStatus.RecordsAffected > 0)
                     {
+                        //reset error
+                        saveConfig.NumberOfRetry = 0;
+                        saveConfig.Message = "";
+                        saveConfig.ExceptionMessage = "";
+                        opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
                         return opStatus;
                     }
                     opStatus.Status = false;
-                    opStatus.Message = "No More Rule Affected on update.";
+                    opStatus.Message = "No Affected record after Add";
                     return opStatus;
                 }
-                saveConfig.MysqlPassword = saveConfig.MysqlPassword.Encrypt();
-                lock (CacheLockObject)
-                {
-                    DataContext.NagiosConfigurations.Add(saveConfig);
-                    opStatus.RecordsAffected = DataContext.SaveChanges();
-                }
-                if (opStatus.RecordsAffected > 0)
-                {
-                    //reset error
-                    saveConfig.NumberOfRetry = 0;
-                    saveConfig.Message = "";
-                    saveConfig.ExceptionMessage = "";
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
-                    return opStatus;
-                }
-                opStatus.Status = false;
-                opStatus.Message = "No Affected record after Add";
-                return opStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error("Save Nagios Config Error: ".Add(saveConfig.ToJsonNullIgnore(), exp.Message), exp);
+                Logger.Error($"SaveNagiosConfiguration Error: {saveConfig.ToJsonNullIgnore()}", exp);
                 //return new RepositoryActionResult<ExpenseGroup>(null, RepositoryActionStatus.Error, ex);
                 return OperationStatus.CreateFromException("Save Nagios Connector Error. ", exp);
             }
+            finally
+            {
+                ReaderWriterLock.ExitWriteLock();
+            }
+            if (isbreaked)
+            {
+                Logger.Error($"SaveNagiosConfiguration: Sleep 10");
+                Thread.Sleep(10);
+                return SaveNagiosConfiguration(saveConfig);
+            }
+            return opStatus;
         }
 
         public List<NagiosConnectorConfiguration> GetAllNagiosConfigs()
         {
             try
             {
+                ReaderWriterLock.EnterReadLock();
                 if (DataContext.Database.Connection.State != ConnectionState.Open
                     && DataContext.Database.Connection.State != ConnectionState.Connecting)
                 {
@@ -173,6 +197,7 @@ namespace FsWeb.Repository
                         UpdateAllConfigurationInMemory(x, true);
                     }
                     );
+                //SaveDbChanges(false);
                 //}
                 return _allNagiosConnectorConfigurations.Select(s => s.Value).ToList();
             }
@@ -181,15 +206,26 @@ namespace FsWeb.Repository
                 Logger.Error("GetAllNagiosConfigs Error: ", exp);
                 return _allNagiosConnectorConfigurations.Select(s => s.Value).ToList();
             }
+            finally
+            {
+                ReaderWriterLock.ExitReadLock();
+            }
+        }
+
+        public List<NagiosConnectorConfiguration> GetAllNagiosConfigsInMemory()
+        {
+            if (_allNagiosConnectorConfigurations.Any())
+            {
+                return _allNagiosConnectorConfigurations.Select(s => s.Value).ToList();
+            }
+            return GetAllNagiosConfigs();
         }
 
         public List<NagiosConnectorConfiguration> GetAllNagiosConfigsWithFilters()
         {
             try
             {
-                var query = DataContext.NagiosConfigurations
-                    //.Include;
-                    ;
+                var query = GetAllNagiosConfigs();
 
                 return query.ToList();
             }
@@ -209,7 +245,7 @@ namespace FsWeb.Repository
                 //    .ProjectTo<NagiosConnectorConfigView>(NagiosAutoMapperConfig.Config)
                 //    .SingleOrDefault();
                 //return query;
-                var query = DataContext.NagiosConfigurations
+                var query = GetAllNagiosConfigs()
                     .SingleOrDefault(q => q.Id == configId);
 
                 return UpdateAllConfigurationInMemory(query, true);
@@ -235,46 +271,67 @@ namespace FsWeb.Repository
         public OperationStatus DeleteNagiosConfig(NagiosConnectorConfiguration nagiosView)
         {
             var opStatus = new OperationStatus {Status = true};
+            var isbreaked = false;
             try
             {
-                var existingConfig = DataContext.NagiosConfigurations
-                    .FirstOrDefault(i => i.Id == nagiosView.Id);
-
-                if (existingConfig.IsNull())
+                ReaderWriterLock.EnterWriteLock();
+                if (ReaderWriterLock.WaitingReadCount > 0)
                 {
-                    return OperationStatus.CreateFromException(
-                        "Not Found Id " + nagiosView.Id,
-                        new NullReferenceException("Cannot found id" + nagiosView.Id));
+                    isbreaked = true;
+                    Logger.Debug($"DeleteNagiosConfig: Waiting Read{ReaderWriterLock.WaitingReadCount}");
                 }
-                lock (CacheLockObject)
+                else
                 {
+                    var existingConfig = DataContext.NagiosConfigurations
+                        .FirstOrDefault(i => i.Id == nagiosView.Id);
+
+                    if (existingConfig.IsNull())
+                    {
+                        return OperationStatus.CreateFromException(
+                            "Not Found Id " + nagiosView.Id,
+                            new NullReferenceException("Cannot found id" + nagiosView.Id));
+                    }
+                    //lock (CacheLockObject)
+                    //{
                     DataContext.NagiosConfigurations.Remove(existingConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
-                }
-                //lock (_allNagiosConnectorConfigurations)
-                //{
-                //var itemRemove = _allNagiosConnectorConfigurations.SingleOrDefault(s => s.Id == existingConfig.Id);
-                //if (itemRemove.IsNotNull())
-                //{
-                NagiosConnectorConfiguration ignored;
-                _allNagiosConnectorConfigurations.TryRemove(existingConfig.Id, out ignored);
-                //}
-                //}
+                    //}
+                    //lock (_allNagiosConnectorConfigurations)
+                    //{
+                    //var itemRemove = _allNagiosConnectorConfigurations.SingleOrDefault(s => s.Id == existingConfig.Id);
+                    //if (itemRemove.IsNotNull())
+                    //{
+                    NagiosConnectorConfiguration ignored;
+                    _allNagiosConnectorConfigurations.TryRemove(existingConfig.Id, out ignored);
+                    //}
+                    //}
 
-                opStatus.Data = existingConfig;
-                if (opStatus.RecordsAffected <= 0)
-                {
-                    opStatus.Status = false;
-                    opStatus.Message = "No Data Deleted.";
-                }
+                    opStatus.Data = existingConfig;
+                    if (opStatus.RecordsAffected <= 0)
+                    {
+                        opStatus.Status = false;
+                        opStatus.Message = "No Data Deleted.";
+                    }
 
-                return opStatus;
+                    return opStatus;
+                }
             }
             catch (Exception exp)
             {
-                Logger.Error("DeleteNagiosConfig Error.".Add(nagiosView.ToJsonNullIgnore(), exp.Message), exp);
+                Logger.Error($"DeleteNagiosConfig Error: {nagiosView.ToJsonNullIgnore()}", exp);
                 return OperationStatus.CreateFromException("Delete Nagios Error. ".Add(exp.Message), exp);
             }
+            finally
+            {
+                ReaderWriterLock.ExitWriteLock();
+            }
+            if (isbreaked)
+            {
+                Logger.Debug($"DeleteNetiqConfig: Sleep 10");
+                Thread.Sleep(10);
+                DeleteNagiosConfig(nagiosView);
+            }
+            return opStatus;
         }
 
         public OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration config)

@@ -17,7 +17,7 @@ namespace FsWeb.Repository
         List<WebAppRepositoryConfig> GetAllRepositoryConfigs();
         WebAppRepositoryConfig GetRepositoryConfig();
         OperationStatus SaveWebAppRepositoryConfig(WebAppRepositoryConfig webAppConfig);
-        OperationStatus SaveDbChanges();
+        OperationStatus SaveDbChanges(bool submitChanges = true);
         List<WebAppRepositoryConfig> GetAllRepositoryConfigsScope();
         WebAppRepositoryConfig GetRepositoryConfigScope();
         OperationStatus SaveWebAppRepositoryConfigScope(WebAppRepositoryConfig webAppRepositoryConfig);

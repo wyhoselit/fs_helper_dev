@@ -23,7 +23,7 @@ namespace FsWeb.Repository
             //var healthStateList = new FsDbHealthStateList();
             var healthStateBag = new ConcurrentBag<FsDbHealthState>();
             var allConnectors = _webAppRepo
-                .GetAllNagiosConfigs()
+                .GetAllNagiosConfigsInMemory()
                 .Where(w => w.Active
                             && w.CollectHealthState
                 )
@@ -217,7 +217,7 @@ namespace FsWeb.Repository
         public async Task UpdateAllNagiosHealthStateAsync()
         {
             var allConnectors = _webAppRepo
-                .GetAllNagiosConfigs()
+                .GetAllNagiosConfigsInMemory()
                 .Where(w => w.Active
                             && w.CollectHealthState
                             && w.CacheStatusTime <= DateTime.Now

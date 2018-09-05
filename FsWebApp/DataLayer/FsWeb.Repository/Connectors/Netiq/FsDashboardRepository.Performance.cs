@@ -22,7 +22,7 @@ namespace FsWeb.Repository
             //var perfList = new FsDbPerformanceList();
             var resultBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
-                .GetAllNetiqConnectorConfigurations()
+                .GetAllNetiqConnectorConfigurationsInMemory()
                 .Where(w => w.Active
                             && w.CollectPerformance
                 )
@@ -240,7 +240,7 @@ namespace FsWeb.Repository
         public async Task UpdateAllNetiqPerformanceAsync()
         {
             var allConnectors = _webAppRepo
-                .GetAllNetiqConnectorConfigurations()
+                .GetAllNetiqConnectorConfigurationsInMemory()
                 .Where(w => w.Active
                             && w.CollectPerformance
                             && w.CachePerformanceTime <= DateTime.Now

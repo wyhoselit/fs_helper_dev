@@ -28,7 +28,7 @@ namespace FsWeb.Repository
             try
             {
                 var allConnectors = _webAppRepo
-                    .GetAllZabbixConnectorConfigurations()
+                    .GetAllZabbixConnectorConfigurationsInMemory()
                     .Where(w => w.Active
                                 && w.CollectHealthState
                     )
@@ -200,7 +200,7 @@ namespace FsWeb.Repository
         public async Task UpdateAllZabbixHealthStateAsync()
         {
             var allConnectors = _webAppRepo
-                .GetAllZabbixConnectorConfigurations()
+                .GetAllZabbixConnectorConfigurationsInMemory()
                 .Where(w => w.Active
                             && w.CollectHealthState
                             && w.CacheStatusTime <= DateTime.Now

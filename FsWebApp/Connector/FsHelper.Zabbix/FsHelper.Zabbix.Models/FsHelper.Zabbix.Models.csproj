@@ -57,6 +57,7 @@
     <Compile Include="ZabbixConfiguration.cs" />
     <Compile Include="ZabbixDb\ZabbixDbHistory.cs" />
     <Compile Include="ZabbixDb\ZabbixDbHistoryUint.cs" />
+    <Compile Include="ZabbixDb\ZabbixDbHostIdGroup.cs" />
     <Compile Include="ZabbixDb\ZabbixDbHosts.cs" />
     <Compile Include="ZabbixDb\ZabbixDbHostGroup.cs" />
     <Compile Include="ZabbixDb\ZabbixDbItems.cs" />
@@ -64,6 +65,7 @@
     <Compile Include="ZabbixHealthState.cs" />
     <Compile Include="ZabbixHealthStateDataView.cs" />
     <Compile Include="ZabbixHealthStateDataViews.cs" />
+    <Compile Include="ZabbixHostGroups.cs" />
     <Compile Include="ZabbixLastData.cs" />
   </ItemGroup>
   <ItemGroup>

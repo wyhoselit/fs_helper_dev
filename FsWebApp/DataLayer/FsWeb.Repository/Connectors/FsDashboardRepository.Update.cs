@@ -81,12 +81,13 @@ namespace FsWeb.Repository
                         DateTime.Now.Subtract(_saveDbTime).TotalSeconds > checkTime
                         )
                     {
-                        var saveDb = _webAppRepo.SaveDbChanges();
-                        if (saveDb.Status)
-                        {
-                            _saveDbTime = DateTime.Now;
-                        }
-                        Logger.DebugFormat("UpdatePerformanceCache: SaveChange: #{0} changed", saveDb.RecordsAffected);
+
+                        //var saveDb = _webAppRepo.SaveDbChanges();
+                        //if (saveDb.Status)
+                        //{
+                        //    _saveDbTime = DateTime.Now;
+                        //}
+                        //Logger.DebugFormat("UpdatePerformanceCache: SaveChange: #{0} changed", saveDb.RecordsAffected);
                     }
 
                     //}
@@ -130,12 +131,12 @@ namespace FsWeb.Repository
                         DateTime.Now.Subtract(_saveDbTime).TotalSeconds > checkTime
                         )
                     {
-                        var saveDb = _webAppRepo.SaveDbChanges();
-                        if (saveDb.Status)
-                        {
-                            _saveDbTime = DateTime.Now;
-                        }
-                        Logger.DebugFormat("UpdateHealthStateCache SaveChange: #{0} changed", saveDb.RecordsAffected);
+                        //var saveDb = _webAppRepo.SaveDbChanges();
+                        //if (saveDb.Status)
+                        //{
+                        //    _saveDbTime = DateTime.Now;
+                        //}
+                        //Logger.DebugFormat("UpdateHealthStateCache SaveChange: #{0} changed", saveDb.RecordsAffected);
                     }
 
 
@@ -179,12 +180,12 @@ namespace FsWeb.Repository
                         DateTime.Now.Subtract(_saveDbTime).TotalSeconds > checkTime
                         )
                     {
-                        var saveDb = _webAppRepo.SaveDbChanges();
-                        if (saveDb.Status)
-                        {
-                            _saveDbTime = DateTime.Now;
-                        }
-                        Logger.DebugFormat("UpdateAlertCache SaveChange: #{0} changed", saveDb.RecordsAffected);
+                        //var saveDb = _webAppRepo.SaveDbChanges();
+                        //if (saveDb.Status)
+                        //{
+                        //    _saveDbTime = DateTime.Now;
+                        //}
+                        //Logger.DebugFormat("UpdateAlertCache SaveChange: #{0} changed", saveDb.RecordsAffected);
                     }
 
 

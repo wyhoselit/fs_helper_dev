@@ -32,8 +32,8 @@ namespace FsWeb.Repository.Connectors.Zabbix.Helpers
         {
             return new FsDbHealthState
             {
-                Group = view.Group,
-                TopGroup = view.Group,
+                Group = view.Groups,
+                TopGroup = view.Groups,
                 DisplayName = view.HostName,
                 HealthState = view.HealthState.ToHealState(),
                 AlertState = view.HealthState.ToHealState(),

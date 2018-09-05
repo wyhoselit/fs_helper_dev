@@ -18,7 +18,7 @@
         OperationStatus SaveNagiosConfiguration(NagiosConnectorConfiguration nagiosConfig);
 
         List<NagiosConnectorConfiguration> GetAllNagiosConfigs();
-
+        List<NagiosConnectorConfiguration> GetAllNagiosConfigsInMemory();
         NagiosConnectorConfiguration GetNagiosConfig(int configId);
 
         List<NagiosConnectorConfiguration> GetAllNagiosConfigsWithFilters();

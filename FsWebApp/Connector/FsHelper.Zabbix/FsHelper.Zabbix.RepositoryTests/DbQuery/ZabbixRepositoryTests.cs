@@ -48,5 +48,22 @@ namespace FsHelper.Zabbix.RepositoryTests.DbQuery
                 Console.WriteLine("=".Repeat(60));
             }
         }
+
+
+        [TestMethod()]
+        public void GetHostGroupsTest()
+        {
+            var repo = new ZabbixRepository(_config);
+
+            var hostGroups = repo.GetHostGroups;
+
+            Assert.AreNotEqual(0, hostGroups.Count);
+            Console.WriteLine($"Total : {hostGroups.Count}");
+            foreach (var hostGroup in hostGroups)
+            {
+                Console.WriteLine($"Host: {hostGroup.HostId} / Groups: {hostGroup.Groups}");
+                Console.WriteLine("=".Repeat(60));
+            }
+        }
     }
 }

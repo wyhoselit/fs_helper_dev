@@ -37,6 +37,7 @@ namespace FsHelper.Zabbix.RepositoryTests.HealthState
             foreach (var view in stateViews)
             {
                 Console.WriteLine($"Host: {view.Host} / HostName: {view.HostName} / HealthState: {view.HealthState.ToString()}");
+                Console.WriteLine($"Groups: {view.Groups} ");
                 Console.WriteLine($"ItemName: {view.ItemName} / ItemKey: {view.ItemKey}");
                 Console.WriteLine($"lastVal: {view.Value} / Update: {view.UpdateTime}");
 

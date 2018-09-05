@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.Entity.Migrations;
 using System.Drawing;
 using System.Dynamic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -28,6 +30,13 @@ namespace FsWeb.Repository
             var opStatus = new OperationStatus { Status = true };
             try
             {
+                ReaderWriterLock.EnterReadLock();
+
+                if (DataContext.Database.Connection.State != ConnectionState.Open
+                      && DataContext.Database.Connection.State != ConnectionState.Connecting)
+                {
+                    DataContext.Database.Connection.Open();
+                }
 
                 var config =
                     new Dictionary<string, string>(
@@ -35,6 +44,7 @@ namespace FsWeb.Repository
                             .ToList()
                             .ToDictionary(k => k.Name, k => k.Value),
                         StringComparer.OrdinalIgnoreCase);
+                opStatus.RecordsAffected = DataContext.SaveChanges();
                 if (config.IsNotNull() && config.Any())
                 {
                     //update version.
@@ -56,18 +66,22 @@ namespace FsWeb.Repository
                 Logger.Error("GetFsDashboardConfigFromSqLite: Error", exp);
                 return null;
             }
+            finally
+            {
+                ReaderWriterLock.ExitReadLock();
+            }
         }
 
         public Dictionary<string, string> GetFsDashboardConfig()
         {
             try
             {
-               var fsDashboardConfig = cacheMemory.GetOrSetRuntimeData(GetFsDashboardConfigFromSqLite, "FsDashboardConfig");
+                var fsDashboardConfig = cacheMemory.GetOrSetRuntimeData(GetFsDashboardConfigFromSqLite, "FsDashboardConfig");
                 //cacheMemory.GetRuntimeData <Dictionary<string, string> > ("FsDashboardConfig");
 
-                if(fsDashboardConfig.IsNotNull() && fsDashboardConfig.Any())
+                if (fsDashboardConfig.IsNotNull() && fsDashboardConfig.Any())
                 {
-                    return fsDashboardConfig; 
+                    return fsDashboardConfig;
                 }
             }
             catch (Exception exp)
@@ -117,10 +131,19 @@ namespace FsWeb.Repository
 
         public OperationStatus SaveFsDashboardConfig(Dictionary<string, string> dbConfig)
         {
-            var opStatus = new OperationStatus {Status = true};
+            var opStatus = new OperationStatus { Status = true };
+            var isbreaked = false;
             try
             {
-                var fsDbConfig =
+                ReaderWriterLock.EnterWriteLock();
+                if (ReaderWriterLock.WaitingReadCount > 0)
+                {
+                    isbreaked = true;
+                    Logger.Debug($"SaveFsDashboardConfig: WaitingReadCound = {ReaderWriterLock.WaitingReadCount}");
+                }
+                else
+                {
+                    var fsDbConfig =
                     dbConfig.Where(s => !s.Value.IsEmpty())
                         .Select(
                             s =>
@@ -131,41 +154,54 @@ namespace FsWeb.Repository
                                     UpdateOn = DateTime.Now
                                 })
                         .ToArray();
-                if (!fsDbConfig.Any())
-                {
-                    opStatus.Message = "No value to update.";
-                    return opStatus;
-                }
-                DataContext.FsDashboardConfigs.AddOrUpdate(k => k.Name, fsDbConfig);
-                lock (CacheLockObject)
-                {
-                    DataContext.SaveChanges();
+                    if (!fsDbConfig.Any())
+                    {
+                        opStatus.Message = "No value to update.";
+                        return opStatus;
+                    }
+                    DataContext.FsDashboardConfigs.AddOrUpdate(k => k.Name, fsDbConfig);
+                    //lock (CacheLockObject)
+                    //{
+                    opStatus.RecordsAffected = DataContext.SaveChanges();
 
                     opStatus.Message = "Fs Dashboard Config have been saved.";
                     // update fsdashboardcache;
                     UpdateFsDashboardConfig();
 
                     opStatus.Data = GetFsDashboardConfig();
+                    //}
+
+                    return opStatus;
                 }
 
-                return opStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveFsDashboardConfig Error.".Add(dbConfig.ToJsonNullIgnore(), exp.Message), exp);
+                Logger.Error($"SaveFsDashboardConfig: Error {dbConfig.ToJsonNullIgnore()}", exp);
 
                 return OperationStatus.CreateFromException("Save Configuration Error. ", exp);
             }
+            finally
+            {
+                ReaderWriterLock.ExitWriteLock();
+            }
+            if (isbreaked)
+            {
+                Logger.Debug($"SaveFsDashboardConfig: Sleep 10");
+                Thread.Sleep(10);
+                return SaveFsDashboardConfig(dbConfig);
+            }
+            return opStatus;
         }
 
-       
+
 
         public OperationStatus UpdateFsDashboardConfig()
         {
-            var opStatus = new OperationStatus {Status = true};
+            var opStatus = new OperationStatus { Status = true };
             try
             {
-
+                ReaderWriterLock.EnterReadLock();
                 var config =
                     new Dictionary<string, string>(
                         DataContext.FsDashboardConfigs
@@ -178,7 +214,7 @@ namespace FsWeb.Repository
                     config["version"] = WebAppRepository.Version.ToString();
 
                     cacheMemory.GetOrUpdateRuntimeData(() => config, "FsDashboardConfig");
-                    
+
                     opStatus.Message = "FsDashboardConfig Update;";
                     return opStatus;
                 }
@@ -193,14 +229,27 @@ namespace FsWeb.Repository
                 Logger.Error("UpdateFsDashboardConfig: Error", exp);
                 return OperationStatus.CreateFromException("UpdateFsDashboardConfig: Error.", exp);
             }
+            finally
+            {
+                ReaderWriterLock.ExitReadLock();
+            }
         }
 
         public async Task<OperationStatus> SaveFsDashboardConfigAsync(Dictionary<string, string> dbConfig)
         {
-            var opStatus = new OperationStatus {Status = true};
+            var opStatus = new OperationStatus { Status = true };
+            var isbreaked = false;
             try
             {
-                var fsDbConfig =
+                ReaderWriterLock.EnterWriteLock();
+                if (ReaderWriterLock.WaitingReadCount > 0)
+                {
+                    isbreaked = true;
+                    Logger.Debug($"SaveFsDashboardConfigAsync: WaitingReadCound = {ReaderWriterLock.WaitingReadCount}");
+                }
+                else
+                {
+                    var fsDbConfig =
                     dbConfig.Where(s => !s.Value.IsEmpty())
                         .Select(
                             s =>
@@ -211,28 +260,41 @@ namespace FsWeb.Repository
                                     UpdateOn = DateTime.Now
                                 })
                         .ToArray();
-                if (!fsDbConfig.Any())
-                {
-                    opStatus.Message = "No value to update.";
+                    if (!fsDbConfig.Any())
+                    {
+                        opStatus.Message = "No value to update.";
+                        return opStatus;
+                    }
+                    DataContext.FsDashboardConfigs.AddOrUpdate(k => k.Name, fsDbConfig);
+
+                    await DataContext.SaveChangesAsync();
+                    opStatus.Message = "Fs Dashboard Config have been saved.";
+
+                    //update _fsdashboardconfig;//
+                    UpdateFsDashboardConfig();
+
+                    opStatus.Data = GetFsDashboardConfig();
                     return opStatus;
                 }
-                DataContext.FsDashboardConfigs.AddOrUpdate(k => k.Name, fsDbConfig);
 
-                await DataContext.SaveChangesAsync();
-                opStatus.Message = "Fs Dashboard Config have been saved.";
-
-                //update _fsdashboardconfig;//
-                UpdateFsDashboardConfig();
-
-                opStatus.Data = GetFsDashboardConfig();
-                return opStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error("SaveFsDashboardConfigAsync:  Error.".Add(dbConfig.ToJsonNullIgnore(), exp.Message), exp);
+                Logger.Error($"SaveFsDashboardConfigAsync:  Error.{dbConfig.ToJsonNullIgnore()}", exp);
 
                 return OperationStatus.CreateFromException("Save Configuration Error. ", exp);
             }
+            finally
+            {
+                ReaderWriterLock.ExitWriteLock();
+            }
+            if (isbreaked)
+            {
+                Logger.Debug($"SaveFsDashboardConfigAsync: Sleep 10");
+                Thread.Sleep(10);
+                return await SaveFsDashboardConfigAsync(dbConfig);
+            }
+            return opStatus;
         }
     }
 }

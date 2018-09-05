@@ -25,6 +25,10 @@ namespace FsWeb.Repository
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static readonly object CacheLockObject = new object();
+        private ReaderWriterLockSlim ReaderWriterLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
+        //ReaderWriterLock.EnterReadLock();  
+         //ReaderWriterLock.ExitReadLock();
+         //ReaderWriterLock.WaitingReadCount
         private static IWebAppRepository _webAppRepo;
         public static readonly Version Version = typeof (FsDashboardRepository).Assembly.GetName().Version;
         private readonly FsDashboardEngine _dashboardEngine;

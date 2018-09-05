@@ -69,10 +69,11 @@ namespace FSHelper.Repo.SqLite
         /// </summary>
         public static string GetConnectionString => _configuration.DbPath;
 
-        public static SQLiteConnection GetSQLiteConnection => new SQLiteConnection
+        public static SQLiteConnection GetSQLiteConnection
         {
-            ConnectionString =
-                new SQLiteConnectionStringBuilder
+            get
+            {
+                var builder = new SQLiteConnectionStringBuilder
                 {
                     DataSource =
                         _configuration.DbPath,
@@ -82,9 +83,17 @@ namespace FSHelper.Repo.SqLite
                             .UnixEpoch,
                     DateTimeKind =
                         DateTimeKind.Utc
-                }
-                    .ConnectionString
-        };
+                };
+                builder.Add("cache", "shared");
+                Logger.Debug($"GetSQLiteConnection: { builder.ConnectionString }");
+                return 
+                new SQLiteConnection
+                {
+                    ConnectionString =
+                    builder.ConnectionString 
+                };
+            }
+        }
 
         public virtual string AssemblyFileVersion =>
             FileVersionInfo.

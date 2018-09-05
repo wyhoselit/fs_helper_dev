@@ -19,6 +19,8 @@ namespace FSHelper.Repo.SqLite
     public partial class SqLiteCacheRepository
     {
         private readonly List<string> runningFuncAsync = new List<string>();
+        private ReaderWriterLockSlim ReaderWriterLock = new ReaderWriterLockSlim();
+        //https://stackoverflow.com/questions/20001129/multithreading-in-c-sharp-sqlite
         private readonly SemaphoreSlim saveSemaphoreSlim = new SemaphoreSlim(5);
         private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(5);
         //private List<CacheHistory> _cacheHistories;

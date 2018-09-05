@@ -116,6 +116,6 @@ namespace FsHelper.Zabbix.Repository.Tests
 
             Console.WriteLine(dbStatus.ToJson());
         }
-
+        
     }
 }

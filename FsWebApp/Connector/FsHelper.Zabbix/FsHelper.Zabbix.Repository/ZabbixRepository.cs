@@ -18,6 +18,7 @@ namespace FsHelper.Zabbix.Repository
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
+        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         private OperationStatus _repoOperationStatus = new OperationStatus { Status = true };
 

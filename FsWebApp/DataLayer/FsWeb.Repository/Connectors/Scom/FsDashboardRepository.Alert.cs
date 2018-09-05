@@ -18,7 +18,7 @@ namespace FsWeb.Repository
             //var dataList = new FsDbAlertList();
             var resultBag = new ConcurrentBag<FsDbAlert>();
             var allConnectors = _webAppRepo
-                .GetAllScomConnectorConfigurations()
+                .GetAllScomConnectorConfigurationsInMemory()
                 .Where(w => w.Active
                             && w.CollectAlert
                 )
@@ -149,7 +149,7 @@ namespace FsWeb.Repository
         public async Task UpdateAllScomAlertAsync()
         {
             var allConnectors = _webAppRepo
-                .GetAllScomConnectorConfigurations()
+                .GetAllScomConnectorConfigurationsInMemory()
                 .Where(w => w.Active
                             && w.CollectAlert
                             && (

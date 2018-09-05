@@ -34,7 +34,7 @@ namespace FsHelper.Zabbix.Repository
             }
             //add icmpping
             stateViews.AddRange(
-                lastDatas.ToZabbixHealthStateDataViews()
+                lastDatas.ToZabbixHealthStateDataViews(GetHostGroups)
                 );
 
             queryTimer.End = DateTime.Now;

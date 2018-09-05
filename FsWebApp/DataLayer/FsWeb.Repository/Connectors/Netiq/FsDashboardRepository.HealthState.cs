@@ -26,7 +26,7 @@ namespace FsWeb.Repository
             try
             {
                 var allConnectors = _webAppRepo
-                    .GetAllNetiqConnectorConfigurations()
+                    .GetAllNetiqConnectorConfigurationsInMemory()
                     .Where(w => w.Active
                                 && w.CollectHealthState
                     )
@@ -239,7 +239,7 @@ namespace FsWeb.Repository
         public async Task UpdateAllNetIqHealthStateAsync()
         {
             var allConnectors = _webAppRepo
-                .GetAllNetiqConnectorConfigurations()
+                .GetAllNetiqConnectorConfigurationsInMemory()
                 .Where(w => w.Active
                             && w.CollectHealthState
                             && w.CacheStatusTime <= DateTime.Now
