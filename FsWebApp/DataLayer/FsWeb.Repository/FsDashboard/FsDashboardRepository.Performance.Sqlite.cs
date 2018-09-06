@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
+using Foreshow.Helper;
 using FsDashboard.Model;
 
 namespace FsWeb.Repository
@@ -8,6 +10,7 @@ namespace FsWeb.Repository
     public partial class FsDashboardRepository
     {
         //private FsDbPerformanceList _lastFsDbPerformanceList = new FsDbPerformanceList();
+        private static readonly InMemoryCache fsPerfCache = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         public async Task<FsDbPerformanceList> GetFsDbPerformanceAsync()
         {
@@ -20,6 +23,24 @@ namespace FsWeb.Repository
             var allPerformance = new FsDbPerformanceList();
             try
             {
+                if (fsPerfCache.GetAllRuntimeData.Any())
+                {
+                    foreach (var perf in fsPerfCache.GetAllRuntimeData)
+                    {
+                        Logger.Debug($"GetFsDbPerformanceAsync: add cache={perf.Key}");
+                        allPerformance.AddRange(
+                            (FsDbPerformanceList) perf.Value.Value
+                            );
+                    }
+                    if (allPerformance.Any())
+                    {
+                        Logger.Debug($"GetFsDbPerformanceAsync: return cache {allPerformance.Count}");
+                        return allPerformance;
+                    }
+                    Logger.Warn(
+                        $"GetFsDbPerformanceAsync: #{fsPerfCache.GetAllRuntimeData.Count} cache cannot get Performance.");
+                }
+
                 var scomPerformance = GetAllScomPerformanceAsync();
                 var netiqPerformance = GetAllNetiqPerformanceAsync();
                 var nagiosPerformance = GetAllNagiosPerformanceAsync();

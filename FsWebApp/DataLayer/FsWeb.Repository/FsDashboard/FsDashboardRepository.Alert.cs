@@ -22,7 +22,6 @@ namespace FsWeb.Repository
             {
                 Logger.Error($"FsDbHealthStateFilter: GetAllFsDbAlertList no data?");
                 return new List<FsAlertView>();
-
             }
             return alertList.ToFsAlertViews();
         }

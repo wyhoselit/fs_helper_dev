@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using Foreshow.Helper;
 using FsDashboard.Model;
 
 namespace FsWeb.Repository
@@ -9,6 +11,8 @@ namespace FsWeb.Repository
     {
         private readonly SemaphoreSlim semaphoreSlimAlert = new SemaphoreSlim(1);
         //private FsDbAlertList _lastFsDbAlertList = new FsDbAlertList();
+
+        private static readonly InMemoryCache fsAlertCache = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         public async Task<FsDbAlertList> GetFsDbAlertAsync()
         {
@@ -26,6 +30,7 @@ namespace FsWeb.Repository
                 await Task.WhenAll(scomAlert);
 
                 allAlertList.AddRange(scomAlert.Result);
+                
 
                 //_lastFsDbAlertList = allAlertList;
                 return allAlertList;

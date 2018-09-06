@@ -57,13 +57,13 @@ namespace FsWeb.Repository
         {
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ??
+                return fsHealthStateCache.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ??
                        _sqLiteCache.GetLast<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState");
 
                 //return _cacheData.GetOrSetRuntimeData(() => GetNetiqFsDbHealthStateList(config),
                 //    config.ConfigId() + ".AllHealthState");
             }
-            return _cacheData.GetOrUpdateRuntimeData(() => GetNetiqFsDbHealthStateList(config),
+            return fsHealthStateCache.GetOrUpdateRuntimeData(() => GetNetiqFsDbHealthStateList(config),
                 config.ConfigId() + ".AllHealthState");
         }
 
@@ -260,7 +260,7 @@ namespace FsWeb.Repository
                         var returnData = GetNetiqFsDbHealthStateList(c);
                         if (returnData != null && returnData.Any())
                         {
-                            _cacheData.GetOrUpdateRuntimeData(() => returnData,
+                            fsHealthStateCache.GetOrUpdateRuntimeData(() => returnData,
                                 c.ConfigId() + ".AllHealthState");
 
                             SaveFsDbHealthStateSqLite(c.ConfigId(),

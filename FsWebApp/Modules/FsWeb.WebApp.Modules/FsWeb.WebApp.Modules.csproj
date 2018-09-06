@@ -181,7 +181,6 @@
     <Content Include="wwwroot\Views\webappConfig\scomView.html" />
     <Content Include="wwwroot\Views\webappConfig\sitescopeManage.html" />
     <Content Include="wwwroot\Views\webappConfig\sitescopeView.html" />
-    <None Include="app.config" />
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
     <Content Include="Views\SDataPerformance\index.cshtml">
@@ -253,6 +252,8 @@ move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb" "$(SolutionDir)\..\Rele
 md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
 
 move "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+
+del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp\*.dll"
 
 
 del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip"

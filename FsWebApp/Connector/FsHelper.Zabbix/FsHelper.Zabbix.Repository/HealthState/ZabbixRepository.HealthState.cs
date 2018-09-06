@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
@@ -35,6 +36,7 @@ namespace FsHelper.Zabbix.Repository
             //add icmpping
             stateViews.AddRange(
                 lastDatas.ToZabbixHealthStateDataViews(GetHostGroups)
+                //lastDatas.ToZabbixHealthStateDataViews(new List<ZabbixHostGroups>())
                 );
 
             queryTimer.End = DateTime.Now;

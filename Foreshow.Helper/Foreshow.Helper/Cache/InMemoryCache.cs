@@ -62,6 +62,8 @@ namespace Foreshow.Helper
             return CacheStatus();
         }
 
+        public ConcurrentDictionary<string, Lazy<object>> GetAllRuntimeData => _runtimeData;
+
         public List<CacheInformation> CacheStatus()
         {
             var cacheInfo =

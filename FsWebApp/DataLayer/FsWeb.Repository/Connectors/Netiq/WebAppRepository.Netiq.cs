@@ -191,6 +191,11 @@ namespace FsWeb.Repository
         {
             try
             {
+                if (ReaderWriterLock.WaitingReadCount > 0)
+                {
+                    Logger.Debug($"GetAllNetiqConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
+                    return _allNetiqConnectorConfigurations.Select(s => s.Value).ToList();
+                }
                 ReaderWriterLock.EnterReadLock();
                 //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
                 //{

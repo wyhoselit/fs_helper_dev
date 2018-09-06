@@ -135,6 +135,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Modules.Twm", 
 	ProjectSection(ProjectDependencies) = postProject
 		{86A01B44-16C9-4139-B95C-A57F08BF9930} = {86A01B44-16C9-4139-B95C-A57F08BF9930}
 		{93322748-AD0B-46A7-A8AE-FC10CC073BDD} = {93322748-AD0B-46A7-A8AE-FC10CC073BDD}
+		{9742F2DF-EA73-4371-BF7A-D61889ACE4A8} = {9742F2DF-EA73-4371-BF7A-D61889ACE4A8}
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Modules.FpgTests", "Modules\Tests\FsWeb.WebApp.Modules.FpgTests\FsWeb.WebApp.Modules.FpgTests.csproj", "{4F93BB32-F8AC-470F-80B4-C33FE23B75E3}"
@@ -206,6 +207,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsHelper.Zabbix.RepositoryTests", "Connector\FsHelper.Zabbix\FsHelper.Zabbix.RepositoryTests\FsHelper.Zabbix.RepositoryTests.csproj", "{23EB3CBF-9F6E-4EEB-977B-7EA4BF6EE969}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Modules.Zabbix", "Modules\FsWeb.WebApp.Modules.Zabbix\FsWeb.WebApp.Modules.Zabbix.csproj", "{9742F2DF-EA73-4371-BF7A-D61889ACE4A8}"
+	ProjectSection(ProjectDependencies) = postProject
+		{93322748-AD0B-46A7-A8AE-FC10CC073BDD} = {93322748-AD0B-46A7-A8AE-FC10CC073BDD}
+		{9A3967F2-1503-428A-B12C-AA94F0790DFE} = {9A3967F2-1503-428A-B12C-AA94F0790DFE}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

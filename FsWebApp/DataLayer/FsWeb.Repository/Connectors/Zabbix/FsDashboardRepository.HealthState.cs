@@ -69,12 +69,12 @@ namespace FsWeb.Repository
         {
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ??
+                return fsHealthStateCache.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ??
                        _sqLiteCache.GetLast<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState");
 
-                //return _cacheData.GetOrSetRuntimeData(() => GetScomFsDbHealthStateList(config),                    config.ConfigId() + ".AllHealthState");
+                //return fsHealthStateCache.GetOrSetRuntimeData(() => GetScomFsDbHealthStateList(config),                    config.ConfigId() + ".AllHealthState");
             }
-            return _cacheData.GetOrUpdateRuntimeData(() => GetZabbixFsDbHealthStateList(config),
+            return fsHealthStateCache.GetOrUpdateRuntimeData(() => GetZabbixFsDbHealthStateList(config),
                 config.ConfigId() + ".AllHealthState");
         }
 
@@ -99,7 +99,7 @@ namespace FsWeb.Repository
                     Logger.Debug(
                         $"GetZabbixFsDbHealthStateList: return from Runtime. CacheTime:{config.CacheStatusTime}");
                     //already running return runtime data. or in cachetime.
-                    //var data = _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ??
+                    //var data = fsHealthStateCache.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ??
                     var data = _sqLiteCache.GetLast(() => new FsDbHealthStateList(),
                         config.ConfigId() + ".AllHealthState"
                         );
@@ -217,7 +217,7 @@ namespace FsWeb.Repository
                         var returnData = GetZabbixFsDbHealthStateList(c);
                         if (returnData != null && returnData.Any())
                         {
-                            _cacheData.GetOrUpdateRuntimeData(() => returnData, c.ConfigId() + ".AllHealthState");
+                            fsHealthStateCache.GetOrUpdateRuntimeData(() => returnData, c.ConfigId() + ".AllHealthState");
                             //save to sqlite??
                         }
                     }

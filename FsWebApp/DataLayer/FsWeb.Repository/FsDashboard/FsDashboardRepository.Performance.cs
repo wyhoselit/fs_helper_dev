@@ -78,42 +78,42 @@ namespace FsWeb.Repository
             //return _cacheData.GetOrSet(
             //    () =>
             //    {
-                    //clone to new. otherwise Applyformula will change all value.
-                    var filteredData = new FsDbPerformanceList();
-                    var perfList = GetAllFsDbPerformanceList;
-                    //Logger.Debug($"FsDbPerformanceFilter: GetAllFsDbPerformanceList #{perfList.Count}");
+            //clone to new. otherwise Applyformula will change all value.
+            var filteredData = new FsDbPerformanceList();
+            var perfList = GetAllFsDbPerformanceList;
+            //Logger.Debug($"FsDbPerformanceFilter: GetAllFsDbPerformanceList #{perfList.Count}");
 
-                    if (perfList == null || !perfList.Any())
-                    {
-                        Logger.Error("FsDbPerformanceFilter: GetAllFsDbPerformanceList No data?");
-                        return null;
-                    }
+            if (perfList == null || !perfList.Any())
+            {
+                Logger.Error("FsDbPerformanceFilter: GetAllFsDbPerformanceList No data?");
+                return null;
+            }
 
-                    foreach (var filter in filters)
-                    {
-                        if (filter.Formula.IsEmpty()
-                            || filter.Formula == "val"
-                            || filter.Formula == "v")
-                        {
-                            filteredData.AddRange(perfList.Filter(filter));
-                        }
-                        else
-                        {
-                            filteredData.AddRange(perfList.Filter(filter)
-                                .CreateSerializedCopy()
-                                .ApplyFormulaReturn(filter.Formula));
-                        }
-                    }
-                    //perfList.ApplyFormula(filter.Formula);
-                    if (!filteredData.Any())
-                    {
-                        Logger.Warn("FsDbPerformanceFilter: Filter no data found?\n" + filters.ToJsonNullIgnore());
-                        return new FsDbPerformanceList();
-                    }
-                    return filteredData;
-                //},
-                //"FsDbPerformanceFilter." + filters.ToJsonNullIgnore(),
-                //_configuration.CacheWebTime) ?? new FsDbPerformanceList();
+            foreach (var filter in filters)
+            {
+                if (filter.Formula.IsEmpty()
+                    || filter.Formula == "val"
+                    || filter.Formula == "v")
+                {
+                    filteredData.AddRange(perfList.Filter(filter));
+                }
+                else
+                {
+                    filteredData.AddRange(perfList.Filter(filter)
+                        .CreateSerializedCopy()
+                        .ApplyFormulaReturn(filter.Formula));
+                }
+            }
+            //perfList.ApplyFormula(filter.Formula);
+            if (!filteredData.Any())
+            {
+                Logger.Warn("FsDbPerformanceFilter: Filter no data found?\n" + filters.ToJsonNullIgnore());
+                return new FsDbPerformanceList();
+            }
+            return filteredData;
+            //},
+            //"FsDbPerformanceFilter." + filters.ToJsonNullIgnore(),
+            //_configuration.CacheWebTime) ?? new FsDbPerformanceList();
         }
     }
 }

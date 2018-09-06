@@ -160,6 +160,11 @@ namespace FsWeb.Repository
         {
             try
             {
+                if (ReaderWriterLock.WaitingReadCount > 0)
+                {
+                    Logger.Debug($"GetAllSitescopeConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
+                    return _allSitescopeConnectorConfigurations.Select(s => s.Value).ToList();
+                }
                 ReaderWriterLock.EnterReadLock();
                 if (DataContext.Database.Connection.State != ConnectionState.Open
                     && DataContext.Database.Connection.State != ConnectionState.Connecting)

@@ -15,9 +15,10 @@ namespace FsHelper.Zabbix.RepositoryTests.HealthState
             Mysql = new MysqlDbSetting
             {
                 Server = "10.2.80.10",
-                Database = "zabbixtppingoff",
+                //Database = "zabbixtppingoff",
                 //Database = "zabbixtp",
                 //Database =  "zabbix",
+                Database = "zabbixtwm",
 
                 UserName = "zabbix",
                 Password = "zabbix"

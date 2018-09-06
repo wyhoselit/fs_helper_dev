@@ -29,12 +29,15 @@ namespace FsWeb.Repository
                 .ToList();
             try
             {
+                
+
                 await Task.Run(() => Parallel.ForEach(allConnectors,
                //new ParallelOptions {MaxDegreeOfParallelism = MaxParallel},
                c =>
                {
                    var data = GetScomPerformanceFromRuntime(c) ?? new FsDbPerformanceList();
                    data.AsParallel().ForAll(i => resultBag.Add(i));
+
                    //lock (perfList)
                    //{
                    //    perfList.AddRange(data);
@@ -55,11 +58,11 @@ namespace FsWeb.Repository
         {
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance") ?? _sqLiteCache.GetLast<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance");
+                return fsPerfCache.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance") ?? _sqLiteCache.GetLast<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance");
 
                 //return _cacheData.GetOrSetRuntimeData(() => GetScomFsDbPerformanceList(config), config.ConfigId() + ".AllPerformance");
             }
-            return _cacheData.GetOrUpdateRuntimeData(() => GetScomFsDbPerformanceList(config),
+            return fsPerfCache.GetOrUpdateRuntimeData(() => GetScomFsDbPerformanceList(config),
                 config.ConfigId() + ".AllPerformance");
         }
 
@@ -254,7 +257,7 @@ namespace FsWeb.Repository
                     var returnData = GetScomFsDbPerformanceList(c);
                     if (returnData != null && returnData.Any())
                     {
-                        _cacheData.GetOrUpdateRuntimeData(() => returnData,
+                        fsPerfCache.GetOrUpdateRuntimeData(() => returnData,
                             c.ConfigId() + ".AllPerformance");
                         //save it to sqlite.
                         SaveScomPerformanceSqLite(c, returnData);

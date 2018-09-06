@@ -76,26 +76,27 @@ namespace FsWeb.Repository
             //return _cacheData.GetOrSet(
             //    () =>
             //    {
-                    var stateList = GetAllFsDbHealthStateList;
-                    if (stateList == null || !stateList.Any())
-                    {
-                        Logger.Error($"FsDbHealthStateFilter: GetAllFsDbHealthStateList no data?");
-                        return null;
-                    }
-                    foreach (var filter in filters)
-                        stateList = stateList.Filter(filter);
 
-                    //replace
-                    if (stateList.IsNull() || !stateList.Any())
-                    {
-                        Logger.Warn("FsDbHealthStateFilter: No data found?".Add(filters.ToJsonNullIgnore()));
-                        return new FsDbHealthStateList();
-                    }
+            var stateList = GetAllFsDbHealthStateList;
+            if (stateList == null || !stateList.Any())
+            {
+                Logger.Error($"FsDbHealthStateFilter: GetAllFsDbHealthStateList no data?");
+                return null;
+            }
+            foreach (var filter in filters)
+                stateList = stateList.Filter(filter);
 
-                    return stateList;
-                //},
-                //"FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
-                //_configuration.CacheWebTime) ?? new FsDbHealthStateList();
+            //replace
+            if (stateList.IsNull() || !stateList.Any())
+            {
+                Logger.Warn("FsDbHealthStateFilter: No data found?".Add(filters.ToJsonNullIgnore()));
+                return new FsDbHealthStateList();
+            }
+
+            return stateList;
+            //},
+            //"FsDbHealthStateFilter." + filters.ToJsonNullIgnore(),
+            //_configuration.CacheWebTime) ?? new FsDbHealthStateList();
         }
     }
 }

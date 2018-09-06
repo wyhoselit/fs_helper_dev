@@ -74,7 +74,6 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
     <None Include="packages.config" />
     <None Include="Views\admin\config\zabbix\ZabbixAdmin\zabbixConfig.cshtml" />
   </ItemGroup>
@@ -137,6 +136,8 @@ xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Zabbix" "$(
 
 move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Zabbix\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Zabbix\InstallPackage\FsWebApp\FsLibs\"
 move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Zabbix\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Zabbix\InstallPackage\FsWebApp\FsLibs\"
+
+del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Zabbix\InstallPackage\FsWebApp\*.dll"
 
 xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Zabbix\InstallPackage\FsWebProvider-current"
 

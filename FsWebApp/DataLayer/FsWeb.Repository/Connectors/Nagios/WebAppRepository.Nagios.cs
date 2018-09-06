@@ -179,8 +179,15 @@ namespace FsWeb.Repository
 
         public List<NagiosConnectorConfiguration> GetAllNagiosConfigs()
         {
+            
             try
             {
+                if (ReaderWriterLock.WaitingReadCount > 0)
+                {
+                    Logger.Debug($"GetAllNagiosConfigs: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
+                    return _allNagiosConnectorConfigurations.Select(s => s.Value).ToList();
+                }
+
                 ReaderWriterLock.EnterReadLock();
                 if (DataContext.Database.Connection.State != ConnectionState.Open
                     && DataContext.Database.Connection.State != ConnectionState.Connecting)

@@ -157,6 +157,11 @@ namespace FsWeb.Repository
         {
             try
             {
+                if (ReaderWriterLock.WaitingReadCount > 0)
+                {
+                    Logger.Debug($"GetAllZabbixConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
+                    return _allZabbixConfigurations.Select(s => s.Value).ToList();
+                }
                 ReaderWriterLock.EnterReadLock();
                 //var config = cacheMemory.GetOrSetRuntimeData(() =>
                 //{

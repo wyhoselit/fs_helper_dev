@@ -72,7 +72,6 @@
     <Compile Include="TStarTelModule.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="app.config" />
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
     <Content Include="Views\sdata\TstarTel\index.cshtml">
@@ -123,6 +122,9 @@ xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel" "
 
 move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\FsLibs\"
 move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\FsLibs\"
+
+del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.dll"
+
 
 xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebProvider-4.2"
 

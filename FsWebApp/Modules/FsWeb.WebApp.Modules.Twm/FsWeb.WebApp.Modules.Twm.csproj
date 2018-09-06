@@ -101,7 +101,6 @@
     <Content Include="wwwroot\Scripts\TWM\twmDcmsController.js" />
     <Content Include="wwwroot\Scripts\TWM\twmRepoConfig.js" />
     <Content Include="wwwroot\Views\Twm\repoConfig.html" />
-    <None Include="app.config" />
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
     <Content Include="Views\Twm\index.cshtml">
@@ -130,6 +129,8 @@ md "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\Plugins\"
 
 move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\Plugins\"
 
+xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
+
 
 xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Zabbix" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
 
@@ -138,6 +139,8 @@ xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm" "$(Sol
 
 move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
 move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
+
+del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.dll"
 
 xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebProvider-current"
 

@@ -73,11 +73,11 @@ namespace FsWeb.Repository
            
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ?? _sqLiteCache.GetLast<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState");
+                return fsHealthStateCache.GetRuntimeData<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState") ?? _sqLiteCache.GetLast<FsDbHealthStateList>(config.ConfigId() + ".AllHealthState");
 
                 //return _cacheData.GetOrSetRuntimeData(() => GetScomFsDbHealthStateList(config),                    config.ConfigId() + ".AllHealthState");
             }
-            return _cacheData.GetOrUpdateRuntimeData(() => GetScomFsDbHealthStateList(config),
+            return fsHealthStateCache.GetOrUpdateRuntimeData(() => GetScomFsDbHealthStateList(config),
                 config.ConfigId() + ".AllHealthState");
         }
 
@@ -272,7 +272,7 @@ namespace FsWeb.Repository
                     var returnData = GetScomFsDbHealthStateList(c);
                     if (returnData != null && returnData.Any())
                     {
-                        _cacheData.GetOrUpdateRuntimeData(() => returnData,
+                        fsHealthStateCache.GetOrUpdateRuntimeData(() => returnData,
                             c.ConfigId() + ".AllHealthState");
                         SaveScomHealthStateListSqlite(c, returnData);
                     }

@@ -114,11 +114,15 @@ move "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg\FsLibs\*Modules*.dll" "$(S
 
 xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp"
 
+
 xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Fpg" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp"
 
 
 move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp\FsLibs\"
 move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp\FsLibs\"
+
+del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebApp\*.dll"
+
 
 xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.Fpg\InstallPackage\FsWebProvider-4.2"
 

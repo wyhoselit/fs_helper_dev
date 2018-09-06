@@ -55,15 +55,15 @@ namespace FsWeb.Repository
         {
             if (_configuration.AutoUpdateCache)
             {
-                return _cacheData.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance") ??
+                return fsPerfCache.GetRuntimeData<FsDbPerformanceList>(config.ConfigId() + ".AllPerformance") ??
                     _sqLiteCache.GetLast<FsDbPerformanceList>(
-                    config.ConfigId() + ".AllHealthState"
+                    config.ConfigId() + ".AllPerformance"
                     );
 
                 //return _cacheData.GetOrSetRuntimeData(() => GetNagiosFsDbPerformanceList(config),
                 //    config.ConfigId() + ".AllPerformance");
             }
-            return _cacheData.GetOrUpdateRuntimeData(() => GetNagiosFsDbPerformanceList(config),
+            return fsPerfCache.GetOrUpdateRuntimeData(() => GetNagiosFsDbPerformanceList(config),
                 config.ConfigId() + ".AllPerformance");
         }
 
@@ -249,7 +249,7 @@ namespace FsWeb.Repository
                     var returnData = GetNagiosFsDbPerformanceList(c);
                    if (returnData != null && returnData.Any())
                    {
-                       _cacheData.GetOrUpdateRuntimeData(() => returnData,
+                       fsPerfCache.GetOrUpdateRuntimeData(() => returnData,
                            c.ConfigId() + ".AllPerformance");
                         //save it to sqlite.
                         SaveFsDbPerformanceListSqLite(c.ConfigId(),

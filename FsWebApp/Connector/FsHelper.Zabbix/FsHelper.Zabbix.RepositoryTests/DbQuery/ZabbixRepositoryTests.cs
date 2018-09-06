@@ -16,7 +16,7 @@ namespace FsHelper.Zabbix.RepositoryTests.DbQuery
                 Server = "10.2.80.10",
                 //Database = "zabbixtppingoff",
                 //Database = "zabbixtp",
-                Database =  "zabbix",
+                Database = "zabbixtwm",
 
                 UserName = "zabbix",
                 Password = "zabbix"

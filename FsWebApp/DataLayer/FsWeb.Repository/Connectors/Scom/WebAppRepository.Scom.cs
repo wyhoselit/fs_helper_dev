@@ -183,6 +183,11 @@ namespace FsWeb.Repository
         {
             try
             {
+                if (ReaderWriterLock.WaitingReadCount > 0)
+                {
+                    Logger.Debug($"GetAllScomConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
+                    return _allScomConnectorConfigurations.Select(s => s.Value).ToList();
+                }
                 ReaderWriterLock.EnterReadLock();
                 //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
                 //{
@@ -211,7 +216,7 @@ namespace FsWeb.Repository
                 //於 System.Data.Entity.Core.Objects.ObjectContext.EnsureContextIsEnlistedInCurrentTransaction [T](Transaction currentTransaction, Func`1 openConnection, T defaultValue)
 
                 Logger.Error("GetAllScomConnectorConfig Error: ", ex);
-                return _allScomConnectorConfigurations.Select(s => s.Value).ToList();
+                return _allScomConnectorConfigurations.Select(s => s.Value).ToList(); 
             }
             finally
             {

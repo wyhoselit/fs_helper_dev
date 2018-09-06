@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
+using Foreshow.Helper;
 using FsDashboard.Model;
 
 namespace FsWeb.Repository
@@ -10,6 +12,8 @@ namespace FsWeb.Repository
     {
         private readonly SemaphoreSlim semaphoreSlimHealthState = new SemaphoreSlim(1);
         //private FsDbHealthStateList _lastFsDbHealthStateList = new FsDbHealthStateList();
+        private static readonly InMemoryCache fsHealthStateCache = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+
 
         public async Task<FsDbHealthStateList> GetFsDbHealthStateAsync(CancellationToken ct)
         {
@@ -20,6 +24,25 @@ namespace FsWeb.Repository
             var allHealthState = new FsDbHealthStateList();
             try
             {
+                if (fsHealthStateCache.GetAllRuntimeData.Any())
+                {
+                    foreach (var healthState in fsHealthStateCache.GetAllRuntimeData)
+                    {
+                        Logger.Debug($"GetFsDbHealthStateAsync: add cache={healthState.Key}");
+                        allHealthState.AddRange(
+                            (FsDbHealthStateList)healthState.Value.Value
+                            );
+                    }
+                    if (allHealthState.Any())
+                    {
+                        Logger.Debug($"GetFsDbHealthStateAsync: return cache {allHealthState.Count}");
+                        return allHealthState;
+                    }
+                    Logger.Warn(
+                        $"GetFsDbHealthStateAsync: #{fsHealthStateCache.GetAllRuntimeData.Count} cache cannot get healthState.");
+                }
+
+
                 var scomHealthState = GetAllScomHealthStateAsync(ct);
                 var netiqHealthState = GetAllNetIqHealthStateAsync();
                 var nagiosHealthState = GetAllNagiosHealthStateAsync();
