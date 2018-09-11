@@ -88,6 +88,8 @@ join groups g on g.groupid = hg.groupid";
                                 inner join 
                                 (select * from history_uint ) as hu on hu.itemid = ld.itemid and hu.clock = ld.lastUpdate 
                             where i.key_ = ""icmpping""";
+                //https://stackoverflow.com/questions/12788972/set-database-timeout-in-entity-framework
+                DataContext.Database.CommandTimeout = 3 * 60;
                 var query = DataContext.Database.SqlQuery<ZabbixLastData>(lastQuery);
 
                 queryTimer.End = DateTime.Now;

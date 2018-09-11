@@ -132,6 +132,7 @@ namespace FsWeb.Repository
                     //var filters = new List<ZabbixHealthStateDataFilter>();
 
                     //config.CacheStatusTime = DateTime.Now.Add(zabbixConfig.CacheDatabaseTime);
+                    config.CacheStatusTime = DateTime.Now.AddMinutes(config.CacheDatabaseMinute);
                     var repoData = repo.GetAllHealhStateDataViewsAsync().Result;
 
                     var fsData = repoData?.ToFsDbHealthStateList(zabbixConfig);

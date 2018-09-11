@@ -111,15 +111,31 @@ namespace FsWeb.Repository
             cacheInfo.AddRange(
                 _cacheData.CacheStatus()
                 );
+            // add Perf Cache
+            cacheInfo.AddRange(
+                fsPerfCache.CacheStatus()
+                );
+            cacheInfo.AddRange(
+                fsAlertCache.CacheStatus()
+                );
+            cacheInfo.AddRange(
+                fsHealthStateCache.CacheStatus()
+                );
+            cacheInfo.AddRange(
+                _dashboardEngine.GetCacheStatus()
+                );
             //cacheInfo.AddRange(_dashboardEngine.GetCacheStatus());
             return cacheInfo.OrderBy(o => o.DataId).ToList();
         }
 
         public List<CacheInformation> CleanCache()
         {
+            fsPerfCache.CleanCache();
+            fsHealthStateCache.CleanCache();
+            fsAlertCache.CleanCache();
             _cacheData.CleanCache();
             _sqLiteCache.CleanCacheHistory();
-            //_dashboardEngine.CleanCache();
+            _dashboardEngine.CleanCache();
             return GetCacheStatus();
         }
 

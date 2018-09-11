@@ -14,7 +14,6 @@ using log4net;
 using Nancy;
 using Nancy.Extensions;
 using Nancy.ModelBinding;
-using Nancy.TinyIoc;
 
 namespace FsWeb.WebApp.Modules.Twm
 {
@@ -88,7 +87,7 @@ namespace FsWeb.WebApp.Modules.Twm
                 return Response.AsJson(config, stateCode);
             };
 
-            Post["/repoConfig"] = x=>
+            Post["/repoConfig"] = x =>
             {
                 //201(created) 400 bad request 500 interal error
 
@@ -131,19 +130,19 @@ namespace FsWeb.WebApp.Modules.Twm
                 }
             };
 
-            Get["/dcmssettings"] = _ => {
+            Get["/dcmssettings"] = _ =>
+            {
                 return Response.AsJson(_twmRepo.GetAllDcmsSettings()
-                .Select(s => new TwmDcmsSetting
-                {
-                    Active = s.Active,
-                    DcmsUrl = s.DcmsUrl,
-                    ErrorMessage = s.ErrorMessage,
-                    Id = s.Id,
-                    LastGetTime = s.LastGetTime.ToLocalTime(),
-                    NumberOfData = s.NumberOfData,
-                    NumberOfRetry = s.NumberOfRetry
-                }).ToList());
-            
+                    .Select(s => new TwmDcmsSetting
+                    {
+                        Active = s.Active,
+                        DcmsUrl = s.DcmsUrl,
+                        ErrorMessage = s.ErrorMessage,
+                        Id = s.Id,
+                        LastGetTime = s.LastGetTime.ToLocalTime(),
+                        NumberOfData = s.NumberOfData,
+                        NumberOfRetry = s.NumberOfRetry
+                    }).ToList());
             };
 
             Post["/dcmssave"] = x =>

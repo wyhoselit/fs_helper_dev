@@ -57,7 +57,7 @@ namespace FsWeb.Repository.Connectors.Zabbix.Helpers
                 case ZabbixHealthState.OnLine:
                     return AlertState.OnLine;
                 case ZabbixHealthState.OffLine:
-                    return AlertState.OffLine;
+                    return AlertState.Critical;
                 default:
                     return AlertState.Unknown;
             }

@@ -40,7 +40,7 @@ namespace FsWeb.Repository.Helpers
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        //private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
 
         /// <summary>
         ///     The _sq lite cache.
@@ -106,15 +106,15 @@ namespace FsWeb.Repository.Helpers
                 cacheInfo.AddRange(_sqLiteCache.GetCacheInformations()
                     );
             }
-            cacheInfo.AddRange(
-                _cacheData.CacheStatus()
-                );
+            //cacheInfo.AddRange(
+            //    _cacheData.CacheStatus()
+            //    );
             return cacheInfo.OrderBy(o => o.DataId).ToList();
         }
 
         public List<CacheInformation> CleanCache()
         {
-            _cacheData.CleanCache();
+            //_cacheData.CleanCache();
             _sqLiteCache.CleanCacheHistory();
             return GetCacheStatus();
         }
