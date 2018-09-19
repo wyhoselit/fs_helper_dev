@@ -35,7 +35,7 @@ namespace FsWeb.Status.Provider
         //private bool _updating;
 
         public static readonly Version Version = typeof (FsWebProvider).Assembly.GetName().Version;
-        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
         //private static readonly ConcurrentDictionary<string, OperationStatus> _fsWebCacheData =
         //    new ConcurrentDictionary<string, OperationStatus>(StringComparer.Ordinal);
 

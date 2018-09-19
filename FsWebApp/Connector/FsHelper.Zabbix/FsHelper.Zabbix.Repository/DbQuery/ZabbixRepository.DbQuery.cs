@@ -26,7 +26,7 @@ namespace FsHelper.Zabbix.Repository
                             var tableQuery = @"SHOW TABLES LIKE 'hstgrp'";
                             var isHstGrp = DataContext.Database.SqlQuery<string>(tableQuery);
 
-                            Logger.Debug($"isHstGrp: {isHstGrp.JoinFormat(";","")} [{isHstGrp.Any()}] ");
+                            //Logger.Debug($"isHstGrp: {isHstGrp.JoinFormat(";","")} [{isHstGrp.Any()}] ");
 
                             var query = @"SELECT hg.hostid , g.name as GroupName  FROM hosts_groups hg 
 join hstgrp g on g.groupid = hg.groupid";

@@ -15,11 +15,7 @@ namespace FsHelper.SiteScope.Repository
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private readonly SiteScopeConfiguration _configuration;
-        /// <summary>
-        ///     The _cache data.
-        /// </summary>
-        //private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
-
+        
         private TimeSpan _cacheTimeSpan;
 
         private OperationStatus _repoOperationStatus = new OperationStatus { Status = true };

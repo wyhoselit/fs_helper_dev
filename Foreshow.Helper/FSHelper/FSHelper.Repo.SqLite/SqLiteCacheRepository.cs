@@ -197,8 +197,8 @@ namespace FSHelper.Repo.SqLite
             {
                 //Logger.Info($"GetAllCacheHistories: Db State {DataContext.Database.Connection.State}");
 
-                return _cacheData.GetRuntimeData<List<CacheHistory>>("GetAllCacheHistories") 
-                            ??_cacheData.GetOrSetRuntimeData(
+                return CacheData.GetRuntimeData<List<CacheHistory>>("GetAllCacheHistories") 
+                            ??CacheData.GetOrSetRuntimeData(
                                 () => DataContext.CacheHistory.ToList(),
                                 "GetAllCacheHistories");
 
@@ -458,7 +458,7 @@ namespace FSHelper.Repo.SqLite
         {
             try
             {
-                return _cacheData.GetOrUpdateRuntimeData(() => DataContext.CacheHistory.ToList(), "GetAllCacheHistories");
+                return CacheData.GetOrUpdateRuntimeData(() => DataContext.CacheHistory.ToList(), "GetAllCacheHistories");
             }
             catch (Exception exp)
             {

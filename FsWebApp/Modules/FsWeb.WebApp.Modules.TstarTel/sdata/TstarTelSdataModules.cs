@@ -17,7 +17,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
     public class TstarTelSdataModules : NancyModule
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
         private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
 
         public TstarTelSdataModules(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)

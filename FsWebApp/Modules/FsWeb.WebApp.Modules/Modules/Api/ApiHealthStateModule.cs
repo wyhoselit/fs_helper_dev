@@ -19,7 +19,7 @@ namespace FsWeb.WebApp.Modules.Api
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
-        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
         private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
 
         static ApiHealthStateModule()

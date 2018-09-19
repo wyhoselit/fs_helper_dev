@@ -185,6 +185,7 @@ namespace FsWeb.Repository
                         _webAppRepo.UpdateAllConfigurationInMemory(config);
                         Logger.Debug(
                             $"GetScomFsDbPerformanceList: {config.ConfigId()} Return {scomData?.Count} cacheUntil: {config.CachePerformanceTime}");
+                        repo.Dispose();
                         return scomData;
                     }
 
@@ -199,6 +200,7 @@ namespace FsWeb.Repository
                         repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                     Logger.Debug(
                         $"GetScomFsDbPerformanceList: From {config.ConfigId()}: # {scomData?.Count} Memory Cache Until: {config.CacheStatusTime}");
+                    repo.Dispose();
                 }
             }
             catch (Exception exp)

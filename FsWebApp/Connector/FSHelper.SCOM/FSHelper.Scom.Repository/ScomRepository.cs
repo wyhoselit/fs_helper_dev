@@ -24,12 +24,12 @@ namespace FSHelper.Scom.Repository
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
 
         /// <summary>
         ///     The _sql lite cache.
         /// </summary>
-        private readonly ISqLiteCacheRepository _sqLiteCache;
+        private ISqLiteCacheRepository _sqLiteCache;
 
         private TimeSpan _cacheTimeSpan;
 
@@ -70,6 +70,20 @@ namespace FSHelper.Scom.Repository
         }
 
         public ScomConfiguration ScomConfiguration { get; }
+        public void Dispose()
+        {
+            Logger.Debug($"ScomRepository: Dispose.");
+            if (_cacheData != null)
+            {
+                _cacheData.Dispose();
+                _cacheData = null;
+            }
+            if(_sqLiteCache != null)
+            {
+                _sqLiteCache.Dispose();
+                _sqLiteCache = null;
+            }
+        }
 
         private void _scomConfiguration_PropertyChanged(object sender, PropertyChangedEventArgs e)
         {

@@ -12,7 +12,7 @@ namespace FsWeb.Repository
         private readonly SemaphoreSlim semaphoreSlimAlert = new SemaphoreSlim(1);
         //private FsDbAlertList _lastFsDbAlertList = new FsDbAlertList();
 
-        private static readonly InMemoryCache fsAlertCache = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly InMemoryCache fsAlertCache = new InMemoryCache("FSAlertCache");
 
         public async Task<FsDbAlertList> GetFsDbAlertAsync()
         {

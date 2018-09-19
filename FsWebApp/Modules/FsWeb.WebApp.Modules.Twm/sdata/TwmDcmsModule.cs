@@ -18,7 +18,6 @@ namespace FsWeb.WebApp.Modules.Twm.sdata
     public class TwmDcmsModule : NancyModule
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
 
         public TwmDcmsModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo, ITwmRepository _twmRepo)

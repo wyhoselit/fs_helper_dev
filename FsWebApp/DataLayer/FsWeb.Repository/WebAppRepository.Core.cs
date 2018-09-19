@@ -22,7 +22,7 @@ namespace FsWeb.Repository
         private static ReaderWriterLockSlim ReaderWriterLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
 
 
-        private static readonly InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name?? "DefaultCache");
         private static WebAppRepositoryConfig _configuration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly IAmbientDbContextLocator _ambientDbContextLocator;
@@ -63,6 +63,7 @@ namespace FsWeb.Repository
             //_scomConfiguration.PropertyChanged += _scomConfiguration_PropertyChanged;
             _configuration.PropertyChanged += _configuration_PropertyChanged;
 
+            Logger.Debug($"WebAppRepository: cacheMemory={MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache"}");
             //Default current Version
             //DataContext.SchemaInfoes.Add(
             //    new SchemaInfo { Version = WebAppContextHelper.RequiredDatabaseVersion });

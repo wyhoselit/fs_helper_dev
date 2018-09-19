@@ -3,6 +3,7 @@ using System.Data;
 using System.Data.SQLite;
 using System.IO;
 using System.Reflection;
+using System.Threading;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using Foreshow.Helper.Repository;
@@ -25,7 +26,9 @@ namespace FsHelper.Twm.Repository
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
+
+        private static ReaderWriterLockSlim ReaderWriterLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
 
         private TimeSpan _cacheTimeSpan;
 
@@ -123,6 +126,15 @@ namespace FsHelper.Twm.Repository
                     Logger.Error("TwmRepo.SaveDbChanges: Error", exp);
                     return OperationStatus.CreateFromException("SaveDbChanges: Error", exp);
                 }
+            }
+        }
+        public void Dispose()
+        {
+            Logger.Debug($"TwmRepository: Dispose");
+            if (_cacheData != null)
+            {
+                _cacheData.Dispose();
+                _cacheData = null;
             }
         }
     }

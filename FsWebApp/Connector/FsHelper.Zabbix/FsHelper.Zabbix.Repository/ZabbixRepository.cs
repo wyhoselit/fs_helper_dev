@@ -18,14 +18,14 @@ namespace FsHelper.Zabbix.Repository
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
 
         private OperationStatus _repoOperationStatus = new OperationStatus { Status = true };
 
         public OperationStatus RepoOperationStatus => _repoOperationStatus;
 
         private readonly ZabbixConfiguration _zabbixConfiguration;
-
+        private bool disposed = false;
         public ZabbixRepository(ZabbixConfiguration config)
         {
             if (config.IsNull())
@@ -66,7 +66,25 @@ namespace FsHelper.Zabbix.Repository
                 DataContext.ChangeConnectionString(_zabbixConfiguration.Mysql.ToConnectionString());
             }
         }
-
+        protected virtual void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                Logger.Debug($"ZabbixRepository: disposing");
+                Dispose();
+            }
+        }
+        public void Dispose()
+        {
+            Logger.Debug($"ZabbixRepository: Dispose");
+            if (_cacheData != null)
+            {
+                _cacheData.Dispose();
+                _cacheData = null;
+            }
+            //Dispose(true);
+            GC.SuppressFinalize(this);
+        }
         public virtual string AssemblyFileVersion
         {
             get { return FileVersionInfo.GetVersionInfo(Assembly.GetExecutingAssembly().Location).FileVersion; }

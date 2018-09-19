@@ -112,6 +112,7 @@ namespace FsWeb.Repository
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
                                 $"UpdateScomAlertSqLite: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
+                            repo.Dispose(); 
                             return fsData;
                         }
                         config.NumberOfAlert = 0;
@@ -125,6 +126,7 @@ namespace FsWeb.Repository
                             $"UpdateScomAlertSqLite: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
                         Logger.Warn($"UpdateScomAlertSqLite: Repo State: {repo.RepoOperationStatus.ToJson()}");
+                        repo.Dispose();
                     }
                 }
                 catch (Exception exp)

@@ -54,5 +54,7 @@
         Foreshow.Helper.Model.OperationStatus DbConnectionStatus { get; }
 
         OperationStatus GetDatabaseStatus { get; }
+
+        void Dispose();
     }
 }

@@ -4,5 +4,6 @@ namespace FsHelper.Zabbix.Repository
 {
     public partial interface IZabbixRepository
     {
+        void Dispose();
     }
 }

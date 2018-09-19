@@ -34,10 +34,10 @@ namespace Foreshow.Helper
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly object CacheLockObject = new object();
 
-        private readonly ConcurrentDictionary<string, Lazy<object>> _runtimeData =
+        private ConcurrentDictionary<string, Lazy<object>> _runtimeData =
             new ConcurrentDictionary<string, Lazy<object>>(StringComparer.Ordinal);
 
-        private readonly MemoryCache _cache;
+        private MemoryCache _cache;
         private readonly SemaphoreSlim semaphoreSlim = new SemaphoreSlim(50);
 
         public InMemoryCache()
@@ -47,8 +47,19 @@ namespace Foreshow.Helper
 
         public InMemoryCache(string name)
         {
+            Logger.Debug($"InMemoryCache: {name}");
             _cache = new MemoryCache(name);
         }
+        //public InMemoryCache(MemoryCache cache)
+        //{
+        //    if(cache == null)
+        //    {
+        //        Logger.Warn("InMemoryCache: MemoryCache is null create newGuid");
+        //        _cache = new MemoryCache(Guid.NewGuid().ToString());
+        //    }
+        //    Logger.Warn($"InMemoryCache: MemoryCache={cache.Name}");
+        //    _cache = cache;
+        //}
 
         public List<CacheInformation> CleanCache(string cacheKey = "")
         {
@@ -381,6 +392,24 @@ namespace Foreshow.Helper
         public string GetCacheKey(object dependsOn)
         {
             return dependsOn.ToJson().HashSha1();
+        }
+
+        public void Dispose()
+        {
+            if(_cache != null)
+            {
+                //Logger.Debug($"InMemoryCache: _cache.Dispose");
+                _cache.Dispose();
+                _cache = null;
+            }
+            if(_runtimeData != null)
+            {
+                //Logger.Debug($"InMemoryCache:  _runtimeData.Clear");
+                _runtimeData.Clear();
+                _runtimeData = null;
+            }
+
+            GC.SuppressFinalize(this);
         }
     }
 }

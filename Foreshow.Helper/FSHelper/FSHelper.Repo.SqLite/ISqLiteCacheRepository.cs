@@ -30,5 +30,7 @@ namespace FSHelper.Repo.SqLite
         T GetLast<T>(object dependsOn) where T : class, new();
         List<CacheInformation> CleanCacheHistory();
         List<CacheInformation> GetCacheInformations();
+        void Dispose();
+
     }
 }

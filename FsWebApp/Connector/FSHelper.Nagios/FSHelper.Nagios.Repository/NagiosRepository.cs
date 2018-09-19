@@ -45,7 +45,7 @@ namespace FSHelper.Nagios.Repository
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
 
         /// <summary>
         ///     The _sql lite cache.
@@ -161,6 +161,14 @@ namespace FSHelper.Nagios.Repository
             if (e.PropertyName.Match("Mysqldb"))
             {
                 DataContext.ChangeConnectionString(_nagiosConfiguration.Mysql.ToConnectionString());
+            }
+        }
+        public void Dispose()
+        {
+            if(_cacheData != null)
+            {
+                _cacheData.Dispose();
+                _cacheData = null;
             }
         }
     }

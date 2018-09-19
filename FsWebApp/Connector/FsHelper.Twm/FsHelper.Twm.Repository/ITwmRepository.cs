@@ -29,5 +29,7 @@ namespace FsHelper.Twm.Repository
         TwmDcmsSetting GetDcmsSetting(int id);
         OperationStatus DeleteDcmsSetting(TwmDcmsSetting dcmsSetting);
         OperationStatus DeleteDcmsSetting(int id);
+
+        void Dispose();
     }
 }

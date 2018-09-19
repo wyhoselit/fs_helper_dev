@@ -24,7 +24,7 @@ namespace FSHelper.Repo.SqLite
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="SqLiteCacheRepository" /> class.
@@ -100,10 +100,46 @@ namespace FSHelper.Repo.SqLite
                 GetVersionInfo(Assembly.GetExecutingAssembly().Location).
                 FileVersion;
 
+        public ICache CacheData
+        {
+            get
+            {
+                return _cacheData;
+            }
+
+            set
+            {
+                _cacheData = value;
+            }
+        }
+
+        public ICache CacheData1
+        {
+            get
+            {
+                return _cacheData;
+            }
+
+            set
+            {
+                _cacheData = value;
+            }
+        }
+
 
         /// <summary>
         ///     Gets the sq lite configuration.
         /// </summary>
         public virtual SqLiteConfiguration SqLiteConfiguration => _configuration;
+
+        public void Dispose()
+        {
+            Logger.Debug($"SqLiteCache Dispose:");
+            if (CacheData != null)
+            {
+                CacheData.Dispose();
+                CacheData = null;
+            }
+        }
     }
 }

@@ -33,7 +33,7 @@ namespace FsWeb.Status.Engine
         }
 
         public WebAppHelper(string baseUrl, int cacheInSec)
-            : this(baseUrl, cacheInSec, new InMemoryCache(MethodBase.GetCurrentMethod().Name))
+            : this(baseUrl, cacheInSec, new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache"))
         {
         }
 

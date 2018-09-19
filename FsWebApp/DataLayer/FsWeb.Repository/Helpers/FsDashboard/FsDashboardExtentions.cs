@@ -48,10 +48,6 @@ namespace FsWeb.Repository.Helpers.FsDashboard
             var config = new DashboardConfiguration();
             return config.ToDashboardConfiguration(webAppRepo);
         }
-        /// <summary>
-        ///     The _cache data.
-        /// </summary>
-        //private static ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
         public static DashboardConfiguration ToDashboardConfiguration(this DashboardConfiguration config,
             IWebAppRepository webAppRepo)
         {

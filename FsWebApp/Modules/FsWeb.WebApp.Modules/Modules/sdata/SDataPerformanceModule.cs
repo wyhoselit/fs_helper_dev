@@ -27,7 +27,7 @@ namespace FsWeb.WebApp.Modules
         private static bool _menuAdded;
         public dynamic Model = new ExpandoObject();
 
-        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
 
         static SDataPerformanceModule()
         {

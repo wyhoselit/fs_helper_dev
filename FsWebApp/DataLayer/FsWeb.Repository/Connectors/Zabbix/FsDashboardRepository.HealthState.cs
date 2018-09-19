@@ -154,6 +154,8 @@ namespace FsWeb.Repository
                         _webAppRepo.UpdateAllConfigurationInMemory(config);
                         Logger.Debug(
                             $"GetZabbixFsDbHealthStateList: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
+
+                        repo.Dispose();
                         return fsData;
                     }
 
@@ -169,6 +171,7 @@ namespace FsWeb.Repository
                         $"GetZabbixFsDbHealthStateList: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
                     Logger.Warn($"GetZabbixFsDbHealthStateList: Repo State: {repo.RepoOperationStatus.ToJson()}");
+                    repo.Dispose();
                 }
             }
             catch (Exception exp)

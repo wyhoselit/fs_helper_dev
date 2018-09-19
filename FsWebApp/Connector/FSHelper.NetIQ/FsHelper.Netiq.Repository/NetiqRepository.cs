@@ -27,7 +27,7 @@ namespace FsHelper.Netiq.Repository
 
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
         private readonly TimeSpan _cacheTimeSpan;
 
         #region RepoInit
@@ -69,7 +69,15 @@ namespace FsHelper.Netiq.Repository
         }
 
         public NetiqConfiguration NetiqConfiguration { get; }
-
+        public void Dispose()
+        {
+            Logger.Debug($"NetiqRepository: Dispose.");
+            if (_cacheData != null)
+            {
+                _cacheData.Dispose();
+                _cacheData = null;
+            }
+        }
         //public static DbConnection GetSqlDbConnection
         //{
         //    get

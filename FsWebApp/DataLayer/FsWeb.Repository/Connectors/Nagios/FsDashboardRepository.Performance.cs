@@ -181,6 +181,7 @@ namespace FsWeb.Repository
                         _webAppRepo.UpdateAllConfigurationInMemory(config);
                         Logger.Debug(
                             $"GetNagiosFsDbPerformanceList: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CachePerformanceTime}");
+                        repo.Dispose();
                         return fsData;
                     }
 
@@ -195,6 +196,7 @@ namespace FsWeb.Repository
                         repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                     Logger.Debug(
                         $"GetNagiosFsDbPerformanceList: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
+                    repo.Dispose();
                 }
             }
             catch (Exception exp)

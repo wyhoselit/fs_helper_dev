@@ -173,6 +173,7 @@ namespace FsWeb.Repository
 
                         Logger.Debug(
                             $"UpdateNagiosHealthStateSqLite: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
+                        repo.Dispose();
                         return fsData;
                     }
                     config.CacheStatusTime = DateTime.Now.AddSeconds(20);
@@ -187,6 +188,7 @@ namespace FsWeb.Repository
                         $"GetNagiosFsDbHealthStateList: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
                     Logger.Warn($"GetNagiosFsDbHealthStateList: Repo State: {repo.RepoOperationStatus.ToJson()}");
+                    repo.Dispose();
                 }
             }
             catch (Exception exp)

@@ -193,7 +193,7 @@ namespace FsWeb.Repository
 
                         Logger.Info(
                             $"GetNetiqFsDbPerformanceList: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CachePerformanceTime}");
-
+                        repo.Dispose();
                         return fsData;
                     }
                     config.CachePerformanceTime = DateTime.Now.AddSeconds(20);
@@ -207,6 +207,7 @@ namespace FsWeb.Repository
                         repo.RepoOperationStatus.ExceptionMessage.Add(repo.RepoOperationStatus.ExceptionInnerMessage);
                     Logger.Debug(
                         $"GetNetiqFsDbPerformanceList From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
+                    repo.Dispose();
                 }
             }
             catch (Exception exp)

@@ -36,12 +36,7 @@ namespace FsWeb.Repository.Helpers
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        /// <summary>
-        ///     The _cache data.
-        /// </summary>
-        //private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
-
+        
         /// <summary>
         ///     The _sq lite cache.
         /// </summary>

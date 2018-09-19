@@ -190,7 +190,7 @@ namespace FsWeb.Repository
                         _webAppRepo.UpdateAllConfigurationInMemory(config);
                         Logger.Info(
                             $"GetNetiqFsDbHealthStateList: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
-
+                        repo.Dispose();
                         return fsData;
                     }
 
@@ -207,6 +207,7 @@ namespace FsWeb.Repository
                         $"GetNetiqFsDbHealthStateList: From {config.ConfigId()}: # {fsData?.Count} Memory Cache Until: {config.CacheStatusTime}");
 
                     Logger.Warn($"GetNetiqFsDbHealthStateList: Repo State: {repo.RepoOperationStatus.ToJson()}");
+                    repo.Dispose();
                 }
             }
             catch (Exception exp)

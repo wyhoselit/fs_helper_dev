@@ -31,6 +31,8 @@ namespace FsWeb.Repository
          //ReaderWriterLock.WaitingReadCount
         private static IWebAppRepository _webAppRepo;
         public static readonly Version Version = typeof (FsDashboardRepository).Assembly.GetName().Version;
+        private static string _TAG = MethodBase.GetCurrentMethod().DeclaringType.Name;
+
         private readonly FsDashboardEngine _dashboardEngine;
         private readonly Timer _timerPerformance = new Timer();
         private readonly Timer _timerHealthState = new Timer();
@@ -44,7 +46,7 @@ namespace FsWeb.Repository
         //private bool _updating;
         private DateTime _saveDbTime;
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
-        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
 
         /// <summary>
         ///     The _sqLite cache.
@@ -64,6 +66,10 @@ namespace FsWeb.Repository
                 throw new ArgumentNullException("webAppRepo");
             }
             _webAppRepo = webAppRepo;
+            
+            Logger.Debug($"FsDashboardRepository: _TAG={_TAG}");
+            //other cache
+            //fsAlertCache
 
             _configuration = _configuration.ToDashboardConfiguration(_webAppRepo);
             _sqLiteCache = new SqLiteCacheRepository(_configuration.SQLiteCachePath);

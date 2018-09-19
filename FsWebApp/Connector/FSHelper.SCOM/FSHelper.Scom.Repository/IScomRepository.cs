@@ -16,5 +16,6 @@ namespace FSHelper.Scom.Repository
 
         ScomConfiguration ScomConfiguration { get; }
         OperationStatus RepoOperationStatus { get; }
+        void Dispose();
     }
 }

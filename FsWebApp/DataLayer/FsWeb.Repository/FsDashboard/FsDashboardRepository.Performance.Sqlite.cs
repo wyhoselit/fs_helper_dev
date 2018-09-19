@@ -10,7 +10,7 @@ namespace FsWeb.Repository
     public partial class FsDashboardRepository
     {
         //private FsDbPerformanceList _lastFsDbPerformanceList = new FsDbPerformanceList();
-        private static readonly InMemoryCache fsPerfCache = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly InMemoryCache fsPerfCache = new InMemoryCache("FsPerfCache");
 
         public async Task<FsDbPerformanceList> GetFsDbPerformanceAsync()
         {
@@ -27,14 +27,14 @@ namespace FsWeb.Repository
                 {
                     foreach (var perf in fsPerfCache.GetAllRuntimeData)
                     {
-                        Logger.Debug($"GetFsDbPerformanceAsync: add cache={perf.Key}");
+                        //Logger.Debug($"GetFsDbPerformanceAsync: add cache={perf.Key}");
                         allPerformance.AddRange(
                             (FsDbPerformanceList) perf.Value.Value
                             );
                     }
                     if (allPerformance.Any())
                     {
-                        Logger.Debug($"GetFsDbPerformanceAsync: return cache {allPerformance.Count}");
+                        Logger.Debug($"GetFsDbPerformanceAsync: return cache {allPerformance.Count} from #{fsPerfCache.GetAllRuntimeData.Count}");
                         return allPerformance;
                     }
                     Logger.Warn(

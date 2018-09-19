@@ -344,7 +344,9 @@ namespace FsWeb.Repository
         public OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration config)
         {
             var repo = new NagiosRepository(config.ToNagiosConfiguration());
-            return repo.DbConnectionStatus;
+            var result = repo.DbConnectionStatus;
+            repo.Dispose();
+            return result;
         }
 
         public OperationStatus GetNagiosConfigConnectionState(int configId)
@@ -371,31 +373,36 @@ namespace FsWeb.Repository
                         Id = config.Id
                     });
 
-                var repo = new NagiosRepository(config.ToNagiosConfiguration());
-
-                var dbStatus = repo.GetDatabaseStatus;
-                if (!dbStatus.Status)
+                using (var repo = new NagiosRepository(config.ToNagiosConfiguration()))
                 {
-                    dbStatus = repo.DbConnectionStatus;
-                    //Opera auto Fill Problem.
-                    configStatus.CanConnect = dbStatus.Status;
 
+                    var dbStatus = repo.GetDatabaseStatus;
                     if (!dbStatus.Status)
                     {
-                        configStatus.NumberOfRetry += 1;
-                    }
-                }
-                else
-                {
-                    configStatus.CanConnect = true;
-                    configStatus.NumberOfRetry = 0;
-                    var data = (dynamic) dbStatus.Data;
+                        dbStatus = repo.DbConnectionStatus;
+                        //Opera auto Fill Problem.
+                        configStatus.CanConnect = dbStatus.Status;
 
-                    configStatus.NumberOfStatus = data.StatusCount;
-                    configStatus.NumberOfPerformance = data.PerformanceCount;
+                        if (!dbStatus.Status)
+                        {
+                            configStatus.NumberOfRetry += 1;
+                        }
+                    }
+                    else
+                    {
+                        configStatus.CanConnect = true;
+                        configStatus.NumberOfRetry = 0;
+                        var data = (dynamic)dbStatus.Data;
+
+                        configStatus.NumberOfStatus = data.StatusCount;
+                        configStatus.NumberOfPerformance = data.PerformanceCount;
+                    }
+                    repo.Dispose();
+                    UpdateAllConfigurationInMemory(configStatus, true);
+                    return dbStatus;
                 }
-                UpdateAllConfigurationInMemory(configStatus, true);
-                return dbStatus;
+                
+
             }
             catch (Exception exp)
             {

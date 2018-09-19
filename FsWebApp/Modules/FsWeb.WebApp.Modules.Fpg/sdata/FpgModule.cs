@@ -23,7 +23,7 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
 
     public class SdataFpgModule : NancyModule
     {
-        private static InMemoryCache cacheMemory = new InMemoryCache();
+        private static InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
         //private ITwmRepository _twmRepo;

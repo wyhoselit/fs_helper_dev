@@ -105,14 +105,15 @@ namespace FsWeb.Repository
             {
                 config.CachePerformanceTime = DateTime.Now.Add(TimeSpan.FromMinutes(config.CacheDatabaseMinute));
                 var sitescopeConfig = config.ToSiteScopeConfiguration();
+                
                 var repo = new SiteScopeRepository(sitescopeConfig);
 
                 //get Default Filter
 
                 var repoData = repo.GetLastData();
-
+                
                 var fsData = repoData?.ToFsDbPerformanceList(config);
-
+                
                 config.LastUpdateTime = DateTime.Now;
 
                 if (fsData != null && fsData.Any())

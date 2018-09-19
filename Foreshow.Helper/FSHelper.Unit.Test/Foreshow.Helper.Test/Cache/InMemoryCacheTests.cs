@@ -10,7 +10,7 @@ namespace Foreshow.Helper.Tests
     [TestClass()]
     public class InMemoryCacheTests
     {
-        static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
 
         [TestMethod()]
         public void GetAsyncTest()

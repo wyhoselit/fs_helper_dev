@@ -71,6 +71,7 @@ namespace Foreshow.Helper
             where T : class, new();
 
         string GetCacheKey(object dependsOn);
+        void Dispose();
 
     }
 }

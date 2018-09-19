@@ -26,12 +26,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
-        /// <summary>
-        ///     The _cache data.
-        /// </summary>
-        //private static ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
-
+        
         public static FsDbPerformanceList Except(this FsDbPerformanceList perfList, FsDbPerformanceFilter filter)
         {
             //http://stackoverflow.com/questions/853526/using-linq-to-remove-elements-from-a-listt

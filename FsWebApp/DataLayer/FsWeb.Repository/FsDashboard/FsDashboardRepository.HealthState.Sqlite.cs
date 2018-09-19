@@ -12,7 +12,7 @@ namespace FsWeb.Repository
     {
         private readonly SemaphoreSlim semaphoreSlimHealthState = new SemaphoreSlim(1);
         //private FsDbHealthStateList _lastFsDbHealthStateList = new FsDbHealthStateList();
-        private static readonly InMemoryCache fsHealthStateCache = new InMemoryCache(MethodBase.GetCurrentMethod().Name);
+        private static readonly InMemoryCache fsHealthStateCache = new InMemoryCache("FsHealthStateCache");
 
 
         public async Task<FsDbHealthStateList> GetFsDbHealthStateAsync(CancellationToken ct)
@@ -28,14 +28,14 @@ namespace FsWeb.Repository
                 {
                     foreach (var healthState in fsHealthStateCache.GetAllRuntimeData)
                     {
-                        Logger.Debug($"GetFsDbHealthStateAsync: add cache={healthState.Key}");
+                        //Logger.Debug($"GetFsDbHealthStateAsync: add cache={healthState.Key}");
                         allHealthState.AddRange(
                             (FsDbHealthStateList)healthState.Value.Value
                             );
                     }
                     if (allHealthState.Any())
                     {
-                        Logger.Debug($"GetFsDbHealthStateAsync: return cache {allHealthState.Count}");
+                        Logger.Debug($"GetFsDbHealthStateAsync: return cache {allHealthState.Count} from #{fsHealthStateCache.GetAllRuntimeData.Count}");
                         return allHealthState;
                     }
                     Logger.Warn(
