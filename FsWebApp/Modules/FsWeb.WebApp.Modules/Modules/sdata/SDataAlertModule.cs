@@ -19,7 +19,6 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
-        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
         private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
         public dynamic Model = new ExpandoObject();
 
@@ -51,7 +50,7 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
                     requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime,-repeatCount";
 
 
-                    var alertView = _cacheData.GetOrSet(
+                    var alertView = fsDbRepo.CacheData.GetOrSet(
                         () =>
                         {
                             return fsDbRepo
@@ -100,7 +99,7 @@ namespace FsWeb.WebApp.Modules.Modules.sdata
                     requestConfig.Sort = requestConfig.Sort ?? "alertState,-modificationTime,-repeatCount";
 
 
-                    var alertView = _cacheData.GetOrSet(
+                    var alertView = fsDbRepo.CacheData.GetOrSet(
                         () =>
                         {
                             return fsDbRepo

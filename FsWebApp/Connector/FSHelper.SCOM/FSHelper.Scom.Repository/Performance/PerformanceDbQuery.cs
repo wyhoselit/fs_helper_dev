@@ -179,7 +179,7 @@ System.Health.PerformanceState
                     queryTimer.End = DateTime.Now;
 
                     var performanceDataViews = new ScomPerformanceDataViews(perfData);
-                    _repoOperationStatus.Add(
+                    RepoOperationStatus.Add(
                         $"# of Performance:{performanceDataViews.Count()} [QueryTime:  {queryTimer}]");
 
                     Logger.Info(
@@ -194,7 +194,7 @@ System.Health.PerformanceState
                     return performanceDataViews;
                 }
                 queryTimer.End = DateTime.Now;
-                _repoOperationStatus.Add(
+                RepoOperationStatus.Add(
                     $"{ScomConfiguration.GetConfigId()} no Performance data.  [QueryTime:  {queryTimer}]");
 
                 Logger.Info(
@@ -202,7 +202,7 @@ System.Health.PerformanceState
             }
             catch (Exception exp)
             {
-                _repoOperationStatus.Add($"{ScomConfiguration.GetConfigId()} Performance Error", exp);
+                RepoOperationStatus.Add($"{ScomConfiguration.GetConfigId()} Performance Error", exp);
                 //var debugConfig = _scomConfiguration;
                 //debugConfig.ScomDb.Password = "XXXXX";
                 Logger.Error(

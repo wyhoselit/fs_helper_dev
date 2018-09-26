@@ -115,7 +115,7 @@ namespace FsWeb.Repository
                         DataContext.ScomConnectorConfigurations.Attach(saveConfig);
                         DataContext.Entry(saveConfig).State = EntityState.Modified;
                         opStatus.RecordsAffected = DataContext.SaveChanges();
-                        cacheMemory.GetOrUpdateRuntimeData(() => DataContext.ScomConnectorConfigurations.ToList(),
+                        _cacheData.GetOrUpdateRuntimeData(() => DataContext.ScomConnectorConfigurations.ToList(),
                             "AllScomConnectorConfig");
                         //}
                         opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
@@ -136,7 +136,7 @@ namespace FsWeb.Repository
                     //{
                     DataContext.ScomConnectorConfigurations.Add(saveConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
-                    cacheMemory.GetOrUpdateRuntimeData(() => DataContext.ScomConnectorConfigurations.ToList(),
+                    _cacheData.GetOrUpdateRuntimeData(() => DataContext.ScomConnectorConfigurations.ToList(),
                         "AllScomConnectorConfig");
                     //}
 

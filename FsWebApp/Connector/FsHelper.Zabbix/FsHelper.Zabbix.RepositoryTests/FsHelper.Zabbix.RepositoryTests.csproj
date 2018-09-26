@@ -35,22 +35,22 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Foreshow.Helper, Version=1.2018.18226.723, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="Foreshow.Helper">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
-    <Reference Include="Foreshow.Helper.Model, Version=1.2018.18226.644, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+    <Reference Include="Foreshow.Helper.Model">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\..\Release.Packages\FsLibs.Repo.SQLite\Foreshow.Helper.Model.dll</HintPath>
+      <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
     <Reference Include="Foreshow.Helper.Repository">
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
-    <Reference Include="MySql.Data, Version=8.0.11.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+    <Reference Include="MySql.Data">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.dll</HintPath>
     </Reference>
-    <Reference Include="MySql.Data.Entity.EF6, Version=6.10.7.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+    <Reference Include="MySql.Data.Entity.EF6">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.Entity.EF6.dll</HintPath>
     </Reference>
@@ -95,16 +95,16 @@
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
       <ItemGroup>
-        <Reference Include="Microsoft.VisualStudio.QualityTools.CodedUITestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+        <Reference Include="Microsoft.VisualStudio.QualityTools.CodedUITestFramework">
           <Private>False</Private>
         </Reference>
-        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Common, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Common">
           <Private>False</Private>
         </Reference>
-        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Extension, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITest.Extension">
           <Private>False</Private>
         </Reference>
-        <Reference Include="Microsoft.VisualStudio.TestTools.UITesting, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+        <Reference Include="Microsoft.VisualStudio.TestTools.UITesting">
           <Private>False</Private>
         </Reference>
       </ItemGroup>

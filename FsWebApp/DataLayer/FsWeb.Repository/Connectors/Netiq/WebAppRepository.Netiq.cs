@@ -134,7 +134,7 @@ namespace FsWeb.Repository
                         DataContext.NetiqConnectorConfigurations.Attach(saveConfig);
                         DataContext.Entry(saveConfig).State = EntityState.Modified;
                         opStatus.RecordsAffected = DataContext.SaveChanges();
-                        cacheMemory.GetOrUpdateRuntimeData(() => DataContext.NetiqConnectorConfigurations.ToList(),
+                        _cacheData.GetOrUpdateRuntimeData(() => DataContext.NetiqConnectorConfigurations.ToList(),
                             "AllNetiqConnectorConfig");
                         //}
 
@@ -155,7 +155,7 @@ namespace FsWeb.Repository
                     //{
                     DataContext.NetiqConnectorConfigurations.Add(saveConfig);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
-                    cacheMemory.GetOrUpdateRuntimeData(() => DataContext.NetiqConnectorConfigurations.ToList(),
+                    _cacheData.GetOrUpdateRuntimeData(() => DataContext.NetiqConnectorConfigurations.ToList(),
                         "AllNetiqConnectorConfig");
                     //}
 

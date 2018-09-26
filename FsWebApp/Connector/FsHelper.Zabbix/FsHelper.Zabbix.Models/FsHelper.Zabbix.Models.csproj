@@ -33,11 +33,11 @@
     <Reference Include="Foreshow.Helper">
       <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
-    <Reference Include="Foreshow.Helper.Model, Version=1.2018.18226.644, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+    <Reference Include="Foreshow.Helper.Model">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
-    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+    <Reference Include="log4net">
       <HintPath>..\..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
     </Reference>

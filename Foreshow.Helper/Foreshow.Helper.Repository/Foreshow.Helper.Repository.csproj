@@ -166,7 +166,7 @@
     <Delete Files="@(ReferenceCopyLocalPaths->'$(OutDir)%(DestinationSubDirectory)%(Filename)%(Extension)')" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsLibs.Repository" 
+    <PostBuildEvent>xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsLibs.Repository" 
 del /Q /F  "$(SolutionDir)..\Release.Packages\FsLibs.Repository\*.pdb"
 del /Q /F  "$(SolutionDir)..\Release.Packages\FsLibs.Repository\*.xml"
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsLibs.Repository\de"</PostBuildEvent>

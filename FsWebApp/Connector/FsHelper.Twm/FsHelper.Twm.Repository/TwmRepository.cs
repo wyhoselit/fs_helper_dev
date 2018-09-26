@@ -26,37 +26,41 @@ namespace FsHelper.Twm.Repository
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
+        private ICache _cacheData;
 
         private static ReaderWriterLockSlim ReaderWriterLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
 
         private TimeSpan _cacheTimeSpan;
 
         public TwmRepository()
-            : this(new TwmContactConfiguration())
+            : this(new TwmContactConfiguration(), new InMemoryCache("TwmRepositoryDefault"))
         {
         }
 
         public TwmRepository(string dbPath)
-            : this(new TwmContactConfiguration {RepositoryDbPath = dbPath})
+            : this(new TwmContactConfiguration {RepositoryDbPath = dbPath}, new InMemoryCache("TwmRepositoryDefault"))
         {
         }
-
         public TwmRepository(TwmContactConfiguration config)
+            :this(config, new InMemoryCache("TwmRepositoryDefault"))
+        { }
+
+        public TwmRepository(TwmContactConfiguration config, ICache memCache)
         {
             if (config.IsNull())
             {
                 throw new ArgumentNullException("Configuration is not Defined.");
             }
-            Logger.InfoFormat("TwmRepository Current Version: {0}"
-                , Version
-                );
+
+            _cacheData = memCache ?? new InMemoryCache("TwmRepositoryNullDefault");
+            Logger.Info($"TwmRepository Current Version: {Version} {MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "TwmRepository"}");
             
             _configuration = config;
 
             UpdateRepoConfig();
         }
 
+        
         public TwmContactConfiguration TwmContactConfiguration
         {
             get { return _configuration; }

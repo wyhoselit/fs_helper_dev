@@ -166,7 +166,7 @@ namespace FSHelper.Scom.Repository
                             ).ToList();
 
                         var alertDatas = new ScomAlertDataViews(alertViews);
-                        _repoOperationStatus.Add($"# of HealthState. # {alertDatas.Count}");
+                        RepoOperationStatus.Add($"# of HealthState. # {alertDatas.Count}");
                         Logger.DebugFormat(
                             "GetAllAlertDataViewsFromDbAsync: from Db {0}. # {1} Memory cache Until: {2}",
                             ScomConfiguration.GetConfigId(),
@@ -179,7 +179,7 @@ namespace FSHelper.Scom.Repository
                 }
                 catch (Exception exp)
                 {
-                    _repoOperationStatus.Add($"{ScomConfiguration.GetConfigId()} Healthstate Exception.", exp);
+                    RepoOperationStatus.Add($"{ScomConfiguration.GetConfigId()} Healthstate Exception.", exp);
 
                     Logger.Error($"GetAllAlertDataViewsFromDbAsync: Error: {ScomConfiguration.GetConfigId()}", exp);
                 }

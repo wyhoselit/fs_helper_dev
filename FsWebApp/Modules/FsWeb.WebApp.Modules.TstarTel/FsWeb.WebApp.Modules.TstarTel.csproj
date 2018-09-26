@@ -37,25 +37,25 @@
     <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Foreshow.Helper, Version=1.2017.17144.219, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+    <Reference Include="Foreshow.Helper">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
     </Reference>
-    <Reference Include="Foreshow.Helper.Model, Version=1.2017.17144.219, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+    <Reference Include="Foreshow.Helper.Model">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
-    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+    <Reference Include="log4net">
       <HintPath>..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Nancy, Version=1.4.4.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="Nancy">
       <HintPath>..\..\packages\Nancy.1.4.4\lib\net40\Nancy.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
-    <Reference Include="System.Linq.Dynamic, Version=1.0.6132.35681, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="System.Linq.Dynamic">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Release.Packages\FsLibs\System.Linq.Dynamic.dll</HintPath>
     </Reference>
@@ -98,30 +98,30 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>xcopy /d /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
-xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
-xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+    <PostBuildEvent>xcopy /F /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /F /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /F /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
 
-xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\" 
+xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\" 
 
 md "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
-echo move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
+echo move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\"
 md "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\Plugins\"
 
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\Plugins\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel\Plugins\"
 
 
-xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp"
+xcopy /F /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp"
 
-xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp"
+xcopy /F /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.TstarTel" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp"
 
 
-move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\FsLibs\"
-move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\FsLibs\"
+move /Y "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\FsLibs\"
+move /Y "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\FsLibs\"
 
 del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TstarTel\InstallPackage\FsWebApp\*.dll"
 

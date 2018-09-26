@@ -63,8 +63,9 @@ namespace FSHelper.Repo.SqLite.Model
             {
                 if (_dbPath.IsEmpty())
                 {
-                    Logger.Debug("dbpath is Empty.");
-                    return Path.Combine(Path.GetTempPath(), "cache.db");
+                    var tempPath = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}_cache.db");
+                    Logger.Debug($"DbPath is Empty. Return:{tempPath}");
+                    return tempPath;
                 }
                 try
                 {
@@ -73,12 +74,14 @@ namespace FSHelper.Repo.SqLite.Model
                     {
                         Directory.CreateDirectory(fullPath.GetFolder());
                     }
+                    Logger.Debug($"DbPath @:{fullPath}");
                     return fullPath;
                 }
                 catch (Exception exp)
                 {
-                    Logger.Error("Get dbPath error.".Add(exp.Message), exp);
-                    return Path.Combine(Path.GetTempPath(), "cache.db");
+                    var tempPath = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}_cache.db");
+                    Logger.Error($"Get dbPath error: {exp.Message} return {tempPath}", exp);
+                    return tempPath;
                 }
             }
             set

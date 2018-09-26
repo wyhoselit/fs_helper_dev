@@ -100,7 +100,7 @@ namespace FsWeb.Repository
                         DataContext.ZabbixConfigurations.Attach(config);
                         DataContext.Entry(config).State = EntityState.Modified;
                         opStatus.RecordsAffected = DataContext.SaveChanges();
-                        cacheMemory.GetOrUpdateRuntimeData(() => DataContext.ZabbixConfigurations.ToList(), _zabbixAllMemoryId);
+                        _cacheData.GetOrUpdateRuntimeData(() => DataContext.ZabbixConfigurations.ToList(), _zabbixAllMemoryId);
                         //}
 
                         opStatus.Data = UpdateAllConfigurationInMemory(config, fromDb: true, resetError: true);
@@ -120,7 +120,7 @@ namespace FsWeb.Repository
                     //{
                     DataContext.ZabbixConfigurations.Add(config);
                     opStatus.RecordsAffected = DataContext.SaveChanges();
-                    cacheMemory.GetOrUpdateRuntimeData(() => DataContext.ZabbixConfigurations.ToList(), _zabbixAllMemoryId);
+                    _cacheData.GetOrUpdateRuntimeData(() => DataContext.ZabbixConfigurations.ToList(), _zabbixAllMemoryId);
                     //}
                     opStatus.Data = UpdateAllConfigurationInMemory(config, fromDb: true, resetError: true);
                     if (opStatus.RecordsAffected > 0)

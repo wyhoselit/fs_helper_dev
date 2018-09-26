@@ -42,11 +42,11 @@
     <AssemblyOriginatorKeyFile>FSDeveloperSigned.snk</AssemblyOriginatorKeyFile>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="AutoMapper, Version=6.2.2.0, Culture=neutral, PublicKeyToken=be96cd2c38ef1005, processorArchitecture=MSIL">
+    <Reference Include="AutoMapper">
       <HintPath>..\..\packages\AutoMapper.6.2.2\lib\net45\AutoMapper.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="CsQuery, Version=1.3.3.249, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="CsQuery">
       <HintPath>..\..\packages\CsQuery.1.3.4\lib\net40\CsQuery.dll</HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>True</Private>
@@ -63,37 +63,37 @@
     <Reference Include="Foreshow.Helper.Repository">
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
-    <Reference Include="FSHelper.Nagios.Model, Version=1.2016.16023.326, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+    <Reference Include="FSHelper.Nagios.Model">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Release.Packages\FsLibs.Nagios\FSHelper.Nagios.Model.dll</HintPath>
     </Reference>
-    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+    <Reference Include="log4net">
       <HintPath>..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Nancy, Version=1.4.4.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="Nancy">
       <HintPath>..\..\packages\Nancy.1.4.4\lib\net40\Nancy.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Nancy.ViewEngines.Razor, Version=1.4.2.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="Nancy.ViewEngines.Razor">
       <HintPath>..\..\packages\Nancy.Viewengines.Razor.1.4.3\lib\net40\Nancy.ViewEngines.Razor.dll</HintPath>
       <SpecificVersion>False</SpecificVersion>
       <Private>True</Private>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+    <Reference Include="Newtonsoft.Json">
       <HintPath>..\..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
-    <Reference Include="System.Data.SQLite, Version=1.0.81.0, Culture=neutral, PublicKeyToken=db937bc2d44ff139, processorArchitecture=x86">
+    <Reference Include="System.Data.SQLite">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Release.Packages\FsLibs.Repo.SQLite\System.Data.SQLite.dll</HintPath>
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+    <Reference Include="System.Web.Razor">
       <HintPath>..\..\packages\Microsoft.AspNet.Razor.3.2.6\lib\net45\System.Web.Razor.dll</HintPath>
       <Private>True</Private>
     </Reference>
@@ -238,20 +238,20 @@
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Import Project="..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets" Condition="Exists('..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets')" />
   <PropertyGroup>
-    <PostBuildEvent>xcopy /d /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
-xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
-xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+    <PostBuildEvent>xcopy /F /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /F /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /F /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
-xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
+xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
 
 md "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
 
 md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
 
-move "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
 
 del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp\*.dll"
 

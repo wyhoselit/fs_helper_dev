@@ -44,7 +44,7 @@
     <Reference Include="Foreshow.Helper.Model">
       <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
     </Reference>
-    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+    <Reference Include="log4net">
       <HintPath>..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
     </Reference>
@@ -174,17 +174,17 @@ foreach (var item in filesToCleanup)
     <CosturaCleanup Config="FodyWeavers.xml" Files="@(ReferenceCopyLocalPaths->'$(OutDir)%(DestinationSubDirectory)%(Filename)%(Extension)')" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(TargetPath)" "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2\Fsdashboard\DataProviderAssemblies\"
+    <PostBuildEvent>xcopy /F /R /E /Y /I "$(TargetPath)" "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2\Fsdashboard\DataProviderAssemblies\"
 
-xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\log4net.dll" "$(SolutionDir)\..\Release.Packages\FsWebProvider-4.2\Fsdashboard"
+xcopy /F /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\log4net.dll" "$(SolutionDir)\..\Release.Packages\FsWebProvider-4.2\Fsdashboard"
 
-xcopy  /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\FSHelper.Log.config" "$(SolutionDir)\..\Release.Packages\FsWebProvider-4.2\Fsdashboard"
+xcopy /F /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsLibs\FSHelper.Log.config" "$(SolutionDir)\..\Release.Packages\FsWebProvider-4.2\Fsdashboard"
 
 
 
-xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider-4.2"
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-4.2"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider-4.2"
 
-xcopy  /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider-current"</PostBuildEvent>
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-current"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebProvider-current"</PostBuildEvent>
   </PropertyGroup>
   <Import Project="..\..\packages\Fody.1.29.4\build\portable-net+sl+win+wpa+wp\Fody.targets" Condition="Exists('..\..\packages\Fody.1.29.4\build\portable-net+sl+win+wpa+wp\Fody.targets')" />
   <Import Project="..\..\packages\Fody.1.29.4\build\dotnet\Fody.targets" Condition="Exists('..\..\packages\Fody.1.29.4\build\dotnet\Fody.targets')" />

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
@@ -10,7 +9,7 @@ namespace FsWeb.Repository
     public partial class FsDashboardRepository
     {
         //private FsDbPerformanceList _lastFsDbPerformanceList = new FsDbPerformanceList();
-        private static readonly InMemoryCache fsPerfCache = new InMemoryCache("FsPerfCache");
+        private static readonly ICache fsPerfCache = new InMemoryCache("FsPerfCache");
 
         public async Task<FsDbPerformanceList> GetFsDbPerformanceAsync()
         {
@@ -34,7 +33,8 @@ namespace FsWeb.Repository
                     }
                     if (allPerformance.Any())
                     {
-                        Logger.Debug($"GetFsDbPerformanceAsync: return cache {allPerformance.Count} from #{fsPerfCache.GetAllRuntimeData.Count}");
+                        Logger.Debug(
+                            $"GetFsDbPerformanceAsync: return cache {allPerformance.Count} from #{fsPerfCache.GetAllRuntimeData.Count}");
                         return allPerformance;
                     }
                     Logger.Warn(

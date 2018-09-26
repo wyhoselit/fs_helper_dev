@@ -33,7 +33,7 @@ namespace FsWeb.Repository
         public static readonly Version Version = typeof (FsDashboardRepository).Assembly.GetName().Version;
         private static string _TAG = MethodBase.GetCurrentMethod().DeclaringType.Name;
 
-        private readonly FsDashboardEngine _dashboardEngine;
+        //private readonly FsDashboardEngine _dashboardEngine;
         private readonly Timer _timerPerformance = new Timer();
         private readonly Timer _timerHealthState = new Timer();
         private readonly Timer _timerAlert = new Timer();
@@ -47,6 +47,9 @@ namespace FsWeb.Repository
         private DateTime _saveDbTime;
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
         private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
+
+
+        public ICache CacheData => _cacheData;
 
         /// <summary>
         ///     The _sqLite cache.
@@ -67,7 +70,7 @@ namespace FsWeb.Repository
             }
             _webAppRepo = webAppRepo;
             
-            Logger.Debug($"FsDashboardRepository: _TAG={_TAG}");
+            //Logger.Debug($"FsDashboardRepository: _TAG={_TAG}");
             //other cache
             //fsAlertCache
 
@@ -75,11 +78,9 @@ namespace FsWeb.Repository
             _sqLiteCache = new SqLiteCacheRepository(_configuration.SQLiteCachePath);
             _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _configuration.CacheRepoTime;
 
-            _dashboardEngine = new FsDashboardEngine(_webAppRepo);
+            //_dashboardEngine = new FsDashboardEngine(_webAppRepo);
             //_fsdbConfig = _webAppRepo.GetFsDashboardConfigCache();
-            Logger.InfoFormat("FsDashboardRepository Current Version: {0}"
-                , Version
-                );
+            Logger.Info($"FsDashboardRepository Current Version: {Version}");
             _timerPerformance.Elapsed += _timer_PerformanceElapsed;
             _timerHealthState.Elapsed += _timer_HealthStateElapsed;
             _timerAlert.Elapsed += _timer_AlertElapsed;
@@ -127,9 +128,9 @@ namespace FsWeb.Repository
             cacheInfo.AddRange(
                 fsHealthStateCache.CacheStatus()
                 );
-            cacheInfo.AddRange(
-                _dashboardEngine.GetCacheStatus()
-                );
+            //cacheInfo.AddRange(
+            //    _dashboardEngine.GetCacheStatus()
+            //    );
             //cacheInfo.AddRange(_dashboardEngine.GetCacheStatus());
             return cacheInfo.OrderBy(o => o.DataId).ToList();
         }
@@ -141,7 +142,7 @@ namespace FsWeb.Repository
             fsAlertCache.CleanCache();
             _cacheData.CleanCache();
             _sqLiteCache.CleanCacheHistory();
-            _dashboardEngine.CleanCache();
+            //_dashboardEngine.CleanCache();
             return GetCacheStatus();
         }
 

@@ -24,9 +24,7 @@ namespace FsWeb.WebApp.Modules
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
-
-        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
-
+        
         static SDataHealthStateModule()
         {
             _menuAdded = false;
@@ -64,7 +62,7 @@ namespace FsWeb.WebApp.Modules
                             requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
                             var stateView =
-                                _cacheData.GetOrSet(() => { return fsDbRepo.GetFsHealthStateViews(filter); },
+                                fsDbRepo.CacheData.GetOrSet(() => { return fsDbRepo.GetFsHealthStateViews(filter); },
                                     $"GetFsHealthStateViews.{filter.ToJson()}",
                                     TimeSpan.FromSeconds(20))
                                     .CreateSerializedCopy();
@@ -141,7 +139,7 @@ namespace FsWeb.WebApp.Modules
                                 .ApplyColorSchema(webAppRepo);
 
                             var analysisView =
-                                _cacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateAnalysisView(filter); },
+                                fsDbRepo.CacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateAnalysisView(filter); },
                                     $"GetTopNHealthStateAnalysisView.{filter.ToJson()}",
                                     TimeSpan.FromSeconds(20))
                                     .CreateSerializedCopy();
@@ -247,7 +245,7 @@ namespace FsWeb.WebApp.Modules
                     }
 
                     var analysisView =
-                        _cacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateAnalysisView(filter); },
+                        fsDbRepo.CacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateAnalysisView(filter); },
                             $"GetTopNHealthStateAnalysisView.{filter.ToJson()}",
                             TimeSpan.FromSeconds(20))
                             .CreateSerializedCopy();

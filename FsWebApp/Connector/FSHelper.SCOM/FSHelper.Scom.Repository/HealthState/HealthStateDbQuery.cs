@@ -200,7 +200,7 @@ namespace FSHelper.Scom.Repository
                         queryTimer.End = DateTime.Now;
 
                         var stateDatas = new ScomHealthStateDataViews(stateData);
-                        _repoOperationStatus.Add($"# of HealthState. # {stateDatas.Count} [QueryTime:  {queryTimer}]");
+                        RepoOperationStatus.Add($"# of HealthState. # {stateDatas.Count} [QueryTime:  {queryTimer}]");
                         Logger.InfoFormat(
                             "GetAllHealthStateDataViewsFromDbAsync from Db {0}. # {1} Memory cache Until: {2} [QueryTime:  {3}]",
                             ScomConfiguration.GetConfigId(),
@@ -215,14 +215,14 @@ namespace FSHelper.Scom.Repository
                         return stateDatas;
                     }
                     queryTimer.End = DateTime.Now;
-                    _repoOperationStatus.Add(
+                    RepoOperationStatus.Add(
                         $"{ScomConfiguration.GetConfigId()} No HealthState Data [QueryTime: {queryTimer}]");
                     Logger.Info(
                         $"GetAllHealthStateDataViewsFromDbAsync: _scomConfiguration.GetConfigId() - No Data return from db. [QueryTime:   {queryTimer}] ");
                 }
                 catch (Exception exp)
                 {
-                    _repoOperationStatus.Add($"{ScomConfiguration.GetConfigId()} Healthstate Exception.", exp);
+                    RepoOperationStatus.Add($"{ScomConfiguration.GetConfigId()} Healthstate Exception.", exp);
 
                     //var debugConfig = _scomConfiguration;
                     //debugConfig.ScomDb.Password = "XXXXX";

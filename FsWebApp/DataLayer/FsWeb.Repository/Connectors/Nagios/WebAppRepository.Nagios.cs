@@ -11,6 +11,7 @@ using FsWeb.Models;
 using FsWeb.Models.ViewModels;
 using FsWeb.Repository.Nagios.Helpers;
 using FSHelper.Nagios.Repository;
+using FSHelper.Repo.SqLite;
 
 namespace FsWeb.Repository
 {

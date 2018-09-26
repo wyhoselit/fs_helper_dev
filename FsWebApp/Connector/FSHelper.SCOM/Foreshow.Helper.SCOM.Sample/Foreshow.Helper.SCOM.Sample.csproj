@@ -36,15 +36,15 @@
     <Reference Include="log4net">
       <HintPath>..\packages\log4net.1.2.10\lib\2.0\log4net.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.EnterpriseManagement.Core, Version=7.0.5000.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.EnterpriseManagement.Core">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Foreshow.Helper.SCOM\Reference\Microsoft.EnterpriseManagement.Core.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.EnterpriseManagement.OperationsManager, Version=7.0.5000.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.EnterpriseManagement.OperationsManager">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Foreshow.Helper.SCOM\Reference\Microsoft.EnterpriseManagement.OperationsManager.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.EnterpriseManagement.Runtime, Version=7.0.5000.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+    <Reference Include="Microsoft.EnterpriseManagement.Runtime">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\Foreshow.Helper.SCOM\Reference\Microsoft.EnterpriseManagement.Runtime.dll</HintPath>
     </Reference>
@@ -55,7 +55,7 @@
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Data" />
     <Reference Include="System.Xml" />
-    <Reference Include="this.Log, Version=0.0.3.0, Culture=neutral, PublicKeyToken=cbf7544467682e94, processorArchitecture=MSIL">
+    <Reference Include="this.Log">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\packages\this.Log.0.0.3.0\lib\net40\this.Log.dll</HintPath>
     </Reference>

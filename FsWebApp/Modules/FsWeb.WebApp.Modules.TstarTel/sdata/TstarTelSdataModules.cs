@@ -17,7 +17,6 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
     public class TstarTelSdataModules : NancyModule
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
         private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
 
         public TstarTelSdataModules(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
@@ -57,12 +56,12 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 lock (perfData)
                 {
                     perfData.AddRange(
-                        _cacheData.GetOrSet(() => { return fsDbRepo.GetFsPerformanceList(filterWindows); },
+                        fsDbRepo.CacheData.GetOrSet(() => { return fsDbRepo.GetFsPerformanceList(filterWindows); },
                             $"GetFsPerformanceList.{filterWindows.ToJson()}",
                             TimeSpan.FromSeconds(20))
                         );
                     perfData.AddRange(
-                        _cacheData.GetOrSet(() => { return fsDbRepo.GetFsPerformanceList(filterUnix); },
+                        fsDbRepo.CacheData.GetOrSet(() => { return fsDbRepo.GetFsPerformanceList(filterUnix); },
                             $"GetFsPerformanceList.{filterUnix.ToJson()}",
                             TimeSpan.FromSeconds(20))
                         );
@@ -143,7 +142,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 
-                var analysisView = _cacheData.GetOrSet(
+                var analysisView = fsDbRepo.CacheData.GetOrSet(
                     () =>
                     {
                         return fsDbRepo
@@ -224,7 +223,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 
-                var analysisView = _cacheData.GetOrSet(
+                var analysisView = fsDbRepo.CacheData.GetOrSet(
                     () =>
                     {
                         return fsDbRepo
@@ -322,7 +321,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                     .ApplyColorSchema(webAppRepo);
 
                 var analysisView =
-                    _cacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter); },
+                    fsDbRepo.CacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter); },
                         $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
                         TimeSpan.FromSeconds(20))
                         .CreateSerializedCopy();
@@ -374,7 +373,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                     .ApplyColorSchema(webAppRepo);
 
                 var analysisView =
-                    _cacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter); },
+                    fsDbRepo.CacheData.GetOrSet(() => { return fsDbRepo.GetTopNHealthStateHostAliasGroupAnalysisView(filter); },
                         $"GetTopNHealthStateHostAliasGroupAnalysisView.{filter.ToJson()}",
                         TimeSpan.FromSeconds(20))
                         .CreateSerializedCopy();

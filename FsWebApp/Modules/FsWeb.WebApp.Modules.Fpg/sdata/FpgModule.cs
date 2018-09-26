@@ -15,15 +15,13 @@ using Nancy.ModelBinding;
 
 namespace FsWeb.WebApp.Modules.Fpg.sdata
 {
-    #region
 
-    
+    #region
 
     #endregion
 
     public class SdataFpgModule : NancyModule
     {
-        private static InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
         //private ITwmRepository _twmRepo;
@@ -31,6 +29,7 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
         {
             _menuAdded = false;
         }
+
         public SdataFpgModule(IFsDashboardRepository fsDbRepo, IWebAppRepository webAppRepo)
             : base("/sdata/fpg")
         {
@@ -41,137 +40,134 @@ namespace FsWeb.WebApp.Modules.Fpg.sdata
                 _menuAdded = true;
             }
 
-            this.Get["/scomperf"] = _ =>
+            Get["/scomperf"] = _ =>
+            {
+                //% Processor Time|_Total
+                //Memory|PercentMemoryUsed|
+                //LogicalDisk|% Free Space
+                //LogicalDisk|Avg. Disk sec/Transfer
+                var filter = this.Bind<FsDbPerformanceFilter>();
+                var requestConfig = this.Bind<ApiRequestConfig>();
+
+                var dataItem = new StatusDataItem();
+                requestConfig.Sort = requestConfig.Sort ?? "server";
+
+                var filters = new List<FsDbPerformanceFilter>
                 {
-                    //% Processor Time|_Total
-                    //Memory|PercentMemoryUsed|
-                    //LogicalDisk|% Free Space
-                    //LogicalDisk|Avg. Disk sec/Transfer
-                    FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
-                    ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
-
-                    var dataItem = new StatusDataItem();
-                    requestConfig.Sort = requestConfig.Sort ?? "server";
-
-                    var filters = new List<FsDbPerformanceFilter>
-                                      {
-                                          new FsDbPerformanceFilter
-                                              {
-                                                  ObjectName =
-                                                      "'Processor.*;% Processor Time;_Total' 'Memory;PercentMemoryUsed' 'LogicalDisk;% Free Space' 'LogicalDisk;% Idle Time'"
-                                              }
-                                      };
-
-                    if (filter.IsNotNull())
+                    new FsDbPerformanceFilter
                     {
-                        filters.Add(filter);
+                        ObjectName =
+                            "'Processor.*;% Processor Time;_Total' 'Memory;PercentMemoryUsed' 'LogicalDisk;% Free Space' 'LogicalDisk;% Idle Time'"
                     }
+                };
 
-                    var perfView = fsDbRepo
+                if (filter.IsNotNull())
+                {
+                    filters.Add(filter);
+                }
+
+                var perfView = fsDbRepo
                     .GetFsPerformanceViews(filters);
-                    if (!perfView.Any())
-                    {
-                        dataItem.Value = new TopNAnalysisView();
-
-                        return this.Response.AsJson(dataItem, HttpStatusCode.Accepted);
-                    }
-
-                    //requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
-
-                    var topNAnalysis = cacheMemory.GetOrSet(
-                        () => perfView.ToFpgPerformanceFormat(requestConfig),
-                        this.GetType().FullName + filters.ToJsonNullIgnore(),
-                        TimeSpan.FromSeconds(10));
-
-                    //topNAnalysis.TopNArray.AsQueryable()
-                    //    .ApplySort(requestConfig.Sort);
-
-                    var totalCount = topNAnalysis.TotalCount;
-
-                    dataItem.TimeStamp = topNAnalysis.LastUpdateTime;
-
-                    dataItem.Value = topNAnalysis;
-
-                    return Negotiate
-                        .WithView("index")
-                        .WithModel(dataItem.Value)
-                        .OrPartial(dataItem)
-                        .WithHeader("X-Pagination",
-                            this.BindTo(new Dictionary<string, string>())
-                                .GetPaginationHeader(Request.Url, requestConfig, totalCount)
-                        );
-
-                    
-                };
-
-            this.Get["/winrt"] = _ =>
+                if (!perfView.Any())
                 {
-                    FsDbPerformanceFilter filter = this.Bind<FsDbPerformanceFilter>();
-                    ApiRequestConfig requestConfig = this.Bind<ApiRequestConfig>();
+                    dataItem.Value = new TopNAnalysisView();
 
-                    var dataItem = new StatusDataItem();
-                    requestConfig.Sort = requestConfig.Sort ?? "alertstate,-modificationTime";
-                    var filters = new List<FsDbPerformanceFilter>
-                                      {
-                                          new FsDbPerformanceFilter
-                                              {
-                                                  MonitorName =
-                                                      "WINRT.*Availability"
-                                              }
-                                      };
+                    return Response.AsJson(dataItem, HttpStatusCode.Accepted);
+                }
 
-                    if (filter.IsNotNull())
+                //requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
+
+                var topNAnalysis = fsDbRepo.CacheData.GetOrSet(
+                    () => perfView.ToFpgPerformanceFormat(requestConfig),
+                    GetType().FullName + filters.ToJsonNullIgnore(),
+                    TimeSpan.FromSeconds(10));
+
+                //topNAnalysis.TopNArray.AsQueryable()
+                //    .ApplySort(requestConfig.Sort);
+
+                var totalCount = topNAnalysis.TotalCount;
+
+                dataItem.TimeStamp = topNAnalysis.LastUpdateTime;
+
+                dataItem.Value = topNAnalysis;
+
+                return Negotiate
+                    .WithView("index")
+                    .WithModel(dataItem.Value)
+                    .OrPartial(dataItem)
+                    .WithHeader("X-Pagination",
+                        this.BindTo(new Dictionary<string, string>())
+                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                    );
+            };
+
+            Get["/winrt"] = _ =>
+            {
+                var filter = this.Bind<FsDbPerformanceFilter>();
+                var requestConfig = this.Bind<ApiRequestConfig>();
+
+                var dataItem = new StatusDataItem();
+                requestConfig.Sort = requestConfig.Sort ?? "alertstate,-modificationTime";
+                var filters = new List<FsDbPerformanceFilter>
+                {
+                    new FsDbPerformanceFilter
                     {
-                        filters.Add(filter);
+                        MonitorName =
+                            "WINRT.*Availability"
                     }
-                    var perfView = fsDbRepo.GetFsPerformanceViews(filters).ApplySort(requestConfig.Sort);
-                    if (!perfView.Any())
-                    {
-                        dataItem.Value = new TopNAnalysisView();
-
-                        return this.Response.AsJson(dataItem, HttpStatusCode.Accepted);
-                    }
-
-                    requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
-
-                    var topNAnalysis = cacheMemory.GetOrSet(
-                        () => perfView.ToWinRtDataTableFormat(requestConfig),
-                        this.GetType().FullName + filters.ToJsonNullIgnore(),
-                        TimeSpan.FromSeconds(10));
-
-                    //topNAnalysis.TopNArray.ApplySort(requestConfig.Sort);
-
-                    var totalCount = topNAnalysis.TotalCount;
-
-                    if (requestConfig.Fields.IsNotNull())
-                    {
-                        topNAnalysis.TopNArray =
-                            topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                                .Take(requestConfig.PageSize)
-                                .DataShapedObject(requestConfig.Fields);
-                    }
-                    else
-                    {
-                        topNAnalysis.TopNArray =
-                            topNAnalysis.TopNArray.Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                                .Take(requestConfig.PageSize)
-                                .DataShapedObject();
-                    }
-
-                    dataItem.TimeStamp = topNAnalysis.LastUpdateTime;
-
-                    dataItem.Value = topNAnalysis;
-
-                    return Negotiate
-                        .WithView("index")
-                        .WithModel(dataItem.Value)
-                        .OrPartial(dataItem)
-                        .WithHeader("X-Pagination",
-                            this.BindTo(new Dictionary<string, string>())
-                                .GetPaginationHeader(Request.Url, requestConfig, totalCount)
-                        );
-                    
                 };
+
+                if (filter.IsNotNull())
+                {
+                    filters.Add(filter);
+                }
+                var perfView = fsDbRepo.GetFsPerformanceViews(filters).ApplySort(requestConfig.Sort);
+                if (!perfView.Any())
+                {
+                    dataItem.Value = new TopNAnalysisView();
+
+                    return Response.AsJson(dataItem, HttpStatusCode.Accepted);
+                }
+
+                requestConfig = requestConfig.ApplyColorSchema(webAppRepo);
+
+                var topNAnalysis = fsDbRepo.CacheData.GetOrSet(
+                    () => perfView.ToWinRtDataTableFormat(requestConfig),
+                    GetType().FullName + filters.ToJsonNullIgnore(),
+                    TimeSpan.FromSeconds(10));
+
+                //topNAnalysis.TopNArray.ApplySort(requestConfig.Sort);
+
+                var totalCount = topNAnalysis.TotalCount;
+
+                if (requestConfig.Fields.IsNotNull())
+                {
+                    topNAnalysis.TopNArray =
+                        topNAnalysis.TopNArray.Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .DataShapedObject(requestConfig.Fields);
+                }
+                else
+                {
+                    topNAnalysis.TopNArray =
+                        topNAnalysis.TopNArray.Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                            .Take(requestConfig.PageSize)
+                            .DataShapedObject();
+                }
+
+                dataItem.TimeStamp = topNAnalysis.LastUpdateTime;
+
+                dataItem.Value = topNAnalysis;
+
+                return Negotiate
+                    .WithView("index")
+                    .WithModel(dataItem.Value)
+                    .OrPartial(dataItem)
+                    .WithHeader("X-Pagination",
+                        this.BindTo(new Dictionary<string, string>())
+                            .GetPaginationHeader(Request.Url, requestConfig, totalCount)
+                    );
+            };
         }
     }
 }

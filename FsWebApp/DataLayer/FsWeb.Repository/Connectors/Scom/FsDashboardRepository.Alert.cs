@@ -112,7 +112,7 @@ namespace FsWeb.Repository
                             _webAppRepo.UpdateAllConfigurationInMemory(config);
                             Logger.Debug(
                                 $"UpdateScomAlertSqLite: {config.ConfigId()} Return {fsData.Count} cacheUntil: {config.CacheStatusTime}");
-                            repo.Dispose(); 
+                            repo.Dispose();
                             return fsData;
                         }
                         config.NumberOfAlert = 0;

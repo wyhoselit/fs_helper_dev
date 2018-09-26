@@ -46,15 +46,15 @@
     <Reference Include="Foreshow.Helper.Repository">
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.Repository.dll</HintPath>
     </Reference>
-    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+    <Reference Include="log4net">
       <HintPath>..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
       <Private>True</Private>
     </Reference>
-    <Reference Include="MySql.Data.Entity.EF6, Version=6.9.9.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL">
+    <Reference Include="MySql.Data.Entity.EF6">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.Entity.EF6.dll</HintPath>
     </Reference>
-    <Reference Include="Nancy, Version=1.4.4.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="Nancy">
       <HintPath>..\..\packages\Nancy.1.4.4\lib\net40\Nancy.dll</HintPath>
       <Private>True</Private>
     </Reference>
@@ -112,32 +112,32 @@
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>xcopy /d /Q /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
-xcopy /d /Q /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
-xcopy /d /Q /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+    <PostBuildEvent>xcopy /F /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /F /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /F /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
 
-xcopy /d /Q /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\" 
+xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\" 
 
 md "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
-echo move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
+echo move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\"
 md "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\Plugins\"
 
-move "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\Plugins\"
+move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm\Plugins\"
 
-xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
-
-
-xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Zabbix" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
-
-xcopy /d /Q /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
+xcopy /F /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
 
 
-move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
-move "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
+xcopy /F /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Zabbix" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)\..\Release.Packages\FsWebApp.Twm" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp"
+
+
+move /Y "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.pdb" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
+move /Y "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.xml" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\FsLibs\"
 
 del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp.TWM\InstallPackage\FsWebApp\*.dll"
 

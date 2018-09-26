@@ -147,7 +147,7 @@
     <Error Condition="!Exists('$(SolutionDir)\.nuget\NuGet.targets')" Text="$([System.String]::Format('$(ErrorText)', '$(SolutionDir)\.nuget\NuGet.targets'))" />
   </Target>
   <PropertyGroup>
-    <PostBuildEvent>xcopy  /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite" 
+    <PostBuildEvent>xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite" 
 
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsLibs.Repo.SQLite\*.xml"

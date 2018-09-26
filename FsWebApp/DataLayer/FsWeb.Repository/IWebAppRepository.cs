@@ -1,12 +1,12 @@
 ﻿using System.Collections.Generic;
+using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsWeb.Models;
 
 namespace FsWeb.Repository
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -14,6 +14,7 @@ namespace FsWeb.Repository
     {
         WebAppRepositoryConfig Configuration { get; }
         List<FsMenu> SideMenus { get; }
+        ICache CacheData { get; }
         List<WebAppRepositoryConfig> GetAllRepositoryConfigs();
         WebAppRepositoryConfig GetRepositoryConfig();
         OperationStatus SaveWebAppRepositoryConfig(WebAppRepositoryConfig webAppConfig);

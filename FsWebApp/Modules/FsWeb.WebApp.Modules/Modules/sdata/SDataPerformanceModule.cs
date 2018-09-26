@@ -27,8 +27,6 @@ namespace FsWeb.WebApp.Modules
         private static bool _menuAdded;
         public dynamic Model = new ExpandoObject();
 
-        private static readonly ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
-
         static SDataPerformanceModule()
         {
             _menuAdded = false;
@@ -63,7 +61,7 @@ namespace FsWeb.WebApp.Modules
                         var dataItem = new StatusDataItem();
                         requestConfig.Sort = requestConfig.Sort ?? "-value,-modificationTime,healthState";
 
-                        var perfView = _cacheData.GetOrSet(
+                        var perfView = fsDbRepo.CacheData.GetOrSet(
                             () =>
                             {
                                 return fsDbRepo
@@ -146,7 +144,7 @@ namespace FsWeb.WebApp.Modules
 
                         requestConfig = requestConfig
                             .ApplyColorSchema(webAppRepo);
-                        var analysisView = _cacheData.GetOrSet(
+                        var analysisView = fsDbRepo.CacheData.GetOrSet(
                             () =>
                             {
                                 return fsDbRepo
@@ -220,7 +218,7 @@ namespace FsWeb.WebApp.Modules
                             dataItem.Value = requestConfig.Title;
                             return Response.AsJson(dataItem);
                         }
-                        var analysisView = _cacheData.GetOrSet(
+                        var analysisView = fsDbRepo.CacheData.GetOrSet(
                             () =>
                             {
                                 return fsDbRepo

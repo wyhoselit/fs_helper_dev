@@ -45,7 +45,7 @@ namespace FSHelper.Nagios.Repository
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
+        private ICache _cacheData;
 
         /// <summary>
         ///     The _sql lite cache.
@@ -54,6 +54,9 @@ namespace FSHelper.Nagios.Repository
 
         private bool _dataChanged;
 
+        public NagiosRepository(NagiosConfiguration config)
+            :this(config, new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache"),null)
+        { }
         /// <summary>
         ///     Initializes a new instance of the <see cref="NagiosRepository" /> class.
         /// </summary>
@@ -62,19 +65,21 @@ namespace FSHelper.Nagios.Repository
         /// </param>
         /// <exception cref="ArgumentException">
         /// </exception>
-        public NagiosRepository(NagiosConfiguration nagiosConfiguration)
+        public NagiosRepository(NagiosConfiguration nagiosConfiguration, ICache memCache, ISqLiteCacheRepository sqLiteCache)
         {
             if (nagiosConfiguration.IsNull())
             {
                 Logger.Error("NagiosRepository: configuration is null.");
                 throw new ArgumentException("Configuration is not defined.");
             }
+            _cacheData = memCache ?? new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
 
             _nagiosConfiguration = nagiosConfiguration;
             DataContext.ChangeConnectionString(_nagiosConfiguration.Mysql.ToConnectionString());
             //Logger.Debug("Renew NagiosRepository. NagiosConfiguration.".Add(_nagiosConfiguration.ToJsonNullIgnore()));
 
-            _sqLiteCache = new SqLiteCacheRepository(_nagiosConfiguration.NagiosCachePath);
+            _sqLiteCache = sqLiteCache ??  new SqLiteCacheRepository(_nagiosConfiguration.NagiosCachePath);
+
             _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = _nagiosConfiguration.CacheDatabaseTime;
             DataContext.ChangeConnectionString(_nagiosConfiguration.Mysql.ToConnectionString());
             _nagiosConfiguration.PropertyChanged += _nagiosConfiguration_PropertyChanged;

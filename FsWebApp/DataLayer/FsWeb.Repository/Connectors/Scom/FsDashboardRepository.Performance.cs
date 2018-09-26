@@ -7,6 +7,7 @@ using Foreshow.Helper;
 using FsDashboard.Model;
 using FsWeb.Models;
 using FsWeb.Repository.Scom.Helpers;
+using FSHelper.Repo.SqLite;
 using FSHelper.Scom.Model;
 using FSHelper.Scom.Repository;
 
@@ -17,6 +18,7 @@ namespace FsWeb.Repository
         private readonly ConcurrentDictionary<string, bool> _scomPerfRunning =
             new ConcurrentDictionary<string, bool>();
 
+        private ISqLiteCacheRepository _scomSqliteCache = new SqLiteCacheRepository();
         public async Task<FsDbPerformanceList> GetAllScomPerformanceAsync()
         {
             //var perfList = new FsDbPerformanceList();

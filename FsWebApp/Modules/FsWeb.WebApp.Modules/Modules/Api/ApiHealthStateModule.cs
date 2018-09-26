@@ -19,7 +19,6 @@ namespace FsWeb.WebApp.Modules.Api
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private static bool _menuAdded;
-        private static readonly InMemoryCache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
         private readonly TimeSpan _cacheTime = TimeSpan.FromSeconds(30);
 
         static ApiHealthStateModule()
@@ -48,7 +47,7 @@ namespace FsWeb.WebApp.Modules.Api
 
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
 
-                var sViews = _cacheData.GetOrSet(() =>
+                var sViews = fsDbRepo.CacheData.GetOrSet(() =>
                 {
                     return fsDbRepo.GetFsHealthStateViews(filter);
                 },
@@ -115,7 +114,7 @@ namespace FsWeb.WebApp.Modules.Api
 
                 //http://stackoverflow.com/questions/19540674/linq-group-by-query-using-reflected-property-name
 
-                var sView = _cacheData.GetOrSet(() =>
+                var sView = fsDbRepo.CacheData.GetOrSet(() =>
                 {
                     return fsDbRepo.GetFsHealthStateViews(filter);
                 },
@@ -179,7 +178,7 @@ namespace FsWeb.WebApp.Modules.Api
                 try
                 {
 
-                    var resultList = _cacheData.GetOrSet(() =>
+                    var resultList = fsDbRepo.CacheData.GetOrSet(() =>
                     {
                         return fsDbRepo.GetFsHealthStateViews(filter);
                     },

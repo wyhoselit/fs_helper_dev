@@ -72,6 +72,6 @@ namespace Foreshow.Helper
 
         string GetCacheKey(object dependsOn);
         void Dispose();
-
+        ConcurrentDictionary<string, Lazy<object>> GetAllRuntimeData { get; }
     }
 }

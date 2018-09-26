@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
@@ -26,5 +27,6 @@ namespace FsWeb.Repository
         ///     Gets the configuration.
         /// </summary>
         DashboardConfiguration Configuration { get; }
+        ICache CacheData { get; }
     }
 }

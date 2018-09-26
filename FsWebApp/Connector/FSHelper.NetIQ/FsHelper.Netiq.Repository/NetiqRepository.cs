@@ -27,7 +27,7 @@ namespace FsHelper.Netiq.Repository
 
 
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
+        private ICache _cacheData;
         private readonly TimeSpan _cacheTimeSpan;
 
         #region RepoInit
@@ -36,8 +36,11 @@ namespace FsHelper.Netiq.Repository
             : this(new NetiqConfiguration())
         {
         }
-
         public NetiqRepository(NetiqConfiguration config)
+            : this(config, new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache"))
+        {
+        }
+        public NetiqRepository(NetiqConfiguration config, ICache memCache)
         {
             if (config.IsNull())
             {
@@ -45,6 +48,7 @@ namespace FsHelper.Netiq.Repository
                 _repoOperationStatus.Add("config is null", new ArgumentNullException("Config not defined"));
                 throw new ArgumentNullException("Config not defined");
             }
+            _cacheData = memCache ?? new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
 
             _cacheTimeSpan = TimeSpan.FromSeconds(5);
 

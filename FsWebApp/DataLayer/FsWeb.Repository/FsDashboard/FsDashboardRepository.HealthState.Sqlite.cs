@@ -12,7 +12,7 @@ namespace FsWeb.Repository
     {
         private readonly SemaphoreSlim semaphoreSlimHealthState = new SemaphoreSlim(1);
         //private FsDbHealthStateList _lastFsDbHealthStateList = new FsDbHealthStateList();
-        private static readonly InMemoryCache fsHealthStateCache = new InMemoryCache("FsHealthStateCache");
+        private static readonly ICache fsHealthStateCache = new InMemoryCache("FsHealthStateCache");
 
 
         public async Task<FsDbHealthStateList> GetFsDbHealthStateAsync(CancellationToken ct)

@@ -9,6 +9,7 @@ using FsWeb.Models;
 using FsWeb.Repository.Nagios.Helpers;
 using FSHelper.Nagios.Model;
 using FSHelper.Nagios.Repository;
+using FSHelper.Repo.SqLite;
 
 namespace FsWeb.Repository
 {
@@ -17,6 +18,8 @@ namespace FsWeb.Repository
 
         private readonly ConcurrentDictionary<string, bool> _nagiosHealthRunning =
             new ConcurrentDictionary<string, bool>();
+
+        private ISqLiteCacheRepository _nagiosSqliteCache = new SqLiteCacheRepository();
         public async Task<FsDbHealthStateList> GetAllNagiosHealthStateAsync()
         {
             //https://stackoverflow.com/questions/8001748/parallel-foreach-with-adding-to-list

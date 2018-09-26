@@ -18,7 +18,7 @@ namespace FsHelper.Zabbix.Repository
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
+        private ICache _cacheData;
 
         private OperationStatus _repoOperationStatus = new OperationStatus { Status = true };
 
@@ -27,17 +27,22 @@ namespace FsHelper.Zabbix.Repository
         private readonly ZabbixConfiguration _zabbixConfiguration;
         private bool disposed = false;
         public ZabbixRepository(ZabbixConfiguration config)
+            : this(config, new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache"))
+        {
+            
+        }
+        public ZabbixRepository(ZabbixConfiguration config, ICache memCache)
         {
             if (config.IsNull())
             {
                 Logger.Error("ZabbixRepository: configuration is null.");
                 throw new ArgumentException("Configuration is not defined.");
             }
+            _cacheData = memCache ?? new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
             _zabbixConfiguration = config;
             DataContext.ChangeConnectionString(_zabbixConfiguration.Mysql.ToConnectionString());
             _zabbixConfiguration.PropertyChanged += _zabbixConfiguration_PropertyChanged;
         }
-
         /// <summary>
         ///     Gets the get sql connection string.
         /// </summary>

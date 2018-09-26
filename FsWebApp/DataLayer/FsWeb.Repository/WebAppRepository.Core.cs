@@ -19,10 +19,13 @@ namespace FsWeb.Repository
     public partial class WebAppRepository : RepositoryBase<WebAppDbContext>, IWebAppRepository
     {
         private static readonly object CacheLockObject = new object();
-        private static ReaderWriterLockSlim ReaderWriterLock = new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
 
+        private static readonly ReaderWriterLockSlim ReaderWriterLock =
+            new ReaderWriterLockSlim(LockRecursionPolicy.SupportsRecursion);
 
-        private static readonly InMemoryCache cacheMemory = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name?? "DefaultCache");
+        private static readonly ICache _cacheData =
+            new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
+
         private static WebAppRepositoryConfig _configuration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly IAmbientDbContextLocator _ambientDbContextLocator;
@@ -63,7 +66,8 @@ namespace FsWeb.Repository
             //_scomConfiguration.PropertyChanged += _scomConfiguration_PropertyChanged;
             _configuration.PropertyChanged += _configuration_PropertyChanged;
 
-            Logger.Debug($"WebAppRepository: cacheMemory={MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache"}");
+            Logger.Debug(
+                $"WebAppRepository: cacheMemory={MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache"}");
             //Default current Version
             //DataContext.SchemaInfoes.Add(
             //    new SchemaInfo { Version = WebAppContextHelper.RequiredDatabaseVersion });
@@ -77,11 +81,11 @@ namespace FsWeb.Repository
 
         private void DbMigrate()
         {
-            bool isbreaked = false;
+            var isbreaked = false;
             try
             {
                 ReaderWriterLock.EnterWriteLock();
-                if(ReaderWriterLock.WaitingReadCount > 0)
+                if (ReaderWriterLock.WaitingReadCount > 0)
                 {
                     isbreaked = true;
                     Logger.Debug($"DbMigrate: Waiting Read{ReaderWriterLock.WaitingReadCount}");
@@ -98,10 +102,10 @@ namespace FsWeb.Repository
                         currentVersion = schemaInfo.Select(x => x.Version).Max();
 
                         //Logger.Debug($"DbMigrate: currentVersion: {currentVersion}");
-
                     }
                     var sqliteHelper = new WebAppContextHelper();
-                    Logger.Debug($"Required Database Version: {WebAppContextHelper.RequiredDatabaseVersion} vs current version {currentVersion}");
+                    Logger.Debug(
+                        $"Required Database Version: {WebAppContextHelper.RequiredDatabaseVersion} vs current version {currentVersion}");
                     while (currentVersion < WebAppContextHelper.RequiredDatabaseVersion)
                     {
                         Logger.DebugFormat("DbMigrate: Run current Ver: {0}", currentVersion);
@@ -118,7 +122,7 @@ namespace FsWeb.Repository
                                 Logger.Warn("DbMigrate: Run Migration: Error", exp);
                             }
                         }
-                        DataContext.SchemaInfoes.Add(new SchemaInfo { Version = currentVersion });
+                        DataContext.SchemaInfoes.Add(new SchemaInfo {Version = currentVersion});
                         DataContext.SaveChanges();
                         //SaveDbChanges().RecordsAffected;
                     }
@@ -129,7 +133,7 @@ namespace FsWeb.Repository
             }
             catch (Exception ex)
             {
-                Logger.Error($"DbMigrate: Error",ex);
+                Logger.Error($"DbMigrate: Error", ex);
             }
             finally
             {
@@ -141,24 +145,22 @@ namespace FsWeb.Repository
                 Thread.Sleep(10);
                 DbMigrate();
             }
-
         }
 
         public OperationStatus SaveDbChanges(bool submitChanges = true)
         {
-            var opStatus = new OperationStatus { Status = true };
-            bool isbreaked = false;
+            var opStatus = new OperationStatus {Status = true};
+            var isbreaked = false;
             try
             {
                 ReaderWriterLock.EnterWriteLock();
-                if(ReaderWriterLock.WaitingReadCount > 0)
+                if (ReaderWriterLock.WaitingReadCount > 0)
                 {
                     isbreaked = true;
                     Logger.Debug($"SaveDbChanges: Waiting Read{ReaderWriterLock.WaitingReadCount}");
                 }
                 else
                 {
-
                     if (null != DataContext && ConnectionState.Closed != DataContext.Database.Connection.State)
                     {
                         //if (DataContext.Database.Connection.State.HasFlag(ConnectionState.Open))
@@ -170,7 +172,7 @@ namespace FsWeb.Repository
                         //    opStatus.Status = false;
                         //    opStatus.Message = "Db Connection not open";
                         //}
-                        if (true == submitChanges)
+                        if (submitChanges)
                         {
                             opStatus.RecordsAffected = DataContext.SaveChanges();
                         }
@@ -180,7 +182,6 @@ namespace FsWeb.Repository
 
                     return opStatus;
                 }
-                
             }
             catch (Exception exp)
             {
@@ -199,10 +200,11 @@ namespace FsWeb.Repository
                 SaveDbChanges(submitChanges);
             }
             return opStatus;
-
         }
 
         public WebAppRepositoryConfig Configuration => _configuration;
+
+        public ICache CacheData => _cacheData;
 
         public static SQLiteConnection GetSqLiteConnection
         {
@@ -224,7 +226,7 @@ namespace FsWeb.Repository
                 };
                 builder.Add("cache", "shared");
                 Logger.Debug($"GetSqLiteConnection: {builder.ConnectionString}");
-               return new SQLiteConnection
+                return new SQLiteConnection
                 {
                     ////http://stackoverflow.com/questions/19111064/cannot-use-sqlite-wal-mode
                     /// https://www.sqlite.org/wal.html
@@ -234,7 +236,7 @@ namespace FsWeb.Repository
                     /// pretty complicated queries or push thousands requests per sec
                     
                     ConnectionString = builder
-                    .ConnectionString
+                        .ConnectionString
                 };
             }
         }

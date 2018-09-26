@@ -50,7 +50,7 @@ namespace FsWeb.Repository
                     //update version.
                     config["version"] = WebAppRepository.Version.ToString();
 
-                    cacheMemory.GetOrUpdateRuntimeData(() => config, "FsDashboardConfig");
+                    _cacheData.GetOrUpdateRuntimeData(() => config, "FsDashboardConfig");
 
                     opStatus.Message = "FsDashboardConfig Update;";
                     return config;
@@ -76,7 +76,7 @@ namespace FsWeb.Repository
         {
             try
             {
-                var fsDashboardConfig = cacheMemory.GetOrSetRuntimeData(GetFsDashboardConfigFromSqLite, "FsDashboardConfig");
+                var fsDashboardConfig = _cacheData.GetOrSetRuntimeData(GetFsDashboardConfigFromSqLite, "FsDashboardConfig");
                 //cacheMemory.GetRuntimeData <Dictionary<string, string> > ("FsDashboardConfig");
 
                 if (fsDashboardConfig.IsNotNull() && fsDashboardConfig.Any())
@@ -213,7 +213,7 @@ namespace FsWeb.Repository
                     //update version.
                     config["version"] = WebAppRepository.Version.ToString();
 
-                    cacheMemory.GetOrUpdateRuntimeData(() => config, "FsDashboardConfig");
+                    _cacheData.GetOrUpdateRuntimeData(() => config, "FsDashboardConfig");
 
                     opStatus.Message = "FsDashboardConfig Update;";
                     return opStatus;

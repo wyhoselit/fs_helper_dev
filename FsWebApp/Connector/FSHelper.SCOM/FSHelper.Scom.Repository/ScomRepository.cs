@@ -24,7 +24,7 @@ namespace FSHelper.Scom.Repository
         /// <summary>
         ///     The _cache data.
         /// </summary>
-        private ICache _cacheData = new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
+        private ICache _cacheData ;
 
         /// <summary>
         ///     The _sql lite cache.
@@ -37,8 +37,12 @@ namespace FSHelper.Scom.Repository
             : this(new ScomConfiguration())
         {
         }
-
         public ScomRepository(ScomConfiguration scomConfiguration)
+            :this(scomConfiguration, new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache"), null)
+        {
+            
+        }
+        public ScomRepository(ScomConfiguration scomConfiguration, ICache memCache, ISqLiteCacheRepository sqlCache)
         {
             if (scomConfiguration.IsNull())
             {
@@ -46,13 +50,13 @@ namespace FSHelper.Scom.Repository
                 throw new ArgumentException("Configuration not defined");
             }
             //http://stackoverflow.com/questions/926656/entity-framework-with-nolock
-
+            _cacheData = memCache ?? new InMemoryCache(MethodBase.GetCurrentMethod().DeclaringType?.Name ?? "DefaultCache");
             _cacheTimeSpan = TimeSpan.FromSeconds(5);
             ScomConfiguration = scomConfiguration;
 
             DataContext.ChangeDatabase(ScomConfiguration.ScomDb);
 
-            _sqLiteCache = new SqLiteCacheRepository(ScomConfiguration.ScomCachePath);
+            _sqLiteCache = sqlCache ?? new SqLiteCacheRepository(ScomConfiguration.ScomCachePath);
             _sqLiteCache.SqLiteConfiguration.CacheDbTimeSpan = ScomConfiguration.CacheDatabaseTime;
 
 
