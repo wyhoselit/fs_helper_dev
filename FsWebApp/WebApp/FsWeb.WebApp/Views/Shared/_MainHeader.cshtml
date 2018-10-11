@@ -1,37 +1,71 @@
-﻿@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
+﻿@section Scripts {
+    <script src="/scripts/fsdashboard/app-fsDashboard.js"></script>
+}
+        <!-- /.messages-menu -->
+        <!-- Notifications Menu -->
+        <li class="dropdown notifications-menu"  ng-app="app.fsConnector" ng-controller="fsConnector as vm">
+            <!-- Menu toggle button -->
+            <a href="" class="dropdown-toggle" data-toggle="dropdown">
+                <i class="fa fa-bell-o"></i>
+                <span class="label {{ (vm.fsConnector.stoppedConnectors > 0 || vm.totalErrors >0) ? 'label-danger' : 'label-success' }} ">{{vm.fsConnector.stoppedConnectors}}/{{vm.fsConnector.activeConnectors}}</span>
+           </a>
+            <ul class="dropdown-menu">
+
+                <div class="small-box {{ (vm.fsConnector.stoppedConnectors > 0 || vm.totalErrors >0) ? 'bg-red' : 'bg-green' }}">
+                    <!-- small box -->
+                    <div class="inner">
+                        <h4>Current: {{vm.fsConnector.currentDate | date:'MM/dd HH:mm:ss'}}</h4>
+                            
+                            <h4>Active Connectors: {{vm.fsConnector.activeConnectors}}</h4>
+                            <h4>Stopped Connectors: {{vm.fsConnector.stoppedConnectors}}</h4>
+                            <h4>Total Errors: {{vm.fsConnector.totalErrors}}</h4>
+
+                        <h4># of Cache: {{vm.cacheTotal | number }}</h4>
+                        <h4>
+                            Total Data: {{vm.fsConnector.totalDatas | number}}
+                        </h4>
+
+                    </div>
+                    <div class="icon">
+                        <i class="fa {{ (vm.fsConnector.stoppedConnectors > 0 || vm.fsConnector.totalErrors >0) ? 'fa-times-circle' : 'fa-check' }}"></i>
+                    </div>
+                    <span class="small-box-footer"><a href="/api/fsconnector#/" class="small-box-footer"><font color="white">Detail</font></a> </span>
+                </div>
+
+            </ul>
+        </li>
 
 
-   
 
-
-            <!-- Messages: style can be found in dropdown.less-->
-            
-            <!-- /.messages-menu -->
-            <!-- Notifications Menu -->
-            <li class="dropdown notifications-menu">
-                <!-- Menu toggle button -->
-                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                    <i class="fa fa-bell-o"></i>
-                    <span class="label label-warning">10</span>
-                </a>
-                <ul class="dropdown-menu">
-                    <li class="header">You have 10 notifications</li>
+                @*
+    <!-- Messages: style can be found in dropdown.less-->
+    <!-- /.messages-menu -->
+    <!-- Notifications Menu -->
+    <li class="dropdown notifications-menu">
+        <!-- Menu toggle button -->
+        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+            <i class="fa fa-bell-o"></i>
+            <span class="label label-warning">10</span>
+        </a>
+        <ul class="dropdown-menu">
+            <li class="header">You have 10 notifications</li>
+            <li>
+                <!-- Inner Menu: contains the notifications -->
+                <ul class="menu">
                     <li>
-                        <!-- Inner Menu: contains the notifications -->
-                        <ul class="menu">
-                            <li>
-                                <!-- start notification -->
-                                <a href="#">
-                                    <i class="fa fa-users text-aqua"></i> 5 new members joined today
-                                </a>
-                            </li>
-                            <!-- end notification -->
-                        </ul>
+                        <!-- start notification -->
+                        <a href="#">
+                            <i class="fa fa-users text-aqua"></i> 5 new members joined today
+                        </a>
                     </li>
-                    <li class="footer"><a href="#">View all</a></li>
+                    <!-- end notification -->
                 </ul>
             </li>
-            <!-- Tasks Menu -->
+            <li class="footer"><a href="#">View all</a></li>
+        </ul>
+    </li>
+                *@
+            @*<!-- Tasks Menu -->
             <li class="dropdown tasks-menu">
                 <!-- Menu Toggle Button -->
                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">
@@ -99,6 +133,6 @@
             <!-- Control Sidebar Toggle Button -->
             <li>
                 <a href="#" data-toggle="control-sidebar"><i class="fa fa-gears"></i></a>
-            </li>
+            </li>*@
 
 

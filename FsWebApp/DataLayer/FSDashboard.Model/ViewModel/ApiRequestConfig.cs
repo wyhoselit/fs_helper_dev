@@ -12,7 +12,7 @@ namespace FsDashboard.Model.ViewModel
         private string _infoColor;
         private string _maColor;
         private string _naColor;
-        private string _numFomart = "0.0000";
+        private string _numFomart = "0.00";
         private string _offLineColor;
         private string _onLineColor;
         private string _sort;
@@ -43,13 +43,13 @@ namespace FsDashboard.Model.ViewModel
         public string NumFormat
         {
             get { return _numFomart; }
-            set { _numFomart = value.UrlUnescape(); }
+            set { _numFomart = value; }
         }
 
         public string Formula
         {
             get { return _formula; }
-            set { _formula = value.UrlUnescape(); }
+            set { _formula = value; }
         }
 
         public double? LowValue { get; set; }

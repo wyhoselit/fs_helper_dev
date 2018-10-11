@@ -8,14 +8,12 @@ using Foreshow.Helper.Statistics;
 using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
 using log4net;
-using log4net.Repository.Hierarchy;
 
 namespace FsWeb.Repository.FsDashboard.HealthState
 {
     public static class FsDbhealthStateGroupExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
 
         /// <summary>
         ///     The _cache data.
@@ -34,23 +32,23 @@ namespace FsWeb.Repository.FsDashboard.HealthState
             try
             {
                 var group =
-                healthStateViews.GroupBy(g => new { g.HostAlias })
-                    .Select(
-                        g =>
-                            new FsGroupByView
-                            {
-                                GroupByName = g.Key.HostAlias,
-                                AlertState = (int?)g.Min(s => s.AlertState),
-                                AlertStateColor = g.OrderBy(o => o.AlertState).First().AlertStateColor,
-                                HealthState = (int?)g.Min(s => s.HealthState),
-                                HealthStateColor = g.OrderBy(o => o.HealthState).First().HealthStateColor,
-                                ModificationTime = g.Max(m => m.ModificationTime),
-                                TotalCount = g.Count(),
-                                InMaintenance = g.Any(s => s.InMaintenance != null && s.InMaintenance.Value),
-                                MaintenanceCount = g.Count(s => s.InMaintenance != null && s.InMaintenance.Value),
-                                HealthStateView = g.OrderBy(o => o.MonitorName).ToList()
-                            })
-                    .ToList();
+                    healthStateViews.GroupBy(g => new {g.HostAlias})
+                        .Select(
+                            g =>
+                                new FsGroupByView
+                                {
+                                    GroupByName = g.Key.HostAlias,
+                                    AlertState = (int?) g.Min(s => s.AlertState),
+                                    AlertStateColor = g.OrderBy(o => o.AlertState).First().AlertStateColor,
+                                    HealthState = (int?) g.Min(s => s.HealthState),
+                                    HealthStateColor = g.OrderBy(o => o.HealthState).First().HealthStateColor,
+                                    ModificationTime = g.Max(m => m.ModificationTime),
+                                    TotalCount = g.Count(),
+                                    InMaintenance = g.Any(s => s.InMaintenance != null && s.InMaintenance.Value),
+                                    MaintenanceCount = g.Count(s => s.InMaintenance != null && s.InMaintenance.Value),
+                                    HealthStateView = g.OrderBy(o => o.MonitorName).ToList()
+                                })
+                        .ToList();
                 return group;
             }
             catch (Exception exp)

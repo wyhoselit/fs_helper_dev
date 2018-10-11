@@ -125,7 +125,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 {
                 }
                 filter.ObjectName = "Memory_usage@v[14] Physical_memory@v[14]";
-
+                filter.SourceConnector = "NagiosRepo";
 
                 var dataItem = new StatusDataItem();
                 var requestConfig = new ApiRequestConfig();
@@ -206,7 +206,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 {
                 }
                 filter.DisplayName = "Disk.Usage.*@v[14]";
-
+                filter.SourceConnector = "NagiosRepo";
 
                 var dataItem = new StatusDataItem();
 
@@ -304,7 +304,7 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 {
                 }
                 filter.MonitorName = "url";
-
+                filter.SourceConnector = "NagiosRepo";
                 var dataItem = new StatusDataItem();
 
                 var requestConfig = new ApiRequestConfig();
@@ -361,14 +361,15 @@ namespace FsWeb.WebApp.Modules.TstarTel.sdata
                 var filter = this.Bind<FsDbHealthStateFilter>();
 
 
-                filter.MonitorName = filter.MonitorName.IsEmpty() ? "url j sql" : filter.MonitorName;
+                filter.MonitorName = filter.MonitorName.IsEmpty() ? "url java sql" : filter.MonitorName;
                 //filter.TopGroup = filter.TopGroup.IsEmpty()? "estore": filter.TopGroup;
+                filter.SourceConnector = "NagiosRepo";
 
                 var dataItem = new StatusDataItem();
 
                 var requestConfig = this.Bind<ApiRequestConfig>();
                 requestConfig.Sort = requestConfig.Sort ?? "healthState,-modificationTime";
-
+                
                 requestConfig = requestConfig
                     .ApplyColorSchema(webAppRepo);
 

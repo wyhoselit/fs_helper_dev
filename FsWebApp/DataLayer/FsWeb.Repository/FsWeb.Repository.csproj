@@ -248,7 +248,7 @@
       <Name>FsHelper.Zabbix.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\FSDashboard.Model\FsDashboard.Model.csproj">
-      <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
+      <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>
     </ProjectReference>
     <ProjectReference Include="..\FsWeb.Models\FsWeb.Models.csproj">
