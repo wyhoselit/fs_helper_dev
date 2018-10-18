@@ -1,0 +1,51 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using CsvHelper;
+using CsvHelper.Configuration;
+using FsHelper.ExtraData.Model;
+using log4net;
+
+namespace FsHelper.ExtraData.Repository.Helper
+{
+    public static class CsvFormatHelper
+    {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static List<ExtraDataFormat> GetExtraDataFormat(this StreamReader reader)
+        {
+            var data = new List<ExtraDataFormat>();
+            try
+            {
+                if (reader != StreamReader.Null)
+                {
+//https://github.com/JoshClose/CsvHelper/blob/master/src/CsvHelper.Tests/CsvReaderTests.cs
+                    var csvConfig = new Configuration
+                    {
+                        HeaderValidated = null,
+                        MissingFieldFound = null
+                    };
+
+
+                    using (var csv = new CsvReader(reader, csvConfig))
+                    {
+                        //https://stackoverflow.com/questions/49521193/csvhelper-ignore-case-for-header-names
+                        // Ignore header case.
+                        csv.Configuration.PrepareHeaderForMatch = header => header.ToLower();
+                        data.AddRange(csv.GetRecords<ExtraDataFormat>().ToList());
+                    }
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"GetExtraDataFormat: Error", exp);
+                throw new Exception("GetExtraDataFormat: Error", exp);
+            }
+
+
+            return data;
+        }
+    }
+}
