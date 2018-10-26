@@ -9,7 +9,7 @@ namespace FsWeb.Repository.Configuration
     public class WebAppContextHelper
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        public static int RequiredDatabaseVersion = 5;
+        public static int RequiredDatabaseVersion = 6;
         //public static int DefaultDatabaseVersion = 3;
         //context.SchemaInfoes.AddOrUpdate update default version @ WebAppContextHelper.Seed
 
@@ -22,7 +22,16 @@ namespace FsWeb.Repository.Configuration
             MigrationVersion20161209();
             MigrationVersion20170417_Widget();
             MigrationVersionZabbix20180824();
+            MigrationVersionGeneralConfiguration20181012();
             RequiredDatabaseVersion = Migrations.Max(k => k.Key);
+        }
+
+        private void MigrationVersionGeneralConfiguration20181012()
+        {
+            IList<string> steps = new List<string>();
+            Logger.Debug("MigrationVersionGeneralConfiguration20181012: add steps");
+            steps.Add(@"CREATE TABLE ""GConnectorConfigs"" ([Id] INTEGER PRIMARY KEY, [Type] nvarchar, [Config] nvarchar, [Active] bit NOT NULL, [CollectPerformance] bit NOT NULL, [CollectHealthState] bit NOT NULL)");
+            Migrations.Add(6,steps);
         }
 
         private void MigrationVersionZabbix20180824()

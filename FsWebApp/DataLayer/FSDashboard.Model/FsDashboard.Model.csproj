@@ -108,6 +108,7 @@
     <Compile Include="ViewModel\FsConnectorInfo.cs" />
     <Compile Include="ViewModel\FsConnectorStateView.cs" />
     <Compile Include="ViewModel\FsDashboardQuery.cs" />
+    <Compile Include="ViewModel\FsExtraDataView.cs" />
     <Compile Include="ViewModel\FSGroupByView.cs" />
     <Compile Include="ViewModel\StatusDataItem.cs" />
     <Compile Include="ViewModel\StatusDataMappingFormat.cs" />

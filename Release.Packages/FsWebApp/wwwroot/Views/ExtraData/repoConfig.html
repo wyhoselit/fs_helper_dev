@@ -1,0 +1,118 @@
+﻿<div class="row">
+
+    <div class="col-xs-12">
+        <div class="box box-default box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">
+                                    Extra "csv" Data Setting<small>
+                    version: {{
+                 vm.repoConfig.version
+}}
+                </small>
+                </h3>
+                
+
+                    <div class="box-tools pull-right">
+                        <button type="button" class="btn btn-box-tool" data-widget="collapse">
+                            <i class="fa fa-minus"></i>
+                        </button>
+                    </div>
+                    <!-- /.box-tools -->
+                </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="display: block;">
+
+
+                <div class="col-lg-3 col-xs-6">
+                    <!-- small box -->
+                    <div class="small-box bg-aqua">
+                        <div class="inner">
+                            <h4>
+                                <a href="#"
+                                   editable-text="vm.repoConfig.cacheMinute"
+                                   
+                                   e-required
+                                   onaftersave="vm.updateConfig()">
+                                    {{ vm.repoConfig.cacheMinute || 'empty' }}
+                                </a>
+                            </h4>
+
+
+                            <p>Cache in Minutes: </p>
+                            <h4>
+                                    {{ vm.cacheTotal  }}
+                            </h4>
+
+
+                            <p># of Cache in MEM </p>
+
+                        </div>
+                        <div class="icon">
+                            <i class="fa fa-fw fa-bolt"></i>
+                        </div>
+                        <a href="" ng-click="vm.cleanCache()" class="small-box-footer">Clean MEM Cache <i class="fa fa-fw fa-recycle"></i></a>
+
+                    </div>
+                </div>
+                <div ng-controller="extraDataController">
+
+                    <div class="col-lg-6 col-xs-12">
+                        <table class="table table-responsive table-striped">
+                            <tr>
+                                <th>Active</th>
+                                <th>Extra csv Url/File</th>
+                                <th># of Data</th>
+                                <th># of Retry</th>
+                                <th>Update Time</th>
+                                <th>Error Message</th>
+                                <th>Edit</th>
+                            </tr>
+                            <tr ng-repeat="config in ApiSettings">
+                                <td>
+                                    <span editable-checkbox="config.active" e-name="active" e-title ="Active?" e-form="rowform" >
+                                        {{ config.active && "Active" || "Not Active" }}
+                                    </span>
+                                    
+                                </td>
+
+                                <td>
+                                    <!-- editable username (text with validation) -->
+                                    <span editable-text="config.config" e-name="config" e-title="csv Url/local file" e-form="rowform" >
+                                        <a href="{{config.config}}" target="_config" ng-show="config.config" e-required> {{ config.config || 'empty' }}</a>
+</span>
+                                </td>
+                                 <td>{{config.numberOfData}}</td>
+                                <td>{{config.numberOfRetry}}</td>
+                                <td>{{config.lastUpdateTime | date:'MM-dd HH:mm'}}</td>
+
+                                <td>{{config.exceptionMessage}}</td>
+                                <td style="white-space: nowrap">
+                                    <!-- form -->
+                                    <form editable-form name="rowform" onbeforesave="saveExtraData($data, config.id)" ng-show="rowform.$visible" class="form-buttons form-inline" shown="inserted == config">
+                                        <button type="submit" ng-disabled="rowform.$waiting" class="btn btn-primary">
+                                            save
+                                        </button>
+                                        <button type="button" ng-disabled="rowform.$waiting" ng-click="rowform.$cancel()" class="btn btn-default">
+                                            cancel
+                                        </button>
+                                    </form>
+                                    <div class="buttons" ng-show="!rowform.$visible">
+                                        <button class="btn btn-primary" ng-click="rowform.$show()">edit</button>
+                                        <button class="btn btn-danger" confirmed-click="removeExtraData(config)" ng-confirm-click="Would you like to delete this? " + config.dcmsUrl>del</button>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+                        </table>
+                        <button class="btn btn-info" ng-click="addExtraData()">Add extra csv </button>
+                    </div>
+
+                </div>
+                <!-- /.extraDataController-->
+                </div>
+            <!-- /.box-body -->
+        </div>
+    </div>
+</div>
+

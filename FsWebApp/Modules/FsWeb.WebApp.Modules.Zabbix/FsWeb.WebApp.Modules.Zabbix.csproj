@@ -74,6 +74,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="app.config" />
     <None Include="packages.config" />
     <None Include="Views\admin\config\zabbix\ZabbixAdmin\zabbixConfig.cshtml" />
   </ItemGroup>

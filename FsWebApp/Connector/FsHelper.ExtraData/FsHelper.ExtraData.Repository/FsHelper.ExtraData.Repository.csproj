@@ -58,7 +58,6 @@
     <Compile Include="Configuration\ExtraDataRepository.Configuration.cs" />
     <Compile Include="ExtraDataRepository.cs" />
     <Compile Include="Helper\CsvFormatHelper.cs" />
-    <Compile Include="Helper\UrlHelper.cs" />
     <Compile Include="IExtraDataRepository.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="CsvData\ExtraDataRepository.CsvData.cs" />

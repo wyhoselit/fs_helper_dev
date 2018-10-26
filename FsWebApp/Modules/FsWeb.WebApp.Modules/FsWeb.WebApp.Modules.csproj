@@ -114,6 +114,8 @@
     <Compile Include="Modules\Api\ApiPerformanceModule.cs" />
     <Compile Include="Modules\Api\ScomModule.cs" />
     <Compile Include="Modules\Api\SitescopeModule.cs" />
+    <Compile Include="Modules\ExtraData\ExtraDataAdminModule.cs" />
+    <Compile Include="Modules\ExtraData\ExtraDataModule.cs" />
     <Compile Include="Modules\sdata\SDataAlertModule.cs" />
     <Compile Include="Modules\sdata\SDataDebugModule.cs" />
     <Compile Include="Modules\sdata\SDataFsConnectorModule.cs" />
@@ -141,6 +143,9 @@
     <Content Include="wwwroot\Scripts\config\sitescope\FormController.js" />
     <Content Include="wwwroot\Scripts\config\sitescope\ManageController.js" />
     <Content Include="wwwroot\Scripts\config\webAppConfigController.js" />
+    <Content Include="wwwroot\Scripts\extradata\app-extradata.js" />
+    <Content Include="wwwroot\Scripts\extradata\extraDataController.js" />
+    <Content Include="wwwroot\Scripts\extradata\extraDataRepoConfig.js" />
     <Content Include="wwwroot\Scripts\FsConnectorConfigViewModel.js" />
     <Content Include="wwwroot\Scripts\fsConnector\app-fsConnector.js" />
     <Content Include="wwwroot\Scripts\fsConnector\fsConnector.js" />
@@ -156,6 +161,7 @@
     <Content Include="wwwroot\Views\FsDashboard\healthstateView.html" />
     <Content Include="wwwroot\Views\FsDashboard\partials\perfTable.html" />
     <Content Include="wwwroot\Views\FsDashboard\performanceView.html" />
+    <Content Include="wwwroot\Views\ExtraData\repoConfig.html" />
     <Content Include="wwwroot\Views\webappConfig\configView.html" />
     <Content Include="wwwroot\Views\webappConfig\nagiosManage.html" />
     <Content Include="wwwroot\Views\webappConfig\nagiosView.html" />
@@ -181,6 +187,7 @@
     <Content Include="wwwroot\Views\webappConfig\scomView.html" />
     <Content Include="wwwroot\Views\webappConfig\sitescopeManage.html" />
     <Content Include="wwwroot\Views\webappConfig\sitescopeView.html" />
+    <None Include="app.config" />
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
     <Content Include="Views\SDataPerformance\index.cshtml">
@@ -205,11 +212,18 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="wwwroot\FsConnector\Mappings\fsConnector.Mapping.csv" />
+    <Content Include="Views\ExtraData\index.cshtml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Modules\Connector\" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Connector\FsHelper.ExtraData\FsHelper.ExtraData.Repository\FsHelper.ExtraData.Repository.csproj">
+      <Project>{EB6A07FC-DF8A-408D-B454-7CA1E468B26B}</Project>
+      <Name>FsHelper.ExtraData.Repository</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
       <Project>{f4b358a4-13e3-483c-b772-01b8b64c0312}</Project>
       <Name>FsDashboard.Model</Name>

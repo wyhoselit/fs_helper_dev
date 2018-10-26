@@ -33,6 +33,8 @@ namespace FsWeb.Repository
 
         public DbSet<SitescopeConnectorConfiguration> SitescopeConnectorConfigurations { get; set; }
 
+        public DbSet<GeneralConnectorConfiguation> GeneralConnectorConfiguations { get; set; }
+
         public DbSet<NagiosFilter> NagiosFilters { get; set; }
         public DbSet<SchemaInfo> SchemaInfoes { get; set; }
 

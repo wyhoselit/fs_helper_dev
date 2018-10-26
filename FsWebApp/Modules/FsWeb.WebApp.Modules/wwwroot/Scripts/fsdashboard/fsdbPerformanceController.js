@@ -7,10 +7,10 @@
         .module("app")
         .controller("fsdbPerformanceController", fsdbPerformanceController);
 
-    fsdbPerformanceController.$inject = ["$http", "$filter", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", '$routeParams'];
+    fsdbPerformanceController.$inject = ["$window", "$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", '$routeParams'];
     //https://github.com/angular-ui/ui-router/wiki/URL-Routing#query-parameters
     //function fsdbController($location,$http) {
-    function fsdbPerformanceController($http, $filter, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
+    function fsdbPerformanceController($window, $http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
         /* jshint validthis:true */
         var vm = this;
         
@@ -379,7 +379,21 @@
 
             vm.tableParams.reload();
         };
+
+        vm.saveExtraData = function (params) {
+            console.log("saveExtraData");
+            //https://stackoverflow.com/questions/18665850/build-query-string-from-parameters-object
+            var extraUrl = "/extradata/performance.csv"
+            var query = {};
+            angular.extend(query, vm.Filter, vm.ApiConfig);
+
+            console.log($httpParamSerializerJQLike(query));
+            console.log($httpParamSerializer(query));
+            $window.open(extraUrl + "?" + $httpParamSerializerJQLike(query), '_extradata');
+            return false;
+        };
     }; //fsdbPerformanceController
+
 
     //app.directive('fixedTableHeaders', ['$timeout', function ($timeout) {
     //    return {

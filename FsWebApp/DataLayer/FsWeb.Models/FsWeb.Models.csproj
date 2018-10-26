@@ -69,6 +69,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FsMenu.cs" />
+    <Compile Include="GeneralConnectorConfiguation.cs" />
     <Compile Include="Menu.cs" />
     <Compile Include="MenuItemAttribute.cs" />
     <Compile Include="NetIQConnectorConfiguration.cs" />
@@ -93,6 +94,7 @@
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

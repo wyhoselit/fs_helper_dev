@@ -1,7 +1,7 @@
 ﻿using FsWeb.Repository;
 using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsWeb.Models;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -17,7 +17,7 @@ namespace FsWeb.Repository.Tests
         public void TestInitSetup()
         {
             var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            if (File.Exists(dbPath)) File.Delete(dbPath);
+            //if (File.Exists(dbPath)) File.Delete(dbPath);
             _webAppRepo = new WebAppRepository(dbPath);
         }
 
@@ -114,5 +114,7 @@ namespace FsWeb.Repository.Tests
 
             Console.WriteLine(connectorsInfo.ToJson());
         }
+        
+        
     }
 }

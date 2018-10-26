@@ -5,10 +5,10 @@
         .module("app")
         .controller("fsdbHealthStateController", fsdbHealthStateController);
 
-    fsdbHealthStateController.$inject = ["$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", "$routeParams"];
+    fsdbHealthStateController.$inject = ["$window", "$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", "$routeParams"];
 
     //function fsdbController($location,$http) {
-    function fsdbHealthStateController($http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
+    function fsdbHealthStateController($window,$http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
         /* jshint validthis:true */
         var vm = this;
         vm.title = "Foreshow Dashboard Health State Data";
@@ -451,5 +451,18 @@
 
             vm.tableParams.reload();
         };
+
+        vm.saveExtraData = function(params) {
+            console.log("saveExtraData");
+            //https://stackoverflow.com/questions/18665850/build-query-string-from-parameters-object
+            var extraUrl = "/extradata/healthstate.csv"
+            var query = {};
+            angular.extend(query, vm.Filter, vm.ApiConfig);
+
+            console.log($httpParamSerializerJQLike(query));
+            console.log($httpParamSerializer(query));
+            $window.open(extraUrl + "?" + $httpParamSerializerJQLike(query) , '_extradata');
+            return false;
+        }
     }; //fsdb Controller
 })();

@@ -101,9 +101,9 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="System.Drawing" />
-    <Reference Include="System.Linq.Dynamic">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\..\Release.Packages\FsLibs\System.Linq.Dynamic.dll</HintPath>
+    <Reference Include="System.Linq.Dynamic, Version=1.0.6132.35681, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\System.Linq.Dynamic.1.0.7\lib\net40\System.Linq.Dynamic.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.Xml.Linq" />
@@ -117,6 +117,10 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
+    <Compile Include="Connectors\ExtraData\FsDashboardRepository.ExtraData.cs" />
+    <Compile Include="FsDashboard\ExtraData\FsDashboardRepository.ExtraData.cs" />
+    <Compile Include="FsDashboard\ExtraData\FsDbExtraDataExtensions.cs" />
+    <Compile Include="Connectors\ExtraData\IFsDashboardRepository.ExtraData.cs" />
     <Compile Include="Connectors\Scom\FsDashboardRepository.Alert.cs" />
     <Compile Include="Connectors\Scom\Helpers\ScomAlertExtensions.cs" />
     <Compile Include="Connectors\Zabbix\FsDashboardRepository.HealthState.cs" />
@@ -124,12 +128,17 @@
     <Compile Include="Connectors\Zabbix\Helpers\ZabbixHealthStateExtensions.cs" />
     <Compile Include="Connectors\Zabbix\IWebAppRepository.Zabbix.cs" />
     <Compile Include="Connectors\Zabbix\WebAppRepository.Zabbix.cs" />
+    <Compile Include="Connectors\ExtraData\IWebAppRepository.ExtraDataConfig.cs" />
+    <Compile Include="Connectors\ExtraData\IWebAppRepository.ExtraDataConnector.cs" />
+    <Compile Include="Connectors\ExtraData\WebAppRepository.ExtraDataConfig.cs" />
+    <Compile Include="Connectors\ExtraData\WebAppRepository.ExtraDataConnector.cs" />
     <Compile Include="FsConnector\FsConnectorExtensions.cs" />
     <Compile Include="FsConnector\IWebAppRepository.FsConnector.cs" />
     <Compile Include="FsConnector\WebAppRepository.FsConnector.cs" />
     <Compile Include="FsDashboardRepository.cs" />
     <Compile Include="Connectors\FsDashboardRepository.Update.cs" />
     <Compile Include="FsDashboard\Alert\FsDbAlertExtensions.cs" />
+    <Compile Include="FsDashboard\ExtraData\IFsDashboardRepository.ExtraData.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.Alert.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.Alert.Sqlite.cs" />
     <Compile Include="FsDashboard\FsDashboardRepository.HealthState.Async.cs" />
@@ -148,6 +157,7 @@
     <Compile Include="FsDashboard\WebAppRepository.FsDashboard.Scope.cs" />
     <Compile Include="FsDashboard\Widget\FsDashboardRepository.Widget.cs" />
     <Compile Include="FsDashboard\Widget\IFsDashboardRepository.Widget.cs" />
+    <Compile Include="GeneralConfig\WebAppRepository.GeneralConfig.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentions.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardFactory.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardGetDataExtension.cs" />
@@ -207,6 +217,14 @@
     <Compile Include="Status\FsDashboardRepository.Status.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Connector\FsHelper.ExtraData\FsHelper.ExtraData.Model\FsHelper.ExtraData.Model.csproj">
+      <Project>{4F3D1544-362A-4AE1-8D35-E091A8CA6D4D}</Project>
+      <Name>FsHelper.ExtraData.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FsHelper.ExtraData\FsHelper.ExtraData.Repository\FsHelper.ExtraData.Repository.csproj">
+      <Project>{EB6A07FC-DF8A-408D-B454-7CA1E468B26B}</Project>
+      <Name>FsHelper.ExtraData.Repository</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Connector\FSHelper.Nagios\FSHelper.Nagios.Model\FSHelper.Nagios.Model.csproj">
       <Project>{7df59aa5-1188-4f5a-bf74-797588dd8357}</Project>
       <Name>FSHelper.Nagios.Model</Name>
@@ -257,6 +275,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Connectors\ExtraData\Helpers\" />
     <Folder Include="Widget\" />
   </ItemGroup>
   <ItemGroup>

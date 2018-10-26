@@ -117,11 +117,15 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="ExtraDataConfiguations\WebAppRepositoryExtraDataConfigTests.cs" />
+    <Compile Include="ExtraData\FsDashboardRepositoryExtraDataTests.cs" />
+    <Compile Include="ExtraData\FsDbRepoExtraDataTests.cs" />
     <Compile Include="FsDashboard\HealthState\FsDbHealthStateExtensionsTests.cs" />
     <Compile Include="FsDbRepoAlertTests.cs" />
     <Compile Include="FsDbRepoHealthStateTests.cs" />
     <Compile Include="FsDashboardRepositoryTests.cs" />
     <Compile Include="FsDbRepoPerformanceTests.cs" />
+    <Compile Include="GeneralConfig\WebAppRepositoryGeneralConfigTests.cs" />
     <Compile Include="Helpers\FsDashboardEngineTests.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentionsTests.cs" />
     <Compile Include="JsonCheck\topNstateAnalysisViewRaw.cs" />
@@ -138,6 +142,10 @@
     <Compile Include="Zabbix\WebAppRepositoryTests.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\Connector\FsHelper.ExtraData\FsHelper.ExtraData.Model\FsHelper.ExtraData.Model.csproj">
+      <Project>{4F3D1544-362A-4AE1-8D35-E091A8CA6D4D}</Project>
+      <Name>FsHelper.ExtraData.Model</Name>
+    </ProjectReference>
     <ProjectReference Include="..\..\Connector\FSHelper.NetIQ\FsHelper.Netiq.Model\FsHelper.Netiq.Model.csproj">
       <Project>{25648887-e0e9-4571-b197-b2489e20799d}</Project>
       <Name>FsHelper.Netiq.Model</Name>

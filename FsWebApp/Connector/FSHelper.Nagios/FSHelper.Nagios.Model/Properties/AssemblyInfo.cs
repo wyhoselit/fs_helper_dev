@@ -40,8 +40,8 @@ using log4net.Config;
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
 
-[assembly: AssemblyVersion("1.2018.18291.0409")]
-[assembly: AssemblyFileVersion("1.2018.18291.0409")]
+[assembly: AssemblyVersion("1.2018.18291.0834")]
+[assembly: AssemblyFileVersion("1.2018.18291.0834")]
 
 [assembly: Repository("ForeshowHelper")]
 [assembly: XmlConfigurator(ConfigFile = @"FSHelper.Log.config", Watch = true)]
