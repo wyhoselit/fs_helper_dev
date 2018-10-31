@@ -5,6 +5,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Foreshow.Helper;
+using Foreshow.Helper.Model;
 using FsHelper.ExtraData.Model;
 using FsHelper.ExtraData.Repository.Helper;
 
@@ -22,12 +23,13 @@ namespace FsHelper.ExtraData.Repository
         {
             var config = ExtraDataConfiguration;
 
-            if (!config.ExtraUrls.Any())
-            {
-                Logger.Debug($"GetUrlData: config is not Complete {config.ToJson()}");
-                return null;
-            }
             var allData = new List<ExtraDataFormat>();
+            if (!config.ExtraLocalFiles.Any())
+            {
+                //Logger.Debug($"GetLocalData: config is not Complete {config.ToJson()}");
+                //RepoOperationStaus.Add("Config is not Complete");
+                return allData;
+            }
 
             foreach (var extraLocalFile in config.ExtraLocalFiles)
             {
@@ -37,13 +39,14 @@ namespace FsHelper.ExtraData.Repository
                     {
                         using (var stream = new StreamReader(extraLocalFile))
                         {
-                            allData.AddRange(stream.GetExtraDataFormat());
+                            allData.AddRange(stream.GetExtraDataFormat(extraLocalFile));
                         }
                     }
                 }
                 catch (Exception exp)
                 {
-                    Logger.Error($"GetUrlDataAsync: {extraLocalFile} Error", exp);
+                    RepoOperationStaus.Add(OperationStatus.CreateFromException($"GetLocalData: {extraLocalFile}", exp));
+                    Logger.Error($"GetLocalData: {extraLocalFile} Error", exp);
                 }
             }
 
@@ -51,16 +54,17 @@ namespace FsHelper.ExtraData.Repository
             return allData;
         }
 
-        public async Task<List<ExtraDataFormat>> GetUrlDataAsync()
+        public async Task<ExtraDataList> GetUrlDataAsync()
         {
             var config = ExtraDataConfiguration;
+            var allData = new ExtraDataList();
 
             if (!config.ExtraUrls.Any())
             {
-                Logger.Debug($"GetUrlData: config is not Complete {config.ToJson()}");
-                return null;
+                //RepoOperationStaus.Add($"config is not Complete {config.ToJson()}");
+                //Logger.Debug($"GetUrlData: config is not Complete {config.ToJson()}");
+                return allData;
             }
-            var allData = new List<ExtraDataFormat>();
 
             foreach (var extraUrl in config.ExtraUrls)
             {
@@ -74,12 +78,13 @@ namespace FsHelper.ExtraData.Repository
                         using (var reader = new StreamReader(stream))
 
                         {
-                            allData.AddRange(reader.GetExtraDataFormat());
+                            allData.AddRange(reader.GetExtraDataFormat(extraUrl));
                         }
                     }
                 }
                 catch (Exception exp)
                 {
+                    RepoOperationStaus.Add(OperationStatus.CreateFromException($"GetUrlDataAsync: {extraUrl}", exp));
                     Logger.Error($"GetUrlDataAsync: {extraUrl} Error", exp);
                 }
             }

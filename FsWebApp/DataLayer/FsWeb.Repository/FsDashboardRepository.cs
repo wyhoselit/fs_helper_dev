@@ -37,6 +37,7 @@ namespace FsWeb.Repository
         private readonly Timer _timerPerformance = new Timer();
         private readonly Timer _timerHealthState = new Timer();
         private readonly Timer _timerAlert = new Timer();
+        private readonly Timer _timerExtraData = new Timer();
         //private static Dictionary<string, string> _fsdbConfig;
 
         private static readonly int _maxParallel = Convert.ToInt32(Math.Ceiling((Environment.ProcessorCount*0.75)*1.0));
@@ -84,6 +85,7 @@ namespace FsWeb.Repository
             _timerPerformance.Elapsed += _timer_PerformanceElapsed;
             _timerHealthState.Elapsed += _timer_HealthStateElapsed;
             _timerAlert.Elapsed += _timer_AlertElapsed;
+            _timerExtraData.Elapsed += _timer_ExtraDataElapsed;
             //_webAppRepo.Configuration.PropertyChanged += WebRepoConfiguration_PropertyChanged;
             _configuration.PropertyChanged += FsDashboardConfig_PropertyChanged;
         }
@@ -128,6 +130,8 @@ namespace FsWeb.Repository
             cacheInfo.AddRange(
                 fsHealthStateCache.CacheStatus()
                 );
+            cacheInfo.AddRange(GetExtraDataCacheStatus());
+
             //cacheInfo.AddRange(
             //    _dashboardEngine.GetCacheStatus()
             //    );
@@ -143,6 +147,7 @@ namespace FsWeb.Repository
             _cacheData.CleanCache();
             _sqLiteCache.CleanCacheHistory();
             //_dashboardEngine.CleanCache();
+            CleanExtraDataCache();
             return GetCacheStatus();
         }
 

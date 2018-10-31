@@ -11,6 +11,7 @@ namespace FsWeb.Repository
     {
         private readonly string extraDataConfigType = "ExtraDataConfig";
 
+
         public Dictionary<string, string> GetExtraDataConfig()
         {
             var config = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
@@ -102,11 +103,11 @@ namespace FsWeb.Repository
                     {
                         Type = extraDataConfigType,
                         Config = ""
-                    
                     };
 
                 //https://stackoverflow.com/questions/294138/merging-dictionaries-in-c-sharp
-                var current = currentConfig.Config.FromJson<Dictionary<string, string>>()?? new Dictionary<string, string>()
+                var current = currentConfig.Config.FromJson<Dictionary<string, string>>() ??
+                              new Dictionary<string, string>()
                     ;
 
                 extraConfig.ToList()

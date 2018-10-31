@@ -14,7 +14,7 @@ namespace FsHelper.ExtraData.Repository.Helper
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        public static List<ExtraDataFormat> GetExtraDataFormat(this StreamReader reader)
+        public static List<ExtraDataFormat> GetExtraDataFormat(this StreamReader reader, string config)
         {
             var data = new List<ExtraDataFormat>();
             try
@@ -35,6 +35,11 @@ namespace FsHelper.ExtraData.Repository.Helper
                         // Ignore header case.
                         csv.Configuration.PrepareHeaderForMatch = header => header.ToLower();
                         data.AddRange(csv.GetRecords<ExtraDataFormat>().ToList());
+                       data =  data.Select(d => 
+                       {
+                           d.Config = config; //update config
+                           return d;
+                       }).ToList();
                     }
                 }
             }

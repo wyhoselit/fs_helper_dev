@@ -157,6 +157,7 @@
     <Compile Include="FsDashboard\WebAppRepository.FsDashboard.Scope.cs" />
     <Compile Include="FsDashboard\Widget\FsDashboardRepository.Widget.cs" />
     <Compile Include="FsDashboard\Widget\IFsDashboardRepository.Widget.cs" />
+    <Compile Include="GeneralConfig\IWebAppRepository.GeneralConfig.cs" />
     <Compile Include="GeneralConfig\WebAppRepository.GeneralConfig.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardExtentions.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardFactory.cs" />

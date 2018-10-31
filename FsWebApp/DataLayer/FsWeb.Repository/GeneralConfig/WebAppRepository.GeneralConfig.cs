@@ -139,6 +139,7 @@ namespace FsWeb.Repository
             {
 
 
+                _allGeneralConnectorConfiguations[config.Id] = config;
                 GeneralConnectorConfiguation toUpdate;
                 _allGeneralConnectorConfiguations.TryGetValue(config.Id, out toUpdate);
                 if (toUpdate == null)

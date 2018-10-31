@@ -5,9 +5,7 @@
             <div class="box-header with-border">
                 <h3 class="box-title">
                                     Extra "csv" Data Setting<small>
-                    version: {{
-                 vm.repoConfig.version
-}}
+                    version: {{vm.repoConfig.version}}
                 </small>
                 </h3>
                 
@@ -27,18 +25,6 @@
                     <!-- small box -->
                     <div class="small-box bg-aqua">
                         <div class="inner">
-                            <h4>
-                                <a href="#"
-                                   editable-text="vm.repoConfig.cacheMinute"
-                                   
-                                   e-required
-                                   onaftersave="vm.updateConfig()">
-                                    {{ vm.repoConfig.cacheMinute || 'empty' }}
-                                </a>
-                            </h4>
-
-
-                            <p>Cache in Minutes: </p>
                             <h4>
                                     {{ vm.cacheTotal  }}
                             </h4>
@@ -61,6 +47,7 @@
                             <tr>
                                 <th>Active</th>
                                 <th>Extra csv Url/File</th>
+                                <th>Cache Minute</th>
                                 <th># of Data</th>
                                 <th># of Retry</th>
                                 <th>Update Time</th>
@@ -80,6 +67,11 @@
                                     <span editable-text="config.config" e-name="config" e-title="csv Url/local file" e-form="rowform" >
                                         <a href="{{config.config}}" target="_config" ng-show="config.config" e-required> {{ config.config || 'empty' }}</a>
 </span>
+                                </td>
+                                <td>
+                                    <span editable-text="config.cacheDataMinute" e-name="cacheDataMinute" e-required e-title="Cache In Minute" e-form="rowform">
+                                        {{ config.cacheDataMinute}}
+                                    </span>
                                 </td>
                                  <td>{{config.numberOfData}}</td>
                                 <td>{{config.numberOfRetry}}</td>

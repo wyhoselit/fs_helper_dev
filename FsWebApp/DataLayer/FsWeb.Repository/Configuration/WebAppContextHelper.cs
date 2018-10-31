@@ -23,14 +23,28 @@ namespace FsWeb.Repository.Configuration
             MigrationVersion20170417_Widget();
             MigrationVersionZabbix20180824();
             MigrationVersionGeneralConfiguration20181012();
+            //MigrationVersionGeneralConfiguration20181030();
             RequiredDatabaseVersion = Migrations.Max(k => k.Key);
         }
+
+        //private void MigrationVersionGeneralConfiguration20181030()
+        //{
+
+        //    //http://hintdesk.com/sqlite-with-entity-framework-code-first-and-migration/
+
+        //    Logger.Debug("MigrationVersionGeneralConfiguration20181030");
+        //    IList<string> steps = new List<string>();
+        //    steps.Add(@"ALTER TABLE GConnectorConfigs ADD COLUMN 	CacheDataMinute float default 5.0;");
+        //    Migrations.Add(7, steps);
+
+        //}
 
         private void MigrationVersionGeneralConfiguration20181012()
         {
             IList<string> steps = new List<string>();
             Logger.Debug("MigrationVersionGeneralConfiguration20181012: add steps");
-            steps.Add(@"CREATE TABLE ""GConnectorConfigs"" ([Id] INTEGER PRIMARY KEY, [Type] nvarchar, [Config] nvarchar, [Active] bit NOT NULL, [CollectPerformance] bit NOT NULL, [CollectHealthState] bit NOT NULL)");
+            steps.Add(@"CREATE TABLE ""GConnectorConfigs"" ([Id] INTEGER PRIMARY KEY, [Type] nvarchar, [Config] nvarchar, [Active] bit NOT NULL, [CacheDataMinute] real  default 5.0, [CollectPerformance] bit NOT NULL, [CollectHealthState] bit NOT NULL)");
+            
             Migrations.Add(6,steps);
         }
 

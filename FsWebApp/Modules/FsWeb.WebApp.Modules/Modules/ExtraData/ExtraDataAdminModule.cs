@@ -24,7 +24,7 @@ namespace FsWeb.WebApp.Modules.Modules.ExtraData
             _menuAdded = false;
         }
 
-        public ExtraDataAdminModule(IWebAppRepository webAppRepo)
+        public ExtraDataAdminModule(IWebAppRepository webAppRepo, IFsDashboardRepository fsDbRepo)
             : base("/Admin/extradata")
         {
             if (!_menuAdded)
@@ -46,7 +46,7 @@ namespace FsWeb.WebApp.Modules.Modules.ExtraData
                 try
                 {
                     var config = this.Bind<GeneralConnectorConfiguation>();
-                    if (config.IsNull() )
+                    if (config.IsNull())
                     {
                         return
                             Response.AsJson(
@@ -54,7 +54,7 @@ namespace FsWeb.WebApp.Modules.Modules.ExtraData
                                     new NullReferenceException("Cannot bind to ExtraData Config")),
                                 HttpStatusCode.BadRequest);
                     }
-                    if(config.Config.Length == 0)
+                    if (config.Config.Length == 0)
                     {
                         return
                             Response.AsJson(
@@ -81,7 +81,7 @@ namespace FsWeb.WebApp.Modules.Modules.ExtraData
                 try
                 {
                     var delId = _.id;
-                    
+
                     Logger.Debug($"Delete connectorSave: id:{delId} ");
                     if (delId == null)
                     {
@@ -104,8 +104,8 @@ namespace FsWeb.WebApp.Modules.Modules.ExtraData
                 }
             };
 
-            Get["/CleanCache"] = _ => { return Response.AsJson(webAppRepo.CacheData.CleanCache()); };
-            Get["/CacheStatus"] = _ => { return Response.AsJson(webAppRepo.CacheData.CacheStatus()); };
+            Get["/CleanCache"] = _ => { return Response.AsJson(fsDbRepo.CleanExtraDataCache()); };
+            Get["/CacheStatus"] = _ => { return Response.AsJson(fsDbRepo.GetExtraDataCacheStatus()); };
             Get["/repoConfig"] = _ =>
             {
                 var config = webAppRepo.GetExtraDataConfig();

@@ -102,7 +102,7 @@ namespace FsWeb.Repository.Tests
             filter.FullName = "computer:";
             
 
-            var views = _fsDashboardRepo.GetExtraDataView(filter,"Host");
+            var views = _fsDashboardRepo.GetExtraDataView(filter,"Host,Fullname");
 
             Assert.AreNotEqual(0, views.Count);
 

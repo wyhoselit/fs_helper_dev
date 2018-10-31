@@ -134,7 +134,8 @@
             
             $scope.inserted = {
                 config: '',
-                active: true
+                active: true,
+                cacheDataMinute: 30
             };
             $scope.ApiSettings.push($scope.inserted);
         };

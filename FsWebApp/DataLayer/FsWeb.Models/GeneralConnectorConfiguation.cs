@@ -13,6 +13,7 @@ namespace FsWeb.Models
         private bool _collectHealthState;
         private bool _collectPerformance;
         private string _config;
+        private float _cacheDataMinute;
 
         [Key]
         public int Id { get; set; }
@@ -31,6 +32,11 @@ namespace FsWeb.Models
             set { SetPropertyField("Active", ref _active, value); }
         }
 
+        public float CacheDataMinute
+        {
+            get { return _cacheDataMinute; }
+            set { SetPropertyField("CacheDataMinute", ref _cacheDataMinute, value); }
+        }
         public bool CollectPerformance
         {
             get { return _collectPerformance; }
@@ -47,7 +53,15 @@ namespace FsWeb.Models
         public DateTime LastUpdateTime { get; set; }
 
         [NotMapped]
+        public int NumberOfData { get; set; }
+
+        [NotMapped]
         public int NumberOfStatus { get; set; }
+        [NotMapped]
+        public DateTime LastDataTime { get; set; }
+
+        [NotMapped]
+        public DateTime CacheDataTime { get; set; }
 
         [NotMapped]
         public DateTime LastStatusTime { get; set; }
@@ -93,6 +107,11 @@ namespace FsWeb.Models
 
         [NotMapped]
         public string ExceptionMessage { get; set; }
+
+        public virtual  string ConfigId()
+        {
+            return $"{Id}-{Config}";
+        }
 
         #region PropertyChanged
 

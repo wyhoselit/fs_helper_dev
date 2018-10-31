@@ -47,6 +47,7 @@
   <ItemGroup>
     <Compile Include="ExtraDataConfiguration.cs" />
     <Compile Include="ExtraDataFormat.cs" />
+    <Compile Include="ExtraDataList.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

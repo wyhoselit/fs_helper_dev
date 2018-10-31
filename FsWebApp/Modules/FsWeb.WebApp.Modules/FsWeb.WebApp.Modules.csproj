@@ -212,7 +212,7 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="wwwroot\FsConnector\Mappings\fsConnector.Mapping.csv" />
-    <Content Include="Views\ExtraData\index.cshtml">
+    <Content Include="Views\Admin\ExtraData\index.cshtml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

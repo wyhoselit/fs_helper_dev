@@ -83,6 +83,7 @@
     <Compile Include="FsDbAlert.cs" />
     <Compile Include="FsDbAlertFilter.cs" />
     <Compile Include="FsDbAlertList.cs" />
+    <Compile Include="FsDbExtraDataList.cs" />
     <Compile Include="FsDbGroup.cs" />
     <Compile Include="FsDbHealthState.cs" />
     <Compile Include="FsDbPerformanceFilter.cs" />

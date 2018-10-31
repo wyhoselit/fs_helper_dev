@@ -4,6 +4,7 @@ using System.Timers;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FsDashboard.Model;
+using FsHelper.ExtraData.Model;
 
 namespace FsWeb.Repository
 {
@@ -12,6 +13,8 @@ namespace FsWeb.Repository
         private bool _updatingAlert;
         private bool _updatingHealthState;
         private bool _updatingPerformance;
+        private bool _updatingExtraData;
+
         //private static readonly object CacheLockPerformance = new object();
         //private static readonly object CacheLockHealthState = new object();
         //private static readonly object CacheLockAlert = new object();
@@ -53,6 +56,11 @@ namespace FsWeb.Repository
         private void _timer_AlertElapsed(object sender, ElapsedEventArgs e)
         {
             UpdateAlertCache();
+        }
+
+        private void _timer_ExtraDataElapsed(object sender, ElapsedEventArgs e)
+        {
+            UpdateExtraDataCache();
         }
 
 
@@ -158,6 +166,57 @@ namespace FsWeb.Repository
             return optStatus;
         }
 
+
+        public OperationStatus UpdateExtraDataCache()
+        {
+            var optStatus = new OperationStatus { Status = true };
+            if (!_updatingExtraData)
+            {
+                try
+                {
+                    var updateTimer = DateRange.StartFrom(DateTime.Now);
+                    _updatingExtraData = true;
+
+                    var stateTask = UpdateAllExtraDataListAsync();
+
+                    Task.WhenAll(stateTask);
+
+                    updateTimer.End = DateTime.Now;
+                    Logger.Debug($"UpdateExtraDataCache: Span {updateTimer}");
+
+                    // skip save every update.
+                    var checkTime = _configuration.AutoUpdateRate.TotalSeconds * 3;
+                    if (_saveDbTime.IsNull() ||
+                        DateTime.Now.Subtract(_saveDbTime).TotalSeconds > checkTime
+                        )
+                    {
+                        //var saveDb = _webAppRepo.SaveDbChanges();
+                        //if (saveDb.Status)
+                        //{
+                        //    _saveDbTime = DateTime.Now;
+                        //}
+                        //Logger.DebugFormat("UpdateHealthStateCache SaveChange: #{0} changed", saveDb.RecordsAffected);
+                    }
+
+
+                    return optStatus;
+                }
+                catch (Exception exp)
+                {
+                    //todo: known bugs
+                    //System.Data.Entity.Core.EntityException: The underlying provider failed on Open. --->System.InvalidOperationException: Connection was closed, statement was terminated
+
+                    Logger.Error("UpdateExtraDataCache Problem.", exp);
+                    return OperationStatus.CreateFromException("UpdateCache Problem.", exp);
+                }
+                finally
+                {
+                    _updatingExtraData = false;
+                }
+            }
+            return optStatus;
+        }
+
         public OperationStatus UpdateAlertCache()
         {
             var optStatus = new OperationStatus {Status = true};
@@ -223,6 +282,9 @@ namespace FsWeb.Repository
                     _timerHealthState.Start();
                     _timerAlert.Interval = _configuration.AutoUpdateRate.TotalMilliseconds;
                     _timerAlert.Start();
+                    _timerExtraData.Interval = _configuration.AutoUpdateRate.TotalMilliseconds;
+                    _timerExtraData.Start(); 
+                   
                 }
             }
         }
@@ -234,6 +296,7 @@ namespace FsWeb.Repository
                 if (_timerPerformance.Enabled) _timerPerformance.Stop();
                 if (_timerHealthState.Enabled) _timerHealthState.Stop();
                 if (_timerAlert.Enabled) _timerAlert.Stop();
+                if(_timerExtraData.Enabled ) _timerExtraData.Stop(); 
             }
         }
 
@@ -272,6 +335,25 @@ namespace FsWeb.Repository
             }
             return data;
         }
+
+        public ExtraDataList SaveExtraDataListSqLite(string configId,
+            float cacheDataTime,
+            ExtraDataList data)
+        {
+            if (data == null)
+            {
+                return new ExtraDataList();
+            }
+            if (_configuration.UseSqLiteCache)
+            {
+                return _sqLiteCache.GetOrSet(() => data
+                    , configId
+                    , TimeSpan.FromMinutes(cacheDataTime) 
+                    );
+            }
+            return data;
+        }
+
 
         #endregion
     }

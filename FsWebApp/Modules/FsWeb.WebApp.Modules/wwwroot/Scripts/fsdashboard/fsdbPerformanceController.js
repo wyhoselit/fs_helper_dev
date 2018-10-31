@@ -7,13 +7,14 @@
         .module("app")
         .controller("fsdbPerformanceController", fsdbPerformanceController);
 
-    fsdbPerformanceController.$inject = ["$window", "$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", '$routeParams'];
-    //https://github.com/angular-ui/ui-router/wiki/URL-Routing#query-parameters
+    fsdbPerformanceController.$inject = ["$window", "$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", "$routeParams"];
+
+//https://github.com/angular-ui/ui-router/wiki/URL-Routing#query-parameters
     //function fsdbController($location,$http) {
     function fsdbPerformanceController($window, $http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
         /* jshint validthis:true */
         var vm = this;
-        
+
         vm.title = "Foreshow Dashboard Performance Data";
 
         vm.optMessage = {};
@@ -23,31 +24,28 @@
         vm.ApiConfig = {};
 
 
-        vm.loadProperty = function () {
+        vm.loadProperty = function() {
             $http.get("/api/performance/property")
-                .then(function (response) {
-                    angular.copy(response.data, vm.property);
-                    //console.log(vm.property)
-                    vm.setFilter();
-                    vm.setApiConfig();
-                }, function (err) {
-                    vm.alertDisplay({
-                        title: "Get Data Error",
-                        message: err.name + ": \"" + err.message + "\" occurred when get data.",
-                        status: false
-                    });
-                }
-
-
-                )
-
-        }
+                .then(function(response) {
+                        angular.copy(response.data, vm.property);
+                        //console.log(vm.property)
+                        vm.setFilter();
+                        vm.setApiConfig();
+                    }, function(err) {
+                        vm.alertDisplay({
+                            title: "Get Data Error",
+                            message: err.name + ": \"" + err.message + "\" occurred when get data.",
+                            status: false
+                        });
+                    }
+                );
+        };
         vm.loadProperty();
-        vm.setFilter = function () {
+        vm.setFilter = function() {
             //console.log("Set Filter")
             vm.Filter = angular.copy($routeParams);
 
-            angular.forEach(vm.property.requestConfig, function (value, key) {
+            angular.forEach(vm.property.requestConfig, function(value, key) {
 
                 //console.log(key);
                 if (vm.Filter.hasOwnProperty(key)) {
@@ -60,14 +58,13 @@
             //console.log("Filter After delete: ");
             //console.log(vm.Filter);
             //console.log($httpParamSerializerJQLike(vm.Filter));
-        }
+        };
+        vm.setApiConfig = function() {
 
-        vm.setApiConfig = function () {
-            
             //console.log("Set ApiConfig")
             vm.ApiConfig = angular.copy($routeParams);
 
-            angular.forEach(vm.property.filter, function (value, key) {
+            angular.forEach(vm.property.filter, function(value, key) {
                 //console.log(key)
                 //console.log(value.field);
                 if (vm.ApiConfig.hasOwnProperty(key)) {
@@ -85,12 +82,7 @@
             //console.log("ApiConfig After delete: ");
             //console.log(vm.ApiConfig);
 
-        }
-
-
-
-
-        //http://vitalets.github.io/angular-xeditable/#editable-row
+        }; //http://vitalets.github.io/angular-xeditable/#editable-row
         //angular - xeditable
         vm.tableParams = new NgTableParams({
             page: 1,
@@ -162,7 +154,7 @@
             if (angular.isUndefined(row[this.field]) || row[this.field] == null)
                 return "";
 
-            return "<a href ='" + row[this.field]  + "' target=_blank>Url</a>";
+            return "<a href ='" + row[this.field] + "' target=_blank>Url</a>";
         }
 
 
@@ -182,9 +174,9 @@
             }
             var cStyle = "";
             var cClass = "";
-            
+
             if (color) {
-                cClass = "badge"
+                cClass = "badge";
                 cStyle = "color:" + idealTextColor(color) + "; background-color: " + color;
             }
             var parsedDate = Date.parse(val);
@@ -201,18 +193,17 @@
             }
             var widthLimit = "";
             if (angular.isString(display) && display.length > 30) {
-                widthLimit = " width: 230px"
+                widthLimit = " width: 230px";
             }
-            
-                cClass = " class='"+cClass+pullright+"'";
-            
-            
-                cStyle = " style='overflow-x: auto;display: inline-block;white-space: nowrap; " + cStyle + widthLimit + "'";
-            
 
-            return "<span " + cClass +cStyle + " bs-tooltip data-placement='bottom-left' data-type='info'  data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
-           
-           
+            cClass = " class='" + cClass + pullright + "'";
+
+
+            cStyle = " style='overflow-x: auto;display: inline-block;white-space: nowrap; " + cStyle + widthLimit + "'";
+
+
+            return "<span " + cClass + cStyle + " bs-tooltip data-placement='bottom-left' data-type='info'  data-title='" + val + "' bs-enabled='" + tooltipEnable + "'>" + display + "</span>";
+
 
         }
 
@@ -279,12 +270,14 @@
             return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.alertState + "' style='color: " + idealTextColor(row.alertStateColor) + "; background-color: " + row.alertStateColor + "'>"
                 + row.alertStateDesc + "</span>";
         }
+
         function renderedHealth($scope, row) {
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
             //debugger;
             return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.healthState + "' style='color: " + idealTextColor(row.healthStateColor) + "; background-color: " + row.healthStateColor + "'>"
                 + row.healthStateDesc + "</span>";
         }
+
         function interpolatedValue($scope, row) {
             return this.interpolateExpr({
                 item: row
@@ -380,16 +373,35 @@
             vm.tableParams.reload();
         };
 
-        vm.saveExtraData = function (params) {
+        vm.DefaultFields = ["Host", "HostPath", "FullName", "ExternalKey", "FsKey", "SourceConnector", "MonitorName","ObjectName"];
+        vm.Fields = ["Host", "FullName"];
+        // Toggle selection for a given fruit by name
+        vm.toggleSelection = function toggleSelection(f) {
+            var idx = vm.Fields.indexOf(f);
+
+            // Is currently selected
+            if (idx > -1) {
+                vm.Fields.splice(idx, 1);
+            }
+                // Is newly selected
+            else {
+                vm.Fields.push(f);
+            }
+        };
+        vm.saveExtraData = function(params) {
             console.log("saveExtraData");
             //https://stackoverflow.com/questions/18665850/build-query-string-from-parameters-object
-            var extraUrl = "/extradata/performance.csv"
+            var extraUrl = "/extradata/performance.csv";
             var query = {};
+
+            vm.ApiConfig.Fields = vm.Fields;
+            console.log(vm.ApiConfig);
+
             angular.extend(query, vm.Filter, vm.ApiConfig);
 
             console.log($httpParamSerializerJQLike(query));
             console.log($httpParamSerializer(query));
-            $window.open(extraUrl + "?" + $httpParamSerializerJQLike(query), '_extradata');
+            $window.open(extraUrl + "?" + $httpParamSerializer(query), "_extradata");
             return false;
         };
     }; //fsdbPerformanceController

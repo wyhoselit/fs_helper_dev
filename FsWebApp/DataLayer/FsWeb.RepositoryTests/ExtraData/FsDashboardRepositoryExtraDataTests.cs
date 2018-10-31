@@ -64,7 +64,7 @@ namespace FsWeb.RepositoryTests.ExtraData
         [TestMethod]
         public void GetAllExtraDataTest()
         {
-            var extraData = _fsDashboardRepo.GetAllExtraData();
+            var extraData = _fsDashboardRepo.GetAllExtraDataList();
             Assert.AreNotEqual(0, extraData.Count);
             Console.WriteLine($"# of Extra Data={extraData.Count}");
             extraData

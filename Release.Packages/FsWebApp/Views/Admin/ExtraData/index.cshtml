@@ -1,0 +1,85 @@
+﻿@inherits Nancy.ViewEngines.Razor.NancyRazorViewBase<dynamic>
+
+@{
+    ViewBag.Title = "Extra Data Setting";
+}
+
+@section Scripts {
+<script src="/scripts/extradata/app-extradata.js"></script>
+<script src="/scripts/extradata/extraDataRepoConfig.js"></script>
+<script src="/scripts/extradata/extraDataController.js"></script>
+}
+<div ng-module="app_extradata">
+
+    <section class="content-header">
+        <h1>
+            Foreshow WebApp @ViewBag.Title
+        </h1>
+        <ol class="breadcrumb">
+            <li>
+                <a href="/"><i class="fa fa-dashboard"></i> Home</a>
+            </li>
+            <li class="active"> {{vm.title}} </li>
+        </ol>
+    </section>
+    <!-- Main content -->
+
+    <section class="content">
+
+        <!-- Your Page Content Here -->
+        <div ng-view>
+
+        </div>
+        <div class="box box-default box-solid">
+            <div class="box-header with-border">
+                <h3 class="box-title">Download Extra csv Format file:</h3>
+            </div>
+            <!-- /.box-header -->
+            <div class="box-body" style="display: block;">
+
+                <div class="row">
+                    <div class="col-md-5 col-sm-6 col-xs-12">
+                        <div class="small-box">
+                            <div class="inner">
+                                <h4><i class="fa fa-fw fa-file-excel-o"></i><a href="/extradata/performance.csv?fields=host">All Hosts</a></h4>
+
+                                <h4><i class="fa fa-fw fa-file-excel-o"></i><a href="/extradata/performance.csv?fields=fullname">All Fullnames</a></h4>
+
+                                <h4><i class="fa fa-fw fa-external-link-square"></i><a href="/fsdashboard#/performance">Custom Filters and Export</a></h4>
+                            </div>
+                            <div class="icon">
+                                <i class="fa fa-fw fa-area-chart"></i>
+                            </div>
+                            <span class="small-box-footer"> Performance </span>
+                        </div>
+
+                    </div>
+                    <!-- /.col -->
+                    <div class="col-md-5 col-sm-6 col-xs-12">
+                        <div class="small-box">
+                            <!-- small box -->
+                            <div class="inner">
+                                <h4><i class="fa fa-fw fa-file-excel-o"></i><a href="/extradata/healthstate.csv?fields=host">All Hosts</a></h4>
+                                <h4><i class="fa fa-fw fa-file-excel-o"></i><a href="/extradata/healthstate.csv?fields=fullname">All Fullnames</a></h4>
+                                    <h4><i class="fa fa-fw fa-external-link-square"></i><a href="/fsdashboard#/healthstate">Custom Filters and Export</a></h4>
+
+                            </div>
+                            <div class="icon">
+                                <i class="fa fa-fw fa-heartbeat"></i>
+                            </div>
+                            <span class="small-box-footer"> HealthState </span>
+                        </div>
+                    </div> <!-- /.col -->
+                   
+                </div>
+                <!-- /.col -->
+            </div>
+
+        </div>
+</section>
+    <!-- /.content -->
+
+
+   
+
+</div>

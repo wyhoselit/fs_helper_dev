@@ -8,7 +8,7 @@
     fsdbHealthStateController.$inject = ["$window", "$http", "$filter", "$httpParamSerializer", "$httpParamSerializerJQLike", "$alert", "$timeout", "NgTableParams", "apiService", "$routeParams"];
 
     //function fsdbController($location,$http) {
-    function fsdbHealthStateController($window,$http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
+    function fsdbHealthStateController($window, $http, $filter, $httpParamSerializer, $httpParamSerializerJQLike, $alert, $timeout, NgTableParams, apiService, $routeParams) {
         /* jshint validthis:true */
         var vm = this;
         vm.title = "Foreshow Dashboard Health State Data";
@@ -16,38 +16,35 @@
         vm.query = "";
         vm.Filter = {};
         vm.property = {};
-        
+
         //console.log(vm.Filter);
         vm.ApiConfig = {};
 
         vm.loadProperty = function() {
             $http.get("/api/healthstate/property")
-                .then(function (response) {
-                    angular.copy(response.data, vm.property);
-                    //console.log(vm.property)
-                    vm.setFilter();
-                    vm.setApiConfig();
-                },function (err) {
-                    vm.alertDisplay({
-                        title: "Get Data Error",
-                        message: err.name + ": \"" + err.message + "\" occurred when get data.",
-                        status: false
-                    });
+                .then(function(response) {
+                        angular.copy(response.data, vm.property);
+                        //console.log(vm.property)
+                        vm.setFilter();
+                        vm.setApiConfig();
+                    }, function(err) {
+                        vm.alertDisplay({
+                            title: "Get Data Error",
+                            message: err.name + ": \"" + err.message + "\" occurred when get data.",
+                            status: false
+                        });
                     }
-                
-                
-                )
-            
-        }
+                );
+        };
         vm.loadProperty();
-        vm.setFilter = function () {
+        vm.setFilter = function() {
             //console.log("Set Filter")
             vm.Filter = angular.copy($routeParams);
 
-            angular.forEach(vm.property.requestConfig, function (value, key) {
+            angular.forEach(vm.property.requestConfig, function(value, key) {
 
                 //console.log(key);
-                if(vm.Filter.hasOwnProperty(key)) {
+                if (vm.Filter.hasOwnProperty(key)) {
                     delete vm.Filter[key];
                     //console.log("delete " + key)
                 }
@@ -57,13 +54,12 @@
             //console.log("Filter After delete: ");
             //console.log(vm.Filter);
             //console.log($httpParamSerializerJQLike(vm.Filter));
-        }
-        
+        };
         vm.setApiConfig = function() {
             //console.log("Set ApiConfig")
             vm.ApiConfig = angular.copy($routeParams);
-            
-            angular.forEach(vm.property.filter, function (value, key) {
+
+            angular.forEach(vm.property.filter, function(value, key) {
                 //console.log(key)
                 //console.log(value.field);
                 if (vm.ApiConfig.hasOwnProperty(key)) {
@@ -81,14 +77,10 @@
             //console.log("ApiConfig After delete: ");
             //console.log(vm.ApiConfig);
 
-        }
-
+        };
         vm.GetSampleValue = function() {
-            
-        }
 
-
-//console.log(vm.ApiConfig)
+        }; //console.log(vm.ApiConfig)
         vm.tableParams = new NgTableParams({
             page: 1,
             count: 10
@@ -155,7 +147,8 @@
 //"url": "",
         ];
         vm.move = move;
-        ////
+
+////
 
 
         function idealTextColor(bgColor) {
@@ -208,7 +201,7 @@
             var cClass = "";
 
             if (color) {
-                cClass = "badge"
+                cClass = "badge";
                 cStyle = "color:" + idealTextColor(color) + "; background-color: " + color;
             }
 
@@ -227,7 +220,7 @@
 
             var widthLimit = "";
             if (angular.isString(display) && display.length > 30) {
-                widthLimit = " width: 230px"
+                widthLimit = " width: 230px";
             }
 
             cClass = " class='" + cClass + pullright + "'";
@@ -287,7 +280,7 @@
         function renderedSelect($scope, row) {
             //debugger;
             //console.log("RenderValue " + row.valueDisplay + row.valueColor);
-            if (!row[this.field] ) return "";
+            if (!row[this.field]) return "";
 
             var optionsplit = row[this.field].split(";");
             //console.log("optionsplit" + optionsplit);
@@ -332,6 +325,7 @@
             return "<span class='pull-right badge' data-placement='bottom-left' data-type='info'  bs-tooltip data-title='" + row.healthState + "' style='background-color: " + row.healthStateColor + "'>"
                 + row.healthStateDesc + "  </span>";
         }
+
         function interpolatedValue($scope, row) {
             return this.interpolateExpr({
                 item: row
@@ -451,18 +445,35 @@
 
             vm.tableParams.reload();
         };
+        vm.DefaultFields = ["Host", "HostPath", "FullName", "ExternalKey", "FsKey", "SourceConnector", "MonitorName"];
+        vm.Fields = ["Host", "FullName"];
+        // Toggle selection for a given fruit by name
+        vm.toggleSelection = function toggleSelection(f) {
+            var idx = vm.Fields.indexOf(f);
 
+            // Is currently selected
+            if (idx > -1) {
+                vm.Fields.splice(idx, 1);
+            }
+            // Is newly selected
+            else {
+                vm.Fields.push(f);
+            }
+        };
         vm.saveExtraData = function(params) {
             console.log("saveExtraData");
             //https://stackoverflow.com/questions/18665850/build-query-string-from-parameters-object
-            var extraUrl = "/extradata/healthstate.csv"
+            var extraUrl = "/extradata/healthstate.csv";
             var query = {};
+            vm.ApiConfig.Fields = vm.Fields;
+            console.log(vm.ApiConfig);
+
             angular.extend(query, vm.Filter, vm.ApiConfig);
 
             console.log($httpParamSerializerJQLike(query));
             console.log($httpParamSerializer(query));
-            $window.open(extraUrl + "?" + $httpParamSerializerJQLike(query) , '_extradata');
+            $window.open(extraUrl + "?" + $httpParamSerializer(query), "_extradata");
             return false;
-        }
+        };
     }; //fsdb Controller
 })();

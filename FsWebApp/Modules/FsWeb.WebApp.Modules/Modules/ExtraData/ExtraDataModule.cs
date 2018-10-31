@@ -27,11 +27,16 @@ namespace FsWeb.WebApp.Modules.Modules.ExtraData
                 var filter = this.Bind<FsDbHealthStateFilter>();
                 //Logger.Debug(filter.ToJsonNullIgnore());
                 var requestConfig = this.Bind<ApiRequestConfig>();
+
+                Logger.Debug($"/extradata/healthstate: {requestConfig.ToJsonNullIgnore()}");
+
+
+
                 var sViews = fsDbRepo.CacheData.GetOrSet(() =>
                 {
-                    return fsDbRepo.GetExtraDataView(filter);
+                    return fsDbRepo.GetExtraDataView(filter,requestConfig.Fields);
                 },
-                            $"GetFsExtraDataHealthStateView.{filter.ToJson()}",
+                            $"GetFsExtraDataHealthStateView.{filter.ToJson()}+{requestConfig.Fields.ToJson()}",
                             TimeSpan.FromSeconds(20));
                 Logger.Debug($"ExtraDataModule/healthstate: filter{filter.ToJson()} return : # {sViews.Count}");
 
@@ -62,11 +67,14 @@ namespace FsWeb.WebApp.Modules.Modules.ExtraData
                 var filter = this.Bind<FsDbPerformanceFilter>();
                 //Logger.Debug(filter.ToJsonNullIgnore());
                 var requestConfig = this.Bind<ApiRequestConfig>();
+                
+                Logger.Debug($"/extradata/performance {requestConfig.ToJsonNullIgnore()}");
+
                 var sViews = fsDbRepo.CacheData.GetOrSet(() =>
                 {
-                    return fsDbRepo.GetExtraDataView(filter);
+                    return fsDbRepo.GetExtraDataView(filter, requestConfig.Fields);
                 },
-                            $"GetFsExtraDataPerformanceView.{filter.ToJson()}",
+                            $"GetFsExtraDataPerformanceView.{filter.ToJson()}+{requestConfig.Fields.ToJson()}",
                             TimeSpan.FromSeconds(20));
                 Logger.Debug($"ExtraDataModule/performance: filter{filter.ToJson()} return : # {sViews.Count}");
 

@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Dynamic;
 using System.Reflection;
 using FsDashboard.Model.ViewModel;
 using log4net;
@@ -18,20 +16,19 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
             fields = fields ?? "Fullname".Split(',');
 
             var groupdata = data
-                        .Select(s => new FsExtraDataView(s, fields))
-                        .GroupBy(g => new
-                        {
-                            g.Group,
-                            g.FsKey,
-                            g.Host ,
-                            g.HostPath,
-                            g.ExternalKey,
-                            g.FullName,
-                            g.SoureConnector
-
-                        })
-                        .Select(s => s.First())
-                        .ToList();
+                .Select(s => new FsExtraDataView(s, fields))
+                .GroupBy(g => new
+                {
+                    g.Group,
+                    g.FsKey,
+                    g.Host,
+                    g.HostPath,
+                    g.ExternalKey,
+                    g.FullName,
+                    g.SoureConnector
+                })
+                .Select(s => s.First())
+                .ToList();
 
 
             //var groupdata= data
@@ -55,7 +52,7 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
             return groupdata;
         }
 
-        public static List<FsExtraDataView> ToFsExtraDataViews(this List<FsPerformanceView> data ,string[] fields = null)
+        public static List<FsExtraDataView> ToFsExtraDataViews(this List<FsPerformanceView> data, string[] fields = null)
         {
             fields = fields ?? "FullName".Split(',');
             Logger.Debug($"ToFsExtraDataViews: # of Performance = {data.Count}");
@@ -72,23 +69,19 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
 
 
             return data
-                .GroupBy(
-                    g =>
-                        new
-                        {
-                            Group = (fields.Contains("Group",StringComparer.OrdinalIgnoreCase))? g.Group : "",
-                            //g.Group,
-                            g.Host,
-                            g.HostPath,
-                            g.FullName,
-                            g.ExternalKey,
-                            //g.FsKey,
-                            g.SourceConnector,
-                            g.ObjectName
-                        })
-                .Select(g =>
-                    new FsExtraDataView(g.First())
-                )
+                .Select(s => new FsExtraDataView(s, fields))
+                .GroupBy(g => new
+                {
+                    g.Group,
+                    g.FsKey,
+                    g.Host,
+                    g.HostPath,
+                    g.ExternalKey,
+                    g.FullName,
+                    g.SoureConnector,
+                    g.ObjectName
+                })
+                .Select(s => s.First())
                 .ToList();
         }
     }
