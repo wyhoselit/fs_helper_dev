@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace FsDashboard.Model.ViewModel
 {
@@ -56,7 +57,8 @@ namespace FsDashboard.Model.ViewModel
             //}
             if (fields.Contains("Host", StringComparer.CurrentCultureIgnoreCase))
             {
-                Host = view.Host;
+                //Regex.Escape() ?? need to escape
+                Host =  view.Host;
             }
             if (fields.Contains("HostPath", StringComparer.CurrentCultureIgnoreCase))
             {

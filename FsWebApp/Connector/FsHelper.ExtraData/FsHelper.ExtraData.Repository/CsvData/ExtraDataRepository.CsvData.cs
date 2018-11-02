@@ -39,7 +39,16 @@ namespace FsHelper.ExtraData.Repository
                     {
                         using (var stream = new StreamReader(extraLocalFile))
                         {
-                            allData.AddRange(stream.GetExtraDataFormat(extraLocalFile));
+                            allData.AddRange(stream
+                                .GetExtraDataFormat(extraLocalFile)
+                                .Where(w =>
+                                w.Group.Length > 0
+                                || w.TopGroup.Length > 0
+                                || w.Owner.Length > 0
+                                || w.Location.Length > 0
+                                || w.HostAlias.Length > 0
+                                || w.DisplayName.Length > 0
+                                || w.Description.Length > 0));
                         }
                     }
                 }
@@ -78,7 +87,16 @@ namespace FsHelper.ExtraData.Repository
                         using (var reader = new StreamReader(stream))
 
                         {
-                            allData.AddRange(reader.GetExtraDataFormat(extraUrl));
+                            allData.AddRange(reader
+                                .GetExtraDataFormat(extraUrl)
+                                .Where(w => 
+                                w.Group.Length > 0
+                                || w.TopGroup.Length > 0
+                                || w.Owner.Length > 0 
+                                || w.Location.Length > 0
+                                || w.HostAlias.Length > 0 
+                                || w.DisplayName.Length > 0
+                                || w.Description.Length > 0));
                         }
                     }
                 }
