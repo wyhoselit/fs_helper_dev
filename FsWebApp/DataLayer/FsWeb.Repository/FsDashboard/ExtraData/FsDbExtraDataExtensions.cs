@@ -1,7 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Foreshow.Helper;
+using FsDashboard.Model;
 using FsDashboard.Model.ViewModel;
+using FsHelper.ExtraData.Model;
 using log4net;
 
 namespace FsWeb.Repository.FsDashboard.ExtraData
@@ -9,6 +13,179 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
     public static class FsDashboardExtraHelper
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
+        public static FsDbHealthStateList FillExtraData(this FsDbHealthStateList data, ExtraDataList extraData)
+        {
+            if (extraData == null || !extraData.Any()) return data;
+
+            //https://stackoverflow.com/questions/3020442/linq-joining-in-c-sharp-with-multiple-conditions
+            Logger.Debug($"FillExtraData: HealthState {data.Count} with # extraData:{extraData.Count}");
+            var stateData = data.Select(d =>
+            {
+                var ed = extraData.Filter(d);
+
+                if (ed == null) return d;
+
+                var replaceDic = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var prop in d.ParseObjectProperties())
+                {
+                    if (!prop.Value.IsEmpty()) replaceDic[$"%{prop.Key}%"] = prop.Value;
+                }
+                //fill ed
+                d.HostAlias = ed.HostAlias.IsEmpty() ? d.HostAlias : ed.HostAlias.MultipleReplace(replaceDic);
+                d.TopGroup = ed.TopGroup.IsEmpty()
+                    ? d.TopGroup
+                    : $"{ed.TopGroup.MultipleReplace(replaceDic)};{d.TopGroup}";
+                d.Group = ed.Group.IsEmpty() ? d.Group : $"{ed.Group.MultipleReplace(replaceDic)};{d.Group}";
+
+                d.Owner = ed.Owner.IsEmpty() ? d.Owner : ed.Owner.MultipleReplace(replaceDic);
+
+                d.Location = ed.Location.IsEmpty() ? d.Location : ed.Location.MultipleReplace(replaceDic);
+                d.DisplayName = ed.DisplayName.IsEmpty() ? d.DisplayName : ed.DisplayName.MultipleReplace(replaceDic);
+                d.Description = ed.Description.IsEmpty() ? d.Description : ed.Description.MultipleReplace(replaceDic);
+                if (!ed.Description.IsEmpty())
+                {
+                    Logger.Debug($"FillExtraData: replaceDic: {replaceDic.ToJson()}");
+                    Logger.Debug($"FillExtraData: check d:{d.Description} ed:{ed.Description}");
+                }
+                return d;
+            });
+            return new FsDbHealthStateList(stateData);
+        }
+
+        public static FsDbPerformanceList FillExtraData(this FsDbPerformanceList data, ExtraDataList extraData)
+        {
+            //https://stackoverflow.com/questions/3020442/linq-joining-in-c-sharp-with-multiple-conditions
+            if (extraData == null || !extraData.Any()) return data;
+
+            Logger.Debug($"FillExtraData: Performance {data.Count} with # extraData:{extraData.Count}");
+            var perfData = data.Select(d =>
+            {
+                var ed = extraData.Filter(d);
+
+                if (ed == null) return d;
+                var replaceDic = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                foreach (var prop in d.ParseObjectProperties())
+                {
+                    if (!prop.Value.IsEmpty()) replaceDic[$"%{prop.Key}%"] = prop.Value;
+                }
+                //fill ed
+                //MultiReplace %key%:value,%key%:value 
+                d.HostAlias = ed.HostAlias.IsEmpty() ? d.HostAlias : ed.HostAlias.MultipleReplace(replaceDic);
+                d.TopGroup = ed.TopGroup.IsEmpty()
+                    ? d.TopGroup
+                    : $"{ed.TopGroup.MultipleReplace(replaceDic)};{d.TopGroup}";
+                d.Group = ed.Group.IsEmpty() ? d.Group : $"{ed.Group.MultipleReplace(replaceDic)};{d.Group}";
+
+                d.Owner = ed.Owner.IsEmpty() ? d.Owner : ed.Owner.MultipleReplace(replaceDic);
+
+                d.Location = ed.Location.IsEmpty() ? d.Location : ed.Location.MultipleReplace(replaceDic);
+                d.DisplayName = ed.DisplayName.IsEmpty() ? d.DisplayName : ed.DisplayName.MultipleReplace(replaceDic);
+                d.Description = ed.Description.IsEmpty() ? d.Description : ed.Description.MultipleReplace(replaceDic);
+                return d;
+            });
+            return new FsDbPerformanceList(perfData);
+        }
+
+        public static ExtraDataFormat ToExtraDataFormat(this IEnumerable<ExtraDataFormat> list)
+        {
+            if (list == null || !list.Any()) return null;
+            //if (list.Count() == 0) return null;
+            return new ExtraDataFormat
+            {
+                HostAlias =
+                    list.Where(w => !w.HostAlias.IsEmpty())
+                        .GroupBy(g => g.HostAlias)
+                        .Select(s => s.Key)
+                        .JoinFormat(";", ""),
+                TopGroup =
+                    list.Where(w => !w.TopGroup.IsEmpty())
+                        .GroupBy(g => g.TopGroup)
+                        .Select(s => s.Key)
+                        .JoinFormat(";", ""),
+                Group = list.Where(w => !w.Group.IsEmpty())
+                    .GroupBy(g => g.Group)
+                    .Select(s => s.Key)
+                    .JoinFormat(";", ""),
+                Owner = list.Where(w => !w.Owner.IsEmpty())
+                    .GroupBy(g => g.Owner)
+                    .Select(s => s.Key)
+                    .JoinFormat(";", ""),
+                Location =
+                    list.Where(w => !w.Location.IsEmpty())
+                        .GroupBy(g => g.Location)
+                        .Select(s => s.Key)
+                        .JoinFormat(";", ""),
+                DisplayName =
+                    list.Where(w => !w.DisplayName.IsEmpty())
+                        .GroupBy(g => g.DisplayName)
+                        .Select(s => s.Key)
+                        .JoinFormat(";", ""),
+                Description =
+                    list.Where(w => !w.Description.IsEmpty())
+                        .GroupBy(g => g.Description)
+                        .Select(s => s.Key)
+                        .JoinFormat(";", "")
+            };
+        }
+
+        public static ExtraDataFormat Filter(this ExtraDataList data, FsDbHealthState state)
+        {
+            try
+            {
+                if (!data.Any()) return null;
+                var r = data
+                    .Where(
+                        s =>
+                            //(s.Group.IsEmpty() || state.Group.StringFilter(s.Group))
+                            // && 
+                            (s.Host.IsEmpty() || state.Host.StringFilter(s.Host))
+                            && (s.HostPath.IsEmpty() || state.HostPath.StringFilter(s.HostPath))
+                            && (s.FullName.IsEmpty() || state.FullName.StringFilter(s.FullName))
+                            && (s.MonitorName.IsEmpty() || state.MonitorName.StringFilter(s.MonitorName))
+                            && (s.ExternalKey.IsEmpty() || state.ExternalKey.StringFilter(s.ExternalKey))
+                            && (s.FsKey.IsEmpty() || state.FsKey.StringFilter(s.FsKey))
+                            && (s.SourceConnector.IsEmpty() || state.SourceConnector.StringFilter(s.SourceConnector))
+                    );
+                //Logger.Debug($"Filter: {r.Count()}");
+                return r.ToExtraDataFormat();
+                ;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ExtraDataList Filter: Error ", exp);
+                return null;
+            }
+        }
+
+        public static ExtraDataFormat Filter(this ExtraDataList data, FsDbPerformance perf)
+        {
+            try
+            {
+                if (!data.Any()) return null;
+                var result = data
+                    .Where(
+                        s =>
+                            //(s.Group.IsEmpty() || perf.Group.StringFilter(s.Group))
+                            //     &&
+                            (s.Host.IsEmpty() || perf.Host.StringFilter(s.Host))
+                            && (s.HostPath.IsEmpty() || perf.HostPath.StringFilter(s.HostPath))
+                            && (s.FullName.IsEmpty() || perf.FullName.StringFilter(s.FullName))
+                            && (s.MonitorName.IsEmpty() || perf.MonitorName.StringFilter(s.MonitorName))
+                            && (s.ExternalKey.IsEmpty() || perf.ExternalKey.StringFilter(s.ExternalKey))
+                            && (s.FsKey.IsEmpty() || perf.FsKey.StringFilter(s.FsKey))
+                            && (s.SourceConnector.IsEmpty() || perf.SourceConnector.StringFilter(s.SourceConnector))
+                            && (s.ObjectName.IsEmpty() || perf.ObjectName.StringFilter(s.ObjectName))
+                    ).ToExtraDataFormat();
+                return result;
+                ;
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("ExtraDataList Filter: Error ", exp);
+                return null;
+            }
+        }
 
         public static List<FsExtraDataView> ToFsExtraDataViews(this List<FsHealthStateView> data, string[] fields = null)
         {
@@ -19,7 +196,7 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                 .Select(s => new FsExtraDataView(s, fields))
                 .GroupBy(g => new
                 {
-                    g.Group,
+                    //g.Group,
                     g.FsKey,
                     g.Host,
                     g.HostPath,
@@ -72,7 +249,7 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                 .Select(s => new FsExtraDataView(s, fields))
                 .GroupBy(g => new
                 {
-                    g.Group,
+                    //g.Group,
                     g.FsKey,
                     g.Host,
                     g.HostPath,

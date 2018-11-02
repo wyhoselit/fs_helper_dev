@@ -118,6 +118,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="ExtraDataConfiguations\WebAppRepositoryExtraDataConfigTests.cs" />
+    <Compile Include="ExtraData\FsDashboardExtraHelperTests.cs" />
     <Compile Include="ExtraData\FsDashboardRepositoryExtraDataTests.cs" />
     <Compile Include="ExtraData\FsDbRepoExtraDataTests.cs" />
     <Compile Include="FsDashboard\HealthState\FsDbHealthStateExtensionsTests.cs" />
@@ -145,6 +146,10 @@
     <ProjectReference Include="..\..\Connector\FsHelper.ExtraData\FsHelper.ExtraData.Model\FsHelper.ExtraData.Model.csproj">
       <Project>{4F3D1544-362A-4AE1-8D35-E091A8CA6D4D}</Project>
       <Name>FsHelper.ExtraData.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FsHelper.ExtraData\FsHelper.ExtraData.Repository\FsHelper.ExtraData.Repository.csproj">
+      <Project>{EB6A07FC-DF8A-408D-B454-7CA1E468B26B}</Project>
+      <Name>FsHelper.ExtraData.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\Connector\FSHelper.NetIQ\FsHelper.Netiq.Model\FsHelper.Netiq.Model.csproj">
       <Project>{25648887-e0e9-4571-b197-b2489e20799d}</Project>

@@ -8,6 +8,7 @@ using FsDashboard.Model;
 using FsHelper.Zabbix.Repository;
 using FsWeb.Models;
 using FsWeb.Repository.Connectors.Zabbix.Helpers;
+using FsWeb.Repository.FsDashboard.ExtraData;
 
 namespace FsWeb.Repository
 {
@@ -135,7 +136,7 @@ namespace FsWeb.Repository
                     config.CacheStatusTime = DateTime.Now.AddMinutes(config.CacheDatabaseMinute);
                     var repoData = repo.GetAllHealhStateDataViewsAsync().Result;
 
-                    var fsData = repoData?.ToFsDbHealthStateList(zabbixConfig);
+                    var fsData = repoData?.ToFsDbHealthStateList(zabbixConfig).FillExtraData(GetAllExtraDataList());
 
                     config.LastUpdateTime = DateTime.Now;
 

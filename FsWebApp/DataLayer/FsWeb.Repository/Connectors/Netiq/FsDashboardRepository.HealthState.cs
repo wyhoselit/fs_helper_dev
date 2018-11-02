@@ -9,6 +9,7 @@ using FsHelper.Netiq.Model;
 using FsHelper.Netiq.Repository;
 using FsWeb.Models;
 using FsWeb.Repository.Connectors.Netiq.Helpers;
+using FsWeb.Repository.FsDashboard.ExtraData;
 
 namespace FsWeb.Repository
 {
@@ -171,7 +172,7 @@ namespace FsWeb.Repository
                     config.CacheStatusTime = DateTime.Now.Add(netiqConfig.CacheDatabaseTime);
 
                     var repoData = repo.GetHealthStateDataViewsAsync(filters).Result;
-                    var fsData = repoData?.ToFsDbHealthStateList(netiqConfig);
+                    var fsData = repoData?.ToFsDbHealthStateList(netiqConfig).FillExtraData(GetAllExtraDataList());
 
                     config.LastUpdateTime = DateTime.Now;
 

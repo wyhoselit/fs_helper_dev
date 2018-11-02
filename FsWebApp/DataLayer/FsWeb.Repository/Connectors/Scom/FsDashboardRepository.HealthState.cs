@@ -8,6 +8,7 @@ using Foreshow.Helper;
 using FsDashboard.Model;
 using FsWeb.Models;
 using FsWeb.Repository.Connectors.Scom.Helpers;
+using FsWeb.Repository.FsDashboard.ExtraData;
 using FsWeb.Repository.Scom.Helpers;
 using FSHelper.Scom.Model;
 using FSHelper.Scom.Repository;
@@ -187,7 +188,7 @@ namespace FsWeb.Repository
 
                     config.CacheStatusTime = DateTime.Now.Add(scomConfig.CacheDatabaseTime);
                     var repoData = repo.GetHealthStateDataViewsAsync(filters).Result;
-                    var fsData = repoData?.ToFsDbHealthStateList(scomConfig);
+                    var fsData = repoData?.ToFsDbHealthStateList(scomConfig).FillExtraData(GetAllExtraDataList());
 
                     config.LastUpdateTime = DateTime.Now;
 

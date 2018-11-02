@@ -25,7 +25,9 @@ namespace FsHelper.ExtraData.Repository.Helper
                     var csvConfig = new Configuration
                     {
                         HeaderValidated = null,
-                        MissingFieldFound = null
+                        MissingFieldFound = null,
+                        AllowComments = true,
+
                     };
 
 

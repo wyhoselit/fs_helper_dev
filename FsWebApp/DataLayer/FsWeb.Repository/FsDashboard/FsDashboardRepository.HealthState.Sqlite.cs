@@ -35,6 +35,7 @@ namespace FsWeb.Repository
                     }
                     if (allHealthState.Any())
                     {
+                        //add extradata.
                         Logger.Debug($"GetFsDbHealthStateAsync: return cache {allHealthState.Count} from #{fsHealthStateCache.GetAllRuntimeData.Count}");
                         return allHealthState;
                     }

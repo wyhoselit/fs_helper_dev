@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsWeb.Models;
+using FsWeb.Repository.FsDashboard.ExtraData;
 using FsWeb.Repository.Nagios.Helpers;
 using FSHelper.Nagios.Model;
 using FSHelper.Nagios.Repository;
@@ -164,7 +165,7 @@ namespace FsWeb.Repository
                     var filters = new List<NagiosServiceStateFilter>();
                     var repoData = repo.GetPerformanceRawViews(filters);
 
-                    var fsData = repoData?.ToFsDbPerformanceList(nagiosConfig);
+                    var fsData = repoData?.ToFsDbPerformanceList(nagiosConfig).FillExtraData(GetAllExtraDataList());
                     config.LastUpdateTime = DateTime.Now;
 
                     if (fsData != null && fsData.Any())

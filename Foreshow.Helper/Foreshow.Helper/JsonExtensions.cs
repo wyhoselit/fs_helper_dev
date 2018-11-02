@@ -199,7 +199,7 @@ namespace Foreshow.Helper
 
             paramName = (paramName.Any() ? paramName + splitWith : "") + item.Name;
 
-            jsonKeyValues.Add(paramName, item.Value.ToString());
+            jsonKeyValues[paramName] = item.Value.ToString();
 
             var currentParamName = paramName; //Need track where we are
 
@@ -213,7 +213,7 @@ namespace Foreshow.Helper
 
                     var value = jArray[i].ToString();
 
-                    jsonKeyValues.Add(paramName, value);
+                    jsonKeyValues[paramName] = value;
 
                     if (value.Substring(0, 1) == "[")
                     {
@@ -377,7 +377,7 @@ namespace Foreshow.Helper
                             jo = JObject.Parse(property.Value.ToString());
                             paramName = (paramName.Any() ? paramName + splitWith : "") + property.Name;
 
-                            jsonKeyValues.Add(paramName, property.Value.ToString());
+                            jsonKeyValues[paramName]= property.Value.ToString();
 
                             if (jo.HasValues)
                             {

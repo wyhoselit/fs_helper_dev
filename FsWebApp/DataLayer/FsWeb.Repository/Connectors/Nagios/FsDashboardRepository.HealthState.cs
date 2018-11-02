@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsWeb.Models;
+using FsWeb.Repository.FsDashboard.ExtraData;
 using FsWeb.Repository.Nagios.Helpers;
 using FSHelper.Nagios.Model;
 using FSHelper.Nagios.Repository;
@@ -157,7 +158,7 @@ namespace FsWeb.Repository
 
                     var repoData = repo.GetAllServiceData;
 
-                    var fsData = repoData?.ToFsDbHealthStateList(nagiosConfig);
+                    var fsData = repoData?.ToFsDbHealthStateList(nagiosConfig).FillExtraData(GetAllExtraDataList());
 
                     config.LastUpdateTime = DateTime.Now;
 

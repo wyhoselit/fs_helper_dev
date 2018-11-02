@@ -12,10 +12,10 @@ namespace FsDashboard.Model.ViewModel
         public FsExtraDataView(FsHealthStateView view, string[] fields = null)
         {
             fields = fields ?? "FullName".Split(',');
-            if (fields.Contains("group", StringComparer.CurrentCultureIgnoreCase))
-            {
-                Group = view.Group;
-            }
+            //if (fields.Contains("group", StringComparer.CurrentCultureIgnoreCase))
+            //{
+            //    Group = view.Group;
+            //}
             if (fields.Contains("Host", StringComparer.CurrentCultureIgnoreCase))
             {
                 Host = view.Host;
@@ -50,10 +50,10 @@ namespace FsDashboard.Model.ViewModel
         {
             fields = fields ?? "FullName".Split(',');
 
-            if (fields.Contains("group", StringComparer.CurrentCultureIgnoreCase))
-            {
-                Group = view.Group;
-            }
+            //if (fields.Contains("group", StringComparer.CurrentCultureIgnoreCase))
+            //{
+            //    Group = view.Group;
+            //}
             if (fields.Contains("Host", StringComparer.CurrentCultureIgnoreCase))
             {
                 Host = view.Host;

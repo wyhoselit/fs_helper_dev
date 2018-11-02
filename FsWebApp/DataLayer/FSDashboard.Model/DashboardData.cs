@@ -27,6 +27,7 @@ namespace FsDashboard.Model
         private string _serverHost;
         private string _topGroup;
         public string FsKey { get; set; }
+        public string ExternalKey { get; set; }
         public Guid Guid { get; set; }
         public int IntId { get; set; }
 

@@ -77,6 +77,9 @@ namespace FsWeb.Repository.FsDashboard.Performance
                                 s.FsKey.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Group.StringFilter(filter.Search, filter.SplitBy)
                                 || s.TopGroup.StringFilter(filter.Search, filter.SplitBy)
+                                || s.Owner.StringFilter(filter.Search, filter.SplitBy)
+                                || s.Location.StringFilter(filter.Search, filter.SplitBy)
+                                || s.ExternalKey.StringFilter(filter.Search, filter.SplitBy)
                                 || s.DisplayName.StringFilter(filter.Search, filter.SplitBy)
                                 || s.HostAlias.StringFilter(filter.Search, filter.SplitBy)
                                 || s.FullName.StringFilter(filter.Search, filter.SplitBy)
@@ -99,6 +102,9 @@ namespace FsWeb.Repository.FsDashboard.Performance
                             s.FsKey.StringFilter(filter.FsKey, filter.SplitBy)
                             && s.Group.StringFilter(filter.Group, filter.SplitBy)
                             && s.TopGroup.StringFilter(filter.TopGroup, filter.SplitBy)
+                            && s.Owner.StringFilter(filter.Owner, filter.SplitBy)
+                            && s.Location.StringFilter(filter.Location, filter.SplitBy)
+                            && s.ExternalKey.StringFilter(filter.ExternalKey, filter.SplitBy)
                             && s.HostAlias.StringFilter(filter.HostAlias, filter.SplitBy)
                             && s.DisplayName.StringFilter(filter.DisplayName, filter.SplitBy)
                             && s.FullName.StringFilter(filter.FullName, filter.SplitBy)
@@ -216,6 +222,8 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     FsKey = perfData.FsKey,
                     Group = perfData.Group,
                     TopGroup = perfData.TopGroup,
+                    Location = perfData.Location,
+                    Owner = perfData.Owner,
                     AlertState =
                         perfData.AlertState.HasValue
                             ? (int) perfData.AlertState.Value

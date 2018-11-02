@@ -38,10 +38,14 @@ namespace FSHelper.Nagios.Model
                 //     .Select(s => s.Name + "=" + s.GetValue(s.Name))
                 //     .JoinFormat("&","");
 
-                return "HostGroup=" + HostGroup + "&" + "HostAlias=" + HostAlias + "&" + "HostDisplayName="
-                       + HostDisplayName + "&" + "ServiceDisplayName=" + ServiceDisplayName + "&"
-                       + "ServiceCurrentState=" + ServiceCurrentState + "&" + "ServicePerfData=" + ServicePerfData + "&"
-                       + "ServiceOutput=" + ServiceOutput + "&" + "StatusUpdateTime=" + StatusUpdateTime.ToString("O");
+                return $"HostGroup={HostGroup}" +
+                       $"&HostAlias={HostAlias}" +
+                       $"&HostDisplay={HostDisplayName}" +
+                       $"&ServiceDisplay={ServiceDisplayName}" +
+                       $"&State={ServiceCurrentState}" +
+                       $"&PerfData={ServicePerfData}" +
+                       $"&Output={ServiceOutput}" +
+                       $"&Update={StatusUpdateTime.ToString("O")}";
             }
         }
 

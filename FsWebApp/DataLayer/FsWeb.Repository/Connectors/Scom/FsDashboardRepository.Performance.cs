@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
 using FsWeb.Models;
+using FsWeb.Repository.FsDashboard.ExtraData;
 using FsWeb.Repository.Scom.Helpers;
 using FSHelper.Repo.SqLite;
 using FSHelper.Scom.Model;
@@ -169,7 +170,7 @@ namespace FsWeb.Repository
                     var filters = new List<ScomPerformanceDataFilter>();
 
                     var repoData = repo.GetPerformanceDataViewsAsync(filters).Result;
-                    var scomData = repoData?.ToFsDbPerformanceList(scomConfig);
+                    var scomData = repoData?.ToFsDbPerformanceList(scomConfig).FillExtraData(GetAllExtraDataList());
 
                     config.LastUpdateTime = DateTime.Now;
 

@@ -8,5 +8,6 @@ namespace FsHelper.ExtraData.Model
     {
         public string ObjectName { get; set; }
         public string Config { get; set; }
+        public string ExternalKey { get; set; }
     }
 }

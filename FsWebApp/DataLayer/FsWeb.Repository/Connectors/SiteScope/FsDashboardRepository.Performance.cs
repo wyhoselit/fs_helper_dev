@@ -7,6 +7,7 @@ using Foreshow.Helper;
 using FsDashboard.Model;
 using FsHelper.SiteScope.Repository;
 using FsWeb.Models;
+using FsWeb.Repository.FsDashboard.ExtraData;
 using FsWeb.Repository.SiteScope.Helpers;
 
 namespace FsWeb.Repository
@@ -112,7 +113,7 @@ namespace FsWeb.Repository
 
                 var repoData = repo.GetLastData();
                 
-                var fsData = repoData?.ToFsDbPerformanceList(config);
+                var fsData = repoData?.ToFsDbPerformanceList(config).FillExtraData(GetAllExtraDataList());
                 
                 config.LastUpdateTime = DateTime.Now;
 

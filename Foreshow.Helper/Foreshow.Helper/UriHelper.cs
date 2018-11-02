@@ -108,7 +108,7 @@ namespace Foreshow.Helper
                 }
                 if (!(key.IsEmpty() && val.IsEmpty()))
                 {
-                    dict.Add((TKey)keyConverter.ConvertFromString(key) , (TValue) valueConverter.ConvertFromString(val));
+                    dict[(TKey)keyConverter.ConvertFromString(key)]= (TValue) valueConverter.ConvertFromString(val);
                 }
                     
             }

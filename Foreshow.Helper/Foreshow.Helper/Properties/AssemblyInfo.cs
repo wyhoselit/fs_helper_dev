@@ -42,8 +42,8 @@ using log4net.Config;
 //      Minor Version
 //      Build Number
 //      Revision
-[assembly: AssemblyVersion("1.2018.18264.0149")]
-[assembly: AssemblyFileVersion("1.2018.18264.0149")]
+[assembly: AssemblyVersion("1.2018.18305.0119")]
+[assembly: AssemblyFileVersion("1.2018.18305.0119")]
 [assembly: Repository("ForeshowHelper")]
 [assembly: XmlConfigurator(ConfigFile = @"FSHelper.Log.config", Watch = true)]
 

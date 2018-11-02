@@ -35,6 +35,17 @@ namespace FsWeb.Repository
         public List<CacheInformation> CleanExtraDataCache()
         {
             fsExtraDataCache.CleanCache();
+            _webAppRepo
+                .GetAllExtraDataConfiguations()
+                .Where(w => w.Active
+                           )
+                .ToList()
+                .ForEach(i =>
+                {
+                    i.CacheDataTime = DateTime.MinValue;
+                    _webAppRepo.UpdateAllConfigurationInMemory(i);
+                });
+            //reset cache
             return GetExtraDataCacheStatus();
         }
 
@@ -171,7 +182,8 @@ namespace FsWeb.Repository
 
         public async Task UpdateAllExtraDataListAsync()
         {
-            var allConnectors = _webAppRepo
+
+            var allConnectors =  _webAppRepo
                 .GetAllExtraDataConfiguations()
                 .Where(w => w.Active
                             && w.CacheDataTime <= DateTime.Now
