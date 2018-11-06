@@ -40,6 +40,13 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             var isMachineSame = view.MachineName.Equals(machineName);
             var isSernameSame = view.ServerName.Equals(machineName) || view.ServerName.Equals(view.MachineName);
             //var isKsSame = view.ModKSName.Equals(view.RawKSName);
+            var displayName = machineName
+                            + (!isMachineSame ? $";{view.MachineName}" : "")
+                            + ";" + view.ModLegend;
+            if (view.ModLegend.Match("pingmachine"))
+            {
+                displayName = machineName;
+            }
             return new FsDbHealthState
             {
                 IntId = view.DataID ?? 0,
@@ -47,9 +54,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 InMaintenance = view.InMaintenanceMode,
                 TopGroup = view.Views,
                 Group = view.Views,
-                DisplayName = machineName 
-                            + (!isMachineSame ? $";{view.MachineName}" : "") 
-                            + ";" + view.ModLegend,
+                DisplayName = displayName,
                 HealthState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
                 AlertState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
                 HostAlias = machineName,

@@ -86,7 +86,7 @@ namespace FsHelper.Netiq.Repository
             //urlcheck
             stateDataViews.AddRange(
                 perfData.Filter(
-                    new NetiqPerformanceDataFilter {ModLegend = "Port.*Health urlcheck:"})
+                    new NetiqPerformanceDataFilter {ModLegend = "Port.*Health urlcheck: !time"})
                     .ToNetiqHealthStateDataViews()
                 );
             //porthealth

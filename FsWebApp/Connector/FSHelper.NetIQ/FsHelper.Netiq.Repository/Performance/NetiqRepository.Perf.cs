@@ -60,6 +60,7 @@ namespace FsHelper.Netiq.Repository
                                         {
                                             ServerObjID = t.Key,
                                             Views = t.Select(s => s.View.Name)
+                                            .Where(w => !w.IsEmpty())
                                             .Distinct()
                                             .JoinFormat(";", "")
                                         }).ToList();
@@ -148,7 +149,10 @@ namespace FsHelper.Netiq.Repository
                 );
             if (virtualKs.IsNull()) return string.Empty;
 
-            return virtualKs.Where(w => w.VirtualKSID == ksGroupId).Select(s => s.Name).JoinFormat(";", "");
+            return virtualKs.Where(w => w.VirtualKSID == ksGroupId)
+                            .Select(s => s.Name)
+                            //.Where(w => !w.IsEmpty())
+                            .JoinFormat(";", "");
         }
 
         public async Task<NetiqPerformanceDataViews> GetAllPerformanceDataViewsFromCache()

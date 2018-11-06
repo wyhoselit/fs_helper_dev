@@ -83,6 +83,7 @@ namespace FSHelper.Scom.Repository
                                         TopLevelHostId = t.Key,
                                         Groups =
                                             t.SelectMany(s => s.GroupList)
+                                                .Where(w => !w.IsEmpty())
                                                 .Distinct()
                                                 .OrderBy(s => s)
                                                 .JoinFormat(";", "") + ";"
@@ -410,7 +411,9 @@ SELECT    SourceObjectDisplayName, TargetObjectId
                 {
                     TopLevelHostId = currentRoot.TargetObjectId,
                     GroupList =
-                        GetAllParent(allGroup, currentRoot).Select(s => s.SourceObjectDisplayName).ToList()
+                        GetAllParent(allGroup, currentRoot)
+                        .Select(s => s.SourceObjectDisplayName)
+                        .ToList()
                 }).ToList();
 
 
@@ -420,8 +423,11 @@ SELECT    SourceObjectDisplayName, TargetObjectId
                         {
                             TopLevelHostId = t.Key,
                             Groups =
-                                t.SelectMany(s => s.GroupList).Distinct().OrderBy(s => s).JoinFormat(";", "") +
-                                ";"
+                                t.SelectMany(s => s.GroupList)
+                                    //.Where(w => !w.IsEmpty())
+                                    .Distinct()
+                                    .OrderBy(s => s)
+                                    .JoinFormat(";", "") +";"
                         }
                     ).ToList();
                 ////recursion lambda

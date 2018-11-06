@@ -26,9 +26,12 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             {
                 //PingMachine (www.netiq.com.tw)
                 //PingMachine www.yahoo.com
+                //PingMachine Response Time: D02403-NDFT-AP4
                 machineName = legend
-                            .MultipleReplace(@"PingMachine:\(:\)") //PingMachine:(:) 
+                            .MultipleReplace(@"PingMachine,\(,\),Response Time:",mainSplit:",",subSplit:"|") //PingMachine:(:) split with :
                             .Trim();
+
+                //Logger.Debug($"GetHost: {legend} = {machineName}");
                 return machineName;
             }
             if (legend.Match("urlcheck:"))
@@ -36,6 +39,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 //urlcheck: http://172.16.88.89/netiq/login.asp
                 machineName = legend
                                 .RegReplace(@"urlcheck:(.*)", "$1")
+                                .MultipleReplace("Execution time;Status", mainSplit:";",subSplit:"|")
                         .Trim();
                 return machineName;
             }

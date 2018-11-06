@@ -117,6 +117,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="Connectors\NetIQ\NetiQExtensionTests.cs" />
     <Compile Include="ExtraDataConfiguations\WebAppRepositoryExtraDataConfigTests.cs" />
     <Compile Include="ExtraData\FsDashboardExtraHelperTests.cs" />
     <Compile Include="ExtraData\FsDashboardRepositoryExtraDataTests.cs" />

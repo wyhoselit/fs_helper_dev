@@ -92,26 +92,30 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
 
             if (healthViews == null) return;
 
-            //update Ping for host
-            foreach (var h in healthViews
-                .Where(w => w.DisplayName.Match("PingMachine"))
-                .GroupBy(g => g.HostAlias)
-                .Select(g => g
-                    .OrderByDescending(o => o.ModificationTime)
-                    .First())
-                )
-            {
-                perfData.Where(w => w.Host == h.HostAlias)
-                    .Select(
-                        p =>
-                        {
-                            p.HealthState = h.HealthState;
-                            return p;
-                        }
-                    ).ToList().ToFsDbPerformanceList();
-            }
+            //use same hostPath in 
+            // public static string GetHost(this string machine, string legend)
+            // public static FsDbPerformance ToFsDbPerformance(
+            //update Ping for host 
+            //foreach (var h in healthViews
+            //    .Where(w => w.FullName.Match("PingMachine"))
+            //    .GroupBy(g => g.HostAlias)
+            //    .Select(g => g
+            //        .OrderByDescending(o => o.ModificationTime)
+            //        .First())
+            //    )
+            //{
+            //    perfData.Where(w => w.Host == h.HostAlias)
+            //        .Select(
+            //            p =>
+            //            {
+            //                p.HealthState = h.HealthState;
+            //                return p;
+            //            }
+            //        ).ToList().ToFsDbPerformanceList();
+            //}
+            ////todo: url check ???
 
-            //update Same Path
+            //update Same hostPath
             foreach (var h in healthViews
                 .GroupBy(g => g.HostPath)
                 .Select(s =>
@@ -211,6 +215,16 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             var isMachineSame = view.MachineName.Equals(machineName);
 
             var isSernameSame = view.ServerName.Equals(machineName) || view.ServerName.Equals(view.MachineName);
+            var hostPath = machineName
+                    + (!isMachineSame ? $";{view.MachineName}" : "")
+                    + (!isSernameSame ? $";{view.ServerName}" : "");
+            //if (view.ModLegend.Match("pingmachine"))
+            //{
+            //healthstate = "hostPath": "D02403-NDFT-DB4;WIN-6KNPEI7O8LG;WindowsOS:WIN-6KNPEI7O8LG",
+            //performance =  "hostPath": "Response Time: D02403-NDFT-DB4;WIN-6KNPEI7O8LG;WindowsOS:WIN-6KNPEI7O8LG",
+            //    //"fullName": "WIN-6KNPEI7O8LG;D02403-NDFT-DB4;WindowsOS:WIN-6KNPEI7O8LG;PIng_General_PingMachine[DB] <PingMachine D02403-NDFT-DB4>;",
+            //    hostPath = $"{machineName};{view.ServerName}";
+            //}
 
             return new FsDbPerformance
             {
@@ -239,11 +253,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 MonitorName = view.KSLegend,
                 Description = "",
                 Host = machineName + (!isMachineSame ? $";{view.MachineName}" : ""),
-                HostPath =
-                    machineName
-                    + (!isMachineSame ? $";{view.MachineName}" : "")
-                    + (!isSernameSame ? $";{view.ServerName}" : "")
-                ,
+                HostPath = hostPath,
                 Unit = view.Units,
                 Value = view.LastVal ?? -1,
                 ObjectName = view.ObjectName,
