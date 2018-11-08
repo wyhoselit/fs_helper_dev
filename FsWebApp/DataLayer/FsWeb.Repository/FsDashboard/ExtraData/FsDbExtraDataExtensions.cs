@@ -139,13 +139,13 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                         s =>
                             //(s.Group.IsEmpty() || state.Group.StringFilter(s.Group))
                             // && 
-                            (s.Host.IsEmpty() || state.Host.StringFilter($"^{s.Host}$"))
-                            && (s.HostPath.IsEmpty() || state.HostPath.StringFilter($"^{s.HostPath}$"))
-                            && (s.FullName.IsEmpty() || state.FullName.StringFilter($"^{s.FullName}$"))
-                            && (s.MonitorName.IsEmpty() || state.MonitorName.StringFilter($"^{s.MonitorName}$"))
-                            && (s.ExternalKey.IsEmpty() || state.ExternalKey.StringFilter($"^{s.ExternalKey}$"))
-                            && (s.FsKey.IsEmpty() || state.FsKey.StringFilter($"^{s.FsKey}$"))
-                            && (s.SourceConnector.IsEmpty() || state.SourceConnector.StringFilter($"^{s.SourceConnector}$"))
+                            (s.Host.IsEmpty() || state.Host.StringFilter(s.Host,matchExactly:true))
+                            && (s.HostPath.IsEmpty() || state.HostPath.StringFilter(s.HostPath,matchExactly:true))
+                            && (s.FullName.IsEmpty() || state.FullName.StringFilter(s.FullName, matchExactly: true))
+                            && (s.MonitorName.IsEmpty() || state.MonitorName.StringFilter(s.MonitorName, matchExactly: true))
+                            && (s.ExternalKey.IsEmpty() || state.ExternalKey.StringFilter(s.ExternalKey, matchExactly: true))
+                            && (s.FsKey.IsEmpty() || state.FsKey.StringFilter($"^{s.FsKey}$", matchExactly: true))
+                            && (s.SourceConnector.IsEmpty() || state.SourceConnector.StringFilter(s.SourceConnector, matchExactly: true))
                     );
                 //Logger.Debug($"Filter: {r.Count()}");
                 return r.ToExtraDataFormat();
@@ -168,14 +168,14 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                         s =>
                             //(s.Group.IsEmpty() || perf.Group.StringFilter(s.Group))
                             //     &&
-                            (s.Host.IsEmpty() || perf.Host.StringFilter($"^{s.Host}$"))
-                            && (s.HostPath.IsEmpty() || perf.HostPath.StringFilter($"^{s.HostPath}$"))
-                            && (s.FullName.IsEmpty() || perf.FullName.StringFilter($"^{s.FullName}$"))
-                            && (s.MonitorName.IsEmpty() || perf.MonitorName.StringFilter($"^{s.MonitorName}$"))
-                            && (s.ExternalKey.IsEmpty() || perf.ExternalKey.StringFilter($"^{s.ExternalKey}$"))
-                            && (s.FsKey.IsEmpty() || perf.FsKey.StringFilter($"^{s.FsKey}$"))
-                            && (s.SourceConnector.IsEmpty() || perf.SourceConnector.StringFilter($"^{s.SourceConnector}$"))
-                            && (s.ObjectName.IsEmpty() || perf.ObjectName.StringFilter($"^{s.ObjectName}$"))
+                            (s.Host.IsEmpty() || perf.Host.StringFilter(s.Host, matchExactly: true))
+                            && (s.HostPath.IsEmpty() || perf.HostPath.StringFilter(s.HostPath, matchExactly: true))
+                            && (s.FullName.IsEmpty() || perf.FullName.StringFilter(s.FullName, matchExactly: true))
+                            && (s.MonitorName.IsEmpty() || perf.MonitorName.StringFilter(s.MonitorName, matchExactly: true))
+                            && (s.ExternalKey.IsEmpty() || perf.ExternalKey.StringFilter(s.ExternalKey, matchExactly: true))
+                            && (s.FsKey.IsEmpty() || perf.FsKey.StringFilter(s.FsKey, matchExactly: true))
+                            && (s.SourceConnector.IsEmpty() || perf.SourceConnector.StringFilter(s.SourceConnector, matchExactly: true))
+                            && (s.ObjectName.IsEmpty() || perf.ObjectName.StringFilter(s.ObjectName, matchExactly: true))
                     ).ToExtraDataFormat();
                 return result;
                 ;

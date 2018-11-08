@@ -256,7 +256,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 HostPath = hostPath,
                 Unit = view.Units,
                 Value = view.LastVal ?? -1,
-                ObjectName = view.ObjectName,
+                ObjectName = $"{view.ObjectName};{view.ModLegend}",
                 FsKey = machineName
                 + (!isMachineSame ? $";{view.MachineName}" : "")
                 + (!isSernameSame ? $";{view.ServerName}" : "")

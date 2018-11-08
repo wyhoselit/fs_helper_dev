@@ -145,14 +145,14 @@ namespace Foreshow.Helper
             {
                 if (source == null)
                 {
-                    throw new ArgumentNullException("source");
+                    return source;
                 }
 
                 if (sort == null)
                 {
                     return source;
                 }
-                
+
                 // split the sort string
                 var lstSort = sort.Split(splitBy);
 
@@ -176,10 +176,9 @@ namespace Foreshow.Helper
             }
             catch (Exception exp)
             {
-                Logger.Error($"ApplySort Error: {sort}",exp);
+                Logger.Error($"ApplySort Error: {sort}", exp);
                 return source;
             }
-            
         }
 
         /// <summary>
@@ -201,7 +200,7 @@ namespace Foreshow.Helper
         {
             if (source == null)
             {
-                throw new ArgumentNullException("source");
+                return new List<object>();
             }
             var listToReturn = new List<object>();
 
@@ -294,7 +293,8 @@ namespace Foreshow.Helper
         {
             if (source == null)
             {
-                throw new ArgumentNullException("source");
+                return new object[0, 0];
+                //throw new ArgumentNullException("source");
             }
 
             var enumerable = source as List<T> ?? source.ToList();
@@ -316,7 +316,29 @@ namespace Foreshow.Helper
                         array[itemCounter, pCount] = $"{pCount + 2}:{property}";
                         pCount++;
                         object thisValue = null;
-                        thisValue = dataDic.ContainsKey(property) ? dataDic[property] : string.Empty;
+                        if (dataDic.ContainsKey(property.Trim()))
+                        {
+                            thisValue = dataDic[property.Trim()];
+                        }
+                        else
+                        {
+                            foreach (var p in property.SplitMultiChar("+ "))
+                            {
+                                if (dataDic.ContainsKey(p.Trim()))
+                                {
+                                    thisValue += dataDic[p.Trim()] + "|";
+                                }
+                            }
+                            thisValue = thisValue?.ToString().Trim('|');
+                        }
+                        //if (property.Match("+"))
+                        //{
+                        //}
+                        //else
+                        //{
+                        //    thisValue = dataDic.ContainsKey(property) ? dataDic[property] : string.Empty;
+                        //}
+
                         array[itemCounter, pCount] = thisValue;
                         pCount++;
                     }
@@ -340,7 +362,7 @@ namespace Foreshow.Helper
 
             if (source == null)
             {
-                throw new ArgumentNullException("source");
+                return new T[0, 0];
             }
 
             var max = source.Select(l => l).Max(l => l.Count());
@@ -368,7 +390,7 @@ namespace Foreshow.Helper
         {
             if (source == null)
             {
-                throw new ArgumentNullException("source");
+                return new string[0, 0];
             }
 
             var enumerable = source as List<T> ?? source.ToList();
@@ -399,8 +421,17 @@ namespace Foreshow.Helper
                         {
                             thisValue = dataDic[property];
                         }
-                        
-                        array[itemCounter, pCount] = thisValue.ToString();
+                        else
+                        {
+                            foreach (var p in property.SplitMultiChar("+ "))
+                            {
+                                if (dataDic.ContainsKey(p.Trim()))
+                                {
+                                    thisValue += dataDic[p.Trim()] + "|";
+                                }
+                            }
+                        }
+                        array[itemCounter, pCount] = thisValue.ToString().Trim('|');
                         pCount++;
                     }
 

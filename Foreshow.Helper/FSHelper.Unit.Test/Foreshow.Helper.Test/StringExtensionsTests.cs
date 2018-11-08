@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Configuration;
+using System.IO;
 using System.Text;
 using Foreshow.Helper;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -283,6 +284,34 @@ namespace Foreshow.Helper.Tests
             utf8.GetChars(utf8Bytes, 0, utf8Bytes.Length, utf8Chars, 0);
             
             return new string(utf8Chars);
+        }
+        [TestMethod]
+        public void StringFilterWithRegTest()
+        {
+            bool result;
+            //System.ArgumentException: parsing "pingmachine\" - Illegal \ at end of pattern.
+            result = "SQL Server down time @D02403-NDFT-DB4".StringFilter(@"pingmachine !response"," ");
+            Assert.AreEqual(false, result);
+
+
+            //            [2018-11-02 16:08:53,725]
+            //        [14](:0) [ERROR]
+            //        Foreshow.Helper.StringExtensions - StringFilter: v=Microsoft.SystemCenter.DataWarehouseSynchronizationService:edd84d6d-86b1-4b2f-9213-36b197022b36 filter = WIN - 6KNPEI7O8LG;SQL Server:WIN-6KNPEI7O8LG;AMAdmin_GreyMachines<Server Availability - Unresponsive agents on WIN-6KNPEI7O8LG\QDB>; splitby=
+            //System.ArgumentException: parsing "WIN-6KNPEI7O8LG;SQL Server:WIN-6KNPEI7O8LG;AMAdmin_GreyMachines <Server Availability - Unresponsive agents on WIN-6KNPEI7O8LG\QDB>;" - Unrecognized escape sequence \Q.
+
+
+            result = @"WIN-6KNPEI7O8LG;SQL Server:WIN-6KNPEI7O8LG;AMAdmin_GreyMachines <Server Availability - Unresponsive agents on WIN-6KNPEI7O8LG\QDB>;".StringFilter(@"WIN-6KNPEI7O8LG;SQL Server:WIN-6KNPEI7O8LG;AMAdmin_GreyMachines <Server Availability - Unresponsive agents on WIN-6KNPEI7O8LG\QDB>;");
+            Assert.AreEqual(true, result);
+
+            //            [2018-11-02 15:57:34,904]
+            //        [7](:0) [ERROR]
+            //        Foreshow.Helper.StringExtensions - StringFilter: v=D02403-NDFT-DB1;WindowsOS:D02403-NDFT-DB1;NT_DiskSpace<Ldsk: C: USED>;MB filter = WIN - 6KNPEI7O8LG;D02403-NDFT-DB2;WindowsOS:WIN-6KNPEI7O8LG;PIng_General_PingMachine[DB. < PingMachine D02403 - NDFT - DB2 >; splitby=
+            //System.ArgumentException: parsing "WIN-6KNPEI7O8LG;D02403-NDFT-DB2;WindowsOS:WIN-6KNPEI7O8LG;PIng_General_PingMachine[DB. <PingMachine D02403-NDFT-DB2>;" - Unterminated[] set.
+
+            result =  "D02403-NDFT-DB1;WindowsOS:D02403-NDFT-DB1;NT_DiskSpace<Ldsk: C: USED>;MB".StringFilter(@"WIN-6KNPEI7O8LG;Response Time: D02403-NDFT-DB1;WindowsOS:WIN-6KNPEI7O8LG;PIng_General_PingMachine[DB] <PingMachine Response Time: D02403-NDFT-DB1>;");
+            Assert.AreEqual(false, result);
+
+
         }
     }
 }

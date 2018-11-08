@@ -1045,6 +1045,10 @@ namespace Foreshow.Helper
             }
         }
 
+        public static  string[] SplitMultiChar(this string str, string splitList)
+        {
+            return str.IsNull() ? string.Empty.Split() : str.Split(splitList.ToCharArray(), StringSplitOptions.None);
+        }
         /// <summary>
         ///     Splits the specified string.
         /// </summary>
@@ -1110,38 +1114,70 @@ namespace Foreshow.Helper
             //)         # End of lookahead assertion
         }
 
-        public static bool StringFilter(this string value, string filter, string splitBy = "")
+        public static bool StringFilter(this string value, string filter, string splitBy = "", bool matchExactly = false)
         {
-            //if(value.IsEmpty()) return true;
-            if (filter.IsNull() || !filter.Any())
+            try
             {
-                return true;
-            }
-
-            if (splitBy.Equals(string.Empty))
-            {
-                return (filter.StartsWith("!")) ? !value.Match(filter) : (value.Match(filter));
-            }
-            var trueFilter = filter.Trim().SplitQuote(splitBy).Where(s => !s.StartsWith("!")).ToList();
-            var notFilter =
-                filter.Trim().SplitQuote(splitBy).Where(s => s.StartsWith("!")).Select(s => s.TrimStart('!')).ToList();
-            if (notFilter.Any() && trueFilter.Any())
-            {
-                if (!trueFilter.Any(f => value.Match(f)))
+                //if(value.IsEmpty()) return true;
+                if (filter.IsNull() || !filter.Any())
                 {
-                    return false;
+                    return true;
                 }
+                //var escapeFilter = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                //escapeFilter["["] = ".";
+                //escapeFilter[Regex.Escape("[")] = ".";
+                //escapeFilter["]"] = ".";
+                //escapeFilter[Regex.Escape(@"\")] = ".";
+                //filter = filter.MultipleReplace(escapeFilter);
+                
+                if (splitBy.Equals(string.Empty))
+                {
+                    filter = Regex.Escape(filter);
+                    if (matchExactly) filter = $"^{filter}$";
+                    return (filter.StartsWith("!")) ? !value.Match(filter) : (value.Match(filter));
+                }
+                var trueFilter = filter.Trim().SplitQuote(splitBy).Where(s => !s.StartsWith("!")).ToList();
+                var notFilter =
+                    filter.Trim().SplitQuote(splitBy).Where(s => s.StartsWith("!")).Select(s => s.TrimStart('!')).ToList();
+                if (notFilter.Any() && trueFilter.Any())
+                {
+                    if (matchExactly)
+                    {
+                        if (!trueFilter.Any(f => value.Match($"^{f}$")))
+                        {
+                            return false;
+                        }
+                        return !notFilter.Any(f => value.Match($"^{f}$"));
+                    }
+                    else
+                    {
+                        if (!trueFilter.Any(f => value.Match(f)))
+                        {
+                            return false;
+                        }
 
-                return !notFilter.Any(f => value.Match(f));
+                        return !notFilter.Any(f => value.Match(f));
+                    }
+
+                }
+                if (trueFilter.Any())
+                {
+                    return matchExactly 
+                        ? trueFilter.Any(f => value.Match($"^{f}$")) 
+                        : trueFilter.Any(f => value.Match(f));
+                }
+                if (notFilter.Any())
+                {
+                    return matchExactly
+                        ? !notFilter.Any(f => value.Match($"^{f}$"))
+                        : !notFilter.Any(f => value.Match(f));
+                }
             }
-            if (trueFilter.Any())
+            catch (Exception exp)
             {
-                return trueFilter.Any(f => value.Match(f));
+                Logger.Error($"StringFilter: v=[{value}] \nfilter=[{filter}] splitby=[{splitBy}]",exp);
             }
-            if (notFilter.Any())
-            {
-                return !notFilter.Any(f => value.Match(f));
-            }
+
             return false;
         }
 
