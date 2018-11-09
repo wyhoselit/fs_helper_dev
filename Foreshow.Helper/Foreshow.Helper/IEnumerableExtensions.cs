@@ -326,10 +326,10 @@ namespace Foreshow.Helper
                             {
                                 if (dataDic.ContainsKey(p.Trim()))
                                 {
-                                    thisValue += dataDic[p.Trim()] + "|";
+                                    thisValue += dataDic[p.Trim()] + ".";
                                 }
                             }
-                            thisValue = thisValue?.ToString().Trim('|');
+                            thisValue = thisValue?.ToString().Trim('.');
                         }
                         //if (property.Match("+"))
                         //{
@@ -427,11 +427,11 @@ namespace Foreshow.Helper
                             {
                                 if (dataDic.ContainsKey(p.Trim()))
                                 {
-                                    thisValue += dataDic[p.Trim()] + "|";
+                                    thisValue += dataDic[p.Trim()] + ".";
                                 }
                             }
                         }
-                        array[itemCounter, pCount] = thisValue.ToString().Trim('|');
+                        array[itemCounter, pCount] = thisValue.ToString().Trim('.');
                         pCount++;
                     }
 

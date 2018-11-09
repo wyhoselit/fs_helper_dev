@@ -176,7 +176,7 @@ namespace Foreshow.Helper
                     {
                         if (propValue.ContainsKey(p.Trim()))
                         {
-                            fieldValue += propValue[p.Trim()] + "|";
+                            fieldValue += propValue[p.Trim()] + ".";
                         }
                     }
                 }
@@ -184,7 +184,7 @@ namespace Foreshow.Helper
 
                 // add the field to the ExpandoObject
                 ((IDictionary<string, object>) objectToReturn).Add(objectToReturn.GetUniquePropertyName(propName),
-                    fieldValue.Trim('|'));
+                    fieldValue.Trim('.'));
             }
 
             return objectToReturn;
