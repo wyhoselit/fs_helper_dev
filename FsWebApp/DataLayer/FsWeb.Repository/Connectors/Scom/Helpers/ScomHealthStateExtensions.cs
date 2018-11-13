@@ -107,8 +107,21 @@ namespace FsWeb.Repository.Connectors.Scom.Helpers
         public static FsDbHealthState ToFsDbHealthState(this ScomHealthStateDataView scomView, ScomConfiguration config)
         {
             var topHost = (scomView.TopLevelHostDisplayName.Match("Microsoft.SystemCenter"))
-                ? scomView.EntityDisplayName
+                ? scomView.EntityFullName.Replace(".*:","")
                 : scomView.TopLevelHostDisplayName;
+            if (scomView.EntityFullName.Match("OpsLogix.IMP.Ping.Target:"))
+            {
+                //OpsLogix.IMP.Ping.Target:RD-SCOMMS.FSRD.Foreshow;RD-SCOMMS.FSRD.Foreshow;10.2.10.11
+                topHost = scomView.EntityFullName.Replace(".*;", "");
+            }
+            if (scomView.EntityFullName.Match("TCPPortCheck_")
+                ||
+                scomView.EntityFullName.Match("WebApplication_")
+                ||
+                scomView.EntityFullName.Match("System.NetworkManagement."))
+            {
+                topHost = scomView.EntityDisplayName;
+            }
             var mViewUrl = "";
             if (!config.ScomWebUrl.IsEmpty())
                 mViewUrl = config.ScomWebUrl + "?DisplayMode=Pivot&ViewType=HealthExplorer&targetId=" +
