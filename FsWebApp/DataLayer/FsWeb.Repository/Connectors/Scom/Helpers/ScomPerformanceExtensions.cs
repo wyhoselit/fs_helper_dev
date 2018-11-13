@@ -123,7 +123,9 @@ namespace FsWeb.Repository.Scom.Helpers
                     )
                         ? scomView.TopLevelHostDisplayName
                         : scomView.TopLevelHostDisplayName.RegReplace(@"\..*", ""),
-                DisplayName = scomView.EntityDisplayName,
+                DisplayName = 
+                $"{scomView.ObjectName};{scomView.CounterName};{scomView.InstanceName}@{scomView.EntityDisplayName}".Replace(scomView.TopLevelHostDisplayName, "")
+                .Trim('@'), 
                 HealthState = scomView.EntityHealthState.ToHealthState(),
                 Description = scomView.RuleName.Match(@"^System\.") ?
                                 scomView.EntityFullName.RegReplace(":.*", "") + $":{scomView.RuleDisplayName}"

@@ -96,12 +96,15 @@
             { field: "topGroup", title: "Top Group", show: false, getValue: renderedSelect, splitBy: ";" },
             { field: "group", title: "Group", show: false, getValue: renderedSelect, splitBy: ";" },
             { field: "hostAlias", title: "Host Alias", show: true, getValue: DirectValue },
+            { field: "displayName", title: "Display Name", show: true, getValue: DirectValue },
+            { field: "description", title: "Description", show: true, getValue: DirectValue },
+
             { field: "host", title: "Host", show: vm.Filter.hasOwnProperty("host"), getValue: DirectValue },
             { field: "server", title: "Server", show: vm.Filter.hasOwnProperty("server"), getValue: DirectValue },
             { field: "hostPath", title: "Host Path", show: vm.Filter.hasOwnProperty("hostPath"), getValue: DirectValue },
-            { field: "objectName", title: "Object Name", show: true, getValue: DirectValue },
-            { field: "displayName", title: "Display Name", show: true, getValue: DirectValue },
-            { field: "description", title: "Description", show: true, getValue: DirectValue },
+            { field: "objectName", title: "Object Name", show: vm.Filter.hasOwnProperty("objectName"), getValue: DirectValue },
+            
+            
             { field: "healthState", title: "Health State", show: true, getValue: renderedHealth },
             { field: "alertState", title: "Alert State", show: vm.Filter.hasOwnProperty("alertState"), getValue: renderedAlert },
             {
@@ -117,7 +120,7 @@
             //{ field: "valueColor", title: "value Color", show: false, getValue: DirectValue },
             { field: "unit", title: "Unit", show: true, getValue: DirectValue },
             { field: "fullName", title: "Full Name", show: vm.Filter.hasOwnProperty("fullName"), getValue: DirectValue },
-            { field: "monitorName", title: "Monitor Name", show: true, getValue: DirectValue },
+            { field: "monitorName", title: "Monitor Name", show: vm.Filter.hasOwnProperty("monitorName"), getValue: DirectValue },
             { field: "ruleName", title: "Rule Name", show: vm.Filter.hasOwnProperty("ruleName"), getValue: DirectValue },
             { field: "serviceName", title: "Service Name", show: vm.Filter.hasOwnProperty("serviceName"), getValue: DirectValue },
             //{ field: "modificationTimeDisplay", title: "Modification Time Display", show: false, getValue: DirectValue },

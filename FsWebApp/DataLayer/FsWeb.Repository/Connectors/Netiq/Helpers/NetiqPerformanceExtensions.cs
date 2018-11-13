@@ -230,8 +230,8 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             {
                 IntId = view.DataID ?? 0,
                 HostAlias = machineName,
-                DisplayName = (isMachineSame ? view.ModLegend : view.ModLegend.Replace(machineName, $"@{view.MachineName}")),
-                Description = $"{view.ModKSName} {view.Units}" + (isMachineSame ? "" : $";{view.MachineName}"),
+                DisplayName = (isMachineSame ? $"{view.ModLegend} {view.Units}" : $"{view.ModLegend} {view.Units}".Replace(machineName, $"@{view.MachineName}")),
+                Description = $"{view.ModKSName}" + (isMachineSame ? "" : $";{view.MachineName}"),
 
                 IsAvailable = view.JobStatusView.Match("running"),
                 InMaintenance = view.InMaintenanceMode,
@@ -257,7 +257,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 HostPath = hostPath,
                 Unit = view.Units,
                 Value = view.LastVal ?? -1,
-                ObjectName = $"{view.ObjectName};{view.ModLegend}",
+                ObjectName = $"{view.ObjectName}",
                 FsKey = $"{hostPath}@{view.ModLegend}",
                 ModificationTime = view.ModificationTime,
                 UpdateTime = DateTime.Now,
