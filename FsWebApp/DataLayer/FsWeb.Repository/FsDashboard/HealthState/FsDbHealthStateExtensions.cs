@@ -25,7 +25,6 @@ namespace FsWeb.Repository.FsDashboard.HealthState
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-
         /// <summary>
         ///     The get health state summary.
         /// </summary>
@@ -111,7 +110,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
             try
             {
                 if (healthState.IsNull()) return new FsHealthStateView();
-                var config = new Dictionary<string,string>(StringComparer.CurrentCultureIgnoreCase);
+                var config = new Dictionary<string, string>(StringComparer.CurrentCultureIgnoreCase);
                 try
                 {
                     config = FsDashboardRepository.FsDbConfig ?? new Dictionary<string, string>();
@@ -122,7 +121,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                     config["notAvailableColor"] = Color.Gray.HtmlColor();
                     config["MaintenanceColor"] = Color.Gray.HtmlColor();
                     config[AlertState.Unknown + "Color"] = Color.Gray.HtmlColor();
-                    Logger.Error("ToFsHealthStateView: FsDbConfig Error",exp);
+                    Logger.Error("ToFsHealthStateView: FsDbConfig Error", exp);
                 }
 
                 var alertColor = config.ContainsKey(AlertState.Unknown + "Color")
@@ -157,6 +156,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                 {
                     FsKey = healthState.FsKey,
                     Group = healthState.Group,
+                    Widget = healthState.Widget,
                     TopGroup = healthState.TopGroup,
                     Location = healthState.Location,
                     Owner = healthState.Owner,
@@ -268,9 +268,11 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                                 ||
                                 s.Group.StringFilter(filter.Search, filter.SplitBy)
                                 ||
-                                s.Owner.StringFilter(filter.Search, filter.SplitBy) 
+                                s.Owner.StringFilter(filter.Search, filter.SplitBy)
                                 ||
                                 s.Location.StringFilter(filter.Search, filter.SplitBy)
+                                ||
+                                s.Widget.StringFilter(filter.Search, filter.SplitBy)
                                 ||
                                 s.TopGroup.StringFilter(filter.Search, filter.SplitBy)
                                 || s.DisplayName.StringFilter(filter.Search, filter.SplitBy)
@@ -290,6 +292,7 @@ namespace FsWeb.Repository.FsDashboard.HealthState
                     filterState.Where(
                         s =>
                             s.FsKey.StringFilter(filter.FsKey, filter.SplitBy)
+                            && s.Widget.StringFilter(filter.Widget, filter.SplitBy)
                             && s.Group.StringFilter(filter.Group, filter.SplitBy)
                             && s.TopGroup.StringFilter(filter.TopGroup, filter.SplitBy)
                             && s.Owner.StringFilter(filter.Owner, filter.SplitBy)

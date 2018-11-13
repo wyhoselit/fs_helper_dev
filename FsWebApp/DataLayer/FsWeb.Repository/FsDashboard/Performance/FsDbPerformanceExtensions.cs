@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Linq.Dynamic;
 using System.Reflection;
 using ExpressionEvaluator;
 using Foreshow.Helper;
@@ -11,7 +12,6 @@ using FsDashboard.Model.ViewModel;
 using FsWeb.Repository.FsDashboard.HealthState;
 using log4net;
 using UnitConversionLib;
-using System.Linq.Dynamic;
 
 namespace FsWeb.Repository.FsDashboard.Performance
 {
@@ -26,7 +26,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        
+
         public static FsDbPerformanceList Except(this FsDbPerformanceList perfList, FsDbPerformanceFilter filter)
         {
             //http://stackoverflow.com/questions/853526/using-linq-to-remove-elements-from-a-listt
@@ -64,7 +64,6 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     }
                     catch (Exception exp)
                     {
-
                         Logger.Warn("FsDbPerformanceList Query: Error ", exp);
                     }
                 }
@@ -75,6 +74,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                         filterPerf.Where(
                             s =>
                                 s.FsKey.StringFilter(filter.Search, filter.SplitBy)
+                                || s.Widget.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Group.StringFilter(filter.Search, filter.SplitBy)
                                 || s.TopGroup.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Owner.StringFilter(filter.Search, filter.SplitBy)
@@ -85,7 +85,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                                 || s.FullName.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Host.StringFilter(filter.Search, filter.SplitBy)
                                 || s.HostPath.StringFilter(filter.Search, filter.SplitBy)
-                               || s.MonitorName.StringFilter(filter.Search, filter.SplitBy)
+                                || s.MonitorName.StringFilter(filter.Search, filter.SplitBy)
                                 || s.Description.StringFilter(filter.Search, filter.SplitBy)
                                 || s.ObjectName.StringFilter(filter.Search, filter.SplitBy)
                                 || s.RawData.StringFilter(filter.Search, filter.SplitBy)
@@ -100,6 +100,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     filterPerf.Where(
                         s =>
                             s.FsKey.StringFilter(filter.FsKey, filter.SplitBy)
+                            && s.Widget.StringFilter(filter.Widget, filter.SplitBy)
                             && s.Group.StringFilter(filter.Group, filter.SplitBy)
                             && s.TopGroup.StringFilter(filter.TopGroup, filter.SplitBy)
                             && s.Owner.StringFilter(filter.Owner, filter.SplitBy)
@@ -115,20 +116,25 @@ namespace FsWeb.Repository.FsDashboard.Performance
                             && (filter.InMaintenance.IsNull() || s.InMaintenance == filter.InMaintenance)
                             && (filter.IsAvailable.IsNull() || s.IsAvailable == filter.IsAvailable)
                             && s.ObjectName.StringFilter(filter.ObjectName, filter.SplitBy)
-                            && ( !s.AlertState.HasValue || s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter,filter.SplitBy))
-                            && (!s.HealthState.HasValue || s.HealthState.Value.ToString().StringFilter(filter.HealthStateFilter, filter.SplitBy))
+                            &&
+                            (!s.AlertState.HasValue ||
+                             s.AlertState.Value.ToString().StringFilter(filter.AlertStateFilter, filter.SplitBy))
+                            &&
+                            (!s.HealthState.HasValue ||
+                             s.HealthState.Value.ToString().StringFilter(filter.HealthStateFilter, filter.SplitBy))
                             && s.RawData.StringFilter(filter.RawData, filter.SplitBy)
                             && s.Url.StringFilter(filter.Url, filter.SplitBy)
                             && s.Unit.StringFilter(filter.Unit, filter.SplitBy)
                             && s.SourceConnector.StringFilter(filter.SourceConnector, filter.SplitBy)
-                            && (filter.ModifiyDateRange.IsNull() || filter.ModifiyDateRange.Includes(s.ModificationTime))
+                            &&
+                            (filter.ModifiyDateRange.IsNull() || filter.ModifiyDateRange.Includes(s.ModificationTime))
                             && s.ModificationTime.AgeFilter(filter.AgeFilter)
                             && (filter.ValueRange.IsNull() || filter.ValueRange.Includes(s.Value))).ToList();
                 return filterPerf.ToFsDbPerformanceList();
             }
             catch (Exception exp)
             {
-                Logger.Error("FsDbPerformanceList Filter: Error" , exp);
+                Logger.Error("FsDbPerformanceList Filter: Error", exp);
                 return perfList;
             }
         }
@@ -220,6 +226,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                 return new FsPerformanceView
                 {
                     FsKey = perfData.FsKey,
+                    Widget = perfData.Widget,
                     Group = perfData.Group,
                     TopGroup = perfData.TopGroup,
                     Location = perfData.Location,
@@ -227,15 +234,15 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     AlertState =
                         perfData.AlertState.HasValue
                             ? (int) perfData.AlertState.Value
-                            : (int)AlertState.Unknown,
+                            : (int) AlertState.Unknown,
                     AlertStateDesc = perfData.AlertState?.ToString() ?? AlertState.Unknown.ToString(),
                     AlertStateColor = perfData.AlertState.HasValue
                         ? alertStateColor
                         : string.Empty,
-                    HealthState = 
+                    HealthState =
                         perfData.HealthState.HasValue
-                            ? (int)perfData.HealthState.Value
-                            : (int)AlertState.Unknown,
+                            ? (int) perfData.HealthState.Value
+                            : (int) AlertState.Unknown,
                     HealthStateDesc = perfData.HealthState?.ToString() ?? string.Empty,
                     HealthStateColor = perfData.HealthState.HasValue
                         ? healthStateColor
@@ -283,8 +290,9 @@ namespace FsWeb.Repository.FsDashboard.Performance
         public static TopNPerfAnalysisView ToTopNPerfAnalysisView(this List<FsDbPerformance> dbPerformanceList)
         {
             return new FsDbPerformanceList(dbPerformanceList)
-                                .ToTopNPerfAnalysisView();
+                .ToTopNPerfAnalysisView();
         }
+
         /// <summary>
         ///     The to top n perf analysis view.
         /// </summary>
@@ -331,12 +339,12 @@ namespace FsWeb.Repository.FsDashboard.Performance
 
             var state =
                 dbPerformance.Where(a => a.HealthState.HasValue)
-                    .OrderBy(o => o.HealthState != null ? (int)o.HealthState.Value : (int)AlertState.Unknown)
-                    .DefaultIfEmpty(new FsDbPerformance { HealthState = AlertState.Unknown })
+                    .OrderBy(o => o.HealthState != null ? (int) o.HealthState.Value : (int) AlertState.Unknown)
+                    .DefaultIfEmpty(new FsDbPerformance {HealthState = AlertState.Unknown})
                     .First()
                     .HealthState;
 
-            analysisView.HealthState = (double)state.Value;
+            analysisView.HealthState = (double) state.Value;
             try
             {
                 analysisView.HealthStateColor = config[state + "Color"];
@@ -380,7 +388,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                     {
                         formula = formula.RegReplace("val", "v");
                         var thisformula = formula.RegReplace("v", " " + p.Value.ToString() + " ");
-                            //.RegReplace("v", " " + p.Value.ToString() + " ");
+                        //.RegReplace("v", " " + p.Value.ToString() + " ");
 
                         val = new CompiledExpression<double>(thisformula).Eval();
                         //Logger.Debug(formula +":"+ p.Value + ":" + thisformula+"="+val);
@@ -401,7 +409,7 @@ namespace FsWeb.Repository.FsDashboard.Performance
                 return perfList;
             }
 
-          return  perfList.Select(
+            return perfList.Select(
                 p =>
                 {
                     var val = p.Value;

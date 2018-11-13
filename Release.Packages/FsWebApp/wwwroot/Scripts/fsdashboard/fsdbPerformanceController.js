@@ -92,14 +92,16 @@
         });
         vm.cols = [
             { field: "row", title: "Row", show: true, getValue: DirectValue },
+            { field: "widget", title: "Widget", show: true, getValue: renderedSelect, splitBy: ";" },
             { field: "topGroup", title: "Top Group", show: false, getValue: renderedSelect, splitBy: ";" },
-            { field: "group", title: "Group", show: true, getValue: renderedSelect, splitBy: ";" },
+            { field: "group", title: "Group", show: false, getValue: renderedSelect, splitBy: ";" },
             { field: "hostAlias", title: "Host Alias", show: true, getValue: DirectValue },
             { field: "host", title: "Host", show: vm.Filter.hasOwnProperty("host"), getValue: DirectValue },
             { field: "server", title: "Server", show: vm.Filter.hasOwnProperty("server"), getValue: DirectValue },
             { field: "hostPath", title: "Host Path", show: vm.Filter.hasOwnProperty("hostPath"), getValue: DirectValue },
             { field: "objectName", title: "Object Name", show: true, getValue: DirectValue },
             { field: "displayName", title: "Display Name", show: true, getValue: DirectValue },
+            { field: "description", title: "Description", show: true, getValue: DirectValue },
             { field: "healthState", title: "Health State", show: true, getValue: renderedHealth },
             { field: "alertState", title: "Alert State", show: vm.Filter.hasOwnProperty("alertState"), getValue: renderedAlert },
             {
@@ -118,7 +120,6 @@
             { field: "monitorName", title: "Monitor Name", show: true, getValue: DirectValue },
             { field: "ruleName", title: "Rule Name", show: vm.Filter.hasOwnProperty("ruleName"), getValue: DirectValue },
             { field: "serviceName", title: "Service Name", show: vm.Filter.hasOwnProperty("serviceName"), getValue: DirectValue },
-            { field: "description", title: "Description", show: vm.Filter.hasOwnProperty("description"), getValue: DirectValue },
             //{ field: "modificationTimeDisplay", title: "Modification Time Display", show: false, getValue: DirectValue },
             { field: "modificationTime", title: "Modification Time", show: true, getValue: DirectValue },
             { field: "updateTime", title: "Update Time", show: true, getValue: DirectValue },

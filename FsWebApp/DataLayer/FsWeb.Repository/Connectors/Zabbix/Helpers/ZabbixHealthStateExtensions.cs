@@ -39,7 +39,7 @@ namespace FsWeb.Repository.Connectors.Zabbix.Helpers
                 AlertState = view.HealthState.ToHealState(),
                 FullName = $"{view.ItemName};{view.ItemKey};{view.Host};{view.HostName}",
                 MonitorName = $"{view.ItemName}:{view.ItemKey}",
-                Description = $"{view.ItemKey}:{view.ItemKey}",
+                Description = $"{view.ItemName}:{view.ItemKey}",
                 Host = view.Host,
                 HostAlias = view.Host,
                 HostPath = $"{view.HostName}/{view.Host}",

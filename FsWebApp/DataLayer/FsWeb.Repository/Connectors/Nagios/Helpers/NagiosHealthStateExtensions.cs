@@ -152,7 +152,7 @@ namespace FsWeb.Repository.Nagios.Helpers
                         : AlertState.Critical,
                 HostAlias = view.HostAlias,
                 MonitorName = view.ServiceDisplayName,
-                Description = view.ServiceOutput,
+                Description = view.ServiceDisplayName,
                 Host = view.HostDisplayName,
                 FullName =
                     $"{view.HostDisplayName}${view.HostAddress}",

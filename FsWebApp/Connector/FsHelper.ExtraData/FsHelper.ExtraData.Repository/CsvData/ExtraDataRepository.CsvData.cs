@@ -44,6 +44,7 @@ namespace FsHelper.ExtraData.Repository
                                 .Where(w =>
                                 w.Group.Length > 0
                                 || w.TopGroup.Length > 0
+                                || w.Widget.Length > 0
                                 || w.Owner.Length > 0
                                 || w.Location.Length > 0
                                 || w.HostAlias.Length > 0
@@ -92,6 +93,7 @@ namespace FsHelper.ExtraData.Repository
                                 .Where(w => 
                                 w.Group.Length > 0
                                 || w.TopGroup.Length > 0
+                                || w.Widget.Length > 0
                                 || w.Owner.Length > 0 
                                 || w.Location.Length > 0
                                 || w.HostAlias.Length > 0 

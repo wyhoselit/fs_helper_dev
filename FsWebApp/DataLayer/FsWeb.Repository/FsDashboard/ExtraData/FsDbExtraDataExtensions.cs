@@ -33,6 +33,9 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                 }
                 //fill ed
                 d.HostAlias = ed.HostAlias.IsEmpty() ? d.HostAlias : ed.HostAlias.MultipleReplace(replaceDic);
+                d.Widget = ed.Widget.IsEmpty()
+                    ? d.Widget
+                    : $"{ed.Widget.MultipleReplace(replaceDic)};{d.Widget}";
                 d.TopGroup = ed.TopGroup.IsEmpty()
                     ? d.TopGroup
                     : $"{ed.TopGroup.MultipleReplace(replaceDic)};{d.TopGroup}";
@@ -43,11 +46,14 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                 d.Location = ed.Location.IsEmpty() ? d.Location : ed.Location.MultipleReplace(replaceDic);
                 d.DisplayName = ed.DisplayName.IsEmpty() ? d.DisplayName : ed.DisplayName.MultipleReplace(replaceDic);
                 d.Description = ed.Description.IsEmpty() ? d.Description : ed.Description.MultipleReplace(replaceDic);
-                if (!ed.Description.IsEmpty())
-                {
-                    Logger.Debug($"FillExtraData: replaceDic: {replaceDic.ToJson()}");
-                    Logger.Debug($"FillExtraData: check d:{d.Description} ed:{ed.Description}");
-                }
+                d.LowValue = ed.LowValue.HasValue ? ed.LowValue : d.LowValue;
+                d.MiddleValue = ed.MiddleValue.HasValue ? ed.MiddleValue : d.MiddleValue;
+                d.HighValue = ed.HighValue.HasValue ? ed.HighValue : d.HighValue;
+                //if (!ed.Description.IsEmpty())
+                //{
+                //    Logger.Debug($"FillExtraData: replaceDic: {replaceDic.ToJson()}");
+                //    Logger.Debug($"FillExtraData: check d:{d.Description} ed:{ed.Description}");
+                //}
                 return d;
             });
             return new FsDbHealthStateList(stateData);
@@ -72,6 +78,9 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                 //fill ed
                 //MultiReplace %key%:value,%key%:value 
                 d.HostAlias = ed.HostAlias.IsEmpty() ? d.HostAlias : ed.HostAlias.MultipleReplace(replaceDic);
+                d.Widget = ed.Widget.IsEmpty()
+                    ? d.Widget
+                    : $"{ed.Widget.MultipleReplace(replaceDic)};{d.Widget}";
                 d.TopGroup = ed.TopGroup.IsEmpty()
                     ? d.TopGroup
                     : $"{ed.TopGroup.MultipleReplace(replaceDic)};{d.TopGroup}";
@@ -82,6 +91,9 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                 d.Location = ed.Location.IsEmpty() ? d.Location : ed.Location.MultipleReplace(replaceDic);
                 d.DisplayName = ed.DisplayName.IsEmpty() ? d.DisplayName : ed.DisplayName.MultipleReplace(replaceDic);
                 d.Description = ed.Description.IsEmpty() ? d.Description : ed.Description.MultipleReplace(replaceDic);
+                d.LowValue = ed.LowValue.HasValue ? ed.LowValue : d.LowValue;
+                d.MiddleValue = ed.MiddleValue.HasValue ? ed.MiddleValue : d.MiddleValue;
+                d.HighValue = ed.HighValue.HasValue ? ed.HighValue : d.HighValue;
                 return d;
             });
             return new FsDbPerformanceList(perfData);
@@ -96,6 +108,11 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                 HostAlias =
                     list.Where(w => !w.HostAlias.IsEmpty())
                         .GroupBy(g => g.HostAlias)
+                        .Select(s => s.Key)
+                        .JoinFormat(";", ""),
+                Widget =
+                    list.Where(w => !w.Widget.IsEmpty())
+                        .GroupBy(g => g.Widget)
                         .Select(s => s.Key)
                         .JoinFormat(";", ""),
                 TopGroup =
@@ -125,7 +142,10 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                     list.Where(w => !w.Description.IsEmpty())
                         .GroupBy(g => g.Description)
                         .Select(s => s.Key)
-                        .JoinFormat(";", "")
+                        .JoinFormat(";", ""),
+                LowValue = list.First(w => w.LowValue.HasValue).LowValue,
+                MiddleValue = list.First(w => w.MiddleValue.HasValue).MiddleValue,
+                HighValue = list.First(w => w.HighValue.HasValue).HighValue,
             };
         }
 

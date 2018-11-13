@@ -118,17 +118,26 @@ namespace FsWeb.Repository.Scom.Helpers
             {
                 FsKey = $"{scomView.ManagedEntityId}:{config.ScomDb.GetConfigId()}",
                 Guid = scomView.ManagedEntityId,
+                HostAlias = (scomView.TopLevelHostDisplayName.Match(@":\/\/")
+                    || scomView.TopLevelHostDisplayName.Match(@"\d+\.\d+\.\d+") // is ip ??
+                    )
+                        ? scomView.TopLevelHostDisplayName
+                        : scomView.TopLevelHostDisplayName.RegReplace(@"\..*", ""),
+                DisplayName = scomView.EntityDisplayName,
+                HealthState = scomView.EntityHealthState.ToHealthState(),
+                Description = scomView.RuleName.Match(@"^System\.") ?
+                                scomView.EntityFullName.RegReplace(":.*", "") + $":{scomView.RuleDisplayName}"
+                                : scomView.RuleDisplayName,
                 IsAvailable = scomView.EntityIsAvailable,
                 InMaintenance = scomView.EntityInMaintenanceMode,
                 Group = scomView.GroupDisplayNames,
                 TopGroup = scomView.TopGroupDisplayNames,
-                DisplayName = scomView.EntityDisplayName,
-                HealthState = scomView.EntityHealthState.ToHealthState(),
+                
                 AlertState = scomView.EntityHealthState.ToHealthState(),
-                HostAlias = scomView.TopLevelHostDisplayName.RegReplace(@"\..*", ""),
+                
                 FullName = scomView.EntityFullName,
                 MonitorName = scomView.RuleDisplayName,
-                Description = scomView.EntityFullName + " " + scomView.RuleDescription,
+                
                 Host = scomView.TopLevelHostDisplayName,
                 HostPath = scomView.EntityPath,
                 Value = scomView.LastSampledValue ?? -1,

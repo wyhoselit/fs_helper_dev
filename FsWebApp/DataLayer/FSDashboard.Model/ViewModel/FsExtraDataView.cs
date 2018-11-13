@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Text.RegularExpressions;
 
 namespace FsDashboard.Model.ViewModel
 {
@@ -58,7 +57,7 @@ namespace FsDashboard.Model.ViewModel
             if (fields.Contains("Host", StringComparer.CurrentCultureIgnoreCase))
             {
                 //Regex.Escape() ?? need to escape
-                Host =  view.Host;
+                Host = view.Host;
             }
             if (fields.Contains("HostPath", StringComparer.CurrentCultureIgnoreCase))
             {
@@ -100,12 +99,16 @@ namespace FsDashboard.Model.ViewModel
         public string SoureConnector { get; set; } = string.Empty;
         public string MonitorName { get; set; } = string.Empty;
         //fill value
-        public string Group { get; set; } = string.Empty;
-        public string TopGroup { get; set; } = string.Empty;
+        public string Widget { get; set; } = string.Empty;
         public string Owner { get; set; } = string.Empty;
         public string Location { get; set; } = string.Empty;
         public string HostAlias { get; set; } = string.Empty;
         public string DisplayName { get; set; } = string.Empty;
+        public string Group { get; set; } = string.Empty;
+        public string TopGroup { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
+        public double? LowValue { get; set; }
+        public double? MiddleValue { get; set; }
+        public double? HighValue { get; set; }
     }
 }

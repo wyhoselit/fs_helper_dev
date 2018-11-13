@@ -40,24 +40,28 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             var isMachineSame = view.MachineName.Equals(machineName);
             var isSernameSame = view.ServerName.Equals(machineName) || view.ServerName.Equals(view.MachineName);
             //var isKsSame = view.ModKSName.Equals(view.RawKSName);
-            var displayName = machineName
-                            + (!isMachineSame ? $";{view.MachineName}" : "")
-                            + ";" + view.ModLegend;
-            if (view.ModLegend.Match("pingmachine"))
-            {
-                displayName = machineName;
-            }
+            //var displayName = machineName
+            //                + (!isMachineSame ? $";{view.MachineName}" : "")
+            //                + ";" + view.ModLegend;
+            //if (view.ModLegend.Match("pingmachine"))
+            //{
+            //    displayName = machineName;
+            //}
             return new FsDbHealthState
             {
                 IntId = view.DataID ?? 0,
+                HostAlias = machineName,
+                DisplayName = (isMachineSame? view.ModLegend : view.ModLegend.Replace(machineName, $"@{view.MachineName}")) ,
+                Description = $"{view.ModKSName}" + (isMachineSame ? "" : $";{view.MachineName}"),
+
                 IsAvailable = view.JobStatusView.Match("running"),
                 InMaintenance = view.InMaintenanceMode,
                 TopGroup = view.Views,
                 Group = view.Views,
-                DisplayName = displayName,
+                
                 HealthState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
                 AlertState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
-                HostAlias = machineName,
+                
                 FullName = view.MachineName
                             + (!isMachineSame ? $";{machineName}" : "")
                             + (!isSernameSame
@@ -72,7 +76,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
 
                             ,
                 MonitorName = view.KSLegend,
-                Description = "",
+                
                 Host = machineName + (!isMachineSame ? $";{view.MachineName}" : ""),
                 HostPath = machineName 
                 +  (!isMachineSame ? $";{view.MachineName}" : "") 

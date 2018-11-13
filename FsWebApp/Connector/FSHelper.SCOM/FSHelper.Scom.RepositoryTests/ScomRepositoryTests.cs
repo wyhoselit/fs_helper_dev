@@ -67,7 +67,7 @@ namespace FSHelper.Scom.Repository.Tests
                 };
                 dbSetting = new DBSetting()
                 {
-                    DataSource = "10.2.10.20",
+                    DataSource = "10.2.10.26",
                     Database = "OperationsManager",
                     IntegratedSecuity = false,
                     UserName = "dashboard",
@@ -131,7 +131,7 @@ namespace FSHelper.Scom.Repository.Tests
             Assert.AreNotEqual(0, allState.Count);
             Console.WriteLine("All health Data: " + allState.Count);
 
-            foreach (var scomState in allState.Take(10))
+            foreach (var scomState in allState.Where(w => w.RuleDisplayName.Match("object")).Take(10))
             {
                 Console.Write(scomState);
             }

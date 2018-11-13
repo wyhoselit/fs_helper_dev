@@ -278,17 +278,31 @@
                 <td>[GroupName]</td>
             </tr>
             <tr>
-                <td>Host/Server</td>
-                <td>[TopLevelHostDisplayName]</td>
-                <td>[MachineName]</td>
-                <td>[HostDisplayName]</td>
-                <td>[MonitorTargetName]</td>
-            </tr>
-            <tr>
                 <td>HostAlias</td>
                 <td>[TopLevelHostDisplayName]</td>
                 <td>[MachineName]</td>
                 <td>[HostAlias]</td>
+                <td>[MonitorTargetName]</td>
+            </tr>
+            <tr>
+                <td>DisplayName</td>
+                <td>[EntityDisplayName]</td>
+                <td>[ModLegend]</td>
+                <td>[HostAlias] [ServiceDisplayName] [NagiosPerfValue.Description]</td>
+                <td>[MonitorName];[MonitorTargeName]</td>
+            </tr>
+            <tr>
+                <td>Description</td>
+                <td>(System.)?[EntityFullName]:[RuleDisplayName]?[RuleDisplayName]</td>
+                <td>[KSLegend] [Units] [MachineName]</td>
+                <td>[ServicePerfData] [ServiceOutput]</td>
+                <td>Sitescope</td>
+            </tr>
+            <tr>
+                <td>Host/Server</td>
+                <td>[TopLevelHostDisplayName]</td>
+                <td>[MachineName]</td>
+                <td>[HostDisplayName]</td>
                 <td>[MonitorTargetName]</td>
             </tr>
             <tr>
@@ -297,13 +311,6 @@
                 <td>[MachineName];[ServerName]</td>
                 <td>Nagios</td>
                 <td>[MonitorName];[MonitorTargetName]</td>
-            </tr>
-            <tr>
-                <td>DisplayName</td>
-                <td>[EntityDisplayName]</td>
-                <td>[MachineName];[ModLegend]</td>
-                <td>[HostAlias] [ServiceDisplayName] [NagiosPerfValue.Description]</td>
-                <td>[MonitorName];[MonitorTargeName]</td>
             </tr>
             <tr>
                 <td>FullName</td>
@@ -318,13 +325,6 @@
                 <td>[KsLegend]</td>
                 <td>[ServiceDisplayname]</td>
                 <td>[MonitorName];[MonitorType]</td>
-            </tr>
-            <tr>
-                <td>Description</td>
-                <td>[EntityFullName] [RuleDescription]</td>
-                <td>[]</td>
-                <td>[ServicePerfData] [ServiceOutput]</td>
-                <td>Sitescope</td>
             </tr>
             <tr>
                 <td>ModificationTime</td>

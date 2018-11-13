@@ -229,14 +229,16 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             return new FsDbPerformance
             {
                 IntId = view.DataID ?? 0,
+                HostAlias = machineName,
+                DisplayName = (isMachineSame ? view.ModLegend : view.ModLegend.Replace(machineName, $"@{view.MachineName}")),
+                Description = $"{view.ModKSName} {view.Units}" + (isMachineSame ? "" : $";{view.MachineName}"),
+
                 IsAvailable = view.JobStatusView.Match("running"),
                 InMaintenance = view.InMaintenanceMode,
                 TopGroup = view.Views,
                 Group = view.Views,
-                DisplayName = machineName
-                              + (!isMachineSame ? $";{view.MachineName}" : "")
-                              + ";" + view.ModLegend,
-                HostAlias = machineName,
+                
+               
                 FullName = view.MachineName
                            + (!isMachineSame ? $";{machineName}" : "")
                            + (!isSernameSame
@@ -251,16 +253,12 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 //+ ";" + view.ModLegend
                 ,
                 MonitorName = view.KSLegend,
-                Description = "",
                 Host = machineName + (!isMachineSame ? $";{view.MachineName}" : ""),
                 HostPath = hostPath,
                 Unit = view.Units,
                 Value = view.LastVal ?? -1,
                 ObjectName = $"{view.ObjectName};{view.ModLegend}",
-                FsKey = machineName
-                + (!isMachineSame ? $";{view.MachineName}" : "")
-                + (!isSernameSame ? $";{view.ServerName}" : "")
-                + $"@{view.ModLegend}",
+                FsKey = $"{hostPath}@{view.ModLegend}",
                 ModificationTime = view.ModificationTime,
                 UpdateTime = DateTime.Now,
                 SourceConnector = "NetIQRepo." + config.NetiqDb.GetConfigId()

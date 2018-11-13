@@ -24,11 +24,13 @@ namespace FsDashboard.Model.ViewModel
     public class FsDashboardView
     {
         public int Row { get; set; }
+        public string Widget { get; set; } = string.Empty;
 
         /// <summary>
         ///     Gets or sets the group.
         /// </summary>
         public string Group { get; set; } = string.Empty;
+
         public string TopGroup { get; set; } = string.Empty;
 
         /// <summary>
@@ -213,6 +215,7 @@ namespace FsDashboard.Model.ViewModel
 
         public string ExternalKey { get; set; } = string.Empty;
         public string FsKey { get; set; } = string.Empty;
+
         /// <summary>
         ///     Gets or sets the source connector.
         /// </summary>

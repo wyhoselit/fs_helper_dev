@@ -55,6 +55,7 @@ namespace FsWeb.Status.Engine
 
         public static string[] GetFields(this StatusUrlFormat urlFormat)
         {
+            //todo: add default?
             var fields = new List<string>();
             var query = urlFormat.GetQuery();
             if (query.Match("fields.*="))

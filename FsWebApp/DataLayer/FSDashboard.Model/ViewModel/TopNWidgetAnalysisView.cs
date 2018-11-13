@@ -1,14 +1,9 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FsDashboard.Model.ViewModel
 {
     [Serializable]
-    public class TopNWidgetAnalysisView :TopNAnalysisView
+    public class TopNWidgetAnalysisView : TopNAnalysisView
     {
-       
     }
 }

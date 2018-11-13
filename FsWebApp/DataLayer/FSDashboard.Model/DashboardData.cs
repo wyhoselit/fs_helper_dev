@@ -26,10 +26,17 @@ namespace FsDashboard.Model
         private string _owner;
         private string _serverHost;
         private string _topGroup;
+        private string _widget;
         public string FsKey { get; set; }
         public string ExternalKey { get; set; }
         public Guid Guid { get; set; }
         public int IntId { get; set; }
+
+        public string Widget
+        {
+            get { return _widget; }
+            set { _widget = value.UrlUnescape(); }
+        }
 
         public string Group
         {
@@ -137,6 +144,9 @@ namespace FsDashboard.Model
         }
 
         public double Value { get; set; }
+        public double? LowValue { get; set; }
+        public double? MiddleValue { get; set; }
+        public double? HighValue { get; set; }
 
         [IgnoreDataMember]
         public string RawData { get; set; }

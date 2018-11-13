@@ -117,26 +117,31 @@ namespace FsWeb.Repository.Connectors.Scom.Helpers
             return new FsDbHealthState
             {
                 FsKey = $"{scomView.MonitorId}:{config.ScomDb.GetConfigId()}",
+                HostAlias =
+                    (topHost.Match(@":\/\/") 
+                    || topHost.Match(@"\d+\.\d+\.\d+"))
+                        ? topHost
+                        : topHost.RegReplace(@"\..*", ""),
+                DisplayName = scomView.EntityDisplayName,
+                Description = scomView.MonitorName.Match(@"^System\.") ?
+                                scomView.EntityFullName.RegReplace(":.*", $":{scomView.MonitorDisplayName}")
+                                : scomView.RuleDisplayName,
+
                 Guid = scomView.MonitorId,
                 IsAvailable = scomView.EntityIsAvailable,
                 InMaintenance = scomView.EntityInMaintenanceMode,
                 Group = scomView.GroupDisplayNames,
                 TopGroup = scomView.TopGroupDisplayNames,
-                DisplayName = scomView.EntityDisplayName,
+                
                 HealthState = scomView.EntityHealthState.ToHealthState(scomView.MonitorName),
                 AlertState = scomView.EntityHealthState.ToHealthState(scomView.MonitorName),
                 FullName = scomView.EntityFullName,
                 MonitorName = scomView.MonitorDisplayName 
                                            + ";"+scomView.RuleDisplayName,
-                Description = scomView.MonitorName 
-                                        + ";" + scomView.MonitorDisplayName
-                                        + ";" + scomView.RuleCategory,
+                
                 //RawData = scomView.EntityStateContext.XmlToJson(),
                 Host = topHost,
-                HostAlias =
-                    (topHost.Match(@":\/\/"))
-                        ? topHost
-                        : topHost.RegReplace(@"\..*", ""),
+                
                 HostPath = scomView.EntityPath,
                 Value = scomView.EntityHealthState,
                 ModificationTime = scomView.LastModified,
