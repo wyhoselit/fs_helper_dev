@@ -103,6 +103,7 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
         {
             if (list == null || !list.Any()) return null;
             //if (list.Count() == 0) return null;
+
             return new ExtraDataFormat
             {
                 HostAlias =
@@ -143,9 +144,9 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                         .GroupBy(g => g.Description)
                         .Select(s => s.Key)
                         .JoinFormat(";", ""),
-                LowValue = list.First(w => w.LowValue.HasValue).LowValue,
-                MiddleValue = list.First(w => w.MiddleValue.HasValue).MiddleValue,
-                HighValue = list.First(w => w.HighValue.HasValue).HighValue,
+                LowValue = list.FirstOrDefault(w => w.LowValue.HasValue)?.LowValue??Double.NaN,
+                MiddleValue = list.FirstOrDefault(w => w.MiddleValue.HasValue)?.MiddleValue ?? Double.NaN,
+                HighValue = list.FirstOrDefault(w => w.HighValue.HasValue)?.HighValue ?? Double.NaN,
             };
         }
 
@@ -173,7 +174,7 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
             }
             catch (Exception exp)
             {
-                Logger.Error("ExtraDataList Filter: Error ", exp);
+                Logger.Error($"ExtraDataList Filter: Error State:{state.ToJsonNullIgnore()}", exp);
                 return null;
             }
         }
