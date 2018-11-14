@@ -118,6 +118,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="Connectors\NetIQ\NetiQExtensionTests.cs" />
+    <Compile Include="Connectors\Scom\Helpers\ScomHealthStateExtensionsTests.cs" />
     <Compile Include="ExtraDataConfiguations\WebAppRepositoryExtraDataConfigTests.cs" />
     <Compile Include="ExtraData\FsDashboardExtraHelperTests.cs" />
     <Compile Include="ExtraData\FsDashboardRepositoryExtraDataTests.cs" />

@@ -29,8 +29,8 @@
         [TestInitialize]
         public void TestInitSetup()
         {
-            var dbPath = Path.Combine("App_Data", "webAppConfig.db");
-            //if (File.Exists(dbPath)) File.Delete(dbPath);
+            var dbPath = Path.Combine("App_Data", "webAppScomTestConfig.db");
+            if (File.Exists(dbPath)) File.Delete(dbPath);
             _webAppRepo = new WebAppRepository(dbPath);
         }
 

@@ -136,6 +136,19 @@ namespace FSHelper.Scom.Repository.Tests
                 Console.Write(scomState);
             }
         }
+        [TestMethod()]
+        public async Task GetHealthStateDataViewsRemoteAsyncTest()
+        {
+            IScomRepository scomRepo = new ScomRepository(GetScomConfiguration);
+            var allState = await scomRepo.GetHealthStateDataViewsAsync();
+            Assert.AreNotEqual(0, allState.Count);
+            Console.WriteLine("All health Data: " + allState.Count);
+
+            foreach (var s in allState.Where(w => w.EntityFullName.Match(@"Microsoft\.SystemCenter\.")).Take(10))
+            {
+                Console.WriteLine($"{s.TopLevelHostDisplayName}, {s.EntityFullName}, {s.EntityDisplayName}");
+            }
+        }
 
         [TestMethod()]
         public async Task GetTopestHostLevelEntityTest()
