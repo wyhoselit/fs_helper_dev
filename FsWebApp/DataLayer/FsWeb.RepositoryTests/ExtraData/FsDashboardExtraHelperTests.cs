@@ -27,7 +27,8 @@ namespace FsWeb.RepositoryTests.ExtraData
             using (var repo = new ExtraDataRepository())
             {
                 //repo.AddConfig(@"E:\Temp\healthstate_hosts2.csv");
-                repo.AddConfig(@"http://d1.foreshow.com.tw/fswebapp/extra/healthstate_urlcheck.csv");
+                //repo.AddConfig(@"http://d1.foreshow.com.tw/fswebapp/extra/healthstate_urlcheck.csv");
+                repo.AddConfig(@"http://d1.foreshow.com.tw/fswebapp/extra/pic/demo_backend.csv");
                 extraData = repo.GetExtraAllData();
             }
         }
@@ -73,6 +74,15 @@ namespace FsWeb.RepositoryTests.ExtraData
             Console.WriteLine($"extra: {extra.ToJson()}");
         }
 
+        [TestMethod]
+        public void ExtraDataListNetworkFilterTest()
+        {
+            var perf = networkSample.FromJson<FsDbPerformanceList>();
+
+            var extra = perf.FillExtraData(extraData);
+
+            Console.WriteLine($"extra: {extra.ToJson()}");
+        }
 
         [TestMethod]
         public void JsonToMultiReplaceTest()
@@ -91,8 +101,170 @@ namespace FsWeb.RepositoryTests.ExtraData
 
             Console.WriteLine($"{replaceDic["%host%"]}");
         }
-
-#region urlSample
+        #region network
+        private string networkSample = @" [
+        {
+            ""ageInSecond"": ""20269.9323846"",
+            ""alertState"": ""100"",
+            ""alertStateColor"": """",
+            ""alertStateDesc"": ""Unknown"",
+            ""alertStateTextColor"": """",
+            ""description"": ""NT_NetworkBusy"",
+            ""displayName"": ""Network Util of NIC Microsoft Hyper-V Network Adapter %"",
+            ""externalKey"": """",
+            ""fsKey"": ""VM88N113;WindowsOS:VM88N113@Network Util of NIC Microsoft Hyper-V Network Adapter"",
+            ""fullName"": ""VM88N113;WindowsOS:VM88N113;NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter>;%"",
+            ""group"": ""Master;NT"",
+            ""healthState"": ""50"",
+            ""healthStateColor"": ""#32CD32"",
+            ""healthStateDesc"": ""OnLine"",
+            ""healthStateTextColor"": ""#CD32CD"",
+            ""host"": ""VM88N113"",
+            ""hostAlias"": ""VM88N113"",
+            ""hostPath"": ""VM88N113;WindowsOS:VM88N113"",
+            ""inMaintenance"": ""False"",
+            ""inMaintenanceColor"": ""#32CD32"",
+            ""isAvailable"": ""True"",
+            ""isAvailableColor"": ""#32CD32"",
+            ""isHidden"": ""False"",
+            ""isMonitored"": ""True"",
+            ""isMonitoredOpacity"": ""1"",
+            ""location"": """",
+            ""modificationTime"": ""11/14/2018 11:15:45 AM"",
+            ""modificationTimeAge"": ""5H+"",
+            ""modificationTimeDisplay"": ""11:15 (5H+)"",
+            ""monitorName"": ""NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter>"",
+            ""objectName"": ""Microsoft Hyper-V Network Adapter"",
+            ""opacity"": ""1"",
+            ""owner"": """",
+            ""rawData"": """",
+            ""row"": ""1"",
+            ""ruleName"": ""NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter>"",
+            ""server"": ""VM88N113"",
+            ""serviceName"": ""NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter>"",
+            ""sourceConnector"": ""NetIQRepo.10.2.10.26.QDBPICDemo.dashboard"",
+            ""topGroup"": ""Master;NT"",
+            ""unit"": ""%"",
+            ""updateTime"": ""11/14/2018 4:53:32 PM"",
+            ""updateTimeAge"": ""2s+"",
+            ""updateTimeDisplay"": ""16:53 (2s+)"",
+            ""url"": """",
+            ""value"": ""0.05"",
+            ""valueColor"": ""#FB0000"",
+            ""valueDisplay"": ""0.05"",
+            ""valueTextColor"": ""#FFFFFF"",
+            ""visibility"": ""Visible"",
+            ""widget"": """"
+        },
+        {
+            ""ageInSecond"": ""21051.9403909"",
+            ""alertState"": ""100"",
+            ""alertStateColor"": """",
+            ""alertStateDesc"": ""Unknown"",
+            ""alertStateTextColor"": """",
+            ""description"": ""NT_NetworkBusy"",
+            ""displayName"": ""Network Util of NIC Microsoft Hyper-V Network Adapter _2 %"",
+            ""externalKey"": """",
+            ""fsKey"": ""VM88N111;WindowsOS:VM88N111@Network Util of NIC Microsoft Hyper-V Network Adapter _2"",
+            ""fullName"": ""VM88N111;WindowsOS:VM88N111;NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter _2>;%"",
+            ""group"": ""Master;IIS;NT;SQL"",
+            ""healthState"": ""50"",
+            ""healthStateColor"": ""#32CD32"",
+            ""healthStateDesc"": ""OnLine"",
+            ""healthStateTextColor"": ""#CD32CD"",
+            ""host"": ""VM88N111"",
+            ""hostAlias"": ""VM88N111"",
+            ""hostPath"": ""VM88N111;WindowsOS:VM88N111"",
+            ""inMaintenance"": ""False"",
+            ""inMaintenanceColor"": ""#32CD32"",
+            ""isAvailable"": ""True"",
+            ""isAvailableColor"": ""#32CD32"",
+            ""isHidden"": ""False"",
+            ""isMonitored"": ""True"",
+            ""isMonitoredOpacity"": ""1"",
+            ""location"": """",
+            ""modificationTime"": ""11/14/2018 11:02:43 AM"",
+            ""modificationTimeAge"": ""5H+"",
+            ""modificationTimeDisplay"": ""11:02 (5H+)"",
+            ""monitorName"": ""NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter _2>"",
+            ""objectName"": ""Microsoft Hyper-V Network Adapter _2"",
+            ""opacity"": ""1"",
+            ""owner"": """",
+            ""rawData"": """",
+            ""row"": ""2"",
+            ""ruleName"": ""NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter _2>"",
+            ""server"": ""VM88N111"",
+            ""serviceName"": ""NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter _2>"",
+            ""sourceConnector"": ""NetIQRepo.10.2.10.26.QDBPICDemo.dashboard"",
+            ""topGroup"": ""Master;IIS;NT;SQL"",
+            ""unit"": ""%"",
+            ""updateTime"": ""11/14/2018 4:53:32 PM"",
+            ""updateTimeAge"": ""2s+"",
+            ""updateTimeDisplay"": ""16:53 (2s+)"",
+            ""url"": """",
+            ""value"": ""0.01"",
+            ""valueColor"": ""#1E90FF"",
+            ""valueDisplay"": ""0.01"",
+            ""valueTextColor"": ""#FFFFFF"",
+            ""visibility"": ""Visible"",
+            ""widget"": """"
+        },
+        {
+            ""ageInSecond"": ""19551.9403909"",
+            ""alertState"": ""100"",
+            ""alertStateColor"": """",
+            ""alertStateDesc"": ""Unknown"",
+            ""alertStateTextColor"": """",
+            ""description"": ""NT_NetworkBusy"",
+            ""displayName"": ""Network Util of NIC Microsoft Hyper-V Network Adapter %"",
+            ""externalKey"": """",
+            ""fsKey"": ""VM88N112;WindowsOS:VM88N112@Network Util of NIC Microsoft Hyper-V Network Adapter"",
+            ""fullName"": ""VM88N112;WindowsOS:VM88N112;NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter>;%"",
+            ""group"": ""Master;IIS;NT;AMHealth;SQL-RT"",
+            ""healthState"": ""50"",
+            ""healthStateColor"": ""#32CD32"",
+            ""healthStateDesc"": ""OnLine"",
+            ""healthStateTextColor"": ""#CD32CD"",
+            ""host"": ""VM88N112"",
+            ""hostAlias"": ""VM88N112"",
+            ""hostPath"": ""VM88N112;WindowsOS:VM88N112"",
+            ""inMaintenance"": ""False"",
+            ""inMaintenanceColor"": ""#32CD32"",
+            ""isAvailable"": ""True"",
+            ""isAvailableColor"": ""#32CD32"",
+            ""isHidden"": ""False"",
+            ""isMonitored"": ""True"",
+            ""isMonitoredOpacity"": ""1"",
+            ""location"": """",
+            ""modificationTime"": ""11/14/2018 11:27:43 AM"",
+            ""modificationTimeAge"": ""5H+"",
+            ""modificationTimeDisplay"": ""11:27 (5H+)"",
+            ""monitorName"": ""NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter>"",
+            ""objectName"": ""Microsoft Hyper-V Network Adapter"",
+            ""opacity"": ""1"",
+            ""owner"": """",
+            ""rawData"": """",
+            ""row"": ""3"",
+            ""ruleName"": ""NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter>"",
+            ""server"": ""VM88N112"",
+            ""serviceName"": ""NT_NetworkBusy <Network Util of NIC Microsoft Hyper-V Network Adapter>"",
+            ""sourceConnector"": ""NetIQRepo.10.2.10.26.QDBPICDemo.dashboard"",
+            ""topGroup"": ""Master;IIS;NT;AMHealth;SQL-RT"",
+            ""unit"": ""%"",
+            ""updateTime"": ""11/14/2018 4:53:32 PM"",
+            ""updateTimeAge"": ""2s+"",
+            ""updateTimeDisplay"": ""16:53 (2s+)"",
+            ""url"": """",
+            ""value"": ""0"",
+            ""valueColor"": ""#1E90FF"",
+            ""valueDisplay"": ""0.00"",
+            ""valueTextColor"": ""#FFFFFF"",
+            ""visibility"": ""Visible"",
+            ""widget"": """"
+        }
+    ]";
+#endregion
+        #region urlSample
         private string urlSample = @"[
     {
         ""row"": 1,

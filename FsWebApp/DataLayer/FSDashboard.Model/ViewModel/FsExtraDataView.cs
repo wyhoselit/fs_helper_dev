@@ -1,14 +1,32 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using Foreshow.Helper;
 
 namespace FsDashboard.Model.ViewModel
 {
     public class FsExtraDataView
     {
+        //https://docs.microsoft.com/en-us/dotnet/standard/base-types/character-escapes-in-regular-expressions
+        //https://docs.microsoft.com/en-us/dotnet/standard/base-types/character-classes-in-regular-expressions
+        private readonly Dictionary<string, string> escapeFilter =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                {@"\[", "."},
+                {"]", "."},
+                {@"\\", "."},
+                {@"\(", "."},
+                {@"\)", "."},
+                {@"\?", "."},
+                //{@"\{", "."},
+                //{@"\}", "."},
+            };
+
         public FsExtraDataView()
         {
         }
 
+        //filter = filter.MultipleReplace(escapeFilter);
         public FsExtraDataView(FsHealthStateView view, string[] fields = null)
         {
             fields = fields ?? "FullName".Split(',');
@@ -18,27 +36,27 @@ namespace FsDashboard.Model.ViewModel
             //}
             if (fields.Contains("Host", StringComparer.CurrentCultureIgnoreCase))
             {
-                Host = view.Host;
+                Host = view.Host.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("HostPath", StringComparer.CurrentCultureIgnoreCase))
             {
-                HostPath = view.HostPath;
+                HostPath = view.HostPath.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("FullName", StringComparer.CurrentCultureIgnoreCase))
             {
-                FullName = view.FullName;
+                FullName = view.FullName.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("MonitorName", StringComparer.CurrentCultureIgnoreCase))
             {
-                MonitorName = view.MonitorName;
+                MonitorName = view.MonitorName.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("ExternalKey", StringComparer.CurrentCultureIgnoreCase))
             {
-                ExternalKey = view.ExternalKey;
+                ExternalKey = view.ExternalKey.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("FsKey", StringComparer.CurrentCultureIgnoreCase))
             {
-                FsKey = view.FsKey;
+                FsKey = view.FsKey.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("SoureConnector", StringComparer.CurrentCultureIgnoreCase))
             {
@@ -56,24 +74,24 @@ namespace FsDashboard.Model.ViewModel
             //}
             if (fields.Contains("Host", StringComparer.CurrentCultureIgnoreCase))
             {
-                //Regex.Escape() ?? need to escape
-                Host = view.Host;
+                //Regex.Escape() ?? need to escape if Escape cannot use reg search .*=> \.\* format
+                Host = view.Host.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("HostPath", StringComparer.CurrentCultureIgnoreCase))
             {
-                HostPath = view.HostPath;
+                HostPath = view.HostPath.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("FullName", StringComparer.CurrentCultureIgnoreCase))
             {
-                FullName = view.FullName;
+                FullName = view.FullName.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("MonitorName", StringComparer.CurrentCultureIgnoreCase))
             {
-                MonitorName = view.MonitorName;
+                MonitorName = view.MonitorName.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("ExternalKey", StringComparer.CurrentCultureIgnoreCase))
             {
-                ExternalKey = view.ExternalKey;
+                ExternalKey = view.ExternalKey.MultipleReplace(escapeFilter);
             }
             if (fields.Contains("FsKey", StringComparer.CurrentCultureIgnoreCase))
             {
@@ -86,7 +104,7 @@ namespace FsDashboard.Model.ViewModel
 
             if (fields.Contains("ObjectName", StringComparer.CurrentCultureIgnoreCase))
             {
-                ObjectName = view.ObjectName;
+                ObjectName = view.ObjectName.MultipleReplace(escapeFilter);
             }
         }
 
@@ -107,6 +125,7 @@ namespace FsDashboard.Model.ViewModel
         public string Group { get; set; } = string.Empty;
         public string TopGroup { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
+        public string Formula { get; set; } = string.Empty;
         public double? LowValue { get; set; }
         public double? MiddleValue { get; set; }
         public double? HighValue { get; set; }

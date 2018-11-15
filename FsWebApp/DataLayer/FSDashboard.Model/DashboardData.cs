@@ -147,6 +147,7 @@ namespace FsDashboard.Model
         public double? LowValue { get; set; }
         public double? MiddleValue { get; set; }
         public double? HighValue { get; set; }
+        public string Formula { get; set; }
 
         [IgnoreDataMember]
         public string RawData { get; set; }

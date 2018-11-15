@@ -49,6 +49,8 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                 d.LowValue = ed.LowValue.HasValue ? ed.LowValue : d.LowValue;
                 d.MiddleValue = ed.MiddleValue.HasValue ? ed.MiddleValue : d.MiddleValue;
                 d.HighValue = ed.HighValue.HasValue ? ed.HighValue : d.HighValue;
+                d.Formula = ed.Formula.IsEmpty() ? d.Formula : ed.Formula;
+
                 //if (!ed.Description.IsEmpty())
                 //{
                 //    Logger.Debug($"FillExtraData: replaceDic: {replaceDic.ToJson()}");
@@ -94,6 +96,7 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
                 d.LowValue = ed.LowValue.HasValue ? ed.LowValue : d.LowValue;
                 d.MiddleValue = ed.MiddleValue.HasValue ? ed.MiddleValue : d.MiddleValue;
                 d.HighValue = ed.HighValue.HasValue ? ed.HighValue : d.HighValue;
+                d.Formula = ed.Formula.IsEmpty() ? d.Formula : ed.Formula;
                 return d;
             });
             return new FsDbPerformanceList(perfData);
@@ -103,51 +106,59 @@ namespace FsWeb.Repository.FsDashboard.ExtraData
         {
             if (list == null || !list.Any()) return null;
             //if (list.Count() == 0) return null;
-
-            return new ExtraDataFormat
+            var data = new ExtraDataFormat();
+            try
             {
-                HostAlias =
+                data.HostAlias =
                     list.Where(w => !w.HostAlias.IsEmpty())
                         .GroupBy(g => g.HostAlias)
                         .Select(s => s.Key)
-                        .JoinFormat(";", ""),
-                Widget =
+                        .JoinFormat(";", "");
+                data.Widget =
                     list.Where(w => !w.Widget.IsEmpty())
                         .GroupBy(g => g.Widget)
                         .Select(s => s.Key)
-                        .JoinFormat(";", ""),
-                TopGroup =
+                        .JoinFormat(";", "");
+                data.TopGroup =
                     list.Where(w => !w.TopGroup.IsEmpty())
                         .GroupBy(g => g.TopGroup)
                         .Select(s => s.Key)
-                        .JoinFormat(";", ""),
-                Group = list.Where(w => !w.Group.IsEmpty())
+                        .JoinFormat(";", "");
+                data.Group = list.Where(w => !w.Group.IsEmpty())
                     .GroupBy(g => g.Group)
                     .Select(s => s.Key)
-                    .JoinFormat(";", ""),
-                Owner = list.Where(w => !w.Owner.IsEmpty())
+                    .JoinFormat(";", "");
+                data.Owner = list.Where(w => !w.Owner.IsEmpty())
                     .GroupBy(g => g.Owner)
                     .Select(s => s.Key)
-                    .JoinFormat(";", ""),
-                Location =
+                    .JoinFormat(";", "");
+                data.Location =
                     list.Where(w => !w.Location.IsEmpty())
                         .GroupBy(g => g.Location)
                         .Select(s => s.Key)
-                        .JoinFormat(";", ""),
-                DisplayName =
+                        .JoinFormat(";", "");
+                data.DisplayName =
                     list.Where(w => !w.DisplayName.IsEmpty())
                         .GroupBy(g => g.DisplayName)
                         .Select(s => s.Key)
-                        .JoinFormat(";", ""),
-                Description =
+                        .JoinFormat(";", "");
+                data.Description =
                     list.Where(w => !w.Description.IsEmpty())
                         .GroupBy(g => g.Description)
                         .Select(s => s.Key)
-                        .JoinFormat(";", ""),
-                LowValue = list.FirstOrDefault(w => w.LowValue.HasValue)?.LowValue??Double.NaN,
-                MiddleValue = list.FirstOrDefault(w => w.MiddleValue.HasValue)?.MiddleValue ?? Double.NaN,
-                HighValue = list.FirstOrDefault(w => w.HighValue.HasValue)?.HighValue ?? Double.NaN,
-            };
+                        .JoinFormat(";", "");
+                data.Formula = list.FirstOrDefault(w => !w.Formula.IsEmpty())?.Formula ?? string.Empty;
+                data.LowValue = list.FirstOrDefault(w => w.LowValue.HasValue)?.LowValue ?? Double.NaN;
+                data.MiddleValue = list.FirstOrDefault(w => w.MiddleValue.HasValue)?.MiddleValue ?? Double.NaN;
+                data.HighValue = list.FirstOrDefault(w => w.HighValue.HasValue)?.HighValue ?? Double.NaN;
+            }
+            catch (Exception exp)
+            {
+                Logger.Warn($"ToExtraDataFormat: err {list.ToJsonNullIgnore()}",exp);
+            }
+
+            return data;
+            
         }
 
         public static ExtraDataFormat Filter(this ExtraDataList data, FsDbHealthState state)

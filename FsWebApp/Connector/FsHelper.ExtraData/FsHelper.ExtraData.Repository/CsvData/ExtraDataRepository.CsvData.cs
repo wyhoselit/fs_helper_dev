@@ -49,7 +49,13 @@ namespace FsHelper.ExtraData.Repository
                                 || w.Location.Length > 0
                                 || w.HostAlias.Length > 0
                                 || w.DisplayName.Length > 0
-                                || w.Description.Length > 0));
+                                || w.Description.Length > 0
+                                || w.HighValue.HasValue
+                                || w.LowValue.HasValue
+                                || w.MiddleValue.HasValue
+                                || w.Formula.Length > 0
+                                )
+                                );
                         }
                     }
                 }

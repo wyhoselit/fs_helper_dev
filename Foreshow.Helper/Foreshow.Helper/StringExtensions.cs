@@ -1132,9 +1132,19 @@ namespace Foreshow.Helper
                 
                 if (splitBy.Equals(string.Empty))
                 {
-                    filter = Regex.Escape(filter);
-                    if (matchExactly) filter = $"^{filter}$";
-                    return (filter.StartsWith("!")) ? !value.Match(filter) : (value.Match(filter));
+                    try
+                    {
+                        if (matchExactly) filter = $"^{filter}$";
+                        return (filter.StartsWith("!")) ? !value.Match(filter) : (value.Match(filter));
+                    }
+                    catch (Exception exp)
+                    {
+                        Logger.Warn($"StringFilter: {filter} error use escape",exp);
+                        filter = Regex.Escape(filter);
+                        if (matchExactly) filter = $"^{filter}$";
+                        return (filter.StartsWith("!")) ? !value.Match(filter) : (value.Match(filter));
+                    }
+                   
                 }
                 var trueFilter = filter.Trim().SplitQuote(splitBy).Where(s => !s.StartsWith("!")).ToList();
                 var notFilter =
