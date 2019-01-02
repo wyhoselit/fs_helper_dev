@@ -49,8 +49,9 @@ namespace FsWeb.Status.Provider.Configuration
             {
                 var provider = new FsWebProvider
                 {
-                    DisplayName = name,
-                    ProviderTypeId = Id
+                    DisplayName = "FsWebApiProvider",
+                    ProviderTypeId = Id,
+                    
                 };
                 Logger.Debug($"CreateDefaultProvider: {provider.ToJson()}");
                 return provider;
@@ -60,7 +61,7 @@ namespace FsWeb.Status.Provider.Configuration
                 Logger.Error("CreateDefaultProvider Error:", exp);
                 return new FsWebProvider
                 {
-                    DisplayName = name,
+                    DisplayName = "FsWebApiProvider",
                     ProviderTypeId = Id
                 };
             }
@@ -70,6 +71,8 @@ namespace FsWeb.Status.Provider.Configuration
         ///     Gets the display name.
         /// </summary>
         public string DisplayName => "Foreshow WebApi Provider";
+
+        //public string ProviderVersion => $"FsWebApi Provider V: {FsWebProvider.Version}";
 
         /// <summary>
         ///     The get configuration gui.

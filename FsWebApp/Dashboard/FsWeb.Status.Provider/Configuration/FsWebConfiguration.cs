@@ -46,9 +46,12 @@
         /// </returns>
         public IDataProvider CreateDefaultProvider(string name)
         {
-            var provider = new FsWebProvider();
-            provider.DisplayName = name;
-            provider.ProviderTypeId = this.Id;
+            var provider = new FsWebProvider
+            {
+                DisplayName = "FsWebApiProvider",
+                ProviderTypeId = this.Id
+            };
+            Logger.Debug($"CreateDefaultProvider: {provider.ToJson()}");
             return provider;
         }
 
@@ -62,7 +65,7 @@
                 return "Foreshow WebApi Provider";
             }
         }
-
+        
         /// <summary>
         ///     The get configuration gui.
         /// </summary>

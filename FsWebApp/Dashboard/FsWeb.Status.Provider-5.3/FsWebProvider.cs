@@ -90,12 +90,15 @@ namespace FsWeb.Status.Provider
         //https://binary-studio.com/2015/10/23/task-cancellation-in-c-and-things-you-should-know-about-it/
         private WebAppHelper webAppHelper;
 
+        public string ProviderVersion => $"FsWebApi Provider V: {FsWebProvider.Version}";
+
         /// <summary>
         ///     The _root folder.
         /// </summary>
         //private FolderItemDescription _rootFolder;
         public FsWebProvider()
         {
+            //DisplayName = "FsWebProvider";
             Logger.Info("FsWeb Provider Version: " + Version);
             //read config.
             try
@@ -170,6 +173,7 @@ namespace FsWeb.Status.Provider
                 SetPropertyField("WebApiUrl", ref _webApiUrl, value);
             }
         }
+
 
         public bool ForceUpdate
         {

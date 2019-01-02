@@ -31,6 +31,7 @@ namespace FsWeb.Status.Provider
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private readonly List<DataItemSubscription> _dataItemSubscriptions = new List<DataItemSubscription>();
 
+        public static readonly Version Version = typeof(FsWebProvider).Assembly.GetName().Version;
         /// <summary>
         ///     The _lock object.
         /// </summary>
@@ -66,6 +67,7 @@ namespace FsWeb.Status.Provider
         //private FolderItemDescription _rootFolder;
         public FsWebProvider()
         {
+            //DisplayName = "FsWebProvider";
             //read config.
             try
             {
@@ -81,6 +83,8 @@ namespace FsWeb.Status.Provider
             PropertyChanged += FsWebProvider_PropertyChanged;
             _timer.Elapsed += _timer_Elapsed;
         }
+
+        public string ProviderVersion => $"FsWebApi Provider V: {FsWebProvider.Version}";
 
         public uint WebApiCacheSec
         {

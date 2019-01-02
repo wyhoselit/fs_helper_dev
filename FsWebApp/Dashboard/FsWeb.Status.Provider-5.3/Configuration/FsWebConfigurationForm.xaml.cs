@@ -19,14 +19,13 @@ namespace FsWeb.Status.Provider.Configuration
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private FsWebProvider _dataProvider;
-
+        
         public FsWebConfigurationForm()
         {
             try
             {
                 Logger.Debug("FsWebConfigurationForm: Init");
                 InitializeComponent();
-
 
                 Logger.Debug("FsWebConfigurationForm: Init Completed");
             }

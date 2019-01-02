@@ -23,6 +23,8 @@ namespace FsWeb.Status.Provider.Configuration
             InitializeComponent();
         }
 
+        public string ProviderVersion => $"FsWebApi Provider V: {FsWebProvider.Version}";
+
         public IDataProvider DataProvider
         {
             get { return _dataProvider; }
