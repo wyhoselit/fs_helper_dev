@@ -1,4 +1,7 @@
-﻿namespace FSHelper.Nagios.Model
+﻿using System.Reflection;
+using log4net;
+
+namespace FSHelper.Nagios.Model
 {
     #region
 
@@ -15,6 +18,7 @@
 
     public class NagiosServicePerformanceView : NagiosServiceStateView
     {
+        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
         private string _mainSplitBy = "&";
 
         private string _subSplitBy = "|";
@@ -74,14 +78,40 @@
                 return new Dictionary<string, string>();
             }
 
-            return
-                PerfDataToQueryString(perfData)
+            //return
+            //    PerfDataToQueryString(perfData)
+            //        .Split(new[] { '&', ';' }, StringSplitOptions.RemoveEmptyEntries)
+            //        .Select(kvp => kvp.Split(new[] { '=' }, StringSplitOptions.RemoveEmptyEntries))
+            //        .ToDictionary(
+            //            kvp => kvp[0],
+            //            kvp =>
+            //            kvp.Length > 2 ? string.Join("=", kvp, 1, kvp.Length - 1) : (kvp.Length > 1 ? kvp[1] : ""));
+
+            var data = PerfDataToQueryString(perfData)
                     .Split(new[] { '&', ';' }, StringSplitOptions.RemoveEmptyEntries)
-                    .Select(kvp => kvp.Split(new[] { '=' }, StringSplitOptions.RemoveEmptyEntries))
-                    .ToDictionary(
-                        kvp => kvp[0],
-                        kvp =>
-                        kvp.Length > 2 ? string.Join("=", kvp, 1, kvp.Length - 1) : (kvp.Length > 1 ? kvp[1] : ""));
+                    .Select(kvp => kvp.Split(new[] { '=' }, StringSplitOptions.RemoveEmptyEntries));
+            var perfDic = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            try
+            {
+                //https://stackoverflow.com/questions/3319016/convert-list-to-dictionary-using-linq-and-not-worrying-about-duplicates
+                foreach (var d in data)
+                {
+                    perfDic[d[0]] = d.Length > 2 ? string.Join("=", d, 1, d.Length - 1) :
+                        d.Length > 1 ? d[1] : "";
+
+                }
+                //perfDic = data
+                //     .ToDictionary(
+                //         kvp => kvp[0],
+                //         kvp =>
+                //             kvp.Length > 2 ? string.Join("=", kvp, 1, kvp.Length - 1) : (kvp.Length > 1 ? kvp[1] : ""));
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"PerfDataToDictionary: Error: {data.ToJsonNullIgnore()} ", exp);
+                return perfDic;
+            }
+            return perfDic;
         }
 
         private string PerfDataToQueryString(string perfData)
