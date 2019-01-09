@@ -194,7 +194,9 @@ namespace FsWeb.Repository
                                //clear _allGene
                            }
 
-                    opStatus.Data = existingConfig;
+                    opStatus.Data = DataContext.GeneralConnectorConfiguations
+                                    .Where(c => c.Type == config.Type);
+
                     if (opStatus.RecordsAffected <= 0)
                     {
                         opStatus.Status = false;

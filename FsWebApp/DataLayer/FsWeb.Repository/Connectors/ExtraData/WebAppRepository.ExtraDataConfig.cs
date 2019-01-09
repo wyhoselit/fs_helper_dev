@@ -26,12 +26,12 @@ namespace FsWeb.Repository
 
             if (config.Any())
             {
-                Logger.Debug($"GetRepoConfig:  return #{config.Count}");
+                Logger.Debug($"GetExtraDataConfig:  return #{config.Count}");
                 config["version"] = GetType().Assembly.GetVersion().ToString();
                 return config;
             }
 
-            Logger.Error("GetRepoConfig: config problem. set default value.");
+            Logger.Error("GetExtraDataConfig: config problem. set default value.");
 
             config["CacheMinute"] = "30";
             config["version"] = GetType().Assembly.GetVersion().ToString();
@@ -78,13 +78,13 @@ namespace FsWeb.Repository
                 }
                 opStatus.Message = "return null?";
                 opStatus.Status = false;
-                Logger.Warn("UpdateRepoConfig: No Data.");
+                Logger.Warn("UpdateExtraDataConfig: No Data.");
                 return opStatus;
             }
             catch (Exception exp)
             {
-                Logger.Error("UpdateRepoConfig: Error", exp);
-                return OperationStatus.CreateFromException("UpdateRepoConfig: Error.", exp);
+                Logger.Error("UpdateExtraDataConfig: Error", exp);
+                return OperationStatus.CreateFromException("UpdateExtraDataConfig: Error.", exp);
             }
         }
 

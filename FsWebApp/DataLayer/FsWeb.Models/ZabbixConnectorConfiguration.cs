@@ -96,9 +96,7 @@ namespace FsWeb.Models
             get { return _collectHealthState; }
             set { SetPropertyField("CollectHealthState", ref _collectHealthState, value); }
         }
-
-        public virtual List<NagiosFilter> HealthStateFilters { get; set; }
-        public virtual List<NagiosFilter> PerformanceFilters { get; set; }
+        
 
         [NotMapped]
         public DateTime LastUpdateTime

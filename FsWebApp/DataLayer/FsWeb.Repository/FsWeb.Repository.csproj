@@ -118,6 +118,9 @@
   <ItemGroup>
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
     <Compile Include="Connectors\ExtraData\FsDashboardRepository.ExtraData.cs" />
+    <Compile Include="Connectors\Icinga\Helpers\IcingaHelpers.cs" />
+    <Compile Include="Connectors\Icinga\IWebAppRepository.IcingaConnector.cs" />
+    <Compile Include="Connectors\Icinga\WebAppRepository.IcingaConnector.cs" />
     <Compile Include="FsDashboard\ExtraData\FsDashboardRepository.ExtraData.cs" />
     <Compile Include="FsDashboard\ExtraData\FsDbExtraDataExtensions.cs" />
     <Compile Include="Connectors\ExtraData\IFsDashboardRepository.ExtraData.cs" />
@@ -225,6 +228,14 @@
     <ProjectReference Include="..\..\Connector\FsHelper.ExtraData\FsHelper.ExtraData.Repository\FsHelper.ExtraData.Repository.csproj">
       <Project>{EB6A07FC-DF8A-408D-B454-7CA1E468B26B}</Project>
       <Name>FsHelper.ExtraData.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FSHelper.Icinga\FSHelper.Icinga.Model\FSHelper.Icinga.Model.csproj">
+      <Project>{71547f62-5625-485f-8984-069429b1da5b}</Project>
+      <Name>FSHelper.Icinga.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FSHelper.Icinga\FSHelper.Icinga.Repository\FSHelper.Icinga.Repository.csproj">
+      <Project>{933e6362-5ccc-4683-baa3-92e4b89c0397}</Project>
+      <Name>FSHelper.Icinga.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\Connector\FSHelper.Nagios\FSHelper.Nagios.Model\FSHelper.Nagios.Model.csproj">
       <Project>{7df59aa5-1188-4f5a-bf74-797588dd8357}</Project>

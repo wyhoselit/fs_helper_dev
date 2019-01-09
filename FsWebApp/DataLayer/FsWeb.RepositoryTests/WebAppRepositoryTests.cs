@@ -114,7 +114,11 @@ namespace FsWeb.Repository.Tests
 
             Console.WriteLine(connectorsInfo.ToJson());
         }
-        
-        
+
+        [TestMethod()]
+        public void SaveIcingaConnectorSettingTest()
+        {
+            Assert.Fail();
+        }
     }
 }

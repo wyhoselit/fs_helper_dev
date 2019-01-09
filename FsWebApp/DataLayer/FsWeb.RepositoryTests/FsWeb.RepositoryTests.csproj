@@ -117,6 +117,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="Connectors\Icinga\WebAppRepositoryIcingaConfigTests.cs" />
     <Compile Include="Connectors\NetIQ\NetiQExtensionTests.cs" />
     <Compile Include="Connectors\Scom\Helpers\ScomHealthStateExtensionsTests.cs" />
     <Compile Include="ExtraDataConfiguations\WebAppRepositoryExtraDataConfigTests.cs" />
@@ -152,6 +153,14 @@
     <ProjectReference Include="..\..\Connector\FsHelper.ExtraData\FsHelper.ExtraData.Repository\FsHelper.ExtraData.Repository.csproj">
       <Project>{EB6A07FC-DF8A-408D-B454-7CA1E468B26B}</Project>
       <Name>FsHelper.ExtraData.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FSHelper.Icinga\FSHelper.Icinga.Model\FSHelper.Icinga.Model.csproj">
+      <Project>{71547f62-5625-485f-8984-069429b1da5b}</Project>
+      <Name>FSHelper.Icinga.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Connector\FSHelper.Icinga\FSHelper.Icinga.Repository\FSHelper.Icinga.Repository.csproj">
+      <Project>{933e6362-5ccc-4683-baa3-92e4b89c0397}</Project>
+      <Name>FSHelper.Icinga.Repository</Name>
     </ProjectReference>
     <ProjectReference Include="..\..\Connector\FSHelper.NetIQ\FsHelper.Netiq.Model\FsHelper.Netiq.Model.csproj">
       <Project>{25648887-e0e9-4571-b197-b2489e20799d}</Project>
