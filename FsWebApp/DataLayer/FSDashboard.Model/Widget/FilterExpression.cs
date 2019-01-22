@@ -3,7 +3,6 @@ using System.Xml.Serialization;
 
 namespace FsDashboard.Model.Widget
 {
-
     [Serializable]
     public enum FilterExpression
     {

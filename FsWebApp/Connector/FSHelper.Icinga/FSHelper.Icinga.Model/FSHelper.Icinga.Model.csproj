@@ -67,6 +67,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\IcingaServicePerformanceExtensions.cs" />
     <Compile Include="MySqlDbSetting.cs" />
     <Compile Include="IcingaDb\IcingaDbHostGroups.cs" />
     <Compile Include="IcingaDb\IcingaHostgroupMembers.cs" />

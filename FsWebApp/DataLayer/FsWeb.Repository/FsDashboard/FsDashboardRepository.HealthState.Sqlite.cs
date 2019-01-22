@@ -47,16 +47,19 @@ namespace FsWeb.Repository
                 var scomHealthState = GetAllScomHealthStateAsync(ct);
                 var netiqHealthState = GetAllNetIqHealthStateAsync();
                 var nagiosHealthState = GetAllNagiosHealthStateAsync();
+                var icingaHealthState = GetAllIcingaHealthStateAsync();
                 var zabbixHealthState = GetAllZabbixHealthStateAsync(ct);
 
                 await Task.WhenAll(scomHealthState,
                     netiqHealthState,
                     nagiosHealthState,
+                    icingaHealthState,
                     zabbixHealthState);
                 //ct.ThrowIfCancellationRequested();
                 allHealthState.AddRange(scomHealthState.Result);
                 allHealthState.AddRange(netiqHealthState.Result);
                 allHealthState.AddRange(nagiosHealthState.Result);
+                allHealthState.AddRange(icingaHealthState.Result);
                 allHealthState.AddRange(zabbixHealthState.Result);
                 if (allHealthState.Any())
                 {
@@ -87,6 +90,7 @@ namespace FsWeb.Repository
                 var scomTask = UpdateAllScomHealthStateAsync();
                 var netiqTask = UpdateAllNetIqHealthStateAsync();
                 var nagiosTask = UpdateAllNagiosHealthStateAsync();
+                var icingaTask = UpdateAllIcingaHealthStateAsync();
                 var zabbixTask = UpdateAllZabbixHealthStateAsync();
 
                 Logger.Info($"UpdateFsDbHealthStateAsync: Server Usage: {new FsDbPerformanceInfo()}");
@@ -95,6 +99,7 @@ namespace FsWeb.Repository
                 await Task.WhenAll(scomTask,
                     netiqTask,
                     nagiosTask,
+                    icingaTask,
                     zabbixTask);
                 //ct.ThrowIfCancellationRequested();
             }

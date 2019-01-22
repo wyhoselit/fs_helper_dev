@@ -11,7 +11,6 @@ using FsWeb.Models;
 using FsWeb.Models.ViewModels;
 using FsWeb.Repository.Nagios.Helpers;
 using FSHelper.Nagios.Repository;
-using FSHelper.Repo.SqLite;
 
 namespace FsWeb.Repository
 {
@@ -25,6 +24,8 @@ namespace FsWeb.Repository
         //private readonly List<NagiosConnectorConfiguration> _allNagiosConnectorConfigurations = new List<NagiosConnectorConfiguration>();
         private readonly ConcurrentDictionary<int, NagiosConnectorConfiguration> _allNagiosConnectorConfigurations =
             new ConcurrentDictionary<int, NagiosConnectorConfiguration>();
+
+        public string NagiosModule => "NAGIOS";
 
         public NagiosConnectorConfiguration UpdateAllConfigurationInMemory(NagiosConnectorConfiguration config,
             bool fromDb = false, bool resetError = false)
@@ -180,12 +181,12 @@ namespace FsWeb.Repository
 
         public List<NagiosConnectorConfiguration> GetAllNagiosConfigs()
         {
-            
             try
             {
                 if (ReaderWriterLock.WaitingReadCount > 0)
                 {
-                    Logger.Debug($"GetAllNagiosConfigs: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
+                    Logger.Debug(
+                        $"GetAllNagiosConfigs: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
                     return _allNagiosConnectorConfigurations.Select(s => s.Value).ToList();
                 }
 
@@ -376,7 +377,6 @@ namespace FsWeb.Repository
 
                 using (var repo = new NagiosRepository(config.ToNagiosConfiguration()))
                 {
-
                     var dbStatus = repo.GetDatabaseStatus;
                     if (!dbStatus.Status)
                     {
@@ -393,7 +393,7 @@ namespace FsWeb.Repository
                     {
                         configStatus.CanConnect = true;
                         configStatus.NumberOfRetry = 0;
-                        var data = (dynamic)dbStatus.Data;
+                        var data = (dynamic) dbStatus.Data;
 
                         configStatus.NumberOfStatus = data.StatusCount;
                         configStatus.NumberOfPerformance = data.PerformanceCount;
@@ -402,8 +402,6 @@ namespace FsWeb.Repository
                     UpdateAllConfigurationInMemory(configStatus, true);
                     return dbStatus;
                 }
-                
-
             }
             catch (Exception exp)
             {

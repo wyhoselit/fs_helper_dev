@@ -11,6 +11,7 @@ namespace FsDashboard.Model.ViewModel
     public class FsConnectorStateView
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+
         public FsConnectorStateView()
             : this(new List<FsConnectorInfo>())
         {

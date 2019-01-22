@@ -12,9 +12,8 @@ using Foreshow.Helper;
 
 namespace FsDashboard.Model.ViewModel
 {
-    #region
 
-    
+    #region
 
     #endregion
 

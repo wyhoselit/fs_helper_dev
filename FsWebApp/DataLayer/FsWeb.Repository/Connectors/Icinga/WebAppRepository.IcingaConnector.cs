@@ -10,6 +10,7 @@ namespace FsWeb.Repository
     public partial class WebAppRepository
     {
         public static readonly string IcingaConnectorType = "icingaConnectorConfig";
+        public string IcingaModule => "ICINGA";
 
         public List<IcingaConnectorConfiguration> GetAllIcingaConnectorConfiguations()
         {
@@ -19,15 +20,6 @@ namespace FsWeb.Repository
                     .ToIcingaConnectorConfiguration())
                 .ToList();
         }
-
-        //public OperationStatus UpdateIcingaConnectorSetting(GeneralConnectorConfiguation setting)
-        //{
-        //    setting.Type = extraDataConnectorConfig;
-
-        //    SaveGeneralConnectorConfig(setting);
-
-        //    throw new NotImplementedException();
-        //}
 
         public OperationStatus SaveIcingaConnectorConfiguration(IcingaConnectorConfiguration config)
         {
@@ -48,11 +40,11 @@ namespace FsWeb.Repository
 
 
             var saveConfig = config.ToGeneralConnectorConfiguation();
-            
+
             var saved = SaveGeneralConnectorConfig(saveConfig);
             if (saved.Status)
             {
-                saved.Data = ((GeneralConnectorConfiguation)saved.Data).ToIcingaConnectorConfiguration();
+                saved.Data = ((GeneralConnectorConfiguation) saved.Data).ToIcingaConnectorConfiguration();
             }
             return saved;
         }
@@ -67,7 +59,7 @@ namespace FsWeb.Repository
         public OperationStatus DeleteIcingaConnectorConfiguration(IcingaConnectorConfiguration config)
         {
             var delConfig = config.ToGeneralConnectorConfiguation();
-            
+
             var deleted = DeleteGeneralConfiguration(delConfig);
             //deleted.Data = GetAllIcingaConnectorConfiguations();
             return deleted;

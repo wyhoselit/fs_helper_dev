@@ -24,6 +24,9 @@ namespace FsWeb.Repository
 
         public async Task<FsDbHealthStateList> GetAllZabbixHealthStateAsync(CancellationToken ct)
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.ZabbixModule && w.IsEnabled))
+                return new FsDbHealthStateList();
             //var healthStateList = new FsDbHealthStateList();
             var resultBag = new ConcurrentBag<FsDbHealthState>();
             try
@@ -204,6 +207,9 @@ namespace FsWeb.Repository
 
         public async Task UpdateAllZabbixHealthStateAsync()
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.ZabbixModule && w.IsEnabled))
+                return;
             var allConnectors = _webAppRepo
                 .GetAllZabbixConnectorConfigurationsInMemory()
                 .Where(w => w.Active

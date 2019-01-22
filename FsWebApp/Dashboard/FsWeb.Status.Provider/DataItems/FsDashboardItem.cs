@@ -50,7 +50,7 @@ namespace FsWeb.Status.Provider.DataItems
 
                 var isModified = false;
 
-                var opData = _webAppHelper.GetData(Id);
+                var opData = _webAppHelper.GetStatusData(Id);
 
                 if (opData == null || !opData.Status)
                 {

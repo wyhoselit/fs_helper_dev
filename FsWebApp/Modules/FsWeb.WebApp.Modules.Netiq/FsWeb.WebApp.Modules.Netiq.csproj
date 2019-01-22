@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{69CD45CA-5337-49DD-9609-DFE5F2E2B4B3}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FsWeb.WebApp.Modules.Netiq</RootNamespace>
+    <AssemblyName>FsWeb.WebApp.Modules.Netiq</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Foreshow.Helper">
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Model">
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\Release.Packages\FsLibs\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Nancy">
+      <HintPath>..\..\packages\Nancy.1.4.4\lib\net40\Nancy.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\NetiqModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
+      <Project>{2DA9B911-3B79-4554-AE49-9D18C246F903}</Project>
+      <Name>FsWeb.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
+      <Project>{19A71EA4-D103-4540-954A-34E3FE86C427}</Project>
+      <Name>FsWeb.Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="wwwroot\Scripts\config\netiqConfigController.js" />
+    <Content Include="wwwroot\Scripts\config\netiqManageController.js" />
+    <Content Include="wwwroot\Scripts\config\netiqNewController.js" />
+    <Content Include="wwwroot\Views\webappConfig\netiqManage.html" />
+    <Content Include="wwwroot\Views\webappConfig\netiqView.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\netiqDataSummary.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\netiqForm.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\netiqFormTemplate.html" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>xcopy /F /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /F /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /F /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+
+rmdir /s /q "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\"
+
+xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\" 
+
+md "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\FsLibs\"
+echo move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\*.pdb" "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\*.xml" "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\FsLibs\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\Plugins\"
+
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\FsLibs\*Modules*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ\Plugins\"
+
+rmdir /s /q "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp.NetIQ\Modules\"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp.NetIQ\Modules\"
+
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

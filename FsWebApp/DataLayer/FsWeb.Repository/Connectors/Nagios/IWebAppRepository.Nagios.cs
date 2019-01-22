@@ -30,5 +30,6 @@
 
         OperationStatus GetNagiosConfigConnectionState(NagiosConnectorConfiguration connectorConfig);
         
+        string NagiosModule { get; }
     }
 }

@@ -15,7 +15,11 @@ namespace FsWeb.Repository
     {
         //private readonly List<SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations =
         //new List<SitescopeConnectorConfiguration>();
-        private readonly ConcurrentDictionary<int, SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations = new ConcurrentDictionary<int, SitescopeConnectorConfiguration>();
+        private readonly ConcurrentDictionary<int, SitescopeConnectorConfiguration> _allSitescopeConnectorConfigurations
+            = new ConcurrentDictionary<int, SitescopeConnectorConfiguration>();
+
+        public string SitescopeModule => "SITESCOPE";
+
         public SitescopeConnectorConfiguration UpdateAllConfigurationInMemory(SitescopeConnectorConfiguration config,
             bool fromDb = false, bool resetError = false)
         {
@@ -24,36 +28,36 @@ namespace FsWeb.Repository
                 //lock (_allSitescopeConnectorConfigurations)
                 //{
                 SitescopeConnectorConfiguration toUpdate;
-                 _allSitescopeConnectorConfigurations.TryGetValue(config.Id, out toUpdate);
-                    if (toUpdate == null)
+                _allSitescopeConnectorConfigurations.TryGetValue(config.Id, out toUpdate);
+                if (toUpdate == null)
+                {
+                    _allSitescopeConnectorConfigurations.GetOrAdd(config.Id, config);
+                }
+                else
+                {
+                    if (fromDb)
                     {
-                        _allSitescopeConnectorConfigurations.GetOrAdd(config.Id, config);
+                        toUpdate.Server = config.Server;
+                        toUpdate.Username = config.Username;
+                        toUpdate.Password = config.Password;
+                        toUpdate.AgeInMinute = config.AgeInMinute;
+                        toUpdate.Active = config.Active;
+                        toUpdate.CollectPerformance = config.CollectPerformance;
+                        toUpdate.CollectHealthState = config.CollectHealthState;
+                        if (resetError)
+                        {
+                            toUpdate.LastUpdateTime = config.LastUpdateTime;
+                            Logger.Debug("UpdateAllConfigurationInMemory: Sitescope - Reset Error.");
+                            toUpdate.NumberOfRetry = 0;
+                            toUpdate.Message = string.Empty;
+                            toUpdate.ExceptionMessage = string.Empty;
+                        }
                     }
                     else
                     {
-                        if (fromDb)
-                        {
-                            toUpdate.Server = config.Server;
-                            toUpdate.Username = config.Username;
-                            toUpdate.Password = config.Password;
-                            toUpdate.AgeInMinute = config.AgeInMinute;
-                            toUpdate.Active = config.Active;
-                            toUpdate.CollectPerformance = config.CollectPerformance;
-                            toUpdate.CollectHealthState = config.CollectHealthState;
-                            if (resetError)
-                            {
-                                toUpdate.LastUpdateTime = config.LastUpdateTime;
-                                Logger.Debug("UpdateAllConfigurationInMemory: Sitescope - Reset Error.");
-                                toUpdate.NumberOfRetry = 0;
-                                toUpdate.Message = string.Empty;
-                                toUpdate.ExceptionMessage = string.Empty;
-                            }
-                        }
-                        else
-                        {
-                            toUpdate.CopyPropertiesFrom(config);
-                        }
+                        toUpdate.CopyPropertiesFrom(config);
                     }
+                }
                 //}
             }
             catch (Exception exp)
@@ -80,7 +84,7 @@ namespace FsWeb.Repository
                     Logger.Debug($"SaveSitescopeConnectorConfig: {saveConfig.ToJsonNullIgnore()}");
                     if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
                     {
-                        opStatus.Message = $"Edit Sitescope Connector for id: {saveConfig.Id}" ;
+                        opStatus.Message = $"Edit Sitescope Connector for id: {saveConfig.Id}";
                         var existingConfig =
                             DataContext.SitescopeConnectorConfigurations.FirstOrDefault(i => i.Id == saveConfig.Id);
 
@@ -106,7 +110,7 @@ namespace FsWeb.Repository
                         saveConfig.NumberOfRetry = 0;
                         saveConfig.Message = "";
                         saveConfig.ExceptionMessage = "";
-                        opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
+                        opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
 
                         //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                         if (opStatus.RecordsAffected > 0)
@@ -126,7 +130,7 @@ namespace FsWeb.Repository
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                     //}
 
-                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, fromDb: true, resetError: true);
+                    opStatus.Data = UpdateAllConfigurationInMemory(saveConfig, true, true);
                     //ScomAutoMapperConfig.Mapper.Map<ScomConnectorConfiguration, ScomConnectorConfigView>(saveConfig);
                     if (opStatus.RecordsAffected > 0)
                     {
@@ -136,7 +140,6 @@ namespace FsWeb.Repository
                     opStatus.Message = "No Affect record after Add";
                     return opStatus;
                 }
-                
             }
             catch (Exception ex)
             {
@@ -162,7 +165,8 @@ namespace FsWeb.Repository
             {
                 if (ReaderWriterLock.WaitingReadCount > 0)
                 {
-                    Logger.Debug($"GetAllSitescopeConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
+                    Logger.Debug(
+                        $"GetAllSitescopeConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
                     return _allSitescopeConnectorConfigurations.Select(s => s.Value).ToList();
                 }
                 ReaderWriterLock.EnterReadLock();
@@ -202,7 +206,7 @@ namespace FsWeb.Repository
             {
                 //https://lostechies.com/jimmybogard/2014/05/07/projecting-computed-properties-with-linq-and-automapper/
                 var query = GetAllSitescopeConnectorConfigurations().SingleOrDefault(q => q.Id == configId);
-                return UpdateAllConfigurationInMemory(query,true);
+                return UpdateAllConfigurationInMemory(query, true);
             }
             catch (Exception ex)
             {
@@ -225,7 +229,8 @@ namespace FsWeb.Repository
                 }
                 else
                 {
-                    var existingConfig = DataContext.SitescopeConnectorConfigurations.FirstOrDefault(c => c.Id == config.Id);
+                    var existingConfig =
+                        DataContext.SitescopeConnectorConfigurations.FirstOrDefault(c => c.Id == config.Id);
                     if (existingConfig.IsNull())
                     {
                         return OperationStatus.CreateFromException(
@@ -255,7 +260,6 @@ namespace FsWeb.Repository
                     }
                     return opStatus;
                 }
-                
             }
             catch (Exception ex)
             {
@@ -287,7 +291,6 @@ namespace FsWeb.Repository
             return DeleteSitescopeConfig(deleteConfig);
         }
 
-        
         public SitescopeConnectorConfiguration GetConfigurationInMemory(SitescopeConnectorConfiguration config)
         {
             SitescopeConnectorConfiguration memConfig;

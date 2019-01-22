@@ -20,6 +20,9 @@ namespace FsWeb.Repository
 
         public async Task<FsDbPerformanceList> GetAllNetiqPerformanceAsync()
         {
+            if (!_webAppRepo.FsModules
+                .Exists(w => w.ModuleName == _webAppRepo.NetiqModule && w.IsEnabled))
+                return new FsDbPerformanceList();
             //var perfList = new FsDbPerformanceList();
             var resultBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
@@ -241,6 +244,9 @@ namespace FsWeb.Repository
 
         public async Task UpdateAllNetiqPerformanceAsync()
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.NagiosModule && w.IsEnabled))
+                return;
             var allConnectors = _webAppRepo
                 .GetAllNetiqConnectorConfigurationsInMemory()
                 .Where(w => w.Active

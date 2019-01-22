@@ -49,6 +49,9 @@ namespace FsWeb.Repository
 
         public async Task UpdateFsDbAlertAsync()
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.ScomModule && w.IsEnabled))
+                return;
             var scomTask = UpdateAllScomAlertAsync();
             Logger.Info($"UpdateFsDbAlertAsync: Server Usage: {new FsDbPerformanceInfo()}");
 

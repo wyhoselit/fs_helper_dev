@@ -16,6 +16,53 @@ namespace FsWeb.Repository
         private readonly ConcurrentDictionary<int, GeneralConnectorConfiguation> _allGeneralConnectorConfiguations =
             new ConcurrentDictionary<int, GeneralConnectorConfiguation>();
 
+        public GeneralConnectorConfiguation UpdateAllConfigurationInMemory(GeneralConnectorConfiguation config,
+            bool fromDb = false,
+            bool resetError = false)
+        {
+            try
+            {
+                //Logger.Debug($"UpdateAllConfigurationInMemory General: {config.ToJsonNullIgnore()}");
+
+                //_allGeneralConnectorConfiguations[config.Id] = config;
+                GeneralConnectorConfiguation toUpdate;
+                _allGeneralConnectorConfiguations.TryGetValue(config.Id, out toUpdate);
+                if (toUpdate == null)
+                {
+                    //_allGeneralConnectorConfiguations.GetOrAdd(config.Id, config);
+                    _allGeneralConnectorConfiguations[config.Id] = config;
+                }
+                else
+                {
+                    if (fromDb)
+                    {
+                        toUpdate.Config = config.Config;
+                        toUpdate.Active = config.Active;
+                        toUpdate.CacheDataMinute = config.CacheDataMinute;
+                        toUpdate.CollectHealthState = config.CollectHealthState;
+                        toUpdate.CollectPerformance = config.CollectPerformance;
+                        if (resetError)
+                        {
+                            toUpdate.LastUpdateTime = config.LastUpdateTime;
+                            Logger.Debug("UpdateAllConfigurationInMemory: General - Reset Error.");
+                            toUpdate.NumberOfRetry = 0;
+                            toUpdate.Message = string.Empty;
+                            toUpdate.ExceptionMessage = string.Empty;
+                        }
+                    }
+                    else
+                    {
+                        toUpdate.CopyPropertiesFrom(config);
+                    }
+                }
+            }
+            catch (Exception exp)
+            {
+                Logger.Error("UpdateAllConfigurationInMemory: GeneralConfig Error", exp);
+            }
+            return _allGeneralConnectorConfiguations[config.Id] ?? new GeneralConnectorConfiguation();
+        }
+
         public OperationStatus SaveGeneralConnectorConfig(GeneralConnectorConfiguation config)
         {
             var opStatus = new OperationStatus {Status = true};
@@ -37,13 +84,15 @@ namespace FsWeb.Repository
                         opStatus.Message = $"Edit General Connector for id : {config.Id}";
                         var existingConfig =
                             DataContext.GeneralConnectorConfiguations
-                            .FirstOrDefault(
-                                i => i.Id == config.Id 
-                                && i.Type == config.Type);
+                                .FirstOrDefault(
+                                    i => i.Id == config.Id
+                                         && i.Type == config.Type);
                         if (existingConfig.IsNull())
                         {
-                            return OperationStatus.CreateFromException($"Cannot Found Existing Config id: {config.Id} with type: {config.Type}",
-                                new NullReferenceException($"No Existing Config"));
+                            return
+                                OperationStatus.CreateFromException(
+                                    $"Cannot Found Existing Config id: {config.Id} with type: {config.Type}",
+                                    new NullReferenceException($"No Existing Config"));
                         }
                         DataContext.Entry(existingConfig).State = EntityState.Detached;
                         DataContext.GeneralConnectorConfiguations.Attach(config);
@@ -131,37 +180,6 @@ namespace FsWeb.Repository
             }
         }
 
-        public GeneralConnectorConfiguation UpdateAllConfigurationInMemory(GeneralConnectorConfiguation config,
-            bool fromDb = false,
-            bool resetError = false)
-        {
-            try
-            {
-
-
-                _allGeneralConnectorConfiguations[config.Id] = config;
-                GeneralConnectorConfiguation toUpdate;
-                _allGeneralConnectorConfiguations.TryGetValue(config.Id, out toUpdate);
-                if (toUpdate == null)
-                {
-                    //_allGeneralConnectorConfiguations.GetOrAdd(config.Id, config);
-                    _allGeneralConnectorConfiguations[config.Id] = config;
-                }
-                else
-                {
-                    if (fromDb)
-                    {
-                    }
-                    toUpdate.CopyPropertiesFrom(config);
-                }
-            }
-            catch (Exception exp)
-            {
-                Logger.Error("UpdateAllConfigurationInMemory: GeneralConfig Error", exp);
-            }
-            return _allGeneralConnectorConfiguations[config.Id] ?? new GeneralConnectorConfiguation();
-        }
-
         public OperationStatus DeleteGeneralConfiguration(GeneralConnectorConfiguation config)
         {
             var opStatus = new OperationStatus {Status = true};
@@ -189,13 +207,13 @@ namespace FsWeb.Repository
                     opStatus.RecordsAffected = DataContext.SaveChanges();
                     //CleanCache();
                     GeneralConnectorConfiguation remove;
-                           if(!_allGeneralConnectorConfiguations.TryRemove(config.Id, out remove))
-                           {
-                               //clear _allGene
-                           }
+                    if (!_allGeneralConnectorConfiguations.TryRemove(config.Id, out remove))
+                    {
+                        //clear _allGene
+                    }
 
                     opStatus.Data = DataContext.GeneralConnectorConfiguations
-                                    .Where(c => c.Type == config.Type);
+                        .Where(c => c.Type == config.Type);
 
                     if (opStatus.RecordsAffected <= 0)
                     {

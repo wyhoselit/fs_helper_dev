@@ -22,6 +22,9 @@ namespace FsWeb.Repository
 
         public async Task<FsDbHealthStateList> GetAllNetIqHealthStateAsync()
         {
+            if (!_webAppRepo.FsModules
+                   .Exists(w => w.ModuleName == _webAppRepo.NetiqModule && w.IsEnabled))
+                return new FsDbHealthStateList();
             //var healthStateList = new FsDbHealthStateList();
             var resultBag = new ConcurrentBag<FsDbHealthState>();
             try
@@ -240,6 +243,9 @@ namespace FsWeb.Repository
 
         public async Task UpdateAllNetIqHealthStateAsync()
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.NetiqModule && w.IsEnabled))
+                return;
             var allConnectors = _webAppRepo
                 .GetAllNetiqConnectorConfigurationsInMemory()
                 .Where(w => w.Active

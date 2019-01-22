@@ -15,17 +15,13 @@ namespace FsDashboard.Model.ViewModel
     public class TopNGroupAnalysisView
     {
         private DataTable _topNDataTable = new DataTable();
-
         public HealthStateSummary AlertSummary = new HealthStateSummary();
         public List<FsGroupByView> FsGroupByViews = new List<FsGroupByView>();
-
-        public dynamic TopNDataTable => _topNDataTable.ToDynamic();
-
-        public List<object> TopNArray { get; set; } = new List<object>();
-
         public HealthStateSummary HealthStateSummary = new HealthStateSummary();
         public int MaintenanceCount = 0;
         public int TotalCount = 0;
+        public dynamic TopNDataTable => _topNDataTable.ToDynamic();
+        public List<object> TopNArray { get; set; } = new List<object>();
         public string Title { get; set; } = string.Empty;
         public AlertState AlertState { get; set; } = AlertState.Unknown;
         public string AlertStateColor { get; set; } = string.Empty;
@@ -34,7 +30,6 @@ namespace FsDashboard.Model.ViewModel
         public AnalysisValue AnalysisValue { get; set; } = new AnalysisValue();
         public DateTime LastUpdateTime { get; set; } = DateTime.Now;
         public ApiRequestConfig ApiRequestConfig { get; set; } = new ApiRequestConfig();
-
 
         public virtual DataTable SetTopNDataTable(DataTable dt)
         {
@@ -54,7 +49,6 @@ namespace FsDashboard.Model.ViewModel
         {
             return _topNDataTable;
         }
-
 
         public override string ToString()
         {

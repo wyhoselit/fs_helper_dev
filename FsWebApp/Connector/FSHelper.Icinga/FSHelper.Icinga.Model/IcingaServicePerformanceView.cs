@@ -4,6 +4,7 @@ using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using Foreshow.Helper;
+using FSHelper.Icinga.Model.Helper;
 using log4net;
 using Newtonsoft.Json;
 
@@ -19,26 +20,46 @@ namespace FSHelper.Icinga.Model
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         [JsonIgnore]
-        public virtual List<IcingaPerfValue> IcingaPerfValues
+        public virtual List<IcingaPerfValue> PerfValues
         {
             get
             {
                 var icingaPerfValueList = new List<IcingaPerfValue>();
 
-                foreach (var perfDic in PerfDataToDictionary(ServicePerfData))
+                foreach (var perfDic in ServicePerfData.PerfDataToDictionary(MainSplitBy,SubSplitBy))
                 {
                     var description = perfDic.Key;
                     var unit = string.Empty;
                     var valNum = 0;
+                    if (perfDic.Value.IsEmpty() || perfDic.Value.Contains(":"))
+                    {
+                        
+                        icingaPerfValueList.Add(
+                           new IcingaPerfValue(
+                               -9999,
+                               unit,
+                               $"{description}"));
 
-                    foreach (var s in perfDic.Value.Split("|"))
+                        continue;
+                    }
+
+                    var diffVal = perfDic.Value.Split(SubSplitBy);
+
+                    foreach (var s in diffVal)
                     {
                         if (s.IsEmpty() || s.Contains(":"))
                         {
                             valNum++; //get next;
+                            icingaPerfValueList.Add(
+                               new IcingaPerfValue(
+                                   -9999,
+                                   unit,
+                                   $"{description}@v{valNum}"));
+
                             continue;
                         }
-                        var pattern = @"^(([\.|\d]+\.?\d*)([Ee][+-]?(\d+))?)\s?(.*?)$";
+                        var pattern = @"^((-?)([\.|\d]+\.?\d*)([Ee][+-]?(\d+))?)\s?(.*?)$";
+                        //pattern = @^ (-?)(0 | ([1 - 9][0 - 9] *))(\\.[0 - 9] +)?$
                         var mt = s.RegMatch(pattern);
                         var n = mt.Groups[1].Value;
 
@@ -47,14 +68,36 @@ namespace FSHelper.Icinga.Model
                             unit = mt.Groups[5].Value;
                         }
 
-                        if (!n.Match(@"\d+"))
+                        //if (!n.Match(@"\d+"))
+                        //{
+
+                        //    icingaPerfValueList.Add(
+                        //       new IcingaPerfValue(
+                        //           -9999,
+                        //           unit,
+                        //           $"{description}"));
+
+                        //    valNum++; //get next;
+                        //    continue;
+                        //}
+                        if (diffVal.Count() > 1)
                         {
-                            valNum++; //get next;
-                            continue;
+                            icingaPerfValueList.Add(
+                                new IcingaPerfValue(
+                                    n.TryGetDouble(),
+                                    unit,
+                                    $"{description}@v{valNum}"));
                         }
-                        var icingaPerfValue = new IcingaPerfValue(n.TryGetDouble(), unit, description + "@v" + valNum);
+                        else
+                        {
+                            icingaPerfValueList.Add(
+                                new IcingaPerfValue(
+                                    n.TryGetDouble(),
+                                    unit,
+                                    $"{description}"));
+                        }
+
                         valNum++;
-                        icingaPerfValueList.Add(icingaPerfValue);
                     }
                 }
                 return icingaPerfValueList;
@@ -66,68 +109,6 @@ namespace FSHelper.Icinga.Model
 
         [JsonIgnore]
         public string SubSplitBy { get; set; } = "|";
-
-        private Dictionary<string, string> PerfDataToDictionary(string perfData)
-        {
-            if (perfData == null)
-            {
-                throw new ArgumentNullException("perfData");
-            }
-
-            if (perfData.Length == 0)
-            {
-                return new Dictionary<string, string>();
-            }
-            var data = PerfDataToQueryString(perfData)
-                    .Split(new[] { '&', ';' }, StringSplitOptions.RemoveEmptyEntries)
-                    .Select(kvp => kvp.Split(new[] { '=' }, StringSplitOptions.RemoveEmptyEntries));
-            var perfDic = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
-            try
-            {
-                //https://stackoverflow.com/questions/3319016/convert-list-to-dictionary-using-linq-and-not-worrying-about-duplicates
-                foreach (var d in data)
-                {
-                    perfDic[d[0]] = d.Length > 2 ? string.Join("=", d, 1, d.Length - 1) :
-                        d.Length > 1 ? d[1] : "";
-
-                }
-               //perfDic = data
-               //     .ToDictionary(
-               //         kvp => kvp[0],
-               //         kvp =>
-               //             kvp.Length > 2 ? string.Join("=", kvp, 1, kvp.Length - 1) : (kvp.Length > 1 ? kvp[1] : ""));
-            }
-            catch (Exception exp)
-            {
-                Logger.Error($"PerfDataToDictionary: Error: {data.ToJsonNullIgnore()} ",exp);
-                return perfDic;
-            }
-            return perfDic;
-            
-        }
-
-        private string PerfDataToQueryString(string perfData)
-        {
-            if (perfData == null)
-            {
-                throw new ArgumentNullException("perfData");
-            }
-            if (perfData.Length == 0)
-            {
-                return string.Empty;
-            }
-
-            var patternKeySpace = @".+?=.+?\s+";
-            var perfList = new List<string>();
-
-            perfData += " "; //add last space.
-            foreach (Match regMatch in perfData.RegMatchs(patternKeySpace))
-            {
-                perfData.Replace(regMatch.Value, string.Empty);
-                perfList.Add(
-                    regMatch.Value.Trim().Replace(";", SubSplitBy).Replace(" ", "_").Replace("'", string.Empty));
-            }
-            return perfList.Join(MainSplitBy);
-        }
+        
     }
 }

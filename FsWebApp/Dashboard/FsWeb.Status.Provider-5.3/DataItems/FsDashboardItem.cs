@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Concurrent;
 using System.Reflection;
 using System.Threading.Tasks;
 using Foreshow.Helper;
@@ -44,7 +43,7 @@ namespace FsWeb.Status.Provider.DataItems
             Id = id;
             Quality = 0;
         }
-        
+
         /// <summary>
         ///     The desired update rate for this item
         /// </summary>
@@ -91,7 +90,7 @@ namespace FsWeb.Status.Provider.DataItems
 
                 //Logger.Debug($"UpdateData: {Id} call _webAppHelper.GetData: Start");
                 var updateTimer = DateRange.StartFrom(callUpdateTime);
-                var opData = _webAppHelper.GetData(Id);
+                var opData = _webAppHelper.GetStatusData(Id);
                 updateTimer.End = DateTime.Now;
 
                 Logger.Debug($"UpdateData: {Id} call _webAppHelper.GetData: Return @ {updateTimer}");

@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Reflection;
 using FsWeb.Repository;
 using FsWeb.Repository.Helpers;
 using log4net;
@@ -22,10 +17,12 @@ namespace FsWeb.WebApp.Modules.Zabbix.Admin
         }
 
         public ZabbixAdminModule(IWebAppRepository webAppRepo)
-            : base ("/admin/config/zabbix")
+            : base("/admin/config/zabbix")
         {
             if (!_menuAdded)
             {
+                webAppRepo.FsModules.AddModule(webAppRepo.ZabbixModule);
+                Logger.Debug("ZabbixModule: Add SideMenus");
                 webAppRepo.SideMenus.AddMenu("Connector", "Zabbix Connector", "/Admin/config/zabbix");
                 _menuAdded = true;
             }
@@ -38,6 +35,5 @@ namespace FsWeb.WebApp.Modules.Zabbix.Admin
                     ;
             };
         }
-         
-}
+    }
 }

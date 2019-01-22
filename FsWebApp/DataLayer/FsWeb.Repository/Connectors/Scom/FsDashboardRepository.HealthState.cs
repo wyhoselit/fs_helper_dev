@@ -27,6 +27,9 @@ namespace FsWeb.Repository
 
         public async Task<FsDbHealthStateList> GetAllScomHealthStateAsync(CancellationToken ct)
         {
+            if (!_webAppRepo.FsModules
+                   .Exists(w => w.ModuleName == _webAppRepo.ScomModule && w.IsEnabled))
+                return new FsDbHealthStateList();
             //var healthStateList = new FsDbHealthStateList();
             var resultBag = new ConcurrentBag<FsDbHealthState>();
             try
@@ -255,6 +258,9 @@ namespace FsWeb.Repository
 
         public async Task UpdateAllScomHealthStateAsync()
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.ScomModule && w.IsEnabled))
+                return;
             var allConnectors = _webAppRepo
                 .GetAllScomConnectorConfigurationsInMemory()
                 .Where(w => w.Active

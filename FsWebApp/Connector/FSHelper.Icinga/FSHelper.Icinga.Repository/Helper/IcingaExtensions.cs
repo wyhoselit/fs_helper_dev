@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using System.Text.RegularExpressions;
 using Foreshow.Helper;
 using FSHelper.Icinga.Model;
 using log4net;
@@ -36,11 +35,11 @@ namespace FSHelper.Icinga.Repository.Helper
             var perfRaws = new List<IcingaServicePerformanceRawView>();
             foreach (var perfView in performanceViews)
             {
-                foreach (var icingaPerfValue in perfView.IcingaPerfValues)
+                foreach (var icingaPerfValue in perfView.PerfValues)
                 {
                     var perfRaw = new IcingaServicePerformanceRawView().CopyFrom(perfView);
                     perfRaw.Id += icingaPerfValue.Description;
-                    perfRaw.IcingaPerfValue = icingaPerfValue;
+                    perfRaw.PerfValue = icingaPerfValue;
                     perfRaws.Add(perfRaw);
                 }
             }
@@ -69,11 +68,10 @@ namespace FSHelper.Icinga.Repository.Helper
                     Logger.Warn("ToPerformanceViews Warn: No icinga Service Data?");
                     return new IcingaServicePerformanceViews();
                 }
-                var perfNotEmpty = icingaServicesList.Where(p => !p.ServicePerfData.IsEmpty()).ToList();
+                //var perfNotEmpty = icingaServicesList.Where(p => !p.ServicePerfData.IsEmpty()).ToList();
 
-                if (perfNotEmpty.Any())
-                    return new IcingaServicePerformanceViews(perfNotEmpty
-                        .Select(s => s.ToPerformanceView()));
+                return new IcingaServicePerformanceViews(icingaServicesList
+                    .Select(s => s.ToPerformanceView()));
             }
             catch (Exception exp)
             {
@@ -84,115 +82,6 @@ namespace FSHelper.Icinga.Repository.Helper
 
 
             return new IcingaServicePerformanceViews();
-        }
-
-        public static List<IcingaPerfValue> GetPerfValues(this string perfData, string mainSplitBy = "&",
-            string subSplitBy = "|")
-        {
-            var icingaPerfValueList = new List<IcingaPerfValue>();
-
-            foreach (var perfDic in perfData.PerfDataToDictionary(mainSplitBy, subSplitBy))
-            {
-                var description = perfDic.Key;
-                var unit = string.Empty;
-                var valNum = 0;
-
-                foreach (var s in perfDic.Value.Split("|"))
-                {
-                    if (s.IsEmpty() || s.Contains(":"))
-                    {
-                        valNum++; //get next;
-                        continue;
-                    }
-                    var pattern = @"^(([\.|\d]+\.?\d*)([Ee][+-]?(\d+))?)\s?(.*?)$";
-                    var mt = s.RegMatch(pattern);
-                    var n = mt.Groups[1].Value;
-
-                    if ((mt.Groups[5].Value).Length > 0)
-                    {
-                        unit = mt.Groups[5].Value;
-                    }
-
-                    if (!n.Match(@"\d+"))
-                    {
-                        valNum++; //get next;
-                        continue;
-                    }
-                    var icingaPerfValue = new IcingaPerfValue(
-                        n.TryGetDouble(),
-                        unit,
-                        description + "@v" + valNum);
-                    valNum++;
-                    icingaPerfValueList.Add(icingaPerfValue);
-                }
-            }
-            return icingaPerfValueList;
-        }
-
-        public static Dictionary<string, string> PerfDataToDictionary(this string perfData, string mainSplitBy = "&",
-            string subSplitBy = "|")
-        {
-            if (perfData == null)
-                throw new ArgumentNullException("perfData");
-
-            if (perfData.Length == 0)
-                return new Dictionary<string, string>();
-
-            //return perfData
-            //    .PerfDataToQueryString()
-            //    .Split(new[] {'&', ';'}, StringSplitOptions.RemoveEmptyEntries)
-            //    .Select(kvp => kvp.Split(new[] {'='}, StringSplitOptions.RemoveEmptyEntries))
-            //    .ToDictionary(kvp => kvp[0],
-            //        kvp => kvp.Length > 2 ? string.Join("=", kvp, 1, kvp.Length - 1) : (kvp.Length > 1 ? kvp[1] : ""));
-
-            var data = PerfDataToQueryString(perfData)
-                    .Split(new[] { '&', ';' }, StringSplitOptions.RemoveEmptyEntries)
-                    .Select(kvp => kvp.Split(new[] { '=' }, StringSplitOptions.RemoveEmptyEntries));
-            var perfDic = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            try
-            {
-                //https://stackoverflow.com/questions/3319016/convert-list-to-dictionary-using-linq-and-not-worrying-about-duplicates
-                foreach (var d in data)
-                {
-                    perfDic[d[0]] = d.Length > 2 ? string.Join("=", d, 1, d.Length - 1) :
-                        d.Length > 1 ? d[1] : "";
-
-                }
-                //perfDic = data
-                //     .ToDictionary(
-                //         kvp => kvp[0],
-                //         kvp =>
-                //             kvp.Length > 2 ? string.Join("=", kvp, 1, kvp.Length - 1) : (kvp.Length > 1 ? kvp[1] : ""));
-            }
-            catch (Exception exp)
-            {
-                Logger.Error($"PerfDataToDictionary: Error: {data.ToJsonNullIgnore()} ", exp);
-                return perfDic;
-            }
-            return perfDic;
-        }
-
-        public static string PerfDataToQueryString(this string perfData, string mainSplitBy = "&",
-            string subSplitBy = "|")
-        {
-            if (perfData == null)
-                throw new ArgumentNullException("perfData");
-            if (perfData.Length == 0) return string.Empty;
-
-            var patternKeySpace = @".+?=.+?\s+";
-            var perfList = new List<string>();
-
-            perfData += " "; //add last space.
-            foreach (Match regMatch in perfData.RegMatchs(patternKeySpace))
-            {
-                perfData.Replace(regMatch.Value, string.Empty);
-                perfList.Add(regMatch.Value.Trim()
-                    .Replace(";", subSplitBy)
-                    .Replace(" ", "_")
-                    .Replace("'", string.Empty)
-                    );
-            }
-            return perfList.Join("&");
         }
 
         public static IcingaServiceStateViews Filter(this IcingaServiceStateViews serviceStateViews,

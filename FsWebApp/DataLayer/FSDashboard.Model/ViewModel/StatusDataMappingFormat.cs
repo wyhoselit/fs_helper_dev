@@ -7,11 +7,13 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+
 namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using System;
+    
 
     #endregion
 
@@ -26,12 +28,12 @@ namespace FsDashboard.Model.ViewModel
         /// </summary>
         public StatusDataMappingFormat()
         {
-            this.MappingMode = "ToServer";
-            this.RateServer = TimeSpan.FromSeconds(1);
-            this.MonitoringServer = "Disabled";
-            this.InitialValue = "DataProvider";
-            this.RateDataProvider = TimeSpan.FromSeconds(1);
-            this.MonitoringDataProvider = "Reporting";
+            MappingMode = "ToServer";
+            RateServer = TimeSpan.FromSeconds(1);
+            MonitoringServer = "Disabled";
+            InitialValue = "DataProvider";
+            RateDataProvider = TimeSpan.FromSeconds(1);
+            MonitoringDataProvider = "Reporting";
         }
 
         /// <summary>

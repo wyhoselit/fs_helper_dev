@@ -7,11 +7,13 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System.Drawing;
+
 namespace FsDashboard.Model
 {
     #region
 
-    using System.Drawing;
+    
 
     #endregion
 
@@ -25,12 +27,12 @@ namespace FsDashboard.Model
         /// </summary>
         public AlertStateColor()
         {
-            this.OnLineColor = Color.LimeGreen;
-            this.CriticalColor = Color.MediumVioletRed;
-            this.WarningColor = Color.DarkOrange;
-            this.Unknown = Color.Gray;
-            this.InformationColor = Color.DodgerBlue;
-            this.OffLineColor = Color.Crimson;
+            OnLineColor = Color.LimeGreen;
+            CriticalColor = Color.MediumVioletRed;
+            WarningColor = Color.DarkOrange;
+            Unknown = Color.Gray;
+            InformationColor = Color.DodgerBlue;
+            OffLineColor = Color.Crimson;
         }
 
         public Color OnLineColor { get; set; }

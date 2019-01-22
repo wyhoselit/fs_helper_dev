@@ -32,10 +32,13 @@ namespace FsDashboard.Model
                 PerfProcessVirtualBytes =
                     (new PerformanceCounter("Process", "Virtual Bytes", PerfProcessName)).NextValue();
 
-                PerfProcessBytesinAllHeaps = (new PerformanceCounter(".NET CLR Memory", "# Bytes in all Heaps", PerfProcessName)).NextValue();
+                PerfProcessBytesinAllHeaps =
+                    (new PerformanceCounter(".NET CLR Memory", "# Bytes in all Heaps", PerfProcessName)).NextValue();
                 PerfProcessUnmanagedMemoryBytes = PerfProcessPrivateBytes - PerfProcessBytesinAllHeaps;
                 //https://stackoverflow.com/questions/19341032/memory-allocation-is-very-high-when-using-specific-dll-library-maybe-not-sure
-                PerfNumOfLogicalThreads = (new PerformanceCounter(".NET CLR LocksAndThreads", "# of current logical threads", PerfProcessName)).NextValue();
+                PerfNumOfLogicalThreads =
+                    (new PerformanceCounter(".NET CLR LocksAndThreads", "# of current logical threads", PerfProcessName))
+                        .NextValue();
                 //https://blogs.msdn.microsoft.com/bclteam/2006/06/02/how-to-read-performance-counters-ryan-byington/
                 //System.Threading.Thread.Sleep(1000); // 1 second wait
 
@@ -88,11 +91,16 @@ namespace FsDashboard.Model
         public double PerfProcessVirtualBytes { get; set; }
         public string PerfProcessVirtualBytesDisplay => PerfProcessVirtualBytes.ToDisplayNumber("B", format: "0.00");
         public double PerfProcessTime { get; set; }
-
         public double PerfProcessBytesinAllHeaps { get; set; }
-        public string PerfProcessBytesinAllHeapsDisplay => PerfProcessBytesinAllHeaps.ToDisplayNumber("B", format: "0.00");
+
+        public string PerfProcessBytesinAllHeapsDisplay
+            => PerfProcessBytesinAllHeaps.ToDisplayNumber("B", format: "0.00");
+
         public double PerfProcessUnmanagedMemoryBytes { get; set; }
-        public string PerfProcessUnmanagedMemoryBytesDisplay => PerfProcessUnmanagedMemoryBytes.ToDisplayNumber("B", format: "0.00");
+
+        public string PerfProcessUnmanagedMemoryBytesDisplay
+            => PerfProcessUnmanagedMemoryBytes.ToDisplayNumber("B", format: "0.00");
+
         public double PerfNumOfLogicalThreads { get; set; }
 
         public override string ToString()

@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using FSHelper.Nagios.Model.Helper;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using FSHelper.Nagios.Repository;
 // --------------------------------------------------------------------------------------------------------------------
 // <copyright file="NagiosRepositoryTests.cs" company="">
@@ -105,7 +106,7 @@ namespace FSHelper.Nagios.Repository.Tests
 
             foreach (var perfView in data.Take(100))
             {
-                Console.WriteLine(perfView.NagiosPerfValues.ToJson());
+                Console.WriteLine(perfView.PerfValues.ToJson());
             }
         }
 
@@ -577,7 +578,7 @@ namespace FSHelper.Nagios.Repository.Tests
             //    Console.WriteLine(nagiosServiceStateView);
             //}
             foreach (var result in filterHost
-                .Select(s => new { s.ServiceDisplayName, s.NagiosPerfValue })
+                .Select(s => new { s.ServiceDisplayName, NagiosPerfValue = s.PerfValue })
                 )
             {
                 Console.WriteLine(result.ToJson());
@@ -585,14 +586,14 @@ namespace FSHelper.Nagios.Repository.Tests
 
 
             foreach (var result in filterHost
-                .Where(i => i.NagiosPerfValue.Description.Contains("idle"))
-                .Select(s => s.NagiosPerfValue))
+                .Where(i => i.PerfValue.Description.Contains("idle"))
+                .Select(s => s.PerfValue))
             {
                 Console.WriteLine(result);
             }
             var totalAvg = filterHost
-                .Where(i => i.NagiosPerfValue.Description.Contains("idle"))
-                .Select(s => s.NagiosPerfValue.Amount).Average();
+                .Where(i => i.PerfValue.Description.Contains("idle"))
+                .Select(s => s.PerfValue.Amount).Average();
 
             Console.WriteLine("Average Idle: " + totalAvg);
             Console.WriteLine("Average Usage: " + (100 - totalAvg));
@@ -627,14 +628,14 @@ namespace FSHelper.Nagios.Repository.Tests
             //Console.WriteLine("=======================");
 
             var memoryTotal =
-                filterHost.Where(w => w.NagiosPerfValue.Description.Contains("#4"))
-                    .Select(s => s.NagiosPerfValue);
+                filterHost.Where(w => w.PerfValue.Description.Contains("#4"))
+                    .Select(s => s.PerfValue);
 
             Console.WriteLine(memoryTotal.ToJson());
             Console.WriteLine("=======================");
             var memoryUsage =
-                filterHost.Where(w => w.NagiosPerfValue.Description.Contains("#1"))
-                    .Select(s => s.NagiosPerfValue);
+                filterHost.Where(w => w.PerfValue.Description.Contains("#1"))
+                    .Select(s => s.PerfValue);
 
             Console.WriteLine(memoryUsage.ToJson());
             Console.WriteLine("=======================");
@@ -698,8 +699,8 @@ namespace FSHelper.Nagios.Repository.Tests
             Unit.Register(ref GB, "GB");
 
             var diskTotal =
-                filterHost.Where(w => w.NagiosPerfValue.Description.Contains("#4"))
-                    .Select(s => s.NagiosPerfValue);
+                filterHost.Where(w => w.PerfValue.Description.Contains("#4"))
+                    .Select(s => s.PerfValue);
 
             var mTotal = diskTotal.Select(s => Measurable.Parse(s.Amount + " " + s.Unit)
                 );
@@ -708,8 +709,8 @@ namespace FSHelper.Nagios.Repository.Tests
             //Console.WriteLine(diskTotal.ToJson());
             Console.WriteLine("=======================");
             var diskUsage =
-                filterHost.Where(w => w.NagiosPerfValue.Description.Contains("#1"))
-                    .Select(s => s.NagiosPerfValue);
+                filterHost.Where(w => w.PerfValue.Description.Contains("#1"))
+                    .Select(s => s.PerfValue);
 
 
             var mUsage = diskUsage.Select(s => Measurable.Parse(s.Amount + " " + s.Unit)

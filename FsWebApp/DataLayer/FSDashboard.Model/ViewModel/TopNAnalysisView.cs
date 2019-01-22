@@ -61,6 +61,7 @@ namespace FsDashboard.Model.ViewModel
                 return AlertStateColor.ToInvertColor();
             }
         }
+
         public double? HealthState { get; set; } = 100;
         public string HealthStateColor { get; set; } = string.Empty;
 

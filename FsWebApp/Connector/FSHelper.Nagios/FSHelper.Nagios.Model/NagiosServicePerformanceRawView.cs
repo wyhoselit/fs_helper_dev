@@ -9,7 +9,7 @@
 
     public class NagiosServicePerformanceRawView : NagiosServicePerformanceView
     {
-        public NagiosPerfValue NagiosPerfValue { get; set; }
+        public NagiosPerfValue PerfValue { get; set; }
 
         public override string ToString()
         {

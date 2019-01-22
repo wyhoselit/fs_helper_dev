@@ -17,9 +17,8 @@ using Newtonsoft.Json;
 
 namespace FsDashboard.Model
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -34,7 +33,6 @@ namespace FsDashboard.Model
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
         private bool _autoUpdateCache;
-        private bool _useSqLiteCache;
         private TimeSpan _autoUpdateRate = TimeSpan.FromMinutes(1);
 
         /// <summary>
@@ -48,6 +46,7 @@ namespace FsDashboard.Model
         private string _cacheFolder = string.Empty;
 
         private TimeSpan _cacheRepoTime;
+        private bool _useSqLiteCache;
 
         /// <summary>
         ///     Initializes a new instance of the <see cref="DashboardConfiguration" /> class.
@@ -91,6 +90,7 @@ namespace FsDashboard.Model
             get { return _useSqLiteCache; }
             set { SetPropertyField("UseSqLiteCache", ref _useSqLiteCache, value); }
         }
+
         /// <summary>
         ///     Gets or sets the cache folder.
         /// </summary>
@@ -132,7 +132,6 @@ namespace FsDashboard.Model
 
             set { SetPropertyField("CacheFileName", ref _cacheFileName, value); }
         }
-        
 
         /// <summary>
         ///     Gets the sq lite cache path.

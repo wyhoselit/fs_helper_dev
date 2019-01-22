@@ -1,19 +1,14 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using FsWeb.Status.Engine;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 using Foreshow.Helper;
 using FsDashboard.Model.ViewModel;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FsWeb.Status.Engine.Tests
 {
-    [TestClass()]
+    [TestClass]
     public class WebAppStatusHelperTests
     {
-        [TestMethod()]
+        [TestMethod]
         public void TopNPerfAnalysisViewTest()
         {
             var topNPerfAnalysis = new TopNPerfAnalysisView();

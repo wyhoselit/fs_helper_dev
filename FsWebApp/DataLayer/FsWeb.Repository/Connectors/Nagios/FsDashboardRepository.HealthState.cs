@@ -23,6 +23,9 @@ namespace FsWeb.Repository
         private ISqLiteCacheRepository _nagiosSqliteCache = new SqLiteCacheRepository();
         public async Task<FsDbHealthStateList> GetAllNagiosHealthStateAsync()
         {
+            if (!_webAppRepo.FsModules
+                .Exists(w => w.ModuleName == _webAppRepo.NagiosModule && w.IsEnabled))
+                return new FsDbHealthStateList();
             //https://stackoverflow.com/questions/8001748/parallel-foreach-with-adding-to-list
             //var healthStateList = new FsDbHealthStateList();
             var healthStateBag = new ConcurrentBag<FsDbHealthState>();
@@ -222,6 +225,9 @@ namespace FsWeb.Repository
 
         public async Task UpdateAllNagiosHealthStateAsync()
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.NagiosModule && w.IsEnabled))
+                return;
             var allConnectors = _webAppRepo
                 .GetAllNagiosConfigsInMemory()
                 .Where(w => w.Active

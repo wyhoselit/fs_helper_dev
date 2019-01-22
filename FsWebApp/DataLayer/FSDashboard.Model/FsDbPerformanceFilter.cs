@@ -8,7 +8,6 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 using System;
-using System.Data.SqlTypes;
 using System.Linq;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -16,9 +15,8 @@ using Newtonsoft.Json;
 
 namespace FsDashboard.Model
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -28,6 +26,7 @@ namespace FsDashboard.Model
     [Serializable]
     public class FsDbPerformanceFilter : FsDbPerformance
     {
+        private string _query;
         private string _search;
 
         /// <summary>
@@ -41,23 +40,25 @@ namespace FsDashboard.Model
         /// <summary>
         ///     Gets or sets the modifi date range.
         /// </summary>
-        public DateRange ModifiyDateRange => DateRange.Range(ModDateFrom,ModDateTo);
+        public DateRange ModifiyDateRange => DateRange.Range(ModDateFrom, ModDateTo);
 
-        public DateTime?  ModDateFrom { get; set; }
+        public DateTime? ModDateFrom { get; set; }
         public DateTime? ModDateTo { get; set; }
+
         /// <summary>
         ///     Gets or sets the value range.
         /// </summary>
         public DoubleRange ValueRange => DoubleRange.Range(ValueFrom, ValueTo);
 
-        public Double? ValueFrom { get; set; }
+        public double? ValueFrom { get; set; }
+        public double? ValueTo { get; set; }
 
-        public Double? ValueTo { get; set; }
         /// <summary>
         ///     Gets or sets the alert state filter.
         /// </summary>
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public string AlertStateFilter { get; set; }
+
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public string HealthStateFilter { get; set; }
 
@@ -73,30 +74,26 @@ namespace FsDashboard.Model
             set { _search = value.UrlUnescape(); }
         }
 
-        private string _query;
         public string Query
         {
-            get
-            {
-                return _query;
-            }
+            get { return _query; }
             set
             {
-                _query = value.UrlUnescape(); ;
+                _query = value.UrlUnescape();
+                ;
             }
         }
 
         public string Q
         {
-            get
-            {
-                return _query;
-            }
+            get { return _query; }
             set
             {
-                _query = value.UrlUnescape(); ;
+                _query = value.UrlUnescape();
+                ;
             }
         }
+
         /// <summary>
         ///     Gets or sets the split by.
         /// </summary>

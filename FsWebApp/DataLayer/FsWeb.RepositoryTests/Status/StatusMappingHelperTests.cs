@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model.ViewModel;
 using FsWeb.Status.Engine;
@@ -11,9 +10,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FsWeb.Repository.Status.Tests
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -119,7 +117,7 @@ namespace FsWeb.Repository.Status.Tests
             {
                 //Console.WriteLine(baseUrl + mappingFormat.DataProviderBrowsePath);
 
-                var opData = helper.GetData(mappingFormat.DataProviderBrowsePath);
+                var opData = helper.GetStatusData(mappingFormat.DataProviderBrowsePath);
 
                 if (!opData.Status)
                 {

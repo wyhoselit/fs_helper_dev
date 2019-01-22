@@ -23,6 +23,8 @@ namespace FsWeb.Repository
         private readonly ConcurrentDictionary<int, NetiqConnectorConfiguration> _allNetiqConnectorConfigurations =
             new ConcurrentDictionary<int, NetiqConnectorConfiguration>();
 
+        public string NetiqModule => "NETIQ";
+
         public NetiqConnectorConfiguration UpdateAllConfigurationInMemory(NetiqConnectorConfiguration config,
             bool fromDb = false, bool resetError = false)
         {
@@ -171,7 +173,7 @@ namespace FsWeb.Repository
             }
             catch (Exception ex)
             {
-                Logger.Error($"SaveNetiqConnectorConfig: Error: {saveConfig.ToJsonNullIgnore()}",ex);
+                Logger.Error($"SaveNetiqConnectorConfig: Error: {saveConfig.ToJsonNullIgnore()}", ex);
                 return OperationStatus.CreateFromException("Save Netiq Error.", ex);
             }
             finally
@@ -193,7 +195,8 @@ namespace FsWeb.Repository
             {
                 if (ReaderWriterLock.WaitingReadCount > 0)
                 {
-                    Logger.Debug($"GetAllNetiqConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
+                    Logger.Debug(
+                        $"GetAllNetiqConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
                     return _allNetiqConnectorConfigurations.Select(s => s.Value).ToList();
                 }
                 ReaderWriterLock.EnterReadLock();
@@ -209,7 +212,7 @@ namespace FsWeb.Repository
                     DataContext.Database.Connection.Open();
                 }
                 //var config = ;
-               
+
                 //SaveDbChanges(false);
                 //return data;
                 //},
@@ -218,7 +221,7 @@ namespace FsWeb.Repository
                 {
                     UpdateAllConfigurationInMemory(c, true);
                 }
-               
+
                 //}
 
 

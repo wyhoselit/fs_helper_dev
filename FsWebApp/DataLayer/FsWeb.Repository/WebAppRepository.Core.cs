@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SQLite;
@@ -28,6 +29,7 @@ namespace FsWeb.Repository
 
         private static WebAppRepositoryConfig _configuration;
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        private static readonly List<FsModule> _fsModules = new List<FsModule>();
         private readonly IAmbientDbContextLocator _ambientDbContextLocator;
         private SemaphoreSlim semaphoreSlim = new SemaphoreSlim(1);
 
@@ -202,6 +204,7 @@ namespace FsWeb.Repository
             return opStatus;
         }
 
+        public List<FsModule> FsModules => _fsModules;
         public WebAppRepositoryConfig Configuration => _configuration;
 
         public ICache CacheData => _cacheData;

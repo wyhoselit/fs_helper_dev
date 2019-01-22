@@ -16,6 +16,9 @@ namespace FsWeb.Repository
     {
         public async Task<FsDbPerformanceList> GetAllSiteScopePerformanceAsync()
         {
+            if (!_webAppRepo.FsModules
+                  .Exists(w => w.ModuleName == _webAppRepo.SitescopeModule && w.IsEnabled))
+                return new FsDbPerformanceList();
             //var perfList = new FsDbPerformanceList();
             var resultBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
@@ -176,6 +179,9 @@ namespace FsWeb.Repository
 
         public async Task UpdateAllSitescopePerformanceAsync()
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.SitescopeModule && w.IsEnabled))
+                return;
             var allConnectors = _webAppRepo
                 .GetAllSitescopeConnectorConfigurations()
                 .Where(w => w.Active

@@ -1,16 +1,10 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using FsWeb.Status.Engine;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Foreshow.Helper;
+﻿using System;
 using FsDashboard.Model.ViewModel;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace FsWeb.Status.Engine.Tests
 {
-    [TestClass()]
+    [TestClass]
     public class WebAppExtensionsTests
     {
         private void PrintStatusUrlFormat(string id)
@@ -19,7 +13,7 @@ namespace FsWeb.Status.Engine.Tests
             var urlFormat = new StatusUrlFormat(baseUrl, id);
 
             Console.WriteLine($"Id: {id}");
-            Console.WriteLine($"Complete Url : {urlFormat.Url}" );
+            Console.WriteLine($"Complete Url : {urlFormat.Url}");
 
             Assert.AreEqual(true, urlFormat.IsComplete());
 
@@ -28,12 +22,11 @@ namespace FsWeb.Status.Engine.Tests
             Console.WriteLine($"Property:{urlFormat.GetProperty()}");
             Console.WriteLine($"RequestId:{urlFormat.GetRequestId()}");
             Console.WriteLine("-----------------");
-
         }
-        [TestMethod()]
+
+        [TestMethod]
         public void StatusGetUrlFormatTest()
         {
-
             PrintStatusUrlFormat("");
             PrintStatusUrlFormat("/test");
             PrintStatusUrlFormat("/Test@@getvalue,getvalue2");
@@ -50,12 +43,14 @@ namespace FsWeb.Status.Engine.Tests
 
             PrintStatusUrlFormat("/sdata/fsConnector.json@@AlertStateColor");
 
-            PrintStatusUrlFormat(@"/sdata/performance/topNPerfAnalysisView?title=Freespace To Usage&objectName=""Free+Space+\(%\)""&formula=100-v&replace=.*\|(.*)||$1&replace=(.*?)\..*||$1@@PerformanceView_0.HostAlias,PerformanceView_0.Displayname");
-            PrintStatusUrlFormat(@"http://remote:5555/sdata/performance/topNPerfAnalysisView?title=Freespace To Usage&objectName=""Free+Space+\(%\)""&formula=100-v&replace=.*\|(.*)||$1&replace=(.*?)\..*||$1@@PerformanceView_0.HostAlias,PerformanceView_0.Displayname");
-            PrintStatusUrlFormat(@"/sdata/performance/topNPerfAnalysisView/PerformanceView_0.HostAlias,PerformanceView_0.Displayname?title=Freespace To Usage&objectName=""Free+Space+\(%\)""&formula=100-v&replace=.*\|(.*)||$1&replace=(.*?)\..*||$1");
+            PrintStatusUrlFormat(
+                @"/sdata/performance/topNPerfAnalysisView?title=Freespace To Usage&objectName=""Free+Space+\(%\)""&formula=100-v&replace=.*\|(.*)||$1&replace=(.*?)\..*||$1@@PerformanceView_0.HostAlias,PerformanceView_0.Displayname");
+            PrintStatusUrlFormat(
+                @"http://remote:5555/sdata/performance/topNPerfAnalysisView?title=Freespace To Usage&objectName=""Free+Space+\(%\)""&formula=100-v&replace=.*\|(.*)||$1&replace=(.*?)\..*||$1@@PerformanceView_0.HostAlias,PerformanceView_0.Displayname");
+            PrintStatusUrlFormat(
+                @"/sdata/performance/topNPerfAnalysisView/PerformanceView_0.HostAlias,PerformanceView_0.Displayname?title=Freespace To Usage&objectName=""Free+Space+\(%\)""&formula=100-v&replace=.*\|(.*)||$1&replace=(.*?)\..*||$1");
 
             PrintStatusUrlFormat("/sdata/djk;wer?query=sdjker&jsdlwfe=fe");
-
         }
     }
 }

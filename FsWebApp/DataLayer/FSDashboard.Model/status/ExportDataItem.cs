@@ -1,252 +1,62 @@
-﻿namespace FsDashboard.Model.status
+﻿using System.Xml.Serialization;
+
+namespace FsDashboard.Model.status
 {
     #region
 
-    using System.Xml.Serialization;
+    
 
     #endregion
 
     [XmlType(AnonymousType = true)]
     public class ExportDataItem
     {
-        private string nodeIdField;
-
-        private string browseNameField;
-
-        private string descriptionField;
-
-        private string dataTypeField;
-
-        private bool isHistorizingField;
-
-        private bool isVolatileField;
-
-        private bool isReadOnlyField;
-
-        private bool isOptionalModellingRuleField;
-
-        private string valueField;
-
-        private string dataItemTypeField;
-
-        private float lowField;
-
-        private float highField;
-
-        private bool isGuaranteedDeliveryField;
-
-        private object alarmsField;
-
-        private object conditionsField;
-
-        private sbyte valueRankField;
+        /// <remarks />
+        public string NodeId { get; set; }
 
         /// <remarks />
-        public string NodeId
-        {
-            get
-            {
-                return this.nodeIdField;
-            }
-            set
-            {
-                this.nodeIdField = value;
-            }
-        }
+        public string BrowseName { get; set; }
 
         /// <remarks />
-        public string BrowseName
-        {
-            get
-            {
-                return this.browseNameField;
-            }
-            set
-            {
-                this.browseNameField = value;
-            }
-        }
+        public string Description { get; set; }
 
         /// <remarks />
-        public string Description
-        {
-            get
-            {
-                return this.descriptionField;
-            }
-            set
-            {
-                this.descriptionField = value;
-            }
-        }
+        public string DataType { get; set; }
 
         /// <remarks />
-        public string DataType
-        {
-            get
-            {
-                return this.dataTypeField;
-            }
-            set
-            {
-                this.dataTypeField = value;
-            }
-        }
+        public bool IsHistorizing { get; set; }
 
         /// <remarks />
-        public bool IsHistorizing
-        {
-            get
-            {
-                return this.isHistorizingField;
-            }
-            set
-            {
-                this.isHistorizingField = value;
-            }
-        }
+        public bool IsVolatile { get; set; }
 
         /// <remarks />
-        public bool IsVolatile
-        {
-            get
-            {
-                return this.isVolatileField;
-            }
-            set
-            {
-                this.isVolatileField = value;
-            }
-        }
+        public bool IsReadOnly { get; set; }
 
         /// <remarks />
-        public bool IsReadOnly
-        {
-            get
-            {
-                return this.isReadOnlyField;
-            }
-            set
-            {
-                this.isReadOnlyField = value;
-            }
-        }
+        public bool IsOptionalModellingRule { get; set; }
 
         /// <remarks />
-        public bool IsOptionalModellingRule
-        {
-            get
-            {
-                return this.isOptionalModellingRuleField;
-            }
-            set
-            {
-                this.isOptionalModellingRuleField = value;
-            }
-        }
+        public string Value { get; set; }
 
         /// <remarks />
-        public string Value
-        {
-            get
-            {
-                return this.valueField;
-            }
-            set
-            {
-                this.valueField = value;
-            }
-        }
+        public string DataItemType { get; set; }
 
         /// <remarks />
-        public string DataItemType
-        {
-            get
-            {
-                return this.dataItemTypeField;
-            }
-            set
-            {
-                this.dataItemTypeField = value;
-            }
-        }
+        public float Low { get; set; }
 
         /// <remarks />
-        public float Low
-        {
-            get
-            {
-                return this.lowField;
-            }
-            set
-            {
-                this.lowField = value;
-            }
-        }
+        public float High { get; set; }
 
         /// <remarks />
-        public float High
-        {
-            get
-            {
-                return this.highField;
-            }
-            set
-            {
-                this.highField = value;
-            }
-        }
+        public bool IsGuaranteedDelivery { get; set; }
 
         /// <remarks />
-        public bool IsGuaranteedDelivery
-        {
-            get
-            {
-                return this.isGuaranteedDeliveryField;
-            }
-            set
-            {
-                this.isGuaranteedDeliveryField = value;
-            }
-        }
+        public object Alarms { get; set; }
 
         /// <remarks />
-        public object Alarms
-        {
-            get
-            {
-                return this.alarmsField;
-            }
-            set
-            {
-                this.alarmsField = value;
-            }
-        }
+        public object Conditions { get; set; }
 
         /// <remarks />
-        public object Conditions
-        {
-            get
-            {
-                return this.conditionsField;
-            }
-            set
-            {
-                this.conditionsField = value;
-            }
-        }
-
-        /// <remarks />
-        public sbyte ValueRank
-        {
-            get
-            {
-                return this.valueRankField;
-            }
-            set
-            {
-                this.valueRankField = value;
-            }
-        }
+        public sbyte ValueRank { get; set; }
     }
 }

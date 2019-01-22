@@ -1,0 +1,25 @@
+﻿
+    <form role="form" novalidate name="newNetiqForm" ng-submit="vm.addNetiq()">
+        
+        <div class="modal-content">
+        <div class="modal-header">
+            <button type="button" class="close" ng-click="vm.close()" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">×</span>
+            </button>
+            <h4 class="modal-title">{{vm.title}}</h4>
+        </div>
+        <div class="modal-body">
+        <wait-cursor displaywhen="vm.isBusy"></wait-cursor>
+            <div class="box-body"
+                 ng-init="ngvm = vm.newNetiq;"
+                 ng-include="'/views/webappConfig/partials/netiqformtemplate.html'">
+            </div> 
+        <!-- /.box-body -->
+        </div>
+        <div class="modal-footer">
+            <button type="button" class="btn btn-default pull-left" data-dismiss="modal" ng-click="vm.close()">Close</button>
+            <button type="submit" class="btn btn-primary btn-success" ng-disabled="newNetiqForm.$invalid">Save changes</button>
+        </div>
+
+    </div>
+</form>

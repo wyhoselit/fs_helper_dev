@@ -22,6 +22,8 @@ namespace FsWeb.Repository
         private readonly ConcurrentDictionary<int, ScomConnectorConfiguration> _allScomConnectorConfigurations =
             new ConcurrentDictionary<int, ScomConnectorConfiguration>();
 
+        public string ScomModule => "SCOM";
+
         public ScomConnectorConfiguration UpdateAllConfigurationInMemory(ScomConnectorConfiguration config,
             bool fromDb = false, bool resetError = false)
         {
@@ -81,15 +83,14 @@ namespace FsWeb.Repository
             var isbreaked = false;
             try
             {
-                ReaderWriterLock.EnterWriteLock(); 
-                if(ReaderWriterLock.WaitingReadCount > 0)
+                ReaderWriterLock.EnterWriteLock();
+                if (ReaderWriterLock.WaitingReadCount > 0)
                 {
                     isbreaked = true;
                     Logger.Debug($"SaveScomConnectorConfig: Waiting Read{ReaderWriterLock.WaitingReadCount}");
                 }
                 else
                 {
-
                     Logger.Debug($"SaveScomConnectorConfig: {saveConfig.ToJsonNullIgnore()} ");
 
                     if (saveConfig.Id.IsNotNull() && saveConfig.Id > 0)
@@ -150,7 +151,6 @@ namespace FsWeb.Repository
                     opStatus.Message = "No Affect record after Add";
                     return opStatus;
                 }
-
             }
             catch (Exception ex)
             {
@@ -170,11 +170,12 @@ namespace FsWeb.Repository
             }
             return opStatus;
         }
+
         public List<ScomConnectorConfiguration> GetAllScomConnectorConfigurationsInMemory()
         {
             if (_allScomConnectorConfigurations.Any())
             {
-                return _allScomConnectorConfigurations.Select(s => s.Value).ToList(); 
+                return _allScomConnectorConfigurations.Select(s => s.Value).ToList();
             }
             return GetAllScomConnectorConfigurations();
         }
@@ -185,7 +186,8 @@ namespace FsWeb.Repository
             {
                 if (ReaderWriterLock.WaitingReadCount > 0)
                 {
-                    Logger.Debug($"GetAllScomConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
+                    Logger.Debug(
+                        $"GetAllScomConnectorConfigurations: Return Memory data WaitingReadCount={ReaderWriterLock.WaitingReadCount}");
                     return _allScomConnectorConfigurations.Select(s => s.Value).ToList();
                 }
                 ReaderWriterLock.EnterReadLock();
@@ -205,8 +207,8 @@ namespace FsWeb.Repository
                 {
                     UpdateAllConfigurationInMemory(c, true);
                 }
-                
-                 return _allScomConnectorConfigurations.Select(s => s.Value).ToList();
+
+                return _allScomConnectorConfigurations.Select(s => s.Value).ToList();
             }
             catch (Exception ex)
             {
@@ -216,7 +218,7 @@ namespace FsWeb.Repository
                 //於 System.Data.Entity.Core.Objects.ObjectContext.EnsureContextIsEnlistedInCurrentTransaction [T](Transaction currentTransaction, Func`1 openConnection, T defaultValue)
 
                 Logger.Error("GetAllScomConnectorConfig Error: ", ex);
-                return _allScomConnectorConfigurations.Select(s => s.Value).ToList(); 
+                return _allScomConnectorConfigurations.Select(s => s.Value).ToList();
             }
             finally
             {
@@ -284,7 +286,6 @@ namespace FsWeb.Repository
                     }
                     return opStatus;
                 }
-                  
             }
             catch (Exception ex)
             {

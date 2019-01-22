@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace FsDashboard.Model
+﻿namespace FsDashboard.Model
 {
     public class Theme
     {
@@ -13,19 +7,15 @@ namespace FsDashboard.Model
         //http://www.onextrapixel.com/2013/10/25/40-stunning-website-designs-with-great-color-schemes/
         //https://premium.wpmudev.org/blog/choose-color-scheme-your-website/
         public string Background { get; set; }
-        
         public string GagetForeground { get; set; }
         public string GagetBackground { get; set; }
-        
         public string ItemForeground { get; set; }
         public string ItemBackground { get; set; }
-
         public string Critical { get; set; }
         public string Warning { get; set; }
         public string Information { get; set; }
         public string OnLine { get; set; }
         public string Unknown { get; set; }
-
         public string OffLine { get; set; }
     }
 }

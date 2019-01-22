@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace FsWeb.Models
 {
@@ -19,6 +15,7 @@ namespace FsWeb.Models
             Name = name;
             Url = url;
         }
+
         public string Name { get; set; }
         public string CssIcon { get; set; }
         public string Url { get; set; }

@@ -1,8 +1,10 @@
-﻿namespace FsDashboard.Model.status
+﻿using System.Xml.Serialization;
+
+namespace FsDashboard.Model.status
 {
     #region
 
-    using System.Xml.Serialization;
+    
 
     #endregion
 
@@ -10,98 +12,26 @@
     [XmlRoot(Namespace = "", IsNullable = false)]
     public class ExportType
     {
-        private string nodeIdField;
-
-        private string browseNameField;
-
-        private string localeField;
-
-        private ExportDataItem[] dataItemsField;
-
         private ExportType[] subTypesField;
 
-        private object componentsField;
-
-        private ExportType[] subTypes;
+        /// <remarks />
+        public string NodeId { get; set; }
 
         /// <remarks />
-        public string NodeId
-        {
-            get
-            {
-                return this.nodeIdField;
-            }
-            set
-            {
-                this.nodeIdField = value;
-            }
-        }
+        public string BrowseName { get; set; }
 
         /// <remarks />
-        public string BrowseName
-        {
-            get
-            {
-                return this.browseNameField;
-            }
-            set
-            {
-                this.browseNameField = value;
-            }
-        }
-
-        /// <remarks />
-        public string Locale
-        {
-            get
-            {
-                return this.localeField;
-            }
-            set
-            {
-                this.localeField = value;
-            }
-        }
+        public string Locale { get; set; }
 
         /// <remarks />
         [XmlArrayItem("ExportDataItem", IsNullable = false)]
-        public ExportDataItem[] DataItems
-        {
-            get
-            {
-                return this.dataItemsField;
-            }
-            set
-            {
-                this.dataItemsField = value;
-            }
-        }
+        public ExportDataItem[] DataItems { get; set; }
 
         /// <remarks />
         [XmlArrayItem("ExportType", IsNullable = false)]
-        public ExportType[] SubTypes
-        {
-            get
-            {
-                return this.subTypes;
-            }
-            set
-            {
-                this.subTypes = value;
-            }
-        }
+        public ExportType[] SubTypes { get; set; }
 
         /// <remarks />
-        public object Components
-        {
-            get
-            {
-                return this.componentsField;
-            }
-            set
-            {
-                this.componentsField = value;
-            }
-        }
+        public object Components { get; set; }
     }
 }

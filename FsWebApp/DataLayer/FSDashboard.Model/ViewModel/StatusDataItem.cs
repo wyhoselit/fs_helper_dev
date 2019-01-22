@@ -1,10 +1,11 @@
-﻿namespace FsDashboard.Model.ViewModel
+﻿using System;
+using Foreshow.Helper;
+
+namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using System;
-
-    using Foreshow.Helper;
+    
 
     #endregion
 
@@ -12,17 +13,11 @@
     public class StatusDataItem //:IEquatable<StatusDataItem>
     {
         public string DisplayName { get; set; }
-
         public Type ItemType { get; set; }
-
         public int MappingId { get; set; }
-
         public uint Quality { get; set; }
-
-        public DateTime TimeStamp { get; set; }= DateTime.Now;
-
+        public DateTime TimeStamp { get; set; } = DateTime.Now;
         public object Value { get; set; }
-
         //public bool Equals(StatusDataItem other)
         //{
         //    if (other == null) return false;
@@ -40,7 +35,7 @@
         //        )
         //        &&
         //        (
-                    
+
         //        )
         //        ;
 
@@ -51,6 +46,5 @@
         {
             return this.ToJson();
         }
-
     }
 }

@@ -1,11 +1,12 @@
 ﻿using System;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
 
 namespace FsDashboard.Model.ViewModel
 {
     #region
 
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
+    
 
     #endregion
 

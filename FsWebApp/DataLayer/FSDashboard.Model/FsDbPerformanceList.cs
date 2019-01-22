@@ -7,12 +7,14 @@
 // </summary>
 // --------------------------------------------------------------------------------------------------------------------
 
+using System;
+using System.Collections.Generic;
+
 namespace FsDashboard.Model
 {
     #region
 
-    using System;
-    using System.Collections.Generic;
+    
 
     #endregion
 
@@ -37,7 +39,7 @@ namespace FsDashboard.Model
         /// </param>
         public FsDbPerformanceList(IEnumerable<FsDbPerformance> dbPerfs)
         {
-            this.AddRange(dbPerfs);
+            AddRange(dbPerfs);
         }
 
         /// <summary>
@@ -48,7 +50,7 @@ namespace FsDashboard.Model
         /// </param>
         public FsDbPerformanceList(params FsDbPerformance[] dbPerfs)
         {
-            this.AddRange(dbPerfs);
+            AddRange(dbPerfs);
         }
     }
 }

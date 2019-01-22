@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FsDashboard.Model
 {
@@ -23,6 +19,5 @@ namespace FsDashboard.Model
         public string LastModifiedBy { get; set; }
         public DateTime? TimeResolved { get; set; }
         public DateTime TimeResolutionStateLastModified { get; set; }
-        
     }
 }

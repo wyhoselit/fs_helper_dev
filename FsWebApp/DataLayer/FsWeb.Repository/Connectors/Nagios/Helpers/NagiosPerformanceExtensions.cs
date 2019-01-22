@@ -123,8 +123,7 @@ namespace FsWeb.Repository.Nagios.Helpers
                 TopGroup = view.HostGroup,
                 Group = view.ServiceGroup,
                 DisplayName =
-                    view.HostAlias + " " + view.ServiceDisplayName + " "
-                    + view.NagiosPerfValue.Description,
+                    $"{view.PerfValue.Description} {view.PerfValue.Unit}",
                 HealthState =
                     (view.ServiceCurrentState == 0)
                         ? AlertState.OnLine
@@ -136,17 +135,15 @@ namespace FsWeb.Repository.Nagios.Helpers
                 HostAlias = view.HostAlias,
                 MonitorName = view.ServiceDisplayName,
                 //Description = view.ServicePerfData + " " + view.ServiceOutput,
-                Description = view.ServiceDisplayName,
+                Description = view.ServiceOutput,
                 Host = view.HostDisplayName,
-                FullName =
-                    view.HostDisplayName + "$" + view.HostAddress + "$"
-                    + view.NagiosPerfValue.Description,
-                Value = view.NagiosPerfValue.Amount,
-                ObjectName = view.NagiosPerfValue.Description,
-                Unit = view.NagiosPerfValue.Unit,
+                FullName = $"{view.HostDisplayName};{view.HostAddress};{view.PerfValue.Description};{view.PerfValue.Unit}",
+                Value = view.PerfValue.Amount,
+                ObjectName = view.PerfValue.Description,
+                Unit = view.PerfValue.Unit,
                 RawData = view.RawData,
                 ModificationTime = view.StatusUpdateTime,
-                FsKey = $"{view.HostDisplayName}${view.ServiceDisplayName}${view.NagiosPerfValue.Description}@{config.GetConfigId()}",
+                FsKey = $"{view.HostDisplayName};{view.ServiceDisplayName};{view.PerfValue.Description};{view.PerfValue.Unit}@{config.GetConfigId()}",
                 UpdateTime = DateTime.Now,
                 SourceConnector = "NagiosRepo." + config.GetConfigId()
             };

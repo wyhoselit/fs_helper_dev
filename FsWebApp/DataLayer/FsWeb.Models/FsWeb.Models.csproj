@@ -69,6 +69,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FsMenu.cs" />
+    <Compile Include="FsModule.cs" />
     <Compile Include="GeneralConnectorConfiguation.cs" />
     <Compile Include="Menu.cs" />
     <Compile Include="MenuItemAttribute.cs" />

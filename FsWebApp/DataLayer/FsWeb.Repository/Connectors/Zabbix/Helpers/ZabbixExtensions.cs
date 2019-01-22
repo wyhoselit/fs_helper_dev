@@ -40,6 +40,7 @@ namespace FsWeb.Repository.Connectors.Zabbix.Helpers
             return new FsConnectorInfo
             {
                 ConnectorId = config.ConfigId(),
+                ConfigLink = $"/Admin/config/zabbix#/{config.Id}",
                 Connector = "zabbix",
                 Id = config.Id,
                 LastUpdateTime = config.LastUpdateTime.ToLocalTime(),

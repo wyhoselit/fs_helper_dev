@@ -1,18 +1,16 @@
 ﻿using System;
 using System.Reflection;
 using Foreshow.Helper;
-using Foreshow.Helper.Repository.Model;
-using FsDashboard.Repository;
+using Foreshow.Helper.Model.DB;
+using FsDashboard.Model;
 using FsWeb.Models;
 using FSHelper.Scom.Model;
 using log4net;
-using Foreshow.Helper.Model.DB;
 
 namespace FsWeb.Repository.Scom.Helpers
 {
-    #region
 
-    
+    #region
 
     #endregion
 

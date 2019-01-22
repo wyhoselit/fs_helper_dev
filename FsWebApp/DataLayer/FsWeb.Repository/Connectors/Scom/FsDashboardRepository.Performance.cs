@@ -22,6 +22,9 @@ namespace FsWeb.Repository
         private ISqLiteCacheRepository _scomSqliteCache = new SqLiteCacheRepository();
         public async Task<FsDbPerformanceList> GetAllScomPerformanceAsync()
         {
+            if (!_webAppRepo.FsModules
+                .Exists(w => w.ModuleName == _webAppRepo.ScomModule && w.IsEnabled))
+                return new FsDbPerformanceList();
             //var perfList = new FsDbPerformanceList();
             var resultBag = new ConcurrentBag<FsDbPerformance>();
             var allConnectors = _webAppRepo
@@ -241,6 +244,9 @@ namespace FsWeb.Repository
 
         public async Task UpdateAllScomPerformanceAsync()
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.ScomModule && w.IsEnabled))
+                return;
             var allConnectors = _webAppRepo
                 .GetAllScomConnectorConfigurationsInMemory()
                 .Where(w => w.Active

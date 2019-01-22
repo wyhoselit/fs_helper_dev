@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{BEF6771C-1436-420F-A0E2-41CF8E81028A}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FsWeb.WebApp.Modules.Scom</RootNamespace>
+    <AssemblyName>FsWeb.WebApp.Modules.Scom</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Foreshow.Helper">
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Model">
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net">
+      <HintPath>..\..\..\Release.Packages\FsLibs\log4net.dll</HintPath>
+    </Reference>
+    <Reference Include="Nancy">
+      <HintPath>..\..\packages\Nancy.1.4.4\lib\net40\Nancy.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\ScomModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <Content Include="wwwroot\Scripts\config\scomConfigController.js" />
+    <Content Include="wwwroot\Scripts\config\scomFormController.js" />
+    <Content Include="wwwroot\Scripts\config\scomManageController.js" />
+    <Content Include="wwwroot\Scripts\config\scomNewController.js" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomDataSummary.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomForm.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomForm.modal.tpl.html" />
+    <Content Include="wwwroot\Views\webappConfig\partials\scomFormTemplate.html" />
+    <Content Include="wwwroot\Views\webappConfig\scomManage.html" />
+    <Content Include="wwwroot\Views\webappConfig\scomView.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
+      <Project>{2DA9B911-3B79-4554-AE49-9D18C246F903}</Project>
+      <Name>FsWeb.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
+      <Project>{19A71EA4-D103-4540-954A-34E3FE86C427}</Project>
+      <Name>FsWeb.Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>xcopy /F /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /F /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /F /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+
+rmdir /s /q "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\"
+
+xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\" 
+
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\FsLibs\"
+echo move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\*.pdb" "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\*.xml" "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\FsLibs\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\Plugins\"
+
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\FsLibs\*Modules*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Scom\Plugins\"
+
+rmdir /s /q "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp.Scom\Modules\"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Scom" "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp.Scom\Modules\"
+
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

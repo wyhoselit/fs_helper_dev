@@ -129,7 +129,7 @@
 
                         <tr ng-repeat="c in vm.fsConnector.connectorInfos">
                             <td ng-class="(c.active)? 'text-success': 'text-muted'">
-                                <a href="/Admin/Configuration#/{{c.connector}}manage/{{c.id}}" target="_config">{{c.connectorId}}</a>
+                                <a href="{{c.configLink}}" target="_config">{{c.connectorId}}</a>
                             </td>
                             <td ng-class="(c.active)? 'text-success': 'text-muted'">
                                 {{c.lastUpdateTime | date:'yyyy/MM/dd HH:mm:ss' }}

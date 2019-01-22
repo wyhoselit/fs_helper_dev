@@ -6,6 +6,8 @@ namespace FsWeb.Repository
 {
     public partial interface IWebAppRepository
     {
+        string ZabbixModule { get; }
+
         ZabbixConnectorConfiguration UpdateAllConfigurationInMemory(ZabbixConnectorConfiguration config,
             bool fromDb = false, bool resetError = false);
 

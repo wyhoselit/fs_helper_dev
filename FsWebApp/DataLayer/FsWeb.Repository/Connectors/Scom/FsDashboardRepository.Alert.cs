@@ -150,6 +150,9 @@ namespace FsWeb.Repository
 
         public async Task UpdateAllScomAlertAsync()
         {
+            if (!_webAppRepo.FsModules
+                     .Exists(w => w.ModuleName == _webAppRepo.ScomModule && w.IsEnabled))
+                return;
             var allConnectors = _webAppRepo
                 .GetAllScomConnectorConfigurationsInMemory()
                 .Where(w => w.Active

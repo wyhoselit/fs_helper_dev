@@ -8,17 +8,16 @@
 // --------------------------------------------------------------------------------------------------------------------
 
 using System;
+using System.Linq;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using Newtonsoft.Json;
 
 namespace FsDashboard.Model
 {
     #region
 
-    using System.Linq;
-
-    using Foreshow.Helper;
-    using Foreshow.Helper.Model;
-
-    using Newtonsoft.Json;
+    
 
     #endregion
 
@@ -28,16 +27,19 @@ namespace FsDashboard.Model
     [Serializable]
     public class FsDbHealthStateFilter : FsDbHealthState
     {
+        private string _query;
+        private string _search;
+
         /// <summary>
         ///     The _split by.
         /// </summary>
         private string _splitBy = " ";
 
-        private string _search;
-
         private string _title;
+
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
-        public string Title {
+        public string Title
+        {
             get { return _title; }
             set { _title = value.UrlUnescape(); }
         }
@@ -49,6 +51,7 @@ namespace FsDashboard.Model
         public DateRange ModifiDateRange { get; set; }
 
         public string AgeFilter { get; set; }
+
         /// <summary>
         ///     Gets or sets the value range.
         /// </summary>
@@ -64,68 +67,54 @@ namespace FsDashboard.Model
         [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
         public string HealthStateFilter { get; set; }
 
-
         public string Search
         {
-            get
-            {
-                return _search;
-            }
+            get { return _search; }
             set
             {
-                _search = value.UrlUnescape(); ;
+                _search = value.UrlUnescape();
+                ;
             }
         }
 
         public string S
         {
-            get { return _search;
-            }
+            get { return _search; }
             set
             {
-                _search = value.UrlUnescape(); ;
+                _search = value.UrlUnescape();
+                ;
             }
         }
 
-
-        private string _query;
         public string Query
         {
-            get
-            {
-                return _query;
-            }
+            get { return _query; }
             set
             {
-                _query = value.UrlUnescape(); ;
+                _query = value.UrlUnescape();
+                ;
             }
         }
 
         public string Q
         {
-            get
-            {
-                return _query;
-            }
+            get { return _query; }
             set
             {
-                _query = value.UrlUnescape(); ;
+                _query = value.UrlUnescape();
+                ;
             }
         }
+
         /// <summary>
         ///     Gets or sets the split by.
         /// </summary>
         public string SplitBy
         {
-            get
-            {
-                return this._splitBy;
-            }
+            get { return _splitBy; }
 
-            set
-            {
-                this._splitBy = value ?? this._splitBy;
-            }
+            set { _splitBy = value ?? _splitBy; }
         }
 
         /// <summary>
@@ -135,8 +124,8 @@ namespace FsDashboard.Model
         {
             get
             {
-                return this.Equals(new FsDbHealthStateFilter())
-                       || this.GetType().GetProperties().All(prop => !prop.GetValue(this, null).IsNotNull());
+                return Equals(new FsDbHealthStateFilter())
+                       || GetType().GetProperties().All(prop => !prop.GetValue(this, null).IsNotNull());
             }
         }
 

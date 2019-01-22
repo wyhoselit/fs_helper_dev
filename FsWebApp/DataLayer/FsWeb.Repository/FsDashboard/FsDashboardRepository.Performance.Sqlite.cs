@@ -44,16 +44,19 @@ namespace FsWeb.Repository
                 var scomPerformance = GetAllScomPerformanceAsync();
                 var netiqPerformance = GetAllNetiqPerformanceAsync();
                 var nagiosPerformance = GetAllNagiosPerformanceAsync();
+                var icingaPerformance = GetAllIcingaPerformanceAsync();
                 var siteScopePerformance = GetAllSiteScopePerformanceAsync();
 
                 await Task.WhenAll(scomPerformance,
                     netiqPerformance,
                     nagiosPerformance,
+                    icingaPerformance,
                     siteScopePerformance);
 
                 allPerformance.AddRange(scomPerformance.Result);
                 allPerformance.AddRange(netiqPerformance.Result);
                 allPerformance.AddRange(nagiosPerformance.Result);
+                allPerformance.AddRange(icingaPerformance.Result);
                 allPerformance.AddRange(siteScopePerformance.Result);
                 if (allPerformance.Any())
                 {
@@ -83,6 +86,7 @@ namespace FsWeb.Repository
             var scomTask = UpdateAllScomPerformanceAsync();
             var netiqTask = UpdateAllNetiqPerformanceAsync();
             var nagiosTask = UpdateAllNagiosPerformanceAsync();
+            var icingaTask = UpdateAllIcingaPerformanceAsync();
             var sitescopeTask = UpdateAllSitescopePerformanceAsync();
             Logger.Info($"UpdateFsDbPerformanceAsync: Server Usage: {new FsDbPerformanceInfo()}");
             Logger.Info($"UpdateFsDbPerformanceAsync: Cache Count:  {GetCacheStatus().Count}");
@@ -90,6 +94,7 @@ namespace FsWeb.Repository
             await Task.WhenAll(scomTask,
                 netiqTask,
                 nagiosTask,
+                icingaTask,
                 sitescopeTask);
         }
     }

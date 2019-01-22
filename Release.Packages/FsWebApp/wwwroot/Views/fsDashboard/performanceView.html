@@ -246,7 +246,7 @@
                 <th>Scom</th>
                 <th>NetIq</th>
                 <th>Nagios</th>
-                <th>Sitescope</th>
+                <th>Icinga</th>
             </tr>
             <tbody>
             <tr>
@@ -254,84 +254,84 @@
                 <td>[ManagedEntityId]</td>
                 <td>NetIq</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
             <tr>
                 <td>DataId</td>
                 <td>Scom</td>
                 <td>[DataId?0]</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
             <tr>
                 <td>TopGroup</td>
                 <td>[(TopLevelHost)GroupDisplayName]</td>
                 <td>[Views];[KsGroup]</td>
                 <td>[HostGroup]</td>
-                <td>[GroupName]</td>
+                <td>[HostGroup]</td>
             </tr>
             <tr>
                 <td>Group</td>
                 <td>[(Object)GroupDisplayName]</td>
                 <td>[Views];[KsGroup]</td>
                 <td>[ServiceGroup]</td>
-                <td>[GroupName]</td>
+                <td>[ServiceGroup]</td>
             </tr>
             <tr>
                 <td>HostAlias</td>
                 <td>[TopLevelHostDisplayName]</td>
                 <td>[MachineName]</td>
                 <td>[HostAlias]</td>
-                <td>[MonitorTargetName]</td>
+                <td>[HostAlias]</td>
             </tr>
             <tr>
                 <td>DisplayName</td>
                 <td>[ObjectName];[CounterName];[InstanceName]@[EntityDisplayName]</td>
                 <td>[ModLegend] [Units]@[MachineName]</td>
-                <td>[HostAlias] [ServiceDisplayName] [NagiosPerfValue.Description]</td>
-                <td>[MonitorName];[MonitorTargeName]</td>
+                <td>[PerfValue.Description] [PerfValue.Unit]</td>
+                <td>[PerfValue.Description] [PerfValue.Unit]</td>
             </tr>
             <tr>
                 <td>Description</td>
                 <td>(System.)?[EntityFullName]:[RuleDisplayName]?[RuleDisplayName]</td>
                 <td>[KSLegend] [MachineName]</td>
-                <td>[ServicePerfData] [ServiceOutput]</td>
-                <td>Sitescope</td>
+                <td>[ServiceOutput]</td>
+                <td>[ServiceOutput]</td>
             </tr>
             <tr>
                 <td>Host/Server</td>
                 <td>[TopLevelHostDisplayName]</td>
                 <td>[MachineName]</td>
                 <td>[HostDisplayName]</td>
-                <td>[MonitorTargetName]</td>
+                <td>[HostDisplayName]</td>
             </tr>
             <tr>
                 <td>HostPath</td>
                 <td>[EntityPath]</td>
                 <td>[MachineName];[ServerName]</td>
-                <td>Nagios</td>
-                <td>[MonitorName];[MonitorTargetName]</td>
+                <td>[HostAlias]\[HostAddress]</td>
+                <td>[HostAlias]\[HostAddress]</td>
             </tr>
             <tr>
                 <td>FullName</td>
                 <td>[EntityFullName]</td>
                 <td>[MachineName];[ServerName?];[KsLegend];[Unit]</td>
-                <td>[HostDisplayName]$[HostAddress]$[PerfValue.Description]</td>
-                <td>[MonitorTargetName];[MonitorTargetIp];[MonitorName]</td>
+                <td>[HostAlias];[HostAddress];[PerfValue.Description];[PerfValue.Unit]</td>
+                <td>[HostAlias];[HostAddress];[PerfValue.Description];[PerfValue.Unit]</td>
             </tr>
             <tr>
                 <td>MonitorName/RuleName/ServiceName</td>
                 <td>[RuleDisplayName]</td>
                 <td>[KsLegend]</td>
                 <td>[ServiceDisplayname]</td>
-                <td>[MonitorName];[MonitorType]</td>
+                <td>[ServiceDisplayname]</td>
             </tr>
             <tr>
                 <td>ModificationTime</td>
                 <td>[LastModified]</td>
                 <td>[ModificationTime]</td>
                 <td>[StatusUpdateTime]</td>
-                <td>[UpdateTime]</td>
+                <td>[StatusUpdateTime]</td>
             </tr>
             <tr>
                 <td>UpdateTime</td>
@@ -345,64 +345,64 @@
                 <td>[EntityInMaintenanceMode]</td>
                 <td>[InMaintenanceMode]</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
             <tr>
                 <td>IsAvailable</td>
                 <td>[EntityIsAvailable]</td>
                 <td>[JobStatus (running)]</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
             <tr>
                 <td>AlertState</td>
                 <td>[Entity State(Base)(1:Online,2:Warning,3:Critical,other:Unkown)]</td>
                 <td>NetIq(0:Critical,Other:OnLine)</td>
                 <td>[CurrenState (0:Online,Other:Critical)]</td>
-                <td>Sitescope</td>
+                <td>[CurrenState (0:Online,Other:Critical)]</td>
             </tr>
             <tr>
                 <td>Value</td>
                 <td>[LastSampledValue]</td>
                 <td>[LastValue?-1]</td>
                 <td>[PerfValue.Amount]</td>
-                <td>[value (Not Double: -9999)]</td>
+                <td>[PerfValue.Amount]</td>
             </tr>
             <tr>
                 <td>RawData</td>
                 <td>Scom</td>
                 <td>NetIq</td>
                 <td>[RawData]</td>
-                <td>Sitescope</td>
+                <td>[RawData]</td>
             </tr>
             <tr>
                 <td>ObjectName</td>
                 <td>[ObjectName];[CounterName];[InstanceName]</td>
                 <td>[ObjectName];[ModLegend]</td>
                 <td>[PerfValue.Description]</td>
-                <td>[CounterName][;value (Not Double)]</td>
+                <td>[PerfValue.Description]</td>
             </tr>
             <tr>
                 <td>Unit</td>
                 <td>scom</td>
                 <td>[Unit]</td>
                 <td>[PerfValue.Unit]</td>
-                <td>Sitescope</td>
+                <td>[PerfValue.Unit]</td>
             </tr>
             <tr>
                 <td>Url</td>
                 <td>[ScomConfig.Url]</td>
                 <td>NetIq</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
 
             <tr>
                 <td>FsKey</td>
                 <td>[ManagedEntityId];[ScomDbID]</td>
                 <td>[MachineName];[LegendHost?];[ServerName?]@[ModLegend];</td>
-                <td>[Host]$[MonitorName]$[ObjectName]@[NagiosDbId]</td>
-                <td>Sitescope</td>
+                <td>[HostDisplayName];[ServiceDisplayName];[PerfValue.Description];[PerfValue.Unit]@[DbId]</td>
+                <td>[HostDisplayName];[ServiceDisplayName];[PerfValue.Description];[PerfValue.Unit]@[DbId]</td>
             </tr>
             </tbody>
         </table>

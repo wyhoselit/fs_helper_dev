@@ -80,12 +80,14 @@
   <ItemGroup>
     <Compile Include="CacheExtensions\WebAppHelper.Cache.cs" />
     <Compile Include="DataItemDescriptions\FolderItemDescription.cs" />
+    <Compile Include="DataItemDescriptions\JsonPropertyDescription.cs" />
     <Compile Include="DataItemDescriptions\PropertyDescription.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WebAppConfig.cs" />
     <Compile Include="WebAppExtensions.cs" />
     <Compile Include="WebAppHelper.Async.cs" />
     <Compile Include="WebAppHelper.cs" />
+    <Compile Include="WebJsonStatusHelper.cs" />
     <Compile Include="WebAppStatusHelper.cs" />
   </ItemGroup>
   <ItemGroup>

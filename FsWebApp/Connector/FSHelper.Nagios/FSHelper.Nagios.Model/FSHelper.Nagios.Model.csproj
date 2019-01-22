@@ -67,6 +67,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helper\NagiosServicePerformanceExtensions.cs" />
     <Compile Include="MySqlDbSetting.cs" />
     <Compile Include="NagiosDb\NagiosDbHostGroups.cs" />
     <Compile Include="NagiosDb\NagiosHostgroupMembers.cs" />

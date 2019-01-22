@@ -77,10 +77,6 @@
     <Compile Include="Modules\Api\ApiHealthStateModuleTests.cs" />
     <Compile Include="Modules\Api\ApiPerformanceModuleTests.cs" />
     <Compile Include="Modules\Api\ApiStatusModuleTests.cs" />
-    <Compile Include="Modules\Api\NagiosConfigTests.cs" />
-    <Compile Include="Modules\Api\NetiqModuleTests.cs" />
-    <Compile Include="Modules\Api\ScomConfigTests.cs" />
-    <Compile Include="Modules\Api\SitescopeModuleTests.cs" />
     <Compile Include="Modules\Api\WebAppConfigTests.cs" />
     <Compile Include="Modules\sdata\SDataAlertModuleTests.cs" />
     <Compile Include="Modules\sdata\SDataHealthStateModuleTests.cs" />

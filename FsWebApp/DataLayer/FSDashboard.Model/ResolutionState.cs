@@ -15,8 +15,7 @@ namespace FsDashboard.Model
         //248	Assigned To Engineering
         //0	New
 
-        [XmlEnum(Name = "Unknown")]
-        Unknown = -1,
+        [XmlEnum(Name = "Unknown")] Unknown = -1,
 
         [XmlEnum(Name = "New")] New = 0,
 

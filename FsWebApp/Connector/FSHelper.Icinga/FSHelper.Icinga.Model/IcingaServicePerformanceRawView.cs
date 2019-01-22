@@ -10,7 +10,7 @@ namespace FSHelper.Icinga.Model
 
     public class IcingaServicePerformanceRawView : IcingaServicePerformanceView
     {
-        public IcingaPerfValue IcingaPerfValue { get; set; }
+        public IcingaPerfValue PerfValue { get; set; }
 
         public override string ToString()
         {

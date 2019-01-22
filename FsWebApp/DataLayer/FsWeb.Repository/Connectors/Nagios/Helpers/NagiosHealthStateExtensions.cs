@@ -138,10 +138,10 @@ namespace FsWeb.Repository.Nagios.Helpers
         {
             return new FsDbHealthState
             {
-                FsKey = $"{view.HostDisplayName}${view.ServiceDisplayName}@{config.GetConfigId()}",
+                FsKey = $"{view.HostDisplayName};{view.ServiceDisplayName}@{config.GetConfigId()}",
                 TopGroup = view.HostGroup,
                 Group = view.ServiceGroup,
-                DisplayName = view.HostAlias + " " + view.ServiceDisplayName,
+                DisplayName =  view.ServiceDisplayName,
                 HealthState =
                     (view.ServiceCurrentState == 0)
                         ? AlertState.OnLine
@@ -152,10 +152,10 @@ namespace FsWeb.Repository.Nagios.Helpers
                         : AlertState.Critical,
                 HostAlias = view.HostAlias,
                 MonitorName = view.ServiceDisplayName,
-                Description = view.ServiceDisplayName,
+                Description = view.ServiceOutput,
                 Host = view.HostDisplayName,
                 FullName =
-                    $"{view.HostDisplayName}${view.HostAddress}",
+                    $"{view.HostDisplayName};{view.HostAddress};{view.ServiceDisplayName}",
                 Value = view.ServiceCurrentState,
                 RawData = view.RawData,
                 ModificationTime = view.StatusUpdateTime,

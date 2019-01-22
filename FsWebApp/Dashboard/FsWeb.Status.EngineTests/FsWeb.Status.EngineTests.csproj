@@ -63,6 +63,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="JsonTest\WebAppHelperJsonTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="WebAppExtensionsTests.cs" />
     <Compile Include="WebAppHelperTests.cs" />

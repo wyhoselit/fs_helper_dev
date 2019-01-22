@@ -241,7 +241,7 @@ namespace FSHelper.Nagios.Repository
                             RepoOperationStatus.Add(
                                 $"{NagiosConfiguration.GetConfigId()}: no HealthState data.\n  [QueryTime:  {queryTimer}]");
 
-                            RepoOperationStatus.Add("Get Heat Error", exp);
+                            RepoOperationStatus.Add("Get Health Error", exp);
                             var setting = _nagiosConfiguration;
                             setting.Mysql.Password = _nagiosConfiguration.Mysql.Password.Encrypt();
                             Logger.Error(

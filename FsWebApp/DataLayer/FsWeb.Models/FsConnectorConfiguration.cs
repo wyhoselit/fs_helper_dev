@@ -1,5 +1,4 @@
 ﻿using System;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace FsWeb.Models
 {
@@ -15,6 +14,5 @@ namespace FsWeb.Models
         public bool Active { get; set; }
         public DateTime LastUpdateTime { get; set; }
         public double NumberOfData { get; set; }
-
     }
 }

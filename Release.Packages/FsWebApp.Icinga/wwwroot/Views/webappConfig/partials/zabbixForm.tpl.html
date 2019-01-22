@@ -1,0 +1,66 @@
+﻿
+<div class="row">
+    <div class="form-group">
+        <div class="col-xs-8">
+            <label for="zabbixServer">Zabbix Server</label>
+            <input type="text" class="form-control"
+                   id="zabbixServer"
+                   placeholder="Enter Zabbix Mysql Server"
+                   ng-model="ngvm.mysqlServer"
+                   required>
+        </div>
+        <div class="col-xs-4">
+            <label for="zabbixPort">Port</label>
+            <input type="text" class="form-control"
+                   id="zabbixPort"
+                   placeholder="Port"
+                   ng-model="ngvm.mysqlPort"
+                   value="3306"
+                   required>
+        </div>
+    </div>
+</div>
+<div class="form-group">
+    <label for="zabbixDatabase">Zabbix Database</label>
+    <input type="text" class="form-control"
+           id="zabbixDatabase"
+           placeholder="Enter Zabbix Database"
+           ng-model="ngvm.mysqlDatabase"
+           required>
+</div>
+<div class="form-group">
+    <label for="zabbixUsername">Db Username</label>
+    <input type="text" class="form-control"
+           id="zabbixUsername"
+           placeholder="Enter Mysql Username"
+           ng-model="ngvm.mysqlUsername"
+           required>
+</div>
+<div class="form-group">
+    <label for="zabbixDbPassword">Password</label>
+    <input type="password"
+           class="form-control"
+           id="zabbixDbPassword"
+           ng-model="ngvm.mysqlPassword">
+</div>
+<div class="form-group">
+    <label for="zabbixCacheTime">Cache Db Time (minutes)</label>
+    <input type="text" class="form-control"
+           id="zabbixCacheTime"
+           placeholder="Enter Cache Time in minute"
+           ng-model="ngvm.cacheDatabaseMinute"
+           required>
+</div>
+<div class="checkbox">
+    <label>
+        <input type="checkbox" ng-model="ngvm.active"> Active
+    </label>
+</div>
+<!--<div class="checkbox">
+    <label>
+        <input type="checkbox" ng-model="ngvm.collectPerformance"> Collect Performance Data
+    </label>
+</div>-->
+<div class="checkbox ">
+    <label><input type="checkbox" ng-model="ngvm.collectHealthState"> Collect Health State Data</label>
+</div>

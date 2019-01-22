@@ -3,9 +3,8 @@ using System.Collections.Generic;
 
 namespace FsDashboard.Model
 {
-    #region
 
-    
+    #region
 
     #endregion
 

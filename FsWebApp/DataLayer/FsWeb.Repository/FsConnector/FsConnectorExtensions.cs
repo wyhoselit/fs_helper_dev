@@ -32,6 +32,7 @@ namespace FsWeb.Repository.FsConnector
             return new FsConnectorInfo
             {
                 ConnectorId = config.ConfigId(),
+                ConfigLink = $"/Admin/Configuration#/netiqmanage/{config.Id}",
                 Connector = "netiq",
                 Id = config.Id,
                 LastUpdateTime = config.LastUpdateTime.ToLocalTime(),
@@ -73,6 +74,7 @@ namespace FsWeb.Repository.FsConnector
             return new FsConnectorInfo
             {
                 ConnectorId = config.ConfigId(),
+                ConfigLink = $"/Admin/Configuration#/scommanage/{config.Id}",
                 Connector = "scom",
                 Id = config.Id,
                 LastUpdateTime = config.LastUpdateTime.ToLocalTime(),
@@ -117,6 +119,7 @@ namespace FsWeb.Repository.FsConnector
             return new FsConnectorInfo
             {
                 ConnectorId = config.ConfigId(),
+                ConfigLink = $"/Admin/Configuration#/nagiosmanage/{config.Id}",
                 Connector = "nagios",
                 Id = config.Id,
                 LastUpdateTime = config.LastUpdateTime.ToLocalTime(),

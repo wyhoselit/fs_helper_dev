@@ -118,7 +118,11 @@
   <ItemGroup>
     <Compile Include="Configuration\WebAppRepositoryInitializer.cs" />
     <Compile Include="Connectors\ExtraData\FsDashboardRepository.ExtraData.cs" />
-    <Compile Include="Connectors\Icinga\Helpers\IcingaHelpers.cs" />
+    <Compile Include="Connectors\Icinga\FsDashboardRepository.HealthState.cs" />
+    <Compile Include="Connectors\Icinga\FsDashboardRepository.Performance.cs" />
+    <Compile Include="Connectors\Icinga\Helpers\IcingaExtensions.cs" />
+    <Compile Include="Connectors\Icinga\Helpers\IcingaHealthStateExtensions.cs" />
+    <Compile Include="Connectors\Icinga\Helpers\IcingaPerformanceExtensions.cs" />
     <Compile Include="Connectors\Icinga\IWebAppRepository.IcingaConnector.cs" />
     <Compile Include="Connectors\Icinga\WebAppRepository.IcingaConnector.cs" />
     <Compile Include="FsDashboard\ExtraData\FsDashboardRepository.ExtraData.cs" />
@@ -167,6 +171,7 @@
     <Compile Include="Helpers\FsDashboard\FsDashboardGetDataExtension.cs" />
     <Compile Include="Helpers\FsDashboard\FsDashboardQueryExtensions.cs" />
     <Compile Include="Helpers\FsDashboard\StatusMappingExtensions.cs" />
+    <Compile Include="Helpers\FsModuleExtensions.cs" />
     <Compile Include="Helpers\WebAppMenusExtensions.cs" />
     <Compile Include="Connectors\Nagios\FsDashboardRepository.HealthState.cs" />
     <Compile Include="Connectors\Nagios\FsDashboardRepository.Performance.cs" />

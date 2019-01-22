@@ -3,15 +3,13 @@ PUSHD "%~dp0"
 @setlocal enableextensions
 @cd /d "%~dp0"
 
-@set installFolder="C:\Program Files\B-Scada\StatusEnterprise"
+@set defaultFolder="C:\Program Files\B-Scada\StatusEnterprise"
 @if NOT [%1] EQU [] (
-	set installFolder=%1
+	set defaultFolder=%1
 	)
 
-IF NOT exist %installFolder% (
-		echo Install Folder: %installFolder% not found
-		set /p installFolder= Input Install Folder:
-)
+set /p "installFolder= Input Install Folder or press [ENTER] for default [%defaultFolder%]:"
+If not defined installFolder set installFolder= %defaultFolder%
 
 
 

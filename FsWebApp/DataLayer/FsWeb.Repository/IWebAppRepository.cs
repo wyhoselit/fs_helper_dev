@@ -12,6 +12,8 @@ namespace FsWeb.Repository
 
     public partial interface IWebAppRepository
     {
+        List<FsModule> FsModules { get; }
+
         WebAppRepositoryConfig Configuration { get; }
         List<FsMenu> SideMenus { get; }
         ICache CacheData { get; }

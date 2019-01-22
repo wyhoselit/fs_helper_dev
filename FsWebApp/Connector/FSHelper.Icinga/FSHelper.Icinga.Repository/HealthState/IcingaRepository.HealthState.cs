@@ -239,7 +239,7 @@ namespace FSHelper.Icinga.Repository
                             RepoOperationStatus.Add(
                                 $"{IcingaConfiguration.GetConfigId()}: no HealthState data.\n  [QueryTime:  {queryTimer}]");
 
-                            RepoOperationStatus.Add("Get Heat Error", exp);
+                            RepoOperationStatus.Add("Get Health Error", exp);
                             var setting = _icingaConfiguration;
                             setting.Mysql.Password = _icingaConfiguration.Mysql.Password.Encrypt();
                             Logger.Error(

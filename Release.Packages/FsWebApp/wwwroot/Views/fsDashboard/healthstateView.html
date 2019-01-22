@@ -185,7 +185,7 @@
                 <th>Scom</th>
                 <th>NetIq</th>
                 <th>Nagios</th>
-                <th>Sitescope</th>
+                <th>Icinga</th>
             </tr>
             <tbody>
             <tr>
@@ -193,141 +193,141 @@
                 <td>[ManagedEntityId]</td>
                 <td>NetIq</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
             <tr>
                 <td>IntId</td>
                 <td>Scom</td>
                 <td>[DataID]</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
             <tr>
                 <td>HostAlias</td>
                 <td>[TopLevelHostDisplayName]Or[EntityDisplayName][FullName:<>]</td>
                 <td>[MachineName]</td>
-                <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>[HostAlias]</td>
+                <td>[HostAlias]</td>
             </tr>
             <tr>
                 <td>DisplayName</td>
                 <td>[EntityDisplayName]</td>
                 <td>[ModLegend]</td>
-                <td>[HostAlias] [ServiceDisplayName]</td>
-                <td>Sitescope</td>
+                <td>[ServiceDisplayName]</td>
+                <td>[ServiceDisplayName]</td>
             </tr>
             <tr>
                 <td>Description</td>
                 <td>(System.)?[FullName]:[MonitorName]:[MonitorDisplay]</td>
                 <td>[ModKSName] [MachineName]</td>
                 <td>[ServiceOutput]</td>
-                <td>Sitescope</td>
+                <td>[ServiceOutput]</td>
             </tr>
             <tr>
                 <td>TopGroup</td>
                 <td>[(TopLevelHost)GroupDisplayName]</td>
                 <td>[Views];[KsGroup]</td>
                 <td>[HostGroup]</td>
-                <td>[GroupName]</td>
+                <td>[HostGroup]</td>
             </tr>
             <tr>
                 <td>Group</td>
                 <td>[(Object)GroupDisplayName]</td>
                 <td>[Views];[KsGroup]</td>
                 <td>[ServiceGroup]</td>
-                <td>[GroupName]</td>
+                <td>[ServiceGroup]</td>
             </tr>
             <tr>
                 <td>Host/Server</td>
                 <td>[TopLevelHostDisplayName]Or[EntityDisplayName][FullName:<>]</td>
                 <td>[MachineName]</td>
                 <td>[hostDisplayName]</td>
-                <td>Sitescope</td>
+                <td>[hostDisplayName]</td>
             </tr>
             <tr>
                 <td>HostPath</td>
                 <td>[EntityPath]</td>
                 <td>[MachineName];[ServerName?]</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>[HostAlias] [HostAddress]</td>
             </tr>
             <tr>
                 <td>FullName</td>
                 <td>[EntityFullName]</td>
                 <td>[Machine];[Servername?];[KSLegend]</td>
-                <td>[HostDisplayName]$[HostAddress]</td>
-                <td>Sitescope</td>
+                <td>[HostDisplayName];[HostAddress];[ServiceDisplayName]</td>
+                <td>[HostDisplayName];[HostAddress]$;[ServiceDisplayName]</td>
             </tr>
             <tr>
                 <td>MonitorName/RuleName/ServiceName</td>
                 <td>[MonitorDisplay];[TargetTypeDisplay]</td>
                 <td>[KSLegend]</td>
                 <td>[ServiceDisplayName]</td>
-                <td>Sitescope</td>
+                <td>[ServiceDisplayName]</td>
             </tr>
             <tr>
                 <td>ModificationTime</td>
                 <td>[LastModified]</td>
                 <td>[ModificationTime]</td>
                 <td>[StatusUpdateTime]</td>
-                <td>Sitescope</td>
+                <td>[StatusUpdateTime]</td>
             </tr>
             <tr>
                 <td>UpdateTime</td>
                 <td>[DateTime.Now]</td>
                 <td>[DateTime.Now]</td>
                 <td>[DateTime.Now]</td>
-                <td>Sitescope</td>
+                <td>[DateTime.Now]</td>
             </tr>
             <tr>
                 <td>InMaintenance</td>
                 <td>[EntityInMaintenanceMode]</td>
                 <td>[InMaintenanceMod]</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
             <tr>
                 <td>IsAvailable</td>
                 <td>[EntityIsAvailable]</td>
                 <td>[JobStatus (running)]</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
             <tr>
                 <td>AlertState</td>
                 <td>[EntityHealthState (1:Online,2:Warning,3:Critical,other:Unkown)]</td>
                 <td>[HealthState (0:Critical,Other:OnLine)]</td>
                 <td>[CurrenState (0:Online,Other:Critical)]</td>
-                <td>Sitescope</td>
+                <td>[CurrenState (0:Online,Other:Critical)]</td>
             </tr>
             <tr>
                 <td>Value</td>
                 <td>[LastSampledValue]</td>
                 <td>LastValue?-1</td>
                 <td>[Service.CurrentState]</td>
-                <td>Sitescope</td>
+                <td>[Service.CurrentState]</td>
             </tr>
             <tr>
                 <td>RawData</td>
                 <td>Scom</td>
                 <td>NetIq</td>
                 <td>[RawData]</td>
-                <td>Sitescope</td>
+                <td>[RawData]</td>
             </tr>
             <tr>
                 <td>Url</td>
                 <td>[ScomConfig.Url]</td>
                 <td>NetIq</td>
                 <td>Nagios</td>
-                <td>Sitescope</td>
+                <td>Icinga</td>
             </tr>
 
             <tr>
                 <td>FsKey</td>
                 <td>[MonitorId]:[ScomDbID]</td>
                 <td>[MachineName];[LegendHost?];[ServerName?]@[ModLegend];</td>
-                <td>[Host]$[MonitorName]@[NagiosDbId]</td>
-                <td>Sitescope</td>
+                <td>[HostDisplayName];[ServiceDisplayName]@[DbId]</td>
+                <td>[HostDisplayName];[ServiceDisplayName]@[DbId]</td>
             </tr>
             </tbody>
         </table>

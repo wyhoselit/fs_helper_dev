@@ -1,17 +1,14 @@
-﻿namespace FsDashboard.Repository
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.IO;
+using System.Reflection;
+using Foreshow.Helper;
+using FSHelper.Scom.Model;
+using log4net;
+
+namespace FsDashboard.Model
 {
-    using System;
-    using System.Collections.Generic;
-    using System.ComponentModel;
-    using System.IO;
-    using System.Reflection;
-
-    using Foreshow.Helper;
-
-    using FSHelper.Scom.Model;
-
-    using log4net;
-    
     public class FsScomConfiguration
     {
         /// <summary>
@@ -19,123 +16,79 @@
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
 
-        
-        private string _scomDataSource;
-
-        private bool _scomIntegradeSecurity;
-
-        private string _scomDatabase;
-
-        private string _scomUsername;
-
-        private string _scomPassword;
-
         private TimeSpan _cacheDatabaseTime;
-
         private string _cacheFolder = string.Empty;
+        private string _scomDatabase;
+        private string _scomDataSource;
+        private bool _scomIntegradeSecurity;
+        private string _scomPassword;
+        private string _scomUsername;
         private string _scomWebUrl;
 
         public FsScomConfiguration()
-            :this(string.Empty,string.Empty)
+            : this(string.Empty, string.Empty)
         {
-         }
+        }
 
         public FsScomConfiguration(string datasource,
             string database,
             bool integratedSecurity = true,
-            string username ="",
-            string password ="")
+            string username = "",
+            string password = "")
         {
-            this._scomDataSource = datasource;
-            this._scomDatabase = database;
-            this._scomUsername = username;
-            this._scomIntegradeSecurity = integratedSecurity;
-            this._scomPassword = password.Encrypt();
-            this._cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
-            this._cacheDatabaseTime = TimeSpan.FromMinutes(3);
+            _scomDataSource = datasource;
+            _scomDatabase = database;
+            _scomUsername = username;
+            _scomIntegradeSecurity = integratedSecurity;
+            _scomPassword = password.Encrypt();
+            _cacheFolder = Path.Combine(Path.GetTempPath(), ".Cache");
+            _cacheDatabaseTime = TimeSpan.FromMinutes(3);
         }
 
         public string ScomDataSource
         {
-            get
-            {
-                return this._scomDataSource;
-            }
-            set
-            {
-                this.SetPropertyField("ScomDataSource", ref  this._scomDataSource, value);
-            }
+            get { return _scomDataSource; }
+            set { SetPropertyField("ScomDataSource", ref _scomDataSource, value); }
         }
 
         public bool ScomIntegratedSerurity
         {
             get
             {
-                return this._scomIntegradeSecurity;;
+                return _scomIntegradeSecurity;
+                ;
             }
-            set
-            {
-                this.SetPropertyField("ScomIntegratedSerurity", ref  this._scomIntegradeSecurity, value);
-            }
+            set { SetPropertyField("ScomIntegratedSerurity", ref _scomIntegradeSecurity, value); }
         }
 
         public string ScomDatabase
         {
-            get
-            {
-                return this._scomDatabase;
-            }
-            set
-            {
-                this.SetPropertyField("ScomDatabase", ref  this._scomDatabase, value);
-            }
+            get { return _scomDatabase; }
+            set { SetPropertyField("ScomDatabase", ref _scomDatabase, value); }
         }
 
         public string ScomWebUrl
         {
-            get
-            {
-                return _scomWebUrl;
-            }
-            set
-            {
-                SetPropertyField("ScomWebUrl", ref _scomWebUrl, value);
-            }
+            get { return _scomWebUrl; }
+            set { SetPropertyField("ScomWebUrl", ref _scomWebUrl, value); }
         }
+
         public string ScomUsername
         {
-            get
-            {
-                return this._scomUsername;
-            }
-            set
-            {
-                this.SetPropertyField("ScomUsername", ref  this._scomUsername, value);
-            }
+            get { return _scomUsername; }
+            set { SetPropertyField("ScomUsername", ref _scomUsername, value); }
         }
 
         public string ScomPassword
         {
-            get
-            {
-                return this._scomPassword;
-            }
-            set
-            {
-                this.SetPropertyField("ScomPassword", ref  this._scomPassword, value);
-            }
+            get { return _scomPassword; }
+            set { SetPropertyField("ScomPassword", ref _scomPassword, value); }
         }
 
         public TimeSpan CacheDatabaseTime
         {
-            get
-            {
-                return this._cacheDatabaseTime;
-            }
-            set
-            {
-                this.SetPropertyField("CacheDatabaseTime", ref  this._cacheDatabaseTime, value);
-            }
+            get { return _cacheDatabaseTime; }
+            set { SetPropertyField("CacheDatabaseTime", ref _cacheDatabaseTime, value); }
         }
 
         public ScomPerformanceDataFilter DefaultServiceStateFilter { get; set; }
@@ -143,14 +96,11 @@
 
         public string CacheFolder
         {
-            get
-            {
-                return Path.GetFullPath(this._cacheFolder);
-            }
+            get { return Path.GetFullPath(_cacheFolder); }
             set
             {
                 //Logger.Debug("FsNagiosConfiguration set CacheFolder: " + value);
-                this.SetPropertyField("CacheFolder", ref  this._cacheFolder, value);
+                SetPropertyField("CacheFolder", ref _cacheFolder, value);
             }
         }
 
@@ -158,20 +108,21 @@
         {
             get
             {
-                if (this._scomDataSource.IsEmpty() || this._scomDatabase.IsEmpty()) 
+                if (_scomDataSource.IsEmpty() || _scomDatabase.IsEmpty())
                     return false;
-                if(this._scomIntegradeSecurity) return true;
+                if (_scomIntegradeSecurity) return true;
 
-                if (this._scomUsername.IsEmpty() && this._scomPassword.IsEmpty()) return false;
+                if (_scomUsername.IsEmpty() && _scomPassword.IsEmpty()) return false;
 
                 return true;
             }
         }
 
         #region PropertyChanged
+
         protected virtual void OnPropertyChanged(PropertyChangedEventArgs e)
         {
-            PropertyChangedEventHandler handler = this.PropertyChanged;
+            var handler = PropertyChanged;
             if (handler != null)
             {
                 handler(this, e);
@@ -183,11 +134,12 @@
             if (!EqualityComparer<T>.Default.Equals(field, newValue))
             {
                 field = newValue;
-                this.OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
+                OnPropertyChanged(new PropertyChangedEventArgs(propertyName));
             }
         }
 
-        public event PropertyChangedEventHandler PropertyChanged; 
+        public event PropertyChangedEventHandler PropertyChanged;
+
         #endregion
     }
 }

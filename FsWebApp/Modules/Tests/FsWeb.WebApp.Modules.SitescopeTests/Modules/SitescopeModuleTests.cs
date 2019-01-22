@@ -1,0 +1,123 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using Foreshow.Helper;
+using Foreshow.Helper.Model;
+using FsWeb.Models;
+using FsWeb.Repository;
+using FsWeb.WebApp.Modules.Sitescope.Modules;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nancy;
+using Nancy.Testing;
+
+namespace FsWeb.WebApp.Modules.Modules.Api.Tests
+{
+    [TestClass]
+    public class SitescopeModuleTests
+    {
+        private static IWebAppRepository _webAppRepo;
+        private string _baseUrl;
+        private Browser _browser;
+
+        [TestInitialize]
+        public void TestInitSetup()
+        {
+            var dbPath = Path.Combine("App_Data", "webAppConfig.db");
+            //if (File.Exists(dbPath)) File.Delete(dbPath);
+            _webAppRepo = new WebAppRepository(dbPath);
+            var bootStrapper = new ConfigurableBootstrapper(
+                w =>
+                {
+                    w.Module<SitescopeModule>();
+                    w.Dependencies(_webAppRepo);
+                }
+                );
+            _browser = new Browser(bootStrapper);
+            _baseUrl = "/api/config/sitescope/";
+        }
+
+        [TestMethod]
+        public void GetAllConfigurationTest()
+        {
+            var response = _browser.Get(_baseUrl);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            //Console.WriteLine(response.Body.AsString());
+
+            var data = response.Body.DeserializeJson<List<SitescopeConnectorConfiguration>>();
+            Console.WriteLine(data.ToJsonNullIgnore());
+        }
+
+        [TestMethod]
+        public void AddScomConfigurationTest()
+        {
+            var config = new SitescopeConnectorConfiguration
+            {
+                Active = true,
+                CacheDatabaseMinute = 3,
+                Server = "http://hello/sitescope",
+                Username = "testuser",
+                Password = "testpass",
+                AgeInMinute = 60
+            };
+            var added = _browser.Post(
+                _baseUrl,
+                with => { with.JsonBody(config); });
+            var addedStatus = added.Body.AsString().FromJson<OperationStatus>();
+            Assert.AreEqual(HttpStatusCode.OK, added.StatusCode, addedStatus.Message);
+
+            var addedConfig = addedStatus.Data.ToJsonNullIgnore().FromJson<SitescopeConnectorConfiguration>();
+            Console.WriteLine(addedConfig.ToJson());
+        }
+
+        [TestMethod]
+        public void GetConfigurationByIdTest()
+        {
+            var response = _browser.Get(_baseUrl);
+            var data = response.Body.DeserializeJson<List<SitescopeConnectorConfiguration>>();
+            Console.WriteLine(data.ToJsonNullIgnore());
+            if (data.Any())
+            {
+                var lastConfig = data.Last();
+                Console.WriteLine("Get Last Config");
+                Console.WriteLine(lastConfig.ToJsonNullIgnore());
+
+
+                var getId = _browser.Get(_baseUrl + lastConfig.Id);
+                Console.WriteLine(_baseUrl + lastConfig.Id);
+                Assert.AreEqual(HttpStatusCode.OK, getId.StatusCode);
+
+                Console.WriteLine("Getid Return" + getId.Body.AsString());
+
+                var getData = getId.Body.DeserializeJson<SitescopeConnectorConfiguration>();
+                Console.WriteLine(getData.ToJsonNullIgnore());
+
+                Assert.AreEqual(lastConfig.Id, getData.Id, lastConfig.ToJsonNullIgnore());
+                Console.WriteLine(lastConfig.ToJsonNullIgnore());
+            }
+        }
+
+        [TestMethod]
+        public void DeleteConfigurationTest()
+        {
+            var response = _browser.Get(_baseUrl);
+            var data = response.Body.DeserializeJson<List<SitescopeConnectorConfiguration>>();
+
+            if (data.Count > 1)
+            {
+                var lastConfig = data.Last();
+                Console.WriteLine("Last Config will be delete");
+                Console.WriteLine(lastConfig.ToJsonNullIgnore());
+
+                var deleted = _browser.Delete(
+                    _baseUrl + lastConfig.Id);
+                var deltedStatus = deleted.Body.AsString().FromJson<OperationStatus>();
+                Assert.AreEqual(HttpStatusCode.OK, deleted.StatusCode, deltedStatus.Message);
+
+                var checkdata = _browser.Get(_baseUrl);
+                var afterDeleted = checkdata.Body.DeserializeJson<List<SitescopeConnectorConfiguration>>();
+                Console.WriteLine(afterDeleted.ToJsonNullIgnore());
+            }
+        }
+    }
+}

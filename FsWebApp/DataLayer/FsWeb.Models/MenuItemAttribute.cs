@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace FsWeb.Models
 {
@@ -13,6 +9,7 @@ namespace FsWeb.Models
         {
             IsClickable = true;
         }
+
         public bool IsClickable { get; set; }
         public string Title { get; set; }
         public string Action { get; set; }

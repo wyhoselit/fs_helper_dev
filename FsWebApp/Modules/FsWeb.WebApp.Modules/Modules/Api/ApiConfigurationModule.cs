@@ -6,16 +6,15 @@ using Foreshow.Helper.Model;
 using FsWeb.Models;
 using FsWeb.Repository;
 using FsWeb.Repository.Helpers;
+using FsWeb.WebApp.Helpers.Extensions;
 using log4net;
 using Nancy;
 using Nancy.ModelBinding;
-using FsWeb.WebApp.Helpers.Extensions;
 
 namespace FsWeb.WebApp.Modules.Api
 {
-    #region
 
-    
+    #region
 
     #endregion
 
@@ -34,7 +33,7 @@ namespace FsWeb.WebApp.Modules.Api
             Get["/SideMenus"] = _ =>
             {
                 return Response.AsJson(_webAppRepo.SideMenus
-                                                                .GetMenuCategory());
+                    .GetMenuCategory());
             };
 
             Get["/"] = _ =>
@@ -48,7 +47,7 @@ namespace FsWeb.WebApp.Modules.Api
                     ;
             };
 
-            Put["/"] =x =>
+            Put["/"] = x =>
             {
                 Logger.Debug("Call put  Json");
                 try
