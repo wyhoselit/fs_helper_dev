@@ -1072,7 +1072,7 @@ namespace Foreshow.Helper
             //tring input = "one \"two two\" three \"four four\" five six";
             var replace = new[] {'"', '\''};
             var parts =
-                Regex.Matches(input, @"[\""'].+?[\""']|[^ ]+")
+                Regex.Matches(input, @"[\""'].+?[\""']|[^"+ splitby + "]+")
                     .Cast<Match>()
                     .Select(m => m.Value.Trim(replace))
                     .ToList();

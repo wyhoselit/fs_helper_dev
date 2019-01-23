@@ -30,7 +30,7 @@ namespace FSHelper.Icinga.Model
                 {
                     var description = perfDic.Key;
                     var unit = string.Empty;
-                    var valNum = 0;
+                    var valNum = 1;
                     if (perfDic.Value.IsEmpty() || perfDic.Value.Contains(":"))
                     {
                         

@@ -23,7 +23,7 @@ namespace FSHelper.Icinga.Model.Helper
 
             if (perfData.Length == 0)
             {
-                perfData = "empty=-999";
+                perfData = "empty=-999;-999;-999;-999";
             }
 
             var data = perfData.PerfDataToQueryString(mainSplitBy, subSplitBy)

@@ -153,7 +153,7 @@ namespace Foreshow.Helper.Tests
 
             Console.WriteLine("++++++++++++++");
 
-            Console.WriteLine(Encoding.Default.GetString( Encoding.Default.GetBytes(test)
+            Console.WriteLine(Encoding.Default.GetString(Encoding.Default.GetBytes(test)
                         ));
             Console.WriteLine(Encoding.Default.GetString(
                 Encoding.Convert(Encoding.Default, Encoding.UTF8, Encoding.Default.GetBytes(test))
@@ -206,7 +206,7 @@ namespace Foreshow.Helper.Tests
             Big5Test(File.ReadAllText("big5.txt", Encoding.UTF8));
 
             Console.WriteLine("Big5 Reading as Default");
-            Big5Test(File.ReadAllText("big5.txt",Encoding.Default));
+            Big5Test(File.ReadAllText("big5.txt", Encoding.Default));
 
 
             Console.WriteLine("Ansii Reading");
@@ -226,13 +226,13 @@ namespace Foreshow.Helper.Tests
         {
             var regex = Regex.Matches(big5test, "�");
             Console.WriteLine($"{big5test}: number of match {regex.Count}");
-            
+
             Big5Utf8EncodingPrint(big5test);
             Big5Utf8EncodeGetPrint(big5test);
             Big5DefaultEncodePrint(big5test);
 
             Console.WriteLine("Using big5ConvertUtf8");
-            Console.WriteLine(Big5toUtf8Convert(big5test) );
+            Console.WriteLine(Big5toUtf8Convert(big5test));
         }
 
         private void Big5Utf8EncodingPrint(string big5test)
@@ -246,14 +246,14 @@ namespace Foreshow.Helper.Tests
             Console.WriteLine($"big5test Encoding.BigEndianUnicode: {encoder.GetString(Encoding.BigEndianUnicode.GetBytes(big5test))}");
             Console.WriteLine($"big5test Encoding.ASCII: {encoder.GetString(Encoding.ASCII.GetBytes(big5test))}");
 
-            
+
         }
 
 
         private void Big5Utf8EncodeGetPrint(string big5test)
         {
             Console.WriteLine("Using Encode.UTF8.GetString");
-            
+
             Console.WriteLine($"Encoding.UTF8.GetString(Encoding.UTF8.GetBytes(): {Encoding.UTF8.GetString(Encoding.UTF8.GetBytes(big5test))}");
             Console.WriteLine($"Encoding.UTF8.GetString(Encoding.Default.GetBytes(): {Encoding.UTF8.GetString(Encoding.Default.GetBytes(big5test))}");
 
@@ -282,7 +282,7 @@ namespace Foreshow.Helper.Tests
 
             char[] utf8Chars = new char[utf8.GetCharCount(utf8Bytes, 0, utf8Bytes.Length)];
             utf8.GetChars(utf8Bytes, 0, utf8Bytes.Length, utf8Chars, 0);
-            
+
             return new string(utf8Chars);
         }
         [TestMethod]
@@ -290,7 +290,7 @@ namespace Foreshow.Helper.Tests
         {
             bool result;
             //System.ArgumentException: parsing "pingmachine\" - Illegal \ at end of pattern.
-            result = "SQL Server down time @D02403-NDFT-DB4".StringFilter(@"pingmachine !response"," ");
+            result = "SQL Server down time @D02403-NDFT-DB4".StringFilter(@"pingmachine !response", " ");
             Assert.AreEqual(false, result);
 
 
@@ -308,10 +308,34 @@ namespace Foreshow.Helper.Tests
             //        Foreshow.Helper.StringExtensions - StringFilter: v=D02403-NDFT-DB1;WindowsOS:D02403-NDFT-DB1;NT_DiskSpace<Ldsk: C: USED>;MB filter = WIN - 6KNPEI7O8LG;D02403-NDFT-DB2;WindowsOS:WIN-6KNPEI7O8LG;PIng_General_PingMachine[DB. < PingMachine D02403 - NDFT - DB2 >; splitby=
             //System.ArgumentException: parsing "WIN-6KNPEI7O8LG;D02403-NDFT-DB2;WindowsOS:WIN-6KNPEI7O8LG;PIng_General_PingMachine[DB. <PingMachine D02403-NDFT-DB2>;" - Unterminated[] set.
 
-            result =  "D02403-NDFT-DB1;WindowsOS:D02403-NDFT-DB1;NT_DiskSpace<Ldsk: C: USED>;MB".StringFilter(@"WIN-6KNPEI7O8LG;Response Time: D02403-NDFT-DB1;WindowsOS:WIN-6KNPEI7O8LG;PIng_General_PingMachine[DB] <PingMachine Response Time: D02403-NDFT-DB1>;");
+            result = "D02403-NDFT-DB1;WindowsOS:D02403-NDFT-DB1;NT_DiskSpace<Ldsk: C: USED>;MB".StringFilter(@"WIN-6KNPEI7O8LG;Response Time: D02403-NDFT-DB1;WindowsOS:WIN-6KNPEI7O8LG;PIng_General_PingMachine[DB] <PingMachine Response Time: D02403-NDFT-DB1>;");
             Assert.AreEqual(false, result);
 
 
         }
+
+        [TestMethod]
+        public void SpliteQuoteSplitbyTest()
+        {
+            var input = "No output" +
+                    "|Connection refused" +
+                    "|timeout" +
+                    "|timed out";
+            var splitby = "|";
+            var replace = new[] { '"', '\'' };
+            var splitEscape = Regex.Escape(splitby);
+            var pattern = @"[\""'].+?[\""']|[^" + splitby + "]+";
+            var partsMatch =
+                Regex.Matches(input, pattern);
+            var partsCast = partsMatch
+                    .Cast<Match>()
+                    ;
+            var partsselect = partsCast
+                    .Select(m => m.Value.Trim(replace));
+            var partsresult = partsselect
+                    .ToList();
+            partsresult.ForEach(Console.WriteLine);
+
+        }
     }
-}
+    }

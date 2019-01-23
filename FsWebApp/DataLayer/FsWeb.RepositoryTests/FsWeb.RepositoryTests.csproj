@@ -117,6 +117,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="Connectors\Icinga\Helpers\IcingaPerformanceExtensionsTests.cs" />
     <Compile Include="Connectors\Icinga\WebAppRepositoryIcingaConfigTests.cs" />
     <Compile Include="Connectors\NetIQ\NetiQExtensionTests.cs" />
     <Compile Include="Connectors\Scom\Helpers\ScomHealthStateExtensionsTests.cs" />

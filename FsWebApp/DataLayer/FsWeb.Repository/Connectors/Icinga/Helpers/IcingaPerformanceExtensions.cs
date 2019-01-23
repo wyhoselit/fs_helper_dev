@@ -41,6 +41,31 @@ namespace FsWeb.Repository.Connectors.Icinga.Helpers
             IcingaConfiguration config)
         {
             var isAvail = !(view.ServiceCurrentState != 0 && view.ServicePerfData.Trim().Length == 0);
+
+            var alertState = (view.ServiceCurrentState == 0)
+                ? AlertState.OnLine
+                : AlertState.Critical;
+
+            var healthState = (view.ServiceCurrentState == 0)
+                ? AlertState.OnLine
+                : AlertState.Critical;
+            if (view.ServiceOutput
+                .StringFilter(
+                    "No output" +
+                    "|Connection refused" +
+                    "|timeout" +
+                    "|timed out", "|") ||
+                view.ServiceCurrentState == 3
+                )
+            {
+                healthState = AlertState.Unknown;
+                alertState = AlertState.Unknown;
+            }
+            if (view.ServiceOutput.StringFilter("Warning"
+                ,"|"))
+            {
+                alertState = AlertState.Warning;
+            }
             //update performanceView.html
             return new FsDbPerformance
             {
@@ -48,14 +73,8 @@ namespace FsWeb.Repository.Connectors.Icinga.Helpers
                 Group = view.ServiceGroup,
                 DisplayName =
                     $"{view.PerfValue.Description} {view.PerfValue.Unit}" ,
-                HealthState =
-                    (view.ServiceCurrentState == 0)
-                        ? AlertState.OnLine
-                        : AlertState.Critical,
-                AlertState =
-                    (view.ServiceCurrentState == 0)
-                        ? AlertState.OnLine
-                        : AlertState.Critical,
+                HealthState =healthState,
+                AlertState =alertState,
                 HostAlias = view.HostAlias,
                 MonitorName = view.ServiceDisplayName,
                 //Description = view.ServicePerfData + " " + view.ServiceOutput,
