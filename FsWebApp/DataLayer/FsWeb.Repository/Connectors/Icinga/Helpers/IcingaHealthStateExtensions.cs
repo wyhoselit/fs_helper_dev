@@ -67,8 +67,11 @@ namespace FsWeb.Repository.Connectors.Icinga.Helpers
             var healthState = (view.ServiceCurrentState == 0)
                 ? AlertState.OnLine
                 : AlertState.Critical;
-            if (view.ServiceOutput.Match("No output") ||
-                view.ServiceOutput.Match("Connection refused") ||
+            if (view.ServiceOutput.StringFilter(
+                    "No output" +
+                    "|Connection refused" +
+                    "|timeout" +
+                    "|timed out", "|") ||
                 view.ServiceCurrentState == 3
                 )
             {

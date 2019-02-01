@@ -71,13 +71,31 @@ namespace FsWeb.WebApp.Modules.Epa.Modules.Tests
             var response = _browser.Get("/sdata/epa/topNSqlServer", with =>
              {
                  with.HttpRequest();
-                 with.Query("host", "a0-ncs");
+                 //with.Query("host", "a0-ncs");
                  with.Query("fields", "hostAlias,hostPath,displayName,description,fullName,healthState,healthStateDesc,alertState,value");
              });
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
 
             var dataItem = response.Body.AsString().FromJson<StatusDataItem>();
             
+            Console.WriteLine($"dataitem: {dataItem.Value}");
+        }
+
+
+        [TestMethod]
+        public void EpaModuleFilterTest()
+        {
+
+            var response = _browser.Get("/sdata/epa/topNSqlServer", with =>
+            {
+                with.HttpRequest();
+                with.Query("host", "a0-ncs");
+                with.Query("fields", "hostAlias,hostPath,displayName,description,fullName,healthState,healthStateDesc,alertState,value");
+            });
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+
+            var dataItem = response.Body.AsString().FromJson<StatusDataItem>();
+
             Console.WriteLine($"dataitem: {dataItem.Value}");
         }
     }
