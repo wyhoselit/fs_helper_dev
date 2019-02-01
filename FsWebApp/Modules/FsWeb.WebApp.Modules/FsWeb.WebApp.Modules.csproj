@@ -209,25 +209,33 @@
   <Import Project="$(SolutionDir)\.nuget\NuGet.targets" Condition="Exists('$(SolutionDir)\.nuget\NuGet.targets')" />
   <Import Project="..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets" Condition="Exists('..\..\packages\Nancy.Viewengines.Razor.1.4.3\build\Nancy.ViewEngines.Razor.targets')" />
   <PropertyGroup>
-    <PostBuildEvent>xcopy /F /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+    <PostBuildEvent>rmdir /s/q  "$(TargetDir)wwwroot"
+rmdir /s/q   "$(TargetDir)App_Data"
+rmdir /s/q  "$(TargetDir)Views"
+xcopy /F /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
 xcopy /F /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
 xcopy /F /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 
-xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
+xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp" 
 
-md "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
-move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb" "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp\*.xml" "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp\*.pdb" "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\"
 
-md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
 
-move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
+
+
+xcopy /F /R /E /Y /I  "$(SolutionDir)..\Release.Packages\FsWebApp"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp"
 
 del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp\*.dll"
 
 
+
 del "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip"
+
 "D:\Tools\PortableApps\portableapps\7-ZipPortable\App\7-Zip64\7z.exe" a -r $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\Packages\FsWebApp.zip -w $(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage
 </PostBuildEvent>
   </PropertyGroup>

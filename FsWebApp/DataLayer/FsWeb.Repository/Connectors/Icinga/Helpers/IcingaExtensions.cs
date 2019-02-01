@@ -62,7 +62,7 @@ namespace FsWeb.Repository.Connectors.Icinga.Helpers
             var mysqlConfig = new MysqlDbSetting
             {
                 Server = config.MysqlServer,
-                Port = config.MysqlPort,
+                Port =(config.MysqlPort > 0 )? config.MysqlPort : 3306,
                 Database = config.MysqlDatabase,
                 UserName = config.MysqlUsername,
                 Password = config.MysqlPassword

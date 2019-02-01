@@ -359,11 +359,11 @@ xcopy /F /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
 md "$(TargetDir)FsLibs\"
 echo move /Y "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
 move /Y "$(TargetDir)*.dll" "$(TargetDir)FsLibs\"
-
-
 move /Y "$(TargetDir)*.xml" "$(TargetDir)FsLibs\"
 
+rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp" 
 xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)\..\Release.Packages\FsWebApp" 
+
 md "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
 move /Y "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\FsLibs\*Modules*.dll" "$(SolutionDir)\..\Release.Packages\FsWebApp\Plugins\"
 
@@ -371,6 +371,7 @@ del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.pdb"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.dll"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.xml"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\Logs\*.log"
+
 rmdir /s /q "$(SolutionDir)\..\Release.Packages\FsWebApp\de"
 del /Q /F  "$(SolutionDir)\..\Release.Packages\FsWebApp\*.vshost.exe.*"
 
@@ -393,7 +394,7 @@ del /Q /F  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebA
   </Target>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties package_1json__JSONSchema="" bower_1json__JSONSchema="http://json-schema.org/bower" />
+      <UserProperties bower_1json__JSONSchema="http://json-schema.org/bower" package_1json__JSONSchema="" />
     </VisualStudio>
   </ProjectExtensions>
   <Import Project="..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets" Condition="Exists('..\..\packages\Bower.js.1.2.7.10\build\bower.js.targets')" />

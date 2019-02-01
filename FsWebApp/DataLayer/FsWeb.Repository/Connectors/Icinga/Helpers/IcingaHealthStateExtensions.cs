@@ -74,6 +74,9 @@ namespace FsWeb.Repository.Connectors.Icinga.Helpers
             {
                 healthState = AlertState.Unknown;
             }
+            var pathGroup = view.ServiceDisplayName
+                .RegReplace(@"(.*?)_.*", "$1");
+            var hostPath = $"{view.HostAlias};{view.HostAddress}:{pathGroup}";
             return new FsDbHealthState
             {
                 FsKey = $"{view.HostDisplayName};{view.ServiceDisplayName}@{config.GetConfigId()}",
@@ -86,7 +89,7 @@ namespace FsWeb.Repository.Connectors.Icinga.Helpers
                 MonitorName = view.ServiceDisplayName,
                 Description = view.ServiceOutput,
                 Host = view.HostDisplayName,
-                HostPath = $"{view.HostAlias}\\{view.HostAddress}",
+                HostPath = hostPath,
                 FullName =
                     $"{view.HostDisplayName};{view.HostAddress};{view.ServiceDisplayName}",
                 Value = view.ServiceCurrentState,

@@ -1,0 +1,129 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{16D51BED-1C63-4735-9D8E-136205ADFBAC}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FsWeb.WebApp.Modules.Epa</RootNamespace>
+    <AssemblyName>FsWeb.WebApp.Modules.Epa</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Foreshow.Helper, Version=1.2019.19023.159, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Release.Packages\FsLibs.Repository\Foreshow.Helper.dll</HintPath>
+    </Reference>
+    <Reference Include="Foreshow.Helper.Model, Version=1.2019.19023.154, Culture=neutral, PublicKeyToken=e00b7b6f74532706, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\Release.Packages\FsLibs\Foreshow.Helper.Model.dll</HintPath>
+    </Reference>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy, Version=1.4.5.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Nancy.1.4.5\lib\net40\Nancy.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Modules\EpaModule.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\DataLayer\FSDashboard.Model\FsDashboard.Model.csproj">
+      <Project>{F4B358A4-13E3-483C-B772-01B8B64C0312}</Project>
+      <Name>FsDashboard.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Models\FsWeb.Models.csproj">
+      <Project>{2DA9B911-3B79-4554-AE49-9D18C246F903}</Project>
+      <Name>FsWeb.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\DataLayer\FsWeb.Repository\FsWeb.Repository.csproj">
+      <Project>{19A71EA4-D103-4540-954A-34E3FE86C427}</Project>
+      <Name>FsWeb.Repository</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\FsWeb.WebApp.Helpers\FsWeb.WebApp.Helpers.csproj">
+      <Project>{395C1B30-69F6-4472-8A2C-4F083CEDBB77}</Project>
+      <Name>FsWeb.WebApp.Helpers</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>rmdir /s /q ""$(TargetDir)wwwroot"
+rmdir /s /q "$(TargetDir)App_Data"
+rmdir /s /q "$(TargetDir)Views"
+
+xcopy /F /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /F /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /F /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+
+rmdir /s /q "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\"
+
+xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\" 
+
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\FsLibs\"
+echo move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\*.pdb" "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\*.xml" "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\FsLibs\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\Plugins\"
+
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\FsLibs\*Modules*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\Plugins\"
+
+rmdir /s /q "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Icinga" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Epa" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-6.2" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebProvider-6.2"
+
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

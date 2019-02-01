@@ -74,7 +74,18 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                         .Trim();
                 return machineName;
             }
-           
+
+
+            if (legend.Match(@"Host .*\[.+\].*"))
+            {
+                //Host availability [tpi-vm-a8.epa.gov.tw]
+                //Host disk reads [tpi-vm-a4.epa.gov.tw\naa.60060e8010568c50056e6ab50000000a]
+                machineName = legend
+                        .RegReplace(@"Host .*\[(.+)\].*", "$1")
+                        .Trim();
+                return machineName;
+            }
+
 
             return machineName;
         }

@@ -20,5 +20,18 @@ namespace FsWeb.RepositoryTests.Connectors.NetIQ
 
             Console.WriteLine($"{view.MachineName}, {view.ModLegend} = {machineName}");
         }
+        [TestMethod]
+        public void GetHostVritualCenterTest()
+        {
+            var view = new NetiqPerformanceDataView
+            {
+                MachineName = "WIN-6KNPEI7O8LG",
+                ModLegend = "Host CPU usage [tpi-vm-a3.epa.gov.tw] MHz"
+            };
+            var machineName = view.MachineName.GetHost(view.ModLegend);
+
+            Console.WriteLine($"{view.MachineName}, {view.ModLegend} = {machineName}");
+        }
+
     }
 }

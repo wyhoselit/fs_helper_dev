@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -60,9 +61,18 @@ namespace FsHelper.Netiq.Repository
             //up-down
             stateDataViews.AddRange(
                 perfData.Filter(
-                    new NetiqPerformanceDataFilter {Units = "up-down"})
+                    new NetiqPerformanceDataFilter { Units = "up-down"})
                     .ToNetiqHealthStateDataViews()
                 );
+
+            //AD_DomainConnectivity
+            //Connectivity to domain Force1.Local
+            stateDataViews.AddRange(
+                perfData.Filter(
+                    new NetiqPerformanceDataFilter { Units = "Availability" })
+                    .ToNetiqHealthStateDataViews()
+                );
+
 
             //pingmachine
             stateDataViews.AddRange(
@@ -124,6 +134,7 @@ namespace FsHelper.Netiq.Repository
                     new NetiqPerformanceDataFilter { ModLegend = @"^Connectivity.to.domain" })
                     .ToNetiqHealthStateDataViews()
                 );
+
 
             queryTimer.End = DateTime.Now;
 

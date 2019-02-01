@@ -14,77 +14,7 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
     public static class NetiqPerformanceExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        //public static FsDbPerformanceList GetDbPerformanceList(
-        //    this NetiqConnectorConfiguration config,
-        //    IWebAppRepository webAppRepo)
-        //{
-        //    return AsyncHelper.RunSync(() => GetDbPerformanceListAsync(config, webAppRepo));
-        //}
-
-        //public static async Task<FsDbPerformanceList> GetDbPerformanceListAsync(
-        //    this NetiqConnectorConfiguration config,
-        //    IWebAppRepository webAppRepo)
-        //{
-        //    try
-        //    {
-        //        var perfList = new FsDbPerformanceList();
-        //        if (config.IsComplete)
-        //        {
-        //            var netiqConfig = config.ToNetiqConfiguration();
-        //            var netiqEngine = new NetiqEngine(netiqConfig);
-        //            var filters = new List<NetiqPerformanceDataFilter>();
-        //            var perfData = await netiqEngine.GetAllPerformanceAsync(filters);
-        //            config.LastUpdateTime = DateTime.UtcNow;
-
-        //            if (perfData.IsNotNull() && perfData.Any())
-        //            {
-        //                config.NumberOfPerformance = perfData.Count;
-        //                config.NumberOfRetry = 0;
-        //                config.CanConnect = true;
-        //                config.LastPerformanceTime = perfData.Max(m => m.ModificationTime);
-
-        //                config.Message = "";
-        //                config.ExceptionMessage = "";
-        //                webAppRepo.UpdateAllConfigurationInMemory(config);
-        //                perfList.AddRange(perfData);
-
-        //                return perfList;
-        //            }
-        //            else
-        //            {
-        //                config.NumberOfPerformance = 0;
-
-        //                Logger.Warn("Netiq GetDbPerformanceListAsync no data:" + config.ConfigId());
-        //                config.Message = "No Data Return.";
-        //                config.NumberOfRetry++;
-        //            }
-        //        }
-        //        else
-        //        {
-        //            config.NumberOfPerformance = 0;
-        //            config.Message = "Configuration Not Complete.";
-        //            config.CanConnect = false;
-        //            config.NumberOfRetry++;
-        //        }
-
-
-        //    }
-        //    catch (Exception exp)
-        //    {
-        //        config.LastUpdateTime = DateTime.UtcNow;
-        //        config.NumberOfPerformance = 0;
-        //        config.CanConnect = false;
-        //        config.NumberOfRetry++;
-        //        config.Message = "Exception: " + exp.Message;
-        //        config.ExceptionMessage = exp.Message;
-
-        //        Logger.Error("GetDbPerformanceListAsync Error." + config.ConfigId(), exp);
-        //    }
-        //    webAppRepo.UpdateAllConfigurationInMemory(config);
-
-        //    return null;
-        //}
-
+        
         public static void ApplyHealthState(this IEnumerable<FsDbPerformance> perf,
             FsDbHealthStateList healthViews)
         {
@@ -93,28 +23,6 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             if (healthViews == null) return;
 
             //use same hostPath in 
-            // public static string GetHost(this string machine, string legend)
-            // public static FsDbPerformance ToFsDbPerformance(
-            //update Ping for host 
-            //foreach (var h in healthViews
-            //    .Where(w => w.FullName.Match("PingMachine"))
-            //    .GroupBy(g => g.HostAlias)
-            //    .Select(g => g
-            //        .OrderByDescending(o => o.ModificationTime)
-            //        .First())
-            //    )
-            //{
-            //    perfData.Where(w => w.Host == h.HostAlias)
-            //        .Select(
-            //            p =>
-            //            {
-            //                p.HealthState = h.HealthState;
-            //                return p;
-            //            }
-            //        ).ToList().ToFsDbPerformanceList();
-            //}
-            ////todo: url check ???
-
             //update Same hostPath
             foreach (var h in healthViews
                 .GroupBy(g => g.HostPath)
@@ -133,54 +41,12 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                             p.HealthState = h.HealthState;
                             return p;
                         }
-                    ).ToList().ToFsDbPerformanceList();
+                    ).ToList()
+                    .ToFsDbPerformanceList();
             }
-            //Logger.Debug($"ApplyHealthState: # of {healthViews.Count}");
-
-
-            //return new FsDbPerformanceList(
-            //    from pdv in perfData
-            //    let hv =
-            //                   healthViews.Where(
-            //                       h => h.HostPath == pdv.HostPath)
-            //                       .OrderByDescending(o => o.ModificationTime)
-            //                       .FirstOrDefault()
-            //    select ((Func<FsDbPerformance>)
-            //        (
-            //            () =>
-            //            {
-
-            //                //Todo: debugs remove.
-            //                //Logger.Debug($"ApplyHealthState: pdv:{pdv.HostPath} , hv: {hv.HostPath}= {hv.HealthState}");
-            //                pdv.HealthState = (hv == null) ? AlertState.Unknown : hv.HealthState;
-            //                return pdv;
-            //            }
-            //            )
-            //        )()
-            //    );
+            
         }
-
-        //public static IEnumerable<FsDbPerformance> ApplyHealth(this IEnumerable<FsDbPerformance> perf,  
-        //    FsDbHealthStateList healthViews)
-        //{
-        //    //http://stackoverflow.com/questions/12986776/change-some-value-inside-the-listt
-        //    if (healthViews == null) return 
-        //    foreach (var h in healthViews
-        //        .GroupBy(g => g.HostPath)
-        //        .Select(s => new { key = s.Key, health = s.ToList() }))
-        //    {
-        //        var health = h.health.OrderByDescending(o => o.ModificationTime).FirstOrDefault()?.HealthState;
-
-        //        //Logger.Debug($"ApplyHealthState: {h.key}: {health}");
-        //        foreach (var fsperf in perf)
-        //        {
-        //            fsperf.HealthState = health;
-        //            yield return fsperf;
-        //        }
-
-        //    }
-        //}
-
+        
         public static FsDbPerformanceList ToFsDbPerformanceList(
             this NetiqPerformanceDataViews netiqPerfViews,
             NetiqHealthStateDataViews healthViews,
