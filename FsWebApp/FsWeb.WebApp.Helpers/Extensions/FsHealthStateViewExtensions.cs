@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Threading;
 using Foreshow.Helper;
 using FsDashboard.Model.ViewModel;
 using log4net;
@@ -11,7 +12,6 @@ namespace FsWeb.WebApp.Helpers.Extensions
     public static class FsHealthStateViewExtensions
     {
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-
 
         public static void ApplyStateSummaryColor(this HealthStateSummary summary
             , ApiRequestConfig requestConfig
@@ -49,8 +49,8 @@ namespace FsWeb.WebApp.Helpers.Extensions
             }
             //if (summary.OnLineCount > 0)
             //{
-                summary.OnLineColor = requestConfig.OnLineColor;
-                summary.OnLinePercentColor = requestConfig.OnLineColor;
+            summary.OnLineColor = requestConfig.OnLineColor;
+            summary.OnLinePercentColor = requestConfig.OnLineColor;
             //}
             if (summary.UnKnownCount > 0)
             {
@@ -64,14 +64,13 @@ namespace FsWeb.WebApp.Helpers.Extensions
             }
         }
 
-
-        public static TopNHealthStateAnalysisView ApplyAnalysisView(this TopNHealthStateAnalysisView analysisView 
-            ,ApiRequestConfig requestConfig)
+        public static TopNHealthStateAnalysisView ApplyAnalysisView(this TopNHealthStateAnalysisView analysisView
+            , ApiRequestConfig requestConfig)
         {
             if (analysisView.TotalCount <= 0) return analysisView;
 
             requestConfig = requestConfig
-                    .ApplyColorRange(analysisView.AnalysisValue);
+                .ApplyColorRange(analysisView.AnalysisValue);
 
             analysisView.ApiRequestConfig = requestConfig;
 
@@ -83,7 +82,6 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 .ApplyFormat(requestConfig);
             try
             {
-
                 analysisView.HealthStateView = analysisView.HealthStateView
                     .ApplyReplace(requestConfig)
                     .ApplySort(requestConfig.Sort);
@@ -96,11 +94,11 @@ namespace FsWeb.WebApp.Helpers.Extensions
             try
             {
                 analysisView.HealthStateView = analysisView.HealthStateView
-                .ApplyRowNumber()
-                .Skip(requestConfig.PageSize * (requestConfig.Page - 1))
-                .Take(requestConfig.PageSize)
-                .ToList()
-                ;
+                    .ApplyRowNumber()
+                    .Skip(requestConfig.PageSize*(requestConfig.Page - 1))
+                    .Take(requestConfig.PageSize)
+                    .ToList()
+                    ;
             }
             catch (Exception exp)
             {
@@ -140,28 +138,73 @@ namespace FsWeb.WebApp.Helpers.Extensions
             return analysisView;
         }
 
+        public static string ConvertCase(this string value, ApiRequestConfig config)
+        {
+            try
+            {
+                if (config.ConvertCase.IsEmpty() || value.IsEmpty()) return value;
+                //https://support.microsoft.com/en-us/help/312890/how-to-convert-strings-to-lower-upper-or-title-proper-case-by-using-vi
+                var cultureInfo = Thread.CurrentThread.CurrentCulture;
+                var textInfo = cultureInfo.TextInfo;
+                Logger.Debug($"ConvertCase: culture name={cultureInfo.DisplayName} textinfo={textInfo.CultureName}");
+                if (config.ConvertCase.Match("lower") || config.ConvertCase.ToLower() == "l")
+                    return textInfo.ToLower(value);
+                if (config.ConvertCase.Match("upper") || config.ConvertCase.ToLower() == "u")
+                    return textInfo.ToUpper(value);
+                if (config.ConvertCase.Match("title") || config.ConvertCase.ToLower() == "t")
+                    return textInfo.ToTitleCase(value);
+            }
+            catch (Exception exp)
+            {
+                Logger.Error($"ConvertCase: {value} to {config.ConvertCase} Error", exp);
+            }
+
+            return value;
+        }
+
         public static List<FsHealthStateView> ApplyReplace(
             this IEnumerable<FsHealthStateView> stateViews,
             ApiRequestConfig config)
         {
             var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
-            if (replace.IsNull()) return stateViews.ToList();
+            if (replace.IsNull())
+            {
+                if (config.ConvertCase.IsEmpty())
+                {
+                    return stateViews.ToList();
+                }
+                return stateViews.Select(p =>
+                {
+                    p.Description = p.Description.ConvertCase(config);
+                    p.DisplayName = p.DisplayName.ConvertCase(config);
+                    p.FullName = p.FullName.ConvertCase(config);
+                    p.Group = p.Group.ConvertCase(config);
+                    p.Host = p.Host.ConvertCase(config);
+                    p.HostAlias = p.HostAlias.ConvertCase(config);
+                    p.HostPath = p.HostPath.ConvertCase(config);
+                    p.Location = p.Location.ConvertCase(config);
+                    p.MonitorName = p.MonitorName.ConvertCase(config);
+                    p.Owner = p.Owner.ConvertCase(config);
+                    p.SourceConnector = p.SourceConnector.ConvertCase(config);
+                    return p;
+                }).ToList();
+            }
 
             return
                 stateViews.Select(
                     p =>
                     {
-                        p.Description = p.Description.MultipleReplace(replace);
-                        p.DisplayName = p.DisplayName.MultipleReplace(replace);
-                        p.FullName = p.FullName.MultipleReplace(replace);
-                        p.Group = p.Group.MultipleReplace(replace);
-                        p.Host = p.Host.MultipleReplace(replace);
-                        p.HostAlias = p.HostAlias.MultipleReplace(replace);
-                        p.HostPath = p.HostPath.MultipleReplace(replace);
-                        p.Location = p.Location.MultipleReplace(replace);
-                        p.MonitorName = p.MonitorName.MultipleReplace(replace);
-                        p.Owner = p.Owner.MultipleReplace(replace);
-                        p.SourceConnector = p.SourceConnector.MultipleReplace(replace);
+                        p.Description = p.Description.MultipleReplace(replace).ConvertCase(config);
+                        p.DisplayName = p.DisplayName.MultipleReplace(replace).ConvertCase(config);
+                        p.FullName = p.FullName.MultipleReplace(replace).ConvertCase(config);
+                        p.Group = p.Group.MultipleReplace(replace).ConvertCase(config);
+                        p.Host = p.Host.MultipleReplace(replace).ConvertCase(config);
+                        p.HostAlias = p.HostAlias.MultipleReplace(replace).ConvertCase(config);
+                        p.HostPath = p.HostPath.MultipleReplace(replace).ConvertCase(config);
+                        p.Location = p.Location.MultipleReplace(replace).ConvertCase(config);
+                        p.MonitorName = p.MonitorName.MultipleReplace(replace).ConvertCase(config);
+                        p.Owner = p.Owner.MultipleReplace(replace).ConvertCase(config);
+                        p.SourceConnector = p.SourceConnector.MultipleReplace(replace).ConvertCase(config);
                         return p;
                     }).ToList();
         }

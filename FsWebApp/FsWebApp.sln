@@ -266,6 +266,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Modules.Epa", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.Modules.EpaTests", "Modules\Tests\FsWeb.WebApp.Modules.EpaTests\FsWeb.WebApp.Modules.EpaTests.csproj", "{94731B34-F20D-4A9A-AC03-D82B5D8D4D50}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.WebApp.HelpersTests", "WebApp\Tests\FsWeb.WebApp.HelpersTests\FsWeb.WebApp.HelpersTests.csproj", "{39AA333A-E418-4C23-B251-827676DE6166}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -2014,6 +2016,30 @@ Global
 		{94731B34-F20D-4A9A-AC03-D82B5D8D4D50}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{94731B34-F20D-4A9A-AC03-D82B5D8D4D50}.Release|x86.ActiveCfg = Release|Any CPU
 		{94731B34-F20D-4A9A-AC03-D82B5D8D4D50}.Release|x86.Build.0 = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Debug|x86.Build.0 = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoDebug|Any CPU.ActiveCfg = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoDebug|Any CPU.Build.0 = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoDebug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoDebug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoDebug|x86.ActiveCfg = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoDebug|x86.Build.0 = Debug|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoRelease|Any CPU.ActiveCfg = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoRelease|Any CPU.Build.0 = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoRelease|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoRelease|Mixed Platforms.Build.0 = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoRelease|x86.ActiveCfg = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.MonoRelease|x86.Build.0 = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Release|Any CPU.Build.0 = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Release|x86.ActiveCfg = Release|Any CPU
+		{39AA333A-E418-4C23-B251-827676DE6166}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -2114,5 +2140,6 @@ Global
 		{B8445FB1-07C1-4DE5-ABAA-FFDA0C2ECB36} = {E67EB5E2-56E5-4D62-86E0-DD65D60C86DF}
 		{16D51BED-1C63-4735-9D8E-136205ADFBAC} = {B8445FB1-07C1-4DE5-ABAA-FFDA0C2ECB36}
 		{94731B34-F20D-4A9A-AC03-D82B5D8D4D50} = {B8445FB1-07C1-4DE5-ABAA-FFDA0C2ECB36}
+		{39AA333A-E418-4C23-B251-827676DE6166} = {32BB61E6-48BC-4FD8-B04C-96CFAA79F24E}
 	EndGlobalSection
 EndGlobal

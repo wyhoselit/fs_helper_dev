@@ -7,7 +7,6 @@ using Foreshow.Helper;
 
 namespace FsWeb.Models
 {
-   
     public class IcingaConnectorConfiguration : IConnectorStatus
     {
         private bool _active;
@@ -22,6 +21,10 @@ namespace FsWeb.Models
         private int _port;
         private string _server;
         private string _username;
+
+
+        private string _defaultHealthStateFilterPath;
+        private string _defaultPerformanceFilterPath;
 
         [Key]
         public int Id { get; set; }
@@ -68,16 +71,39 @@ namespace FsWeb.Models
             set { SetPropertyField("Password", ref _password, value); }
         }
 
+        public string MysqlHealthStateFilterPath
+        {
+            get
+            {
+                if (_defaultHealthStateFilterPath.IsEmpty())
+                {
+                    return ConfigId() + "_Health.json";
+                }
+                return _defaultHealthStateFilterPath;
+            }
+            set { SetPropertyField("MysqlHealthStateFilterPath", ref _defaultHealthStateFilterPath, value); }
+        }
+
+        public string MysqlPerformanceFilterPath
+        {
+            get
+            {
+                if (_defaultPerformanceFilterPath.IsEmpty())
+                {
+                    return ConfigId() + "_Perf.json";
+                }
+                return _defaultPerformanceFilterPath;
+            }
+            set { SetPropertyField("MysqlPerformanceFilterPath", ref _defaultPerformanceFilterPath, value); }
+        }
         public float CacheDatabaseMinute
         {
             get { return _cacheDbMinute; }
             set { SetPropertyField("CacheDatabaseMinute", ref _cacheDbMinute, value); }
         }
 
-
         public virtual bool IsComplete => !(MysqlServer.IsEmpty() || MysqlDatabase.IsEmpty() || MysqlPort <= 0
                                             || MysqlUsername.IsEmpty() || MysqlPassword.IsEmpty());
-
 
         public bool Active
         {

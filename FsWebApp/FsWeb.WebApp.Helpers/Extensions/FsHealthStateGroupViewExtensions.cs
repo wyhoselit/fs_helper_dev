@@ -179,7 +179,31 @@ namespace FsWeb.WebApp.Helpers.Extensions
             ApiRequestConfig config)
         {
             var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
-            if (replace.IsNull()) return stateViews.ToList();
+            if (replace.IsNull())
+            {
+                if (config.ConvertCase.IsEmpty())
+                    return stateViews.ToList();
+                return
+                    stateViews.Select(
+                        p =>
+                        {
+                            foreach (var view in p.HealthStateView)
+                            {
+                                view.Description = view.Description.ConvertCase(config);
+                                view.DisplayName = view.DisplayName.ConvertCase(config);
+                                view.FullName = view.FullName.ConvertCase(config);
+                                view.Group = view.Group.ConvertCase(config);
+                                view.Host = view.Host.ConvertCase(config);
+                                view.HostAlias = view.HostAlias.ConvertCase(config);
+                                view.HostPath = view.HostPath.ConvertCase(config);
+                                view.Location = view.Location.ConvertCase(config);
+                                view.MonitorName = view.MonitorName.ConvertCase(config);
+                                view.Owner = view.Owner.ConvertCase(config);
+                                view.SourceConnector = view.SourceConnector.ConvertCase(config);
+                            }
+                            return p;
+                        }).ToList();
+            }
 
             return
                 stateViews.Select(
@@ -187,17 +211,17 @@ namespace FsWeb.WebApp.Helpers.Extensions
                     {
                         foreach (var view in p.HealthStateView)
                         {
-                            view.Description = view.Description.MultipleReplace(replace);
-                            view.DisplayName = view.DisplayName.MultipleReplace(replace);
-                            view.FullName = view.FullName.MultipleReplace(replace);
-                            view.Group = view.Group.MultipleReplace(replace);
-                            view.Host = view.Host.MultipleReplace(replace);
-                            view.HostAlias = view.HostAlias.MultipleReplace(replace);
-                            view.HostPath = view.HostPath.MultipleReplace(replace);
-                            view.Location = view.Location.MultipleReplace(replace);
-                            view.MonitorName = view.MonitorName.MultipleReplace(replace);
-                            view.Owner = view.Owner.MultipleReplace(replace);
-                            view.SourceConnector = view.SourceConnector.MultipleReplace(replace);
+                            view.Description = view.Description.MultipleReplace(replace).ConvertCase(config);
+                            view.DisplayName = view.DisplayName.MultipleReplace(replace).ConvertCase(config);
+                            view.FullName = view.FullName.MultipleReplace(replace).ConvertCase(config);
+                            view.Group = view.Group.MultipleReplace(replace).ConvertCase(config);
+                            view.Host = view.Host.MultipleReplace(replace).ConvertCase(config);
+                            view.HostAlias = view.HostAlias.MultipleReplace(replace).ConvertCase(config);
+                            view.HostPath = view.HostPath.MultipleReplace(replace).ConvertCase(config);
+                            view.Location = view.Location.MultipleReplace(replace).ConvertCase(config);
+                            view.MonitorName = view.MonitorName.MultipleReplace(replace).ConvertCase(config);
+                            view.Owner = view.Owner.MultipleReplace(replace).ConvertCase(config);
+                            view.SourceConnector = view.SourceConnector.MultipleReplace(replace).ConvertCase(config);
                         }
                         return p;
                     }).ToList();

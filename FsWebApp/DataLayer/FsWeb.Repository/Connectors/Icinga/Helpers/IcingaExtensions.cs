@@ -65,7 +65,9 @@ namespace FsWeb.Repository.Connectors.Icinga.Helpers
                 Port =(config.MysqlPort > 0 )? config.MysqlPort : 3306,
                 Database = config.MysqlDatabase,
                 UserName = config.MysqlUsername,
-                Password = config.MysqlPassword
+                Password = config.MysqlPassword,
+                PerformanceFilterPath = config.MysqlPerformanceFilterPath,
+                HealthStateFilterPath = config.MysqlHealthStateFilterPath
             };
             return new GeneralConnectorConfiguation
             {
@@ -131,7 +133,9 @@ namespace FsWeb.Repository.Connectors.Icinga.Helpers
                 MysqlPort = mysqlConfig.Port,
                 MysqlDatabase = mysqlConfig.Database,
                 MysqlUsername = mysqlConfig.UserName,
-                MysqlPassword = mysqlConfig.Password
+                MysqlPassword = mysqlConfig.Password,
+                MysqlHealthStateFilterPath = mysqlConfig.HealthStateFilterPath,
+                MysqlPerformanceFilterPath = mysqlConfig.PerformanceFilterPath
             };
         }
 

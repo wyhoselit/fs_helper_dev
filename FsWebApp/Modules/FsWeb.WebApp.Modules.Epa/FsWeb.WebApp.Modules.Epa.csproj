@@ -104,18 +104,20 @@ md "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\Plugins\"
 
 move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\FsLibs\*Modules*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Epa\Plugins\"
 
-rmdir /s /q "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+rmdir /s /q "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\RC\FsWebApp.Install\FsWebApp"
 
-xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Install" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\RC\FsWebApp.Install"
 
-xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\RC\FsWebApp.Install\FsWebApp"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\RC\FsWebApp.Install\FsWebApp"
 
 
-xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Icinga" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Icinga" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\RC\FsWebApp.Install\FsWebApp"
 
-xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Epa" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebApp"
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Epa" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\RC\FsWebApp.Install\FsWebApp"
 
-xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-6.2" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\FsWebApp.Install\FsWebProvider-6.2"
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-6.2" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\環保署\RC\FsWebApp.Install\FsWebProvider-6.2"
 
 </PostBuildEvent>
   </PropertyGroup>

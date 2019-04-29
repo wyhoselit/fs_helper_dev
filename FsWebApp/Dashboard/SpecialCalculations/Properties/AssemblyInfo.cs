@@ -50,6 +50,6 @@ using System.Windows;
 //
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
-// [assembly: AssemblyVersion("5.2019.19032.0042")]
-[assembly: AssemblyVersion("5.2019.19032.0042")]
-[assembly: AssemblyFileVersion("5.2019.19032.0042")]
+// [assembly: AssemblyVersion("5.2019.19115.0022")]
+[assembly: AssemblyVersion("5.2019.19115.0022")]
+[assembly: AssemblyFileVersion("5.2019.19115.0022")]

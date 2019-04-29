@@ -42,16 +42,18 @@ namespace FSHelper.Icinga.Repository
                     {
                         var queryTimer = DateRange.StartFrom(DateTime.Now);
                         var alldata = GetAllServiceData;
-
+                        var filterdData = new IcingaServiceStateViews();
                         foreach (var filter in filters)
                         {
-                            alldata = alldata.Filter(filter);
+                            filterdData.AddRange(alldata.Filter(filter));
+                            //alldata = alldata.Filter(filter);
                         }
+                        
                         //Logger.DebugFormat("Icinga GetPerformanceRawViews {0} Memory Cache Until: {1} ",
                         //     "Filter",
                         //    DateTime.Now.Add(_icingaConfiguration.CacheDatabaseTime)
                         //    );
-                        var perfRawView = alldata.ToPerformanceViews().ToPerformanceRawViews();
+                        var perfRawView = filterdData.ToPerformanceViews().ToPerformanceRawViews();
                         queryTimer.End = DateTime.Now;
                         RepoOperationStatus.Add($"# of Perf raw: {perfRawView.Count} [QueryTime:  {queryTimer}] ");
                         return perfRawView;

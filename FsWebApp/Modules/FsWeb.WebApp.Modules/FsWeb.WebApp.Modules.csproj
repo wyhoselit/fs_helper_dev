@@ -227,6 +227,7 @@ md "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
 
 move /Y "$(SolutionDir)..\Release.Packages\FsWebApp\FsLibs\*module*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp\Plugins\"
 
+xcopy /F /R /E /Y /I  "$(SolutionDir)..\Release.Packages\FsWebApp.Install"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage"
 
 xcopy /F /R /E /Y /I  "$(SolutionDir)..\Release.Packages\FsWebApp"  "$(SolutionDir)..\..\FSWebApp.Releases\FsWebApp\InstallPackage\FsWebApp"
 

@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using FsDashboard.Model;
@@ -17,7 +19,6 @@ namespace FsWeb.Repository
     {
         private readonly ConcurrentDictionary<string, bool> _icingaPerfRunning =
             new ConcurrentDictionary<string, bool>();
-
         public async Task<FsDbPerformanceList> GetAllIcingaPerformanceAsync()
         {
             if (!_webAppRepo.FsModules
@@ -167,6 +168,37 @@ namespace FsWeb.Repository
                     config.CachePerformanceTime = DateTime.Now.Add(icingaConfig.CacheDatabaseTime);
                     //get Default Filter
                     var filters = new List<IcingaServiceStateFilter>();
+                    var defaultFilter = Path.Combine(
+                            _webAppRepo.Configuration.WebAppRepositoryDbPath.GetFolder(),
+                            "Icinga",
+                            config.ConfigId() + "_perf.json"
+                        );
+                    
+                        
+                    //Logger.Debug($"GetIcingaFsDbPerformanceList: defaultFilter={defaultFilter}");
+                    if (File.Exists(defaultFilter))
+                    {
+                        try
+                        {
+                            var readFilter = defaultFilter.ReadJsonFile<List<IcingaServiceStateFilter>>();
+                            if (readFilter.Any())
+                            {
+                                filters = readFilter;
+                            }
+                        }
+                        catch (Exception exp)
+                        {
+                            Logger.Warn($"GetIcingaFsDbPerformanceList: {defaultFilter} to json error",exp);
+                        }
+                    }
+                    else
+                    {
+                        if (!Directory.Exists(defaultFilter.GetFolder()))
+                        {
+                            Directory.CreateDirectory(defaultFilter.GetFolder());
+                        }
+                        filters.WriteJsonFile(defaultFilter);
+                    }
                     var repoData = repo.GetPerformanceRawViews(filters);
 
                     var fsData = repoData?.ToFsDbPerformanceList(icingaConfig).FillExtraData(GetAllExtraDataList());

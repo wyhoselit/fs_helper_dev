@@ -16,7 +16,8 @@ namespace FSHelper.Icinga.Model
         private int _port;
         private string _server;
         private string _username;
-
+        private string _healthFilterPath;
+        private string _perfFilterPath;
         /// <summary>
         ///     Gets or sets the data source.
         /// </summary>
@@ -34,7 +35,16 @@ namespace FSHelper.Icinga.Model
             get { return _database; }
             set { SetPropertyField("Database", ref _database, value); }
         }
-
+        public string HealthStateFilterPath
+        {
+            get { return _healthFilterPath; }
+            set { SetPropertyField("HealthStateFilterPath", ref _healthFilterPath, value); }
+        }
+        public string PerformanceFilterPath
+        {
+            get { return _perfFilterPath; }
+            set { SetPropertyField("PerformanceFilterPath", ref _perfFilterPath, value); }
+        }
         /// <summary>
         ///     Gets or sets a value indicating whether integrated secuity.
         /// </summary>

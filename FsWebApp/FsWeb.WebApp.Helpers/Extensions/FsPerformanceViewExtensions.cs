@@ -115,7 +115,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
                 if (summary.OnLineCount > 0)
                 {
                     summary.OnLineColor = requestConfig.OnLineColor;
-                    summary.OnLinePercentColor = requestConfig.OnLineColor   ;
+                    summary.OnLinePercentColor = requestConfig.OnLineColor;
                 }
                 if (summary.InformationCount > 0)
                 {
@@ -143,7 +143,7 @@ namespace FsWeb.WebApp.Helpers.Extensions
             if (perfAnalysisView.IsNull() || perfAnalysisView.AnalysisValue.IsNull()) return perfAnalysisView;
             var analysisValue = perfAnalysisView.AnalysisValue;
             perfAnalysisView.AnalysisValueView = analysisValue.ToAnalysisValueView(config);
-           
+
             return perfAnalysisView;
         }
 
@@ -167,24 +167,45 @@ namespace FsWeb.WebApp.Helpers.Extensions
             var replace = config.Replace.ReplaceDictionary(config.ReplaceSplit);
             if (replace.IsNull())
             {
-                return perfViews.ToList();
+                if (config.ConvertCase.IsEmpty())
+                {
+                    return perfViews.ToList();
+                }
+
+                return perfViews.Select(
+                    p =>
+                    {
+                        p.ObjectName = p.ObjectName.ConvertCase(config);
+                        p.Description = p.Description.ConvertCase(config);
+                        p.DisplayName = p.DisplayName.ConvertCase(config);
+                        p.FullName = p.FullName.ConvertCase(config);
+                        p.Group = p.Group.ConvertCase(config);
+                        p.Host = p.Host.ConvertCase(config);
+                        p.HostAlias = p.HostAlias.ConvertCase(config);
+                        p.HostPath = p.HostPath.ConvertCase(config);
+                        p.Location = p.Location.ConvertCase(config);
+                        p.MonitorName = p.MonitorName.ConvertCase(config);
+                        p.Owner = p.Owner.ConvertCase(config);
+                        p.SourceConnector = p.SourceConnector.ConvertCase(config);
+                        return p;
+                    }).ToList();
             }
 
             return perfViews.Select(
                 p =>
                 {
-                    p.ObjectName = p.ObjectName.MultipleReplace(replace);
-                    p.Description = p.Description.MultipleReplace(replace);
-                    p.DisplayName = p.DisplayName.MultipleReplace(replace);
-                    p.FullName = p.FullName.MultipleReplace(replace);
-                    p.Group = p.Group.MultipleReplace(replace);
-                    p.Host = p.Host.MultipleReplace(replace);
-                    p.HostAlias = p.HostAlias.MultipleReplace(replace);
-                    p.HostPath = p.HostPath.MultipleReplace(replace);
-                    p.Location = p.Location.MultipleReplace(replace);
-                    p.MonitorName = p.MonitorName.MultipleReplace(replace);
-                    p.Owner = p.Owner.MultipleReplace(replace);
-                    p.SourceConnector = p.SourceConnector.MultipleReplace(replace);
+                    p.ObjectName = p.ObjectName.MultipleReplace(replace).ConvertCase(config);
+                    p.Description = p.Description.MultipleReplace(replace).ConvertCase(config);
+                    p.DisplayName = p.DisplayName.MultipleReplace(replace).ConvertCase(config);
+                    p.FullName = p.FullName.MultipleReplace(replace).ConvertCase(config);
+                    p.Group = p.Group.MultipleReplace(replace).ConvertCase(config);
+                    p.Host = p.Host.MultipleReplace(replace).ConvertCase(config);
+                    p.HostAlias = p.HostAlias.MultipleReplace(replace).ConvertCase(config);
+                    p.HostPath = p.HostPath.MultipleReplace(replace).ConvertCase(config);
+                    p.Location = p.Location.MultipleReplace(replace).ConvertCase(config);
+                    p.MonitorName = p.MonitorName.MultipleReplace(replace).ConvertCase(config);
+                    p.Owner = p.Owner.MultipleReplace(replace).ConvertCase(config);
+                    p.SourceConnector = p.SourceConnector.MultipleReplace(replace).ConvertCase(config);
                     return p;
                 }).ToList();
         }
