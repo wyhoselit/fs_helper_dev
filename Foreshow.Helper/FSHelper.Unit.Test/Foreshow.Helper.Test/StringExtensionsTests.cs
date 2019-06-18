@@ -337,5 +337,27 @@ namespace Foreshow.Helper.Tests
             partsresult.ForEach(Console.WriteLine);
 
         }
+
+        [TestMethod()]
+        public void StringToBinaryTest()
+        {
+            var test = "ç³»çµ±çµ„-EBPP-12";
+            Encoding iso = Encoding.GetEncoding("ISO-8859-1");
+            Encoding utf8 = Encoding.UTF8;
+            byte[] utfBytes = utf8.GetBytes(test);
+            byte[] isoBytes = Encoding.Convert(utf8, iso, utfBytes);
+            string msg = iso.GetString(isoBytes);
+
+
+            //var dbEnc = Encoding.UTF8;
+            //var uniEnc = Encoding.Unicode;
+            //byte[] dbBytes = dbEnc.GetBytes(test);
+            //byte[] uniBytes = Encoding.Convert(dbEnc, uniEnc, dbBytes);
+            //string msg = uniEnc.GetString(uniBytes);
+            Console.WriteLine($"{test} = {msg}");
+
+            Console.WriteLine($"{test}.IsoToUtf8() = {test.IsoToUtf8()}");
+            //https://stackoverflow.com/questions/1922199/c-sharp-convert-string-from-utf-8-to-iso-8859-1-latin1-h
+        }
     }
-    }
+}

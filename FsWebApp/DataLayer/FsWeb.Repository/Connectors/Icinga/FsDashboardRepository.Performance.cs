@@ -170,20 +170,20 @@ namespace FsWeb.Repository
                     var filters = new List<IcingaServiceStateFilter>();
                     var defaultFilter = Path.Combine(
                             _webAppRepo.Configuration.WebAppRepositoryDbPath.GetFolder(),
-                            "Icinga",
-                            config.ConfigId() + "_perf.json"
+                            "Icinga", "default_perf.json"
                         );
-                    
-                        
+
+
                     //Logger.Debug($"GetIcingaFsDbPerformanceList: defaultFilter={defaultFilter}");
                     if (File.Exists(defaultFilter))
                     {
                         try
                         {
-                            var readFilter = defaultFilter.ReadJsonFile<List<IcingaServiceStateFilter>>();
+                            var readFilter = defaultFilter
+                                            .ReadJsonFile<List<IcingaServiceStateFilter>>();
                             if (readFilter.Any())
                             {
-                                filters = readFilter;
+                                filters.AddRange(readFilter);
                             }
                         }
                         catch (Exception exp)
@@ -199,7 +199,32 @@ namespace FsWeb.Repository
                         }
                         filters.WriteJsonFile(defaultFilter);
                     }
+                    var thisDefaultFilter = Path.Combine(
+                           _webAppRepo.Configuration.WebAppRepositoryDbPath.GetFolder(),
+                           "Icinga",
+                           config.ConfigId() + "_perf.json"
+                       );
+
+
+                    //Logger.Debug($"GetIcingaFsDbPerformanceList: defaultFilter={defaultFilter}");
+                    if (File.Exists(thisDefaultFilter))
+                    {
+                        try
+                        {
+                            var readFilter = thisDefaultFilter
+                                                .ReadJsonFile<List<IcingaServiceStateFilter>>();
+                            if (readFilter.Any())
+                            {
+                                filters.AddRange(readFilter);
+                            }
+                        }
+                        catch (Exception exp)
+                        {
+                            Logger.Warn($"GetIcingaFsDbPerformanceList: {thisDefaultFilter} to json error", exp);
+                        }
+                    }
                     var repoData = repo.GetPerformanceRawViews(filters);
+                    
 
                     var fsData = repoData?.ToFsDbPerformanceList(icingaConfig).FillExtraData(GetAllExtraDataList());
                     config.LastUpdateTime = DateTime.Now;

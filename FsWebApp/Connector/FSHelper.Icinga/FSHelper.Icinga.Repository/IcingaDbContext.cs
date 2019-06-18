@@ -63,7 +63,7 @@ namespace FSHelper.Icinga.Repository
         /// <summary>
         ///     Gets or sets the nagious service status.
         /// </summary>
-        public DbSet<IcingaServiceStatus> NagiousServiceStatus { get; set; }
+        public DbSet<IcingaServiceStatus> IcingaServiceStatus { get; set; }
 
         /// <summary>
         ///     Gets or sets the Icinga hosts.

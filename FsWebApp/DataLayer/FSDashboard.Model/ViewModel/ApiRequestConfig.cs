@@ -51,7 +51,7 @@ namespace FsDashboard.Model.ViewModel
             get { return _formula; }
             set { _formula = value; }
         }
-
+        public string FormulaSample { get; } = "formula=v/100,100-v,v*100/8";
         public double? LowValue { get; set; }
         public double? MiddleValue { get; set; }
         public double? HighValue { get; set; }
@@ -67,8 +67,10 @@ namespace FsDashboard.Model.ViewModel
 
 
         public string[] Replace { get; set; }
+        public string ReplaceSample { get; } = "replace=.hidden.this.string/find.this!!replace.with.me,more!!replace,regexlike(.*)!!$1";
         public string ReplaceSplit { get; set; } = "!!";
         public string ConvertCase { get; set; } //upper/u,lower/l,title/t
+        public string ConvertCaseSample { get; } = "ConvertCase=upper/u,lower/l,title/t";
         public string[] Fields { get; set; }
         public ColorRange InfoRange { get; set; } = new ColorRange();
         public ColorRange WarnRange { get; set; } = new ColorRange();

@@ -13,8 +13,16 @@ namespace FSHelper.Icinga.Repository
         {
             try
             {
-                var query = (from g in DataContext.IcingaServiceGroups
-                    join gm in DataContext.IcingaServiceGroupMembers
+                var serviceGroups = DataContext.Database.SqlQuery<IcingaServiceGroups>(@"select servicegroup_id as ServiceGroupId
+            ,instance_id as InstanceId
+            ,config_type as ConfigType
+            ,servicegroup_object_id as ServiceGroupObjectId
+            ,CONVERT(CAST(alias as BINARY) USING utf8) as ServiceGroupAlias
+            from icinga_servicegroups").ToList();
+                var serviceGroupMembers = DataContext.IcingaServiceGroupMembers.ToList();
+
+                var query = (from g in serviceGroups
+                             join gm in serviceGroupMembers
                         on new
                         {
                             g.ServiceGroupId,
@@ -66,8 +74,15 @@ namespace FSHelper.Icinga.Repository
         {
             try
             {
-                var query = (from g in DataContext.IcingaHostGroups
-                    join gm in DataContext.IcingaHostgroupMembers
+                var hostGroup = DataContext.Database.SqlQuery<IcingaHostGroups>(@"select hostgroup_id as HostGroupId,
+            instance_id as InstanceId
+            ,hostgroup_object_id as HostGroupObjectId
+            ,CONVERT(CAST(alias as BINARY) USING utf8) as GroupAlias
+            from icinga_hostgroups")
+                    .ToList();
+                var hostGroupMembers = DataContext.IcingaHostgroupMembers.ToList();
+                var query = (from g in hostGroup
+                             join gm in hostGroupMembers
                         on new
                         {
                             g.HostGroupId,

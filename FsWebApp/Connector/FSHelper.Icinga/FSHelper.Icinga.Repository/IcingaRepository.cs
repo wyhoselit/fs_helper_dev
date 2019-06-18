@@ -93,6 +93,9 @@ namespace FSHelper.Icinga.Repository
         /// </summary>
         public string GetSqlConnectionString
         {
+            //+ ";charset=utf8;"
+            //Charset = 'latin1';
+            //+";charset=latin1;"
             get { return _icingaConfiguration.Mysql.ToConnectionString(); }
         }
 

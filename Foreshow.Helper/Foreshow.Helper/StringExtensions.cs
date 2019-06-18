@@ -39,7 +39,61 @@ namespace Foreshow.Helper
         ///     The logger.
         /// </summary>
         private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
+        public static string IsoToUtf8(this string data)
+        {
+            return EncodeConvert(data,Encoding.GetEncoding("ISO-8859-1"),Encoding.UTF8); 
+        }
 
+        public static string EncodeConvert(this string data, Encoding fromEncoding , Encoding toEncoding = null)
+        {
+            if(toEncoding == null) toEncoding = Encoding.UTF8;
+
+            var fromBytes = fromEncoding.GetBytes(data);
+            var toBytes = Encoding.Convert(fromEncoding, toEncoding, fromBytes);
+            return toEncoding.GetString(toBytes);
+        }
+        public static string StringToBinary(this string data)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            foreach (char c in data.ToCharArray())
+            {
+                sb.Append(System.Convert.ToString(c, 2).PadLeft(8, '0'));
+            }
+            return sb.ToString();
+        }
+        public static string EncodeBinaryToUtf8(this string data)
+        {
+            return data.StringToBinary().BinaryToUtf8();
+        }
+        public static string BinaryToUtf8(this string data)
+        {
+            List<Byte> byteList = new List<Byte>();
+            try
+            {
+
+                for (int i = 0; i < data.Length; i += 8)
+                {
+                    byteList.Add(System.Convert.ToByte(data.Substring(i, 8), 2));
+                }
+            }
+            catch (Exception exp)
+            {
+                
+                Logger.Error($"BinaryToUtf8: {data} Error",exp);
+            }
+            return Encoding.UTF8.GetString(byteList.ToArray());
+        }
+        public static string BinaryToASCII(this string data)
+        {
+            List<Byte> byteList = new List<Byte>();
+
+            for (int i = 0; i < data.Length; i += 4)
+            {
+                byteList.Add(System.Convert.ToByte(data.Substring(i, 4), 2));
+            }
+            return Encoding.ASCII.GetString(byteList.ToArray());
+        }
         public static bool FastCompare(this string val, string compareTo, bool caseSensitive = false)
         {
             if (val.IsNull() && compareTo.IsNull()) return true;

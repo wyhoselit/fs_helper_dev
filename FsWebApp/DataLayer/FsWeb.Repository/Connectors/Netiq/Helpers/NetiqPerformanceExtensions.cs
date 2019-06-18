@@ -91,12 +91,13 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             //    //"fullName": "WIN-6KNPEI7O8LG;D02403-NDFT-DB4;WindowsOS:WIN-6KNPEI7O8LG;PIng_General_PingMachine[DB] <PingMachine D02403-NDFT-DB4>;",
             //    hostPath = $"{machineName};{view.ServerName}";
             //}
-
+            var thisDisplayName = (isMachineSame ? $"{view.ModLegend} {view.Units}" : $"{view.ModLegend} {view.Units}".Replace(machineName, $"@{view.MachineName}"));
+            
             return new FsDbPerformance
             {
                 IntId = view.DataID ?? 0,
                 HostAlias = machineName,
-                DisplayName = (isMachineSame ? $"{view.ModLegend} {view.Units}" : $"{view.ModLegend} {view.Units}".Replace(machineName, $"@{view.MachineName}")),
+                DisplayName = thisDisplayName,
                 Description = $"{view.ModKSName}" + (isMachineSame ? "" : $";{view.MachineName}"),
 
                 IsAvailable = view.JobStatusView.Match("running"),
@@ -105,17 +106,12 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 Group = view.Views,
                 
                
-                FullName = view.MachineName
-                           + (!isMachineSame ? $";{machineName}" : "")
-                           + (!isSernameSame
-                               ? $";{view.ServerName}"
-                               : "")
-                    //+ view.ModKSName
-                    //+ (!isKsSame
-                    //        ? ";" + view.RawKSName
-                    //        : "")
-                           + ";" + view.KSLegend
-                           + ";" + view.Units
+                FullName = $"{hostPath};{view.KSLegend};{view.Units}"
+                           //+ view.ModKSName
+                           //+ (!isKsSame
+                           //        ? ";" + view.RawKSName
+                           //        : "")
+                           
                 //+ ";" + view.ModLegend
                 ,
                 MonitorName = view.KSLegend,

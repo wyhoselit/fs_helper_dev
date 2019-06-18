@@ -20,7 +20,8 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
 
         public static string GetHost(this string machine, string legend)
         {
-            var machineName = machine;
+            //var domain = machine.RegReplace(@"\w+\.(.*)","$1");
+            var machineName = machine; //.Replace(domain,"");
 
             if (legend.Match("PingMachine"))
             {
@@ -29,7 +30,9 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 //PingMachine Response Time: D02403-NDFT-AP4
                 machineName = legend
                             .MultipleReplace(@"PingMachine,\(,\),Response Time:",mainSplit:",",subSplit:"|") //PingMachine:(:) split with :
-                            .Trim();
+                            .Trim()
+                            ;
+
 
                 //Logger.Debug($"GetHost: {legend} = {machineName}");
                 return machineName;

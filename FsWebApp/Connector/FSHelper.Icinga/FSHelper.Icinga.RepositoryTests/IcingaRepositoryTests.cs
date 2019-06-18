@@ -38,7 +38,7 @@ namespace FSHelper.Icinga.Repository.Tests
         /// </summary>
         public IcingaConfiguration GetIcingaConfig
         {
-            get { return new IcingaConfiguration("10.2.10.60", 3306, "icinga", "icinga", "oopp890-"); }
+            get { return new IcingaConfiguration("10.10.162.101", 3306, "icinga", "icinga", "icinga"); }
         }
 
         [TestMethod]

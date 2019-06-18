@@ -99,8 +99,8 @@ rmdir /s /q %installFolder%\Plugins >nul 2>&1
 echo rmdir %installFolder%\Views
 rmdir /s /q %installFolder%\Views >nul 2>&1
 
-echo rmdir %installFolder%\wwwroot
-rmdir /s /q %installFolder%\wwwroot >nul 2>&1
+: echo rmdir %installFolder%\wwwroot
+: rmdir /s /q %installFolder%\wwwroot >nul 2>&1
 
 xcopy /Q /R /E /Y /I "FsWebApp\*" %installFolder%
 

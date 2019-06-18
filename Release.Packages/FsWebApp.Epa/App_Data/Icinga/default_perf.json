@@ -1,0 +1,17 @@
+﻿[
+    {
+        "ServiceDisplayName": "NT_CPU_Usage"
+    },
+    {
+        "ServiceDisplayName": "NT_MEM_Usage"
+    },
+    {
+        "ServiceDisplayName": "MSSQL_ServerStatus"
+    },
+    {
+        "ServiceDisplayName": "MSSQL_ActiveSession"
+    },
+    {
+        "ServiceDisplayName": "MSSQL_BufferCacheHitRatio"
+    }
+]

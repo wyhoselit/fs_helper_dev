@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
@@ -42,16 +43,19 @@ namespace FSHelper.Icinga.Repository
                 () =>
                 {
                     var allData = GetAllServiceData;
+                    if (!filters.Any()) return allData;
+
+                    var filteredData = new IcingaServiceStateViews();
                     foreach (var filter in filters)
                     {
-                        allData = allData.Filter(filter);
+                        filteredData.AddRange(allData.Filter(filter)); 
                     }
                     //Logger.DebugFormat("Icinga GetServiceStateViews {0} Memory Cache Until: {1} ",
                     //         this.GetType().FullName + filters.ToJsonNullIgnore() + GetSqlConnectionString,
                     //        DateTime.Now.Add(_IcingaConfiguration.CacheDatabaseTime)
                     //        );
 
-                    return allData;
+                    return filteredData;
                 },
                 "GetServiceStateViews" + filters.ToJsonNullIgnore() + GetSqlConnectionString,
                 _icingaConfiguration.CacheDatabaseTime);
@@ -138,10 +142,18 @@ namespace FSHelper.Icinga.Repository
                         {
                             var opStatus = new OperationStatus {Status = true};
                             var context = DataContext;
+                            var dbServices = context.IcingaServices.ToList();
+                            var dbServiceStatus = context.IcingaServiceStatus.ToList();
 
+                            var hosts = context.Database.SqlQuery<IcingaHosts>(@"SELECT host_id as HostId,
+                            host_object_id as HostObjectId,
+                            CONVERT(CAST(alias as BINARY) USING utf8) as HostAlias,
+                            CONVERT(CAST(display_name as BINARY) USING utf8) as HostDisplayName,
+                            address as HostAddress 
+                            FROM icinga_hosts;").ToList();
                             // http://www.dotnet-tricks.com/Tutorial/linq/UXPF181012-SQL-Joins-with-C
-                            var serviceStateViewQuery = (from services in context.IcingaServices
-                                join serviceStatus in context.NagiousServiceStatus on
+                            var serviceStateViewQuery = (from services in dbServices
+                                                         join serviceStatus in dbServiceStatus on
                                     new
                                     {
                                         services.ServiceObjectId,
@@ -152,7 +164,7 @@ namespace FSHelper.Icinga.Repository
                                         serviceStatus.ServiceObjectId,
                                         serviceStatus.InstanceId
                                     }
-                                join host in context.IcingaHosts on services.HostObjectId
+                                join host in hosts on services.HostObjectId
                                     equals host.HostObjectId
                                 select
                                     new IcingaServiceStateView
@@ -163,10 +175,9 @@ namespace FSHelper.Icinga.Repository
                                         InstanceId = services.InstanceId,
                                         HostAddress =
                                             host.HostAddress,
-                                        HostAlias =
-                                            host.HostAlias,
+                                        HostAlias = host.HostAlias,
                                         HostDisplayName =
-                                            host.HostDisplayName,
+                                        host.HostDisplayName,
                                         ServiceCurrentState =
                                             serviceStatus
                                                 .CurrentState,
@@ -217,7 +228,8 @@ namespace FSHelper.Icinga.Repository
                                     {
                                         service.ServiceGroup = (serviceGroup == null) ? "" : serviceGroup.Groups;
                                         service.HostGroup = (hostGroup == null) ? "" : hostGroup.Groups;
-
+                                        //service.HostDisplayName = service.HostDisplayName.IsoToUtf8(); // must ensure 8 digits.
+                                        //service.HostAlias = service.HostAlias.IsoToUtf8();
                                         return service;
                                     }))()).ToList();
                             }
@@ -256,4 +268,5 @@ namespace FSHelper.Icinga.Repository
                     TimeSpan.FromSeconds(2));
         }
     }
+    
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Foreshow.Helper;
 using Foreshow.Helper.Model;
 using FSHelper.Icinga.Model;
@@ -41,13 +42,21 @@ namespace FSHelper.Icinga.Repository
                     () =>
                     {
                         var queryTimer = DateRange.StartFrom(DateTime.Now);
-                        var alldata = GetAllServiceData;
+                        
                         var filterdData = new IcingaServiceStateViews();
-                        foreach (var filter in filters)
+                        if (filters.Any())
                         {
-                            filterdData.AddRange(alldata.Filter(filter));
-                            //alldata = alldata.Filter(filter);
+                            foreach (var filter in filters)
+                            {
+                                filterdData.AddRange(GetServiceStateViews(filter));
+                                //alldata = alldata.Filter(filter);
+                            }
                         }
+                        else
+                        {
+                            filterdData.AddRange(GetServiceStateViews());
+                        }
+                        
                         
                         //Logger.DebugFormat("Icinga GetPerformanceRawViews {0} Memory Cache Until: {1} ",
                         //     "Filter",

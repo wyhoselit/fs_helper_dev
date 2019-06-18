@@ -47,11 +47,15 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
             //{
             //    displayName = machineName;
             //}
+            var hostPath = machineName
+                            + (!isMachineSame ? $";{view.MachineName}" : "")
+                            + (!isSernameSame ? $";{view.ServerName}" : "");
+            var displayName = (isMachineSame ? view.ModLegend : view.ModLegend.Replace(machineName, $"@{view.MachineName}"));
             return new FsDbHealthState
             {
                 IntId = view.DataID ?? 0,
                 HostAlias = machineName,
-                DisplayName = (isMachineSame? view.ModLegend : view.ModLegend.Replace(machineName, $"@{view.MachineName}")) ,
+                DisplayName = displayName,
                 Description = $"{view.ModKSName}" + (isMachineSame ? "" : $";{view.MachineName}"),
 
                 IsAvailable = view.JobStatusView.Match("running"),
@@ -62,26 +66,11 @@ namespace FsWeb.Repository.Connectors.Netiq.Helpers
                 HealthState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
                 AlertState = view.HealthState?.ToHealthState() ?? AlertState.Unknown,
                 
-                FullName = view.MachineName
-                            + (!isMachineSame ? $";{machineName}" : "")
-                            + (!isSernameSame
-                               ? $";{view.ServerName}"
-                               : "")
-                           //+ view.ModKSName
-                           //+ (!isKsSame
-                           //        ? ";" + view.RawKSName
-                           //        : "")
-                           + ";" + view.KSLegend
-                           //+ ";" + view.ModLegend
-
-                            ,
+                FullName = $"{hostPath};{view.KSLegend};",
                 MonitorName = view.KSLegend,
                 
                 Host = machineName + (!isMachineSame ? $";{view.MachineName}" : ""),
-                HostPath = machineName 
-                +  (!isMachineSame ? $";{view.MachineName}" : "") 
-                + (!isSernameSame ? $";{view.ServerName}": "")
-                            ,
+                HostPath = hostPath,
                 Value = view.LastVal ?? -1,
                 ModificationTime = view.ModificationTime,
                 UpdateTime = DateTime.Now,

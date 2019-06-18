@@ -117,7 +117,7 @@ namespace FSHelper.Icinga.Repository.Helper
             }
             catch (Exception exp)
             {
-                Logger.Error("Filter: Error" + exp.Message, exp);
+                Logger.Error($"Filter: Error \nFilter={filter.ToJson() }" , exp);
                 return new IcingaServiceStateViews();
             }
         }
