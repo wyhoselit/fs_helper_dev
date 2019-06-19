@@ -1,0 +1,107 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{B4DE6062-8540-4D3A-8BE2-41B238793E9E}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FsWeb.WebApp.Modules.Pic</RootNamespace>
+    <AssemblyName>FsWeb.WebApp.Modules.Pic</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="log4net, Version=2.0.8.0, Culture=neutral, PublicKeyToken=669e0ddf0bb1aa2a, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\log4net.2.0.8\lib\net45-full\log4net.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Nancy, Version=1.4.5.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Nancy.1.4.5\lib\net40\Nancy.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="wwwroot\extrasetting\demo_backend.csv" />
+    <None Include="wwwroot\extrasetting\demo_frontend.csv" />
+    <None Include="wwwroot\extrasetting\demo_infra.csv" />
+    <None Include="wwwroot\extrasetting\demo_monitoring.csv" />
+    <None Include="wwwroot\extrasetting\demo_remote.csv" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <PropertyGroup>
+    <PostBuildEvent>rmdir /s /q ""$(TargetDir)wwwroot"
+rmdir /s /q "$(TargetDir)App_Data"
+rmdir /s /q "$(TargetDir)Views"
+
+xcopy /F /R /E /Y /I "$(ProjectDir)wwwroot\*" "$(TargetDir)wwwroot"
+xcopy /F /R /E /Y /I "$(ProjectDir)App_Data\*" "$(TargetDir)App_Data"
+xcopy /F /R /E /Y /I "$(ProjectDir)Views\*" "$(TargetDir)Views"
+
+rmdir /s /q "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\"
+
+xcopy /F /R /E /Y /I "$(TargetDir)*" "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\" 
+
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\FsLibs\"
+echo move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\*.pdb" "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\FsLibs\"
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\*.xml" "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\FsLibs\"
+md "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\Plugins\"
+
+move /Y "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\FsLibs\*Modules*.dll" "$(SolutionDir)..\Release.Packages\FsWebApp.Pic\Plugins\"
+
+rmdir /s /q "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\PIC統一資訊\RC\FsWebApp.Install\FsWebApp"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Install" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\PIC統一資訊\RC\FsWebApp.Install"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\PIC統一資訊\RC\FsWebApp.Install\FsWebApp"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.NetIQ" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\PIC統一資訊\RC\FsWebApp.Install\FsWebApp"
+
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebApp.Pic" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\PIC統一資訊\RC\FsWebApp.Install\FsWebApp"
+
+xcopy /F /R /E /Y /I "$(SolutionDir)..\Release.Packages\FsWebProvider-6.2" "$(SolutionDir)..\..\FSWebApp.Releases\FSDashboard\AllDashboard\PIC統一資訊\RC\FsWebApp.Install\FsWebProvider-6.2"
+
+</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
