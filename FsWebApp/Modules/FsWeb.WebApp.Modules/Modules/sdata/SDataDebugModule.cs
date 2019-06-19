@@ -5,7 +5,6 @@ using System.Reflection;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper.Execution;
 using FsDashboard.Model.ViewModel;
 using FsWeb.WebApp.Helpers.Extensions;
 using log4net;

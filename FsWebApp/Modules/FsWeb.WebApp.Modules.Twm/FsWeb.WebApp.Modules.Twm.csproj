@@ -54,8 +54,8 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\Release.Packages\FsLibs.Repository\MySql.Data.Entity.EF6.dll</HintPath>
     </Reference>
-    <Reference Include="Nancy">
-      <HintPath>..\..\packages\Nancy.1.4.4\lib\net40\Nancy.dll</HintPath>
+    <Reference Include="Nancy, Version=1.4.5.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\packages\Nancy.1.4.5\lib\net40\Nancy.dll</HintPath>
       <Private>True</Private>
     </Reference>
     <Reference Include="System" />
@@ -101,6 +101,7 @@
     <Content Include="wwwroot\Scripts\TWM\twmDcmsController.js" />
     <Content Include="wwwroot\Scripts\TWM\twmRepoConfig.js" />
     <Content Include="wwwroot\Views\Twm\repoConfig.html" />
+    <None Include="app.config" />
     <None Include="FSDeveloperSigned.snk" />
     <None Include="packages.config" />
     <Content Include="Views\Twm\index.cshtml">

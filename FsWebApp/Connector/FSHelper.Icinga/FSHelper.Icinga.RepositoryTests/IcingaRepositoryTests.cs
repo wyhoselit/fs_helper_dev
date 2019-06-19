@@ -1,5 +1,4 @@
-﻿using FSHelper.Icinga.Repository;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -21,9 +20,8 @@ using UnitConversionLib;
 
 namespace FSHelper.Icinga.Repository.Tests
 {
+
     #region
-
-
 
     #endregion
 
@@ -121,17 +119,17 @@ namespace FSHelper.Icinga.Repository.Tests
             //http://www.codeproject.com/Articles/787029/UnitConversionLib-Smart-Unit-Conversion-Library-in
             var D = Measurable.Parse("100m");
             var T = Measurable.Parse("10sec");
-            var V = D / T;
+            var V = D/T;
             Console.WriteLine("{0:0.0}", V); // will show 10.0 m/sec
 
             var bit = Unit.CreateNew("b");
-            var B = bit * 8;
+            var B = bit*8;
             Unit.Register(ref B, "B");
-            var KB = B * 1024;
+            var KB = B*1024;
             Unit.Register(ref KB, "KB");
-            var MB = KB * 1024;
+            var MB = KB*1024;
             Unit.Register(ref MB, "MB");
-            var GB = MB * 1024;
+            var GB = MB*1024;
             Unit.Register(ref GB, "GB");
 
             var G = Measurable.Parse("17GB");
@@ -143,17 +141,17 @@ namespace FSHelper.Icinga.Repository.Tests
         {
             var D = Measurable.Parse("100m");
             var T = Measurable.Parse("10sec");
-            var V = D / T;
+            var V = D/T;
             Console.WriteLine("{0:0.0}", V); // will show 10.0 m/sec
 
             var bit = Unit.CreateNew("b");
-            var B = bit * 8;
+            var B = bit*8;
             Unit.Register(ref B, "B");
-            var KB = B * 1024;
+            var KB = B*1024;
             Unit.Register(ref KB, "KB");
-            var MB = KB * 1024;
+            var MB = KB*1024;
             Unit.Register(ref MB, "MB");
-            var GB = MB * 1024;
+            var GB = MB*1024;
             Unit.Register(ref GB, "GB");
 
             //http://www.codeproject.com/Articles/787029/UnitConversionLib-Smart-Unit-Conversion-Library-in
@@ -356,7 +354,7 @@ namespace FSHelper.Icinga.Repository.Tests
             Assert.AreNotEqual(0, serviceAll.Count);
             var hostFilter = serviceAll.First().HostAlias;
 
-            var filter = new IcingaServiceStateFilter { HostAlias = hostFilter };
+            var filter = new IcingaServiceStateFilter {HostAlias = hostFilter};
             var filterHost = serviceAll.Filter(filter);
 
             Assert.AreNotEqual(serviceAll.Count, filterHost.Count);
@@ -367,7 +365,7 @@ namespace FSHelper.Icinga.Repository.Tests
             }
         }
 
-        [TestMethod()]
+        [TestMethod]
         public void GetPerformanceRawViewsFilterFromFileTest()
         {
             var filtered = new List<IcingaServiceStateFilter>();
@@ -384,7 +382,6 @@ namespace FSHelper.Icinga.Repository.Tests
             Assert.AreNotEqual(0, defaultFilter.Count);
 
             defaultFilter.ForEach(p => Console.WriteLine(p.ToJson()));
-
         }
     }
 }

@@ -35,7 +35,9 @@ namespace FsHelper.ExtraData.Repository.Helper
                     {
                         //https://stackoverflow.com/questions/49521193/csvhelper-ignore-case-for-header-names
                         // Ignore header case.
-                        csv.Configuration.PrepareHeaderForMatch = header => header.ToLower();
+                        //https://joshclose.github.io/CsvHelper/getting-started/
+                        //In this case, the names are lower case. We want our property names to be Pascal Case, so we can just change how our properties match against the header names.
+                        csv.Configuration.PrepareHeaderForMatch = (string header,int index) => header.ToLower();
                         data.AddRange(csv.GetRecords<ExtraDataFormat>().ToList());
                        data =  data.Select(d => 
                        {
