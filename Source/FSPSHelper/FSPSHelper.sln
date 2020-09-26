@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.29806.167
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FSPSHelper", "FSPSHelper\FSPSHelper.csproj", "{9A11523B-7958-44A9-B67E-3C986E8F028F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{4912DE37-7A36-4436-BBF7-F82EDCB7F26E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Dashboard", "Dashboard", "{C8694919-82CB-4F78-84DF-0776F398F641}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FsWeb.Status.Engine", "..\Dashboard\FsWeb.Status.Engine\FsWeb.Status.Engine.csproj", "{9C079094-15A3-4308-8A74-5BF7D54F8D00}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FSPSHelperTests", "Tests\FSPSHelperTests\FSPSHelperTests.csproj", "{1E344915-7114-4D16-A058-6830C32CD26F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Foglight", "Foglight", "{71E8A3E1-9BBA-4F82-B1A6-3CB209DFEEDD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{A73907B3-911B-4394-9142-22E658279400}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FoglightHelper", "Foglight\FoglightHelper\FoglightHelper.csproj", "{D7D7B84A-4B28-4332-9301-D627B1717797}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FoglightHelperTests", "Foglight\FoglightHelperTests\FoglightHelperTests.csproj", "{4D66BCB0-0164-4CE8-BB20-5D340DB98BFB}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9A11523B-7958-44A9-B67E-3C986E8F028F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A11523B-7958-44A9-B67E-3C986E8F028F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A11523B-7958-44A9-B67E-3C986E8F028F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A11523B-7958-44A9-B67E-3C986E8F028F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C079094-15A3-4308-8A74-5BF7D54F8D00}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C079094-15A3-4308-8A74-5BF7D54F8D00}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C079094-15A3-4308-8A74-5BF7D54F8D00}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C079094-15A3-4308-8A74-5BF7D54F8D00}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1E344915-7114-4D16-A058-6830C32CD26F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1E344915-7114-4D16-A058-6830C32CD26F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1E344915-7114-4D16-A058-6830C32CD26F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1E344915-7114-4D16-A058-6830C32CD26F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D7D7B84A-4B28-4332-9301-D627B1717797}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D7D7B84A-4B28-4332-9301-D627B1717797}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D7D7B84A-4B28-4332-9301-D627B1717797}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D7D7B84A-4B28-4332-9301-D627B1717797}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D66BCB0-0164-4CE8-BB20-5D340DB98BFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D66BCB0-0164-4CE8-BB20-5D340DB98BFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D66BCB0-0164-4CE8-BB20-5D340DB98BFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D66BCB0-0164-4CE8-BB20-5D340DB98BFB}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{9C079094-15A3-4308-8A74-5BF7D54F8D00} = {C8694919-82CB-4F78-84DF-0776F398F641}
+		{1E344915-7114-4D16-A058-6830C32CD26F} = {4912DE37-7A36-4436-BBF7-F82EDCB7F26E}
+		{A73907B3-911B-4394-9142-22E658279400} = {71E8A3E1-9BBA-4F82-B1A6-3CB209DFEEDD}
+		{D7D7B84A-4B28-4332-9301-D627B1717797} = {71E8A3E1-9BBA-4F82-B1A6-3CB209DFEEDD}
+		{4D66BCB0-0164-4CE8-BB20-5D340DB98BFB} = {A73907B3-911B-4394-9142-22E658279400}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {540C1A7D-1315-440F-A7DD-11846669880B}
+	EndGlobalSection
+EndGlobal

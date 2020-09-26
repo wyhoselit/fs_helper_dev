@@ -1,0 +1,17 @@
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\FSPSHelper.deps.json
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\FSPSHelper.dll
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\obj\Debug\netstandard2.0\FSPSHelper.csprojAssemblyReference.cache
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\obj\Debug\netstandard2.0\FSPSHelper.AssemblyInfoInputs.cache
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\obj\Debug\netstandard2.0\FSPSHelper.AssemblyInfo.cs
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\FSPSHelper.pdb
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\obj\Debug\netstandard2.0\FSPSHelper.csproj.CoreCompileInputs.cache
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\obj\Debug\netstandard2.0\FSPSHelper.dll
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\obj\Debug\netstandard2.0\FSPSHelper.pdb
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\Newtonsoft.Json.dll
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\Newtonsoft.Json.xml
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\obj\Debug\netstandard2.0\FSPSHelper.csproj.CopyComplete
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\log4net.dll
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\log4net.xml
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\Microsoft.CSharp.dll
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\System.Dynamic.dll
+E:\Projects\FSPSHelper\Source\FSPSHelper\FSPSHelper\bin\Debug\netstandard2.0\Microsoft.CSharp.xml
