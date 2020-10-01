@@ -53,19 +53,21 @@
             },
             "MSTest.TestAdapter": {
               "target": "Package",
-              "version": "[2.1.0, )"
+              "version": "[2.1.2, )"
             },
             "MSTest.TestFramework": {
               "target": "Package",
-              "version": "[2.1.0, )"
+              "version": "[2.1.2, )"
             },
             "Microsoft.NET.Test.Sdk": {
               "target": "Package",
-              "version": "[16.5.0, )"
+              "version": "[16.7.1, )"
             },
             "coverlet.collector": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
               "target": "Package",
-              "version": "[1.2.0, )"
+              "version": "[1.3.0, )"
             }
           },
           "imports": [
@@ -190,6 +192,10 @@
       "frameworks": {
         "netstandard2.0": {
           "dependencies": {
+            "Microsoft.Extensions.Configuration": {
+              "target": "Package",
+              "version": "[3.1.8, )"
+            },
             "NETStandard.Library": {
               "suppressParent": "All",
               "target": "Package",
@@ -198,15 +204,23 @@
             },
             "RestSharp": {
               "target": "Package",
-              "version": "[106.11.5, )"
+              "version": "[106.11.7, )"
             },
             "RestSharp.Serializers.Utf8Json": {
               "target": "Package",
-              "version": "[106.11.5, )"
+              "version": "[106.11.7, )"
+            },
+            "Serilog": {
+              "target": "Package",
+              "version": "[2.10.0, )"
             },
             "System.Runtime": {
               "target": "Package",
               "version": "[4.3.1, )"
+            },
+            "Z.Expressions.Eval": {
+              "target": "Package",
+              "version": "[4.0.19, )"
             }
           },
           "imports": [

@@ -44,9 +44,9 @@ namespace FoglightHelper
 
                 var allItems = (List<FoglightItemHostGroup>) requestItem.Data;
 
-                var maxDepth = thisSetting.GetJObject("maxDepth")?.ToString() ?? "2";
-                var maxObjectCount = thisSetting.GetJObject("maxObjectCount")?.ToString() ?? "50000";
-                var showLink = thisSetting.GetJObject("showLink").IsNotNull();
+                var maxDepth = thisSetting.GetJToken("maxDepth")?.ToString() ?? "2";
+                var maxObjectCount = thisSetting.GetJToken("maxObjectCount")?.ToString() ?? "50000";
+                var showLink = thisSetting.GetJToken("showLink").IsNotNull();
                 var timeRangeHour = thisSetting.GetJToken("timeRangeHour")?.ToObject<int>()?? 24;
 
                 var path = "/topology/batchQuery";

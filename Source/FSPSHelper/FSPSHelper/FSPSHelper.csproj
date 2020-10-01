@@ -2,20 +2,21 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <AssemblyVersion>1.2020.20270.0642</AssemblyVersion>
-    <FileVersion>1.2020.20270.0642</FileVersion>
+    <AssemblyVersion>1.2020.20275.0113</AssemblyVersion>
+    <FileVersion>1.2020.20275.0113</FileVersion>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="RestSharp" Version="106.11.5" />
-    <PackageReference Include="RestSharp.Serializers.Utf8Json" Version="106.11.5" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="3.1.8" />
+    <PackageReference Include="RestSharp" Version="106.11.7" />
+    <PackageReference Include="RestSharp.Serializers.Utf8Json" Version="106.11.7" />
+    <PackageReference Include="Serilog" Version="2.10.0" />
     <PackageReference Include="System.Runtime" Version="4.3.1" />
+    <PackageReference Include="Z.Expressions.Eval" Version="4.0.19" />
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="log4net">
-      <HintPath>..\..\Dashboard\FsWeb.Status.Engine\bin\Debug\log4net.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.CSharp">
       <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\Microsoft.CSharp.dll</HintPath>
     </Reference>

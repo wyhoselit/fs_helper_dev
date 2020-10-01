@@ -3,18 +3,139 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Z.Expressions;
 
 namespace FSPSHelper.Helper
 {
     public static class StringExtensions
     {
+        public static double Formula(this string formula, double val)
+        {
+            //20 10 01
+            var values = new Dictionary<string, object>
+            {
+                {"v", val},
+                {"val", val},
+                {"value", val}
+            };
 
+            var result = Formula(formula, values);
+            if (result != double.NaN) return result;
+
+            return val;
+        }
+
+
+        public static double Formula(this string formula, Dictionary<string, object> values)
+        {
+            //20 10 01
+            try
+            {
+                //https://dotnetfiddle.net/COq6FC/
+                return Eval.Execute<double>(formula, values);
+                //Logger.Debug(formula +":"+ p.Value + ":" + thisformula+"="+val);
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine(e);
+                return double.NaN;
+            }
+        }
+
+        public static double Formula(this string formula, params object[] values)
+        {
+            //20 10 01
+            try
+            {
+                return Eval.Execute<double>(formula, values);
+                //Logger.Debug(formula +":"+ p.Value + ":" + thisformula+"="+val);
+            }
+            catch (Exception)
+            {
+                //Console.WriteLine(e);
+                return double.NaN;
+            }
+        }
+
+
+        public static void AddRange<T, S>(this Dictionary<T, S> source, Dictionary<T, S> collection)
+        {
+            //20 09 29
+            //http://stackoverflow.com/questions/3982448/adding-a-dictionary-to-another
+            if (collection == null)
+            {
+                return;
+                throw new ArgumentNullException("Collection is null");
+            }
+
+            foreach (var item in collection)
+            {
+                if (!source.ContainsKey(item.Key))
+                {
+                    source.Add(item.Key, item.Value);
+                }
+            }
+        }
+
+
+        public static string[] SplitMultiChar(this string str, string splitList)
+        {
+            //20 09 29
+            return str.IsNull() ? string.Empty.Split() : str.Split(splitList.ToCharArray(), StringSplitOptions.None);
+        }
+
+        public static MatchCollection RegMatchs(
+            this string value,
+            string pattern,
+            RegexOptions regOptions = RegexOptions.IgnoreCase)
+        {
+            //20 09 29
+            if (value == null)
+            {
+                value = string.Empty;
+            }
+
+            var regex = new Regex(pattern, regOptions);
+            return regex.Matches(value);
+        }
+
+        public static string Add(this string str, params object[] args)
+        {
+            //20 09 29
+            if (str == null)
+            {
+                str = string.Empty;
+            }
+
+            var sb = new StringBuilder(str);
+
+            // if(!str.IsEmpty())
+            // sb.AppendLine(str);
+            foreach (var add in args)
+            {
+                if (!add.ToString().Trim().IsEmpty())
+                {
+                    sb.AppendLine(add.ToString());
+                }
+            }
+
+            return sb.ToString();
+        }
+
+
+        public static string JoinFormat<T>(this IEnumerable<T> list, string separator, string formatString)
+        {
+            //20 09 28
+            // http://stackoverflow.com/questions/10347455/string-format-with-string-join
+            formatString = string.IsNullOrWhiteSpace(formatString) ? "{0}" : formatString;
+            return string.Join(separator, list.Select(item => string.Format(formatString, item)));
+        }
 
         public static string[] Split(this string str, string splitter)
         {
             //20 09 25
             // http://stackoverflow.com/questions/2245442/c-sharp-split-a-string-by-another-string
-            return str.IsNull() ? string.Empty.Split() : str.Split(new[] { splitter }, StringSplitOptions.None);
+            return str.IsNull() ? string.Empty.Split() : str.Split(new[] {splitter}, StringSplitOptions.None);
         }
 
         public static string AddString(this string str, params object[] args)

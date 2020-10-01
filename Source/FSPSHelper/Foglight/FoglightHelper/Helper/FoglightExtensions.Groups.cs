@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using FoglightHelper.Model;
 using FSPSHelper;
 using FSPSHelper.Helper;
@@ -29,6 +30,7 @@ namespace FoglightHelper
                 {
                     //already have this Group
                     return currentHostGroup;
+                    //return currentHostGroup.DeepCopy(); 
                 }
 
                 //not in index?

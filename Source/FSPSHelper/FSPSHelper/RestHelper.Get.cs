@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using FSPSHelper.Helper;
 using FSPSHelper.Model;
@@ -16,7 +17,7 @@ namespace FSPSHelper
         )
         {
             var opStatus = new OperationStatus();
-            opStatus.AddTrace($"get: {restHelper.RestClient.BaseHost} / {requestUrl}");
+            opStatus.AddTrace($"get: {restHelper.BaseUrl}{requestUrl}");
 
             if (requestUrl.Length == 0) requestUrl = "/";
             try
@@ -34,7 +35,27 @@ namespace FSPSHelper
                     foreach (var p in parameters)
                     {
                         opStatus.AddTrace($"Add Params {p.Key}: {p.Value}");
-                        request.AddOrUpdateParameter(p.Key, p.Value);
+                        if (p.Value is Array || p.Value is IList)
+                        {
+                            if (p.Value is Array)
+                            {
+                                foreach (var v in (Array) p.Value)
+                                {
+                                    request.AddParameter(p.Key, v, ParameterType.GetOrPost);
+                                }
+                            }
+                            else
+                            {
+                                foreach (var v in (IList) p.Value)
+                                {
+                                    request.AddParameter(p.Key, v, ParameterType.GetOrPost);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            request.AddOrUpdateParameter(p.Key, p.Value);
+                        }
                     }
 
                 var response = restHelper.RestClient.Execute(request);
@@ -42,7 +63,6 @@ namespace FSPSHelper
 
                 if (response.IsSuccessful)
                 {
-                    
                     var result = response.Content.ToObject();
                     result.AddTrace(opStatus.TraceLog);
                     return result;

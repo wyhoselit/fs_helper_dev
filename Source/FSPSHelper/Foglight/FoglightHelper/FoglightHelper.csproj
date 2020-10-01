@@ -2,8 +2,9 @@
 
   <PropertyGroup>
     <TargetFramework>netstandard2.0</TargetFramework>
-    <AssemblyVersion>1.2020.20270.0642</AssemblyVersion>
-    <FileVersion>1.2020.20270.0642</FileVersion>
+    <AssemblyVersion>1.2020.20275.0113</AssemblyVersion>
+    <FileVersion>1.2020.20275.0113</FileVersion>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
   <ItemGroup>
@@ -11,14 +12,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="log4net">
-      <HintPath>..\..\Dashboard\FsWeb.Status.Engine\bin\Debug\log4net.dll</HintPath>
-    </Reference>
     <Reference Include="Microsoft.CSharp">
       <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\Microsoft.CSharp.dll</HintPath>
     </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>..\..\..\Dashboard\FsWeb.Status.Engine\bin\Debug\Newtonsoft.Json.dll</HintPath>
+      <Private>true</Private>
     </Reference>
   </ItemGroup>
 

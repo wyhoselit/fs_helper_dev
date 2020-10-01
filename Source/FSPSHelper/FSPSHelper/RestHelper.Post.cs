@@ -17,7 +17,7 @@ namespace FSPSHelper
         )
         {
             var opStatus = new OperationStatus();
-            opStatus.AddTrace($"get: {restHelper.RestClient.BaseHost} / {requestUrl}");
+            opStatus.AddTrace($"Post: {restHelper.BaseUrl}{requestUrl}");
 
             if (requestUrl.Length == 0) requestUrl = "/";
             try
@@ -60,7 +60,10 @@ namespace FSPSHelper
                 opStatus.Status = response.IsSuccessful;
                 if (response.IsSuccessful)
                 {
-                    return response.Content.ToObject();
+                    
+                    var result =  response.Content.ToObject();
+                    result.AddTrace(opStatus.TraceLog);
+                    return result;
                 }
 
                 opStatus.AddTrace($"Post {response.Server} not successful. return raw data");

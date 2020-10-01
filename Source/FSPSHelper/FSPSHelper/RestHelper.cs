@@ -1,16 +1,13 @@
 ﻿using System;
 using System.Net;
-using System.Reflection;
-using log4net;
 using RestSharp;
 using RestSharp.Serializers.Utf8Json;
+using Serilog;
 
 namespace FSPSHelper
 {
     public partial class RestHelper
     {
-        private static readonly ILog Logger = LogManager.GetLogger(MethodBase.GetCurrentMethod().DeclaringType);
-        private string _baseUrl;
         private TimeSpan _cacheTime;
 
         public IRestClient RestClient;
@@ -28,12 +25,15 @@ namespace FSPSHelper
             ServicePointManager.ServerCertificateValidationCallback +=
                 (sender, certificate, chain, sslPolicyErrors) => true;
 
-            _baseUrl = baseUrl;
+            //Log.Debug($"BaseUrl: = {baseUrl} cacheInSec: {cacheInSec}");
+
+            BaseUrl = baseUrl;
             _cacheTime = TimeSpan.FromSeconds(cacheInSec);
             RestClient = new RestClient(baseUrl);
             RestClient.RemoteCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) => true;
             RestClient.UseUtf8Json();
-
         }
+
+        public string BaseUrl { get; }
     }
 }
