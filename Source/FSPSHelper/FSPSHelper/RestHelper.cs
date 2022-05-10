@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Net;
 using RestSharp;
+using System.Net.Http;
 using RestSharp.Serializers.Utf8Json;
-using Serilog;
 
 namespace FSPSHelper
 {
@@ -10,7 +10,7 @@ namespace FSPSHelper
     {
         private TimeSpan _cacheTime;
 
-        public IRestClient RestClient;
+        public RestClient RestClient;
 
         public RestHelper(string baseUrl)
             : this(baseUrl, 60)
@@ -30,8 +30,8 @@ namespace FSPSHelper
             BaseUrl = baseUrl;
             _cacheTime = TimeSpan.FromSeconds(cacheInSec);
             RestClient = new RestClient(baseUrl);
-            RestClient.RemoteCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) => true;
-            RestClient.UseUtf8Json();
+            //RestClient.RemoteCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) => true;
+            //RestClient.UseUtf8Json();
         }
 
         public string BaseUrl { get; }

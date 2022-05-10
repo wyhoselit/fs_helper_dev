@@ -1,16 +1,63 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Newtonsoft.Json;
 using Z.Expressions;
 
 namespace FSPSHelper.Helper
 {
     public static class StringExtensions
     {
+        public static string GetAlert(this double value, object setting)
+        {
+            return GetAlert(value, setting, false);
+        }
+
+        public static string GetAlert(this double value, object setting, bool trace)
+        {
+            if (setting == null) return "Unknown";
+
+            try
+            {
+                var config = JsonConvert.DeserializeObject<Dictionary<string, string>>(setting.ToJson());
+                foreach (var c in config)
+                {
+                    var check = value.Formula(c.Value);
+
+                    if (trace) Console.WriteLine($"check [{c.Key}] [{value}] with [{c.Value}] = {check}");
+                    if (check > 0) return $"{c.Key}";
+                }
+
+                if (trace) Console.WriteLine($"{value} return default");
+
+                return "Default"; //default
+            }
+            catch (Exception e)
+            {
+                Console.WriteLine($"GetAlert: {value} Error");
+                Console.WriteLine(setting);
+                Console.WriteLine(e);
+            }
+
+            if (trace) Console.WriteLine($"{value}return Unknown");
+            return "Unknown";
+        }
+
+        public static double Formula(this double val, string formula)
+        {
+            //20 10 04
+            if (formula.IsEmpty()) return val;
+            //20 10 04
+            return formula.Formula(val);
+        }
+
         public static double Formula(this string formula, double val)
         {
+            //20.10.04
+            if (formula.IsEmpty()) return val;
             //20 10 01
             var values = new Dictionary<string, object>
             {
@@ -19,8 +66,8 @@ namespace FSPSHelper.Helper
                 {"value", val}
             };
 
-            var result = Formula(formula, values);
-            if (result != double.NaN) return result;
+            var result = Formula(formula.ToLower(), values);
+            if (!double.IsNaN(result)) return result;
 
             return val;
         }
@@ -31,13 +78,16 @@ namespace FSPSHelper.Helper
             //20 10 01
             try
             {
+                if (formula.IsEmpty()) return double.NaN;
                 //https://dotnetfiddle.net/COq6FC/
                 return Eval.Execute<double>(formula, values);
                 //Logger.Debug(formula +":"+ p.Value + ":" + thisformula+"="+val);
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                //Console.WriteLine(e);
+                Console.WriteLine($"Formula: [{formula}] Error");
+                Console.WriteLine(values);
+                Console.WriteLine(e);
                 return double.NaN;
             }
         }
@@ -47,12 +97,17 @@ namespace FSPSHelper.Helper
             //20 10 01
             try
             {
+                //20 10 04
+                if (formula.IsEmpty()) return double.NaN;
+
                 return Eval.Execute<double>(formula, values);
                 //Logger.Debug(formula +":"+ p.Value + ":" + thisformula+"="+val);
             }
-            catch (Exception)
+            catch (Exception e)
             {
-                //Console.WriteLine(e);
+                Console.WriteLine($"Formula {formula} Exception");
+                Console.WriteLine(values);
+                Console.WriteLine(e);
                 return double.NaN;
             }
         }
@@ -64,17 +119,13 @@ namespace FSPSHelper.Helper
             //http://stackoverflow.com/questions/3982448/adding-a-dictionary-to-another
             if (collection == null)
             {
+                Console.WriteLine("collection is null");
                 return;
-                throw new ArgumentNullException("Collection is null");
             }
 
             foreach (var item in collection)
-            {
                 if (!source.ContainsKey(item.Key))
-                {
                     source.Add(item.Key, item.Value);
-                }
-            }
         }
 
 
@@ -90,10 +141,7 @@ namespace FSPSHelper.Helper
             RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
             //20 09 29
-            if (value == null)
-            {
-                value = string.Empty;
-            }
+            if (value == null) value = string.Empty;
 
             var regex = new Regex(pattern, regOptions);
             return regex.Matches(value);
@@ -102,22 +150,15 @@ namespace FSPSHelper.Helper
         public static string Add(this string str, params object[] args)
         {
             //20 09 29
-            if (str == null)
-            {
-                str = string.Empty;
-            }
+            if (str == null) str = string.Empty;
 
             var sb = new StringBuilder(str);
 
             // if(!str.IsEmpty())
             // sb.AppendLine(str);
             foreach (var add in args)
-            {
                 if (!add.ToString().Trim().IsEmpty())
-                {
                     sb.AppendLine(add.ToString());
-                }
-            }
 
             return sb.ToString();
         }
@@ -143,14 +184,29 @@ namespace FSPSHelper.Helper
             //20 09 25
             var sb = new StringBuilder();
             sb.Append(str);
-            foreach (var add in args)
-            {
-                sb.Append(add);
-            }
+            foreach (var add in args) sb.Append(add);
 
             return sb.ToString();
         }
+        public static string GetFileNameSafe(this string value)
+        {
+            if(value.IsEmpty()) return string.Empty;
+            foreach (var c in Path.GetInvalidFileNameChars()) value = value.Replace(c, '_');
+            return value;
+        }
+        public static string GetFilename(this string value)
+        {
+            if (value.IsEmpty()) return string.Empty;
+            return Path.GetFileName(value);
+        }
 
+        public static string GetFolder(this string value)
+        {
+            if (value.IsEmpty()) return string.Empty;
+
+            // http://msdn.microsoft.com/en-us/library/system.io.path.getdirectoryname(v=vs.110).aspx
+            return Path.GetDirectoryName(value);
+        }
 
         public static string ToDisplayNumber(
             this object value,
@@ -162,10 +218,7 @@ namespace FSPSHelper.Helper
             //20 09 25
             try
             {
-                if (value.IsNull())
-                {
-                    return string.Empty;
-                }
+                if (value.IsNull()) return string.Empty;
 
                 // http://stackoverflow.com/questions/3738232/displaying-bandwidth-speed-in-a-user-friendly-format
                 var ordinals = new[] {string.Empty, "K", "M", "G", "T", "P", "E"};
@@ -174,11 +227,9 @@ namespace FSPSHelper.Helper
                 if (parsed)
                 {
                     if (rateBy == 1)
-                    {
                         return "{0}{1}".FormatString(
                             Math.Round(rate, round, MidpointRounding.AwayFromZero).ToString(format),
                             type);
-                    }
 
                     var ordinal = 0;
                     while (rate > rateBy)
@@ -195,8 +246,11 @@ namespace FSPSHelper.Helper
 
                 return "{0}{1}".FormatString(value.ToString(), type);
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                Console.WriteLine("ToDisplayNumber: Error");
+                Console.WriteLine(value);
+                Console.WriteLine(e);
                 return value.ToString();
             }
         }
@@ -208,8 +262,10 @@ namespace FSPSHelper.Helper
             {
                 return string.Format(format, args);
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                Console.WriteLine("FormatString Error");
+                Console.WriteLine(e);
                 return format;
             }
         }
@@ -221,27 +277,23 @@ namespace FSPSHelper.Helper
             RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
             //
-            if (value == null)
-            {
-                value = string.Empty;
-            }
+            if (value == null) value = string.Empty;
 
             try
             {
                 return Regex.Replace(value, pattern, replacement, regOptions);
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                Console.WriteLine($"RegReplace: value[{value}] pattern[{pattern}] replace[{replacement}] Error");
+                Console.WriteLine(e);
                 return value;
             }
         }
 
         public static bool Match(this string value, string pattern, RegexOptions regOptions = RegexOptions.IgnoreCase)
         {
-            if (value == null)
-            {
-                value = string.Empty;
-            }
+            if (value == null) value = string.Empty;
 
             var regex = new Regex(pattern, regOptions);
             return regex.IsMatch(value);
@@ -271,10 +323,7 @@ namespace FSPSHelper.Helper
             try
             {
                 //if(value.IsEmpty()) return true;
-                if (filter.IsNull() || !filter.Any())
-                {
-                    return true;
-                }
+                if (filter.IsNull() || !filter.Any()) return true;
                 //var escapeFilter = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 //escapeFilter["["] = ".";
                 //escapeFilter[Regex.Escape("[")] = ".";
@@ -283,19 +332,19 @@ namespace FSPSHelper.Helper
                 //filter = filter.MultipleReplace(escapeFilter);
 
                 if (splitBy.Equals(string.Empty))
-                {
                     try
                     {
                         if (matchExactly) filter = $"^{filter}$";
                         return filter.StartsWith("!") ? !value.Match(filter) : value.Match(filter);
                     }
-                    catch (Exception exp)
+                    catch (Exception e)
                     {
+                        Console.WriteLine($"StringFilter: {filter} Error");
+                        Console.WriteLine(e);
                         filter = Regex.Escape(filter);
                         if (matchExactly) filter = $"^{filter}$";
                         return filter.StartsWith("!") ? !value.Match(filter) : value.Match(filter);
                     }
-                }
 
                 var trueFilter = filter.Trim().SplitQuote(splitBy).Where(s => !s.StartsWith("!")).ToList();
                 var notFilter =
@@ -305,38 +354,30 @@ namespace FSPSHelper.Helper
                 {
                     if (matchExactly)
                     {
-                        if (!trueFilter.Any(f => value.Match($"^{f}$")))
-                        {
-                            return false;
-                        }
+                        if (!trueFilter.Any(f => value.Match($"^{f}$"))) return false;
 
                         return !notFilter.Any(f => value.Match($"^{f}$"));
                     }
 
-                    if (!trueFilter.Any(f => value.Match(f)))
-                    {
-                        return false;
-                    }
+                    if (!trueFilter.Any(f => value.Match(f))) return false;
 
                     return !notFilter.Any(f => value.Match(f));
                 }
 
                 if (trueFilter.Any())
-                {
                     return matchExactly
                         ? trueFilter.Any(f => value.Match($"^{f}$"))
                         : trueFilter.Any(f => value.Match(f));
-                }
 
                 if (notFilter.Any())
-                {
                     return matchExactly
                         ? !notFilter.Any(f => value.Match($"^{f}$"))
                         : !notFilter.Any(f => value.Match(f));
-                }
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                Console.WriteLine("StringFilter: Error");
+                Console.WriteLine(e);
             }
 
             return false;
@@ -349,20 +390,14 @@ namespace FSPSHelper.Helper
 
         public static bool IsEmpty(this string s)
         {
-            if (s.IsNull())
-            {
-                return true;
-            }
+            if (s.IsNull()) return true;
 
             return string.IsNullOrEmpty(s.Trim());
         }
 
         public static string ToCamelCase(this string str)
         {
-            if (!string.IsNullOrEmpty(str) && str.Length > 1)
-            {
-                return char.ToLowerInvariant(str[0]) + str.Substring(1);
-            }
+            if (!string.IsNullOrEmpty(str) && str.Length > 1) return char.ToLowerInvariant(str[0]) + str.Substring(1);
 
             return str;
         }

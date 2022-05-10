@@ -16,6 +16,12 @@ namespace FoglightHelper.Model
             this.CopyPropertiesFrom(item);
         }
 
+        public FoglightMetricData(FoglightItemHostGroupCache item)
+        {
+            //21'01-11
+            this.CopyPropertiesFrom(item);
+        }
+
         public string Metric { get; set; }
         public MetricValue AggregateValues { get; set; }
         public MetricValue LastValues { get; set; }

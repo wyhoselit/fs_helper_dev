@@ -11,7 +11,6 @@ namespace FSPSHelper.Helper
 {
     public static class JsonExtensions
     {
-
         public static Dictionary<string, string> ParseJsonKeyValue(this JProperty item, string paramName)
         {
             //200929
@@ -34,7 +33,7 @@ namespace FSPSHelper.Helper
         {
             var jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
 
-            var jArray = (JArray)item.Value;
+            var jArray = (JArray) item.Value;
 
             paramName = (paramName.Any() ? paramName + splitWith : "") + item.Name;
 
@@ -110,19 +109,22 @@ namespace FSPSHelper.Helper
             //    Logger.Error($"ParseJsonArray: ({item.ToJson()}) Error", ex);
             //    return null;
             //}
-            catch (Exception)
+            catch (Exception e)
             {
-
+                Console.WriteLine("ParseJsonArray: Error");
+                Console.WriteLine(e);
             }
 
 
             return jsonKeyValues;
         }
+
         public static Dictionary<string, string> ParseJsonProperties(
             this JObject jObject,
             string paramName = "",
             string splitWith = ".")
-        {// 20 09 29
+        {
+            // 20 09 29
             var jsonKeyValues = new Dictionary<string, string>(StringComparer.InvariantCultureIgnoreCase);
 
             //https://adevelopersnotes.wordpress.com/2013/11/10/parsing-json-to-key-value-pairs-with-json-net/
@@ -138,7 +140,7 @@ namespace FSPSHelper.Helper
             };
             var propertyTypes = new List<JTokenType>(validPropertyValueTypes);
 
-            JTokenType[] validObjectTypes = { JTokenType.String, JTokenType.Array, JTokenType.Object };
+            JTokenType[] validObjectTypes = {JTokenType.String, JTokenType.Array, JTokenType.Object};
             var objectTypes = new List<JTokenType>(validObjectTypes);
 
             var currentParamName = paramName; //Need to track where we are.
@@ -178,9 +180,11 @@ namespace FSPSHelper.Helper
                         }
                     }
                 }
-                catch (Exception)
+                catch (Exception e)
                 {
                     //throw;
+                    Console.WriteLine("ParseJsonProperties Error");
+                    Console.WriteLine(e);
                 }
             } // End of ForEach
 
@@ -192,9 +196,11 @@ namespace FSPSHelper.Helper
             this object obj,
             string paramName = "",
             string splitWith = ".")
-        {//20 09 29
+        {
+            //20 09 29
             return obj.ToJObject().ParseJsonProperties(paramName, splitWith);
         }
+
         public static JToken GetJToken(this JToken thisToken, string key)
         {
             if (thisToken.IsNull()) return null;
@@ -236,7 +242,7 @@ namespace FSPSHelper.Helper
         //            var thisVal = thisObj.GetValue(key, StringComparison.OrdinalIgnoreCase);
         //            Console.WriteLine(thisVal.Type);
         //            return thisVal;
-                    
+
         //        }
         //        catch (Exception e)
         //        {
@@ -275,8 +281,11 @@ namespace FSPSHelper.Helper
 
                 return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, format.ToFormatting(), settings);
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                Console.WriteLine("ToJson Error");
+                Console.WriteLine(e);
+                Console.WriteLine(obj);
                 return null;
             }
         }
@@ -293,8 +302,10 @@ namespace FSPSHelper.Helper
 
                 return obj.IsNull() ? string.Empty : JsonConvert.SerializeObject(obj, settings);
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
+                Console.WriteLine("ToJsonNullIgnore Error");
+                Console.WriteLine(e);
                 return null;
             }
         }

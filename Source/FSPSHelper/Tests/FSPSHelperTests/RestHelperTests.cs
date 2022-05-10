@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.Net;
+using System.Net.Security;
 using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
@@ -32,7 +33,7 @@ namespace FSPSHelper.Tests
             //https://stackoverflow.com/questions/9620278/how-do-i-make-calls-to-a-rest-api-using-c
             var client = new RestClient("https://localhost:8443/api/v1");
 
-            client.RemoteCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) => true;
+            //client.RemoteCertificateValidationCallback = (sender, certificate, chain, sslPolicyErrors) => true;
             var auth = client.Authenticator;
 
             var token = "00f66b8d698ae4:d8a97f4b28673712ed5b4449";
@@ -42,7 +43,7 @@ namespace FSPSHelper.Tests
             // Content type is not required when adding parameters this way
             // This will also automatically UrlEncode the values
             request.AddParameter("authToken", token);
-            var response = client.Execute(request, Method.POST);
+            var response = client.ExecuteAsync(request, Method.Post).Result;
 
             Console.WriteLine(response.StatusCode);
             //Console.WriteLine(response.Content);
@@ -56,7 +57,7 @@ namespace FSPSHelper.Tests
                 //var jwtToken = new JwtAuthenticator(accessToken);
                 request = new RestRequest("/user/current");
                 request.AddOrUpdateParameter("Access-Token", accessToken, ParameterType.HttpHeader);
-                var user = client.Execute(request);
+                var user = client.ExecuteAsync(request).Result;
                 Console.WriteLine(user.StatusCode);
                 Console.WriteLine(response.Content);
 

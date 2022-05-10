@@ -1,8 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using FoglightHelper;
-using FoglightHelper.Model;
 using FSPSHelper.Helper;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -15,13 +13,27 @@ namespace FoglightHelperTests
         {
             var response = _foglightHelper.GetCurrentTask();
             Console.WriteLine(response.TraceLog);
-            Assert.AreEqual(true , response.Status);
-            var data = response.Data as List<FoglightTaskData>;
-            foreach (var task in data.Take(10))
+            Assert.AreEqual(true, response.Status, response.Data.ToJson());
+
+            //Console.WriteLine(response.Data.ToJson());
+            var data = response.Data.ToJObject();
+
+            var serverSummary = data.GetJToken("serverSummary");
+            var failedTask = data.GetJToken("Failed");
+            foreach (var task in failedTask.Take(10))
             {
                 Console.WriteLine(task.ToJsonNullIgnore());
             }
-            Console.WriteLine($"Total Task #{data.Count}");
+
+            Console.WriteLine($"Failed Task #{failedTask.Count()}");
+
+
+            foreach (var server in serverSummary.Take(10))
+            {
+                Console.WriteLine(server.ToJsonNullIgnore());
+            }
+
+            Console.WriteLine($"Server #{serverSummary.Count()}");
         }
 
         [TestMethod]
@@ -34,15 +46,36 @@ namespace FoglightHelperTests
             };
             var response = _foglightHelper.GetCurrentTask(setting);
             Console.WriteLine(response.TraceLog);
-            Assert.AreEqual(true, response.Status);
-            var data = response.Data as List<FoglightTaskData>;
 
-            foreach (var task in data.Take(10))
+            Assert.AreEqual(true, response.Status, response.Data.ToJson());
+
+            //Console.WriteLine(response.Data.ToJson());
+            var data = response.Data.ToJObject();
+
+            var serverSummary = data.GetJToken("serverSummary");
+            var failedTask = data.GetJToken("Failed");
+            var allTasks = data.GetJToken("AllTasks");
+            foreach (var task in allTasks.Take(10))
             {
                 Console.WriteLine(task.ToJsonNullIgnore());
             }
-            Console.WriteLine($"Total Task #{data.Count}");
-        }
 
+            Console.WriteLine($"Total Task #{allTasks.Count()}");
+
+            foreach (var task in failedTask.Take(10))
+            {
+                Console.WriteLine(task.ToJsonNullIgnore());
+            }
+
+            Console.WriteLine($"Failed Task #{failedTask.Count()}");
+
+
+            foreach (var server in serverSummary.Take(10))
+            {
+                Console.WriteLine(server.ToJsonNullIgnore());
+            }
+
+            Console.WriteLine($"Server #{serverSummary.Count()}");
+        }
     }
 }

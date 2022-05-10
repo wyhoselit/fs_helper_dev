@@ -110,11 +110,16 @@ namespace FSPSHelper.Model
             }
         }
 
-        public void AddTrace(object message)
+        public void AddTrace(object message, bool consoleWrite = false)
         {
             if (message != null)
             {
                 Trace.Add(message);
+                //21'0104
+                if (consoleWrite)
+                {
+                    Console.WriteLine(message);
+                }
             }
         }
 
@@ -145,6 +150,9 @@ namespace FSPSHelper.Model
 
         public void Exception(Exception e)
         {
+            //20.10.11
+            Console.WriteLine("OperationsStatus: Exception");
+            Console.WriteLine(e);
             Status = false;
             if (e == null) return;
             ExceptionMessage = e.Message;
@@ -187,7 +195,9 @@ namespace FSPSHelper.Model
 
 
             if (ex == null) return opStatus;
-
+            //20.10.11
+            Console.WriteLine("OperationsStatus.CreateFromException:");
+            Console.WriteLine(ex);
             //Logger.Error("OperationStatus: Exception\n " + ex.Message);
             opStatus.ExceptionMessage = ex.Message;
 

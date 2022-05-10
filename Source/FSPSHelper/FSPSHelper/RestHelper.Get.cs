@@ -34,13 +34,14 @@ namespace FSPSHelper
                 if (parameters != null)
                     foreach (var p in parameters)
                     {
-                        opStatus.AddTrace($"Add Params {p.Key}: {p.Value}");
                         if (p.Value is Array || p.Value is IList)
                         {
                             if (p.Value is Array)
                             {
                                 foreach (var v in (Array) p.Value)
                                 {
+                                    //21'0104
+                                    opStatus.AddTrace($"Add Params {p.Key}: {v}");
                                     request.AddParameter(p.Key, v, ParameterType.GetOrPost);
                                 }
                             }
@@ -48,17 +49,22 @@ namespace FSPSHelper
                             {
                                 foreach (var v in (IList) p.Value)
                                 {
+                                    //21'0104
+                                    opStatus.AddTrace($"Add Params {p.Key}: {v}");
                                     request.AddParameter(p.Key, v, ParameterType.GetOrPost);
                                 }
                             }
                         }
                         else
                         {
-                            request.AddOrUpdateParameter(p.Key, p.Value);
+                            //21'0104
+                            opStatus.AddTrace($"Add Params {p.Key}: {p.Value}");
+                            //22'0110 12H
+                            request.AddOrUpdateParameter(p.Key, p.Value.ToString());
                         }
                     }
-
-                var response = restHelper.RestClient.Execute(request);
+                //22'0110 12H
+                var response = restHelper.RestClient.ExecuteAsync(request).Result; //.Execute(request);
                 opStatus.Status = response.IsSuccessful;
 
                 if (response.IsSuccessful)
@@ -68,7 +74,8 @@ namespace FSPSHelper
                     return result;
                 }
 
-                opStatus.AddTrace($"Get {response.Server} not successful. return raw data");
+                opStatus.AddTrace($"Get {response.Server} not successful. return raw data", true);
+                Console.WriteLine(opStatus.TraceLog);
                 opStatus.AddTrace(response.Headers);
                 opStatus.AddTrace(response.ErrorMessage);
                 opStatus.Data = response.Content;
@@ -77,6 +84,8 @@ namespace FSPSHelper
             }
             catch (Exception e)
             {
+                opStatus.AddTrace("RestHelperExtensions.Get exception: ", true);
+                opStatus.AddTrace(e.Message);
                 opStatus.Exception(e);
                 opStatus.Data = new
                 {
@@ -85,6 +94,9 @@ namespace FSPSHelper
                     requestUrl
                 };
             }
+
+            //21'0116
+            opStatus.Status = false;
 
             return opStatus;
         }

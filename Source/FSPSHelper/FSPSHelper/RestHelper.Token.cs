@@ -24,7 +24,7 @@ namespace FSPSHelper
         //todo: get token and set Auth
         public OperationStatus SetAuthentication(
             object getAuthSetting
-            )
+        )
         {
             var opStatus = new OperationStatus();
             try
@@ -36,8 +36,8 @@ namespace FSPSHelper
                     opStatus.Data = getAuthSetting;
                     return opStatus;
                 }
-                var setting = (dynamic)getAuthSetting;
-                
+
+                var setting = (dynamic) getAuthSetting;
             }
             catch (Exception e)
             {

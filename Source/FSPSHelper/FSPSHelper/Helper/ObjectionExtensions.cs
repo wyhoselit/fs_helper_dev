@@ -8,14 +8,11 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.Serialization;
 using System.Runtime.Serialization.Formatters.Binary;
-using System.Text;
 
 namespace FSPSHelper.Helper
 {
     public static class ObjectionExtensions
     {
-
-
         public static void CopyPropertiesFrom(this object mainObj, object fromObj)
         {
             fromObj.CopyPropertiesTo(mainObj);
@@ -51,13 +48,13 @@ namespace FSPSHelper.Helper
             var typeSrc = copyFrom.GetType();
             // Collect all the valid properties to map
             var results = from srcProp in typeSrc.GetProperties()
-                          let targetProperty = typeDest.GetProperty(srcProp.Name)
-                          where srcProp.CanRead
-                                && targetProperty != null
-                                && (targetProperty.GetSetMethod(true) != null && !targetProperty.GetSetMethod(true).IsPrivate)
-                                && (targetProperty.GetSetMethod().Attributes & MethodAttributes.Static) == 0
-                                && targetProperty.PropertyType.IsAssignableFrom(srcProp.PropertyType)
-                          select new { sourceProperty = srcProp, targetProperty };
+                let targetProperty = typeDest.GetProperty(srcProp.Name)
+                where srcProp.CanRead
+                      && targetProperty != null && targetProperty.GetSetMethod(true) != null &&
+                      !targetProperty.GetSetMethod(true).IsPrivate &&
+                      (targetProperty.GetSetMethod().Attributes & MethodAttributes.Static) == 0 &&
+                      targetProperty.PropertyType.IsAssignableFrom(srcProp.PropertyType)
+                select new {sourceProperty = srcProp, targetProperty};
             //map the properties
             foreach (var props in results)
             {
@@ -68,17 +65,19 @@ namespace FSPSHelper.Helper
                 }
             }
         }
+
         public static T DeepCopy<T>(this T other)
         {
-            using (MemoryStream ms = new MemoryStream())
+            using (var ms = new MemoryStream())
             {
-                BinaryFormatter formatter = new BinaryFormatter();
+                var formatter = new BinaryFormatter();
                 formatter.Context = new StreamingContext(StreamingContextStates.Clone);
                 formatter.Serialize(ms, other);
                 ms.Position = 0;
-                return (T)formatter.Deserialize(ms);
+                return (T) formatter.Deserialize(ms);
             }
         }
+
         public static long MemorySize(this object obj)
         {
             //http://stackoverflow.com/questions/9324391/size-of-object-in-memory
@@ -95,7 +94,7 @@ namespace FSPSHelper.Helper
         {
             //http://stackoverflow.com/questions/10454519/best-way-to-compare-two-complex-object
             if (ReferenceEquals(obj, another)) return true;
-            if ((obj == null) || (another == null)) return false;
+            if (obj == null || another == null) return false;
             //Compare two object's class, return false if they are difference
             if (obj.GetType() != another.GetType()) return false;
 
@@ -115,7 +114,7 @@ namespace FSPSHelper.Helper
         public static bool CompareEx(this object obj, object another)
         {
             if (ReferenceEquals(obj, another)) return true;
-            if ((obj == null) || (another == null)) return false;
+            if (obj == null || another == null) return false;
             if (obj.GetType() != another.GetType()) return false;
 
             //properties: int, double, DateTime, etc, not class
@@ -129,15 +128,17 @@ namespace FSPSHelper.Helper
                 //Recursion
                 if (!objValue.DeepCompare(anotherValue)) result = false;
             }
+
             return result;
         }
 
         public static string GetUniquePropertyName(this ExpandoObject expObject, string propName)
         {
-            if (!((IDictionary<string, object>)expObject).ContainsKey(propName))
+            if (!((IDictionary<string, object>) expObject).ContainsKey(propName))
             {
                 return propName;
             }
+
             propName = propName + "_1";
             return expObject.GetUniquePropertyName(propName);
         }
@@ -148,6 +149,7 @@ namespace FSPSHelper.Helper
             {
                 return source;
             }
+
             var propValue = source.ParseObjectProperties();
 
             // create a new ExpandoObject & dynamically create the properties for this object
@@ -176,7 +178,7 @@ namespace FSPSHelper.Helper
 
 
                 // add the field to the ExpandoObject
-                ((IDictionary<string, object>)objectToReturn).Add(objectToReturn.GetUniquePropertyName(propName),
+                ((IDictionary<string, object>) objectToReturn).Add(objectToReturn.GetUniquePropertyName(propName),
                     fieldValue.Trim('.'));
             }
 
@@ -197,6 +199,7 @@ namespace FSPSHelper.Helper
             {
                 return new Uri(codeBasePseudoUrl).LocalPath;
             }
+
             return string.Empty;
         }
 
@@ -207,7 +210,7 @@ namespace FSPSHelper.Helper
 
         public static Dictionary<string, string> ToDictionaryString(this IDictionary<string, object> dictionary)
         {
-            return dictionary.ToDictionary(p => p.Key, p => (p.Value == null) ? string.Empty : p.Value.ToString());
+            return dictionary.ToDictionary(p => p.Key, p => p.Value == null ? string.Empty : p.Value.ToString());
         }
 
         public static ExpandoObject ToExpando(this IDictionary<string, string> dictionary)
@@ -309,10 +312,14 @@ namespace FSPSHelper.Helper
                 {
                     return propertyInfo.GetType();
                 }
+
                 return null;
             }
-            catch (Exception)
+            catch (Exception e)
             {
+                Console.WriteLine($"GetPropertyType: {property} error");
+                Console.WriteLine(obj);
+                Console.WriteLine(e);
                 return null;
             }
         }
@@ -331,6 +338,7 @@ namespace FSPSHelper.Helper
             {
                 throw new ArgumentNullException("obj");
             }
+
             var pi = obj.GetType()
                 .GetProperty(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
             if (pi == null)
@@ -339,7 +347,8 @@ namespace FSPSHelper.Helper
                     "propName",
                     string.Format("Property {0} was not found in Type {1}", propName, obj.GetType().FullName));
             }
-            return (T)pi.GetValue(obj, null);
+
+            return (T) pi.GetValue(obj, null);
         }
 
         /// <summary>
@@ -356,6 +365,7 @@ namespace FSPSHelper.Helper
             {
                 throw new ArgumentNullException("obj");
             }
+
             var t = obj.GetType();
             FieldInfo fi = null;
             while (fi == null && t != null)
@@ -363,13 +373,15 @@ namespace FSPSHelper.Helper
                 fi = t.GetField(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
                 t = t.BaseType;
             }
+
             if (fi == null)
             {
                 throw new ArgumentOutOfRangeException(
                     "propName",
                     string.Format("Field {0} was not found in Type {1}", propName, obj.GetType().FullName));
             }
-            return (T)fi.GetValue(obj);
+
+            return (T) fi.GetValue(obj);
         }
 
         /// <summary>
@@ -390,12 +402,13 @@ namespace FSPSHelper.Helper
                     "propName",
                     string.Format("Property {0} was not found in Type {1}", propName, obj.GetType().FullName));
             }
+
             t.InvokeMember(
                 propName,
                 BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.SetProperty | BindingFlags.Instance,
                 null,
                 obj,
-                new object[] { val });
+                new object[] {val});
         }
 
         /// <summary>
@@ -412,6 +425,7 @@ namespace FSPSHelper.Helper
             {
                 throw new ArgumentNullException("obj");
             }
+
             var t = obj.GetType();
             FieldInfo fi = null;
             while (fi == null && t != null)
@@ -419,12 +433,14 @@ namespace FSPSHelper.Helper
                 fi = t.GetField(propName, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
                 t = t.BaseType;
             }
+
             if (fi == null)
             {
                 throw new ArgumentOutOfRangeException(
                     "propName",
                     string.Format("Field {0} was not found in Type {1}", propName, obj.GetType().FullName));
             }
+
             fi.SetValue(obj, val);
         }
 
@@ -453,13 +469,18 @@ namespace FSPSHelper.Helper
                         {
                             return value;
                         }
+
                         i++;
                     }
+
                     return null;
                 }
             }
-            catch (Exception ex)
+            catch (Exception e)
             {
+                Console.WriteLine("GetEnumerablePropertyValue: Error");
+                Console.WriteLine(e);
+                Console.WriteLine(obj);
                 return null;
             }
 
@@ -488,7 +509,8 @@ namespace FSPSHelper.Helper
         }
 
         public static object GetPropertyValue(this object obj, string propertyName)
-        { //20 09 29
+        {
+            //20 09 29
             try
             {
                 //http://stackoverflow.com/questions/95910/find-a-private-field-with-reflection
@@ -515,6 +537,7 @@ namespace FSPSHelper.Helper
                         {
                             matchObj = prop.GetValue(obj, null);
                         }
+
                         if (prop.IsNull())
                         {
                             var type = obj.GetType()
@@ -528,13 +551,16 @@ namespace FSPSHelper.Helper
                             }
                         }
                     }
+
                     //no property match @ current.
                     if (matchObj.IsNull())
                     {
                         return null;
                     }
+
                     obj = matchObj;
                 }
+
                 if (obj.IsNotNull())
                 {
                     return obj;
@@ -544,8 +570,11 @@ namespace FSPSHelper.Helper
 
                 //http://stackoverflow.com/questions/264745/bindingflags-ignorecase-not-working-for-type-getproperty
             }
-            catch (Exception exp)
+            catch (Exception e)
             {
+                Console.WriteLine($"GetPropertyValue: [{propertyName}] Error");
+                Console.WriteLine(obj);
+                Console.WriteLine(e);
                 return null;
             }
         }
@@ -560,12 +589,14 @@ namespace FSPSHelper.Helper
         ///     The <see cref="PropertyInfo[]" />.
         /// </returns>
         public static PropertyInfo[] GetProperties(this object obj)
-        { //20 09 29
+        {
+            //20 09 29
             return obj.GetType().GetProperties();
         }
 
         public static List<PropertyInfo> GetAllPropertInfo(this object obj)
-        { //20 09 29
+        {
+            //20 09 29
             return
                 obj.GetType()
                     .GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
@@ -574,7 +605,8 @@ namespace FSPSHelper.Helper
         }
 
         public static List<FieldInfo> GetAllFieldInfo(this object obj)
-        { //20 09 29
+        {
+            //20 09 29
             return
                 obj.GetType()
                     .GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
@@ -589,6 +621,7 @@ namespace FSPSHelper.Helper
             {
                 return string.Empty;
             }
+
             var propString = string.Empty;
             var indentString = new string(' ', indent);
             var objType = obj.GetType();
@@ -606,6 +639,7 @@ namespace FSPSHelper.Helper
                     propString = propString.Add("{0}{1}: {2}".FormatString(indentString, property.Name, propValue));
                 }
             }
+
             return propString;
         }
     }

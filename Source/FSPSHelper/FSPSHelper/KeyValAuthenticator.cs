@@ -1,4 +1,5 @@
-﻿using FSPSHelper.Helper;
+﻿using System.Threading.Tasks;
+using FSPSHelper.Helper;
 using RestSharp;
 using RestSharp.Authenticators;
 
@@ -18,10 +19,18 @@ namespace FSPSHelper
             }
         }
 
-        public void Authenticate(IRestClient client, IRestRequest request)
+        public ValueTask Authenticate(RestClient client, RestRequest request)
         {
             if (_key.IsNotEmpty() && _value.IsNotEmpty())
                 request.AddOrUpdateParameter(_key, _value, ParameterType.HttpHeader);
+            return new ValueTask();
         }
+
+        //public ValueTask Authenticate(RestClient client, RestRequest request)
+        //{
+        //    if (_key.IsNotEmpty() && _value.IsNotEmpty())
+        //        request.AddOrUpdateParameter(_key, _value, ParameterType.HttpHeader);
+        //    return new ValueTask();
+        //}
     }
 }

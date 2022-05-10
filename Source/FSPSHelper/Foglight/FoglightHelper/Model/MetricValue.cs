@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 using FSPSHelper.Helper;
 
 namespace FoglightHelper.Model
@@ -23,17 +21,31 @@ namespace FoglightHelper.Model
 
         public double Count { get; set; }
 
-        public double Sum { get; set; }
+        //20 10 04
+        public double Sum => SumRaw.Formula(Formula);
 
-        public double Min { get; set; }
+        public double Min => MinRaw.Formula(Formula);
 
-        public double Max { get; set; }
+        public double Max => MaxRaw.Formula(Formula);
 
-        public double Avg { get; set; }
+        public double Avg => AvgRaw.Formula(Formula);
 
-        public double SumSquares { get; set; }
+        public double SumSquares => SumSquaresRaw.Formula(Formula);
 
-        public double StdDev { get; set; }
+        public double StdDev => StdDevRaw.Formula(Formula);
+
+        public double SumRaw { get; set; }
+        public double MinRaw { get; set; }
+
+        public double MaxRaw { get; set; }
+
+        public double AvgRaw { get; set; }
+
+        public double SumSquaresRaw { get; set; }
+
+        public double StdDevRaw { get; set; }
+
+        public string Formula { get; set; }
 
         //"startTime": 1600934103448,
         //"endTime": 1601019604056,

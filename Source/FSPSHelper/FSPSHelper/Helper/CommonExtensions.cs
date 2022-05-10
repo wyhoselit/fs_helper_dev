@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Dynamic;
@@ -17,6 +16,7 @@ namespace FSPSHelper.Helper
         {
             return source != null;
         }
+
         public static ExpandoObject ToExpandoObject(this object value)
         {
             IDictionary<string, object> expando = new ExpandoObject();
@@ -32,19 +32,16 @@ namespace FSPSHelper.Helper
 
         public static object GetProperty(this ExpandoObject expandoObject, string property)
         {
-
             var comparer = StringComparer.OrdinalIgnoreCase;
 
-            var dict = new Dictionary<string,object>(expandoObject, comparer);
+            var dict = new Dictionary<string, object>(expandoObject, comparer);
 
             if (dict.ContainsKey(property))
             {
                 return dict[property];
             }
-            else
-            {
-                return null;
-            }
+
+            return null;
         }
     }
 }

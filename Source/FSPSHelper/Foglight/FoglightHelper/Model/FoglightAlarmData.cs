@@ -16,10 +16,16 @@ namespace FoglightHelper.Model
 
         public double AcknowledgedTimeRaw { get; set; }
         public DateTime AcknowledgedTime => AcknowledgedTimeRaw.UnixMillisecondToDateTime().ToLocalTime();
+        public string AcknowledgedTimeDisplay => AcknowledgedTime.ToString("MM/dd HH:mm");
         public double ClearedTimeRaw { get; set; }
         public DateTime ClearedTime => ClearedTimeRaw.UnixMillisecondToDateTime().ToLocalTime();
+        public string ClearedTimeDisplay => ClearedTime.ToString("MM/dd HH:mm");
         public double CreatedTimeRaw { get; set; }
+
         public DateTime CreatedTime => CreatedTimeRaw.UnixMillisecondToDateTime().ToLocalTime();
+
+        //20.10.13
+        public string CreatedTimeDisplay => CreatedTime.ToString("MM/dd HH:mm");
 
         public string Message { get; set; }
         public string RuleId { get; set; }

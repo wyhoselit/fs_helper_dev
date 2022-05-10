@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.IO;
 using FSPSHelper;
 using FSPSHelper.Helper;
 using FSPSHelper.Model;
@@ -7,11 +8,13 @@ namespace FoglightHelper
 {
     public class FoglightHelper
     {
-        private readonly RestHelper _restHelper;
+        //20.10.10
+        public string _cacheFolder;
+        public int _cacheHour;
         private string Token;
 
         public FoglightHelper(string baseUrl)
-            :this(baseUrl, null)
+            : this(baseUrl, null)
         {
         }
 
@@ -21,11 +24,13 @@ namespace FoglightHelper
         )
         {
             OperationStatus.AddTrace($"baseUrl:{baseUrl}, accessKey: {accessKey}");
-            _restHelper = new RestHelper(baseUrl);
+            RestHelper = new RestHelper(baseUrl);
             SetAuth(accessKey);
         }
 
-        public RestHelper RestHelper => _restHelper;
+        public bool saveToCache => _cacheFolder.IsNotEmpty();
+
+        public RestHelper RestHelper { get; }
 
         public OperationStatus OperationStatus { get; } = new OperationStatus();
 
@@ -33,7 +38,7 @@ namespace FoglightHelper
         {
             var thisparams = new Dictionary<string, object>();
             thisparams.Add("authToken", accessKey);
-            var response = _restHelper.Post("/security/login", null, thisparams);
+            var response = RestHelper.Post("/security/login", null, thisparams);
             if (response.Status)
             {
                 Token = response.DynamicData.data["access-token"].ToString();
@@ -50,6 +55,18 @@ namespace FoglightHelper
             return Token;
         }
 
+        public void SetCacheFolder(string folder, int cacheHour = 8)
+        {
+            //20.10.10
+            if (!Directory.Exists(folder))
+            {
+                Directory.CreateDirectory(folder);
+            }
+
+            _cacheFolder = folder;
+            if (cacheHour > 0) _cacheHour = cacheHour;
+        }
+
         public void SetAuth(string accessKey)
         {
             if (accessKey.IsEmpty())
@@ -60,7 +77,7 @@ namespace FoglightHelper
             }
 
             var token = GetToken(accessKey);
-            _restHelper.SetKeyValToken("Access-Token", token);
+            RestHelper.SetKeyValToken("Access-Token", token);
         }
     }
 }

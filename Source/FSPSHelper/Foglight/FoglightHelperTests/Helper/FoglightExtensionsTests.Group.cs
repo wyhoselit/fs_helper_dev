@@ -12,7 +12,7 @@ namespace FoglightHelperTests
         [TestMethod]
         public void GetGroupDataTest()
         {
-            var response = _foglightHelper.GetHostGroup();
+            var response = _foglightHelper.GetHostGroup(true);
 
             Console.WriteLine(response.Message);
             Console.WriteLine(response.TraceLog);
@@ -27,6 +27,14 @@ namespace FoglightHelperTests
                 Console.WriteLine(
                     $"{thisGroup.Host}({thisGroup.HostType}): [{thisGroup.AllGroups}] {thisGroup.AlarmAggregateFatalCount}/{thisGroup.AlarmAggregateCriticalCount}");
                 //var data = test["data"];
+            }
+
+            foreach (var g in groupList.Keys.Where(w => w.Contains("c5c005b8-1dfc-4bb0-af71-a025cd39be1a")))
+            {
+                var thisGroup = groupList[g];
+
+                Console.WriteLine(
+                    $"{thisGroup.Host}({thisGroup.HostType}): [{thisGroup.AllGroups}] {thisGroup.AlarmAggregateFatalCount}/{thisGroup.AlarmAggregateCriticalCount}");
             }
 
             response = _foglightHelper.GetHostGroup();

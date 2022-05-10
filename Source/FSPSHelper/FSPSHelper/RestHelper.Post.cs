@@ -34,7 +34,8 @@ namespace FSPSHelper
                     foreach (var p in parameters)
                     {
                         opStatus.AddTrace($"Add Params {p.Key}: {p.Value}");
-                        request.AddOrUpdateParameter(p.Key, p.Value);
+                        //22'0110 12H
+                        request.AddOrUpdateParameter(p.Key, p.Value.ToString());
                     }
 
                 if (jsonBody != null)
@@ -55,13 +56,12 @@ namespace FSPSHelper
 
                     request.RequestFormat = DataFormat.Json;
                 }
-
-                var response = restHelper.RestClient.Execute(request, Method.POST);
+                //22'0110 12H
+                var response = restHelper.RestClient.ExecuteAsync(request, Method.Post).Result;
                 opStatus.Status = response.IsSuccessful;
                 if (response.IsSuccessful)
                 {
-                    
-                    var result =  response.Content.ToObject();
+                    var result = response.Content.ToObject();
                     result.AddTrace(opStatus.TraceLog);
                     return result;
                 }
@@ -74,6 +74,7 @@ namespace FSPSHelper
             }
             catch (Exception e)
             {
+                opStatus.AddTrace("restHelper.Post Error");
                 opStatus.Exception(e);
                 opStatus.Data = new
                 {

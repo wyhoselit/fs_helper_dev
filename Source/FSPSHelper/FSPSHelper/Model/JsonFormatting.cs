@@ -18,6 +18,6 @@
         /// <summary>
         ///     The indented.
         /// </summary>
-        Indented = 1,
+        Indented = 1
     }
 }

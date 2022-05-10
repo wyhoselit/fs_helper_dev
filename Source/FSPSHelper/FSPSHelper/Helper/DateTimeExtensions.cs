@@ -25,8 +25,10 @@ namespace FSPSHelper.Helper
 
                 return true;
             }
-            catch (Exception exp)
+            catch (Exception e)
             {
+                Console.WriteLine($"AgeFilter: get {age} Error");
+                Console.WriteLine(e);
                 return true;
             }
         }

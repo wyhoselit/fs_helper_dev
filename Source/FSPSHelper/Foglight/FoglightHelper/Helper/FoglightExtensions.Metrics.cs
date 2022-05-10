@@ -25,7 +25,7 @@ namespace FoglightHelper
             try
             {
                 var thisSetting = setting.ToJObject();
-                var metric = thisSetting.GetJToken("metric")?.ToString();
+                var metric = thisSetting.GetJToken("metric")?.ToString().Trim();
 
                 if (metric.IsEmpty())
                 {
@@ -33,8 +33,9 @@ namespace FoglightHelper
                     opStatus.Message = "metric is empty";
                     return opStatus;
                 }
+
                 //get all item values
-                var requestItem  = foglightHelper.GetItemData(setting);
+                var requestItem = foglightHelper.GetItemData(setting);
                 if (!requestItem.Status)
                 {
                     requestItem.AddTrace(opStatus.TraceLog);
@@ -47,7 +48,7 @@ namespace FoglightHelper
                 var maxDepth = thisSetting.GetJToken("maxDepth")?.ToString() ?? "2";
                 var maxObjectCount = thisSetting.GetJToken("maxObjectCount")?.ToString() ?? "50000";
                 var showLink = thisSetting.GetJToken("showLink").IsNotNull();
-                var timeRangeHour = thisSetting.GetJToken("timeRangeHour")?.ToObject<int>()?? 24;
+                var timeRangeHour = thisSetting.GetJToken("timeRangeHour")?.ToObject<int>() ?? 24;
 
                 var path = "/topology/batchQuery";
                 var bodyQuery = new FoglightQueryFilter();
@@ -57,10 +58,10 @@ namespace FoglightHelper
                 var allIds = allItems.Select(s => s.Id).ToList();
                 foreach (var m in metric.Split(";"))
                 {
-                    var include = new FoglightInclude()
+                    var include = new FoglightInclude
                     {
                         ids = allIds,
-                        observationName =  m
+                        observationName = m.Trim() //20.10.06
                     };
                     bodyQuery.includes.Add(include);
                 }
@@ -94,11 +95,11 @@ namespace FoglightHelper
                     requestMetric.AddTrace(opStatus.TraceLog);
                     return requestMetric;
                 }
-                
+
                 opStatus.AddTrace(requestMetric.TraceLog);
                 var data = ((JObject) requestMetric.Data)["data"] ?? new JArray();
                 //LAST_N => lastNValues
-                var lastNValues = ((JObject)requestMetric.Data)["data"]["lastNValues"] ??null;
+                var lastNValues = ((JObject) requestMetric.Data)["data"]["lastNValues"] ?? null;
 
                 //AGGREGATE => aggregateValues
                 //RAW => 
@@ -112,9 +113,12 @@ namespace FoglightHelper
             "97df2b6a-8f18-4139-b61b-c0f127566aa4:utilization": 
                  "lastValues": {
             "97df2b6a-8f18-4139-b61b-c0f127566aa4:utilization": {*/
-                var aggregateValues = ((JObject)requestMetric.Data)["data"]["aggregateValues"] ?? null;
 
-                var lastValues = ((JObject)requestMetric.Data)["data"]["lastValues"] ?? null;
+                var formula = thisSetting.GetJToken("formula")?.ToString();
+
+                var aggregateValues = ((JObject) requestMetric.Data)["data"]["aggregateValues"] ?? null;
+
+                var lastValues = ((JObject) requestMetric.Data)["data"]["lastValues"] ?? null;
                 var metricList = new List<FoglightMetricData>();
                 foreach (var item in allItems)
                 {
@@ -126,47 +130,49 @@ namespace FoglightHelper
                         thisVal.Metric = m;
                         try
                         {
-
                             if (aggregateValues.IsNotNull())
                             {
-                                thisVal.AggregateValues = aggregateValues.GetJToken(thiskey).ToMetricValue();
+                                thisVal.AggregateValues = aggregateValues.GetJToken(thiskey).ToMetricValue(formula);
                             }
+
                             if (lastValues.IsNotNull())
                             {
-                                thisVal.LastValues = lastValues.GetJToken(thiskey).ToMetricValue();
+                                thisVal.LastValues = lastValues.GetJToken(thiskey).ToMetricValue(formula);
                             }
 
                             if (lastNValues.IsNotNull() && lastNValues.Any())
                             {
                                 thisVal.LastNValues = lastNValues.GetJToken(thiskey)["observedValueEntities"]
-                                    .Select(s => s.ToMetricValue()).ToList();
+                                    .Select(s => s.ToMetricValue(formula)).ToList();
                             }
+
                             metricList.Add(thisVal);
                         }
                         catch (Exception e)
                         {
-                            opStatus.AddTrace($"get {thiskey} error");
-                            opStatus.AddTrace(e.Message);
+                            //21'0104
+                            opStatus.AddTrace($"get {thiskey} error", true);
+                            opStatus.AddTrace(e, true);
                         }
                     }
 
                     //todo: last, RAW
-
                 }
 
                 opStatus.Data = metricList;
             }
             catch (Exception e)
             {
-                opStatus.AddTrace("GetMetricData Exception");
-                opStatus.AddTrace(e);
+                //21'0104
+                opStatus.Exception(e);
+                opStatus.AddTrace("GetMetricData Exception", true);
             }
 
             return opStatus;
         }
-        public static MetricValue ToMetricValue(this JToken j)
+
+        public static MetricValue ToMetricValue(this JToken j, string formula = null)
         {
-            
             if (j.IsNull() || j.Type != JTokenType.Object) return null;
 
             /*{
@@ -187,8 +193,8 @@ namespace FoglightHelper
             }*/
             try
             {
-
-                return new MetricValue()
+                //20 10 04
+                return new MetricValue
                 {
                     StartTimeRaw = j.SelectToken("$.startTime").ToObject<double>(),
                     EndTimeRaw = j.SelectToken("$.endTime").ToObject<double>(),
@@ -196,19 +202,19 @@ namespace FoglightHelper
                     PeriodEndRaw = j.SelectToken("$.periodEnd").ToObject<double>(),
                     SampledPeriodRaw = j.SelectToken("$.sampledPeriod").ToObject<double>(),
                     Count = j.SelectToken("$.value.count").ToObject<double>(),
-                    Sum = j.SelectToken("$.value.sum").ToObject<double>(),
-                    Min = j.SelectToken("$.value.min").ToObject<double>(),
-                    Max = j.SelectToken("$.value.max").ToObject<double>(),
-                    Avg = j.SelectToken("$.value.avg").ToObject<double>(),
-                    SumSquares = j.SelectToken("$.value.sumSquares").ToObject<double>(),
-                    StdDev = j.SelectToken("$.value.stdDev").ToObject<double>(),
+                    Formula = formula,
+                    SumRaw = j.SelectToken("$.value.sum").ToObject<double>(),
+                    MinRaw = j.SelectToken("$.value.min").ToObject<double>(),
+                    MaxRaw = j.SelectToken("$.value.max").ToObject<double>(),
+                    AvgRaw = j.SelectToken("$.value.avg").ToObject<double>(),
+                    SumSquaresRaw = j.SelectToken("$.value.sumSquares").ToObject<double>(),
+                    StdDevRaw = j.SelectToken("$.value.stdDev").ToObject<double>()
                 };
             }
-            catch (Exception)
+            catch
             {
-                return null;
+                return new MetricValue();
             }
         }
     }
-
 }

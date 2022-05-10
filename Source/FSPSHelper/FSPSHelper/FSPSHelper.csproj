@@ -1,28 +1,38 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-    <AssemblyVersion>1.2020.20275.0113</AssemblyVersion>
-    <FileVersion>1.2020.20275.0113</FileVersion>
+    <TargetFrameworks>netcoreapp3.1;netstandard2.1;netstandard2.0;net462;net472</TargetFrameworks>
+    <AssemblyVersion>1.2021.21167.0303</AssemblyVersion>
+    <FileVersion>1.2021.21167.0303</FileVersion>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <ApplicationIcon />
+    <OutputType>Library</OutputType>
+    <StartupObject />
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
   </PropertyGroup>
-
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration" Version="3.1.8" />
-    <PackageReference Include="RestSharp" Version="106.11.7" />
-    <PackageReference Include="RestSharp.Serializers.Utf8Json" Version="106.11.7" />
+    <ProjectCapability Include="DynamicDependentFile" />
+    <ProjectCapability Include="DynamicFileNesting" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="6.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="RestSharp" Version="107.0.2" />
+    <PackageReference Include="RestSharp.Serializers.Utf8Json" Version="106.15.0" />
     <PackageReference Include="Serilog" Version="2.10.0" />
+    <PackageReference Include="System.Net.Http" Version="4.3.4" />
     <PackageReference Include="System.Runtime" Version="4.3.1" />
-    <PackageReference Include="Z.Expressions.Eval" Version="4.0.19" />
+    <PackageReference Include="Z.Expressions.Eval" Version="4.0.69" />
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="Microsoft.CSharp">
-      <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.6.1\Microsoft.CSharp.dll</HintPath>
-    </Reference>
     <Reference Include="Newtonsoft.Json">
       <HintPath>..\..\Dashboard\FsWeb.Status.Engine\bin\Debug\Newtonsoft.Json.dll</HintPath>
     </Reference>
   </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="set outFolder = $(OutDir)&#xD;&#xA;echo %25outFolder%25&#xD;&#xA;set outFolder = %25outFolder:bin\$(ConfigurationName)\=\%25&#xD;&#xA;echo %25outFolder%25&#xD;&#xA;&#xD;&#xA;if not exist &quot;$(SolutionDir)..\..\Release.Packages\FSPSHelper\$(OutDir)&quot; md &quot;$(SolutionDir)..\..\Release.Packages\FSPSHelper\$(OutDir)&quot;&#xD;&#xA;&#xD;&#xA;rmdir /s /q &quot;$(SolutionDir)..\..\Release.Packages\FSPSHelper\$(OutDir)&quot;&#xD;&#xA;&#xD;&#xA;xcopy /F /R /E /Y /I &quot;$(TargetDir)*&quot; &quot;$(SolutionDir)..\..\Release.Packages\FSPSHelper\$(OutDir)&quot;&#xD;&#xA;&#xD;&#xA;xcopy /F &quot;$(SolutionDir)..\..\Release.Packages\Microsoft.Extensions.Primitives.2.0.dll&quot; &quot;$(SolutionDir)..\..\Release.Packages\FSPSHelper\$(OutDir)&quot;" />
+  </Target>
 
 </Project>

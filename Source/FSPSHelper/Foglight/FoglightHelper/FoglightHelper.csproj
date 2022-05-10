@@ -1,9 +1,9 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-    <AssemblyVersion>1.2020.20275.0113</AssemblyVersion>
-    <FileVersion>1.2020.20275.0113</FileVersion>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyVersion>1.2021.21167.0058</AssemblyVersion>
+    <FileVersion>1.2021.21167.0058</FileVersion>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
   </PropertyGroup>
 
@@ -20,5 +20,9 @@
       <Private>true</Private>
     </Reference>
   </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="if not exist &quot;$(SolutionDir)..\..\Release.Packages\FoglightHelper&quot; md &quot;$(SolutionDir)..\..\Release.Packages\FoglightHelper&quot; &#xD;&#xA;&#xD;&#xA;&#xD;&#xA;rmdir /s /q &quot;$(SolutionDir)..\..\Release.Packages\FoglightHelper&quot; &#xD;&#xA;xcopy /F /R /E /Y /I &quot;$(TargetDir)*&quot; &quot;$(SolutionDir)..\..\Release.Packages\FoglightHelper&quot; &#xD;&#xA;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;xcopy /F &quot;$(SolutionDir)..\..\Release.Packages\Microsoft.Extensions.Primitives.2.0.dll&quot; &quot;$(SolutionDir)..\..\Release.Packages\FoglightHelper&quot; &#xD;&#xA;" />
+  </Target>
 
 </Project>

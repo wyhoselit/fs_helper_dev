@@ -14,7 +14,11 @@ namespace FoglightHelper.Model
         public string HostType { get; set; } = "NA";
         public string DetailId { get; set; }
         public string DetailName { get; set; }
+
         public string DetailType { get; set; } = "NA";
+
+        //21'0111 add VirtualCenter Info 
+        public string VirtualCenter { get; set; }
         public int AlarmTotalCount { get; set; } = 0;
         public int AlarmFatalCount { get; set; } = 0;
         public int AlarmCriticalCount { get; set; } = 0;
