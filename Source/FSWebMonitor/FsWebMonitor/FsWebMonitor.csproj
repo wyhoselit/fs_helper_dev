@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netcoreapp3.1;net462;net472</TargetFrameworks>
+    <UserSecretsId>b03c7cb7-b467-406f-89b4-58de9b0debcc</UserSecretsId>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CefSharp.Common" Version="96.0.180" />
+    <PackageReference Include="CefSharp.Common.NETCore" Version="96.0.180" />
+    <PackageReference Include="CefSharp.OffScreen" Version="96.0.180" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="6.0.0" />
+    <PackageReference Include="System.Drawing.Common" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\FSPSHelper\FSPSHelper\FSPSHelper.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="chromiumembeddedframework.runtime.win-x86" Version="96.0.18" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Update="chromiumembeddedframework.runtime.win-x64" Version="96.0.18" />
+  </ItemGroup>
+
+  <Target Name="PostBuild" AfterTargets="PostBuildEvent">
+    <Exec Command="set outFolder = $(OutDir)&#xD;&#xA;echo %25outFolder%25&#xD;&#xA;set outFolder = %25outFolder:bin\$(ConfigurationName)\=\%25&#xD;&#xA;echo %25outFolder%25&#xD;&#xA;&#xD;&#xA;if not exist &quot;$(SolutionDir)..\..\Release.Packages\FSWebMonitor\$(OutDir)&quot; md &quot;$(SolutionDir)..\..\Release.Packages\FSWebMonitor\$(OutDir)&quot;&#xD;&#xA;&#xD;&#xA;rmdir /s /q &quot;$(SolutionDir)..\..\Release.Packages\FSWebMonitor\$(OutDir)&quot;&#xD;&#xA;&#xD;&#xA;xcopy /F /R /E /Y /I &quot;$(TargetDir)*&quot; &quot;$(SolutionDir)..\..\Release.Packages\FSWebMonitor\$(OutDir)&quot;&#xD;&#xA;&#xD;&#xA;xcopy /F &quot;$(SolutionDir)..\..\Release.Packages\Microsoft.Extensions.Primitives.2.0.dll&quot; &quot;$(SolutionDir)..\..\Release.Packages\FSWebMonitor\$(OutDir)&quot;&#xD;&#xA;&#xD;&#xA;&#xD;&#xA;" />
+  </Target>
+
+</Project>

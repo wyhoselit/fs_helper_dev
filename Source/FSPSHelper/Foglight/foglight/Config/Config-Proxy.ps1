@@ -1,0 +1,2 @@
+﻿
+$global:Proxy = $null

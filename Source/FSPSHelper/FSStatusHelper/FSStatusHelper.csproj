@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.1;netstandard2.0;net462;net472</TargetFrameworks>
+    <ApplicationIcon />
+    <OutputType>Library</OutputType>
+    <StartupObject />
+    <AssemblyVersion>1.2021.21167.0303</AssemblyVersion>
+    <FileVersion>1.2021.21167.0303</FileVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FSPSHelper\FSPSHelper.csproj" />
+    <ProjectReference Include="..\FSPSNetHelper\FSPSNetHelper.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Opc.Ua.Core">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\Opc.Ua.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.Common.Diagnostics">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\Status.Common.Diagnostics.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.DataModel.ObjectModel">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\Status.DataModel.ObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.Resources.CommonResources">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\Status.Resources.CommonResources.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.Resources.StatusResources">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\Status.Resources.StatusResources.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.StatusServer.Common">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\Status.StatusServer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.StatusServer.Core">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\Status.StatusServer.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Core">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\System.Reactive.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Interfaces">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\System.Reactive.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Linq">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\System.Reactive.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.PlatformServices">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\System.Reactive.PlatformServices.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Windows.Threading">
+      <HintPath>..\..\Dashboard\Status.Libs.6.4\System.Reactive.Windows.Threading.dll</HintPath>
+    </Reference>
+    
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectCapability Include="DynamicDependentFile" />
+    <ProjectCapability Include="DynamicFileNesting" />
+  </ItemGroup>
+</Project>

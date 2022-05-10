@@ -1,0 +1,62 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+
+  <PropertyGroup>
+    <TargetFramework>netcoreapp3.1</TargetFramework>
+	  <UseWPF>true</UseWPF>
+    <IsPackable>false</IsPackable>
+
+    <AssemblyVersion>1.2021.21167.0011</AssemblyVersion>
+
+    <FileVersion>1.2021.21167.0011</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectCapability Include="DynamicDependentFile" />
+    <ProjectCapability Include="DynamicFileNesting" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.0.0" />
+    <PackageReference Include="Microsoft.Windows.Compatibility" Version="6.0.0" />
+    <PackageReference Include="MSTest.TestAdapter" Version="2.2.8" />
+    <PackageReference Include="MSTest.TestFramework" Version="2.2.8" />
+    <PackageReference Include="coverlet.collector" Version="3.1.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.1" />
+    <PackageReference Include="System.ServiceModel.Primitives" Version="4.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Opc.Ua.Core">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\Opc.Ua.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.Common.Diagnostics">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\Status.Common.Diagnostics.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.DataModel.ObjectModel">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\Status.DataModel.ObjectModel.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.StatusServer.Common">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\Status.StatusServer.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Status.StatusServer.Core">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\Status.StatusServer.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Core">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\System.Reactive.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Interfaces">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\System.Reactive.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Linq">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\System.Reactive.Linq.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.PlatformServices">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\System.Reactive.PlatformServices.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reactive.Windows.Threading">
+      <HintPath>..\..\..\Dashboard\Status.Libs.6.4\System.Reactive.Windows.Threading.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>
