@@ -29,6 +29,7 @@ namespace FSWebMonitor
                     result.Message = $"{url} is empty";
                     return result;
                 }
+
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls
                                                        | SecurityProtocolType.Tls11
                                                        | SecurityProtocolType.Tls12
@@ -42,7 +43,7 @@ namespace FSWebMonitor
                 //    //22'0110 16H
                 //    //https://stackoverflow.com/questions/10822509/the-request-was-aborted-could-not-create-ssl-tls-secure-channel
                 //    //ServicePointManager.SecurityProtocol = SecurityProtocolType.Ssl3;
-                    
+
 
                 // 22Jan12 08 40x dns error => Exception
                 //    //https://stackoverflow.com/questions/2859790/the-request-was-aborted-could-not-create-ssl-tls-secure-channel
@@ -104,7 +105,7 @@ namespace FSWebMonitor
                     ntaTime.HttpStatusCode = HttpStatusCode;
                     ntaTime.Success = !Error;
 
-                    
+
                     return ntaTime;
                 }
 
@@ -140,7 +141,7 @@ namespace FSWebMonitor
             string username = "",
             string password = "")
         {
-            return GetNTA(url, new {username, password});
+            return GetNTA(url, new { username, password });
         }
 
         public NavigationTimeAnalysis GetNTA(string url,
@@ -159,7 +160,10 @@ namespace FSWebMonitor
                 }
 
                 var result = new NavigationTimeAnalysis(new NavigationTiming(ntaRaw));
-                
+                //220803.16
+                result.Url = url;
+                result.DisplayName = thisSetting.GetJToken("displayname")?.ToString() ?? url;
+
                 thisSetting.Remove("password");
                 thisSetting.Remove("Password");
                 result.Setting = thisSetting.ToObject<Dictionary<string, string>>();

@@ -118,3 +118,4 @@ E:\Projects\FSPSHelper\Source\FSPSHelper\Foglight\FoglightHelperTests\obj\Debug\
 E:\Projects\FSPSHelper\Source\FSPSHelper\Foglight\FoglightHelperTests\obj\Debug\netcoreapp3.1\FoglightHelperTests.dll
 E:\Projects\FSPSHelper\Source\FSPSHelper\Foglight\FoglightHelperTests\obj\Debug\netcoreapp3.1\FoglightHelperTests.pdb
 E:\Projects\FSPSHelper\Source\FSPSHelper\Foglight\FoglightHelperTests\obj\Debug\netcoreapp3.1\FoglightHelperTests.genruntimeconfig.cache
+E:\Projects\FSPSHelper\Source\FSPSHelper\Foglight\FoglightHelperTests\obj\Debug\netcoreapp3.1\FoglightHelperTests.GeneratedMSBuildEditorConfig.editorconfig

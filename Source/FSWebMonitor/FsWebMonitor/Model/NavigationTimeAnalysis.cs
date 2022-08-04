@@ -39,6 +39,7 @@ namespace FsWebMonitor.Model
 
         public double UnLoadTime;
         public string Url;
+        public string DisplayName;
         public object Setting;
 
         public NavigationTimeAnalysis()
