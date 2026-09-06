@@ -1,162 +1,65 @@
 # Foreshow.Connector — FsConnectorQuery
 
-# Foreshow.Connector — FsConnectorQuery Module Documentation
+# FsConnectorQuery
 
-## Overview
+Module provide SQL data access for NetIQ AppManager and SCOM. Contain SSMS solution, SQL views, and ASP middleware for data retrieval and caching.
 
-FsConnectorQuery is a SQL Server query and data access layer within the Foreshow.Connector project. It provides structured SQL queries and data retrieval mechanisms for monitoring, performance, and event data from SQL Server databases. The module supports both direct SQL execution and cached data access patterns.
+## Project Structure
 
-## Architecture
+*   **NetIQQuery**: SQL scripts for NetIQ AppManager QDB. Extract performance, event, and object data.
+*   **ScomQuery**: Queries for System Center Operations Manager integration.
+*   **StatusQuery**: Health state and attribute value checks.
+*   **FunctionTestQuery**: Network availability and latency test scripts.
 
-The module is organized as an SSMS solution containing three sub-projects:
+## Data Flow
 
-- **NetIQQuery** - Core monitoring and performance data queries
-- **ScomQuery** - System Center Operations Manager integration queries  
-- **StatusQuery** - Status and health state queries
-
-```
-FsConnectorQuery/
-├── FsConnectorQuery.ssmssln          # Solution file
-├── NetIQQuery/
-│   ├── NetIQQuery.ssmssqlproj        # Project file
-│   ├── Api.Alert.sql                 # Alert data queries
-│   ├── Api.Performance.sql           # Performance data queries
-│   ├── ObjectProp.sql                # Object property view
-│   ├── ObjectStatusBitwise.sql       # Status bit operations
-│   ├── Performance.sql               # Performance data retrieval
-│   ├── PerformanceGauge.sql          # Performance gauge calculations
-│   ├── PortalMasterEventSummary.sql  # Event summary view
-│   ├── PortalSeverityEventSummary.sql # Severity summary view
-│   ├── VDailyAverageData.sql         # Daily average view
-│   ├── VMonthlyAverageData.sql       # Monthly average view
-│   └── netiqWeb/                     # Web components
-│       ├── AMChart.asp               # Chart rendering
-│       ├── AMChartFrame.asp          # Chart frame
-│       ├── AMReportsDefault.asp      # Report viewer
-│       ├── About.asp                 # About page
-│       ├── AutoLogin.asp             # Auto-login handler
-│       └── CachedRecordset.inc       # Data caching functions
-├── ScomQuery/
-│   └── ScomQuery.ssmssqlproj         # SCOM project
-└── StatusQuery/
-    └── StatusQuery.ssmssqlproj       # Status project
+```mermaid
+graph LR
+    DB[(QDB/SCOM DB)] --> Views[SQL Views]
+    Views --> ASP[ASP Middleware]
+    ASP --> Cache[CachedRecordset.inc]
+    Cache --> UI[JS Frontend]
 ```
 
 ## Key Components
 
-### SQL Server Connections
+### SQL Views (NetIQ)
 
-The module defines multiple SQL Server connections in `NetIQQuery.ssmssqlproj`:
+*   **ObjectProp**: Unify computer properties. Join `MProperty` with type-specific value tables (`MPropertyValueInt`, `MPropertyValueString`, etc.). Filter hidden/deleted properties via `Status` bitmask.
+*   **PortalMasterEventSummary**: Aggregate event counts (`TotOpenEvent`, `TotAckedEvent`, `TotClosedEvent`) per machine. Use `ViewServerObject` to filter by `SrvObjID`.
+*   **vDataHeader**: Primary performance metadata source. Link `DataHeader`, `Job`, and `Object` tables.
+*   **VDailyAverageData / VMonthlyAverageData**: Roll up hourly performance metrics into daily/monthly averages using `FLOOR(Time / 86400)`.
 
-| Connection Name | Server | Database | Authentication |
-|----------------|--------|----------|----------------|
-| 10.2.10.13:dashboard | 10.2.10.13 | master | SQL |
-| 10.2.10.20:dashboard | 10.2.10.20 | (default) | SQL |
-| 10.2.10.20:sa | 10.2.10.20 | (default) | SQL |
-| W7DEV2013:dashboard | W7DEV2013 | (default) | SQL |
-| W7DEV2013:RD-VS2015\slowhand | W7DEV2013 | (default) | Windows |
+### Middleware (ASP/VBScript)
 
-### Data Access Patterns
+#### CachedRecordset.inc
+Manage data persistence to reduce DB load.
+*   **g_cachingMode**: Set to `CACHING_MODE_NETIQOLE_DIRECT`.
+*   **GetModTime(nTabID)**: Check `dbo.GetModTime` or `ins_upt`/`del` timestamps. Determine if cached data stale.
+*   **GetCachedRecordset**: Retrieve XML-persisted recordsets from `Session`. If stale, execute `GetUncachedRecordset` and update cache.
+*   **GetEventFilterString**: Build bitwise filter for event status (Open: `0`, Ack: `1`, Closed: `2`). Handle `EVENT_COMMENT_EXIST` flag (`0x80000000`).
 
-The `CachedRecordset.inc` file implements a caching layer with multiple modes:
+#### AMChart.asp
+Bridge for data visualization.
+*   **xor_str(to_enc)**: Simple XOR cipher (key `6`) for query string obfuscation.
+*   **AMChartSubmitBlob**: POST XML data to `ProcessCharts-Remote.asp`.
+*   **DAMChartHost1**: ActiveX control for rendering chart data.
 
-```vbscript
-' Caching modes
-CACHING_MODE_ADO_DIRECT       = 0  ' Direct ADO access
-CACHING_MODE_ADO_CACHED       = 1  ' Cached ADO
-CACHING_MODE_NETIQOLE_DIRECT  = 2  ' Direct NetIQ OLE
-CACHING_MODE_NETIQOLE_CACHED  = 3  ' Cached NetIQ OLE
+## Implementation Details
+
+### Bitwise Status Filtering
+Module rely heavy on bitwise logic for object state:
+*   `Status & 0x08000000`: Check if object in maintenance mode or deleted.
+*   `Status & 0x40`: Check specific object flags in `NetIQQuery/Api.Performance.sql`.
+
+### Performance Query Pattern
+`NetIQQuery/Performance.sql` use `DATEADD` to convert Unix timestamps to `smalldatetime`:
+```sql
+CAST(DATEADD(s, ModificationTime + 28800, '1970-01-01 00:00:00') AS smalldatetime)
 ```
+*Note: `28800` offset for UTC+8.*
 
-Key functions:
-- `GetRecordset()` - Main entry point for data retrieval
-- `GetCachedRecordset()` - Retrieves cached data when available
-- `GetUncachedRecordset()` - Direct database query
-- `GetUncachedRecordsetWithRetry()` - Query with retry logic
-- `saveRecordset()` - Persists recordset to session cache
+### Security
+`Api.Alert.sql` use `OUTER APPLY` with `DISTINCT` to fetch localized alert strings (`LanguageCode IN ('ENU', 'CHT')`). Prevent duplicate alert IDs in result sets.
 
-### SQL Query Files
-
-#### NetIQQuery/Api.Alert.sql
-Retrieves alert data from `dbo.fn_AlertView` function with language filtering (ENU/CHT). Uses OUTER APPLY pattern to get complete alert records with language-specific data.
-
-#### NetIQQuery/Api.Performance.sql
-Queries performance data from `vDataHeader` view, joining with `DataHeader`, `Job`, and `Object` tables. Filters for valid data (status=0, LastVal >= 0) and applies timezone conversion.
-
-#### NetIQQuery/ObjectProp.sql
-Creates `dbo.ObjectProp` view that consolidates object properties from multiple value tables (Int, String, Float, Datetime) into a unified format with type information.
-
-#### NetIQQuery/PerformanceGauge.sql
-Calculates performance statistics (avg, max, min) from performance data using table variables for intermediate results.
-
-#### NetIQQuery/PortalMasterEventSummary.sql
-Creates view summarizing events by root server object, counting open/acknowledged/closed events based on status bits.
-
-#### NetIQQuery/PortalSeverityEventSummary.sql
-Creates view grouping events by severity level for portal display.
-
-#### NetIQQuery/VDailyAverageData.sql
-Creates view aggregating hourly data to daily averages with month/year partitioning.
-
-#### NetIQQuery/VMonthlyAverageData.sql
-Creates view aggregating daily data to monthly averages.
-
-## Web Components
-
-### AMChart.asp
-ASP page for rendering charts using DAMChartHost ActiveX control. Key features:
-- Repository configuration via session variables
-- XML data islands for chart data
-- Multiple fetch methods (AMChartFetchData, AMChartFetchData2-4)
-- Encryption key handling
-- Blob storage/retrieval for chart state
-
-### CachedRecordset.inc
-VBScript library providing:
-- Session-based recordset caching
-- XML serialization/deserialization
-- Tab ID constants for cache categorization
-- Connection to NetIQ OLE automation objects
-
-## Data Flow
-
-1. **Query Execution**: SQL files execute against configured connections
-2. **Data Retrieval**: `GetRecordset()` determines caching mode and retrieves data
-3. **Caching**: Results stored in session variables as XML
-4. **Web Display**: ASP pages consume cached data for rendering
-
-## Integration Points
-
-The module integrates with:
-- **Foreshow.Connector** - Main connector framework
-- **NetIQ AppManager** - Via OLE automation objects
-- **SQL Server** - Direct database access
-- **Web Browser** - Via ASP pages and ActiveX controls
-
-## Configuration
-
-Key session variables used:
-- `CurrentQDB_MachineName` - Database server name
-- `CurrentQDB_RuntimeDatabase` - Database name
-- `QDB_RuntimeUserName` - Database user
-- `QDB_RuntimePassword` - Database password
-- `NTAuthentication` - Authentication mode flag
-
-## Usage Example
-
-```vbscript
-' Retrieve event data with caching
-Dim rsEvents
-Set rsEvents = GetRecordset("SELECT * FROM dbo.Event", "EventCache", TABID_EVENT)
-
-' Retrieve performance data
-Dim rsPerf
-Set rsPerf = GetRecordset("SELECT * FROM DataHeader WHERE Status=0", "PerfCache", TABID_DATAHEADER)
-```
-
-## Notes
-
-- Default caching mode is `CACHING_MODE_NETIQOLE_DIRECT`
-- Encryption key retrieval requires special handling in `GetUncachedRecordsetForEncryptionKey()`
-- Timezone conversion applied: `ModificationTime + 28800` (8 hours for UTC+8)
-- Status bit operations use hexadecimal masks (e.g., `0x08000000` for maintenance mode)
+→ skipped: SCOM specific view definitions, add when SCOM DB schema available.

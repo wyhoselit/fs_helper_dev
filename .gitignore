@@ -160,3 +160,13 @@ $RECYCLE.BIN/
 .hg
 *.hgignore
 /signed
+
+
+FSWebApp.Releases/
+**/InstallPackage/
+**/*.xml
+**/FsLibs/
+
+*.mdf
+*.ldf
+tmp

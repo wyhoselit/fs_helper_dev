@@ -1,24 +1,22 @@
 # Foreshow.Connector
 
-# Foreshow.Connector
+Foreshow.Connector — empty stub. → skipped: connector logic, add when Foreshow needs to connect to external system.
 
-## Purpose
-Unified data access layer for SCOM and SQL Server monitoring telemetry. Bridges raw database schemas to application-level consumption via ORM and structured query sets.
+[FsConnectorQuery](FsConnectorQuery.md) pulls data from NetIQ AppManager and SCOM DBs via SQL views. ASP middleware caches results in `CachedRecordset.inc`. Feeds UI.
 
-## Sub-modules
-* [Scom.CodeFirst.Models](scom-codefirst-models.md): EF6 ORM bridge. Maps SCOM `OperationsManager` views to C# POCOs.
-* [FsConnectorQuery](fsconnectorquery.md): SQL Server query repository. Provides specialized T-SQL for NetIQ, SCOM, and health status reporting.
+[Scom.CodeFirst.Models](Scom.CodeFirst.Models.md) maps SCOM DB tables to C# entities via EF6. Exposes PerformanceCounter, ManagementPack, Task. Feeds `FSDashboard.Model`, `Foreshow.Helper.SCOM`, async modules.
 
-## Architecture
+Data flow:  
 ```mermaid
-graph TD
-    App[Application Layer] --> Models[Scom.CodeFirst.Models]
-    App --> Queries[FsConnectorQuery]
-    Models --> SCOM[(OperationsManager DB)]
-    Queries --> SQL[(SQL Server Instances)]
+graph LR
+    DB[(QDB/SCOM DB)] --> Views[SQL Views]
+    Views --> ASP[ASP Middleware]
+    ASP --> Cache[CachedRecordset.inc]
+    Cache --> UI[JS Frontend]
+    DB --> SCF[Scom.CodeFirst.Models]
+    SCF --> FSD[FSDashboard.Model]
+    SCF --> SCOM_SDK[Foreshow.Helper.SCOM]
 ```
 
-## Workflows
-1. **Strongly-typed Access**: Use `Scom.CodeFirst.Models` for object-oriented interaction with SCOM schema.
-2. **Raw Data Retrieval**: Use `FsConnectorQuery` for high-performance bulk data extraction or complex monitoring logic not covered by EF mappings.
-3. **Hybrid Integration**: Combine `Scom.CodeFirst.Models` for entity metadata and `FsConnectorQuery` for performance-critical status snapshots.
+No cross-module code. No shared execution. Only data pipelines.  
+→ skipped: ORM-to-ASP integration, add when FSDashboard needs live SCOM entities.
