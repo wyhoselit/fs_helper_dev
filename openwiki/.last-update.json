@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-08-09T02:01:45.552Z",
-  "command": "update",
-  "gitHead": "fac1c9cf816bd841fefaf9a9736b4addc5875573",
+  "updatedAt": "2026-09-04T03:51:37.387Z",
+  "command": "init",
+  "gitHead": "4fba1760fe6d70de8d7d47747ec238479ac1439f",
   "model": "cloudfree"
 }
